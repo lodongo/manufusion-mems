@@ -1,0 +1,4464 @@
+[
+ {
+  "code": "UT-BSV-LFT-001",
+  "groupCode": "UT",
+  "categoryCode": "UT-BSV",
+  "subcategoryCode": "UT-BSV-LFT",
+  "name": "Passenger Lift",
+  "description": "Electric or hydraulic lift carrying people between floors.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-LIFTING",
+   "PRF-STATUTORY",
+   "PRF-T-LIFT-ESCALATOR"
+  ],
+  "specificAttributes": [
+   "ATT-HND-001",
+   "ATT-MNT-008"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-HND-001",
+   "ATT-IDN-021",
+   "ATT-MNT-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-HND-002",
+   "ATT-HND-007",
+   "ATT-HND-009",
+   "ATT-HND-006",
+   "ATT-HND-012",
+   "ATT-HND-028",
+   "ATT-MNT-009",
+   "ATT-MNT-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-HND-001",
+   "ATT-IDN-021",
+   "ATT-MNT-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 15,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [
+   "Elevator"
+  ],
+  "attributeCount": 71,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704190",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004190"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804190"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-HND-001",
+    "ATT-IDN-021",
+    "ATT-MNT-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LIFT_ESCALATOR",
+   "label": "Lift / escalator",
+   "guidance": "Rated load and passengers are on the car plate. Lifts are statutory: keep the registration and the inspection certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner"
+    ],
+    "note": "A statutory item: inspections and certificates only by an approved person / competent body (DOSHS, insurer, notified body); repairs by the maker’s partner or an approved specialist."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Safe working load",
+    "Regulatory registration number",
+    "Statutory inspection required",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-BSV-LFT-001-ASM-001",
+    "UT-BSV-LFT-001-ASM-002",
+    "UT-BSV-LFT-001-ASM-003",
+    "UT-BSV-LFT-001-ASM-004",
+    "UT-BSV-LFT-001-ASM-005",
+    "UT-BSV-LFT-001-ASM-006",
+    "UT-BSV-LFT-001-ASM-007",
+    "UT-BSV-LFT-001-ASM-008",
+    "UT-BSV-LFT-001-ASM-009"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lifting"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "engineeringAssetCode": "AEL-AST-0133",
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 9
+  },
+  "assemblies": [
+   {
+    "code": "UT-BSV-LFT-001-ASM-001",
+    "name": "Support structure and rails",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0687"
+   },
+   {
+    "code": "UT-BSV-LFT-001-ASM-002",
+    "name": "Hoist drum, rope or chain",
+    "technicalFamilyCode": "LIFT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0688"
+   },
+   {
+    "code": "UT-BSV-LFT-001-ASM-003",
+    "name": "Hook block and load attachment",
+    "technicalFamilyCode": "LIFT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0689"
+   },
+   {
+    "code": "UT-BSV-LFT-001-ASM-004",
+    "name": "Lifting drive and brake",
+    "technicalFamilyCode": "LIFT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0690"
+   },
+   {
+    "code": "UT-BSV-LFT-001-ASM-005",
+    "name": "Travel wheels and drive",
+    "technicalFamilyCode": "ROT",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0691"
+   },
+   {
+    "code": "UT-BSV-LFT-001-ASM-006",
+    "name": "Limit switches and overload protection",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0692"
+   },
+   {
+    "code": "UT-BSV-LFT-001-ASM-007",
+    "name": "Power supply and pendant",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0693"
+   },
+   {
+    "code": "UT-BSV-LFT-001-ASM-008",
+    "name": "Wire rope or chain guides",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0694"
+   },
+   {
+    "code": "UT-BSV-LFT-001-ASM-009",
+    "name": "Lubrication and bearings",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0695"
+   }
+  ]
+ },
+ {
+  "code": "UT-BSV-LFT-002",
+  "groupCode": "UT",
+  "categoryCode": "UT-BSV",
+  "subcategoryCode": "UT-BSV-LFT",
+  "name": "Goods / Service Lift",
+  "description": "Lift carrying goods, trolleys or pallets between floors.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-LIFTING",
+   "PRF-STATUTORY",
+   "PRF-T-LIFT-ESCALATOR"
+  ],
+  "specificAttributes": [
+   "ATT-HND-001",
+   "ATT-MNT-008"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-HND-001",
+   "ATT-IDN-021",
+   "ATT-MNT-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-HND-002",
+   "ATT-HND-007",
+   "ATT-HND-009",
+   "ATT-HND-006",
+   "ATT-HND-012",
+   "ATT-HND-028",
+   "ATT-MNT-009",
+   "ATT-MNT-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-HND-001",
+   "ATT-IDN-021",
+   "ATT-MNT-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 15,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 71,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704190",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004190"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804190"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-HND-001",
+    "ATT-IDN-021",
+    "ATT-MNT-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LIFT_ESCALATOR",
+   "label": "Lift / escalator",
+   "guidance": "Rated load and passengers are on the car plate. Lifts are statutory: keep the registration and the inspection certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner"
+    ],
+    "note": "A statutory item: inspections and certificates only by an approved person / competent body (DOSHS, insurer, notified body); repairs by the maker’s partner or an approved specialist."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Safe working load",
+    "Regulatory registration number",
+    "Statutory inspection required",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-BSV-LFT-002-ASM-001",
+    "UT-BSV-LFT-002-ASM-002",
+    "UT-BSV-LFT-002-ASM-003",
+    "UT-BSV-LFT-002-ASM-004",
+    "UT-BSV-LFT-002-ASM-005",
+    "UT-BSV-LFT-002-ASM-006",
+    "UT-BSV-LFT-002-ASM-007",
+    "UT-BSV-LFT-002-ASM-008",
+    "UT-BSV-LFT-002-ASM-009"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lifting"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 9
+  },
+  "assemblies": [
+   {
+    "code": "UT-BSV-LFT-002-ASM-001",
+    "name": "Support structure and rails",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0687"
+   },
+   {
+    "code": "UT-BSV-LFT-002-ASM-002",
+    "name": "Hoist drum, rope or chain",
+    "technicalFamilyCode": "LIFT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0688"
+   },
+   {
+    "code": "UT-BSV-LFT-002-ASM-003",
+    "name": "Hook block and load attachment",
+    "technicalFamilyCode": "LIFT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0689"
+   },
+   {
+    "code": "UT-BSV-LFT-002-ASM-004",
+    "name": "Lifting drive and brake",
+    "technicalFamilyCode": "LIFT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0690"
+   },
+   {
+    "code": "UT-BSV-LFT-002-ASM-005",
+    "name": "Travel wheels and drive",
+    "technicalFamilyCode": "ROT",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0691"
+   },
+   {
+    "code": "UT-BSV-LFT-002-ASM-006",
+    "name": "Limit switches and overload protection",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0692"
+   },
+   {
+    "code": "UT-BSV-LFT-002-ASM-007",
+    "name": "Power supply and pendant",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0693"
+   },
+   {
+    "code": "UT-BSV-LFT-002-ASM-008",
+    "name": "Wire rope or chain guides",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0694"
+   },
+   {
+    "code": "UT-BSV-LFT-002-ASM-009",
+    "name": "Lubrication and bearings",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0695"
+   }
+  ]
+ },
+ {
+  "code": "UT-BSV-LFT-003",
+  "groupCode": "UT",
+  "categoryCode": "UT-BSV",
+  "subcategoryCode": "UT-BSV-LFT",
+  "name": "Escalator / Travelator",
+  "description": "Moving stairway or walkway carrying people.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-STATUTORY",
+   "PRF-T-LIFT-ESCALATOR"
+  ],
+  "specificAttributes": [
+   "ATT-HND-001",
+   "ATT-MNT-008"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-HND-001",
+   "ATT-IDN-021",
+   "ATT-MNT-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-MNT-009",
+   "ATT-MNT-010",
+   "ATT-HND-002"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-HND-001",
+   "ATT-IDN-021",
+   "ATT-MNT-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 15,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704190",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004190"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804190"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-HND-001",
+    "ATT-IDN-021",
+    "ATT-MNT-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LIFT_ESCALATOR",
+   "label": "Lift / escalator",
+   "guidance": "Rated load and passengers are on the car plate. Lifts are statutory: keep the registration and the inspection certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner"
+    ],
+    "note": "A statutory item: inspections and certificates only by an approved person / competent body (DOSHS, insurer, notified body); repairs by the maker’s partner or an approved specialist."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Safe working load",
+    "Regulatory registration number",
+    "Statutory inspection required",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-BSV-LFT-003-ASM-001",
+    "UT-BSV-LFT-003-ASM-002",
+    "UT-BSV-LFT-003-ASM-003",
+    "UT-BSV-LFT-003-ASM-004",
+    "UT-BSV-LFT-003-ASM-005",
+    "UT-BSV-LFT-003-ASM-006",
+    "UT-BSV-LFT-003-ASM-007",
+    "UT-BSV-LFT-003-ASM-008",
+    "UT-BSV-LFT-003-ASM-009"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "lifting"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 9
+  },
+  "assemblies": [
+   {
+    "code": "UT-BSV-LFT-003-ASM-001",
+    "name": "Support structure and rails",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0687"
+   },
+   {
+    "code": "UT-BSV-LFT-003-ASM-002",
+    "name": "Hoist drum, rope or chain",
+    "technicalFamilyCode": "LIFT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0688"
+   },
+   {
+    "code": "UT-BSV-LFT-003-ASM-003",
+    "name": "Hook block and load attachment",
+    "technicalFamilyCode": "LIFT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0689"
+   },
+   {
+    "code": "UT-BSV-LFT-003-ASM-004",
+    "name": "Lifting drive and brake",
+    "technicalFamilyCode": "LIFT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0690"
+   },
+   {
+    "code": "UT-BSV-LFT-003-ASM-005",
+    "name": "Travel wheels and drive",
+    "technicalFamilyCode": "ROT",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0691"
+   },
+   {
+    "code": "UT-BSV-LFT-003-ASM-006",
+    "name": "Limit switches and overload protection",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0692"
+   },
+   {
+    "code": "UT-BSV-LFT-003-ASM-007",
+    "name": "Power supply and pendant",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0693"
+   },
+   {
+    "code": "UT-BSV-LFT-003-ASM-008",
+    "name": "Wire rope or chain guides",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0694"
+   },
+   {
+    "code": "UT-BSV-LFT-003-ASM-009",
+    "name": "Lubrication and bearings",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0695"
+   }
+  ]
+ },
+ {
+  "code": "UT-BSV-LFT-004",
+  "groupCode": "UT",
+  "categoryCode": "UT-BSV",
+  "subcategoryCode": "UT-BSV-LFT",
+  "name": "Dumbwaiter",
+  "description": "Small goods lift carrying food or documents between floors.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-LIFTING",
+   "PRF-T-LIFT-ESCALATOR"
+  ],
+  "specificAttributes": [
+   "ATT-HND-001",
+   "ATT-MNT-008"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-HND-001",
+   "ATT-IDN-021",
+   "ATT-MNT-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-HND-002",
+   "ATT-HND-007",
+   "ATT-HND-009",
+   "ATT-HND-006",
+   "ATT-HND-012",
+   "ATT-HND-028"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-HND-001",
+   "ATT-IDN-021",
+   "ATT-MNT-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 15,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 69,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704190",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004190"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804190"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-HND-001",
+    "ATT-IDN-021",
+    "ATT-MNT-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LIFT_ESCALATOR",
+   "label": "Lift / escalator",
+   "guidance": "Rated load and passengers are on the car plate. Lifts are statutory: keep the registration and the inspection certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner"
+    ],
+    "note": "A statutory item: inspections and certificates only by an approved person / competent body (DOSHS, insurer, notified body); repairs by the maker’s partner or an approved specialist."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Safe working load",
+    "Regulatory registration number",
+    "Statutory inspection required",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-BSV-LFT-004-ASM-001",
+    "UT-BSV-LFT-004-ASM-002",
+    "UT-BSV-LFT-004-ASM-003",
+    "UT-BSV-LFT-004-ASM-004",
+    "UT-BSV-LFT-004-ASM-005",
+    "UT-BSV-LFT-004-ASM-006",
+    "UT-BSV-LFT-004-ASM-007",
+    "UT-BSV-LFT-004-ASM-008",
+    "UT-BSV-LFT-004-ASM-009"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lifting"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 9
+  },
+  "assemblies": [
+   {
+    "code": "UT-BSV-LFT-004-ASM-001",
+    "name": "Support structure and rails",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0687"
+   },
+   {
+    "code": "UT-BSV-LFT-004-ASM-002",
+    "name": "Hoist drum, rope or chain",
+    "technicalFamilyCode": "LIFT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0688"
+   },
+   {
+    "code": "UT-BSV-LFT-004-ASM-003",
+    "name": "Hook block and load attachment",
+    "technicalFamilyCode": "LIFT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0689"
+   },
+   {
+    "code": "UT-BSV-LFT-004-ASM-004",
+    "name": "Lifting drive and brake",
+    "technicalFamilyCode": "LIFT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0690"
+   },
+   {
+    "code": "UT-BSV-LFT-004-ASM-005",
+    "name": "Travel wheels and drive",
+    "technicalFamilyCode": "ROT",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0691"
+   },
+   {
+    "code": "UT-BSV-LFT-004-ASM-006",
+    "name": "Limit switches and overload protection",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0692"
+   },
+   {
+    "code": "UT-BSV-LFT-004-ASM-007",
+    "name": "Power supply and pendant",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0693"
+   },
+   {
+    "code": "UT-BSV-LFT-004-ASM-008",
+    "name": "Wire rope or chain guides",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0694"
+   },
+   {
+    "code": "UT-BSV-LFT-004-ASM-009",
+    "name": "Lubrication and bearings",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0695"
+   }
+  ]
+ },
+ {
+  "code": "UT-BSV-BMS-001",
+  "groupCode": "UT",
+  "categoryCode": "UT-BSV",
+  "subcategoryCode": "UT-BSV-BMS",
+  "name": "Building Management System",
+  "description": "DDC controllers and software controlling HVAC, lighting and alarms.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-CONTROL",
+   "PRF-T-BUILDING-AUTOMATION"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-001",
+   "ATT-CTL-006",
+   "ATT-CTL-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-001",
+   "ATT-CTL-006",
+   "ATT-CTL-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-CTL-002",
+   "ATT-CTL-003",
+   "ATT-CTL-004",
+   "ATT-CTL-005",
+   "ATT-CTL-015",
+   "ATT-CTL-008",
+   "ATT-CTL-009",
+   "ATT-CTL-010",
+   "ATT-CTL-011",
+   "ATT-CTL-012",
+   "ATT-CTL-017",
+   "ATT-CTL-018"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-001",
+   "ATT-CTL-006",
+   "ATT-CTL-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 15,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 76,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704190",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004190"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804190"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-001",
+    "ATT-CTL-006",
+    "ATT-CTL-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BUILDING_AUTOMATION",
+   "label": "Building automation (BMS)",
+   "guidance": "Record software version and whether remote access is enabled — remote access must be secured.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Controller type",
+    "Communication protocols",
+    "Firmware / software version",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-BSV-BMS-001-ASM-001",
+    "UT-BSV-BMS-001-ASM-002",
+    "UT-BSV-BMS-001-ASM-003",
+    "UT-BSV-BMS-001-ASM-004",
+    "UT-BSV-BMS-001-ASM-005",
+    "UT-BSV-BMS-001-ASM-006",
+    "UT-BSV-BMS-001-ASM-007",
+    "UT-BSV-BMS-001-ASM-008",
+    "UT-BSV-BMS-001-ASM-009"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "control"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 9
+  },
+  "assemblies": [
+   {
+    "code": "UT-BSV-BMS-001-ASM-001",
+    "name": "Controller CPU and memory",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0395"
+   },
+   {
+    "code": "UT-BSV-BMS-001-ASM-002",
+    "name": "Power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0396"
+   },
+   {
+    "code": "UT-BSV-BMS-001-ASM-003",
+    "name": "I/O modules and terminal blocks",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0397"
+   },
+   {
+    "code": "UT-BSV-BMS-001-ASM-004",
+    "name": "Communication modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0398"
+   },
+   {
+    "code": "UT-BSV-BMS-001-ASM-005",
+    "name": "Backplane and rack",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0399"
+   },
+   {
+    "code": "UT-BSV-BMS-001-ASM-006",
+    "name": "HMI and local controls",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0400"
+   },
+   {
+    "code": "UT-BSV-BMS-001-ASM-007",
+    "name": "Cabinet ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0401"
+   },
+   {
+    "code": "UT-BSV-BMS-001-ASM-008",
+    "name": "Cable management and earthing",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0402"
+   },
+   {
+    "code": "UT-BSV-BMS-001-ASM-009",
+    "name": "Backup and configuration records",
+    "technicalFamilyCode": "DATA",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0403"
+   }
+  ]
+ },
+ {
+  "code": "UT-BSV-BMS-002",
+  "groupCode": "UT",
+  "categoryCode": "UT-BSV",
+  "subcategoryCode": "UT-BSV-BMS",
+  "name": "Lighting Control System",
+  "description": "Sensors and controllers dimming and switching lighting.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-CONTROL",
+   "PRF-T-BUILDING-AUTOMATION"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-001",
+   "ATT-CTL-006",
+   "ATT-CTL-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-001",
+   "ATT-CTL-006",
+   "ATT-CTL-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-CTL-002",
+   "ATT-CTL-003",
+   "ATT-CTL-004",
+   "ATT-CTL-005",
+   "ATT-CTL-015",
+   "ATT-CTL-008",
+   "ATT-CTL-009",
+   "ATT-CTL-010",
+   "ATT-CTL-011",
+   "ATT-CTL-012",
+   "ATT-CTL-017",
+   "ATT-CTL-018"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-001",
+   "ATT-CTL-006",
+   "ATT-CTL-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 15,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 76,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704190",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004190"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804190"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-001",
+    "ATT-CTL-006",
+    "ATT-CTL-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BUILDING_AUTOMATION",
+   "label": "Building automation (BMS)",
+   "guidance": "Record software version and whether remote access is enabled — remote access must be secured.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Controller type",
+    "Communication protocols",
+    "Firmware / software version",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-BSV-BMS-002-ASM-001",
+    "UT-BSV-BMS-002-ASM-002",
+    "UT-BSV-BMS-002-ASM-003",
+    "UT-BSV-BMS-002-ASM-004",
+    "UT-BSV-BMS-002-ASM-005",
+    "UT-BSV-BMS-002-ASM-006",
+    "UT-BSV-BMS-002-ASM-007",
+    "UT-BSV-BMS-002-ASM-008",
+    "UT-BSV-BMS-002-ASM-009"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "control"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 9
+  },
+  "assemblies": [
+   {
+    "code": "UT-BSV-BMS-002-ASM-001",
+    "name": "Controller CPU and memory",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0395"
+   },
+   {
+    "code": "UT-BSV-BMS-002-ASM-002",
+    "name": "Power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0396"
+   },
+   {
+    "code": "UT-BSV-BMS-002-ASM-003",
+    "name": "I/O modules and terminal blocks",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0397"
+   },
+   {
+    "code": "UT-BSV-BMS-002-ASM-004",
+    "name": "Communication modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0398"
+   },
+   {
+    "code": "UT-BSV-BMS-002-ASM-005",
+    "name": "Backplane and rack",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0399"
+   },
+   {
+    "code": "UT-BSV-BMS-002-ASM-006",
+    "name": "HMI and local controls",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0400"
+   },
+   {
+    "code": "UT-BSV-BMS-002-ASM-007",
+    "name": "Cabinet ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0401"
+   },
+   {
+    "code": "UT-BSV-BMS-002-ASM-008",
+    "name": "Cable management and earthing",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0402"
+   },
+   {
+    "code": "UT-BSV-BMS-002-ASM-009",
+    "name": "Backup and configuration records",
+    "technicalFamilyCode": "DATA",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0403"
+   }
+  ]
+ },
+ {
+  "code": "UT-BSV-DOR-001",
+  "groupCode": "UT",
+  "categoryCode": "UT-BSV",
+  "subcategoryCode": "UT-BSV-DOR",
+  "name": "High-Speed Door",
+  "description": "Rapid roll door between process areas.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-INDUSTRIAL-DOOR"
+  ],
+  "specificAttributes": [
+   "ATT-ELC-004",
+   "ATT-PHY-002",
+   "ATT-PHY-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ELC-004"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 15,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10702130",
+    "10901010",
+    "11001020"
+   ],
+   "depreciationGLCandidates": [
+    "61002130",
+    "61009010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10802130",
+    "11002010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PHY-002",
+    "ATT-PHY-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INDUSTRIAL_DOOR",
+   "label": "Industrial door / shutter",
+   "guidance": "Door size (clear opening) and maker are on the door frame plate.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Width",
+    "Height",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-BSV-DOR-001-ASM-001",
+    "UT-BSV-DOR-001-ASM-002",
+    "UT-BSV-DOR-001-ASM-003",
+    "UT-BSV-DOR-001-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "UT-BSV-DOR-001-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "UT-BSV-DOR-001-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "UT-BSV-DOR-001-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "UT-BSV-DOR-001-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "UT-BSV-DOR-002",
+  "groupCode": "UT",
+  "categoryCode": "UT-BSV",
+  "subcategoryCode": "UT-BSV-DOR",
+  "name": "Roller Shutter / Sectional Door",
+  "description": "Industrial roller shutter or sectional overhead door at loading bays and openings.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-INDUSTRIAL-DOOR"
+  ],
+  "specificAttributes": [
+   "ATT-ELC-004",
+   "ATT-PHY-002",
+   "ATT-PHY-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ELC-004"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 15,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10702130",
+    "10901010",
+    "11001020"
+   ],
+   "depreciationGLCandidates": [
+    "61002130",
+    "61009010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10802130",
+    "11002010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PHY-002",
+    "ATT-PHY-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INDUSTRIAL_DOOR",
+   "label": "Industrial door / shutter",
+   "guidance": "Door size (clear opening) and maker are on the door frame plate.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Width",
+    "Height",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-BSV-DOR-002-ASM-001",
+    "UT-BSV-DOR-002-ASM-002",
+    "UT-BSV-DOR-002-ASM-003",
+    "UT-BSV-DOR-002-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "UT-BSV-DOR-002-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "UT-BSV-DOR-002-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "UT-BSV-DOR-002-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "UT-BSV-DOR-002-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "UT-BSV-DOR-003",
+  "groupCode": "UT",
+  "categoryCode": "UT-BSV",
+  "subcategoryCode": "UT-BSV-DOR",
+  "name": "Automatic Sliding Door",
+  "description": "Automatic sliding door for pedestrian entrances.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-INDUSTRIAL-DOOR"
+  ],
+  "specificAttributes": [
+   "ATT-PHY-002",
+   "ATT-PHY-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 15,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 61,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10702130",
+    "10901010",
+    "11001020"
+   ],
+   "depreciationGLCandidates": [
+    "61002130",
+    "61009010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10802130",
+    "11002010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PHY-002",
+    "ATT-PHY-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INDUSTRIAL_DOOR",
+   "label": "Industrial door / shutter",
+   "guidance": "Door size (clear opening) and maker are on the door frame plate.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Width",
+    "Height",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-BSV-DOR-003-ASM-001",
+    "UT-BSV-DOR-003-ASM-002",
+    "UT-BSV-DOR-003-ASM-003",
+    "UT-BSV-DOR-003-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "UT-BSV-DOR-003-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "UT-BSV-DOR-003-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "UT-BSV-DOR-003-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "UT-BSV-DOR-003-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "UT-BSV-DOR-004",
+  "groupCode": "UT",
+  "categoryCode": "UT-BSV",
+  "subcategoryCode": "UT-BSV-DOR",
+  "name": "Fire Door / Shutter",
+  "description": "Fire-rated door or shutter closing automatically on alarm.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-FIRE",
+   "PRF-T-INDUSTRIAL-DOOR"
+  ],
+  "specificAttributes": [
+   "ATT-PHY-002",
+   "ATT-PHY-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-SAF-001",
+   "ATT-SAF-002",
+   "ATT-SAF-003",
+   "ATT-SAF-004",
+   "ATT-SAF-016",
+   "ATT-SAF-005",
+   "ATT-SAF-006",
+   "ATT-SAF-007",
+   "ATT-SAF-008",
+   "ATT-SAF-009",
+   "ATT-SAF-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-SAF-001"
+  ],
+  "usefulLifeYears": {
+   "min": 15,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 72,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10702130",
+    "10901010",
+    "11001020"
+   ],
+   "depreciationGLCandidates": [
+    "61002130",
+    "61009010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10802130",
+    "11002010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PHY-002",
+    "ATT-PHY-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-SAF-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INDUSTRIAL_DOOR",
+   "label": "Industrial door / shutter",
+   "guidance": "Door size (clear opening) and maker are on the door frame plate.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Width",
+    "Height",
+    "Asset name",
+    "Lifecycle status",
+    "Protection / detection type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-BSV-DOR-004-ASM-001",
+    "UT-BSV-DOR-004-ASM-002",
+    "UT-BSV-DOR-004-ASM-003",
+    "UT-BSV-DOR-004-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "UT-BSV-DOR-004-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "UT-BSV-DOR-004-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "UT-BSV-DOR-004-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "UT-BSV-DOR-004-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "UT-BSV-CLN-001",
+  "groupCode": "UT",
+  "categoryCode": "UT-BSV",
+  "subcategoryCode": "UT-BSV-CLN",
+  "name": "CIP System (Central)",
+  "description": "Automatic clean-in-place unit with tanks, pumps and heating.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-HYGIENIC",
+   "PRF-CONTROL",
+   "PRF-T-UTILITY-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-PRC-008"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PRC-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-FLD-019",
+   "ATT-PRC-011",
+   "ATT-PRC-014",
+   "ATT-FLD-052",
+   "ATT-CTL-001",
+   "ATT-CTL-002",
+   "ATT-CTL-003",
+   "ATT-CTL-004",
+   "ATT-CTL-005",
+   "ATT-CTL-015",
+   "ATT-CTL-006",
+   "ATT-CTL-007",
+   "ATT-CTL-008",
+   "ATT-CTL-009",
+   "ATT-CTL-010",
+   "ATT-CTL-011",
+   "ATT-CTL-012",
+   "ATT-CTL-017",
+   "ATT-CTL-018"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PRC-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-CTL-001"
+  ],
+  "usefulLifeYears": {
+   "min": 15,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [
+   "CIP skid",
+   "CIP unit"
+  ],
+  "attributeCount": 81,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704010",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PRC-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-CTL-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "UTILITY_EQUIPMENT",
+   "label": "Utility equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Number of stations / heads",
+    "Asset name",
+    "Lifecycle status",
+    "Controller type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-BSV-CLN-001-ASM-001",
+    "UT-BSV-CLN-001-ASM-002",
+    "UT-BSV-CLN-001-ASM-003",
+    "UT-BSV-CLN-001-ASM-004",
+    "UT-BSV-CLN-001-ASM-005",
+    "UT-BSV-CLN-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "engineeringAssetCode": "AEL-AST-0075",
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "UT-BSV-CLN-001-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "UT-BSV-CLN-001-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "UT-BSV-CLN-001-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "UT-BSV-CLN-001-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "UT-BSV-CLN-001-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "UT-BSV-CLN-001-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "UT-BSV-CLN-002",
+  "groupCode": "UT",
+  "categoryCode": "UT-BSV",
+  "subcategoryCode": "UT-BSV-CLN",
+  "name": "Foam & Sanitation Station",
+  "description": "Fixed foam, rinse and sanitising points.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-UTILITY-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 15,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 61,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704010",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "UTILITY_EQUIPMENT",
+   "label": "Utility equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-BSV-CLN-002-ASM-001",
+    "UT-BSV-CLN-002-ASM-002",
+    "UT-BSV-CLN-002-ASM-003",
+    "UT-BSV-CLN-002-ASM-004",
+    "UT-BSV-CLN-002-ASM-005",
+    "UT-BSV-CLN-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "UT-BSV-CLN-002-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "UT-BSV-CLN-002-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "UT-BSV-CLN-002-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "UT-BSV-CLN-002-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "UT-BSV-CLN-002-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "UT-BSV-CLN-002-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "UT-BSV-CLN-003",
+  "groupCode": "UT",
+  "categoryCode": "UT-BSV",
+  "subcategoryCode": "UT-BSV-CLN",
+  "name": "Central Vacuum System",
+  "description": "Fixed vacuum plant and pipework with inlet points for cleaning dust and spills.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-UTILITY-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 15,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 61,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704010",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "UTILITY_EQUIPMENT",
+   "label": "Utility equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-BSV-CLN-003-ASM-001",
+    "UT-BSV-CLN-003-ASM-002",
+    "UT-BSV-CLN-003-ASM-003",
+    "UT-BSV-CLN-003-ASM-004",
+    "UT-BSV-CLN-003-ASM-005",
+    "UT-BSV-CLN-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "UT-BSV-CLN-003-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "UT-BSV-CLN-003-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "UT-BSV-CLN-003-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "UT-BSV-CLN-003-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "UT-BSV-CLN-003-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "UT-BSV-CLN-003-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "UT-BSV-CLN-004",
+  "groupCode": "UT",
+  "categoryCode": "UT-BSV",
+  "subcategoryCode": "UT-BSV-CLN",
+  "name": "Hand Wash & Boot Wash Station",
+  "description": "Hygiene entry station with sinks, dryers and boot washers.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-UTILITY-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 15,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 61,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704010",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "UTILITY_EQUIPMENT",
+   "label": "Utility equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-BSV-CLN-004-ASM-001",
+    "UT-BSV-CLN-004-ASM-002",
+    "UT-BSV-CLN-004-ASM-003",
+    "UT-BSV-CLN-004-ASM-004",
+    "UT-BSV-CLN-004-ASM-005",
+    "UT-BSV-CLN-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "UT-BSV-CLN-004-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "UT-BSV-CLN-004-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "UT-BSV-CLN-004-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "UT-BSV-CLN-004-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "UT-BSV-CLN-004-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "UT-BSV-CLN-004-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "UT-BSV-CLN-005",
+  "groupCode": "UT",
+  "categoryCode": "UT-BSV",
+  "subcategoryCode": "UT-BSV-CLN",
+  "name": "Laundry Equipment (Industrial)",
+  "description": "Washers, dryers and ironers for uniforms.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-UTILITY-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-CMR-015"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CMR-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CMR-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 15,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704010",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CMR-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "UTILITY_EQUIPMENT",
+   "label": "Utility equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Capacity",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-BSV-CLN-005-ASM-001",
+    "UT-BSV-CLN-005-ASM-002",
+    "UT-BSV-CLN-005-ASM-003",
+    "UT-BSV-CLN-005-ASM-004",
+    "UT-BSV-CLN-005-ASM-005",
+    "UT-BSV-CLN-005-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "UT-BSV-CLN-005-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "UT-BSV-CLN-005-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "UT-BSV-CLN-005-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "UT-BSV-CLN-005-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "UT-BSV-CLN-005-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "UT-BSV-CLN-005-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ }
+]

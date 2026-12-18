@@ -34,7 +34,8 @@ test('Approval needs signoff evidence, and GL must not have contradictory procur
 });
 test('All existing admin-import paths enforce the new gate, even after renaming pending status',async()=>{
  const fs=await import('node:fs');
- for(const file of ['backend/procurement.ts','backend/assets.ts']){
+ // The asset catalogue import path was removed (the engineering library is the only source); procurement keeps the gate.
+ for(const file of ['backend/procurement.ts']){
   const body=fs.readFileSync(file,'utf8');
   assert.match(body,/integratedReleaseProblems\(/);
   assert.match(body,/mappingStatus\)!=='approved'/);

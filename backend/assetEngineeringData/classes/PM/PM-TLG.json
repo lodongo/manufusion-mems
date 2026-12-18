@@ -1,0 +1,5603 @@
+[
+ {
+  "code": "PM-TLG-MLD-001",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-MLD",
+  "name": "Injection Mould",
+  "description": "Multi-cavity mould for plastic parts or closures.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-006",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0542",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0542"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "PM-TLG-MLD-002",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-MLD",
+  "name": "Preform Mould",
+  "description": "Multi-cavity hot-runner mould producing PET preforms on an injection system.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-006",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0543",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0543"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "PM-TLG-MLD-003",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-MLD",
+  "name": "Blow Mould Set",
+  "description": "Mould set for a bottle format on a blow moulder.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "PM-TLG-MLD-003-ASM-001",
+    "PM-TLG-MLD-003-ASM-002",
+    "PM-TLG-MLD-003-ASM-003",
+    "PM-TLG-MLD-003-ASM-004",
+    "PM-TLG-MLD-003-ASM-005",
+    "PM-TLG-MLD-003-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "mould"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "PM-TLG-MLD-003-ASM-001",
+    "name": "Cavity and core inserts",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mould",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0544"
+   },
+   {
+    "code": "PM-TLG-MLD-003-ASM-002",
+    "name": "Mould base and guide pillars",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mould",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0545"
+   },
+   {
+    "code": "PM-TLG-MLD-003-ASM-003",
+    "name": "Ejector assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mould",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0546"
+   },
+   {
+    "code": "PM-TLG-MLD-003-ASM-004",
+    "name": "Cooling passages",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mould",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0547"
+   },
+   {
+    "code": "PM-TLG-MLD-003-ASM-005",
+    "name": "Runner or gate system",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mould",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0548"
+   },
+   {
+    "code": "PM-TLG-MLD-003-ASM-006",
+    "name": "Retention and alignment features",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mould",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0549"
+   }
+  ]
+ },
+ {
+  "code": "PM-TLG-MLD-004",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-MLD",
+  "name": "Compression / Rubber Mould",
+  "description": "Mould for compression-moulded or rubber parts.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0550",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0550"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "PM-TLG-MLD-005",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-MLD",
+  "name": "Glass Bottle Mould Set",
+  "description": "Blank and blow moulds for an IS machine.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "PM-TLG-MLD-005-ASM-001",
+    "PM-TLG-MLD-005-ASM-002",
+    "PM-TLG-MLD-005-ASM-003",
+    "PM-TLG-MLD-005-ASM-004",
+    "PM-TLG-MLD-005-ASM-005",
+    "PM-TLG-MLD-005-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "mould"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "PM-TLG-MLD-005-ASM-001",
+    "name": "Cavity and core inserts",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mould",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0544"
+   },
+   {
+    "code": "PM-TLG-MLD-005-ASM-002",
+    "name": "Mould base and guide pillars",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mould",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0545"
+   },
+   {
+    "code": "PM-TLG-MLD-005-ASM-003",
+    "name": "Ejector assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mould",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0546"
+   },
+   {
+    "code": "PM-TLG-MLD-005-ASM-004",
+    "name": "Cooling passages",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mould",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0547"
+   },
+   {
+    "code": "PM-TLG-MLD-005-ASM-005",
+    "name": "Runner or gate system",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mould",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0548"
+   },
+   {
+    "code": "PM-TLG-MLD-005-ASM-006",
+    "name": "Retention and alignment features",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mould",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0549"
+   }
+  ]
+ },
+ {
+  "code": "PM-TLG-MLD-006",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-MLD",
+  "name": "Die-Cast Die",
+  "description": "Die for aluminium or zinc die casting.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0551",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0551"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "PM-TLG-MLD-007",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-MLD",
+  "name": "Foundry Pattern",
+  "description": "Pattern and core boxes for sand casting.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0552",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0552"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "PM-TLG-DIE-001",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-DIE",
+  "name": "Progressive / Stamping Die",
+  "description": "Progressive or single-stage die set used in a press to stamp sheet metal parts.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0553",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0553"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "PM-TLG-DIE-002",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-DIE",
+  "name": "Extrusion Die",
+  "description": "Die for plastic or aluminium extrusion.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0554",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0554"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "PM-TLG-DIE-003",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-DIE",
+  "name": "Cutting / Creasing Die",
+  "description": "Die board for carton cutting and creasing.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0555",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0555"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "PM-TLG-DIE-004",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-DIE",
+  "name": "Wire Drawing Die Set",
+  "description": "Set of carbide or diamond dies drawing wire to successive gauges.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "PM-TLG-DIE-004-ASM-001",
+    "PM-TLG-DIE-004-ASM-002",
+    "PM-TLG-DIE-004-ASM-003"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "cut_tool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "PM-TLG-DIE-004-ASM-001",
+    "name": "Cutting or working edge",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cut_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0556"
+   },
+   {
+    "code": "PM-TLG-DIE-004-ASM-002",
+    "name": "Holder or shank",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cut_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0557"
+   },
+   {
+    "code": "PM-TLG-DIE-004-ASM-003",
+    "name": "Mounting and retention surfaces",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cut_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0558"
+   }
+  ]
+ },
+ {
+  "code": "PM-TLG-DIE-005",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-DIE",
+  "name": "Tablet Punch & Die Set",
+  "description": "Upper and lower punches and dies for a tablet press, recorded as a set.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-PRC-053",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010",
+   "ATT-PRC-053"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 65,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "PM-TLG-DIE-005-ASM-001",
+    "PM-TLG-DIE-005-ASM-002",
+    "PM-TLG-DIE-005-ASM-003"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "cut_tool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "PM-TLG-DIE-005-ASM-001",
+    "name": "Cutting or working edge",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cut_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0556"
+   },
+   {
+    "code": "PM-TLG-DIE-005-ASM-002",
+    "name": "Holder or shank",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cut_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0557"
+   },
+   {
+    "code": "PM-TLG-DIE-005-ASM-003",
+    "name": "Mounting and retention surfaces",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cut_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0558"
+   }
+  ]
+ },
+ {
+  "code": "PM-TLG-DIE-006",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-DIE",
+  "name": "Printing Cylinder / Sleeve Set",
+  "description": "Gravure cylinders or flexo sleeves for a job.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "PM-TLG-DIE-006-ASM-001",
+    "PM-TLG-DIE-006-ASM-002",
+    "PM-TLG-DIE-006-ASM-003"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "cut_tool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "PM-TLG-DIE-006-ASM-001",
+    "name": "Cutting or working edge",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cut_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0556"
+   },
+   {
+    "code": "PM-TLG-DIE-006-ASM-002",
+    "name": "Holder or shank",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cut_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0557"
+   },
+   {
+    "code": "PM-TLG-DIE-006-ASM-003",
+    "name": "Mounting and retention surfaces",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cut_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0558"
+   }
+  ]
+ },
+ {
+  "code": "PM-TLG-FMT-001",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-FMT",
+  "name": "Filler Change Part Set",
+  "description": "Starwheels, guides and valves for a filler format.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "PM-TLG-FMT-001-ASM-001",
+    "PM-TLG-FMT-001-ASM-002",
+    "PM-TLG-FMT-001-ASM-003",
+    "PM-TLG-FMT-001-ASM-004",
+    "PM-TLG-FMT-001-ASM-005",
+    "PM-TLG-FMT-001-ASM-006",
+    "PM-TLG-FMT-001-ASM-007",
+    "PM-TLG-FMT-001-ASM-008",
+    "PM-TLG-FMT-001-ASM-009",
+    "PM-TLG-FMT-001-ASM-010",
+    "PM-TLG-FMT-001-ASM-011",
+    "PM-TLG-FMT-001-ASM-012",
+    "PM-TLG-FMT-001-ASM-013",
+    "PM-TLG-FMT-001-ASM-014",
+    "PM-TLG-FMT-001-ASM-015",
+    "PM-TLG-FMT-001-ASM-016",
+    "PM-TLG-FMT-001-ASM-017",
+    "PM-TLG-FMT-001-ASM-018",
+    "PM-TLG-FMT-001-ASM-019",
+    "PM-TLG-FMT-001-ASM-020"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "linear_filler",
+    "machine"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 20
+  },
+  "assemblies": [
+   {
+    "code": "PM-TLG-FMT-001-ASM-001",
+    "name": "Container indexing conveyor",
+    "technicalFamilyCode": "BELT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0231"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-002",
+    "name": "Container locating guides",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0232"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-003",
+    "name": "Filling nozzle bank",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0233"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-004",
+    "name": "Product feed hopper and surge tank",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0234"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-005",
+    "name": "Metering pump or piston",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0235"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-006",
+    "name": "Nozzle lift mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0236"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-007",
+    "name": "Filling position sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0237"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-008",
+    "name": "Drip collection tray",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0238"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-009",
+    "name": "Filling recipe controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0239"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-010",
+    "name": "CIP manifold",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0240"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-011",
+    "name": "Base frame and levelling feet",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 11,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0071"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-012",
+    "name": "Fixed and movable guarding",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 12,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0072"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-013",
+    "name": "Drive motor",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 13,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0073"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-014",
+    "name": "Power transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 14,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0074"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-015",
+    "name": "Local electrical distribution",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 15,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0075"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-016",
+    "name": "Controller and I/O",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 16,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0076"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-017",
+    "name": "Operator interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 17,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0077"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-018",
+    "name": "Position and presence sensors",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 18,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0078"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-019",
+    "name": "Cable and connector assemblies",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 19,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0079"
+   },
+   {
+    "code": "PM-TLG-FMT-001-ASM-020",
+    "name": "Emergency stop and safety circuit",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 20,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0080"
+   }
+  ]
+ },
+ {
+  "code": "PM-TLG-FMT-002",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-FMT",
+  "name": "Labeller Change Part Set",
+  "description": "Vacuum drums, pads and starwheels for a labeller format.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "PM-TLG-FMT-002-ASM-001",
+    "PM-TLG-FMT-002-ASM-002",
+    "PM-TLG-FMT-002-ASM-003",
+    "PM-TLG-FMT-002-ASM-004",
+    "PM-TLG-FMT-002-ASM-005",
+    "PM-TLG-FMT-002-ASM-006",
+    "PM-TLG-FMT-002-ASM-007",
+    "PM-TLG-FMT-002-ASM-008",
+    "PM-TLG-FMT-002-ASM-009",
+    "PM-TLG-FMT-002-ASM-010",
+    "PM-TLG-FMT-002-ASM-011",
+    "PM-TLG-FMT-002-ASM-012",
+    "PM-TLG-FMT-002-ASM-013",
+    "PM-TLG-FMT-002-ASM-014",
+    "PM-TLG-FMT-002-ASM-015",
+    "PM-TLG-FMT-002-ASM-016",
+    "PM-TLG-FMT-002-ASM-017",
+    "PM-TLG-FMT-002-ASM-018",
+    "PM-TLG-FMT-002-ASM-019",
+    "PM-TLG-FMT-002-ASM-020",
+    "PM-TLG-FMT-002-ASM-021",
+    "PM-TLG-FMT-002-ASM-022",
+    "PM-TLG-FMT-002-ASM-023",
+    "PM-TLG-FMT-002-ASM-024",
+    "PM-TLG-FMT-002-ASM-025",
+    "PM-TLG-FMT-002-ASM-026"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "label",
+    "machine"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 26
+  },
+  "assemblies": [
+   {
+    "code": "PM-TLG-FMT-002-ASM-001",
+    "name": "Label carousel and bottle plates",
+    "technicalFamilyCode": "ROT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "label",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0455"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-002",
+    "name": "Infeed worm and starwheel",
+    "technicalFamilyCode": "ROT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "label",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0456"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-003",
+    "name": "Discharge starwheel and guides",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "label",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0457"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-004",
+    "name": "Label magazine or roll unwind",
+    "technicalFamilyCode": "BELT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "label",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0458"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-005",
+    "name": "Label feed rollers",
+    "technicalFamilyCode": "ROT",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "label",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0459"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-006",
+    "name": "Label transfer drum",
+    "technicalFamilyCode": "ROT",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "label",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0460"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-007",
+    "name": "Label cutting station",
+    "technicalFamilyCode": "BLADE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "label",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0461"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-008",
+    "name": "Glue application and metering unit",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "label",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0462"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-009",
+    "name": "Glue supply and heating tank",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "label",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0463"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-010",
+    "name": "Vacuum manifold and pick-up",
+    "technicalFamilyCode": "VAC",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "label",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0464"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-011",
+    "name": "Bottle orientation and registration sensors",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 11,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "label",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0465"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-012",
+    "name": "Label press and wipe assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 12,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "label",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0466"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-013",
+    "name": "Label web tension control",
+    "technicalFamilyCode": "BELT",
+    "sequence": 13,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "label",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0467"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-014",
+    "name": "Label inspection and reject assembly",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 14,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "label",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0468"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-015",
+    "name": "Servo synchronization",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 15,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "label",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0469"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-016",
+    "name": "Format adjustment system",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 16,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "label",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0470"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-017",
+    "name": "Base frame and levelling feet",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 17,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0071"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-018",
+    "name": "Fixed and movable guarding",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 18,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0072"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-019",
+    "name": "Drive motor",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 19,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0073"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-020",
+    "name": "Power transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 20,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0074"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-021",
+    "name": "Local electrical distribution",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 21,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0075"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-022",
+    "name": "Controller and I/O",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 22,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0076"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-023",
+    "name": "Operator interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 23,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0077"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-024",
+    "name": "Position and presence sensors",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 24,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0078"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-025",
+    "name": "Cable and connector assemblies",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 25,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0079"
+   },
+   {
+    "code": "PM-TLG-FMT-002-ASM-026",
+    "name": "Emergency stop and safety circuit",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 26,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0080"
+   }
+  ]
+ },
+ {
+  "code": "PM-TLG-FMT-003",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-FMT",
+  "name": "Capper / Crowner Change Part Set",
+  "description": "Heads and starwheels for a closure format.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "PM-TLG-FMT-003-ASM-001",
+    "PM-TLG-FMT-003-ASM-002",
+    "PM-TLG-FMT-003-ASM-003"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "handtool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "PM-TLG-FMT-003-ASM-001",
+    "name": "Functional contact surfaces",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "handtool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0559"
+   },
+   {
+    "code": "PM-TLG-FMT-003-ASM-002",
+    "name": "Handle and grip",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "handtool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0560"
+   },
+   {
+    "code": "PM-TLG-FMT-003-ASM-003",
+    "name": "Retaining fasteners or joints",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "handtool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0561"
+   }
+  ]
+ },
+ {
+  "code": "PM-TLG-FMT-004",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-FMT",
+  "name": "Packer Change Part Set",
+  "description": "Grippers and guides for a case packer or palletiser format.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "PM-TLG-FMT-004-ASM-001",
+    "PM-TLG-FMT-004-ASM-002",
+    "PM-TLG-FMT-004-ASM-003"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "handtool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "PM-TLG-FMT-004-ASM-001",
+    "name": "Functional contact surfaces",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "handtool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0559"
+   },
+   {
+    "code": "PM-TLG-FMT-004-ASM-002",
+    "name": "Handle and grip",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "handtool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0560"
+   },
+   {
+    "code": "PM-TLG-FMT-004-ASM-003",
+    "name": "Retaining fasteners or joints",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "handtool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0561"
+   }
+  ]
+ },
+ {
+  "code": "PM-TLG-JIG-001",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-JIG",
+  "name": "Welding Jig / Fixture",
+  "description": "Fixture positioning parts for welding.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "PM-TLG-JIG-001-ASM-001",
+    "PM-TLG-JIG-001-ASM-002",
+    "PM-TLG-JIG-001-ASM-003",
+    "PM-TLG-JIG-001-ASM-004",
+    "PM-TLG-JIG-001-ASM-005",
+    "PM-TLG-JIG-001-ASM-006",
+    "PM-TLG-JIG-001-ASM-007",
+    "PM-TLG-JIG-001-ASM-008",
+    "PM-TLG-JIG-001-ASM-009",
+    "PM-TLG-JIG-001-ASM-010",
+    "PM-TLG-JIG-001-ASM-011",
+    "PM-TLG-JIG-001-ASM-012",
+    "PM-TLG-JIG-001-ASM-013",
+    "PM-TLG-JIG-001-ASM-014",
+    "PM-TLG-JIG-001-ASM-015",
+    "PM-TLG-JIG-001-ASM-016",
+    "PM-TLG-JIG-001-ASM-017",
+    "PM-TLG-JIG-001-ASM-018"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "welding",
+    "machine"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 18
+  },
+  "assemblies": [
+   {
+    "code": "PM-TLG-JIG-001-ASM-001",
+    "name": "Welding power source",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "welding",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0404"
+   },
+   {
+    "code": "PM-TLG-JIG-001-ASM-002",
+    "name": "Electrode or torch assembly",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "welding",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0405"
+   },
+   {
+    "code": "PM-TLG-JIG-001-ASM-003",
+    "name": "Work return and cables",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "welding",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0406"
+   },
+   {
+    "code": "PM-TLG-JIG-001-ASM-004",
+    "name": "Wire feed or electrode holder",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "welding",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0407"
+   },
+   {
+    "code": "PM-TLG-JIG-001-ASM-005",
+    "name": "Shielding gas supply",
+    "technicalFamilyCode": "PNE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "welding",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0408"
+   },
+   {
+    "code": "PM-TLG-JIG-001-ASM-006",
+    "name": "Cooling circuit",
+    "technicalFamilyCode": "COOL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "welding",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0409"
+   },
+   {
+    "code": "PM-TLG-JIG-001-ASM-007",
+    "name": "Fume extraction",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "welding",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0138"
+   },
+   {
+    "code": "PM-TLG-JIG-001-ASM-008",
+    "name": "Welding control and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "welding",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0410"
+   },
+   {
+    "code": "PM-TLG-JIG-001-ASM-009",
+    "name": "Base frame and levelling feet",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0071"
+   },
+   {
+    "code": "PM-TLG-JIG-001-ASM-010",
+    "name": "Fixed and movable guarding",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0072"
+   },
+   {
+    "code": "PM-TLG-JIG-001-ASM-011",
+    "name": "Drive motor",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 11,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0073"
+   },
+   {
+    "code": "PM-TLG-JIG-001-ASM-012",
+    "name": "Power transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 12,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0074"
+   },
+   {
+    "code": "PM-TLG-JIG-001-ASM-013",
+    "name": "Local electrical distribution",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 13,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0075"
+   },
+   {
+    "code": "PM-TLG-JIG-001-ASM-014",
+    "name": "Controller and I/O",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 14,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0076"
+   },
+   {
+    "code": "PM-TLG-JIG-001-ASM-015",
+    "name": "Operator interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 15,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0077"
+   },
+   {
+    "code": "PM-TLG-JIG-001-ASM-016",
+    "name": "Position and presence sensors",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 16,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0078"
+   },
+   {
+    "code": "PM-TLG-JIG-001-ASM-017",
+    "name": "Cable and connector assemblies",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 17,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0079"
+   },
+   {
+    "code": "PM-TLG-JIG-001-ASM-018",
+    "name": "Emergency stop and safety circuit",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 18,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0080"
+   }
+  ]
+ },
+ {
+  "code": "PM-TLG-JIG-002",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-JIG",
+  "name": "Assembly Fixture",
+  "description": "Fixture holding parts during assembly.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "PM-TLG-JIG-002-ASM-001",
+    "PM-TLG-JIG-002-ASM-002",
+    "PM-TLG-JIG-002-ASM-003"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "handtool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "PM-TLG-JIG-002-ASM-001",
+    "name": "Functional contact surfaces",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "handtool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0559"
+   },
+   {
+    "code": "PM-TLG-JIG-002-ASM-002",
+    "name": "Handle and grip",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "handtool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0560"
+   },
+   {
+    "code": "PM-TLG-JIG-002-ASM-003",
+    "name": "Retaining fasteners or joints",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "handtool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0561"
+   }
+  ]
+ },
+ {
+  "code": "PM-TLG-JIG-003",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-JIG",
+  "name": "Inspection Gauge / Go-No Go Set",
+  "description": "Set of go/no-go and limit gauges checking critical part dimensions.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-CALIBRATION",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 68,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "PM-TLG-JIG-003-ASM-001",
+    "PM-TLG-JIG-003-ASM-002",
+    "PM-TLG-JIG-003-ASM-003"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "handtool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "PM-TLG-JIG-003-ASM-001",
+    "name": "Functional contact surfaces",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "handtool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0559"
+   },
+   {
+    "code": "PM-TLG-JIG-003-ASM-002",
+    "name": "Handle and grip",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "handtool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0560"
+   },
+   {
+    "code": "PM-TLG-JIG-003-ASM-003",
+    "name": "Retaining fasteners or joints",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "handtool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0561"
+   }
+  ]
+ },
+ {
+  "code": "PM-TLG-JIG-004",
+  "groupCode": "PM",
+  "categoryCode": "PM-TLG",
+  "subcategoryCode": "PM-TLG-JIG",
+  "name": "End-of-Arm Tooling (Gripper)",
+  "description": "Gripper, suction head or tool mounted on a robot wrist for a specific product.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-TOOLING",
+   "PRF-T-PRODUCTION-TOOLING"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-004",
+   "ATT-TLG-005",
+   "ATT-TLG-006",
+   "ATT-TLG-007",
+   "ATT-TLG-008",
+   "ATT-TLG-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-TLG-001",
+   "ATT-TLG-002",
+   "ATT-TLG-003",
+   "ATT-TLG-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703060",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003060",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803060",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-TLG-001",
+    "ATT-TLG-002",
+    "ATT-TLG-003",
+    "ATT-TLG-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRODUCTION_TOOLING",
+   "label": "Mould / die / change part",
+   "guidance": "Use the tool number stamped on the mould or die as serial. Record which machine it fits and who owns it (customer-owned tools are not your asset).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "Independent specialist"
+    ],
+    "note": "Refurbished by the toolmaker (OEM of the tool) or a specialist tool room."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Tool type",
+    "Compatible machine",
+    "Number of cavities / impressions",
+    "Tool ownership",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0562",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0562"
+  },
+  "assemblies": []
+ }
+]

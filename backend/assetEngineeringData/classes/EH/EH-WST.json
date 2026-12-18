@@ -1,0 +1,3329 @@
+[
+ {
+  "code": "EH-WST-CMP-001",
+  "groupCode": "EH",
+  "categoryCode": "EH-WST",
+  "subcategoryCode": "EH-WST-CMP",
+  "name": "Waste Compactor",
+  "description": "Static or portable compactor compressing general waste into a container.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-WASTE",
+   "PRF-T-WASTE-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-008",
+   "ATT-ENV-009",
+   "ATT-ENV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 53,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704220",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004220"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804220"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WASTE_EQUIPMENT",
+   "label": "Waste compactor / baler / processor",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Waste streams",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-WST-CMP-001-ASM-001",
+    "EH-WST-CMP-001-ASM-002",
+    "EH-WST-CMP-001-ASM-003",
+    "EH-WST-CMP-001-ASM-004",
+    "EH-WST-CMP-001-ASM-005",
+    "EH-WST-CMP-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-WST-CMP-001-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "EH-WST-CMP-001-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "EH-WST-CMP-001-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "EH-WST-CMP-001-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "EH-WST-CMP-001-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "EH-WST-CMP-001-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "EH-WST-CMP-002",
+  "groupCode": "EH",
+  "categoryCode": "EH-WST",
+  "subcategoryCode": "EH-WST-CMP",
+  "name": "Baler",
+  "description": "Vertical or horizontal baler for cardboard and plastic.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-WASTE",
+   "PRF-T-WASTE-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-008",
+   "ATT-ENV-009",
+   "ATT-ENV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 53,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704220",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004220"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804220"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WASTE_EQUIPMENT",
+   "label": "Waste compactor / baler / processor",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Waste streams",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-WST-CMP-002-ASM-001",
+    "EH-WST-CMP-002-ASM-002",
+    "EH-WST-CMP-002-ASM-003",
+    "EH-WST-CMP-002-ASM-004",
+    "EH-WST-CMP-002-ASM-005",
+    "EH-WST-CMP-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-WST-CMP-002-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "EH-WST-CMP-002-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "EH-WST-CMP-002-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "EH-WST-CMP-002-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "EH-WST-CMP-002-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "EH-WST-CMP-002-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "EH-WST-CMP-003",
+  "groupCode": "EH",
+  "categoryCode": "EH-WST",
+  "subcategoryCode": "EH-WST-CMP",
+  "name": "Can / PET Crusher",
+  "description": "Machine crushing cans or PET bottles for recycling.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-WASTE",
+   "PRF-T-WASTE-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-008",
+   "ATT-ENV-009",
+   "ATT-ENV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 53,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704220",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004220"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804220"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WASTE_EQUIPMENT",
+   "label": "Waste compactor / baler / processor",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Waste streams",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-WST-CMP-003-ASM-001",
+    "EH-WST-CMP-003-ASM-002",
+    "EH-WST-CMP-003-ASM-003",
+    "EH-WST-CMP-003-ASM-004",
+    "EH-WST-CMP-003-ASM-005",
+    "EH-WST-CMP-003-ASM-006",
+    "EH-WST-CMP-003-ASM-007",
+    "EH-WST-CMP-003-ASM-008",
+    "EH-WST-CMP-003-ASM-009"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "mill"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 9
+  },
+  "assemblies": [
+   {
+    "code": "EH-WST-CMP-003-ASM-001",
+    "name": "Feed hopper and metering gate",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0110"
+   },
+   {
+    "code": "EH-WST-CMP-003-ASM-002",
+    "name": "Grinding rolls or rotor",
+    "technicalFamilyCode": "ROT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0111"
+   },
+   {
+    "code": "EH-WST-CMP-003-ASM-003",
+    "name": "Grinding media or cutting elements",
+    "technicalFamilyCode": "BLADE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0112"
+   },
+   {
+    "code": "EH-WST-CMP-003-ASM-004",
+    "name": "Screens and classification elements",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0113"
+   },
+   {
+    "code": "EH-WST-CMP-003-ASM-005",
+    "name": "Main shaft and bearings",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0114"
+   },
+   {
+    "code": "EH-WST-CMP-003-ASM-006",
+    "name": "Drive transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0115"
+   },
+   {
+    "code": "EH-WST-CMP-003-ASM-007",
+    "name": "Product discharge",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0116"
+   },
+   {
+    "code": "EH-WST-CMP-003-ASM-008",
+    "name": "Dust extraction and containment",
+    "technicalFamilyCode": "DUST",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0117"
+   },
+   {
+    "code": "EH-WST-CMP-003-ASM-009",
+    "name": "Lubrication circuit",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0118"
+   }
+  ]
+ },
+ {
+  "code": "EH-WST-CMP-004",
+  "groupCode": "EH",
+  "categoryCode": "EH-WST",
+  "subcategoryCode": "EH-WST-CMP",
+  "name": "Glass Crusher",
+  "description": "Machine crushing broken glass into cullet for recycling.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-WASTE",
+   "PRF-T-WASTE-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-008",
+   "ATT-ENV-009",
+   "ATT-ENV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 53,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704220",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004220"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804220"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WASTE_EQUIPMENT",
+   "label": "Waste compactor / baler / processor",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Waste streams",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-WST-CMP-004-ASM-001",
+    "EH-WST-CMP-004-ASM-002",
+    "EH-WST-CMP-004-ASM-003",
+    "EH-WST-CMP-004-ASM-004",
+    "EH-WST-CMP-004-ASM-005",
+    "EH-WST-CMP-004-ASM-006",
+    "EH-WST-CMP-004-ASM-007",
+    "EH-WST-CMP-004-ASM-008",
+    "EH-WST-CMP-004-ASM-009"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "mill"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 9
+  },
+  "assemblies": [
+   {
+    "code": "EH-WST-CMP-004-ASM-001",
+    "name": "Feed hopper and metering gate",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0110"
+   },
+   {
+    "code": "EH-WST-CMP-004-ASM-002",
+    "name": "Grinding rolls or rotor",
+    "technicalFamilyCode": "ROT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0111"
+   },
+   {
+    "code": "EH-WST-CMP-004-ASM-003",
+    "name": "Grinding media or cutting elements",
+    "technicalFamilyCode": "BLADE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0112"
+   },
+   {
+    "code": "EH-WST-CMP-004-ASM-004",
+    "name": "Screens and classification elements",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0113"
+   },
+   {
+    "code": "EH-WST-CMP-004-ASM-005",
+    "name": "Main shaft and bearings",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0114"
+   },
+   {
+    "code": "EH-WST-CMP-004-ASM-006",
+    "name": "Drive transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0115"
+   },
+   {
+    "code": "EH-WST-CMP-004-ASM-007",
+    "name": "Product discharge",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0116"
+   },
+   {
+    "code": "EH-WST-CMP-004-ASM-008",
+    "name": "Dust extraction and containment",
+    "technicalFamilyCode": "DUST",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0117"
+   },
+   {
+    "code": "EH-WST-CMP-004-ASM-009",
+    "name": "Lubrication circuit",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mill",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0118"
+   }
+  ]
+ },
+ {
+  "code": "EH-WST-PRC-001",
+  "groupCode": "EH",
+  "categoryCode": "EH-WST",
+  "subcategoryCode": "EH-WST-PRC",
+  "name": "Shredder (Waste)",
+  "description": "Shredder reducing waste or documents.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-WASTE",
+   "PRF-T-WASTE-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-008",
+   "ATT-ENV-009",
+   "ATT-ENV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 53,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704220",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004220"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804220"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WASTE_EQUIPMENT",
+   "label": "Waste compactor / baler / processor",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Waste streams",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-WST-PRC-001-ASM-001",
+    "EH-WST-PRC-001-ASM-002",
+    "EH-WST-PRC-001-ASM-003",
+    "EH-WST-PRC-001-ASM-004",
+    "EH-WST-PRC-001-ASM-005",
+    "EH-WST-PRC-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-WST-PRC-001-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "EH-WST-PRC-001-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "EH-WST-PRC-001-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "EH-WST-PRC-001-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "EH-WST-PRC-001-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "EH-WST-PRC-001-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "EH-WST-PRC-002",
+  "groupCode": "EH",
+  "categoryCode": "EH-WST",
+  "subcategoryCode": "EH-WST-PRC",
+  "name": "Incinerator",
+  "description": "Furnace burning waste at high temperature, often with emission control.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-WASTE",
+   "PRF-EMISSION",
+   "PRF-T-WASTE-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-010",
+   "ATT-ENV-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-ENV-010",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-008",
+   "ATT-ENV-009",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-012",
+   "ATT-ENV-004",
+   "ATT-ENV-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-ENV-010",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-ENV-005"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 59,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704220",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004220"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804220"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-007",
+    "ATT-ENV-010",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-ENV-005"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WASTE_EQUIPMENT",
+   "label": "Waste compactor / baler / processor",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Waste streams",
+    "Burn rate",
+    "Asset name",
+    "Lifecycle status",
+    "Emission control type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-WST-PRC-002-ASM-001",
+    "EH-WST-PRC-002-ASM-002",
+    "EH-WST-PRC-002-ASM-003",
+    "EH-WST-PRC-002-ASM-004",
+    "EH-WST-PRC-002-ASM-005",
+    "EH-WST-PRC-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-WST-PRC-002-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "EH-WST-PRC-002-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "EH-WST-PRC-002-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "EH-WST-PRC-002-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "EH-WST-PRC-002-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "EH-WST-PRC-002-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "EH-WST-PRC-003",
+  "groupCode": "EH",
+  "categoryCode": "EH-WST",
+  "subcategoryCode": "EH-WST-PRC",
+  "name": "Composter / Organic Waste Digester",
+  "description": "Unit composting food and organic waste.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-WASTE",
+   "PRF-T-WASTE-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-008",
+   "ATT-ENV-009",
+   "ATT-ENV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 53,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704220",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004220"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804220"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WASTE_EQUIPMENT",
+   "label": "Waste compactor / baler / processor",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Waste streams",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-WST-PRC-003-ASM-001",
+    "EH-WST-PRC-003-ASM-002",
+    "EH-WST-PRC-003-ASM-003",
+    "EH-WST-PRC-003-ASM-004",
+    "EH-WST-PRC-003-ASM-005",
+    "EH-WST-PRC-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-WST-PRC-003-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "EH-WST-PRC-003-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "EH-WST-PRC-003-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "EH-WST-PRC-003-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "EH-WST-PRC-003-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "EH-WST-PRC-003-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "EH-WST-PRC-004",
+  "groupCode": "EH",
+  "categoryCode": "EH-WST",
+  "subcategoryCode": "EH-WST-PRC",
+  "name": "Biodigester (Waste)",
+  "description": "Digester producing biogas from waste.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-WASTE",
+   "PRF-T-WASTE-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-011",
+   "ATT-ENV-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-ENV-011",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-008",
+   "ATT-ENV-009",
+   "ATT-ENV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-ENV-011",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704220",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004220"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804220"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-007",
+    "ATT-ENV-011",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WASTE_EQUIPMENT",
+   "label": "Waste compactor / baler / processor",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Waste streams",
+    "Biogas yield",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-WST-PRC-004-ASM-001",
+    "EH-WST-PRC-004-ASM-002",
+    "EH-WST-PRC-004-ASM-003",
+    "EH-WST-PRC-004-ASM-004",
+    "EH-WST-PRC-004-ASM-005",
+    "EH-WST-PRC-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-WST-PRC-004-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "EH-WST-PRC-004-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "EH-WST-PRC-004-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "EH-WST-PRC-004-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "EH-WST-PRC-004-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "EH-WST-PRC-004-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "EH-WST-PRC-005",
+  "groupCode": "EH",
+  "categoryCode": "EH-WST",
+  "subcategoryCode": "EH-WST-PRC",
+  "name": "Material Recovery / Sorting Line",
+  "description": "Conveyor line where recyclables are separated by hand or machine.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-WASTE",
+   "PRF-CONVEYOR",
+   "PRF-T-WASTE-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-008",
+   "ATT-ENV-009",
+   "ATT-ENV-010",
+   "ATT-HND-020",
+   "ATT-HND-021",
+   "ATT-HND-022",
+   "ATT-HND-023",
+   "ATT-HND-024",
+   "ATT-HND-025",
+   "ATT-HND-026",
+   "ATT-ELC-004"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-HND-020"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 61,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704220",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004220"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804220"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-HND-020"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WASTE_EQUIPMENT",
+   "label": "Waste compactor / baler / processor",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Waste streams",
+    "Asset name",
+    "Lifecycle status",
+    "Conveyor type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-WST-PRC-005-ASM-001",
+    "EH-WST-PRC-005-ASM-002",
+    "EH-WST-PRC-005-ASM-003",
+    "EH-WST-PRC-005-ASM-004",
+    "EH-WST-PRC-005-ASM-005",
+    "EH-WST-PRC-005-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-WST-PRC-005-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "EH-WST-PRC-005-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "EH-WST-PRC-005-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "EH-WST-PRC-005-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "EH-WST-PRC-005-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "EH-WST-PRC-005-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "EH-WST-CNT-001",
+  "groupCode": "EH",
+  "categoryCode": "EH-WST",
+  "subcategoryCode": "EH-WST-CNT",
+  "name": "Skip / Roll-off Container",
+  "description": "Steel skip or roll-off container collected by a waste truck.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-WASTE",
+   "PRF-POOLED",
+   "PRF-T-WASTE-CONTAINER"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-007",
+   "ATT-ENV-009"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-ENV-007",
+   "ATT-ENV-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-008",
+   "ATT-ENV-010",
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-ENV-007",
+   "ATT-ENV-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-IDN-027"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704220",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004220"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804220"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-ENV-007",
+    "ATT-ENV-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-IDN-027"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WASTE_CONTAINER",
+   "label": "Waste container",
+   "guidance": "Volume is stencilled on the container; colour-code by waste stream.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Waste streams",
+    "Container / chamber volume",
+    "Asset name",
+    "Lifecycle status",
+    "Quantity"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-WST-CNT-001-ASM-001",
+    "EH-WST-CNT-001-ASM-002",
+    "EH-WST-CNT-001-ASM-003",
+    "EH-WST-CNT-001-ASM-004",
+    "EH-WST-CNT-001-ASM-005",
+    "EH-WST-CNT-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-WST-CNT-001-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "EH-WST-CNT-001-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "EH-WST-CNT-001-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "EH-WST-CNT-001-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "EH-WST-CNT-001-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "EH-WST-CNT-001-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "EH-WST-CNT-002",
+  "groupCode": "EH",
+  "categoryCode": "EH-WST",
+  "subcategoryCode": "EH-WST-CNT",
+  "name": "Hazardous Waste Store",
+  "description": "Bunded, ventilated store keeping hazardous waste safe until disposal.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-WASTE",
+   "PRF-T-WASTE-CONTAINER"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-007",
+   "ATT-ENV-009"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-ENV-007",
+   "ATT-ENV-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-008",
+   "ATT-ENV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-ENV-007",
+   "ATT-ENV-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 53,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704220",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004220"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804220"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-ENV-007",
+    "ATT-ENV-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WASTE_CONTAINER",
+   "label": "Waste container",
+   "guidance": "Volume is stencilled on the container; colour-code by waste stream.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Waste streams",
+    "Container / chamber volume",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-WST-CNT-002-ASM-001",
+    "EH-WST-CNT-002-ASM-002",
+    "EH-WST-CNT-002-ASM-003",
+    "EH-WST-CNT-002-ASM-004",
+    "EH-WST-CNT-002-ASM-005",
+    "EH-WST-CNT-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-WST-CNT-002-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "EH-WST-CNT-002-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "EH-WST-CNT-002-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "EH-WST-CNT-002-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "EH-WST-CNT-002-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "EH-WST-CNT-002-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "EH-WST-CNT-003",
+  "groupCode": "EH",
+  "categoryCode": "EH-WST",
+  "subcategoryCode": "EH-WST-CNT",
+  "name": "Waste Bin Set",
+  "description": "Wheelie and segregation bins recorded as a set.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-WASTE",
+   "PRF-POOLED",
+   "PRF-T-WASTE-CONTAINER"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-007",
+   "ATT-ENV-009"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-ENV-007",
+   "ATT-ENV-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-008",
+   "ATT-ENV-010",
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-ENV-007",
+   "ATT-ENV-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-IDN-027"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704220",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004220"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804220"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-ENV-007",
+    "ATT-ENV-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-IDN-027"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WASTE_CONTAINER",
+   "label": "Waste container",
+   "guidance": "Volume is stencilled on the container; colour-code by waste stream.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Waste streams",
+    "Container / chamber volume",
+    "Asset name",
+    "Lifecycle status",
+    "Quantity"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-WST-CNT-003-ASM-001",
+    "EH-WST-CNT-003-ASM-002",
+    "EH-WST-CNT-003-ASM-003",
+    "EH-WST-CNT-003-ASM-004",
+    "EH-WST-CNT-003-ASM-005",
+    "EH-WST-CNT-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-WST-CNT-003-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "EH-WST-CNT-003-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "EH-WST-CNT-003-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "EH-WST-CNT-003-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "EH-WST-CNT-003-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "EH-WST-CNT-003-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ }
+]

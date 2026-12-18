@@ -49,14 +49,13 @@ test('saved schedule pages stream before bounded missing catalogue initializatio
  assert.match(ui,/onBack=\{\(\)=>\{setAssetSelected\(null\);\}\}/);
 });
 test('task safety display uses exact classes and distinguishes a closed path from incomplete evidence',()=>{
- const ui=read('src/org/SiteActivityEditor.tsx'),pm=read('src/org/MntPreventiveMaintenance.tsx'),db=read('backend/assetCatalogueV3.ts');
+ const ui=read('src/org/SiteActivityEditor.tsx'),pm=read('src/org/MntPreventiveMaintenance.tsx'),db=read('backend/libraryCandidateCatalogue.ts');
  assert.match(ui,/ACTIVITY_CLASSES\.find/);
  assert.match(ui,/N\/A — path closed/);
  assert.match(ui,/Not established/);
  assert.match(ui,/Catalogue routing only/);
  assert.match(pm,/TaskDecisionReport task=\{t\}/);
  assert.doesNotMatch(pm,/Reload proposed answers for review/);
- assert.match(db,/tasksWithCatalogueDisposition/);
- assert.match(db,/tasksWithIncompleteSafPath/);
- assert.match(db,/questionStates:/);
+ assert.match(db,/alignActivityReferences\(/);
+ assert.match(db,/withSafetyReferences\(/);
 });

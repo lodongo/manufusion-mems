@@ -1,0 +1,1542 @@
+[
+ {
+  "code": "IA-LIC-GOV-001",
+  "groupCode": "IA",
+  "categoryCode": "IA-LIC",
+  "subcategoryCode": "IA-LIC-GOV",
+  "name": "Manufacturing / Operating Licence",
+  "description": "Licence or permit to manufacture, brew, distil or operate a facility.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-LICENCE-RIGHT"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-006",
+   "ATT-INT-008",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 1,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102030"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-002",
+    "ATT-INT-009",
+    "ATT-INT-005",
+    "ATT-INT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LICENCE_RIGHT",
+   "label": "Licence / permit / commercial right",
+   "guidance": "From the licence or agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Registration / grant number",
+    "Licensor / counterparty",
+    "Expiry date",
+    "Renewable",
+    "Asset name",
+    "Lifecycle status",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-LIC-GOV-002",
+  "groupCode": "IA",
+  "categoryCode": "IA-LIC",
+  "subcategoryCode": "IA-LIC-GOV",
+  "name": "Spectrum / Broadcasting Licence",
+  "description": "Licence to use radio spectrum or broadcast.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-LICENCE-RIGHT"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-006",
+   "ATT-INT-008",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 1,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102060"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-002",
+    "ATT-INT-009",
+    "ATT-INT-005",
+    "ATT-INT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LICENCE_RIGHT",
+   "label": "Licence / permit / commercial right",
+   "guidance": "From the licence or agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Registration / grant number",
+    "Licensor / counterparty",
+    "Expiry date",
+    "Renewable",
+    "Asset name",
+    "Lifecycle status",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-LIC-GOV-003",
+  "groupCode": "IA",
+  "categoryCode": "IA-LIC",
+  "subcategoryCode": "IA-LIC-GOV",
+  "name": "Import / Export Quota Right",
+  "description": "Tradable quota allowing imports or exports.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-LICENCE-RIGHT"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-006",
+   "ATT-INT-008",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 1,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102030"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-002",
+    "ATT-INT-009",
+    "ATT-INT-005",
+    "ATT-INT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LICENCE_RIGHT",
+   "label": "Licence / permit / commercial right",
+   "guidance": "From the licence or agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Registration / grant number",
+    "Licensor / counterparty",
+    "Expiry date",
+    "Renewable",
+    "Asset name",
+    "Lifecycle status",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-LIC-GOV-004",
+  "groupCode": "IA",
+  "categoryCode": "IA-LIC",
+  "subcategoryCode": "IA-LIC-GOV",
+  "name": "Emission Allowance / Carbon Credit",
+  "description": "Emission allowance or verified carbon credit held.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-LICENCE-RIGHT"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-006",
+   "ATT-INT-008",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 1,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102090"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-002",
+    "ATT-INT-009",
+    "ATT-INT-005",
+    "ATT-INT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LICENCE_RIGHT",
+   "label": "Licence / permit / commercial right",
+   "guidance": "From the licence or agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Registration / grant number",
+    "Licensor / counterparty",
+    "Expiry date",
+    "Renewable",
+    "Asset name",
+    "Lifecycle status",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-LIC-GOV-005",
+  "groupCode": "IA",
+  "categoryCode": "IA-LIC",
+  "subcategoryCode": "IA-LIC-GOV",
+  "name": "Water Use Right",
+  "description": "Permit granting the right to abstract or use water.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-LICENCE-RIGHT"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-006",
+   "ATT-INT-008",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 1,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102080"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-002",
+    "ATT-INT-009",
+    "ATT-INT-005",
+    "ATT-INT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LICENCE_RIGHT",
+   "label": "Licence / permit / commercial right",
+   "guidance": "From the licence or agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Registration / grant number",
+    "Licensor / counterparty",
+    "Expiry date",
+    "Renewable",
+    "Asset name",
+    "Lifecycle status",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-LIC-GOV-006",
+  "groupCode": "IA",
+  "categoryCode": "IA-LIC",
+  "subcategoryCode": "IA-LIC-GOV",
+  "name": "Land Use Right (Intangible)",
+  "description": "Right to use land recognised as intangible.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-LICENCE-RIGHT"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-006",
+   "ATT-INT-008",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 1,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102080"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-002",
+    "ATT-INT-009",
+    "ATT-INT-005",
+    "ATT-INT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LICENCE_RIGHT",
+   "label": "Licence / permit / commercial right",
+   "guidance": "From the licence or agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Registration / grant number",
+    "Licensor / counterparty",
+    "Expiry date",
+    "Renewable",
+    "Asset name",
+    "Lifecycle status",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-LIC-COM-001",
+  "groupCode": "IA",
+  "categoryCode": "IA-LIC",
+  "subcategoryCode": "IA-LIC-COM",
+  "name": "Franchise Right",
+  "description": "Right to operate under a franchisor's brand and system.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-LICENCE-RIGHT"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-006",
+   "ATT-INT-008",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 1,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102040"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-002",
+    "ATT-INT-009",
+    "ATT-INT-005",
+    "ATT-INT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LICENCE_RIGHT",
+   "label": "Licence / permit / commercial right",
+   "guidance": "From the licence or agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Registration / grant number",
+    "Licensor / counterparty",
+    "Expiry date",
+    "Renewable",
+    "Asset name",
+    "Lifecycle status",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-LIC-COM-002",
+  "groupCode": "IA",
+  "categoryCode": "IA-LIC",
+  "subcategoryCode": "IA-LIC-COM",
+  "name": "Bottling / Distribution Agreement",
+  "description": "Exclusive bottling or distribution right.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-LICENCE-RIGHT"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-006",
+   "ATT-INT-008",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 1,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102030"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-002",
+    "ATT-INT-009",
+    "ATT-INT-005",
+    "ATT-INT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LICENCE_RIGHT",
+   "label": "Licence / permit / commercial right",
+   "guidance": "From the licence or agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Registration / grant number",
+    "Licensor / counterparty",
+    "Expiry date",
+    "Renewable",
+    "Asset name",
+    "Lifecycle status",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-LIC-COM-003",
+  "groupCode": "IA",
+  "categoryCode": "IA-LIC",
+  "subcategoryCode": "IA-LIC-COM",
+  "name": "Licence to Use Third-Party Brand",
+  "description": "Licence to make and sell another party's brand.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-LICENCE-RIGHT"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-006",
+   "ATT-INT-008",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 1,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102030"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-002",
+    "ATT-INT-009",
+    "ATT-INT-005",
+    "ATT-INT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LICENCE_RIGHT",
+   "label": "Licence / permit / commercial right",
+   "guidance": "From the licence or agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Registration / grant number",
+    "Licensor / counterparty",
+    "Expiry date",
+    "Renewable",
+    "Asset name",
+    "Lifecycle status",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-LIC-COM-004",
+  "groupCode": "IA",
+  "categoryCode": "IA-LIC",
+  "subcategoryCode": "IA-LIC-COM",
+  "name": "Concession Right",
+  "description": "Right to operate public infrastructure.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-LICENCE-RIGHT"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-006",
+   "ATT-INT-008",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-009",
+   "ATT-INT-005",
+   "ATT-INT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 1,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102030"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-002",
+    "ATT-INT-009",
+    "ATT-INT-005",
+    "ATT-INT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LICENCE_RIGHT",
+   "label": "Licence / permit / commercial right",
+   "guidance": "From the licence or agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Registration / grant number",
+    "Licensor / counterparty",
+    "Expiry date",
+    "Renewable",
+    "Asset name",
+    "Lifecycle status",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ }
+]

@@ -1,0 +1,5063 @@
+[
+ {
+  "code": "TW-WSE-GEN-001",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-GEN",
+  "name": "Workshop Hydraulic Press",
+  "description": "Bench or floor hydraulic press for pressing bearings, bushes and straightening parts.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-021"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-021",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-021",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-021",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Press / clamping force",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-GEN-001-ASM-001",
+    "TW-WSE-GEN-001-ASM-002",
+    "TW-WSE-GEN-001-ASM-003",
+    "TW-WSE-GEN-001-ASM-004",
+    "TW-WSE-GEN-001-ASM-005",
+    "TW-WSE-GEN-001-ASM-006",
+    "TW-WSE-GEN-001-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "press"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "engineeringAssetCode": "AEL-AST-0093",
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-GEN-001-ASM-001",
+    "name": "Machine frame and load bed",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "press",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0308"
+   },
+   {
+    "code": "TW-WSE-GEN-001-ASM-002",
+    "name": "Press ram and guideways",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "press",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0309"
+   },
+   {
+    "code": "TW-WSE-GEN-001-ASM-003",
+    "name": "Hydraulic or mechanical drive",
+    "technicalFamilyCode": "HYD",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "press",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0310"
+   },
+   {
+    "code": "TW-WSE-GEN-001-ASM-004",
+    "name": "Tool and die holder",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "press",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0311"
+   },
+   {
+    "code": "TW-WSE-GEN-001-ASM-005",
+    "name": "Pressure or force measurement",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "press",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0312"
+   },
+   {
+    "code": "TW-WSE-GEN-001-ASM-006",
+    "name": "Safety guards and control system",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "press",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0313"
+   },
+   {
+    "code": "TW-WSE-GEN-001-ASM-007",
+    "name": "Lubrication distribution",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "press",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0203"
+   }
+  ]
+ },
+ {
+  "code": "TW-WSE-GEN-002",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-GEN",
+  "name": "Workbench & Vice Set",
+  "description": "Heavy-duty workbenches with vices, recorded as a set.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-POOLED",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-IDN-027"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 69,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-IDN-027"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status",
+    "Quantity"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-GEN-002-ASM-001",
+    "TW-WSE-GEN-002-ASM-002",
+    "TW-WSE-GEN-002-ASM-003"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "clamp"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-GEN-002-ASM-001",
+    "name": "Jaws or contact faces",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "clamp",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0761"
+   },
+   {
+    "code": "TW-WSE-GEN-002-ASM-002",
+    "name": "Lead screw or clamping actuator",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "clamp",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0762"
+   },
+   {
+    "code": "TW-WSE-GEN-002-ASM-003",
+    "name": "Frame and mounting",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "clamp",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0763"
+   }
+  ]
+ },
+ {
+  "code": "TW-WSE-GEN-003",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-GEN",
+  "name": "Parts Washer",
+  "description": "Cabinet or sink washer cleaning parts with solvent or aqueous solution.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-GEN-003-ASM-001",
+    "TW-WSE-GEN-003-ASM-002",
+    "TW-WSE-GEN-003-ASM-003",
+    "TW-WSE-GEN-003-ASM-004",
+    "TW-WSE-GEN-003-ASM-005",
+    "TW-WSE-GEN-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-GEN-003-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "TW-WSE-GEN-003-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "TW-WSE-GEN-003-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "TW-WSE-GEN-003-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "TW-WSE-GEN-003-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "TW-WSE-GEN-003-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "TW-WSE-GEN-004",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-GEN",
+  "name": "Lubrication Equipment",
+  "description": "Grease pumps, oil dispensers and lubrication trolleys.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-GEN-004-ASM-001",
+    "TW-WSE-GEN-004-ASM-002",
+    "TW-WSE-GEN-004-ASM-003",
+    "TW-WSE-GEN-004-ASM-004",
+    "TW-WSE-GEN-004-ASM-005",
+    "TW-WSE-GEN-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-GEN-004-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "TW-WSE-GEN-004-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "TW-WSE-GEN-004-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "TW-WSE-GEN-004-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "TW-WSE-GEN-004-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "TW-WSE-GEN-004-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "TW-WSE-GEN-005",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-GEN",
+  "name": "Hydraulic Jack / Axle Stand Set",
+  "description": "Hydraulic jacks, axle stands and trolley jacks recorded as a set.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-HND-001"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-HND-001",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-HND-001",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-HND-001",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Safe working load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-GEN-005-ASM-001",
+    "TW-WSE-GEN-005-ASM-002",
+    "TW-WSE-GEN-005-ASM-003",
+    "TW-WSE-GEN-005-ASM-004",
+    "TW-WSE-GEN-005-ASM-005",
+    "TW-WSE-GEN-005-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-GEN-005-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "TW-WSE-GEN-005-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "TW-WSE-GEN-005-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "TW-WSE-GEN-005-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "TW-WSE-GEN-005-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "TW-WSE-GEN-005-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "TW-WSE-GEN-006",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-GEN",
+  "name": "Oxy-acetylene Cutting Set",
+  "description": "Oxy-acetylene regulators, hoses and torches for cutting, heating and brazing.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-GEN-006-ASM-001",
+    "TW-WSE-GEN-006-ASM-002",
+    "TW-WSE-GEN-006-ASM-003",
+    "TW-WSE-GEN-006-ASM-004",
+    "TW-WSE-GEN-006-ASM-005",
+    "TW-WSE-GEN-006-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-GEN-006-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "TW-WSE-GEN-006-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "TW-WSE-GEN-006-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "TW-WSE-GEN-006-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "TW-WSE-GEN-006-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "TW-WSE-GEN-006-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "TW-WSE-AUT-001",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-AUT",
+  "name": "Vehicle Lift / Hoist",
+  "description": "Two-post, four-post or scissor lift.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-LIFTING",
+   "PRF-STATUTORY",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-HND-001",
+   "ATT-HND-002",
+   "ATT-HND-007",
+   "ATT-HND-009",
+   "ATT-HND-006",
+   "ATT-HND-012",
+   "ATT-HND-028",
+   "ATT-MNT-008",
+   "ATT-MNT-009",
+   "ATT-MNT-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-HND-001",
+   "ATT-MNT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 76,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705080",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-HND-001",
+    "ATT-MNT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status",
+    "Safe working load",
+    "Statutory inspection required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-AUT-001-ASM-001",
+    "TW-WSE-AUT-001-ASM-002",
+    "TW-WSE-AUT-001-ASM-003",
+    "TW-WSE-AUT-001-ASM-004",
+    "TW-WSE-AUT-001-ASM-005",
+    "TW-WSE-AUT-001-ASM-006",
+    "TW-WSE-AUT-001-ASM-007",
+    "TW-WSE-AUT-001-ASM-008",
+    "TW-WSE-AUT-001-ASM-009"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "lifting"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 9
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-AUT-001-ASM-001",
+    "name": "Support structure and rails",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0687"
+   },
+   {
+    "code": "TW-WSE-AUT-001-ASM-002",
+    "name": "Hoist drum, rope or chain",
+    "technicalFamilyCode": "LIFT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0688"
+   },
+   {
+    "code": "TW-WSE-AUT-001-ASM-003",
+    "name": "Hook block and load attachment",
+    "technicalFamilyCode": "LIFT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0689"
+   },
+   {
+    "code": "TW-WSE-AUT-001-ASM-004",
+    "name": "Lifting drive and brake",
+    "technicalFamilyCode": "LIFT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0690"
+   },
+   {
+    "code": "TW-WSE-AUT-001-ASM-005",
+    "name": "Travel wheels and drive",
+    "technicalFamilyCode": "ROT",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0691"
+   },
+   {
+    "code": "TW-WSE-AUT-001-ASM-006",
+    "name": "Limit switches and overload protection",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0692"
+   },
+   {
+    "code": "TW-WSE-AUT-001-ASM-007",
+    "name": "Power supply and pendant",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0693"
+   },
+   {
+    "code": "TW-WSE-AUT-001-ASM-008",
+    "name": "Wire rope or chain guides",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0694"
+   },
+   {
+    "code": "TW-WSE-AUT-001-ASM-009",
+    "name": "Lubrication and bearings",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "lifting",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0695"
+   }
+  ]
+ },
+ {
+  "code": "TW-WSE-AUT-002",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-AUT",
+  "name": "Tyre Changer",
+  "description": "Machine removing and fitting tyres on wheel rims.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705080",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-AUT-002-ASM-001",
+    "TW-WSE-AUT-002-ASM-002",
+    "TW-WSE-AUT-002-ASM-003",
+    "TW-WSE-AUT-002-ASM-004",
+    "TW-WSE-AUT-002-ASM-005",
+    "TW-WSE-AUT-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-AUT-002-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "TW-WSE-AUT-002-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "TW-WSE-AUT-002-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "TW-WSE-AUT-002-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "TW-WSE-AUT-002-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "TW-WSE-AUT-002-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "TW-WSE-AUT-003",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-AUT",
+  "name": "Wheel Balancer",
+  "description": "Machine balancing wheel and tyre assemblies.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705080",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-AUT-003-ASM-001",
+    "TW-WSE-AUT-003-ASM-002",
+    "TW-WSE-AUT-003-ASM-003",
+    "TW-WSE-AUT-003-ASM-004",
+    "TW-WSE-AUT-003-ASM-005",
+    "TW-WSE-AUT-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-AUT-003-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "TW-WSE-AUT-003-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "TW-WSE-AUT-003-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "TW-WSE-AUT-003-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "TW-WSE-AUT-003-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "TW-WSE-AUT-003-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "TW-WSE-AUT-004",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-AUT",
+  "name": "Wheel Alignment System",
+  "description": "Camera or laser system measuring and adjusting wheel alignment.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-CALIBRATION",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 70,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705080",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-AUT-004-ASM-001",
+    "TW-WSE-AUT-004-ASM-002",
+    "TW-WSE-AUT-004-ASM-003",
+    "TW-WSE-AUT-004-ASM-004",
+    "TW-WSE-AUT-004-ASM-005",
+    "TW-WSE-AUT-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-AUT-004-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "TW-WSE-AUT-004-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "TW-WSE-AUT-004-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "TW-WSE-AUT-004-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "TW-WSE-AUT-004-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "TW-WSE-AUT-004-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "TW-WSE-AUT-005",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-AUT",
+  "name": "Brake Tester / Roller",
+  "description": "Roller bench testing vehicle braking performance.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-CALIBRATION",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 70,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705080",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-AUT-005-ASM-001",
+    "TW-WSE-AUT-005-ASM-002",
+    "TW-WSE-AUT-005-ASM-003",
+    "TW-WSE-AUT-005-ASM-004",
+    "TW-WSE-AUT-005-ASM-005",
+    "TW-WSE-AUT-005-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-AUT-005-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "TW-WSE-AUT-005-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "TW-WSE-AUT-005-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "TW-WSE-AUT-005-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "TW-WSE-AUT-005-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "TW-WSE-AUT-005-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "TW-WSE-AUT-006",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-AUT",
+  "name": "Engine Diagnostic Scanner",
+  "description": "Scanner reading engine fault codes.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705080",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-AUT-006-ASM-001",
+    "TW-WSE-AUT-006-ASM-002",
+    "TW-WSE-AUT-006-ASM-003",
+    "TW-WSE-AUT-006-ASM-004",
+    "TW-WSE-AUT-006-ASM-005",
+    "TW-WSE-AUT-006-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-AUT-006-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "TW-WSE-AUT-006-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "TW-WSE-AUT-006-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "TW-WSE-AUT-006-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "TW-WSE-AUT-006-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "TW-WSE-AUT-006-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "TW-WSE-AUT-007",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-AUT",
+  "name": "Battery Tester & Charger (Workshop)",
+  "description": "Equipment testing and charging batteries.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705080",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-AUT-007-ASM-001",
+    "TW-WSE-AUT-007-ASM-002",
+    "TW-WSE-AUT-007-ASM-003",
+    "TW-WSE-AUT-007-ASM-004",
+    "TW-WSE-AUT-007-ASM-005",
+    "TW-WSE-AUT-007-ASM-006",
+    "TW-WSE-AUT-007-ASM-007",
+    "TW-WSE-AUT-007-ASM-008"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "battery"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-AUT-007-ASM-001",
+    "name": "Cell or module assemblies",
+    "technicalFamilyCode": "BATTERY",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0471"
+   },
+   {
+    "code": "TW-WSE-AUT-007-ASM-002",
+    "name": "Battery management system",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0472"
+   },
+   {
+    "code": "TW-WSE-AUT-007-ASM-003",
+    "name": "DC distribution and fuses",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0473"
+   },
+   {
+    "code": "TW-WSE-AUT-007-ASM-004",
+    "name": "DC disconnect and contactor",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0474"
+   },
+   {
+    "code": "TW-WSE-AUT-007-ASM-005",
+    "name": "Charger or inverter module",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0475"
+   },
+   {
+    "code": "TW-WSE-AUT-007-ASM-006",
+    "name": "Thermal management",
+    "technicalFamilyCode": "COOL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0476"
+   },
+   {
+    "code": "TW-WSE-AUT-007-ASM-007",
+    "name": "Cabinet and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0477"
+   },
+   {
+    "code": "TW-WSE-AUT-007-ASM-008",
+    "name": "Fire detection and alarms",
+    "technicalFamilyCode": "FIRE_SYS",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0478"
+   }
+  ]
+ },
+ {
+  "code": "TW-WSE-CLN-001",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-CLN",
+  "name": "Ride-on Floor Scrubber",
+  "description": "Ride-on machine scrubbing and drying large floor areas.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-AGR-001"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-001",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-001",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-AGR-001",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Working width",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-CLN-001-ASM-001",
+    "TW-WSE-CLN-001-ASM-002",
+    "TW-WSE-CLN-001-ASM-003",
+    "TW-WSE-CLN-001-ASM-004",
+    "TW-WSE-CLN-001-ASM-005",
+    "TW-WSE-CLN-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-CLN-001-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "TW-WSE-CLN-001-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "TW-WSE-CLN-001-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "TW-WSE-CLN-001-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "TW-WSE-CLN-001-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "TW-WSE-CLN-001-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "TW-WSE-CLN-002",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-CLN",
+  "name": "Floor Sweeper",
+  "description": "Walk-behind or ride-on machine sweeping floors and yards.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-AGR-001"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-001",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-001",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-AGR-001",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Working width",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-CLN-002-ASM-001",
+    "TW-WSE-CLN-002-ASM-002",
+    "TW-WSE-CLN-002-ASM-003",
+    "TW-WSE-CLN-002-ASM-004",
+    "TW-WSE-CLN-002-ASM-005",
+    "TW-WSE-CLN-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-CLN-002-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "TW-WSE-CLN-002-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "TW-WSE-CLN-002-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "TW-WSE-CLN-002-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "TW-WSE-CLN-002-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "TW-WSE-CLN-002-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "TW-WSE-CLN-003",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-CLN",
+  "name": "High-Pressure Washer",
+  "description": "Hot or cold water high-pressure washer for equipment and vehicles.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-CLN-003-ASM-001",
+    "TW-WSE-CLN-003-ASM-002",
+    "TW-WSE-CLN-003-ASM-003",
+    "TW-WSE-CLN-003-ASM-004",
+    "TW-WSE-CLN-003-ASM-005",
+    "TW-WSE-CLN-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-CLN-003-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "TW-WSE-CLN-003-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "TW-WSE-CLN-003-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "TW-WSE-CLN-003-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "TW-WSE-CLN-003-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "TW-WSE-CLN-003-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "TW-WSE-CLN-004",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-CLN",
+  "name": "Industrial Vacuum Cleaner",
+  "description": "Heavy-duty vacuum, including ATEX versions.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-CLN-004-ASM-001",
+    "TW-WSE-CLN-004-ASM-002",
+    "TW-WSE-CLN-004-ASM-003",
+    "TW-WSE-CLN-004-ASM-004",
+    "TW-WSE-CLN-004-ASM-005",
+    "TW-WSE-CLN-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-CLN-004-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "TW-WSE-CLN-004-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "TW-WSE-CLN-004-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "TW-WSE-CLN-004-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "TW-WSE-CLN-004-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "TW-WSE-CLN-004-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "TW-WSE-CLN-005",
+  "groupCode": "TW",
+  "categoryCode": "TW-WSE",
+  "subcategoryCode": "TW-WSE-CLN",
+  "name": "Dry Ice / Steam Cleaning Machine",
+  "description": "Machine cleaning equipment without water.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-DIMENSIONS",
+   "PRF-GENERIC-TECH",
+   "PRF-T-WORKSHOP-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WORKSHOP_EQUIPMENT",
+   "label": "Workshop equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-WSE-CLN-005-ASM-001",
+    "TW-WSE-CLN-005-ASM-002",
+    "TW-WSE-CLN-005-ASM-003",
+    "TW-WSE-CLN-005-ASM-004",
+    "TW-WSE-CLN-005-ASM-005",
+    "TW-WSE-CLN-005-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-WSE-CLN-005-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "TW-WSE-CLN-005-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "TW-WSE-CLN-005-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "TW-WSE-CLN-005-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "TW-WSE-CLN-005-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "TW-WSE-CLN-005-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ }
+]

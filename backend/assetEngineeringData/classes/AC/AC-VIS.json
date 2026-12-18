@@ -1,0 +1,4899 @@
+[
+ {
+  "code": "AC-VIS-INS-001",
+  "groupCode": "AC",
+  "categoryCode": "AC-VIS",
+  "subcategoryCode": "AC-VIS-INS",
+  "name": "Checkweigher",
+  "description": "Conveyor scale rejecting under- or overweight packs.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-INSPECTION",
+   "PRF-CALIBRATION",
+   "PRF-WEIGHING",
+   "PRF-T-INLINE-INSPECTION"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-023",
+   "ATT-PKG-024"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PKG-025",
+   "ATT-PKG-026",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019",
+   "ATT-INS-011",
+   "ATT-INS-012",
+   "ATT-INS-013",
+   "ATT-INS-014",
+   "ATT-INS-015",
+   "ATT-INS-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016",
+   "ATT-INS-011"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 63,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PKG-023",
+    "ATT-PKG-024",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016",
+    "ATT-INS-011"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INLINE_INSPECTION",
+   "label": "Inline inspection (metal detector, checkweigher, vision)",
+   "guidance": "These are critical control points: record the sensitivity / accuracy validated at commissioning.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Inspection type",
+    "Reject system",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required",
+    "Weighing capacity"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-VIS-INS-001-ASM-001",
+    "AC-VIS-INS-001-ASM-002",
+    "AC-VIS-INS-001-ASM-003",
+    "AC-VIS-INS-001-ASM-004",
+    "AC-VIS-INS-001-ASM-005",
+    "AC-VIS-INS-001-ASM-006",
+    "AC-VIS-INS-001-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "camera"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "engineeringAssetCode": "AEL-AST-0081",
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AC-VIS-INS-001-ASM-001",
+    "name": "Camera body and image sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0702"
+   },
+   {
+    "code": "AC-VIS-INS-001-ASM-002",
+    "name": "Lens and protective window",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0703"
+   },
+   {
+    "code": "AC-VIS-INS-001-ASM-003",
+    "name": "Illumination unit",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0704"
+   },
+   {
+    "code": "AC-VIS-INS-001-ASM-004",
+    "name": "Mount and adjustment",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0705"
+   },
+   {
+    "code": "AC-VIS-INS-001-ASM-005",
+    "name": "Image processing controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0706"
+   },
+   {
+    "code": "AC-VIS-INS-001-ASM-006",
+    "name": "Product trigger and encoder",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0526"
+   },
+   {
+    "code": "AC-VIS-INS-001-ASM-007",
+    "name": "Reject and confirmation mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0707"
+   }
+  ]
+ },
+ {
+  "code": "AC-VIS-INS-002",
+  "groupCode": "AC",
+  "categoryCode": "AC-VIS",
+  "subcategoryCode": "AC-VIS-INS",
+  "name": "Metal Detector",
+  "description": "Detector rejecting packs containing metal.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-INSPECTION",
+   "PRF-CALIBRATION",
+   "PRF-T-INLINE-INSPECTION"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-023",
+   "ATT-PKG-024"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PKG-025",
+   "ATT-PKG-026",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [
+   "Metal detector (food)"
+  ],
+  "attributeCount": 57,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PKG-023",
+    "ATT-PKG-024",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INLINE_INSPECTION",
+   "label": "Inline inspection (metal detector, checkweigher, vision)",
+   "guidance": "These are critical control points: record the sensitivity / accuracy validated at commissioning.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Inspection type",
+    "Reject system",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-VIS-INS-002-ASM-001",
+    "AC-VIS-INS-002-ASM-002",
+    "AC-VIS-INS-002-ASM-003",
+    "AC-VIS-INS-002-ASM-004",
+    "AC-VIS-INS-002-ASM-005",
+    "AC-VIS-INS-002-ASM-006",
+    "AC-VIS-INS-002-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "camera"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "engineeringAssetCode": "AEL-AST-0081",
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AC-VIS-INS-002-ASM-001",
+    "name": "Camera body and image sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0702"
+   },
+   {
+    "code": "AC-VIS-INS-002-ASM-002",
+    "name": "Lens and protective window",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0703"
+   },
+   {
+    "code": "AC-VIS-INS-002-ASM-003",
+    "name": "Illumination unit",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0704"
+   },
+   {
+    "code": "AC-VIS-INS-002-ASM-004",
+    "name": "Mount and adjustment",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0705"
+   },
+   {
+    "code": "AC-VIS-INS-002-ASM-005",
+    "name": "Image processing controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0706"
+   },
+   {
+    "code": "AC-VIS-INS-002-ASM-006",
+    "name": "Product trigger and encoder",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0526"
+   },
+   {
+    "code": "AC-VIS-INS-002-ASM-007",
+    "name": "Reject and confirmation mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0707"
+   }
+  ]
+ },
+ {
+  "code": "AC-VIS-INS-003",
+  "groupCode": "AC",
+  "categoryCode": "AC-VIS",
+  "subcategoryCode": "AC-VIS-INS",
+  "name": "X-ray Inspection System",
+  "description": "X-ray detecting foreign bodies and fill.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-INSPECTION",
+   "PRF-CALIBRATION",
+   "PRF-T-INLINE-INSPECTION"
+  ],
+  "specificAttributes": [
+   "ATT-MED-009",
+   "ATT-PKG-023",
+   "ATT-PKG-024"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-MED-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PKG-025",
+   "ATT-PKG-026",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-MED-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PKG-023",
+    "ATT-PKG-024",
+    "ATT-MED-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INLINE_INSPECTION",
+   "label": "Inline inspection (metal detector, checkweigher, vision)",
+   "guidance": "These are critical control points: record the sensitivity / accuracy validated at commissioning.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Inspection type",
+    "Reject system",
+    "Radiation licence",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-VIS-INS-003-ASM-001",
+    "AC-VIS-INS-003-ASM-002",
+    "AC-VIS-INS-003-ASM-003",
+    "AC-VIS-INS-003-ASM-004",
+    "AC-VIS-INS-003-ASM-005",
+    "AC-VIS-INS-003-ASM-006",
+    "AC-VIS-INS-003-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "camera"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AC-VIS-INS-003-ASM-001",
+    "name": "Camera body and image sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0702"
+   },
+   {
+    "code": "AC-VIS-INS-003-ASM-002",
+    "name": "Lens and protective window",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0703"
+   },
+   {
+    "code": "AC-VIS-INS-003-ASM-003",
+    "name": "Illumination unit",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0704"
+   },
+   {
+    "code": "AC-VIS-INS-003-ASM-004",
+    "name": "Mount and adjustment",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0705"
+   },
+   {
+    "code": "AC-VIS-INS-003-ASM-005",
+    "name": "Image processing controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0706"
+   },
+   {
+    "code": "AC-VIS-INS-003-ASM-006",
+    "name": "Product trigger and encoder",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0526"
+   },
+   {
+    "code": "AC-VIS-INS-003-ASM-007",
+    "name": "Reject and confirmation mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0707"
+   }
+  ]
+ },
+ {
+  "code": "AC-VIS-INS-004",
+  "groupCode": "AC",
+  "categoryCode": "AC-VIS",
+  "subcategoryCode": "AC-VIS-INS",
+  "name": "Fill Level Inspector",
+  "description": "Inspector checking fill height and closure.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-INSPECTION",
+   "PRF-CALIBRATION",
+   "PRF-T-INLINE-INSPECTION"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-023",
+   "ATT-PKG-024"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PKG-025",
+   "ATT-PKG-026",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [
+   "Fill height inspector"
+  ],
+  "attributeCount": 57,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PKG-023",
+    "ATT-PKG-024",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INLINE_INSPECTION",
+   "label": "Inline inspection (metal detector, checkweigher, vision)",
+   "guidance": "These are critical control points: record the sensitivity / accuracy validated at commissioning.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Inspection type",
+    "Reject system",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-VIS-INS-004-ASM-001",
+    "AC-VIS-INS-004-ASM-002",
+    "AC-VIS-INS-004-ASM-003",
+    "AC-VIS-INS-004-ASM-004",
+    "AC-VIS-INS-004-ASM-005",
+    "AC-VIS-INS-004-ASM-006",
+    "AC-VIS-INS-004-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "camera"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AC-VIS-INS-004-ASM-001",
+    "name": "Camera body and image sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0702"
+   },
+   {
+    "code": "AC-VIS-INS-004-ASM-002",
+    "name": "Lens and protective window",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0703"
+   },
+   {
+    "code": "AC-VIS-INS-004-ASM-003",
+    "name": "Illumination unit",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0704"
+   },
+   {
+    "code": "AC-VIS-INS-004-ASM-004",
+    "name": "Mount and adjustment",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0705"
+   },
+   {
+    "code": "AC-VIS-INS-004-ASM-005",
+    "name": "Image processing controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0706"
+   },
+   {
+    "code": "AC-VIS-INS-004-ASM-006",
+    "name": "Product trigger and encoder",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0526"
+   },
+   {
+    "code": "AC-VIS-INS-004-ASM-007",
+    "name": "Reject and confirmation mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0707"
+   }
+  ]
+ },
+ {
+  "code": "AC-VIS-INS-005",
+  "groupCode": "AC",
+  "categoryCode": "AC-VIS",
+  "subcategoryCode": "AC-VIS-INS",
+  "name": "Empty Bottle Inspector",
+  "description": "Inspector checking washed bottles for dirt and damage.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-INSPECTION",
+   "PRF-CALIBRATION",
+   "PRF-T-INLINE-INSPECTION"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-023",
+   "ATT-PKG-024"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PKG-025",
+   "ATT-PKG-026",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [
+   "EBI"
+  ],
+  "attributeCount": 57,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PKG-023",
+    "ATT-PKG-024",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INLINE_INSPECTION",
+   "label": "Inline inspection (metal detector, checkweigher, vision)",
+   "guidance": "These are critical control points: record the sensitivity / accuracy validated at commissioning.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Inspection type",
+    "Reject system",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-VIS-INS-005-ASM-001",
+    "AC-VIS-INS-005-ASM-002",
+    "AC-VIS-INS-005-ASM-003",
+    "AC-VIS-INS-005-ASM-004",
+    "AC-VIS-INS-005-ASM-005",
+    "AC-VIS-INS-005-ASM-006",
+    "AC-VIS-INS-005-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "camera"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AC-VIS-INS-005-ASM-001",
+    "name": "Camera body and image sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0702"
+   },
+   {
+    "code": "AC-VIS-INS-005-ASM-002",
+    "name": "Lens and protective window",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0703"
+   },
+   {
+    "code": "AC-VIS-INS-005-ASM-003",
+    "name": "Illumination unit",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0704"
+   },
+   {
+    "code": "AC-VIS-INS-005-ASM-004",
+    "name": "Mount and adjustment",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0705"
+   },
+   {
+    "code": "AC-VIS-INS-005-ASM-005",
+    "name": "Image processing controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0706"
+   },
+   {
+    "code": "AC-VIS-INS-005-ASM-006",
+    "name": "Product trigger and encoder",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0526"
+   },
+   {
+    "code": "AC-VIS-INS-005-ASM-007",
+    "name": "Reject and confirmation mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0707"
+   }
+  ]
+ },
+ {
+  "code": "AC-VIS-INS-006",
+  "groupCode": "AC",
+  "categoryCode": "AC-VIS",
+  "subcategoryCode": "AC-VIS-INS",
+  "name": "Full Bottle / Label Inspector",
+  "description": "Inspector checking labels, caps and codes.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-INSPECTION",
+   "PRF-CALIBRATION",
+   "PRF-T-INLINE-INSPECTION"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-023",
+   "ATT-PKG-024"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PKG-025",
+   "ATT-PKG-026",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PKG-023",
+    "ATT-PKG-024",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INLINE_INSPECTION",
+   "label": "Inline inspection (metal detector, checkweigher, vision)",
+   "guidance": "These are critical control points: record the sensitivity / accuracy validated at commissioning.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Inspection type",
+    "Reject system",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-VIS-INS-006-ASM-001",
+    "AC-VIS-INS-006-ASM-002",
+    "AC-VIS-INS-006-ASM-003",
+    "AC-VIS-INS-006-ASM-004",
+    "AC-VIS-INS-006-ASM-005",
+    "AC-VIS-INS-006-ASM-006",
+    "AC-VIS-INS-006-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "camera"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AC-VIS-INS-006-ASM-001",
+    "name": "Camera body and image sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0702"
+   },
+   {
+    "code": "AC-VIS-INS-006-ASM-002",
+    "name": "Lens and protective window",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0703"
+   },
+   {
+    "code": "AC-VIS-INS-006-ASM-003",
+    "name": "Illumination unit",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0704"
+   },
+   {
+    "code": "AC-VIS-INS-006-ASM-004",
+    "name": "Mount and adjustment",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0705"
+   },
+   {
+    "code": "AC-VIS-INS-006-ASM-005",
+    "name": "Image processing controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0706"
+   },
+   {
+    "code": "AC-VIS-INS-006-ASM-006",
+    "name": "Product trigger and encoder",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0526"
+   },
+   {
+    "code": "AC-VIS-INS-006-ASM-007",
+    "name": "Reject and confirmation mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0707"
+   }
+  ]
+ },
+ {
+  "code": "AC-VIS-INS-007",
+  "groupCode": "AC",
+  "categoryCode": "AC-VIS",
+  "subcategoryCode": "AC-VIS-INS",
+  "name": "Leak / Seal Tester (Inline)",
+  "description": "Inline tester checking packs or cans for leaks or weak seals.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-INSPECTION",
+   "PRF-CALIBRATION",
+   "PRF-T-INLINE-INSPECTION"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-023",
+   "ATT-PKG-024"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PKG-025",
+   "ATT-PKG-026",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PKG-023",
+    "ATT-PKG-024",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INLINE_INSPECTION",
+   "label": "Inline inspection (metal detector, checkweigher, vision)",
+   "guidance": "These are critical control points: record the sensitivity / accuracy validated at commissioning.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Inspection type",
+    "Reject system",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-VIS-INS-007-ASM-001",
+    "AC-VIS-INS-007-ASM-002",
+    "AC-VIS-INS-007-ASM-003",
+    "AC-VIS-INS-007-ASM-004",
+    "AC-VIS-INS-007-ASM-005",
+    "AC-VIS-INS-007-ASM-006",
+    "AC-VIS-INS-007-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "camera"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AC-VIS-INS-007-ASM-001",
+    "name": "Camera body and image sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0702"
+   },
+   {
+    "code": "AC-VIS-INS-007-ASM-002",
+    "name": "Lens and protective window",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0703"
+   },
+   {
+    "code": "AC-VIS-INS-007-ASM-003",
+    "name": "Illumination unit",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0704"
+   },
+   {
+    "code": "AC-VIS-INS-007-ASM-004",
+    "name": "Mount and adjustment",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0705"
+   },
+   {
+    "code": "AC-VIS-INS-007-ASM-005",
+    "name": "Image processing controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0706"
+   },
+   {
+    "code": "AC-VIS-INS-007-ASM-006",
+    "name": "Product trigger and encoder",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0526"
+   },
+   {
+    "code": "AC-VIS-INS-007-ASM-007",
+    "name": "Reject and confirmation mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0707"
+   }
+  ]
+ },
+ {
+  "code": "AC-VIS-INS-008",
+  "groupCode": "AC",
+  "categoryCode": "AC-VIS",
+  "subcategoryCode": "AC-VIS-INS",
+  "name": "Vision Inspection System",
+  "description": "Camera system inspecting products or packs for defects and rejecting faults.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-INSPECTION",
+   "PRF-CALIBRATION",
+   "PRF-VISION",
+   "PRF-T-INLINE-INSPECTION"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-023",
+   "ATT-PKG-024"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PKG-025",
+   "ATT-PKG-026",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019",
+   "ATT-CTL-019",
+   "ATT-CTL-020",
+   "ATT-CTL-021",
+   "ATT-CTL-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 61,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PKG-023",
+    "ATT-PKG-024",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INLINE_INSPECTION",
+   "label": "Inline inspection (metal detector, checkweigher, vision)",
+   "guidance": "These are critical control points: record the sensitivity / accuracy validated at commissioning.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Inspection type",
+    "Reject system",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-VIS-INS-008-ASM-001",
+    "AC-VIS-INS-008-ASM-002",
+    "AC-VIS-INS-008-ASM-003",
+    "AC-VIS-INS-008-ASM-004",
+    "AC-VIS-INS-008-ASM-005",
+    "AC-VIS-INS-008-ASM-006",
+    "AC-VIS-INS-008-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "camera"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AC-VIS-INS-008-ASM-001",
+    "name": "Camera body and image sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0702"
+   },
+   {
+    "code": "AC-VIS-INS-008-ASM-002",
+    "name": "Lens and protective window",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0703"
+   },
+   {
+    "code": "AC-VIS-INS-008-ASM-003",
+    "name": "Illumination unit",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0704"
+   },
+   {
+    "code": "AC-VIS-INS-008-ASM-004",
+    "name": "Mount and adjustment",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0705"
+   },
+   {
+    "code": "AC-VIS-INS-008-ASM-005",
+    "name": "Image processing controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0706"
+   },
+   {
+    "code": "AC-VIS-INS-008-ASM-006",
+    "name": "Product trigger and encoder",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0526"
+   },
+   {
+    "code": "AC-VIS-INS-008-ASM-007",
+    "name": "Reject and confirmation mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0707"
+   }
+  ]
+ },
+ {
+  "code": "AC-VIS-INS-009",
+  "groupCode": "AC",
+  "categoryCode": "AC-VIS",
+  "subcategoryCode": "AC-VIS-INS",
+  "name": "Code Verification (OCR / OCV) System",
+  "description": "Camera reading and verifying printed dates, batch codes and 2D codes.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-INSPECTION",
+   "PRF-CALIBRATION",
+   "PRF-VISION",
+   "PRF-T-INLINE-INSPECTION"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-023",
+   "ATT-PKG-024"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PKG-025",
+   "ATT-PKG-026",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019",
+   "ATT-CTL-019",
+   "ATT-CTL-020",
+   "ATT-CTL-021",
+   "ATT-CTL-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 61,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PKG-023",
+    "ATT-PKG-024",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INLINE_INSPECTION",
+   "label": "Inline inspection (metal detector, checkweigher, vision)",
+   "guidance": "These are critical control points: record the sensitivity / accuracy validated at commissioning.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Inspection type",
+    "Reject system",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-VIS-INS-009-ASM-001",
+    "AC-VIS-INS-009-ASM-002",
+    "AC-VIS-INS-009-ASM-003",
+    "AC-VIS-INS-009-ASM-004",
+    "AC-VIS-INS-009-ASM-005",
+    "AC-VIS-INS-009-ASM-006",
+    "AC-VIS-INS-009-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "camera"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AC-VIS-INS-009-ASM-001",
+    "name": "Camera body and image sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0702"
+   },
+   {
+    "code": "AC-VIS-INS-009-ASM-002",
+    "name": "Lens and protective window",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0703"
+   },
+   {
+    "code": "AC-VIS-INS-009-ASM-003",
+    "name": "Illumination unit",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0704"
+   },
+   {
+    "code": "AC-VIS-INS-009-ASM-004",
+    "name": "Mount and adjustment",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0705"
+   },
+   {
+    "code": "AC-VIS-INS-009-ASM-005",
+    "name": "Image processing controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0706"
+   },
+   {
+    "code": "AC-VIS-INS-009-ASM-006",
+    "name": "Product trigger and encoder",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0526"
+   },
+   {
+    "code": "AC-VIS-INS-009-ASM-007",
+    "name": "Reject and confirmation mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0707"
+   }
+  ]
+ },
+ {
+  "code": "AC-VIS-INS-010",
+  "groupCode": "AC",
+  "categoryCode": "AC-VIS",
+  "subcategoryCode": "AC-VIS-INS",
+  "name": "Container Finish Vision Inspection Machine",
+  "description": "Container Finish Vision Inspection Machine: distinct generic technical configuration within AC-VIS-INS; verify equipment function and classification at adoption.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-INSPECTION",
+   "PRF-CALIBRATION",
+   "PRF-WEIGHING",
+   "PRF-T-INLINE-INSPECTION"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-023",
+   "ATT-PKG-024"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PKG-025",
+   "ATT-PKG-026",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019",
+   "ATT-INS-011",
+   "ATT-INS-012",
+   "ATT-INS-013",
+   "ATT-INS-014",
+   "ATT-INS-015",
+   "ATT-INS-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016",
+   "ATT-INS-011"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 63,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PKG-023",
+    "ATT-PKG-024",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016",
+    "ATT-INS-011"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INLINE_INSPECTION",
+   "label": "Inline inspection (metal detector, checkweigher, vision)",
+   "guidance": "These are critical control points: record the sensitivity / accuracy validated at commissioning.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Inspection type",
+    "Reject system",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required",
+    "Weighing capacity"
+   ],
+   "release": "2026-10-28"
+  },
+  "candidateExtension": {
+   "basisClassCode": "AC-VIS-INS-001",
+   "attributeProfileReviewRequired": true,
+   "financeReviewRequired": true,
+   "status": "DRAFT_CANDIDATE"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-VIS-INS-010-ASM-001",
+    "AC-VIS-INS-010-ASM-002",
+    "AC-VIS-INS-010-ASM-003",
+    "AC-VIS-INS-010-ASM-004",
+    "AC-VIS-INS-010-ASM-005",
+    "AC-VIS-INS-010-ASM-006",
+    "AC-VIS-INS-010-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "camera"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AC-VIS-INS-010-ASM-001",
+    "name": "Camera body and image sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0702"
+   },
+   {
+    "code": "AC-VIS-INS-010-ASM-002",
+    "name": "Lens and protective window",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0703"
+   },
+   {
+    "code": "AC-VIS-INS-010-ASM-003",
+    "name": "Illumination unit",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0704"
+   },
+   {
+    "code": "AC-VIS-INS-010-ASM-004",
+    "name": "Mount and adjustment",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0705"
+   },
+   {
+    "code": "AC-VIS-INS-010-ASM-005",
+    "name": "Image processing controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0706"
+   },
+   {
+    "code": "AC-VIS-INS-010-ASM-006",
+    "name": "Product trigger and encoder",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0526"
+   },
+   {
+    "code": "AC-VIS-INS-010-ASM-007",
+    "name": "Reject and confirmation mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0707"
+   }
+  ]
+ },
+ {
+  "code": "AC-VIS-INS-011",
+  "groupCode": "AC",
+  "categoryCode": "AC-VIS",
+  "subcategoryCode": "AC-VIS-INS",
+  "name": "Container Base Vision Inspection Machine",
+  "description": "Container Base Vision Inspection Machine: distinct generic technical configuration within AC-VIS-INS; verify equipment function and classification at adoption.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-INSPECTION",
+   "PRF-CALIBRATION",
+   "PRF-WEIGHING",
+   "PRF-T-INLINE-INSPECTION"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-023",
+   "ATT-PKG-024"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PKG-025",
+   "ATT-PKG-026",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019",
+   "ATT-INS-011",
+   "ATT-INS-012",
+   "ATT-INS-013",
+   "ATT-INS-014",
+   "ATT-INS-015",
+   "ATT-INS-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016",
+   "ATT-INS-011"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 63,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PKG-023",
+    "ATT-PKG-024",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016",
+    "ATT-INS-011"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INLINE_INSPECTION",
+   "label": "Inline inspection (metal detector, checkweigher, vision)",
+   "guidance": "These are critical control points: record the sensitivity / accuracy validated at commissioning.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Inspection type",
+    "Reject system",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required",
+    "Weighing capacity"
+   ],
+   "release": "2026-10-28"
+  },
+  "candidateExtension": {
+   "basisClassCode": "AC-VIS-INS-001",
+   "attributeProfileReviewRequired": true,
+   "financeReviewRequired": true,
+   "status": "DRAFT_CANDIDATE"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-VIS-INS-011-ASM-001",
+    "AC-VIS-INS-011-ASM-002",
+    "AC-VIS-INS-011-ASM-003",
+    "AC-VIS-INS-011-ASM-004",
+    "AC-VIS-INS-011-ASM-005",
+    "AC-VIS-INS-011-ASM-006",
+    "AC-VIS-INS-011-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "camera"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AC-VIS-INS-011-ASM-001",
+    "name": "Camera body and image sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0702"
+   },
+   {
+    "code": "AC-VIS-INS-011-ASM-002",
+    "name": "Lens and protective window",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0703"
+   },
+   {
+    "code": "AC-VIS-INS-011-ASM-003",
+    "name": "Illumination unit",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0704"
+   },
+   {
+    "code": "AC-VIS-INS-011-ASM-004",
+    "name": "Mount and adjustment",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0705"
+   },
+   {
+    "code": "AC-VIS-INS-011-ASM-005",
+    "name": "Image processing controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0706"
+   },
+   {
+    "code": "AC-VIS-INS-011-ASM-006",
+    "name": "Product trigger and encoder",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0526"
+   },
+   {
+    "code": "AC-VIS-INS-011-ASM-007",
+    "name": "Reject and confirmation mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0707"
+   }
+  ]
+ },
+ {
+  "code": "AC-VIS-INS-012",
+  "groupCode": "AC",
+  "categoryCode": "AC-VIS",
+  "subcategoryCode": "AC-VIS-INS",
+  "name": "Closure Torque Inspection Machine",
+  "description": "Closure Torque Inspection Machine: distinct generic technical configuration within AC-VIS-INS; verify equipment function and classification at adoption.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-INSPECTION",
+   "PRF-CALIBRATION",
+   "PRF-WEIGHING",
+   "PRF-T-INLINE-INSPECTION"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-023",
+   "ATT-PKG-024"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PKG-025",
+   "ATT-PKG-026",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019",
+   "ATT-INS-011",
+   "ATT-INS-012",
+   "ATT-INS-013",
+   "ATT-INS-014",
+   "ATT-INS-015",
+   "ATT-INS-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016",
+   "ATT-INS-011"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 63,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PKG-023",
+    "ATT-PKG-024",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016",
+    "ATT-INS-011"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INLINE_INSPECTION",
+   "label": "Inline inspection (metal detector, checkweigher, vision)",
+   "guidance": "These are critical control points: record the sensitivity / accuracy validated at commissioning.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Inspection type",
+    "Reject system",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required",
+    "Weighing capacity"
+   ],
+   "release": "2026-10-28"
+  },
+  "candidateExtension": {
+   "basisClassCode": "AC-VIS-INS-001",
+   "attributeProfileReviewRequired": true,
+   "financeReviewRequired": true,
+   "status": "DRAFT_CANDIDATE"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-VIS-INS-012-ASM-001",
+    "AC-VIS-INS-012-ASM-002",
+    "AC-VIS-INS-012-ASM-003",
+    "AC-VIS-INS-012-ASM-004",
+    "AC-VIS-INS-012-ASM-005",
+    "AC-VIS-INS-012-ASM-006",
+    "AC-VIS-INS-012-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "camera"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AC-VIS-INS-012-ASM-001",
+    "name": "Camera body and image sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0702"
+   },
+   {
+    "code": "AC-VIS-INS-012-ASM-002",
+    "name": "Lens and protective window",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0703"
+   },
+   {
+    "code": "AC-VIS-INS-012-ASM-003",
+    "name": "Illumination unit",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0704"
+   },
+   {
+    "code": "AC-VIS-INS-012-ASM-004",
+    "name": "Mount and adjustment",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0705"
+   },
+   {
+    "code": "AC-VIS-INS-012-ASM-005",
+    "name": "Image processing controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0706"
+   },
+   {
+    "code": "AC-VIS-INS-012-ASM-006",
+    "name": "Product trigger and encoder",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0526"
+   },
+   {
+    "code": "AC-VIS-INS-012-ASM-007",
+    "name": "Reject and confirmation mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0707"
+   }
+  ]
+ },
+ {
+  "code": "AC-VIS-INS-013",
+  "groupCode": "AC",
+  "categoryCode": "AC-VIS",
+  "subcategoryCode": "AC-VIS-INS",
+  "name": "High-Speed Fill-Level Vision Inspector",
+  "description": "High-Speed Fill-Level Vision Inspector: distinct generic technical configuration within AC-VIS-INS; verify equipment function and classification at adoption.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-INSPECTION",
+   "PRF-CALIBRATION",
+   "PRF-WEIGHING",
+   "PRF-T-INLINE-INSPECTION"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-023",
+   "ATT-PKG-024"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PKG-025",
+   "ATT-PKG-026",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019",
+   "ATT-INS-011",
+   "ATT-INS-012",
+   "ATT-INS-013",
+   "ATT-INS-014",
+   "ATT-INS-015",
+   "ATT-INS-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016",
+   "ATT-INS-011"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 63,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PKG-023",
+    "ATT-PKG-024",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016",
+    "ATT-INS-011"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INLINE_INSPECTION",
+   "label": "Inline inspection (metal detector, checkweigher, vision)",
+   "guidance": "These are critical control points: record the sensitivity / accuracy validated at commissioning.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Inspection type",
+    "Reject system",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required",
+    "Weighing capacity"
+   ],
+   "release": "2026-10-28"
+  },
+  "candidateExtension": {
+   "basisClassCode": "AC-VIS-INS-001",
+   "attributeProfileReviewRequired": true,
+   "financeReviewRequired": true,
+   "status": "DRAFT_CANDIDATE"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-VIS-INS-013-ASM-001",
+    "AC-VIS-INS-013-ASM-002",
+    "AC-VIS-INS-013-ASM-003",
+    "AC-VIS-INS-013-ASM-004",
+    "AC-VIS-INS-013-ASM-005",
+    "AC-VIS-INS-013-ASM-006",
+    "AC-VIS-INS-013-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "camera"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AC-VIS-INS-013-ASM-001",
+    "name": "Camera body and image sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0702"
+   },
+   {
+    "code": "AC-VIS-INS-013-ASM-002",
+    "name": "Lens and protective window",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0703"
+   },
+   {
+    "code": "AC-VIS-INS-013-ASM-003",
+    "name": "Illumination unit",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0704"
+   },
+   {
+    "code": "AC-VIS-INS-013-ASM-004",
+    "name": "Mount and adjustment",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0705"
+   },
+   {
+    "code": "AC-VIS-INS-013-ASM-005",
+    "name": "Image processing controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0706"
+   },
+   {
+    "code": "AC-VIS-INS-013-ASM-006",
+    "name": "Product trigger and encoder",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0526"
+   },
+   {
+    "code": "AC-VIS-INS-013-ASM-007",
+    "name": "Reject and confirmation mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0707"
+   }
+  ]
+ },
+ {
+  "code": "AC-VIS-INS-014",
+  "groupCode": "AC",
+  "categoryCode": "AC-VIS",
+  "subcategoryCode": "AC-VIS-INS",
+  "name": "Can Seam Inline Inspection Machine",
+  "description": "Can Seam Inline Inspection Machine: distinct generic technical configuration within AC-VIS-INS; verify equipment function and classification at adoption.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-INSPECTION",
+   "PRF-CALIBRATION",
+   "PRF-WEIGHING",
+   "PRF-T-INLINE-INSPECTION"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-023",
+   "ATT-PKG-024"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PKG-025",
+   "ATT-PKG-026",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019",
+   "ATT-INS-011",
+   "ATT-INS-012",
+   "ATT-INS-013",
+   "ATT-INS-014",
+   "ATT-INS-015",
+   "ATT-INS-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016",
+   "ATT-INS-011"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 63,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PKG-023",
+    "ATT-PKG-024",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016",
+    "ATT-INS-011"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INLINE_INSPECTION",
+   "label": "Inline inspection (metal detector, checkweigher, vision)",
+   "guidance": "These are critical control points: record the sensitivity / accuracy validated at commissioning.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Inspection type",
+    "Reject system",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required",
+    "Weighing capacity"
+   ],
+   "release": "2026-10-28"
+  },
+  "candidateExtension": {
+   "basisClassCode": "AC-VIS-INS-001",
+   "attributeProfileReviewRequired": true,
+   "financeReviewRequired": true,
+   "status": "DRAFT_CANDIDATE"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-VIS-INS-014-ASM-001",
+    "AC-VIS-INS-014-ASM-002",
+    "AC-VIS-INS-014-ASM-003",
+    "AC-VIS-INS-014-ASM-004",
+    "AC-VIS-INS-014-ASM-005",
+    "AC-VIS-INS-014-ASM-006",
+    "AC-VIS-INS-014-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "camera"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AC-VIS-INS-014-ASM-001",
+    "name": "Camera body and image sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0702"
+   },
+   {
+    "code": "AC-VIS-INS-014-ASM-002",
+    "name": "Lens and protective window",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0703"
+   },
+   {
+    "code": "AC-VIS-INS-014-ASM-003",
+    "name": "Illumination unit",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0704"
+   },
+   {
+    "code": "AC-VIS-INS-014-ASM-004",
+    "name": "Mount and adjustment",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0705"
+   },
+   {
+    "code": "AC-VIS-INS-014-ASM-005",
+    "name": "Image processing controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0706"
+   },
+   {
+    "code": "AC-VIS-INS-014-ASM-006",
+    "name": "Product trigger and encoder",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0526"
+   },
+   {
+    "code": "AC-VIS-INS-014-ASM-007",
+    "name": "Reject and confirmation mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0707"
+   }
+  ]
+ },
+ {
+  "code": "AC-VIS-INS-015",
+  "groupCode": "AC",
+  "categoryCode": "AC-VIS",
+  "subcategoryCode": "AC-VIS-INS",
+  "name": "Label Code OCR Inspection Station",
+  "description": "Label Code OCR Inspection Station: distinct generic technical configuration within AC-VIS-INS; verify equipment function and classification at adoption.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-INSPECTION",
+   "PRF-CALIBRATION",
+   "PRF-WEIGHING",
+   "PRF-T-INLINE-INSPECTION"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-023",
+   "ATT-PKG-024"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PKG-025",
+   "ATT-PKG-026",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019",
+   "ATT-INS-011",
+   "ATT-INS-012",
+   "ATT-INS-013",
+   "ATT-INS-014",
+   "ATT-INS-015",
+   "ATT-INS-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016",
+   "ATT-INS-011"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 63,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PKG-023",
+    "ATT-PKG-024",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016",
+    "ATT-INS-011"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INLINE_INSPECTION",
+   "label": "Inline inspection (metal detector, checkweigher, vision)",
+   "guidance": "These are critical control points: record the sensitivity / accuracy validated at commissioning.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Inspection type",
+    "Reject system",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required",
+    "Weighing capacity"
+   ],
+   "release": "2026-10-28"
+  },
+  "candidateExtension": {
+   "basisClassCode": "AC-VIS-INS-001",
+   "attributeProfileReviewRequired": true,
+   "financeReviewRequired": true,
+   "status": "DRAFT_CANDIDATE"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-VIS-INS-015-ASM-001",
+    "AC-VIS-INS-015-ASM-002",
+    "AC-VIS-INS-015-ASM-003",
+    "AC-VIS-INS-015-ASM-004",
+    "AC-VIS-INS-015-ASM-005",
+    "AC-VIS-INS-015-ASM-006",
+    "AC-VIS-INS-015-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "camera"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AC-VIS-INS-015-ASM-001",
+    "name": "Camera body and image sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0702"
+   },
+   {
+    "code": "AC-VIS-INS-015-ASM-002",
+    "name": "Lens and protective window",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0703"
+   },
+   {
+    "code": "AC-VIS-INS-015-ASM-003",
+    "name": "Illumination unit",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0704"
+   },
+   {
+    "code": "AC-VIS-INS-015-ASM-004",
+    "name": "Mount and adjustment",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0705"
+   },
+   {
+    "code": "AC-VIS-INS-015-ASM-005",
+    "name": "Image processing controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0706"
+   },
+   {
+    "code": "AC-VIS-INS-015-ASM-006",
+    "name": "Product trigger and encoder",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0526"
+   },
+   {
+    "code": "AC-VIS-INS-015-ASM-007",
+    "name": "Reject and confirmation mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0707"
+   }
+  ]
+ },
+ {
+  "code": "AC-VIS-INS-016",
+  "groupCode": "AC",
+  "categoryCode": "AC-VIS",
+  "subcategoryCode": "AC-VIS-INS",
+  "name": "Container Leak Pressure Tester",
+  "description": "Container Leak Pressure Tester: distinct generic technical configuration within AC-VIS-INS; verify equipment function and classification at adoption.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-INSPECTION",
+   "PRF-CALIBRATION",
+   "PRF-WEIGHING",
+   "PRF-T-INLINE-INSPECTION"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-023",
+   "ATT-PKG-024"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PKG-025",
+   "ATT-PKG-026",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019",
+   "ATT-INS-011",
+   "ATT-INS-012",
+   "ATT-INS-013",
+   "ATT-INS-014",
+   "ATT-INS-015",
+   "ATT-INS-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016",
+   "ATT-INS-011"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 63,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PKG-023",
+    "ATT-PKG-024",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016",
+    "ATT-INS-011"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INLINE_INSPECTION",
+   "label": "Inline inspection (metal detector, checkweigher, vision)",
+   "guidance": "These are critical control points: record the sensitivity / accuracy validated at commissioning.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Inspection type",
+    "Reject system",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required",
+    "Weighing capacity"
+   ],
+   "release": "2026-10-28"
+  },
+  "candidateExtension": {
+   "basisClassCode": "AC-VIS-INS-001",
+   "attributeProfileReviewRequired": true,
+   "financeReviewRequired": true,
+   "status": "DRAFT_CANDIDATE"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-VIS-INS-016-ASM-001",
+    "AC-VIS-INS-016-ASM-002",
+    "AC-VIS-INS-016-ASM-003",
+    "AC-VIS-INS-016-ASM-004",
+    "AC-VIS-INS-016-ASM-005",
+    "AC-VIS-INS-016-ASM-006",
+    "AC-VIS-INS-016-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "camera"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AC-VIS-INS-016-ASM-001",
+    "name": "Camera body and image sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0702"
+   },
+   {
+    "code": "AC-VIS-INS-016-ASM-002",
+    "name": "Lens and protective window",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0703"
+   },
+   {
+    "code": "AC-VIS-INS-016-ASM-003",
+    "name": "Illumination unit",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0704"
+   },
+   {
+    "code": "AC-VIS-INS-016-ASM-004",
+    "name": "Mount and adjustment",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0705"
+   },
+   {
+    "code": "AC-VIS-INS-016-ASM-005",
+    "name": "Image processing controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0706"
+   },
+   {
+    "code": "AC-VIS-INS-016-ASM-006",
+    "name": "Product trigger and encoder",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0526"
+   },
+   {
+    "code": "AC-VIS-INS-016-ASM-007",
+    "name": "Reject and confirmation mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "camera",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0707"
+   }
+  ]
+ }
+]

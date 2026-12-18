@@ -1,0 +1,5535 @@
+[
+ {
+  "code": "LP-LIM-BND-001",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-BND",
+  "name": "Perimeter Wall",
+  "description": "Masonry or precast concrete boundary wall, usually topped with razor wire or electric fencing.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LND-012",
+   "ATT-LND-011",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701040",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-BND-001-ASM-001",
+    "LP-LIM-BND-001-ASM-002",
+    "LP-LIM-BND-001-ASM-003",
+    "LP-LIM-BND-001-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-BND-001-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "LP-LIM-BND-001-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "LP-LIM-BND-001-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "LP-LIM-BND-001-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-BND-002",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-BND",
+  "name": "Chain-Link / Mesh Fence",
+  "description": "Chain-link, welded mesh or palisade boundary fence with posts and gates.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701040",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-BND-002-ASM-001",
+    "LP-LIM-BND-002-ASM-002",
+    "LP-LIM-BND-002-ASM-003",
+    "LP-LIM-BND-002-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-BND-002-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "LP-LIM-BND-002-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "LP-LIM-BND-002-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "LP-LIM-BND-002-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-BND-003",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-BND",
+  "name": "Electric Perimeter Fence",
+  "description": "Energised security fence with energiser, insulators and alarm monitoring.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-SAF-001"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 63,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701040",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-SAF-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status",
+    "Protection / detection type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-BND-003-ASM-001",
+    "LP-LIM-BND-003-ASM-002",
+    "LP-LIM-BND-003-ASM-003",
+    "LP-LIM-BND-003-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-BND-003-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "LP-LIM-BND-003-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "LP-LIM-BND-003-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "LP-LIM-BND-003-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-BND-004",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-BND",
+  "name": "Gate & Gatehouse",
+  "description": "Main or service gates (sliding, swing or boom) with security gatehouse and weighbridge kiosk.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701040",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-BND-004-ASM-001",
+    "LP-LIM-BND-004-ASM-002",
+    "LP-LIM-BND-004-ASM-003",
+    "LP-LIM-BND-004-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-BND-004-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "LP-LIM-BND-004-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "LP-LIM-BND-004-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "LP-LIM-BND-004-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-BND-005",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-BND",
+  "name": "Razor Wire & Topping",
+  "description": "Concertina or flat-wrap razor wire installed on walls and fences.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701040",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-BND-005-ASM-001",
+    "LP-LIM-BND-005-ASM-002",
+    "LP-LIM-BND-005-ASM-003",
+    "LP-LIM-BND-005-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-BND-005-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "LP-LIM-BND-005-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "LP-LIM-BND-005-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "LP-LIM-BND-005-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-PAV-001",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-PAV",
+  "name": "Paved Yard / Hardstanding",
+  "description": "Concrete or block-paved yard for truck movement, container stacking or outdoor storage.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-BLD-008",
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-BLD-008"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 55,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701050",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-PAV-001-ASM-001",
+    "LP-LIM-PAV-001-ASM-002",
+    "LP-LIM-PAV-001-ASM-003",
+    "LP-LIM-PAV-001-ASM-004",
+    "LP-LIM-PAV-001-ASM-005",
+    "LP-LIM-PAV-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-PAV-001-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "LP-LIM-PAV-001-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "LP-LIM-PAV-001-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "LP-LIM-PAV-001-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "LP-LIM-PAV-001-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "LP-LIM-PAV-001-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-PAV-002",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-PAV",
+  "name": "Car Park",
+  "description": "Surfaced parking area with markings, kerbs and drainage.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-006",
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 55,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701050",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-PAV-002-ASM-001",
+    "LP-LIM-PAV-002-ASM-002",
+    "LP-LIM-PAV-002-ASM-003",
+    "LP-LIM-PAV-002-ASM-004",
+    "LP-LIM-PAV-002-ASM-005",
+    "LP-LIM-PAV-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-PAV-002-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "LP-LIM-PAV-002-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "LP-LIM-PAV-002-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "LP-LIM-PAV-002-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "LP-LIM-PAV-002-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "LP-LIM-PAV-002-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-PAV-003",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-PAV",
+  "name": "Internal Road",
+  "description": "Private roads inside the site, including kerbs, signs and road markings.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701050",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-PAV-003-ASM-001",
+    "LP-LIM-PAV-003-ASM-002",
+    "LP-LIM-PAV-003-ASM-003",
+    "LP-LIM-PAV-003-ASM-004",
+    "LP-LIM-PAV-003-ASM-005",
+    "LP-LIM-PAV-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-PAV-003-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "LP-LIM-PAV-003-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "LP-LIM-PAV-003-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "LP-LIM-PAV-003-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "LP-LIM-PAV-003-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "LP-LIM-PAV-003-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-PAV-004",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-PAV",
+  "name": "Walkway & Footpath",
+  "description": "Pedestrian walkways, covered walkways and footpaths.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701050",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-PAV-004-ASM-001",
+    "LP-LIM-PAV-004-ASM-002",
+    "LP-LIM-PAV-004-ASM-003",
+    "LP-LIM-PAV-004-ASM-004",
+    "LP-LIM-PAV-004-ASM-005",
+    "LP-LIM-PAV-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-PAV-004-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "LP-LIM-PAV-004-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "LP-LIM-PAV-004-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "LP-LIM-PAV-004-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "LP-LIM-PAV-004-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "LP-LIM-PAV-004-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-PAV-005",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-PAV",
+  "name": "Truck Parking & Staging Area",
+  "description": "Holding area for trucks waiting to load or offload.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701050",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-PAV-005-ASM-001",
+    "LP-LIM-PAV-005-ASM-002",
+    "LP-LIM-PAV-005-ASM-003",
+    "LP-LIM-PAV-005-ASM-004",
+    "LP-LIM-PAV-005-ASM-005",
+    "LP-LIM-PAV-005-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-PAV-005-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "LP-LIM-PAV-005-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "LP-LIM-PAV-005-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "LP-LIM-PAV-005-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "LP-LIM-PAV-005-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "LP-LIM-PAV-005-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-DRN-001",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-DRN",
+  "name": "Stormwater Drainage System",
+  "description": "Channels, culverts, manholes and soakaways collecting rainwater on site.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-023",
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-023"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 55,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701060",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801050"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-DRN-001-ASM-001",
+    "LP-LIM-DRN-001-ASM-002",
+    "LP-LIM-DRN-001-ASM-003",
+    "LP-LIM-DRN-001-ASM-004",
+    "LP-LIM-DRN-001-ASM-005",
+    "LP-LIM-DRN-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-DRN-001-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "LP-LIM-DRN-001-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "LP-LIM-DRN-001-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "LP-LIM-DRN-001-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "LP-LIM-DRN-001-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "LP-LIM-DRN-001-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-DRN-002",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-DRN",
+  "name": "Site Water Reticulation",
+  "description": "On-site water mains and hydrant ring main serving buildings.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701060",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801050"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-DRN-002-ASM-001",
+    "LP-LIM-DRN-002-ASM-002",
+    "LP-LIM-DRN-002-ASM-003",
+    "LP-LIM-DRN-002-ASM-004",
+    "LP-LIM-DRN-002-ASM-005",
+    "LP-LIM-DRN-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-DRN-002-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "LP-LIM-DRN-002-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "LP-LIM-DRN-002-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "LP-LIM-DRN-002-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "LP-LIM-DRN-002-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "LP-LIM-DRN-002-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-DRN-003",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-DRN",
+  "name": "Site Sewer Reticulation",
+  "description": "On-site sewer lines and manholes connecting to the municipal sewer or treatment plant.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701060",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801050"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-DRN-003-ASM-001",
+    "LP-LIM-DRN-003-ASM-002",
+    "LP-LIM-DRN-003-ASM-003",
+    "LP-LIM-DRN-003-ASM-004",
+    "LP-LIM-DRN-003-ASM-005",
+    "LP-LIM-DRN-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-DRN-003-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "LP-LIM-DRN-003-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "LP-LIM-DRN-003-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "LP-LIM-DRN-003-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "LP-LIM-DRN-003-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "LP-LIM-DRN-003-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-DRN-004",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-DRN",
+  "name": "Site Electrical Reticulation",
+  "description": "Underground cables, ducts and kiosks distributing power between buildings.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701060",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801050"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-DRN-004-ASM-001",
+    "LP-LIM-DRN-004-ASM-002",
+    "LP-LIM-DRN-004-ASM-003",
+    "LP-LIM-DRN-004-ASM-004",
+    "LP-LIM-DRN-004-ASM-005",
+    "LP-LIM-DRN-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-DRN-004-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "LP-LIM-DRN-004-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "LP-LIM-DRN-004-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "LP-LIM-DRN-004-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "LP-LIM-DRN-004-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "LP-LIM-DRN-004-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-DRN-005",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-DRN",
+  "name": "Rainwater Harvesting System",
+  "description": "Gutters, collection tanks and pumps that store rainwater for reuse.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701060",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801050"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-DRN-005-ASM-001",
+    "LP-LIM-DRN-005-ASM-002",
+    "LP-LIM-DRN-005-ASM-003",
+    "LP-LIM-DRN-005-ASM-004",
+    "LP-LIM-DRN-005-ASM-005",
+    "LP-LIM-DRN-005-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-DRN-005-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "LP-LIM-DRN-005-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "LP-LIM-DRN-005-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "LP-LIM-DRN-005-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "LP-LIM-DRN-005-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "LP-LIM-DRN-005-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-LSC-001",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-LSC",
+  "name": "Landscaped Grounds",
+  "description": "Lawns, planting, irrigation and garden features around buildings.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701070",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-LSC-001-ASM-001",
+    "LP-LIM-LSC-001-ASM-002",
+    "LP-LIM-LSC-001-ASM-003",
+    "LP-LIM-LSC-001-ASM-004",
+    "LP-LIM-LSC-001-ASM-005",
+    "LP-LIM-LSC-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-LSC-001-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "LP-LIM-LSC-001-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "LP-LIM-LSC-001-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "LP-LIM-LSC-001-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "LP-LIM-LSC-001-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "LP-LIM-LSC-001-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-LSC-002",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-LSC",
+  "name": "Earthworks & Site Levelling",
+  "description": "Cut-and-fill, terracing and platform preparation capitalised as a site improvement.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701070",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-LSC-002-ASM-001",
+    "LP-LIM-LSC-002-ASM-002",
+    "LP-LIM-LSC-002-ASM-003",
+    "LP-LIM-LSC-002-ASM-004",
+    "LP-LIM-LSC-002-ASM-005",
+    "LP-LIM-LSC-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-LSC-002-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "LP-LIM-LSC-002-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "LP-LIM-LSC-002-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "LP-LIM-LSC-002-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "LP-LIM-LSC-002-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "LP-LIM-LSC-002-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-LSC-003",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-LSC",
+  "name": "Retaining Wall",
+  "description": "Gravity, cantilever or gabion wall retaining earth at level changes.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-008",
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-008"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 55,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701070",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-LSC-003-ASM-001",
+    "LP-LIM-LSC-003-ASM-002",
+    "LP-LIM-LSC-003-ASM-003",
+    "LP-LIM-LSC-003-ASM-004",
+    "LP-LIM-LSC-003-ASM-005",
+    "LP-LIM-LSC-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-LSC-003-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "LP-LIM-LSC-003-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "LP-LIM-LSC-003-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "LP-LIM-LSC-003-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "LP-LIM-LSC-003-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "LP-LIM-LSC-003-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-LSC-004",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-LSC",
+  "name": "Sports Ground",
+  "description": "Playing field, court or track on company land.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-T-LAND-IMPROVEMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LND-012",
+   "ATT-LND-011",
+   "ATT-LND-013"
+  ],
+  "attributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701070",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-011",
+    "ATT-LND-012",
+    "ATT-LND-013",
+    "ATT-CIV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND_IMPROVEMENT",
+   "label": "Land improvement",
+   "guidance": "Measure the quantity (m of fence, m² of paving) from the as-built drawing or bill of quantities.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Improvement type",
+    "Quantity",
+    "Unit",
+    "Main construction material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-LSC-004-ASM-001",
+    "LP-LIM-LSC-004-ASM-002",
+    "LP-LIM-LSC-004-ASM-003",
+    "LP-LIM-LSC-004-ASM-004",
+    "LP-LIM-LSC-004-ASM-005",
+    "LP-LIM-LSC-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-LSC-004-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "LP-LIM-LSC-004-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "LP-LIM-LSC-004-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "LP-LIM-LSC-004-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "LP-LIM-LSC-004-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "LP-LIM-LSC-004-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-LIT-001",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-LIT",
+  "name": "Floodlight Mast",
+  "description": "High-mast or pole-mounted floodlights for yards and loading areas.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-LIGHTING",
+   "PRF-T-LIGHTING"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-008",
+   "ATT-ELC-041",
+   "ATT-ELC-004",
+   "ATT-ELC-040"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-ELC-041",
+   "ATT-ELC-004",
+   "ATT-ELC-040",
+   "ATT-PHY-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-042",
+   "ATT-ELC-043",
+   "ATT-CIV-008"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-ELC-041",
+   "ATT-ELC-004",
+   "ATT-ELC-040",
+   "ATT-PHY-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-LND-011"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 61,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701080",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-ELC-041",
+    "ATT-ELC-004",
+    "ATT-ELC-040",
+    "ATT-PHY-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-LND-011"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LIGHTING",
+   "label": "Lighting",
+   "guidance": "Watts, lumens and IP rating are on the luminaire label or datasheet.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Lamp technology",
+    "Rated power",
+    "Luminous flux",
+    "Ingress protection rating",
+    "Asset name",
+    "Lifecycle status",
+    "Improvement type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-LIT-001-ASM-001",
+    "LP-LIM-LIT-001-ASM-002",
+    "LP-LIM-LIT-001-ASM-003",
+    "LP-LIM-LIT-001-ASM-004",
+    "LP-LIM-LIT-001-ASM-005",
+    "LP-LIM-LIT-001-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "light"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-LIT-001-ASM-001",
+    "name": "Luminaire housing and lens",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "light",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0017"
+   },
+   {
+    "code": "LP-LIM-LIT-001-ASM-002",
+    "name": "Lamp or LED module",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "light",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0018"
+   },
+   {
+    "code": "LP-LIM-LIT-001-ASM-003",
+    "name": "Driver or ballast",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "light",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0019"
+   },
+   {
+    "code": "LP-LIM-LIT-001-ASM-004",
+    "name": "Wiring and connection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "light",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0020"
+   },
+   {
+    "code": "LP-LIM-LIT-001-ASM-005",
+    "name": "Mounting and support",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "light",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0021"
+   },
+   {
+    "code": "LP-LIM-LIT-001-ASM-006",
+    "name": "Emergency battery if fitted",
+    "technicalFamilyCode": "POWER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "light",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0022"
+   }
+  ]
+ },
+ {
+  "code": "LP-LIM-LIT-002",
+  "groupCode": "LP",
+  "categoryCode": "LP-LIM",
+  "subcategoryCode": "LP-LIM-LIT",
+  "name": "Street & Perimeter Lighting",
+  "description": "Pole-mounted lighting along internal roads and perimeters.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND-IMPROVEMENT",
+   "PRF-MAINT",
+   "PRF-LIGHTING",
+   "PRF-T-LIGHTING"
+  ],
+  "specificAttributes": [
+   "ATT-ELC-041",
+   "ATT-ELC-004",
+   "ATT-ELC-040"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-ELC-041",
+   "ATT-ELC-004",
+   "ATT-ELC-040",
+   "ATT-PHY-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-LND-011",
+   "ATT-LND-012",
+   "ATT-LND-013",
+   "ATT-CIV-004",
+   "ATT-CIV-005",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ELC-042",
+   "ATT-ELC-043"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-ELC-041",
+   "ATT-ELC-004",
+   "ATT-ELC-040",
+   "ATT-PHY-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-LND-011"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701080",
+    "10901010"
+   ],
+   "depreciationGLCandidates": [
+    "61001070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10801070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-ELC-041",
+    "ATT-ELC-004",
+    "ATT-ELC-040",
+    "ATT-PHY-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-LND-011"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LIGHTING",
+   "label": "Lighting",
+   "guidance": "Watts, lumens and IP rating are on the luminaire label or datasheet.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Lamp technology",
+    "Rated power",
+    "Luminous flux",
+    "Ingress protection rating",
+    "Asset name",
+    "Lifecycle status",
+    "Improvement type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LP-LIM-LIT-002-ASM-001",
+    "LP-LIM-LIT-002-ASM-002",
+    "LP-LIM-LIT-002-ASM-003",
+    "LP-LIM-LIT-002-ASM-004",
+    "LP-LIM-LIT-002-ASM-005",
+    "LP-LIM-LIT-002-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "light"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "LP-LIM-LIT-002-ASM-001",
+    "name": "Luminaire housing and lens",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "light",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0017"
+   },
+   {
+    "code": "LP-LIM-LIT-002-ASM-002",
+    "name": "Lamp or LED module",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "light",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0018"
+   },
+   {
+    "code": "LP-LIM-LIT-002-ASM-003",
+    "name": "Driver or ballast",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "light",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0019"
+   },
+   {
+    "code": "LP-LIM-LIT-002-ASM-004",
+    "name": "Wiring and connection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "light",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0020"
+   },
+   {
+    "code": "LP-LIM-LIT-002-ASM-005",
+    "name": "Mounting and support",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "light",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0021"
+   },
+   {
+    "code": "LP-LIM-LIT-002-ASM-006",
+    "name": "Emergency battery if fitted",
+    "technicalFamilyCode": "POWER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "light",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0022"
+   }
+  ]
+ }
+]

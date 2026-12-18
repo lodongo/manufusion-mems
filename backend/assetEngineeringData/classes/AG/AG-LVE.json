@@ -1,0 +1,4001 @@
+[
+ {
+  "code": "AG-LVE-DAI-001",
+  "groupCode": "AG",
+  "categoryCode": "AG-LVE",
+  "subcategoryCode": "AG-LVE-DAI",
+  "name": "Milking Machine / Parlour",
+  "description": "Milking machine or parlour with clusters, pulsators and vacuum pump.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-FARM-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-AGR-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-AGR-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FARM_EQUIPMENT",
+   "label": "Livestock / aquaculture / forestry equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Milking units / points",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-LVE-DAI-001-ASM-001",
+    "AG-LVE-DAI-001-ASM-002",
+    "AG-LVE-DAI-001-ASM-003",
+    "AG-LVE-DAI-001-ASM-004",
+    "AG-LVE-DAI-001-ASM-005",
+    "AG-LVE-DAI-001-ASM-006",
+    "AG-LVE-DAI-001-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "agriculture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AG-LVE-DAI-001-ASM-001",
+    "name": "Frame and hitch assembly",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0871"
+   },
+   {
+    "code": "AG-LVE-DAI-001-ASM-002",
+    "name": "Power take-off and transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0872"
+   },
+   {
+    "code": "AG-LVE-DAI-001-ASM-003",
+    "name": "Working implement or crop-contact assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0873"
+   },
+   {
+    "code": "AG-LVE-DAI-001-ASM-004",
+    "name": "Drive and bearings",
+    "technicalFamilyCode": "ROT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0874"
+   },
+   {
+    "code": "AG-LVE-DAI-001-ASM-005",
+    "name": "Hydraulic lift and control",
+    "technicalFamilyCode": "HYD",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0875"
+   },
+   {
+    "code": "AG-LVE-DAI-001-ASM-006",
+    "name": "Safety guards and access",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0876"
+   },
+   {
+    "code": "AG-LVE-DAI-001-ASM-007",
+    "name": "Lubrication points",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0877"
+   }
+  ]
+ },
+ {
+  "code": "AG-LVE-DAI-002",
+  "groupCode": "AG",
+  "categoryCode": "AG-LVE",
+  "subcategoryCode": "AG-LVE-DAI",
+  "name": "Milking Robot",
+  "description": "Automated station milking cows without an operator.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-FARM-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-AGR-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-AGR-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FARM_EQUIPMENT",
+   "label": "Livestock / aquaculture / forestry equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Milking units / points",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-LVE-DAI-002-ASM-001",
+    "AG-LVE-DAI-002-ASM-002",
+    "AG-LVE-DAI-002-ASM-003",
+    "AG-LVE-DAI-002-ASM-004",
+    "AG-LVE-DAI-002-ASM-005",
+    "AG-LVE-DAI-002-ASM-006",
+    "AG-LVE-DAI-002-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "agriculture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AG-LVE-DAI-002-ASM-001",
+    "name": "Frame and hitch assembly",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0871"
+   },
+   {
+    "code": "AG-LVE-DAI-002-ASM-002",
+    "name": "Power take-off and transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0872"
+   },
+   {
+    "code": "AG-LVE-DAI-002-ASM-003",
+    "name": "Working implement or crop-contact assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0873"
+   },
+   {
+    "code": "AG-LVE-DAI-002-ASM-004",
+    "name": "Drive and bearings",
+    "technicalFamilyCode": "ROT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0874"
+   },
+   {
+    "code": "AG-LVE-DAI-002-ASM-005",
+    "name": "Hydraulic lift and control",
+    "technicalFamilyCode": "HYD",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0875"
+   },
+   {
+    "code": "AG-LVE-DAI-002-ASM-006",
+    "name": "Safety guards and access",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0876"
+   },
+   {
+    "code": "AG-LVE-DAI-002-ASM-007",
+    "name": "Lubrication points",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0877"
+   }
+  ]
+ },
+ {
+  "code": "AG-LVE-DAI-003",
+  "groupCode": "AG",
+  "categoryCode": "AG-LVE",
+  "subcategoryCode": "AG-LVE-DAI",
+  "name": "Bulk Milk Cooler",
+  "description": "Refrigerated farm tank cooling and holding milk until collection.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-REFRIGERATION",
+   "PRF-T-FARM-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-AGR-015"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-THM-003",
+   "ATT-THM-004",
+   "ATT-THM-001",
+   "ATT-THM-005",
+   "ATT-THM-007",
+   "ATT-THM-008",
+   "ATT-THM-009",
+   "ATT-THM-012"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-THM-003",
+   "ATT-THM-004",
+   "ATT-THM-001"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 75,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-AGR-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-THM-003",
+    "ATT-THM-004",
+    "ATT-THM-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FARM_EQUIPMENT",
+   "label": "Livestock / aquaculture / forestry equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Milk tank capacity",
+    "Asset name",
+    "Lifecycle status",
+    "Refrigerant",
+    "Refrigerant charge",
+    "Cooling capacity"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-LVE-DAI-003-ASM-001",
+    "AG-LVE-DAI-003-ASM-002",
+    "AG-LVE-DAI-003-ASM-003",
+    "AG-LVE-DAI-003-ASM-004",
+    "AG-LVE-DAI-003-ASM-005",
+    "AG-LVE-DAI-003-ASM-006",
+    "AG-LVE-DAI-003-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "agriculture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AG-LVE-DAI-003-ASM-001",
+    "name": "Frame and hitch assembly",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0871"
+   },
+   {
+    "code": "AG-LVE-DAI-003-ASM-002",
+    "name": "Power take-off and transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0872"
+   },
+   {
+    "code": "AG-LVE-DAI-003-ASM-003",
+    "name": "Working implement or crop-contact assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0873"
+   },
+   {
+    "code": "AG-LVE-DAI-003-ASM-004",
+    "name": "Drive and bearings",
+    "technicalFamilyCode": "ROT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0874"
+   },
+   {
+    "code": "AG-LVE-DAI-003-ASM-005",
+    "name": "Hydraulic lift and control",
+    "technicalFamilyCode": "HYD",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0875"
+   },
+   {
+    "code": "AG-LVE-DAI-003-ASM-006",
+    "name": "Safety guards and access",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0876"
+   },
+   {
+    "code": "AG-LVE-DAI-003-ASM-007",
+    "name": "Lubrication points",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0877"
+   }
+  ]
+ },
+ {
+  "code": "AG-LVE-DAI-004",
+  "groupCode": "AG",
+  "categoryCode": "AG-LVE",
+  "subcategoryCode": "AG-LVE-DAI",
+  "name": "Milk Collection Can Set",
+  "description": "Aluminium milk cans recorded as a set.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-POOLED",
+   "PRF-T-FARM-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-IDN-027"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 69,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-IDN-027"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FARM_EQUIPMENT",
+   "label": "Livestock / aquaculture / forestry equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status",
+    "Quantity"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-LVE-DAI-004-ASM-001",
+    "AG-LVE-DAI-004-ASM-002",
+    "AG-LVE-DAI-004-ASM-003",
+    "AG-LVE-DAI-004-ASM-004",
+    "AG-LVE-DAI-004-ASM-005",
+    "AG-LVE-DAI-004-ASM-006",
+    "AG-LVE-DAI-004-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "agriculture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AG-LVE-DAI-004-ASM-001",
+    "name": "Frame and hitch assembly",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0871"
+   },
+   {
+    "code": "AG-LVE-DAI-004-ASM-002",
+    "name": "Power take-off and transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0872"
+   },
+   {
+    "code": "AG-LVE-DAI-004-ASM-003",
+    "name": "Working implement or crop-contact assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0873"
+   },
+   {
+    "code": "AG-LVE-DAI-004-ASM-004",
+    "name": "Drive and bearings",
+    "technicalFamilyCode": "ROT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0874"
+   },
+   {
+    "code": "AG-LVE-DAI-004-ASM-005",
+    "name": "Hydraulic lift and control",
+    "technicalFamilyCode": "HYD",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0875"
+   },
+   {
+    "code": "AG-LVE-DAI-004-ASM-006",
+    "name": "Safety guards and access",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0876"
+   },
+   {
+    "code": "AG-LVE-DAI-004-ASM-007",
+    "name": "Lubrication points",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0877"
+   }
+  ]
+ },
+ {
+  "code": "AG-LVE-FED-001",
+  "groupCode": "AG",
+  "categoryCode": "AG-LVE",
+  "subcategoryCode": "AG-LVE-FED",
+  "name": "TMR Feed Mixer Wagon",
+  "description": "Wagon mixing a total mixed ration for dairy cattle.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-FARM-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-PRC-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PRC-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-PRC-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-PRC-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FARM_EQUIPMENT",
+   "label": "Livestock / aquaculture / forestry equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Working volume",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-LVE-FED-001-ASM-001",
+    "AG-LVE-FED-001-ASM-002",
+    "AG-LVE-FED-001-ASM-003",
+    "AG-LVE-FED-001-ASM-004",
+    "AG-LVE-FED-001-ASM-005",
+    "AG-LVE-FED-001-ASM-006",
+    "AG-LVE-FED-001-ASM-007",
+    "AG-LVE-FED-001-ASM-008",
+    "AG-LVE-FED-001-ASM-009",
+    "AG-LVE-FED-001-ASM-010"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "mixer"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 10
+  },
+  "assemblies": [
+   {
+    "code": "AG-LVE-FED-001-ASM-001",
+    "name": "Mixing vessel",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mixer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0093"
+   },
+   {
+    "code": "AG-LVE-FED-001-ASM-002",
+    "name": "Agitator impeller or paddles",
+    "technicalFamilyCode": "ROT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mixer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0094"
+   },
+   {
+    "code": "AG-LVE-FED-001-ASM-003",
+    "name": "Agitator shaft",
+    "technicalFamilyCode": "ROT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mixer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0095"
+   },
+   {
+    "code": "AG-LVE-FED-001-ASM-004",
+    "name": "Agitator bearing and seal",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mixer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0096"
+   },
+   {
+    "code": "AG-LVE-FED-001-ASM-005",
+    "name": "Motor and gearbox",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mixer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0097"
+   },
+   {
+    "code": "AG-LVE-FED-001-ASM-006",
+    "name": "Baffle and internal supports",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mixer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0098"
+   },
+   {
+    "code": "AG-LVE-FED-001-ASM-007",
+    "name": "Dosing and feed connections",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mixer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0099"
+   },
+   {
+    "code": "AG-LVE-FED-001-ASM-008",
+    "name": "Discharge valve",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mixer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0100"
+   },
+   {
+    "code": "AG-LVE-FED-001-ASM-009",
+    "name": "CIP or washdown",
+    "technicalFamilyCode": "HYG",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mixer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0101"
+   },
+   {
+    "code": "AG-LVE-FED-001-ASM-010",
+    "name": "Temperature and level sensors",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "mixer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0102"
+   }
+  ]
+ },
+ {
+  "code": "AG-LVE-FED-002",
+  "groupCode": "AG",
+  "categoryCode": "AG-LVE",
+  "subcategoryCode": "AG-LVE-FED",
+  "name": "Feed Grinder / Chaff Cutter",
+  "description": "Machine chopping or grinding forage and grain.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-FARM-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FARM_EQUIPMENT",
+   "label": "Livestock / aquaculture / forestry equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-LVE-FED-002-ASM-001",
+    "AG-LVE-FED-002-ASM-002",
+    "AG-LVE-FED-002-ASM-003",
+    "AG-LVE-FED-002-ASM-004",
+    "AG-LVE-FED-002-ASM-005",
+    "AG-LVE-FED-002-ASM-006",
+    "AG-LVE-FED-002-ASM-007",
+    "AG-LVE-FED-002-ASM-008",
+    "AG-LVE-FED-002-ASM-009"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "machine_tool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 9
+  },
+  "assemblies": [
+   {
+    "code": "AG-LVE-FED-002-ASM-001",
+    "name": "Machine bed and slideways",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0314"
+   },
+   {
+    "code": "AG-LVE-FED-002-ASM-002",
+    "name": "Spindle and bearings",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0315"
+   },
+   {
+    "code": "AG-LVE-FED-002-ASM-003",
+    "name": "Chuck, fixture or tool holder",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0316"
+   },
+   {
+    "code": "AG-LVE-FED-002-ASM-004",
+    "name": "Axis feed drives and ball screws",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0317"
+   },
+   {
+    "code": "AG-LVE-FED-002-ASM-005",
+    "name": "Tooling and cutting assembly",
+    "technicalFamilyCode": "BLADE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0318"
+   },
+   {
+    "code": "AG-LVE-FED-002-ASM-006",
+    "name": "Coolant and chip removal",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0319"
+   },
+   {
+    "code": "AG-LVE-FED-002-ASM-007",
+    "name": "CNC and position feedback",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0320"
+   },
+   {
+    "code": "AG-LVE-FED-002-ASM-008",
+    "name": "Lubrication system",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0321"
+   },
+   {
+    "code": "AG-LVE-FED-002-ASM-009",
+    "name": "Safety enclosure",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "machine_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0275"
+   }
+  ]
+ },
+ {
+  "code": "AG-LVE-FED-003",
+  "groupCode": "AG",
+  "categoryCode": "AG-LVE",
+  "subcategoryCode": "AG-LVE-FED",
+  "name": "Livestock Weighing Scale",
+  "description": "Scale weighing animals.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-WEIGHING",
+   "PRF-T-FARM-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-INS-011",
+   "ATT-INS-012",
+   "ATT-INS-013",
+   "ATT-INS-014",
+   "ATT-INS-015",
+   "ATT-INS-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INS-011"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 72,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INS-011"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FARM_EQUIPMENT",
+   "label": "Livestock / aquaculture / forestry equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status",
+    "Weighing capacity"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-LVE-FED-003-ASM-001",
+    "AG-LVE-FED-003-ASM-002",
+    "AG-LVE-FED-003-ASM-003",
+    "AG-LVE-FED-003-ASM-004",
+    "AG-LVE-FED-003-ASM-005",
+    "AG-LVE-FED-003-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "instrument"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "AG-LVE-FED-003-ASM-001",
+    "name": "Primary sensing element",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "instrument",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0489"
+   },
+   {
+    "code": "AG-LVE-FED-003-ASM-002",
+    "name": "Transmitter and signal conditioning",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "instrument",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0490"
+   },
+   {
+    "code": "AG-LVE-FED-003-ASM-003",
+    "name": "Process connection or probe holder",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "instrument",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0491"
+   },
+   {
+    "code": "AG-LVE-FED-003-ASM-004",
+    "name": "Local indicator and interface",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "instrument",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0492"
+   },
+   {
+    "code": "AG-LVE-FED-003-ASM-005",
+    "name": "Power and signal connection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "instrument",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0493"
+   },
+   {
+    "code": "AG-LVE-FED-003-ASM-006",
+    "name": "Mounting and protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "instrument",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0494"
+   }
+  ]
+ },
+ {
+  "code": "AG-LVE-FED-004",
+  "groupCode": "AG",
+  "categoryCode": "AG-LVE",
+  "subcategoryCode": "AG-LVE-FED",
+  "name": "Cattle Crush / Handling System",
+  "description": "Crush and races holding cattle for treatment.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-FARM-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FARM_EQUIPMENT",
+   "label": "Livestock / aquaculture / forestry equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-LVE-FED-004-ASM-001",
+    "AG-LVE-FED-004-ASM-002",
+    "AG-LVE-FED-004-ASM-003",
+    "AG-LVE-FED-004-ASM-004",
+    "AG-LVE-FED-004-ASM-005",
+    "AG-LVE-FED-004-ASM-006",
+    "AG-LVE-FED-004-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "agriculture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AG-LVE-FED-004-ASM-001",
+    "name": "Frame and hitch assembly",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0871"
+   },
+   {
+    "code": "AG-LVE-FED-004-ASM-002",
+    "name": "Power take-off and transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0872"
+   },
+   {
+    "code": "AG-LVE-FED-004-ASM-003",
+    "name": "Working implement or crop-contact assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0873"
+   },
+   {
+    "code": "AG-LVE-FED-004-ASM-004",
+    "name": "Drive and bearings",
+    "technicalFamilyCode": "ROT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0874"
+   },
+   {
+    "code": "AG-LVE-FED-004-ASM-005",
+    "name": "Hydraulic lift and control",
+    "technicalFamilyCode": "HYD",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0875"
+   },
+   {
+    "code": "AG-LVE-FED-004-ASM-006",
+    "name": "Safety guards and access",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0876"
+   },
+   {
+    "code": "AG-LVE-FED-004-ASM-007",
+    "name": "Lubrication points",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0877"
+   }
+  ]
+ },
+ {
+  "code": "AG-LVE-PLT-001",
+  "groupCode": "AG",
+  "categoryCode": "AG-LVE",
+  "subcategoryCode": "AG-LVE-PLT",
+  "name": "Incubator / Hatcher",
+  "description": "Machine incubating and hatching eggs.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-FARM-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-AGR-016"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-016",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-016",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-AGR-016",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FARM_EQUIPMENT",
+   "label": "Livestock / aquaculture / forestry equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Egg capacity",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-LVE-PLT-001-ASM-001",
+    "AG-LVE-PLT-001-ASM-002",
+    "AG-LVE-PLT-001-ASM-003",
+    "AG-LVE-PLT-001-ASM-004",
+    "AG-LVE-PLT-001-ASM-005",
+    "AG-LVE-PLT-001-ASM-006",
+    "AG-LVE-PLT-001-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "agriculture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AG-LVE-PLT-001-ASM-001",
+    "name": "Frame and hitch assembly",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0871"
+   },
+   {
+    "code": "AG-LVE-PLT-001-ASM-002",
+    "name": "Power take-off and transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0872"
+   },
+   {
+    "code": "AG-LVE-PLT-001-ASM-003",
+    "name": "Working implement or crop-contact assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0873"
+   },
+   {
+    "code": "AG-LVE-PLT-001-ASM-004",
+    "name": "Drive and bearings",
+    "technicalFamilyCode": "ROT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0874"
+   },
+   {
+    "code": "AG-LVE-PLT-001-ASM-005",
+    "name": "Hydraulic lift and control",
+    "technicalFamilyCode": "HYD",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0875"
+   },
+   {
+    "code": "AG-LVE-PLT-001-ASM-006",
+    "name": "Safety guards and access",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0876"
+   },
+   {
+    "code": "AG-LVE-PLT-001-ASM-007",
+    "name": "Lubrication points",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0877"
+   }
+  ]
+ },
+ {
+  "code": "AG-LVE-PLT-002",
+  "groupCode": "AG",
+  "categoryCode": "AG-LVE",
+  "subcategoryCode": "AG-LVE-PLT",
+  "name": "Poultry Feeding & Drinking System",
+  "description": "Automated feed and water lines in a poultry house.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-FARM-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-AGR-017"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-017",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-017",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-AGR-017",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FARM_EQUIPMENT",
+   "label": "Livestock / aquaculture / forestry equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Bird / animal capacity",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-LVE-PLT-002-ASM-001",
+    "AG-LVE-PLT-002-ASM-002",
+    "AG-LVE-PLT-002-ASM-003",
+    "AG-LVE-PLT-002-ASM-004",
+    "AG-LVE-PLT-002-ASM-005",
+    "AG-LVE-PLT-002-ASM-006",
+    "AG-LVE-PLT-002-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "agriculture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AG-LVE-PLT-002-ASM-001",
+    "name": "Frame and hitch assembly",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0871"
+   },
+   {
+    "code": "AG-LVE-PLT-002-ASM-002",
+    "name": "Power take-off and transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0872"
+   },
+   {
+    "code": "AG-LVE-PLT-002-ASM-003",
+    "name": "Working implement or crop-contact assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0873"
+   },
+   {
+    "code": "AG-LVE-PLT-002-ASM-004",
+    "name": "Drive and bearings",
+    "technicalFamilyCode": "ROT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0874"
+   },
+   {
+    "code": "AG-LVE-PLT-002-ASM-005",
+    "name": "Hydraulic lift and control",
+    "technicalFamilyCode": "HYD",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0875"
+   },
+   {
+    "code": "AG-LVE-PLT-002-ASM-006",
+    "name": "Safety guards and access",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0876"
+   },
+   {
+    "code": "AG-LVE-PLT-002-ASM-007",
+    "name": "Lubrication points",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0877"
+   }
+  ]
+ },
+ {
+  "code": "AG-LVE-PLT-003",
+  "groupCode": "AG",
+  "categoryCode": "AG-LVE",
+  "subcategoryCode": "AG-LVE-PLT",
+  "name": "Layer Cage System",
+  "description": "Battery or enriched cage system for laying hens.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-FARM-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-AGR-017"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-017",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-017",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-AGR-017",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FARM_EQUIPMENT",
+   "label": "Livestock / aquaculture / forestry equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Bird / animal capacity",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-LVE-PLT-003-ASM-001",
+    "AG-LVE-PLT-003-ASM-002",
+    "AG-LVE-PLT-003-ASM-003",
+    "AG-LVE-PLT-003-ASM-004",
+    "AG-LVE-PLT-003-ASM-005",
+    "AG-LVE-PLT-003-ASM-006",
+    "AG-LVE-PLT-003-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "agriculture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AG-LVE-PLT-003-ASM-001",
+    "name": "Frame and hitch assembly",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0871"
+   },
+   {
+    "code": "AG-LVE-PLT-003-ASM-002",
+    "name": "Power take-off and transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0872"
+   },
+   {
+    "code": "AG-LVE-PLT-003-ASM-003",
+    "name": "Working implement or crop-contact assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0873"
+   },
+   {
+    "code": "AG-LVE-PLT-003-ASM-004",
+    "name": "Drive and bearings",
+    "technicalFamilyCode": "ROT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0874"
+   },
+   {
+    "code": "AG-LVE-PLT-003-ASM-005",
+    "name": "Hydraulic lift and control",
+    "technicalFamilyCode": "HYD",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0875"
+   },
+   {
+    "code": "AG-LVE-PLT-003-ASM-006",
+    "name": "Safety guards and access",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0876"
+   },
+   {
+    "code": "AG-LVE-PLT-003-ASM-007",
+    "name": "Lubrication points",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0877"
+   }
+  ]
+ },
+ {
+  "code": "AG-LVE-PLT-004",
+  "groupCode": "AG",
+  "categoryCode": "AG-LVE",
+  "subcategoryCode": "AG-LVE-PLT",
+  "name": "Egg Grading & Packing Machine",
+  "description": "Machine grading, candling and packing eggs.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-FARM-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-AGR-016"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-016",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-AGR-016",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-AGR-016",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FARM_EQUIPMENT",
+   "label": "Livestock / aquaculture / forestry equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Egg capacity",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-LVE-PLT-004-ASM-001",
+    "AG-LVE-PLT-004-ASM-002",
+    "AG-LVE-PLT-004-ASM-003",
+    "AG-LVE-PLT-004-ASM-004",
+    "AG-LVE-PLT-004-ASM-005",
+    "AG-LVE-PLT-004-ASM-006",
+    "AG-LVE-PLT-004-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "agriculture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AG-LVE-PLT-004-ASM-001",
+    "name": "Frame and hitch assembly",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0871"
+   },
+   {
+    "code": "AG-LVE-PLT-004-ASM-002",
+    "name": "Power take-off and transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0872"
+   },
+   {
+    "code": "AG-LVE-PLT-004-ASM-003",
+    "name": "Working implement or crop-contact assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0873"
+   },
+   {
+    "code": "AG-LVE-PLT-004-ASM-004",
+    "name": "Drive and bearings",
+    "technicalFamilyCode": "ROT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0874"
+   },
+   {
+    "code": "AG-LVE-PLT-004-ASM-005",
+    "name": "Hydraulic lift and control",
+    "technicalFamilyCode": "HYD",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0875"
+   },
+   {
+    "code": "AG-LVE-PLT-004-ASM-006",
+    "name": "Safety guards and access",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0876"
+   },
+   {
+    "code": "AG-LVE-PLT-004-ASM-007",
+    "name": "Lubrication points",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0877"
+   }
+  ]
+ },
+ {
+  "code": "AG-LVE-PLT-005",
+  "groupCode": "AG",
+  "categoryCode": "AG-LVE",
+  "subcategoryCode": "AG-LVE-PLT",
+  "name": "Poultry House Climate Controller",
+  "description": "Fans, heaters and controller managing poultry house climate.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-FAN",
+   "PRF-CONTROL",
+   "PRF-T-FARM-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-FLD-043",
+   "ATT-FLD-041",
+   "ATT-FLD-042",
+   "ATT-FLD-047",
+   "ATT-CTL-001",
+   "ATT-CTL-002",
+   "ATT-CTL-003",
+   "ATT-CTL-004",
+   "ATT-CTL-005",
+   "ATT-CTL-015",
+   "ATT-CTL-006",
+   "ATT-CTL-007",
+   "ATT-CTL-008",
+   "ATT-CTL-009",
+   "ATT-CTL-010",
+   "ATT-CTL-011",
+   "ATT-CTL-012",
+   "ATT-CTL-017",
+   "ATT-CTL-018"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-FLD-043",
+   "ATT-FLD-041",
+   "ATT-CTL-001"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 85,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-FLD-043",
+    "ATT-FLD-041",
+    "ATT-CTL-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FARM_EQUIPMENT",
+   "label": "Livestock / aquaculture / forestry equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status",
+    "Fan / blower type",
+    "Air / gas flow",
+    "Controller type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-LVE-PLT-005-ASM-001",
+    "AG-LVE-PLT-005-ASM-002",
+    "AG-LVE-PLT-005-ASM-003",
+    "AG-LVE-PLT-005-ASM-004",
+    "AG-LVE-PLT-005-ASM-005",
+    "AG-LVE-PLT-005-ASM-006",
+    "AG-LVE-PLT-005-ASM-007",
+    "AG-LVE-PLT-005-ASM-008",
+    "AG-LVE-PLT-005-ASM-009"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "control"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 9
+  },
+  "assemblies": [
+   {
+    "code": "AG-LVE-PLT-005-ASM-001",
+    "name": "Controller CPU and memory",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0395"
+   },
+   {
+    "code": "AG-LVE-PLT-005-ASM-002",
+    "name": "Power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0396"
+   },
+   {
+    "code": "AG-LVE-PLT-005-ASM-003",
+    "name": "I/O modules and terminal blocks",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0397"
+   },
+   {
+    "code": "AG-LVE-PLT-005-ASM-004",
+    "name": "Communication modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0398"
+   },
+   {
+    "code": "AG-LVE-PLT-005-ASM-005",
+    "name": "Backplane and rack",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0399"
+   },
+   {
+    "code": "AG-LVE-PLT-005-ASM-006",
+    "name": "HMI and local controls",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0400"
+   },
+   {
+    "code": "AG-LVE-PLT-005-ASM-007",
+    "name": "Cabinet ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0401"
+   },
+   {
+    "code": "AG-LVE-PLT-005-ASM-008",
+    "name": "Cable management and earthing",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0402"
+   },
+   {
+    "code": "AG-LVE-PLT-005-ASM-009",
+    "name": "Backup and configuration records",
+    "technicalFamilyCode": "DATA",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0403"
+   }
+  ]
+ }
+]

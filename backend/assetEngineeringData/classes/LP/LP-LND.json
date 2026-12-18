@@ -1,0 +1,2315 @@
+[
+ {
+  "code": "LP-LND-PAR-001",
+  "groupCode": "LP",
+  "categoryCode": "LP-LND",
+  "subcategoryCode": "LP-LND-PAR",
+  "name": "Industrial Plot",
+  "description": "Land zoned and used for factories, plants, workshops or industrial yards, including land inside export processing or special economic zones.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND",
+   "PRF-T-LAND"
+  ],
+  "specificAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003"
+  ],
+  "attributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-LND-004",
+   "ATT-LND-005",
+   "ATT-LND-006",
+   "ATT-LND-007",
+   "ATT-LND-009",
+   "ATT-LND-010"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [
+   "Factory land",
+   "Industrial land"
+  ],
+  "attributeCount": 47,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701010"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-001",
+    "ATT-LND-002",
+    "ATT-LND-003",
+    "ATT-LND-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND",
+   "label": "Land / land right",
+   "guidance": "Use the title deed or lease: title / LR number, area in hectares and tenure (freehold or leasehold with expiry).",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Land area",
+    "Title / parcel number",
+    "Tenure",
+    "Survey plan / deed plan",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "LP-LND-PAR-002",
+  "groupCode": "LP",
+  "categoryCode": "LP-LND",
+  "subcategoryCode": "LP-LND-PAR",
+  "name": "Warehouse & Logistics Land",
+  "description": "Land used for warehouses, depots, distribution centres, truck yards and container stacking.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND",
+   "PRF-T-LAND"
+  ],
+  "specificAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003"
+  ],
+  "attributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-LND-004",
+   "ATT-LND-005",
+   "ATT-LND-006",
+   "ATT-LND-007",
+   "ATT-LND-009",
+   "ATT-LND-010"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 47,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701010"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-001",
+    "ATT-LND-002",
+    "ATT-LND-003",
+    "ATT-LND-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND",
+   "label": "Land / land right",
+   "guidance": "Use the title deed or lease: title / LR number, area in hectares and tenure (freehold or leasehold with expiry).",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Land area",
+    "Title / parcel number",
+    "Tenure",
+    "Survey plan / deed plan",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "LP-LND-PAR-003",
+  "groupCode": "LP",
+  "categoryCode": "LP-LND",
+  "subcategoryCode": "LP-LND-PAR",
+  "name": "Commercial Land",
+  "description": "Land held for offices, shops, showrooms or other commercial premises.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND",
+   "PRF-T-LAND"
+  ],
+  "specificAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003"
+  ],
+  "attributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-LND-004",
+   "ATT-LND-005",
+   "ATT-LND-006",
+   "ATT-LND-007",
+   "ATT-LND-009",
+   "ATT-LND-010"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 47,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701010"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-001",
+    "ATT-LND-002",
+    "ATT-LND-003",
+    "ATT-LND-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND",
+   "label": "Land / land right",
+   "guidance": "Use the title deed or lease: title / LR number, area in hectares and tenure (freehold or leasehold with expiry).",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Land area",
+    "Title / parcel number",
+    "Tenure",
+    "Survey plan / deed plan",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "LP-LND-PAR-004",
+  "groupCode": "LP",
+  "categoryCode": "LP-LND",
+  "subcategoryCode": "LP-LND-PAR",
+  "name": "Residential Land",
+  "description": "Land used for staff housing, estates or managers' residences.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND",
+   "PRF-T-LAND"
+  ],
+  "specificAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003"
+  ],
+  "attributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-LND-004",
+   "ATT-LND-005",
+   "ATT-LND-006",
+   "ATT-LND-007",
+   "ATT-LND-009",
+   "ATT-LND-010"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 47,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701010"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-001",
+    "ATT-LND-002",
+    "ATT-LND-003",
+    "ATT-LND-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND",
+   "label": "Land / land right",
+   "guidance": "Use the title deed or lease: title / LR number, area in hectares and tenure (freehold or leasehold with expiry).",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Land area",
+    "Title / parcel number",
+    "Tenure",
+    "Survey plan / deed plan",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "LP-LND-PAR-005",
+  "groupCode": "LP",
+  "categoryCode": "LP-LND",
+  "subcategoryCode": "LP-LND-PAR",
+  "name": "Agricultural Land",
+  "description": "Arable, plantation, pasture or orchard land used for crops, tea, coffee, sugarcane or livestock.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND",
+   "PRF-T-LAND"
+  ],
+  "specificAttributes": [
+   "ATT-LND-006",
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003"
+  ],
+  "attributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-LND-004",
+   "ATT-LND-005",
+   "ATT-LND-006",
+   "ATT-LND-007",
+   "ATT-LND-009",
+   "ATT-LND-010"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [
+   "Farm land",
+   "Estate land"
+  ],
+  "attributeCount": 47,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701090"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-001",
+    "ATT-LND-002",
+    "ATT-LND-003",
+    "ATT-LND-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND",
+   "label": "Land / land right",
+   "guidance": "Use the title deed or lease: title / LR number, area in hectares and tenure (freehold or leasehold with expiry).",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Land area",
+    "Title / parcel number",
+    "Tenure",
+    "Survey plan / deed plan",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "LP-LND-PAR-006",
+  "groupCode": "LP",
+  "categoryCode": "LP-LND",
+  "subcategoryCode": "LP-LND-PAR",
+  "name": "Forest & Woodland",
+  "description": "Land under natural forest or timber plantation, recorded separately from the trees growing on it.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND",
+   "PRF-T-LAND"
+  ],
+  "specificAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003"
+  ],
+  "attributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-LND-004",
+   "ATT-LND-005",
+   "ATT-LND-006",
+   "ATT-LND-007",
+   "ATT-LND-009",
+   "ATT-LND-010"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 47,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701090"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-001",
+    "ATT-LND-002",
+    "ATT-LND-003",
+    "ATT-LND-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND",
+   "label": "Land / land right",
+   "guidance": "Use the title deed or lease: title / LR number, area in hectares and tenure (freehold or leasehold with expiry).",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Land area",
+    "Title / parcel number",
+    "Tenure",
+    "Survey plan / deed plan",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "LP-LND-PAR-007",
+  "groupCode": "LP",
+  "categoryCode": "LP-LND",
+  "subcategoryCode": "LP-LND-PAR",
+  "name": "Conservation & Riparian Land",
+  "description": "Land set aside for conservation, wetlands, riparian buffers or community use that cannot be developed.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND",
+   "PRF-T-LAND"
+  ],
+  "specificAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003"
+  ],
+  "attributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-LND-004",
+   "ATT-LND-005",
+   "ATT-LND-006",
+   "ATT-LND-007",
+   "ATT-LND-009",
+   "ATT-LND-010"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 47,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701010"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-001",
+    "ATT-LND-002",
+    "ATT-LND-003",
+    "ATT-LND-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND",
+   "label": "Land / land right",
+   "guidance": "Use the title deed or lease: title / LR number, area in hectares and tenure (freehold or leasehold with expiry).",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Land area",
+    "Title / parcel number",
+    "Tenure",
+    "Survey plan / deed plan",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "LP-LND-PAR-008",
+  "groupCode": "LP",
+  "categoryCode": "LP-LND",
+  "subcategoryCode": "LP-LND-PAR",
+  "name": "Quarry & Extraction Land",
+  "description": "Surface land over a quarry, borrow pit or mine, separate from the mineral right.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND",
+   "PRF-T-LAND"
+  ],
+  "specificAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003"
+  ],
+  "attributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-LND-004",
+   "ATT-LND-005",
+   "ATT-LND-006",
+   "ATT-LND-007",
+   "ATT-LND-009",
+   "ATT-LND-010"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 47,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701100"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-001",
+    "ATT-LND-002",
+    "ATT-LND-003",
+    "ATT-LND-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND",
+   "label": "Land / land right",
+   "guidance": "Use the title deed or lease: title / LR number, area in hectares and tenure (freehold or leasehold with expiry).",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Land area",
+    "Title / parcel number",
+    "Tenure",
+    "Survey plan / deed plan",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "LP-LND-PAR-009",
+  "groupCode": "LP",
+  "categoryCode": "LP-LND",
+  "subcategoryCode": "LP-LND-PAR",
+  "name": "Investment Land",
+  "description": "Land held to earn rentals or for capital appreciation rather than for own use (investment property).",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND",
+   "PRF-T-LAND"
+  ],
+  "specificAttributes": [
+   "ATT-FIN-009",
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003"
+  ],
+  "attributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-LND-004",
+   "ATT-LND-005",
+   "ATT-LND-006",
+   "ATT-LND-007",
+   "ATT-LND-009",
+   "ATT-LND-010"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 47,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701010"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-001",
+    "ATT-LND-002",
+    "ATT-LND-003",
+    "ATT-LND-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND",
+   "label": "Land / land right",
+   "guidance": "Use the title deed or lease: title / LR number, area in hectares and tenure (freehold or leasehold with expiry).",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Land area",
+    "Title / parcel number",
+    "Tenure",
+    "Survey plan / deed plan",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "LP-LND-PAR-010",
+  "groupCode": "LP",
+  "categoryCode": "LP-LND",
+  "subcategoryCode": "LP-LND-PAR",
+  "name": "Vacant / Undeveloped Plot",
+  "description": "Land held for future development with no current productive use.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND",
+   "PRF-T-LAND"
+  ],
+  "specificAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003"
+  ],
+  "attributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-LND-004",
+   "ATT-LND-005",
+   "ATT-LND-006",
+   "ATT-LND-007",
+   "ATT-LND-009",
+   "ATT-LND-010"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 47,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701010"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-001",
+    "ATT-LND-002",
+    "ATT-LND-003",
+    "ATT-LND-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND",
+   "label": "Land / land right",
+   "guidance": "Use the title deed or lease: title / LR number, area in hectares and tenure (freehold or leasehold with expiry).",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Land area",
+    "Title / parcel number",
+    "Tenure",
+    "Survey plan / deed plan",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "LP-LND-PAR-011",
+  "groupCode": "LP",
+  "categoryCode": "LP-LND",
+  "subcategoryCode": "LP-LND-PAR",
+  "name": "Leasehold Land Interest",
+  "description": "Prepaid leasehold or right-of-occupancy interest in land, amortised over the remaining lease term.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-LAND",
+   "PRF-T-LAND"
+  ],
+  "specificAttributes": [
+   "ATT-LND-004",
+   "ATT-LND-005",
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003"
+  ],
+  "attributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-LND-004",
+   "ATT-LND-005",
+   "ATT-LND-006",
+   "ATT-LND-007",
+   "ATT-LND-009",
+   "ATT-LND-010"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-LND-004",
+   "ATT-LND-005"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 47,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10701020"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-001",
+    "ATT-LND-002",
+    "ATT-LND-003",
+    "ATT-LND-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-LND-004",
+    "ATT-LND-005"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND",
+   "label": "Land / land right",
+   "guidance": "Use the title deed or lease: title / LR number, area in hectares and tenure (freehold or leasehold with expiry).",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Land area",
+    "Title / parcel number",
+    "Tenure",
+    "Survey plan / deed plan",
+    "Asset name",
+    "Lifecycle status",
+    "Lease expiry",
+    "Lease term"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "LP-LND-EAS-001",
+  "groupCode": "LP",
+  "categoryCode": "LP-LND",
+  "subcategoryCode": "LP-LND-EAS",
+  "name": "Wayleave / Servitude",
+  "description": "Right of way for pipelines, power lines, access roads or effluent outfalls across another party's land.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-LAND"
+  ],
+  "specificAttributes": [
+   "ATT-LND-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-LND-001",
+   "ATT-LND-003"
+  ],
+  "attributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-LND-004",
+   "ATT-LND-006",
+   "ATT-LND-009"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 59,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102080"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-001",
+    "ATT-LND-002",
+    "ATT-LND-003",
+    "ATT-LND-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND",
+   "label": "Land / land right",
+   "guidance": "Use the title deed or lease: title / LR number, area in hectares and tenure (freehold or leasehold with expiry).",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Land area",
+    "Title / parcel number",
+    "Tenure",
+    "Survey plan / deed plan",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "LP-LND-EAS-002",
+  "groupCode": "LP",
+  "categoryCode": "LP-LND",
+  "subcategoryCode": "LP-LND-EAS",
+  "name": "Water Abstraction Right",
+  "description": "Permit-based right to abstract surface or ground water in a stated volume.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-LAND"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-018",
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003"
+  ],
+  "attributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-CIV-018",
+   "ATT-LND-004",
+   "ATT-LND-006",
+   "ATT-LND-009"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102080"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-001",
+    "ATT-LND-002",
+    "ATT-LND-003",
+    "ATT-LND-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND",
+   "label": "Land / land right",
+   "guidance": "Use the title deed or lease: title / LR number, area in hectares and tenure (freehold or leasehold with expiry).",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Land area",
+    "Title / parcel number",
+    "Tenure",
+    "Survey plan / deed plan",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "LP-LND-EAS-003",
+  "groupCode": "LP",
+  "categoryCode": "LP-LND",
+  "subcategoryCode": "LP-LND-EAS",
+  "name": "Air Rights / Development Rights",
+  "description": "Transferable rights to build above or on land, such as unused development potential.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-LAND"
+  ],
+  "specificAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003"
+  ],
+  "attributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-LND-004",
+   "ATT-LND-006",
+   "ATT-LND-009"
+  ],
+  "requiredAttributes": [
+   "ATT-LND-001",
+   "ATT-LND-002",
+   "ATT-LND-003",
+   "ATT-LND-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 59,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102080"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-LND-001",
+    "ATT-LND-002",
+    "ATT-LND-003",
+    "ATT-LND-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAND",
+   "label": "Land / land right",
+   "guidance": "Use the title deed or lease: title / LR number, area in hectares and tenure (freehold or leasehold with expiry).",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Land area",
+    "Title / parcel number",
+    "Tenure",
+    "Survey plan / deed plan",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ }
+]

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Activity, Ban, ShieldCheck, Boxes, Building2, Calculator, CircleUser, ClipboardCheck, Coins, CreditCard, FolderTree, Globe, Hash, Landmark, LayoutDashboard, ListChecks, LogOut, Menu, Package, Palette, Puzzle, ScrollText, Users, Wrench, X } from 'lucide-react';
-import AssetDictionaryAdmin from './AssetDictionaryAdmin';
 import ProcurementCatalogAdmin from './ProcurementCatalogAdmin';
 import { callBackend } from '../lib/backend';
 import BillingPage from './BillingPage';

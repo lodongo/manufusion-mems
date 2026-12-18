@@ -1,0 +1,1711 @@
+[
+ {
+  "code": "AG-GHS-GHS-001",
+  "groupCode": "AG",
+  "categoryCode": "AG-GHS",
+  "subcategoryCode": "AG-GHS-GHS",
+  "name": "Greenhouse",
+  "description": "Steel greenhouse with plastic or glass cover.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-T-GREENHOUSE"
+  ],
+  "specificAttributes": [
+   "ATT-AGR-018",
+   "ATT-AGR-019",
+   "ATT-PHY-005"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-PHY-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-AGR-018",
+   "ATT-AGR-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-PHY-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-AGR-018"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708060",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-PHY-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-AGR-018"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "GREENHOUSE",
+   "label": "Greenhouse / protected cultivation",
+   "guidance": "Area and structure type from the supplier drawing.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Footprint",
+    "Asset name",
+    "Lifecycle status",
+    "Covered area"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-GHS-GHS-001-ASM-001",
+    "AG-GHS-GHS-001-ASM-002",
+    "AG-GHS-GHS-001-ASM-003",
+    "AG-GHS-GHS-001-ASM-004",
+    "AG-GHS-GHS-001-ASM-005",
+    "AG-GHS-GHS-001-ASM-006",
+    "AG-GHS-GHS-001-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "agriculture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AG-GHS-GHS-001-ASM-001",
+    "name": "Frame and hitch assembly",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0871"
+   },
+   {
+    "code": "AG-GHS-GHS-001-ASM-002",
+    "name": "Power take-off and transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0872"
+   },
+   {
+    "code": "AG-GHS-GHS-001-ASM-003",
+    "name": "Working implement or crop-contact assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0873"
+   },
+   {
+    "code": "AG-GHS-GHS-001-ASM-004",
+    "name": "Drive and bearings",
+    "technicalFamilyCode": "ROT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0874"
+   },
+   {
+    "code": "AG-GHS-GHS-001-ASM-005",
+    "name": "Hydraulic lift and control",
+    "technicalFamilyCode": "HYD",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0875"
+   },
+   {
+    "code": "AG-GHS-GHS-001-ASM-006",
+    "name": "Safety guards and access",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0876"
+   },
+   {
+    "code": "AG-GHS-GHS-001-ASM-007",
+    "name": "Lubrication points",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0877"
+   }
+  ]
+ },
+ {
+  "code": "AG-GHS-GHS-002",
+  "groupCode": "AG",
+  "categoryCode": "AG-GHS",
+  "subcategoryCode": "AG-GHS-GHS",
+  "name": "Shade-net House",
+  "description": "Structure covered with shade net protecting crops from sun and pests.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-T-GREENHOUSE"
+  ],
+  "specificAttributes": [
+   "ATT-AGR-018",
+   "ATT-AGR-019",
+   "ATT-PHY-005"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-PHY-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-AGR-018",
+   "ATT-AGR-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-PHY-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708060",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-PHY-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "GREENHOUSE",
+   "label": "Greenhouse / protected cultivation",
+   "guidance": "Area and structure type from the supplier drawing.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Footprint",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-GHS-GHS-002-ASM-001",
+    "AG-GHS-GHS-002-ASM-002",
+    "AG-GHS-GHS-002-ASM-003",
+    "AG-GHS-GHS-002-ASM-004",
+    "AG-GHS-GHS-002-ASM-005",
+    "AG-GHS-GHS-002-ASM-006",
+    "AG-GHS-GHS-002-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "agriculture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AG-GHS-GHS-002-ASM-001",
+    "name": "Frame and hitch assembly",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0871"
+   },
+   {
+    "code": "AG-GHS-GHS-002-ASM-002",
+    "name": "Power take-off and transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0872"
+   },
+   {
+    "code": "AG-GHS-GHS-002-ASM-003",
+    "name": "Working implement or crop-contact assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0873"
+   },
+   {
+    "code": "AG-GHS-GHS-002-ASM-004",
+    "name": "Drive and bearings",
+    "technicalFamilyCode": "ROT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0874"
+   },
+   {
+    "code": "AG-GHS-GHS-002-ASM-005",
+    "name": "Hydraulic lift and control",
+    "technicalFamilyCode": "HYD",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0875"
+   },
+   {
+    "code": "AG-GHS-GHS-002-ASM-006",
+    "name": "Safety guards and access",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0876"
+   },
+   {
+    "code": "AG-GHS-GHS-002-ASM-007",
+    "name": "Lubrication points",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0877"
+   }
+  ]
+ },
+ {
+  "code": "AG-GHS-GHS-003",
+  "groupCode": "AG",
+  "categoryCode": "AG-GHS",
+  "subcategoryCode": "AG-GHS-GHS",
+  "name": "Hydroponic System",
+  "description": "Soilless growing system delivering nutrient solution to plants.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-T-GREENHOUSE"
+  ],
+  "specificAttributes": [
+   "ATT-PHY-005"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-PHY-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-PHY-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 55,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708060",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-PHY-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "GREENHOUSE",
+   "label": "Greenhouse / protected cultivation",
+   "guidance": "Area and structure type from the supplier drawing.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Footprint",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-GHS-GHS-003-ASM-001",
+    "AG-GHS-GHS-003-ASM-002",
+    "AG-GHS-GHS-003-ASM-003",
+    "AG-GHS-GHS-003-ASM-004",
+    "AG-GHS-GHS-003-ASM-005",
+    "AG-GHS-GHS-003-ASM-006",
+    "AG-GHS-GHS-003-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "agriculture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AG-GHS-GHS-003-ASM-001",
+    "name": "Frame and hitch assembly",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0871"
+   },
+   {
+    "code": "AG-GHS-GHS-003-ASM-002",
+    "name": "Power take-off and transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0872"
+   },
+   {
+    "code": "AG-GHS-GHS-003-ASM-003",
+    "name": "Working implement or crop-contact assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0873"
+   },
+   {
+    "code": "AG-GHS-GHS-003-ASM-004",
+    "name": "Drive and bearings",
+    "technicalFamilyCode": "ROT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0874"
+   },
+   {
+    "code": "AG-GHS-GHS-003-ASM-005",
+    "name": "Hydraulic lift and control",
+    "technicalFamilyCode": "HYD",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0875"
+   },
+   {
+    "code": "AG-GHS-GHS-003-ASM-006",
+    "name": "Safety guards and access",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0876"
+   },
+   {
+    "code": "AG-GHS-GHS-003-ASM-007",
+    "name": "Lubrication points",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0877"
+   }
+  ]
+ },
+ {
+  "code": "AG-GHS-GHS-004",
+  "groupCode": "AG",
+  "categoryCode": "AG-GHS",
+  "subcategoryCode": "AG-GHS-GHS",
+  "name": "Greenhouse Climate Control",
+  "description": "Fans, pads, heating and controller.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-CONTROL",
+   "PRF-T-GREENHOUSE"
+  ],
+  "specificAttributes": [
+   "ATT-PHY-005"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-PHY-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-CTL-001",
+   "ATT-CTL-002",
+   "ATT-CTL-003",
+   "ATT-CTL-004",
+   "ATT-CTL-005",
+   "ATT-CTL-015",
+   "ATT-CTL-006",
+   "ATT-CTL-007",
+   "ATT-CTL-008",
+   "ATT-CTL-009",
+   "ATT-CTL-010",
+   "ATT-CTL-011",
+   "ATT-CTL-012",
+   "ATT-CTL-017",
+   "ATT-CTL-018"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-PHY-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-CTL-001"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 70,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708060",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-PHY-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-CTL-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "GREENHOUSE",
+   "label": "Greenhouse / protected cultivation",
+   "guidance": "Area and structure type from the supplier drawing.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Footprint",
+    "Asset name",
+    "Lifecycle status",
+    "Controller type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-GHS-GHS-004-ASM-001",
+    "AG-GHS-GHS-004-ASM-002",
+    "AG-GHS-GHS-004-ASM-003",
+    "AG-GHS-GHS-004-ASM-004",
+    "AG-GHS-GHS-004-ASM-005",
+    "AG-GHS-GHS-004-ASM-006",
+    "AG-GHS-GHS-004-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "agriculture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AG-GHS-GHS-004-ASM-001",
+    "name": "Frame and hitch assembly",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0871"
+   },
+   {
+    "code": "AG-GHS-GHS-004-ASM-002",
+    "name": "Power take-off and transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0872"
+   },
+   {
+    "code": "AG-GHS-GHS-004-ASM-003",
+    "name": "Working implement or crop-contact assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0873"
+   },
+   {
+    "code": "AG-GHS-GHS-004-ASM-004",
+    "name": "Drive and bearings",
+    "technicalFamilyCode": "ROT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0874"
+   },
+   {
+    "code": "AG-GHS-GHS-004-ASM-005",
+    "name": "Hydraulic lift and control",
+    "technicalFamilyCode": "HYD",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0875"
+   },
+   {
+    "code": "AG-GHS-GHS-004-ASM-006",
+    "name": "Safety guards and access",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0876"
+   },
+   {
+    "code": "AG-GHS-GHS-004-ASM-007",
+    "name": "Lubrication points",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0877"
+   }
+  ]
+ },
+ {
+  "code": "AG-GHS-GHS-005",
+  "groupCode": "AG",
+  "categoryCode": "AG-GHS",
+  "subcategoryCode": "AG-GHS-GHS",
+  "name": "Fertigation Unit",
+  "description": "Unit dosing fertiliser into irrigation.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-T-GREENHOUSE"
+  ],
+  "specificAttributes": [
+   "ATT-PHY-005"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-PHY-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-PHY-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 55,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708060",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-PHY-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "GREENHOUSE",
+   "label": "Greenhouse / protected cultivation",
+   "guidance": "Area and structure type from the supplier drawing.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Footprint",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-GHS-GHS-005-ASM-001",
+    "AG-GHS-GHS-005-ASM-002",
+    "AG-GHS-GHS-005-ASM-003",
+    "AG-GHS-GHS-005-ASM-004",
+    "AG-GHS-GHS-005-ASM-005",
+    "AG-GHS-GHS-005-ASM-006",
+    "AG-GHS-GHS-005-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "agriculture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AG-GHS-GHS-005-ASM-001",
+    "name": "Frame and hitch assembly",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0871"
+   },
+   {
+    "code": "AG-GHS-GHS-005-ASM-002",
+    "name": "Power take-off and transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0872"
+   },
+   {
+    "code": "AG-GHS-GHS-005-ASM-003",
+    "name": "Working implement or crop-contact assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0873"
+   },
+   {
+    "code": "AG-GHS-GHS-005-ASM-004",
+    "name": "Drive and bearings",
+    "technicalFamilyCode": "ROT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0874"
+   },
+   {
+    "code": "AG-GHS-GHS-005-ASM-005",
+    "name": "Hydraulic lift and control",
+    "technicalFamilyCode": "HYD",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0875"
+   },
+   {
+    "code": "AG-GHS-GHS-005-ASM-006",
+    "name": "Safety guards and access",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0876"
+   },
+   {
+    "code": "AG-GHS-GHS-005-ASM-007",
+    "name": "Lubrication points",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0877"
+   }
+  ]
+ },
+ {
+  "code": "AG-GHS-GHS-006",
+  "groupCode": "AG",
+  "categoryCode": "AG-GHS",
+  "subcategoryCode": "AG-GHS-GHS",
+  "name": "Pack-house Grading Line",
+  "description": "Line grading flowers or vegetables.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-GENERIC-TECH",
+   "PRF-CONVEYOR",
+   "PRF-T-GREENHOUSE"
+  ],
+  "specificAttributes": [
+   "ATT-PHY-005"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-PHY-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-ELC-004",
+   "ATT-PHY-006",
+   "ATT-HND-020",
+   "ATT-HND-021",
+   "ATT-HND-022",
+   "ATT-HND-023",
+   "ATT-HND-024",
+   "ATT-HND-025",
+   "ATT-HND-026"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-PHY-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-HND-020"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708060",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-PHY-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-HND-020"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "GREENHOUSE",
+   "label": "Greenhouse / protected cultivation",
+   "guidance": "Area and structure type from the supplier drawing.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Footprint",
+    "Asset name",
+    "Lifecycle status",
+    "Conveyor type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AG-GHS-GHS-006-ASM-001",
+    "AG-GHS-GHS-006-ASM-002",
+    "AG-GHS-GHS-006-ASM-003",
+    "AG-GHS-GHS-006-ASM-004",
+    "AG-GHS-GHS-006-ASM-005",
+    "AG-GHS-GHS-006-ASM-006",
+    "AG-GHS-GHS-006-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "agriculture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "AG-GHS-GHS-006-ASM-001",
+    "name": "Frame and hitch assembly",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0871"
+   },
+   {
+    "code": "AG-GHS-GHS-006-ASM-002",
+    "name": "Power take-off and transmission",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0872"
+   },
+   {
+    "code": "AG-GHS-GHS-006-ASM-003",
+    "name": "Working implement or crop-contact assembly",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0873"
+   },
+   {
+    "code": "AG-GHS-GHS-006-ASM-004",
+    "name": "Drive and bearings",
+    "technicalFamilyCode": "ROT",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0874"
+   },
+   {
+    "code": "AG-GHS-GHS-006-ASM-005",
+    "name": "Hydraulic lift and control",
+    "technicalFamilyCode": "HYD",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0875"
+   },
+   {
+    "code": "AG-GHS-GHS-006-ASM-006",
+    "name": "Safety guards and access",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0876"
+   },
+   {
+    "code": "AG-GHS-GHS-006-ASM-007",
+    "name": "Lubrication points",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "agriculture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0877"
+   }
+  ]
+ }
+]

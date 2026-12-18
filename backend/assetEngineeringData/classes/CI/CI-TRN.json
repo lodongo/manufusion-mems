@@ -1,0 +1,5948 @@
+[
+ {
+  "code": "CI-TRN-ROD-001",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-ROD",
+  "name": "Access Road",
+  "description": "Road built by the organization to reach a plant, estate, mine or quarry.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-005",
+   "ATT-CIV-006",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712010",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-ROD-001-ASM-001",
+    "CI-TRN-ROD-001-ASM-002",
+    "CI-TRN-ROD-001-ASM-003",
+    "CI-TRN-ROD-001-ASM-004",
+    "CI-TRN-ROD-001-ASM-005",
+    "CI-TRN-ROD-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-ROD-001-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-ROD-001-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-ROD-001-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-ROD-001-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-ROD-001-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-ROD-001-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-ROD-002",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-ROD",
+  "name": "Estate / Feeder Road",
+  "description": "Roads within plantations or estates used for crop collection.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712010",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-ROD-002-ASM-001",
+    "CI-TRN-ROD-002-ASM-002",
+    "CI-TRN-ROD-002-ASM-003",
+    "CI-TRN-ROD-002-ASM-004",
+    "CI-TRN-ROD-002-ASM-005",
+    "CI-TRN-ROD-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-ROD-002-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-ROD-002-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-ROD-002-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-ROD-002-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-ROD-002-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-ROD-002-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-ROD-003",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-ROD",
+  "name": "Road Bridge",
+  "description": "Bridge carrying a road over a river, road or rail line.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-007",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712010",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-ROD-003-ASM-001",
+    "CI-TRN-ROD-003-ASM-002",
+    "CI-TRN-ROD-003-ASM-003",
+    "CI-TRN-ROD-003-ASM-004",
+    "CI-TRN-ROD-003-ASM-005",
+    "CI-TRN-ROD-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-ROD-003-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-ROD-003-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-ROD-003-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-ROD-003-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-ROD-003-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-ROD-003-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-ROD-004",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-ROD",
+  "name": "Culvert",
+  "description": "Pipe or box culvert carrying water under a road or rail line.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712010",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-ROD-004-ASM-001",
+    "CI-TRN-ROD-004-ASM-002",
+    "CI-TRN-ROD-004-ASM-003",
+    "CI-TRN-ROD-004-ASM-004",
+    "CI-TRN-ROD-004-ASM-005",
+    "CI-TRN-ROD-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-ROD-004-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-ROD-004-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-ROD-004-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-ROD-004-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-ROD-004-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-ROD-004-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-ROD-005",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-ROD",
+  "name": "Road Tunnel",
+  "description": "Tunnel carrying a road through ground or under water, including lining, drainage, lighting and ventilation.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712010",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-ROD-005-ASM-001",
+    "CI-TRN-ROD-005-ASM-002",
+    "CI-TRN-ROD-005-ASM-003",
+    "CI-TRN-ROD-005-ASM-004",
+    "CI-TRN-ROD-005-ASM-005",
+    "CI-TRN-ROD-005-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-ROD-005-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-ROD-005-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-ROD-005-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-ROD-005-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-ROD-005-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-ROD-005-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-ROD-006",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-ROD",
+  "name": "Traffic Signal & Road Furniture",
+  "description": "Traffic lights, signs, guardrails and road studs.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712010",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-ROD-006-ASM-001",
+    "CI-TRN-ROD-006-ASM-002",
+    "CI-TRN-ROD-006-ASM-003",
+    "CI-TRN-ROD-006-ASM-004",
+    "CI-TRN-ROD-006-ASM-005",
+    "CI-TRN-ROD-006-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-ROD-006-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-ROD-006-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-ROD-006-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-ROD-006-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-ROD-006-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-ROD-006-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-RLY-001",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-RLY",
+  "name": "Railway Siding",
+  "description": "Private rail siding connecting a plant or depot to the main line.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-RAIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-RAL-008",
+   "ATT-RAL-009",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006",
+   "ATT-RAL-001",
+   "ATT-RAL-002",
+   "ATT-RAL-003",
+   "ATT-RAL-004",
+   "ATT-RAL-005",
+   "ATT-RAL-006",
+   "ATT-RAL-007",
+   "ATT-RAL-008",
+   "ATT-RAL-009"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-RAL-001"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712020",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-RAL-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status",
+    "Track gauge"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-RLY-001-ASM-001",
+    "CI-TRN-RLY-001-ASM-002",
+    "CI-TRN-RLY-001-ASM-003",
+    "CI-TRN-RLY-001-ASM-004",
+    "CI-TRN-RLY-001-ASM-005",
+    "CI-TRN-RLY-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-RLY-001-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-RLY-001-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-RLY-001-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-RLY-001-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-RLY-001-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-RLY-001-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-RLY-002",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-RLY",
+  "name": "Rail Track (Main Line)",
+  "description": "Railway track including rails, sleepers, ballast and formation.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-RAL-008",
+   "ATT-RAL-009",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006",
+   "ATT-RAL-008",
+   "ATT-RAL-009"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712020",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-RLY-002-ASM-001",
+    "CI-TRN-RLY-002-ASM-002",
+    "CI-TRN-RLY-002-ASM-003",
+    "CI-TRN-RLY-002-ASM-004",
+    "CI-TRN-RLY-002-ASM-005",
+    "CI-TRN-RLY-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-RLY-002-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-RLY-002-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-RLY-002-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-RLY-002-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-RLY-002-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-RLY-002-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-RLY-003",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-RLY",
+  "name": "Railway Bridge",
+  "description": "Bridge carrying railway track over a river, road or valley, including deck, bearings, piers and abutments.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-007",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712020",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-RLY-003-ASM-001",
+    "CI-TRN-RLY-003-ASM-002",
+    "CI-TRN-RLY-003-ASM-003",
+    "CI-TRN-RLY-003-ASM-004",
+    "CI-TRN-RLY-003-ASM-005",
+    "CI-TRN-RLY-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-RLY-003-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-RLY-003-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-RLY-003-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-RLY-003-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-RLY-003-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-RLY-003-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-RLY-004",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-RLY",
+  "name": "Rail Platform & Loading Ramp",
+  "description": "Platform for loading wagons or passengers.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712020",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-RLY-004-ASM-001",
+    "CI-TRN-RLY-004-ASM-002",
+    "CI-TRN-RLY-004-ASM-003",
+    "CI-TRN-RLY-004-ASM-004",
+    "CI-TRN-RLY-004-ASM-005",
+    "CI-TRN-RLY-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-RLY-004-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-RLY-004-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-RLY-004-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-RLY-004-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-RLY-004-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-RLY-004-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-RLY-005",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-RLY",
+  "name": "Level Crossing",
+  "description": "Road-rail crossing with barriers and signals.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712020",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-RLY-005-ASM-001",
+    "CI-TRN-RLY-005-ASM-002",
+    "CI-TRN-RLY-005-ASM-003",
+    "CI-TRN-RLY-005-ASM-004",
+    "CI-TRN-RLY-005-ASM-005",
+    "CI-TRN-RLY-005-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-RLY-005-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-RLY-005-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-RLY-005-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-RLY-005-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-RLY-005-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-RLY-005-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-RLY-006",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-RLY",
+  "name": "Signalling System",
+  "description": "Rail signals, interlocking and train detection.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712020",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-RLY-006-ASM-001",
+    "CI-TRN-RLY-006-ASM-002",
+    "CI-TRN-RLY-006-ASM-003",
+    "CI-TRN-RLY-006-ASM-004",
+    "CI-TRN-RLY-006-ASM-005",
+    "CI-TRN-RLY-006-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-RLY-006-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-RLY-006-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-RLY-006-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-RLY-006-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-RLY-006-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-RLY-006-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-AVI-001",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-AVI",
+  "name": "Airstrip / Runway",
+  "description": "Paved or gravel runway for aircraft operations.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-005",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712030",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-AVI-001-ASM-001",
+    "CI-TRN-AVI-001-ASM-002",
+    "CI-TRN-AVI-001-ASM-003",
+    "CI-TRN-AVI-001-ASM-004",
+    "CI-TRN-AVI-001-ASM-005",
+    "CI-TRN-AVI-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-AVI-001-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-AVI-001-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-AVI-001-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-AVI-001-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-AVI-001-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-AVI-001-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-AVI-002",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-AVI",
+  "name": "Taxiway & Apron",
+  "description": "Taxiways and aircraft parking aprons.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712030",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-AVI-002-ASM-001",
+    "CI-TRN-AVI-002-ASM-002",
+    "CI-TRN-AVI-002-ASM-003",
+    "CI-TRN-AVI-002-ASM-004",
+    "CI-TRN-AVI-002-ASM-005",
+    "CI-TRN-AVI-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-AVI-002-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-AVI-002-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-AVI-002-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-AVI-002-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-AVI-002-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-AVI-002-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-AVI-003",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-AVI",
+  "name": "Helipad",
+  "description": "Landing area for helicopters, including lighting.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712030",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-AVI-003-ASM-001",
+    "CI-TRN-AVI-003-ASM-002",
+    "CI-TRN-AVI-003-ASM-003",
+    "CI-TRN-AVI-003-ASM-004",
+    "CI-TRN-AVI-003-ASM-005",
+    "CI-TRN-AVI-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-AVI-003-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-AVI-003-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-AVI-003-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-AVI-003-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-AVI-003-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-AVI-003-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-AVI-004",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-AVI",
+  "name": "Airfield Lighting & Navigation Aids",
+  "description": "Runway lights, windsocks and navigation beacons.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712030",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-AVI-004-ASM-001",
+    "CI-TRN-AVI-004-ASM-002",
+    "CI-TRN-AVI-004-ASM-003",
+    "CI-TRN-AVI-004-ASM-004",
+    "CI-TRN-AVI-004-ASM-005",
+    "CI-TRN-AVI-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-AVI-004-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-AVI-004-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-AVI-004-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-AVI-004-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-AVI-004-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-AVI-004-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-POR-001",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-POR",
+  "name": "Jetty / Wharf",
+  "description": "Fixed or floating structure where vessels berth to load or unload.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-024",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006",
+   "ATT-CIV-024"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 59,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712040",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-POR-001-ASM-001",
+    "CI-TRN-POR-001-ASM-002",
+    "CI-TRN-POR-001-ASM-003",
+    "CI-TRN-POR-001-ASM-004",
+    "CI-TRN-POR-001-ASM-005",
+    "CI-TRN-POR-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-POR-001-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-POR-001-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-POR-001-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-POR-001-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-POR-001-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-POR-001-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-POR-002",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-POR",
+  "name": "Quay Wall",
+  "description": "Retaining structure forming a berth face.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-024",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006",
+   "ATT-CIV-024"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 59,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712040",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-POR-002-ASM-001",
+    "CI-TRN-POR-002-ASM-002",
+    "CI-TRN-POR-002-ASM-003",
+    "CI-TRN-POR-002-ASM-004",
+    "CI-TRN-POR-002-ASM-005",
+    "CI-TRN-POR-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-POR-002-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-POR-002-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-POR-002-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-POR-002-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-POR-002-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-POR-002-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-POR-003",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-POR",
+  "name": "Breakwater",
+  "description": "Rubble or concrete structure protecting a harbour from waves.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712040",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-POR-003-ASM-001",
+    "CI-TRN-POR-003-ASM-002",
+    "CI-TRN-POR-003-ASM-003",
+    "CI-TRN-POR-003-ASM-004",
+    "CI-TRN-POR-003-ASM-005",
+    "CI-TRN-POR-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-POR-003-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-POR-003-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-POR-003-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-POR-003-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-POR-003-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-POR-003-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-POR-004",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-POR",
+  "name": "Slipway / Boat Ramp",
+  "description": "Inclined ramp for launching and recovering vessels.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712040",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-POR-004-ASM-001",
+    "CI-TRN-POR-004-ASM-002",
+    "CI-TRN-POR-004-ASM-003",
+    "CI-TRN-POR-004-ASM-004",
+    "CI-TRN-POR-004-ASM-005",
+    "CI-TRN-POR-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-POR-004-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-POR-004-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-POR-004-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-POR-004-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-POR-004-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-POR-004-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-POR-005",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-POR",
+  "name": "Mooring & Dolphin",
+  "description": "Mooring buoys, dolphins and bollards.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712040",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-POR-005-ASM-001",
+    "CI-TRN-POR-005-ASM-002",
+    "CI-TRN-POR-005-ASM-003",
+    "CI-TRN-POR-005-ASM-004",
+    "CI-TRN-POR-005-ASM-005",
+    "CI-TRN-POR-005-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-POR-005-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-POR-005-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-POR-005-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-POR-005-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-POR-005-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-POR-005-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ },
+ {
+  "code": "CI-TRN-POR-006",
+  "groupCode": "CI",
+  "categoryCode": "CI-TRN",
+  "subcategoryCode": "CI-TRN-POR",
+  "name": "Navigation Aid (Marine)",
+  "description": "Buoys, beacons and lights marking channels.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10712040",
+    "10901070"
+   ],
+   "depreciationGLCandidates": [
+    "61012040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10812040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-TRN-POR-006-ASM-001",
+    "CI-TRN-POR-006-ASM-002",
+    "CI-TRN-POR-006-ASM-003",
+    "CI-TRN-POR-006-ASM-004",
+    "CI-TRN-POR-006-ASM-005",
+    "CI-TRN-POR-006-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "road"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-TRN-POR-006-ASM-001",
+    "name": "Formation and pavement layers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0005"
+   },
+   {
+    "code": "CI-TRN-POR-006-ASM-002",
+    "name": "Surface course and joints",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0006"
+   },
+   {
+    "code": "CI-TRN-POR-006-ASM-003",
+    "name": "Shoulders and verges",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0007"
+   },
+   {
+    "code": "CI-TRN-POR-006-ASM-004",
+    "name": "Drainage channels and culverts",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0008"
+   },
+   {
+    "code": "CI-TRN-POR-006-ASM-005",
+    "name": "Barriers and signs",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0009"
+   },
+   {
+    "code": "CI-TRN-POR-006-ASM-006",
+    "name": "Lighting and power connections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "road",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0010"
+   }
+  ]
+ }
+]

@@ -143,43 +143,22 @@ interface DictStatus {
 }
 
 function OrgDictionary() {
-    const { data, error, loading, reload } = useLoad(() => callBackend<DictStatus>('/api/org/assets/dictionary/status'));
-    const [confirming, setConfirming] = useState(false);
-    const [typed, setTyped] = useState('');
-    const [busy, setBusy] = useState(false);
-    const [actionError, setActionError] = useState('');
-
+    const { data, error, loading } = useLoad(() => callBackend<DictStatus>('/api/org/assets/dictionary/status'));
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the asset master data.'}</Alert>;
-
-    const runImport = async () => {
-        setBusy(true);
-        setActionError('');
-        try {
-            await callBackend('/api/org/assets/dictionary/import', { confirm: typed.trim() });
-            setConfirming(false);
-            setTyped('');
-            reload();
-        } catch (err) {
-            setActionError(err instanceof Error ? err.message : 'Import failed.');
-        } finally {
-            setBusy(false);
-        }
-    };
-
     return (
         <div className='space-y-3'>
-            <PageTitle title='Asset catalog' subtitle='The MEMS asset catalog: groups, categories, equipment classes and their attributes. Use it to classify equipment units and configure your assets.' />
+            <PageTitle title='Asset catalog' subtitle='Asset groups, categories, classes and attributes from the MEMS engineering library. Use it to classify equipment and configure assets; each class lists the assemblies whose activities and tasks load into maintenance.' />
             <Card>
                 {data.imported ? (
                     <p className='flex items-center gap-2 text-sm text-emerald-300'>
                         <CheckCircle2 className='h-4 w-4' />
-                        Asset catalog{data.version ? ` ${data.version}` : ''} available · loaded by MEMS {fmt(data.importedAt)}
+                        Engineering library{data.version ? ` ${data.version}` : ''} available
                     </p>
                 ) : (
                     <p className='flex items-center gap-2 text-sm text-amber-300'>
                         <AlertTriangle className='h-4 w-4' />
-                        MEMS has not loaded the asset catalog yet.
+                        The engineering library is synchronizing. Retry shortly.
                     </p>
                 )}
                 {data.imported && data.stats.assetClasses ? (
@@ -187,36 +166,6 @@ function OrgDictionary() {
                         {data.stats.groups} groups · {data.stats.categories} categories · {data.stats.subcategories} subcategories · {data.stats.assetClasses} classes · {data.stats.attributes} attributes
                     </p>
                 ) : null}
-                {!data.memsVersion && <p className='mt-2 text-xs text-slate-500'>MEMS has not published an asset master dictionary yet.</p>}
-                {data.memsVersion && (!data.imported || data.updateAvailable) && (
-                    <div className='mt-3'>
-                        {data.canImport ? (
-                            <Button onClick={() => setConfirming(true)}>
-                                <DownloadCloud className='h-4 w-4' />
-                                {data.imported ? `Update to version ${data.memsVersion}` : `Import version ${data.memsVersion}`}
-                            </Button>
-                        ) : (
-                            <p className='text-xs text-slate-400'>Ask your asset administrator to import version {data.memsVersion}.</p>
-                        )}
-                    </div>
-                )}
-                {confirming && (
-                    <div className='mt-3 space-y-3 rounded-xl border border-emerald-500/40 bg-emerald-500/5 p-3'>
-                        <p className='text-sm text-slate-200'>
-                            Save MEMS asset master data version {data.memsVersion} to your organization? New assets will use it. Existing assets keep their class and the version they were created with.
-                        </p>
-                        <Field id='dict-confirm' label={`Type ${data.memsVersion} to confirm`} value={typed} autoComplete='off' onChange={(e) => setTyped(e.target.value)} />
-                        {actionError && <Alert tone='error'>{actionError}</Alert>}
-                        <div className='flex gap-2'>
-                            <Button className='flex-1' busy={busy} disabled={typed.trim() !== data.memsVersion} onClick={runImport}>
-                                Confirm import
-                            </Button>
-                            <Button variant='secondary' onClick={() => setConfirming(false)}>
-                                Cancel
-                            </Button>
-                        </div>
-                    </div>
-                )}
             </Card>
             {data.imported && <AssetDictionaryBrowser key={data.version} treePath='/api/org/assets/dictionary/tree' classPath='/api/org/assets/dictionary/class' industryFilterEnabled />}
         </div>

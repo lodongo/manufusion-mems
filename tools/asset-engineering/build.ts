@@ -168,3 +168,10 @@ if(planned.length||gaps.length){
 if(readdirSync(join(outDir,'assemblies')).length!==summaries.length)failed=true;
 if(errors.length){failed=true;console.error([...new Set(errors)].join('\n'));}
 if(failed){console.error('Build failed.');process.exit(1);}
+// Whole-library gate: the merged dictionary (taxonomy, classes) and candidate assemblies validate against the
+// authored assemblies and asset types; every candidate covers all 19 subcategories.
+const {engineeringSource}=await import('../../backend/assetEngineeringLibrary');
+const full=engineeringSource();
+const st=full.statistics as Obj;
+console.log('merged: '+st.classes+' classes, '+st.attributes+' attributes, '+st.classAssemblyMappings+' class-assembly mappings, '+st.candidates+' candidate assemblies ('+st.candidateActivities+' activities, '+st.candidateTasks+' tasks, '+st.candidateNotApplicable+' justified not-applicable), '+st.classesLinkedToEngineeringAssets+' classes linked to asset types');
+if(full.errors.length){console.error('Merged library errors ('+full.errors.length+'):\n'+full.errors.slice(0,40).join('\n'));process.exit(1);}

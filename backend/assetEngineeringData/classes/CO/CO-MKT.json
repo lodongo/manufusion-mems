@@ -1,0 +1,5117 @@
+[
+ {
+  "code": "CO-MKT-COL-001",
+  "groupCode": "CO",
+  "categoryCode": "CO-MKT",
+  "subcategoryCode": "CO-MKT-COL",
+  "name": "Visi-cooler (Single Door)",
+  "description": "Upright single glass-door cooler merchandising drinks at retail outlets.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MARKET-ASSET",
+   "PRF-MAINT",
+   "PRF-COOLER",
+   "PRF-T-MERCHANDISING-COOLER"
+  ],
+  "specificAttributes": [
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003",
+   "ATT-CMR-003",
+   "ATT-CMR-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CMR-004",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-CMR-008",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-THM-004",
+   "ATT-THM-008",
+   "ATT-THM-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003",
+   "ATT-CMR-003",
+   "ATT-CMR-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [
+   "Fridge",
+   "Bottle cooler"
+  ],
+  "attributeCount": 61,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707130",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007130"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807130"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CMR-001",
+    "ATT-CMR-002",
+    "ATT-THM-003",
+    "ATT-CMR-003",
+    "ATT-CMR-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "MERCHANDISING_COOLER",
+   "label": "Merchandising cooler / freezer",
+   "guidance": "Coolers placed at outlets stay your asset: record the outlet and the signed placement agreement.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Cooler / display type",
+    "Net capacity",
+    "Refrigerant",
+    "Outlet / customer",
+    "Placement agreement",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-MKT-COL-001-ASM-001",
+    "CO-MKT-COL-001-ASM-002",
+    "CO-MKT-COL-001-ASM-003",
+    "CO-MKT-COL-001-ASM-004",
+    "CO-MKT-COL-001-ASM-005",
+    "CO-MKT-COL-001-ASM-006",
+    "CO-MKT-COL-001-ASM-007",
+    "CO-MKT-COL-001-ASM-008",
+    "CO-MKT-COL-001-ASM-009",
+    "CO-MKT-COL-001-ASM-010",
+    "CO-MKT-COL-001-ASM-011",
+    "CO-MKT-COL-001-ASM-012"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "refrigeration"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 12
+  },
+  "assemblies": [
+   {
+    "code": "CO-MKT-COL-001-ASM-001",
+    "name": "Compressor assembly",
+    "technicalFamilyCode": "ROT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0331"
+   },
+   {
+    "code": "CO-MKT-COL-001-ASM-002",
+    "name": "Condenser coil or vessel",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0332"
+   },
+   {
+    "code": "CO-MKT-COL-001-ASM-003",
+    "name": "Evaporator coil or vessel",
+    "technicalFamilyCode": "COOL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0333"
+   },
+   {
+    "code": "CO-MKT-COL-001-ASM-004",
+    "name": "Expansion valve and liquid control",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0334"
+   },
+   {
+    "code": "CO-MKT-COL-001-ASM-005",
+    "name": "Receiver and accumulator",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0335"
+   },
+   {
+    "code": "CO-MKT-COL-001-ASM-006",
+    "name": "Refrigerant piping and isolation valves",
+    "technicalFamilyCode": "COOL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0336"
+   },
+   {
+    "code": "CO-MKT-COL-001-ASM-007",
+    "name": "Oil management and separator",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0337"
+   },
+   {
+    "code": "CO-MKT-COL-001-ASM-008",
+    "name": "Refrigerant detection and ventilation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0338"
+   },
+   {
+    "code": "CO-MKT-COL-001-ASM-009",
+    "name": "Cooling fans and pumps",
+    "technicalFamilyCode": "AIR",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0339"
+   },
+   {
+    "code": "CO-MKT-COL-001-ASM-010",
+    "name": "Defrost and condensate drains",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0340"
+   },
+   {
+    "code": "CO-MKT-COL-001-ASM-011",
+    "name": "Temperature and pressure controls",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 11,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0341"
+   },
+   {
+    "code": "CO-MKT-COL-001-ASM-012",
+    "name": "High and low pressure protection",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 12,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0342"
+   }
+  ]
+ },
+ {
+  "code": "CO-MKT-COL-002",
+  "groupCode": "CO",
+  "categoryCode": "CO-MKT",
+  "subcategoryCode": "CO-MKT-COL",
+  "name": "Visi-cooler (Double / Triple Door)",
+  "description": "Upright cooler with two or three glass doors for high-volume outlets.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MARKET-ASSET",
+   "PRF-MAINT",
+   "PRF-COOLER",
+   "PRF-T-MERCHANDISING-COOLER"
+  ],
+  "specificAttributes": [
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003",
+   "ATT-CMR-003",
+   "ATT-CMR-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CMR-004",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-CMR-008",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-THM-004",
+   "ATT-THM-008",
+   "ATT-THM-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003",
+   "ATT-CMR-003",
+   "ATT-CMR-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 61,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707130",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007130"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807130"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CMR-001",
+    "ATT-CMR-002",
+    "ATT-THM-003",
+    "ATT-CMR-003",
+    "ATT-CMR-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "MERCHANDISING_COOLER",
+   "label": "Merchandising cooler / freezer",
+   "guidance": "Coolers placed at outlets stay your asset: record the outlet and the signed placement agreement.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Cooler / display type",
+    "Net capacity",
+    "Refrigerant",
+    "Outlet / customer",
+    "Placement agreement",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-MKT-COL-002-ASM-001",
+    "CO-MKT-COL-002-ASM-002",
+    "CO-MKT-COL-002-ASM-003",
+    "CO-MKT-COL-002-ASM-004",
+    "CO-MKT-COL-002-ASM-005",
+    "CO-MKT-COL-002-ASM-006",
+    "CO-MKT-COL-002-ASM-007",
+    "CO-MKT-COL-002-ASM-008",
+    "CO-MKT-COL-002-ASM-009",
+    "CO-MKT-COL-002-ASM-010",
+    "CO-MKT-COL-002-ASM-011",
+    "CO-MKT-COL-002-ASM-012"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "refrigeration"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 12
+  },
+  "assemblies": [
+   {
+    "code": "CO-MKT-COL-002-ASM-001",
+    "name": "Compressor assembly",
+    "technicalFamilyCode": "ROT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0331"
+   },
+   {
+    "code": "CO-MKT-COL-002-ASM-002",
+    "name": "Condenser coil or vessel",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0332"
+   },
+   {
+    "code": "CO-MKT-COL-002-ASM-003",
+    "name": "Evaporator coil or vessel",
+    "technicalFamilyCode": "COOL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0333"
+   },
+   {
+    "code": "CO-MKT-COL-002-ASM-004",
+    "name": "Expansion valve and liquid control",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0334"
+   },
+   {
+    "code": "CO-MKT-COL-002-ASM-005",
+    "name": "Receiver and accumulator",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0335"
+   },
+   {
+    "code": "CO-MKT-COL-002-ASM-006",
+    "name": "Refrigerant piping and isolation valves",
+    "technicalFamilyCode": "COOL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0336"
+   },
+   {
+    "code": "CO-MKT-COL-002-ASM-007",
+    "name": "Oil management and separator",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0337"
+   },
+   {
+    "code": "CO-MKT-COL-002-ASM-008",
+    "name": "Refrigerant detection and ventilation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0338"
+   },
+   {
+    "code": "CO-MKT-COL-002-ASM-009",
+    "name": "Cooling fans and pumps",
+    "technicalFamilyCode": "AIR",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0339"
+   },
+   {
+    "code": "CO-MKT-COL-002-ASM-010",
+    "name": "Defrost and condensate drains",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0340"
+   },
+   {
+    "code": "CO-MKT-COL-002-ASM-011",
+    "name": "Temperature and pressure controls",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 11,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0341"
+   },
+   {
+    "code": "CO-MKT-COL-002-ASM-012",
+    "name": "High and low pressure protection",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 12,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0342"
+   }
+  ]
+ },
+ {
+  "code": "CO-MKT-COL-003",
+  "groupCode": "CO",
+  "categoryCode": "CO-MKT",
+  "subcategoryCode": "CO-MKT-COL",
+  "name": "Chest Cooler / Freezer",
+  "description": "Horizontal cooler or ice cream freezer.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MARKET-ASSET",
+   "PRF-MAINT",
+   "PRF-COOLER",
+   "PRF-T-MERCHANDISING-COOLER"
+  ],
+  "specificAttributes": [
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003",
+   "ATT-CMR-003",
+   "ATT-CMR-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CMR-004",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-CMR-008",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-THM-004",
+   "ATT-THM-008",
+   "ATT-THM-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003",
+   "ATT-CMR-003",
+   "ATT-CMR-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 61,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707130",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007130"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807130"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CMR-001",
+    "ATT-CMR-002",
+    "ATT-THM-003",
+    "ATT-CMR-003",
+    "ATT-CMR-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "MERCHANDISING_COOLER",
+   "label": "Merchandising cooler / freezer",
+   "guidance": "Coolers placed at outlets stay your asset: record the outlet and the signed placement agreement.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Cooler / display type",
+    "Net capacity",
+    "Refrigerant",
+    "Outlet / customer",
+    "Placement agreement",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-MKT-COL-003-ASM-001",
+    "CO-MKT-COL-003-ASM-002",
+    "CO-MKT-COL-003-ASM-003",
+    "CO-MKT-COL-003-ASM-004",
+    "CO-MKT-COL-003-ASM-005",
+    "CO-MKT-COL-003-ASM-006",
+    "CO-MKT-COL-003-ASM-007",
+    "CO-MKT-COL-003-ASM-008",
+    "CO-MKT-COL-003-ASM-009",
+    "CO-MKT-COL-003-ASM-010",
+    "CO-MKT-COL-003-ASM-011",
+    "CO-MKT-COL-003-ASM-012"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "refrigeration"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 12
+  },
+  "assemblies": [
+   {
+    "code": "CO-MKT-COL-003-ASM-001",
+    "name": "Compressor assembly",
+    "technicalFamilyCode": "ROT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0331"
+   },
+   {
+    "code": "CO-MKT-COL-003-ASM-002",
+    "name": "Condenser coil or vessel",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0332"
+   },
+   {
+    "code": "CO-MKT-COL-003-ASM-003",
+    "name": "Evaporator coil or vessel",
+    "technicalFamilyCode": "COOL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0333"
+   },
+   {
+    "code": "CO-MKT-COL-003-ASM-004",
+    "name": "Expansion valve and liquid control",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0334"
+   },
+   {
+    "code": "CO-MKT-COL-003-ASM-005",
+    "name": "Receiver and accumulator",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0335"
+   },
+   {
+    "code": "CO-MKT-COL-003-ASM-006",
+    "name": "Refrigerant piping and isolation valves",
+    "technicalFamilyCode": "COOL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0336"
+   },
+   {
+    "code": "CO-MKT-COL-003-ASM-007",
+    "name": "Oil management and separator",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0337"
+   },
+   {
+    "code": "CO-MKT-COL-003-ASM-008",
+    "name": "Refrigerant detection and ventilation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0338"
+   },
+   {
+    "code": "CO-MKT-COL-003-ASM-009",
+    "name": "Cooling fans and pumps",
+    "technicalFamilyCode": "AIR",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0339"
+   },
+   {
+    "code": "CO-MKT-COL-003-ASM-010",
+    "name": "Defrost and condensate drains",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0340"
+   },
+   {
+    "code": "CO-MKT-COL-003-ASM-011",
+    "name": "Temperature and pressure controls",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 11,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0341"
+   },
+   {
+    "code": "CO-MKT-COL-003-ASM-012",
+    "name": "High and low pressure protection",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 12,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0342"
+   }
+  ]
+ },
+ {
+  "code": "CO-MKT-COL-004",
+  "groupCode": "CO",
+  "categoryCode": "CO-MKT",
+  "subcategoryCode": "CO-MKT-COL",
+  "name": "Counter-top Cooler",
+  "description": "Small cooler placed on a counter near the till.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MARKET-ASSET",
+   "PRF-MAINT",
+   "PRF-COOLER",
+   "PRF-T-MERCHANDISING-COOLER"
+  ],
+  "specificAttributes": [
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003",
+   "ATT-CMR-003",
+   "ATT-CMR-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CMR-004",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-CMR-008",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-THM-004",
+   "ATT-THM-008",
+   "ATT-THM-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003",
+   "ATT-CMR-003",
+   "ATT-CMR-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 61,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707130",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007130"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807130"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CMR-001",
+    "ATT-CMR-002",
+    "ATT-THM-003",
+    "ATT-CMR-003",
+    "ATT-CMR-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "MERCHANDISING_COOLER",
+   "label": "Merchandising cooler / freezer",
+   "guidance": "Coolers placed at outlets stay your asset: record the outlet and the signed placement agreement.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Cooler / display type",
+    "Net capacity",
+    "Refrigerant",
+    "Outlet / customer",
+    "Placement agreement",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-MKT-COL-004-ASM-001",
+    "CO-MKT-COL-004-ASM-002",
+    "CO-MKT-COL-004-ASM-003",
+    "CO-MKT-COL-004-ASM-004",
+    "CO-MKT-COL-004-ASM-005",
+    "CO-MKT-COL-004-ASM-006",
+    "CO-MKT-COL-004-ASM-007",
+    "CO-MKT-COL-004-ASM-008",
+    "CO-MKT-COL-004-ASM-009",
+    "CO-MKT-COL-004-ASM-010",
+    "CO-MKT-COL-004-ASM-011",
+    "CO-MKT-COL-004-ASM-012"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "refrigeration"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 12
+  },
+  "assemblies": [
+   {
+    "code": "CO-MKT-COL-004-ASM-001",
+    "name": "Compressor assembly",
+    "technicalFamilyCode": "ROT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0331"
+   },
+   {
+    "code": "CO-MKT-COL-004-ASM-002",
+    "name": "Condenser coil or vessel",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0332"
+   },
+   {
+    "code": "CO-MKT-COL-004-ASM-003",
+    "name": "Evaporator coil or vessel",
+    "technicalFamilyCode": "COOL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0333"
+   },
+   {
+    "code": "CO-MKT-COL-004-ASM-004",
+    "name": "Expansion valve and liquid control",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0334"
+   },
+   {
+    "code": "CO-MKT-COL-004-ASM-005",
+    "name": "Receiver and accumulator",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0335"
+   },
+   {
+    "code": "CO-MKT-COL-004-ASM-006",
+    "name": "Refrigerant piping and isolation valves",
+    "technicalFamilyCode": "COOL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0336"
+   },
+   {
+    "code": "CO-MKT-COL-004-ASM-007",
+    "name": "Oil management and separator",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0337"
+   },
+   {
+    "code": "CO-MKT-COL-004-ASM-008",
+    "name": "Refrigerant detection and ventilation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0338"
+   },
+   {
+    "code": "CO-MKT-COL-004-ASM-009",
+    "name": "Cooling fans and pumps",
+    "technicalFamilyCode": "AIR",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0339"
+   },
+   {
+    "code": "CO-MKT-COL-004-ASM-010",
+    "name": "Defrost and condensate drains",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0340"
+   },
+   {
+    "code": "CO-MKT-COL-004-ASM-011",
+    "name": "Temperature and pressure controls",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 11,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0341"
+   },
+   {
+    "code": "CO-MKT-COL-004-ASM-012",
+    "name": "High and low pressure protection",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 12,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0342"
+   }
+  ]
+ },
+ {
+  "code": "CO-MKT-COL-005",
+  "groupCode": "CO",
+  "categoryCode": "CO-MKT",
+  "subcategoryCode": "CO-MKT-COL",
+  "name": "Solar Direct-Drive Cooler",
+  "description": "Cooler powered by solar panels for off-grid outlets.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MARKET-ASSET",
+   "PRF-MAINT",
+   "PRF-COOLER",
+   "PRF-SOLAR",
+   "PRF-T-MERCHANDISING-COOLER"
+  ],
+  "specificAttributes": [
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003",
+   "ATT-CMR-003",
+   "ATT-CMR-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CMR-004",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-CMR-008",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-THM-004",
+   "ATT-THM-008",
+   "ATT-THM-009",
+   "ATT-ENR-011",
+   "ATT-ENR-012",
+   "ATT-ENR-013",
+   "ATT-ENR-014",
+   "ATT-ENR-015",
+   "ATT-ENR-017",
+   "ATT-ENR-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003",
+   "ATT-CMR-003",
+   "ATT-CMR-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-ENR-011"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 68,
+  "requiredAttributeCount": 11,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707130",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007130"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807130"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CMR-001",
+    "ATT-CMR-002",
+    "ATT-THM-003",
+    "ATT-CMR-003",
+    "ATT-CMR-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-ENR-011"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "MERCHANDISING_COOLER",
+   "label": "Merchandising cooler / freezer",
+   "guidance": "Coolers placed at outlets stay your asset: record the outlet and the signed placement agreement.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Cooler / display type",
+    "Net capacity",
+    "Refrigerant",
+    "Outlet / customer",
+    "Placement agreement",
+    "Asset name",
+    "Lifecycle status",
+    "PV peak power"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-MKT-COL-005-ASM-001",
+    "CO-MKT-COL-005-ASM-002",
+    "CO-MKT-COL-005-ASM-003",
+    "CO-MKT-COL-005-ASM-004",
+    "CO-MKT-COL-005-ASM-005",
+    "CO-MKT-COL-005-ASM-006",
+    "CO-MKT-COL-005-ASM-007",
+    "CO-MKT-COL-005-ASM-008",
+    "CO-MKT-COL-005-ASM-009",
+    "CO-MKT-COL-005-ASM-010",
+    "CO-MKT-COL-005-ASM-011",
+    "CO-MKT-COL-005-ASM-012"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "refrigeration"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 12
+  },
+  "assemblies": [
+   {
+    "code": "CO-MKT-COL-005-ASM-001",
+    "name": "Compressor assembly",
+    "technicalFamilyCode": "ROT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0331"
+   },
+   {
+    "code": "CO-MKT-COL-005-ASM-002",
+    "name": "Condenser coil or vessel",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0332"
+   },
+   {
+    "code": "CO-MKT-COL-005-ASM-003",
+    "name": "Evaporator coil or vessel",
+    "technicalFamilyCode": "COOL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0333"
+   },
+   {
+    "code": "CO-MKT-COL-005-ASM-004",
+    "name": "Expansion valve and liquid control",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0334"
+   },
+   {
+    "code": "CO-MKT-COL-005-ASM-005",
+    "name": "Receiver and accumulator",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0335"
+   },
+   {
+    "code": "CO-MKT-COL-005-ASM-006",
+    "name": "Refrigerant piping and isolation valves",
+    "technicalFamilyCode": "COOL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0336"
+   },
+   {
+    "code": "CO-MKT-COL-005-ASM-007",
+    "name": "Oil management and separator",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0337"
+   },
+   {
+    "code": "CO-MKT-COL-005-ASM-008",
+    "name": "Refrigerant detection and ventilation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0338"
+   },
+   {
+    "code": "CO-MKT-COL-005-ASM-009",
+    "name": "Cooling fans and pumps",
+    "technicalFamilyCode": "AIR",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0339"
+   },
+   {
+    "code": "CO-MKT-COL-005-ASM-010",
+    "name": "Defrost and condensate drains",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0340"
+   },
+   {
+    "code": "CO-MKT-COL-005-ASM-011",
+    "name": "Temperature and pressure controls",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 11,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0341"
+   },
+   {
+    "code": "CO-MKT-COL-005-ASM-012",
+    "name": "High and low pressure protection",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 12,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0342"
+   }
+  ]
+ },
+ {
+  "code": "CO-MKT-COL-006",
+  "groupCode": "CO",
+  "categoryCode": "CO-MKT",
+  "subcategoryCode": "CO-MKT-COL",
+  "name": "Open-front Multideck Cooler",
+  "description": "Open-front multideck cooler in supermarkets.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MARKET-ASSET",
+   "PRF-MAINT",
+   "PRF-COOLER",
+   "PRF-T-MERCHANDISING-COOLER"
+  ],
+  "specificAttributes": [
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003",
+   "ATT-CMR-003",
+   "ATT-CMR-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CMR-004",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-CMR-008",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-THM-004",
+   "ATT-THM-008",
+   "ATT-THM-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CMR-001",
+   "ATT-CMR-002",
+   "ATT-THM-003",
+   "ATT-CMR-003",
+   "ATT-CMR-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 61,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707130",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007130"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807130"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CMR-001",
+    "ATT-CMR-002",
+    "ATT-THM-003",
+    "ATT-CMR-003",
+    "ATT-CMR-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "MERCHANDISING_COOLER",
+   "label": "Merchandising cooler / freezer",
+   "guidance": "Coolers placed at outlets stay your asset: record the outlet and the signed placement agreement.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Cooler / display type",
+    "Net capacity",
+    "Refrigerant",
+    "Outlet / customer",
+    "Placement agreement",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-MKT-COL-006-ASM-001",
+    "CO-MKT-COL-006-ASM-002",
+    "CO-MKT-COL-006-ASM-003",
+    "CO-MKT-COL-006-ASM-004",
+    "CO-MKT-COL-006-ASM-005",
+    "CO-MKT-COL-006-ASM-006",
+    "CO-MKT-COL-006-ASM-007",
+    "CO-MKT-COL-006-ASM-008",
+    "CO-MKT-COL-006-ASM-009",
+    "CO-MKT-COL-006-ASM-010",
+    "CO-MKT-COL-006-ASM-011",
+    "CO-MKT-COL-006-ASM-012"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "refrigeration"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 12
+  },
+  "assemblies": [
+   {
+    "code": "CO-MKT-COL-006-ASM-001",
+    "name": "Compressor assembly",
+    "technicalFamilyCode": "ROT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0331"
+   },
+   {
+    "code": "CO-MKT-COL-006-ASM-002",
+    "name": "Condenser coil or vessel",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0332"
+   },
+   {
+    "code": "CO-MKT-COL-006-ASM-003",
+    "name": "Evaporator coil or vessel",
+    "technicalFamilyCode": "COOL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0333"
+   },
+   {
+    "code": "CO-MKT-COL-006-ASM-004",
+    "name": "Expansion valve and liquid control",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0334"
+   },
+   {
+    "code": "CO-MKT-COL-006-ASM-005",
+    "name": "Receiver and accumulator",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0335"
+   },
+   {
+    "code": "CO-MKT-COL-006-ASM-006",
+    "name": "Refrigerant piping and isolation valves",
+    "technicalFamilyCode": "COOL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0336"
+   },
+   {
+    "code": "CO-MKT-COL-006-ASM-007",
+    "name": "Oil management and separator",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0337"
+   },
+   {
+    "code": "CO-MKT-COL-006-ASM-008",
+    "name": "Refrigerant detection and ventilation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0338"
+   },
+   {
+    "code": "CO-MKT-COL-006-ASM-009",
+    "name": "Cooling fans and pumps",
+    "technicalFamilyCode": "AIR",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0339"
+   },
+   {
+    "code": "CO-MKT-COL-006-ASM-010",
+    "name": "Defrost and condensate drains",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0340"
+   },
+   {
+    "code": "CO-MKT-COL-006-ASM-011",
+    "name": "Temperature and pressure controls",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 11,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0341"
+   },
+   {
+    "code": "CO-MKT-COL-006-ASM-012",
+    "name": "High and low pressure protection",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 12,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "refrigeration",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0342"
+   }
+  ]
+ },
+ {
+  "code": "CO-MKT-DSP-001",
+  "groupCode": "CO",
+  "categoryCode": "CO-MKT",
+  "subcategoryCode": "CO-MKT-DSP",
+  "name": "Post-mix Dispenser",
+  "description": "Dispenser mixing syrup, carbonated water and ice at fast-food and restaurant outlets.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MARKET-ASSET",
+   "PRF-MAINT",
+   "PRF-T-OUTLET-ASSET"
+  ],
+  "specificAttributes": [
+   "ATT-CMR-012",
+   "ATT-CMR-013",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CMR-004",
+   "ATT-CMR-006",
+   "ATT-CMR-008",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CMR-012",
+   "ATT-CMR-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-CMR-012"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707130",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007130"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807130"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-CMR-003",
+    "ATT-CMR-005",
+    "ATT-CMR-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-CMR-012"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "OUTLET_ASSET",
+   "label": "Dispenser / display at outlet",
+   "guidance": "Record where the item is placed and under which agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Outlet / customer",
+    "Placement date",
+    "Branding",
+    "Asset name",
+    "Lifecycle status",
+    "Dispense type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-MKT-DSP-001-ASM-001",
+    "CO-MKT-DSP-001-ASM-002",
+    "CO-MKT-DSP-001-ASM-003",
+    "CO-MKT-DSP-001-ASM-004",
+    "CO-MKT-DSP-001-ASM-005",
+    "CO-MKT-DSP-001-ASM-006",
+    "CO-MKT-DSP-001-ASM-007",
+    "CO-MKT-DSP-001-ASM-008",
+    "CO-MKT-DSP-001-ASM-009",
+    "CO-MKT-DSP-001-ASM-010"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "linear_filler"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 10
+  },
+  "assemblies": [
+   {
+    "code": "CO-MKT-DSP-001-ASM-001",
+    "name": "Container indexing conveyor",
+    "technicalFamilyCode": "BELT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0231"
+   },
+   {
+    "code": "CO-MKT-DSP-001-ASM-002",
+    "name": "Container locating guides",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0232"
+   },
+   {
+    "code": "CO-MKT-DSP-001-ASM-003",
+    "name": "Filling nozzle bank",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0233"
+   },
+   {
+    "code": "CO-MKT-DSP-001-ASM-004",
+    "name": "Product feed hopper and surge tank",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0234"
+   },
+   {
+    "code": "CO-MKT-DSP-001-ASM-005",
+    "name": "Metering pump or piston",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0235"
+   },
+   {
+    "code": "CO-MKT-DSP-001-ASM-006",
+    "name": "Nozzle lift mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0236"
+   },
+   {
+    "code": "CO-MKT-DSP-001-ASM-007",
+    "name": "Filling position sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0237"
+   },
+   {
+    "code": "CO-MKT-DSP-001-ASM-008",
+    "name": "Drip collection tray",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0238"
+   },
+   {
+    "code": "CO-MKT-DSP-001-ASM-009",
+    "name": "Filling recipe controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0239"
+   },
+   {
+    "code": "CO-MKT-DSP-001-ASM-010",
+    "name": "CIP manifold",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0240"
+   }
+  ]
+ },
+ {
+  "code": "CO-MKT-DSP-002",
+  "groupCode": "CO",
+  "categoryCode": "CO-MKT",
+  "subcategoryCode": "CO-MKT-DSP",
+  "name": "Draught Beer Dispensing System",
+  "description": "Cooler, font and lines for draught beer.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MARKET-ASSET",
+   "PRF-MAINT",
+   "PRF-T-OUTLET-ASSET"
+  ],
+  "specificAttributes": [
+   "ATT-CMR-012",
+   "ATT-CMR-013",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CMR-004",
+   "ATT-CMR-006",
+   "ATT-CMR-008",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CMR-012",
+   "ATT-CMR-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707130",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007130"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807130"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-CMR-003",
+    "ATT-CMR-005",
+    "ATT-CMR-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "OUTLET_ASSET",
+   "label": "Dispenser / display at outlet",
+   "guidance": "Record where the item is placed and under which agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Outlet / customer",
+    "Placement date",
+    "Branding",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-MKT-DSP-002-ASM-001",
+    "CO-MKT-DSP-002-ASM-002",
+    "CO-MKT-DSP-002-ASM-003",
+    "CO-MKT-DSP-002-ASM-004",
+    "CO-MKT-DSP-002-ASM-005",
+    "CO-MKT-DSP-002-ASM-006",
+    "CO-MKT-DSP-002-ASM-007",
+    "CO-MKT-DSP-002-ASM-008",
+    "CO-MKT-DSP-002-ASM-009",
+    "CO-MKT-DSP-002-ASM-010"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "linear_filler"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 10
+  },
+  "assemblies": [
+   {
+    "code": "CO-MKT-DSP-002-ASM-001",
+    "name": "Container indexing conveyor",
+    "technicalFamilyCode": "BELT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0231"
+   },
+   {
+    "code": "CO-MKT-DSP-002-ASM-002",
+    "name": "Container locating guides",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0232"
+   },
+   {
+    "code": "CO-MKT-DSP-002-ASM-003",
+    "name": "Filling nozzle bank",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0233"
+   },
+   {
+    "code": "CO-MKT-DSP-002-ASM-004",
+    "name": "Product feed hopper and surge tank",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0234"
+   },
+   {
+    "code": "CO-MKT-DSP-002-ASM-005",
+    "name": "Metering pump or piston",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0235"
+   },
+   {
+    "code": "CO-MKT-DSP-002-ASM-006",
+    "name": "Nozzle lift mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0236"
+   },
+   {
+    "code": "CO-MKT-DSP-002-ASM-007",
+    "name": "Filling position sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0237"
+   },
+   {
+    "code": "CO-MKT-DSP-002-ASM-008",
+    "name": "Drip collection tray",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0238"
+   },
+   {
+    "code": "CO-MKT-DSP-002-ASM-009",
+    "name": "Filling recipe controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0239"
+   },
+   {
+    "code": "CO-MKT-DSP-002-ASM-010",
+    "name": "CIP manifold",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0240"
+   }
+  ]
+ },
+ {
+  "code": "CO-MKT-DSP-003",
+  "groupCode": "CO",
+  "categoryCode": "CO-MKT",
+  "subcategoryCode": "CO-MKT-DSP",
+  "name": "Water Dispenser (Customer)",
+  "description": "Water dispenser loaned to customers who buy bottled water.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MARKET-ASSET",
+   "PRF-MAINT",
+   "PRF-T-OUTLET-ASSET"
+  ],
+  "specificAttributes": [
+   "ATT-CMR-012",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CMR-004",
+   "ATT-CMR-006",
+   "ATT-CMR-008",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CMR-012"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707130",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007130"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807130"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-CMR-003",
+    "ATT-CMR-005",
+    "ATT-CMR-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "OUTLET_ASSET",
+   "label": "Dispenser / display at outlet",
+   "guidance": "Record where the item is placed and under which agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Outlet / customer",
+    "Placement date",
+    "Branding",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-MKT-DSP-003-ASM-001",
+    "CO-MKT-DSP-003-ASM-002",
+    "CO-MKT-DSP-003-ASM-003",
+    "CO-MKT-DSP-003-ASM-004",
+    "CO-MKT-DSP-003-ASM-005",
+    "CO-MKT-DSP-003-ASM-006",
+    "CO-MKT-DSP-003-ASM-007",
+    "CO-MKT-DSP-003-ASM-008",
+    "CO-MKT-DSP-003-ASM-009",
+    "CO-MKT-DSP-003-ASM-010"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "linear_filler"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 10
+  },
+  "assemblies": [
+   {
+    "code": "CO-MKT-DSP-003-ASM-001",
+    "name": "Container indexing conveyor",
+    "technicalFamilyCode": "BELT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0231"
+   },
+   {
+    "code": "CO-MKT-DSP-003-ASM-002",
+    "name": "Container locating guides",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0232"
+   },
+   {
+    "code": "CO-MKT-DSP-003-ASM-003",
+    "name": "Filling nozzle bank",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0233"
+   },
+   {
+    "code": "CO-MKT-DSP-003-ASM-004",
+    "name": "Product feed hopper and surge tank",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0234"
+   },
+   {
+    "code": "CO-MKT-DSP-003-ASM-005",
+    "name": "Metering pump or piston",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0235"
+   },
+   {
+    "code": "CO-MKT-DSP-003-ASM-006",
+    "name": "Nozzle lift mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0236"
+   },
+   {
+    "code": "CO-MKT-DSP-003-ASM-007",
+    "name": "Filling position sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0237"
+   },
+   {
+    "code": "CO-MKT-DSP-003-ASM-008",
+    "name": "Drip collection tray",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0238"
+   },
+   {
+    "code": "CO-MKT-DSP-003-ASM-009",
+    "name": "Filling recipe controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0239"
+   },
+   {
+    "code": "CO-MKT-DSP-003-ASM-010",
+    "name": "CIP manifold",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0240"
+   }
+  ]
+ },
+ {
+  "code": "CO-MKT-DSP-004",
+  "groupCode": "CO",
+  "categoryCode": "CO-MKT",
+  "subcategoryCode": "CO-MKT-DSP",
+  "name": "Coffee / Hot Beverage Machine (Customer)",
+  "description": "Coffee or hot beverage machine placed with customers.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MARKET-ASSET",
+   "PRF-MAINT",
+   "PRF-T-OUTLET-ASSET"
+  ],
+  "specificAttributes": [
+   "ATT-CMR-012",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CMR-004",
+   "ATT-CMR-006",
+   "ATT-CMR-008",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CMR-012"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707130",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007130"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807130"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-CMR-003",
+    "ATT-CMR-005",
+    "ATT-CMR-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "OUTLET_ASSET",
+   "label": "Dispenser / display at outlet",
+   "guidance": "Record where the item is placed and under which agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Outlet / customer",
+    "Placement date",
+    "Branding",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-MKT-DSP-004-ASM-001",
+    "CO-MKT-DSP-004-ASM-002",
+    "CO-MKT-DSP-004-ASM-003",
+    "CO-MKT-DSP-004-ASM-004",
+    "CO-MKT-DSP-004-ASM-005",
+    "CO-MKT-DSP-004-ASM-006",
+    "CO-MKT-DSP-004-ASM-007",
+    "CO-MKT-DSP-004-ASM-008",
+    "CO-MKT-DSP-004-ASM-009",
+    "CO-MKT-DSP-004-ASM-010"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "linear_filler"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 10
+  },
+  "assemblies": [
+   {
+    "code": "CO-MKT-DSP-004-ASM-001",
+    "name": "Container indexing conveyor",
+    "technicalFamilyCode": "BELT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0231"
+   },
+   {
+    "code": "CO-MKT-DSP-004-ASM-002",
+    "name": "Container locating guides",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0232"
+   },
+   {
+    "code": "CO-MKT-DSP-004-ASM-003",
+    "name": "Filling nozzle bank",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0233"
+   },
+   {
+    "code": "CO-MKT-DSP-004-ASM-004",
+    "name": "Product feed hopper and surge tank",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0234"
+   },
+   {
+    "code": "CO-MKT-DSP-004-ASM-005",
+    "name": "Metering pump or piston",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0235"
+   },
+   {
+    "code": "CO-MKT-DSP-004-ASM-006",
+    "name": "Nozzle lift mechanism",
+    "technicalFamilyCode": "PNE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0236"
+   },
+   {
+    "code": "CO-MKT-DSP-004-ASM-007",
+    "name": "Filling position sensor",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0237"
+   },
+   {
+    "code": "CO-MKT-DSP-004-ASM-008",
+    "name": "Drip collection tray",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0238"
+   },
+   {
+    "code": "CO-MKT-DSP-004-ASM-009",
+    "name": "Filling recipe controller",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0239"
+   },
+   {
+    "code": "CO-MKT-DSP-004-ASM-010",
+    "name": "CIP manifold",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "linear_filler",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0240"
+   }
+  ]
+ },
+ {
+  "code": "CO-MKT-DIS-001",
+  "groupCode": "CO",
+  "categoryCode": "CO-MKT",
+  "subcategoryCode": "CO-MKT-DIS",
+  "name": "Display Rack / Gondola",
+  "description": "Branded display rack or stand in shops.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MARKET-ASSET",
+   "PRF-MAINT",
+   "PRF-T-OUTLET-ASSET"
+  ],
+  "specificAttributes": [
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CMR-004",
+   "ATT-CMR-006",
+   "ATT-CMR-008",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 55,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707110",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-CMR-003",
+    "ATT-CMR-005",
+    "ATT-CMR-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "OUTLET_ASSET",
+   "label": "Dispenser / display at outlet",
+   "guidance": "Record where the item is placed and under which agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Outlet / customer",
+    "Placement date",
+    "Branding",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-MKT-DIS-001-ASM-001",
+    "CO-MKT-DIS-001-ASM-002",
+    "CO-MKT-DIS-001-ASM-003",
+    "CO-MKT-DIS-001-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-MKT-DIS-001-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-MKT-DIS-001-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-MKT-DIS-001-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-MKT-DIS-001-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-MKT-DIS-002",
+  "groupCode": "CO",
+  "categoryCode": "CO-MKT",
+  "subcategoryCode": "CO-MKT-DIS",
+  "name": "Shop Front Branding / Fascia",
+  "description": "Branded shop front, fascia or wall painting at an outlet.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MARKET-ASSET",
+   "PRF-MAINT",
+   "PRF-T-OUTLET-ASSET"
+  ],
+  "specificAttributes": [
+   "ATT-CMR-016",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CMR-004",
+   "ATT-CMR-006",
+   "ATT-CMR-008",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CMR-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707110",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-CMR-003",
+    "ATT-CMR-005",
+    "ATT-CMR-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "OUTLET_ASSET",
+   "label": "Dispenser / display at outlet",
+   "guidance": "Record where the item is placed and under which agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Outlet / customer",
+    "Placement date",
+    "Branding",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-MKT-DIS-002-ASM-001",
+    "CO-MKT-DIS-002-ASM-002",
+    "CO-MKT-DIS-002-ASM-003",
+    "CO-MKT-DIS-002-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-MKT-DIS-002-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-MKT-DIS-002-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-MKT-DIS-002-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-MKT-DIS-002-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-MKT-DIS-003",
+  "groupCode": "CO",
+  "categoryCode": "CO-MKT",
+  "subcategoryCode": "CO-MKT-DIS",
+  "name": "Illuminated Sign / Light Box",
+  "description": "Illuminated light box or sign at an outlet.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MARKET-ASSET",
+   "PRF-MAINT",
+   "PRF-T-OUTLET-ASSET"
+  ],
+  "specificAttributes": [
+   "ATT-CMR-016",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CMR-004",
+   "ATT-CMR-006",
+   "ATT-CMR-008",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CMR-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707110",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-CMR-003",
+    "ATT-CMR-005",
+    "ATT-CMR-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "OUTLET_ASSET",
+   "label": "Dispenser / display at outlet",
+   "guidance": "Record where the item is placed and under which agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Outlet / customer",
+    "Placement date",
+    "Branding",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-MKT-DIS-003-ASM-001",
+    "CO-MKT-DIS-003-ASM-002",
+    "CO-MKT-DIS-003-ASM-003",
+    "CO-MKT-DIS-003-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-MKT-DIS-003-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-MKT-DIS-003-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-MKT-DIS-003-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-MKT-DIS-003-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-MKT-DIS-004",
+  "groupCode": "CO",
+  "categoryCode": "CO-MKT",
+  "subcategoryCode": "CO-MKT-DIS",
+  "name": "Billboard Structure",
+  "description": "Steel billboard structure carrying advertising faces; needs an advertising permit.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MARKET-ASSET",
+   "PRF-MAINT",
+   "PRF-T-OUTLET-ASSET"
+  ],
+  "specificAttributes": [
+   "ATT-CMR-016",
+   "ATT-CMR-017",
+   "ATT-CMR-018",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CMR-004",
+   "ATT-CMR-006",
+   "ATT-CMR-008",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CMR-016",
+   "ATT-CMR-017",
+   "ATT-CMR-018"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-CMR-016"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707110",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-CMR-003",
+    "ATT-CMR-005",
+    "ATT-CMR-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-CMR-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "OUTLET_ASSET",
+   "label": "Dispenser / display at outlet",
+   "guidance": "Record where the item is placed and under which agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Outlet / customer",
+    "Placement date",
+    "Branding",
+    "Asset name",
+    "Lifecycle status",
+    "Signage type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-MKT-DIS-004-ASM-001",
+    "CO-MKT-DIS-004-ASM-002",
+    "CO-MKT-DIS-004-ASM-003",
+    "CO-MKT-DIS-004-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-MKT-DIS-004-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-MKT-DIS-004-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-MKT-DIS-004-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-MKT-DIS-004-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-MKT-DIS-005",
+  "groupCode": "CO",
+  "categoryCode": "CO-MKT",
+  "subcategoryCode": "CO-MKT-DIS",
+  "name": "Digital Billboard",
+  "description": "LED screen showing digital advertising.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MARKET-ASSET",
+   "PRF-MAINT",
+   "PRF-T-OUTLET-ASSET"
+  ],
+  "specificAttributes": [
+   "ATT-CMR-016",
+   "ATT-CMR-017",
+   "ATT-CMR-018",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CMR-004",
+   "ATT-CMR-006",
+   "ATT-CMR-008",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CMR-016",
+   "ATT-CMR-017",
+   "ATT-CMR-018"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707110",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-CMR-003",
+    "ATT-CMR-005",
+    "ATT-CMR-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "OUTLET_ASSET",
+   "label": "Dispenser / display at outlet",
+   "guidance": "Record where the item is placed and under which agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Outlet / customer",
+    "Placement date",
+    "Branding",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-MKT-DIS-005-ASM-001",
+    "CO-MKT-DIS-005-ASM-002",
+    "CO-MKT-DIS-005-ASM-003",
+    "CO-MKT-DIS-005-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-MKT-DIS-005-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-MKT-DIS-005-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-MKT-DIS-005-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-MKT-DIS-005-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-MKT-DIS-006",
+  "groupCode": "CO",
+  "categoryCode": "CO-MKT",
+  "subcategoryCode": "CO-MKT-DIS",
+  "name": "Umbrella / Furniture Set (Outlet)",
+  "description": "Branded umbrellas, tables and chairs.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MARKET-ASSET",
+   "PRF-MAINT",
+   "PRF-POOLED",
+   "PRF-T-OUTLET-ASSET"
+  ],
+  "specificAttributes": [
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-CMR-004",
+   "ATT-CMR-006",
+   "ATT-CMR-008",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-CMR-003",
+   "ATT-CMR-005",
+   "ATT-CMR-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-IDN-027"
+  ],
+  "usefulLifeYears": {
+   "min": 2,
+   "max": 4,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707110",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-CMR-003",
+    "ATT-CMR-005",
+    "ATT-CMR-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-IDN-027"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "OUTLET_ASSET",
+   "label": "Dispenser / display at outlet",
+   "guidance": "Record where the item is placed and under which agreement.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Outlet / customer",
+    "Placement date",
+    "Branding",
+    "Asset name",
+    "Lifecycle status",
+    "Quantity"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-MKT-DIS-006-ASM-001",
+    "CO-MKT-DIS-006-ASM-002",
+    "CO-MKT-DIS-006-ASM-003",
+    "CO-MKT-DIS-006-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-MKT-DIS-006-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-MKT-DIS-006-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-MKT-DIS-006-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-MKT-DIS-006-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ }
+]

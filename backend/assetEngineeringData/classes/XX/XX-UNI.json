@@ -1,0 +1,142 @@
+[
+ {
+  "code": "XX-UNI-UNI-001",
+  "groupCode": "XX",
+  "categoryCode": "XX-UNI",
+  "subcategoryCode": "XX-UNI-UNI",
+  "name": "Other Intangible Right",
+  "description": "Intangible right awaiting classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-UNCLASSIFIED-INTANGIBLE"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 1,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102130"
+   ],
+   "depreciationGLCandidates": [
+    "61010040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "UNCLASSIFIED_INTANGIBLE",
+   "label": "Unclassified intangible (under review)",
+   "guidance": "Temporary: ask Finance to move it to the right class.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Asset name",
+    "Lifecycle status",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ }
+]

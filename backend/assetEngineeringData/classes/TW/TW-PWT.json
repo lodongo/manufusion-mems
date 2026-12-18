@@ -1,0 +1,4656 @@
+[
+ {
+  "code": "TW-PWT-DRL-001",
+  "groupCode": "TW",
+  "categoryCode": "TW-PWT",
+  "subcategoryCode": "TW-PWT-DRL",
+  "name": "Cordless Drill / Driver",
+  "description": "Battery drill-driver for drilling and driving screws.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-POWER-TOOL",
+   "PRF-T-POWER-TOOL"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-001",
+   "ATT-ELC-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ELC-001",
+   "ATT-ENR-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705110",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-001",
+    "ATT-ELC-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_TOOL",
+   "label": "Power tool",
+   "guidance": "Model and serial are on the tool label; electrical tools need periodic PAT testing.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Drive type",
+    "Rated power",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-PWT-DRL-001-ASM-001",
+    "TW-PWT-DRL-001-ASM-002",
+    "TW-PWT-DRL-001-ASM-003",
+    "TW-PWT-DRL-001-ASM-004"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "battery_tool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "TW-PWT-DRL-001-ASM-001",
+    "name": "Battery and charger",
+    "technicalFamilyCode": "BATTERY",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0750"
+   },
+   {
+    "code": "TW-PWT-DRL-001-ASM-002",
+    "name": "Tool motor and switch",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0751"
+   },
+   {
+    "code": "TW-PWT-DRL-001-ASM-003",
+    "name": "Housing and guard",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0752"
+   },
+   {
+    "code": "TW-PWT-DRL-001-ASM-004",
+    "name": "Working attachment and holder",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery_tool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0753"
+   }
+  ]
+ },
+ {
+  "code": "TW-PWT-DRL-002",
+  "groupCode": "TW",
+  "categoryCode": "TW-PWT",
+  "subcategoryCode": "TW-PWT-DRL",
+  "name": "Rotary / Demolition Hammer",
+  "description": "SDS hammer for drilling and breaking concrete and masonry.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-POWER-TOOL",
+   "PRF-T-POWER-TOOL"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-001",
+   "ATT-ELC-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ELC-001",
+   "ATT-ENR-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705110",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-001",
+    "ATT-ELC-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_TOOL",
+   "label": "Power tool",
+   "guidance": "Model and serial are on the tool label; electrical tools need periodic PAT testing.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Drive type",
+    "Rated power",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-PWT-DRL-002-ASM-001",
+    "TW-PWT-DRL-002-ASM-002",
+    "TW-PWT-DRL-002-ASM-003",
+    "TW-PWT-DRL-002-ASM-004",
+    "TW-PWT-DRL-002-ASM-005",
+    "TW-PWT-DRL-002-ASM-006",
+    "TW-PWT-DRL-002-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "portabletool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "TW-PWT-DRL-002-ASM-001",
+    "name": "Housing and grip",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0754"
+   },
+   {
+    "code": "TW-PWT-DRL-002-ASM-002",
+    "name": "Power lead or battery supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0755"
+   },
+   {
+    "code": "TW-PWT-DRL-002-ASM-003",
+    "name": "Motor and drive",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0756"
+   },
+   {
+    "code": "TW-PWT-DRL-002-ASM-004",
+    "name": "Tool holder or chuck",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0757"
+   },
+   {
+    "code": "TW-PWT-DRL-002-ASM-005",
+    "name": "Switch and speed control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0758"
+   },
+   {
+    "code": "TW-PWT-DRL-002-ASM-006",
+    "name": "Protective guard",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0759"
+   },
+   {
+    "code": "TW-PWT-DRL-002-ASM-007",
+    "name": "Working attachment",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0760"
+   }
+  ]
+ },
+ {
+  "code": "TW-PWT-DRL-003",
+  "groupCode": "TW",
+  "categoryCode": "TW-PWT",
+  "subcategoryCode": "TW-PWT-DRL",
+  "name": "Impact Wrench (Pneumatic / Electric)",
+  "description": "Pneumatic or electric impact wrench for wheel nuts and large bolts.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-POWER-TOOL",
+   "PRF-T-POWER-TOOL"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-001",
+   "ATT-ELC-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ELC-001",
+   "ATT-ENR-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705110",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-001",
+    "ATT-ELC-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_TOOL",
+   "label": "Power tool",
+   "guidance": "Model and serial are on the tool label; electrical tools need periodic PAT testing.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Drive type",
+    "Rated power",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-PWT-DRL-003-ASM-001",
+    "TW-PWT-DRL-003-ASM-002",
+    "TW-PWT-DRL-003-ASM-003",
+    "TW-PWT-DRL-003-ASM-004",
+    "TW-PWT-DRL-003-ASM-005",
+    "TW-PWT-DRL-003-ASM-006",
+    "TW-PWT-DRL-003-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "portabletool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "TW-PWT-DRL-003-ASM-001",
+    "name": "Housing and grip",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0754"
+   },
+   {
+    "code": "TW-PWT-DRL-003-ASM-002",
+    "name": "Power lead or battery supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0755"
+   },
+   {
+    "code": "TW-PWT-DRL-003-ASM-003",
+    "name": "Motor and drive",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0756"
+   },
+   {
+    "code": "TW-PWT-DRL-003-ASM-004",
+    "name": "Tool holder or chuck",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0757"
+   },
+   {
+    "code": "TW-PWT-DRL-003-ASM-005",
+    "name": "Switch and speed control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0758"
+   },
+   {
+    "code": "TW-PWT-DRL-003-ASM-006",
+    "name": "Protective guard",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0759"
+   },
+   {
+    "code": "TW-PWT-DRL-003-ASM-007",
+    "name": "Working attachment",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0760"
+   }
+  ]
+ },
+ {
+  "code": "TW-PWT-DRL-004",
+  "groupCode": "TW",
+  "categoryCode": "TW-PWT",
+  "subcategoryCode": "TW-PWT-DRL",
+  "name": "Magnetic Base Drill",
+  "description": "Drill clamping magnetically to steel.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-POWER-TOOL",
+   "PRF-T-POWER-TOOL"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-001",
+   "ATT-ELC-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ELC-001",
+   "ATT-ENR-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705110",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-001",
+    "ATT-ELC-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_TOOL",
+   "label": "Power tool",
+   "guidance": "Model and serial are on the tool label; electrical tools need periodic PAT testing.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Drive type",
+    "Rated power",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-PWT-DRL-004-ASM-001",
+    "TW-PWT-DRL-004-ASM-002",
+    "TW-PWT-DRL-004-ASM-003",
+    "TW-PWT-DRL-004-ASM-004",
+    "TW-PWT-DRL-004-ASM-005",
+    "TW-PWT-DRL-004-ASM-006",
+    "TW-PWT-DRL-004-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "portabletool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "TW-PWT-DRL-004-ASM-001",
+    "name": "Housing and grip",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0754"
+   },
+   {
+    "code": "TW-PWT-DRL-004-ASM-002",
+    "name": "Power lead or battery supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0755"
+   },
+   {
+    "code": "TW-PWT-DRL-004-ASM-003",
+    "name": "Motor and drive",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0756"
+   },
+   {
+    "code": "TW-PWT-DRL-004-ASM-004",
+    "name": "Tool holder or chuck",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0757"
+   },
+   {
+    "code": "TW-PWT-DRL-004-ASM-005",
+    "name": "Switch and speed control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0758"
+   },
+   {
+    "code": "TW-PWT-DRL-004-ASM-006",
+    "name": "Protective guard",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0759"
+   },
+   {
+    "code": "TW-PWT-DRL-004-ASM-007",
+    "name": "Working attachment",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0760"
+   }
+  ]
+ },
+ {
+  "code": "TW-PWT-CUT-001",
+  "groupCode": "TW",
+  "categoryCode": "TW-PWT",
+  "subcategoryCode": "TW-PWT-CUT",
+  "name": "Angle Grinder",
+  "description": "Hand-held grinder for cutting and grinding metal and masonry.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-POWER-TOOL",
+   "PRF-T-POWER-TOOL"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-001",
+   "ATT-ELC-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ELC-001",
+   "ATT-ENR-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705110",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-001",
+    "ATT-ELC-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_TOOL",
+   "label": "Power tool",
+   "guidance": "Model and serial are on the tool label; electrical tools need periodic PAT testing.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Drive type",
+    "Rated power",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-PWT-CUT-001-ASM-001",
+    "TW-PWT-CUT-001-ASM-002",
+    "TW-PWT-CUT-001-ASM-003",
+    "TW-PWT-CUT-001-ASM-004",
+    "TW-PWT-CUT-001-ASM-005",
+    "TW-PWT-CUT-001-ASM-006",
+    "TW-PWT-CUT-001-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "portabletool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "TW-PWT-CUT-001-ASM-001",
+    "name": "Housing and grip",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0754"
+   },
+   {
+    "code": "TW-PWT-CUT-001-ASM-002",
+    "name": "Power lead or battery supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0755"
+   },
+   {
+    "code": "TW-PWT-CUT-001-ASM-003",
+    "name": "Motor and drive",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0756"
+   },
+   {
+    "code": "TW-PWT-CUT-001-ASM-004",
+    "name": "Tool holder or chuck",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0757"
+   },
+   {
+    "code": "TW-PWT-CUT-001-ASM-005",
+    "name": "Switch and speed control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0758"
+   },
+   {
+    "code": "TW-PWT-CUT-001-ASM-006",
+    "name": "Protective guard",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0759"
+   },
+   {
+    "code": "TW-PWT-CUT-001-ASM-007",
+    "name": "Working attachment",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0760"
+   }
+  ]
+ },
+ {
+  "code": "TW-PWT-CUT-002",
+  "groupCode": "TW",
+  "categoryCode": "TW-PWT",
+  "subcategoryCode": "TW-PWT-CUT",
+  "name": "Cut-off / Chop Saw",
+  "description": "Abrasive or cold chop saw cutting bars and profiles to length.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-POWER-TOOL",
+   "PRF-T-POWER-TOOL"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-044",
+   "ATT-MEC-001",
+   "ATT-ELC-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ELC-001",
+   "ATT-ENR-020",
+   "ATT-MEC-044"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 42,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705110",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-001",
+    "ATT-ELC-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_TOOL",
+   "label": "Power tool",
+   "guidance": "Model and serial are on the tool label; electrical tools need periodic PAT testing.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Drive type",
+    "Rated power",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-PWT-CUT-002-ASM-001",
+    "TW-PWT-CUT-002-ASM-002",
+    "TW-PWT-CUT-002-ASM-003",
+    "TW-PWT-CUT-002-ASM-004",
+    "TW-PWT-CUT-002-ASM-005",
+    "TW-PWT-CUT-002-ASM-006",
+    "TW-PWT-CUT-002-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "portabletool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "TW-PWT-CUT-002-ASM-001",
+    "name": "Housing and grip",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0754"
+   },
+   {
+    "code": "TW-PWT-CUT-002-ASM-002",
+    "name": "Power lead or battery supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0755"
+   },
+   {
+    "code": "TW-PWT-CUT-002-ASM-003",
+    "name": "Motor and drive",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0756"
+   },
+   {
+    "code": "TW-PWT-CUT-002-ASM-004",
+    "name": "Tool holder or chuck",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0757"
+   },
+   {
+    "code": "TW-PWT-CUT-002-ASM-005",
+    "name": "Switch and speed control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0758"
+   },
+   {
+    "code": "TW-PWT-CUT-002-ASM-006",
+    "name": "Protective guard",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0759"
+   },
+   {
+    "code": "TW-PWT-CUT-002-ASM-007",
+    "name": "Working attachment",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0760"
+   }
+  ]
+ },
+ {
+  "code": "TW-PWT-CUT-003",
+  "groupCode": "TW",
+  "categoryCode": "TW-PWT",
+  "subcategoryCode": "TW-PWT-CUT",
+  "name": "Reciprocating / Circular Saw",
+  "description": "Portable reciprocating or circular saw for cutting timber, pipe and metal.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-POWER-TOOL",
+   "PRF-T-POWER-TOOL"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-001",
+   "ATT-ELC-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ELC-001",
+   "ATT-ENR-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705110",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-001",
+    "ATT-ELC-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_TOOL",
+   "label": "Power tool",
+   "guidance": "Model and serial are on the tool label; electrical tools need periodic PAT testing.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Drive type",
+    "Rated power",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-PWT-CUT-003-ASM-001",
+    "TW-PWT-CUT-003-ASM-002",
+    "TW-PWT-CUT-003-ASM-003",
+    "TW-PWT-CUT-003-ASM-004",
+    "TW-PWT-CUT-003-ASM-005",
+    "TW-PWT-CUT-003-ASM-006",
+    "TW-PWT-CUT-003-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "portabletool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "TW-PWT-CUT-003-ASM-001",
+    "name": "Housing and grip",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0754"
+   },
+   {
+    "code": "TW-PWT-CUT-003-ASM-002",
+    "name": "Power lead or battery supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0755"
+   },
+   {
+    "code": "TW-PWT-CUT-003-ASM-003",
+    "name": "Motor and drive",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0756"
+   },
+   {
+    "code": "TW-PWT-CUT-003-ASM-004",
+    "name": "Tool holder or chuck",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0757"
+   },
+   {
+    "code": "TW-PWT-CUT-003-ASM-005",
+    "name": "Switch and speed control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0758"
+   },
+   {
+    "code": "TW-PWT-CUT-003-ASM-006",
+    "name": "Protective guard",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0759"
+   },
+   {
+    "code": "TW-PWT-CUT-003-ASM-007",
+    "name": "Working attachment",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0760"
+   }
+  ]
+ },
+ {
+  "code": "TW-PWT-CUT-004",
+  "groupCode": "TW",
+  "categoryCode": "TW-PWT",
+  "subcategoryCode": "TW-PWT-CUT",
+  "name": "Bench Grinder",
+  "description": "Bench-mounted two-wheel grinder for sharpening tools and deburring.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-POWER-TOOL",
+   "PRF-T-POWER-TOOL"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-001",
+   "ATT-ELC-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ELC-001",
+   "ATT-ENR-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705110",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-001",
+    "ATT-ELC-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_TOOL",
+   "label": "Power tool",
+   "guidance": "Model and serial are on the tool label; electrical tools need periodic PAT testing.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Drive type",
+    "Rated power",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-PWT-CUT-004-ASM-001",
+    "TW-PWT-CUT-004-ASM-002",
+    "TW-PWT-CUT-004-ASM-003",
+    "TW-PWT-CUT-004-ASM-004",
+    "TW-PWT-CUT-004-ASM-005",
+    "TW-PWT-CUT-004-ASM-006",
+    "TW-PWT-CUT-004-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "portabletool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "TW-PWT-CUT-004-ASM-001",
+    "name": "Housing and grip",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0754"
+   },
+   {
+    "code": "TW-PWT-CUT-004-ASM-002",
+    "name": "Power lead or battery supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0755"
+   },
+   {
+    "code": "TW-PWT-CUT-004-ASM-003",
+    "name": "Motor and drive",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0756"
+   },
+   {
+    "code": "TW-PWT-CUT-004-ASM-004",
+    "name": "Tool holder or chuck",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0757"
+   },
+   {
+    "code": "TW-PWT-CUT-004-ASM-005",
+    "name": "Switch and speed control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0758"
+   },
+   {
+    "code": "TW-PWT-CUT-004-ASM-006",
+    "name": "Protective guard",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0759"
+   },
+   {
+    "code": "TW-PWT-CUT-004-ASM-007",
+    "name": "Working attachment",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0760"
+   }
+  ]
+ },
+ {
+  "code": "TW-PWT-CUT-005",
+  "groupCode": "TW",
+  "categoryCode": "TW-PWT",
+  "subcategoryCode": "TW-PWT-CUT",
+  "name": "Pipe Threading Machine",
+  "description": "Machine cutting and threading pipe ends.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-POWER-TOOL",
+   "PRF-T-POWER-TOOL"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-001",
+   "ATT-ELC-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ELC-001",
+   "ATT-ENR-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705110",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-001",
+    "ATT-ELC-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_TOOL",
+   "label": "Power tool",
+   "guidance": "Model and serial are on the tool label; electrical tools need periodic PAT testing.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Drive type",
+    "Rated power",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-PWT-CUT-005-ASM-001",
+    "TW-PWT-CUT-005-ASM-002",
+    "TW-PWT-CUT-005-ASM-003",
+    "TW-PWT-CUT-005-ASM-004",
+    "TW-PWT-CUT-005-ASM-005",
+    "TW-PWT-CUT-005-ASM-006",
+    "TW-PWT-CUT-005-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "portabletool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "TW-PWT-CUT-005-ASM-001",
+    "name": "Housing and grip",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0754"
+   },
+   {
+    "code": "TW-PWT-CUT-005-ASM-002",
+    "name": "Power lead or battery supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0755"
+   },
+   {
+    "code": "TW-PWT-CUT-005-ASM-003",
+    "name": "Motor and drive",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0756"
+   },
+   {
+    "code": "TW-PWT-CUT-005-ASM-004",
+    "name": "Tool holder or chuck",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0757"
+   },
+   {
+    "code": "TW-PWT-CUT-005-ASM-005",
+    "name": "Switch and speed control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0758"
+   },
+   {
+    "code": "TW-PWT-CUT-005-ASM-006",
+    "name": "Protective guard",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0759"
+   },
+   {
+    "code": "TW-PWT-CUT-005-ASM-007",
+    "name": "Working attachment",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0760"
+   }
+  ]
+ },
+ {
+  "code": "TW-PWT-SPL-001",
+  "groupCode": "TW",
+  "categoryCode": "TW-PWT",
+  "subcategoryCode": "TW-PWT-SPL",
+  "name": "Hydraulic Torque Wrench Set",
+  "description": "Hydraulic wrench and pump tightening large bolts.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-GENERIC-TECH",
+   "PRF-HYDRAULICS",
+   "PRF-CALIBRATION",
+   "PRF-T-POWER-TOOL"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-004",
+   "ATT-MEC-049",
+   "ATT-MEC-050",
+   "ATT-MEC-001",
+   "ATT-ELC-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-PHY-006",
+   "ATT-MEC-019",
+   "ATT-MEC-020",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019",
+   "ATT-MEC-004",
+   "ATT-MEC-049",
+   "ATT-MEC-050",
+   "ATT-ELC-001",
+   "ATT-ENR-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705110",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-001",
+    "ATT-ELC-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_TOOL",
+   "label": "Power tool",
+   "guidance": "Model and serial are on the tool label; electrical tools need periodic PAT testing.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Drive type",
+    "Rated power",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-PWT-SPL-001-ASM-001",
+    "TW-PWT-SPL-001-ASM-002",
+    "TW-PWT-SPL-001-ASM-003",
+    "TW-PWT-SPL-001-ASM-004",
+    "TW-PWT-SPL-001-ASM-005",
+    "TW-PWT-SPL-001-ASM-006",
+    "TW-PWT-SPL-001-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "portabletool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "TW-PWT-SPL-001-ASM-001",
+    "name": "Housing and grip",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0754"
+   },
+   {
+    "code": "TW-PWT-SPL-001-ASM-002",
+    "name": "Power lead or battery supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0755"
+   },
+   {
+    "code": "TW-PWT-SPL-001-ASM-003",
+    "name": "Motor and drive",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0756"
+   },
+   {
+    "code": "TW-PWT-SPL-001-ASM-004",
+    "name": "Tool holder or chuck",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0757"
+   },
+   {
+    "code": "TW-PWT-SPL-001-ASM-005",
+    "name": "Switch and speed control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0758"
+   },
+   {
+    "code": "TW-PWT-SPL-001-ASM-006",
+    "name": "Protective guard",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0759"
+   },
+   {
+    "code": "TW-PWT-SPL-001-ASM-007",
+    "name": "Working attachment",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0760"
+   }
+  ]
+ },
+ {
+  "code": "TW-PWT-SPL-002",
+  "groupCode": "TW",
+  "categoryCode": "TW-PWT",
+  "subcategoryCode": "TW-PWT-SPL",
+  "name": "Torque Wrench (Calibrated)",
+  "description": "Calibrated click or dial torque wrench tightening fasteners to a specified torque.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-GENERIC-TECH",
+   "PRF-CALIBRATION",
+   "PRF-T-POWER-TOOL"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-004",
+   "ATT-MEC-049",
+   "ATT-MEC-050",
+   "ATT-INS-006",
+   "ATT-MEC-001",
+   "ATT-ELC-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-PHY-006",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019",
+   "ATT-MEC-004",
+   "ATT-MEC-049",
+   "ATT-MEC-050",
+   "ATT-INS-006",
+   "ATT-ELC-001",
+   "ATT-ENR-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016",
+   "ATT-MEC-049"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 53,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705110",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-001",
+    "ATT-ELC-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016",
+    "ATT-MEC-049"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_TOOL",
+   "label": "Power tool",
+   "guidance": "Model and serial are on the tool label; electrical tools need periodic PAT testing.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Drive type",
+    "Rated power",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required",
+    "Minimum torque"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-PWT-SPL-002-ASM-001",
+    "TW-PWT-SPL-002-ASM-002",
+    "TW-PWT-SPL-002-ASM-003",
+    "TW-PWT-SPL-002-ASM-004",
+    "TW-PWT-SPL-002-ASM-005",
+    "TW-PWT-SPL-002-ASM-006",
+    "TW-PWT-SPL-002-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "portabletool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "TW-PWT-SPL-002-ASM-001",
+    "name": "Housing and grip",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0754"
+   },
+   {
+    "code": "TW-PWT-SPL-002-ASM-002",
+    "name": "Power lead or battery supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0755"
+   },
+   {
+    "code": "TW-PWT-SPL-002-ASM-003",
+    "name": "Motor and drive",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0756"
+   },
+   {
+    "code": "TW-PWT-SPL-002-ASM-004",
+    "name": "Tool holder or chuck",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0757"
+   },
+   {
+    "code": "TW-PWT-SPL-002-ASM-005",
+    "name": "Switch and speed control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0758"
+   },
+   {
+    "code": "TW-PWT-SPL-002-ASM-006",
+    "name": "Protective guard",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0759"
+   },
+   {
+    "code": "TW-PWT-SPL-002-ASM-007",
+    "name": "Working attachment",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0760"
+   }
+  ]
+ },
+ {
+  "code": "TW-PWT-SPL-003",
+  "groupCode": "TW",
+  "categoryCode": "TW-PWT",
+  "subcategoryCode": "TW-PWT-SPL",
+  "name": "Hydraulic Bolt Tensioner Set",
+  "description": "Hydraulic tensioner stretching studs for accurate bolt loads on critical joints.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-GENERIC-TECH",
+   "PRF-HYDRAULICS",
+   "PRF-CALIBRATION",
+   "PRF-T-POWER-TOOL"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-001",
+   "ATT-ELC-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-PHY-006",
+   "ATT-MEC-019",
+   "ATT-MEC-020",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019",
+   "ATT-ELC-001",
+   "ATT-ENR-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705110",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-001",
+    "ATT-ELC-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_TOOL",
+   "label": "Power tool",
+   "guidance": "Model and serial are on the tool label; electrical tools need periodic PAT testing.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Drive type",
+    "Rated power",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-PWT-SPL-003-ASM-001",
+    "TW-PWT-SPL-003-ASM-002",
+    "TW-PWT-SPL-003-ASM-003",
+    "TW-PWT-SPL-003-ASM-004",
+    "TW-PWT-SPL-003-ASM-005",
+    "TW-PWT-SPL-003-ASM-006",
+    "TW-PWT-SPL-003-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "portabletool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "TW-PWT-SPL-003-ASM-001",
+    "name": "Housing and grip",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0754"
+   },
+   {
+    "code": "TW-PWT-SPL-003-ASM-002",
+    "name": "Power lead or battery supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0755"
+   },
+   {
+    "code": "TW-PWT-SPL-003-ASM-003",
+    "name": "Motor and drive",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0756"
+   },
+   {
+    "code": "TW-PWT-SPL-003-ASM-004",
+    "name": "Tool holder or chuck",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0757"
+   },
+   {
+    "code": "TW-PWT-SPL-003-ASM-005",
+    "name": "Switch and speed control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0758"
+   },
+   {
+    "code": "TW-PWT-SPL-003-ASM-006",
+    "name": "Protective guard",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0759"
+   },
+   {
+    "code": "TW-PWT-SPL-003-ASM-007",
+    "name": "Working attachment",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0760"
+   }
+  ]
+ },
+ {
+  "code": "TW-PWT-SPL-004",
+  "groupCode": "TW",
+  "categoryCode": "TW-PWT",
+  "subcategoryCode": "TW-PWT-SPL",
+  "name": "Hydraulic Puller Set",
+  "description": "Puller removing bearings and couplings.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-GENERIC-TECH",
+   "PRF-T-POWER-TOOL"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-021",
+   "ATT-MEC-001",
+   "ATT-ELC-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-PHY-006",
+   "ATT-MEC-021",
+   "ATT-ELC-001",
+   "ATT-ENR-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 46,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705110",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-001",
+    "ATT-ELC-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_TOOL",
+   "label": "Power tool",
+   "guidance": "Model and serial are on the tool label; electrical tools need periodic PAT testing.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Drive type",
+    "Rated power",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-PWT-SPL-004-ASM-001",
+    "TW-PWT-SPL-004-ASM-002",
+    "TW-PWT-SPL-004-ASM-003",
+    "TW-PWT-SPL-004-ASM-004",
+    "TW-PWT-SPL-004-ASM-005",
+    "TW-PWT-SPL-004-ASM-006",
+    "TW-PWT-SPL-004-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "portabletool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "TW-PWT-SPL-004-ASM-001",
+    "name": "Housing and grip",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0754"
+   },
+   {
+    "code": "TW-PWT-SPL-004-ASM-002",
+    "name": "Power lead or battery supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0755"
+   },
+   {
+    "code": "TW-PWT-SPL-004-ASM-003",
+    "name": "Motor and drive",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0756"
+   },
+   {
+    "code": "TW-PWT-SPL-004-ASM-004",
+    "name": "Tool holder or chuck",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0757"
+   },
+   {
+    "code": "TW-PWT-SPL-004-ASM-005",
+    "name": "Switch and speed control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0758"
+   },
+   {
+    "code": "TW-PWT-SPL-004-ASM-006",
+    "name": "Protective guard",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0759"
+   },
+   {
+    "code": "TW-PWT-SPL-004-ASM-007",
+    "name": "Working attachment",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0760"
+   }
+  ]
+ },
+ {
+  "code": "TW-PWT-SPL-005",
+  "groupCode": "TW",
+  "categoryCode": "TW-PWT",
+  "subcategoryCode": "TW-PWT-SPL",
+  "name": "Hydraulic Crimping Tool",
+  "description": "Hydraulic tool crimping lugs onto power cables.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-GENERIC-TECH",
+   "PRF-T-POWER-TOOL"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-021",
+   "ATT-MEC-001",
+   "ATT-ELC-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-PHY-006",
+   "ATT-MEC-021",
+   "ATT-ELC-001",
+   "ATT-ENR-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 46,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705110",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-001",
+    "ATT-ELC-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_TOOL",
+   "label": "Power tool",
+   "guidance": "Model and serial are on the tool label; electrical tools need periodic PAT testing.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Drive type",
+    "Rated power",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-PWT-SPL-005-ASM-001",
+    "TW-PWT-SPL-005-ASM-002",
+    "TW-PWT-SPL-005-ASM-003",
+    "TW-PWT-SPL-005-ASM-004",
+    "TW-PWT-SPL-005-ASM-005",
+    "TW-PWT-SPL-005-ASM-006",
+    "TW-PWT-SPL-005-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "portabletool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "TW-PWT-SPL-005-ASM-001",
+    "name": "Housing and grip",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0754"
+   },
+   {
+    "code": "TW-PWT-SPL-005-ASM-002",
+    "name": "Power lead or battery supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0755"
+   },
+   {
+    "code": "TW-PWT-SPL-005-ASM-003",
+    "name": "Motor and drive",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0756"
+   },
+   {
+    "code": "TW-PWT-SPL-005-ASM-004",
+    "name": "Tool holder or chuck",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0757"
+   },
+   {
+    "code": "TW-PWT-SPL-005-ASM-005",
+    "name": "Switch and speed control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0758"
+   },
+   {
+    "code": "TW-PWT-SPL-005-ASM-006",
+    "name": "Protective guard",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0759"
+   },
+   {
+    "code": "TW-PWT-SPL-005-ASM-007",
+    "name": "Working attachment",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0760"
+   }
+  ]
+ },
+ {
+  "code": "TW-PWT-SPL-006",
+  "groupCode": "TW",
+  "categoryCode": "TW-PWT",
+  "subcategoryCode": "TW-PWT-SPL",
+  "name": "Bearing Induction Heater",
+  "description": "Induction heater expanding bearings for fitting onto shafts.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-GENERIC-TECH",
+   "PRF-T-POWER-TOOL"
+  ],
+  "specificAttributes": [
+   "ATT-ELC-004",
+   "ATT-MEC-001"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-PHY-006",
+   "ATT-ELC-001",
+   "ATT-ENR-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705110",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-001",
+    "ATT-ELC-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_TOOL",
+   "label": "Power tool",
+   "guidance": "Model and serial are on the tool label; electrical tools need periodic PAT testing.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Drive type",
+    "Rated power",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-PWT-SPL-006-ASM-001",
+    "TW-PWT-SPL-006-ASM-002",
+    "TW-PWT-SPL-006-ASM-003",
+    "TW-PWT-SPL-006-ASM-004",
+    "TW-PWT-SPL-006-ASM-005",
+    "TW-PWT-SPL-006-ASM-006",
+    "TW-PWT-SPL-006-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "portabletool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "TW-PWT-SPL-006-ASM-001",
+    "name": "Housing and grip",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0754"
+   },
+   {
+    "code": "TW-PWT-SPL-006-ASM-002",
+    "name": "Power lead or battery supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0755"
+   },
+   {
+    "code": "TW-PWT-SPL-006-ASM-003",
+    "name": "Motor and drive",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0756"
+   },
+   {
+    "code": "TW-PWT-SPL-006-ASM-004",
+    "name": "Tool holder or chuck",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0757"
+   },
+   {
+    "code": "TW-PWT-SPL-006-ASM-005",
+    "name": "Switch and speed control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0758"
+   },
+   {
+    "code": "TW-PWT-SPL-006-ASM-006",
+    "name": "Protective guard",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0759"
+   },
+   {
+    "code": "TW-PWT-SPL-006-ASM-007",
+    "name": "Working attachment",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0760"
+   }
+  ]
+ },
+ {
+  "code": "TW-PWT-SPL-007",
+  "groupCode": "TW",
+  "categoryCode": "TW-PWT",
+  "subcategoryCode": "TW-PWT-SPL",
+  "name": "Mechanic Tool Kit / Cabinet",
+  "description": "Complete tool kit recorded as one asset.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-GENERIC-TECH",
+   "PRF-POOLED",
+   "PRF-T-POWER-TOOL"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-001",
+   "ATT-ELC-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-PHY-006",
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-ELC-001",
+   "ATT-ENR-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-IDN-027"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 48,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705110",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-001",
+    "ATT-ELC-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-IDN-027"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_TOOL",
+   "label": "Power tool",
+   "guidance": "Model and serial are on the tool label; electrical tools need periodic PAT testing.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Drive type",
+    "Rated power",
+    "Asset name",
+    "Lifecycle status",
+    "Quantity"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-PWT-SPL-007-ASM-001",
+    "TW-PWT-SPL-007-ASM-002",
+    "TW-PWT-SPL-007-ASM-003",
+    "TW-PWT-SPL-007-ASM-004",
+    "TW-PWT-SPL-007-ASM-005",
+    "TW-PWT-SPL-007-ASM-006",
+    "TW-PWT-SPL-007-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "portabletool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "TW-PWT-SPL-007-ASM-001",
+    "name": "Housing and grip",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0754"
+   },
+   {
+    "code": "TW-PWT-SPL-007-ASM-002",
+    "name": "Power lead or battery supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0755"
+   },
+   {
+    "code": "TW-PWT-SPL-007-ASM-003",
+    "name": "Motor and drive",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0756"
+   },
+   {
+    "code": "TW-PWT-SPL-007-ASM-004",
+    "name": "Tool holder or chuck",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0757"
+   },
+   {
+    "code": "TW-PWT-SPL-007-ASM-005",
+    "name": "Switch and speed control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0758"
+   },
+   {
+    "code": "TW-PWT-SPL-007-ASM-006",
+    "name": "Protective guard",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0759"
+   },
+   {
+    "code": "TW-PWT-SPL-007-ASM-007",
+    "name": "Working attachment",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0760"
+   }
+  ]
+ },
+ {
+  "code": "TW-PWT-SPL-008",
+  "groupCode": "TW",
+  "categoryCode": "TW-PWT",
+  "subcategoryCode": "TW-PWT-SPL",
+  "name": "Pipe Freezing Kit",
+  "description": "Kit freezing water in a pipe to allow repairs without draining the system.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-GENERIC-TECH",
+   "PRF-T-POWER-TOOL"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-001",
+   "ATT-ELC-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-018",
+   "ATT-PHY-019",
+   "ATT-PHY-020",
+   "ATT-PHY-006",
+   "ATT-ELC-001",
+   "ATT-ENR-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-001",
+   "ATT-ELC-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705110",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005110"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805110"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-001",
+    "ATT-ELC-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_TOOL",
+   "label": "Power tool",
+   "guidance": "Model and serial are on the tool label; electrical tools need periodic PAT testing.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Drive type",
+    "Rated power",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-PWT-SPL-008-ASM-001",
+    "TW-PWT-SPL-008-ASM-002",
+    "TW-PWT-SPL-008-ASM-003",
+    "TW-PWT-SPL-008-ASM-004",
+    "TW-PWT-SPL-008-ASM-005",
+    "TW-PWT-SPL-008-ASM-006",
+    "TW-PWT-SPL-008-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "portabletool"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "TW-PWT-SPL-008-ASM-001",
+    "name": "Housing and grip",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0754"
+   },
+   {
+    "code": "TW-PWT-SPL-008-ASM-002",
+    "name": "Power lead or battery supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0755"
+   },
+   {
+    "code": "TW-PWT-SPL-008-ASM-003",
+    "name": "Motor and drive",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0756"
+   },
+   {
+    "code": "TW-PWT-SPL-008-ASM-004",
+    "name": "Tool holder or chuck",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0757"
+   },
+   {
+    "code": "TW-PWT-SPL-008-ASM-005",
+    "name": "Switch and speed control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0758"
+   },
+   {
+    "code": "TW-PWT-SPL-008-ASM-006",
+    "name": "Protective guard",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0759"
+   },
+   {
+    "code": "TW-PWT-SPL-008-ASM-007",
+    "name": "Working attachment",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "portabletool",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0760"
+   }
+  ]
+ }
+]

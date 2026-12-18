@@ -1,0 +1,3093 @@
+[
+ {
+  "code": "ME-CSP-ROT-001",
+  "groupCode": "ME",
+  "categoryCode": "ME-CSP",
+  "subcategoryCode": "ME-CSP-ROT",
+  "name": "Rotable Motor",
+  "description": "Spare motor rotated with installed units.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SPARE",
+   "PRF-MOTOR",
+   "PRF-T-CAPITAL-SPARE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-010",
+   "ATT-MNT-020",
+   "ATT-ELC-004",
+   "ATT-ELC-001",
+   "ATT-ELC-006",
+   "ATT-ELC-009",
+   "ATT-ELC-010",
+   "ATT-ELC-011",
+   "ATT-ELC-012",
+   "ATT-ELC-013",
+   "ATT-ELC-014",
+   "ATT-ELC-015",
+   "ATT-ELC-016",
+   "ATT-MEC-008",
+   "ATT-PHY-008"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-ELC-004"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 71,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708030",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-IDN-029",
+    "ATT-TLG-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-ELC-004"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CAPITAL_SPARE",
+   "label": "Capital / rotable spare",
+   "guidance": "Record the OEM part number and the machine it fits; rotables carry their own serial so their repair history follows them.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "OEM part number",
+    "Compatible machine",
+    "Asset name",
+    "Lifecycle status",
+    "Rated power"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-CSP-ROT-001-ASM-001",
+    "ME-CSP-ROT-001-ASM-002",
+    "ME-CSP-ROT-001-ASM-003",
+    "ME-CSP-ROT-001-ASM-004",
+    "ME-CSP-ROT-001-ASM-005",
+    "ME-CSP-ROT-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "ME-CSP-ROT-001-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "ME-CSP-ROT-001-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "ME-CSP-ROT-001-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "ME-CSP-ROT-001-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "ME-CSP-ROT-001-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "ME-CSP-ROT-001-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "ME-CSP-ROT-002",
+  "groupCode": "ME",
+  "categoryCode": "ME-CSP",
+  "subcategoryCode": "ME-CSP-ROT",
+  "name": "Rotable Gearbox",
+  "description": "Spare gearbox rotated with installed units.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SPARE",
+   "PRF-T-CAPITAL-SPARE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-002",
+   "ATT-MEC-006",
+   "ATT-MEC-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-010",
+   "ATT-MNT-020",
+   "ATT-MEC-006",
+   "ATT-MEC-003"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708030",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-IDN-029",
+    "ATT-TLG-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CAPITAL_SPARE",
+   "label": "Capital / rotable spare",
+   "guidance": "Record the OEM part number and the machine it fits; rotables carry their own serial so their repair history follows them.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "OEM part number",
+    "Compatible machine",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-CSP-ROT-002-ASM-001",
+    "ME-CSP-ROT-002-ASM-002",
+    "ME-CSP-ROT-002-ASM-003",
+    "ME-CSP-ROT-002-ASM-004",
+    "ME-CSP-ROT-002-ASM-005",
+    "ME-CSP-ROT-002-ASM-006",
+    "ME-CSP-ROT-002-ASM-007",
+    "ME-CSP-ROT-002-ASM-008"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "gearbox"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "ME-CSP-ROT-002-ASM-001",
+    "name": "Input and output shafts",
+    "technicalFamilyCode": "ROT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "gearbox",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0597"
+   },
+   {
+    "code": "ME-CSP-ROT-002-ASM-002",
+    "name": "Gear train",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "gearbox",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0598"
+   },
+   {
+    "code": "ME-CSP-ROT-002-ASM-003",
+    "name": "Bearings and spacers",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "gearbox",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0599"
+   },
+   {
+    "code": "ME-CSP-ROT-002-ASM-004",
+    "name": "Housing and covers",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "gearbox",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0600"
+   },
+   {
+    "code": "ME-CSP-ROT-002-ASM-005",
+    "name": "Shaft oil seals",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "gearbox",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0601"
+   },
+   {
+    "code": "ME-CSP-ROT-002-ASM-006",
+    "name": "Oil sump and breather",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "gearbox",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0602"
+   },
+   {
+    "code": "ME-CSP-ROT-002-ASM-007",
+    "name": "Oil circulation and cooling",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "gearbox",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0603"
+   },
+   {
+    "code": "ME-CSP-ROT-002-ASM-008",
+    "name": "Backstop or torque limiter",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "gearbox",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0604"
+   }
+  ]
+ },
+ {
+  "code": "ME-CSP-ROT-003",
+  "groupCode": "ME",
+  "categoryCode": "ME-CSP",
+  "subcategoryCode": "ME-CSP-ROT",
+  "name": "Rotable Pump Assembly",
+  "description": "Complete spare pump assembly swapped with an installed pump and overhauled.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SPARE",
+   "PRF-PUMP",
+   "PRF-T-CAPITAL-SPARE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-010",
+   "ATT-MNT-020",
+   "ATT-FLD-016",
+   "ATT-FLD-001",
+   "ATT-FLD-002",
+   "ATT-FLD-004",
+   "ATT-FLD-003",
+   "ATT-FLD-017",
+   "ATT-FLD-018",
+   "ATT-FLD-015",
+   "ATT-FLD-006",
+   "ATT-ELC-004",
+   "ATT-FLD-047"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-FLD-016",
+   "ATT-FLD-002",
+   "ATT-FLD-004"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 69,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708030",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-IDN-029",
+    "ATT-TLG-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-FLD-016",
+    "ATT-FLD-002",
+    "ATT-FLD-004"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CAPITAL_SPARE",
+   "label": "Capital / rotable spare",
+   "guidance": "Record the OEM part number and the machine it fits; rotables carry their own serial so their repair history follows them.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "OEM part number",
+    "Compatible machine",
+    "Asset name",
+    "Lifecycle status",
+    "Pump principle",
+    "Rated flow",
+    "Rated head"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-CSP-ROT-003-ASM-001",
+    "ME-CSP-ROT-003-ASM-002",
+    "ME-CSP-ROT-003-ASM-003",
+    "ME-CSP-ROT-003-ASM-004",
+    "ME-CSP-ROT-003-ASM-005",
+    "ME-CSP-ROT-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "ME-CSP-ROT-003-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "ME-CSP-ROT-003-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "ME-CSP-ROT-003-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "ME-CSP-ROT-003-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "ME-CSP-ROT-003-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "ME-CSP-ROT-003-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "ME-CSP-ROT-004",
+  "groupCode": "ME",
+  "categoryCode": "ME-CSP",
+  "subcategoryCode": "ME-CSP-ROT",
+  "name": "Rotable Engine",
+  "description": "Spare engine for generators or vehicles.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SPARE",
+   "PRF-ENGINE",
+   "PRF-T-CAPITAL-SPARE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-010",
+   "ATT-MNT-020",
+   "ATT-ENR-008",
+   "ATT-MEC-015",
+   "ATT-MEC-016",
+   "ATT-MEC-017",
+   "ATT-MEC-018",
+   "ATT-ENR-003"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708030",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-IDN-029",
+    "ATT-TLG-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CAPITAL_SPARE",
+   "label": "Capital / rotable spare",
+   "guidance": "Record the OEM part number and the machine it fits; rotables carry their own serial so their repair history follows them.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "OEM part number",
+    "Compatible machine",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-CSP-ROT-004-ASM-001",
+    "ME-CSP-ROT-004-ASM-002",
+    "ME-CSP-ROT-004-ASM-003",
+    "ME-CSP-ROT-004-ASM-004",
+    "ME-CSP-ROT-004-ASM-005",
+    "ME-CSP-ROT-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "ME-CSP-ROT-004-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "ME-CSP-ROT-004-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "ME-CSP-ROT-004-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "ME-CSP-ROT-004-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "ME-CSP-ROT-004-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "ME-CSP-ROT-004-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "ME-CSP-ROT-005",
+  "groupCode": "ME",
+  "categoryCode": "ME-CSP",
+  "subcategoryCode": "ME-CSP-ROT",
+  "name": "Rotable Hydraulic Unit",
+  "description": "Spare hydraulic power pack or cylinder.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SPARE",
+   "PRF-HYDRAULICS",
+   "PRF-T-CAPITAL-SPARE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-010",
+   "ATT-MNT-020",
+   "ATT-MEC-019",
+   "ATT-MEC-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708030",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-IDN-029",
+    "ATT-TLG-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CAPITAL_SPARE",
+   "label": "Capital / rotable spare",
+   "guidance": "Record the OEM part number and the machine it fits; rotables carry their own serial so their repair history follows them.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "OEM part number",
+    "Compatible machine",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-CSP-ROT-005-ASM-001",
+    "ME-CSP-ROT-005-ASM-002",
+    "ME-CSP-ROT-005-ASM-003",
+    "ME-CSP-ROT-005-ASM-004",
+    "ME-CSP-ROT-005-ASM-005",
+    "ME-CSP-ROT-005-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "generic_process"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "engineeringAssetCode": "AEL-AST-0120",
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "ME-CSP-ROT-005-ASM-001",
+    "name": "Process working element",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0343"
+   },
+   {
+    "code": "ME-CSP-ROT-005-ASM-002",
+    "name": "Material feed and discharge interfaces",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0344"
+   },
+   {
+    "code": "ME-CSP-ROT-005-ASM-003",
+    "name": "Mechanical drive and supports",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0345"
+   },
+   {
+    "code": "ME-CSP-ROT-005-ASM-004",
+    "name": "Process sensing and control",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0346"
+   },
+   {
+    "code": "ME-CSP-ROT-005-ASM-005",
+    "name": "Containment or protective enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0347"
+   },
+   {
+    "code": "ME-CSP-ROT-005-ASM-006",
+    "name": "Energy isolation and safeguards",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "generic_process",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0348"
+   }
+  ]
+ },
+ {
+  "code": "ME-CSP-INS-001",
+  "groupCode": "ME",
+  "categoryCode": "ME-CSP",
+  "subcategoryCode": "ME-CSP-INS",
+  "name": "Spare Transformer",
+  "description": "Spare transformer held on site or in a pool to restore supply quickly after a transformer failure.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SPARE",
+   "PRF-TRANSFORMER",
+   "PRF-T-CAPITAL-SPARE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-010",
+   "ATT-MNT-020",
+   "ATT-ELC-007",
+   "ATT-ELC-021",
+   "ATT-ELC-022",
+   "ATT-ELC-023",
+   "ATT-ELC-024",
+   "ATT-ELC-025",
+   "ATT-ELC-026",
+   "ATT-ELC-027",
+   "ATT-ELC-003"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-ELC-007",
+   "ATT-ELC-021",
+   "ATT-ELC-022"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704090",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004090"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804090"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-IDN-029",
+    "ATT-TLG-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-ELC-007",
+    "ATT-ELC-021",
+    "ATT-ELC-022"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CAPITAL_SPARE",
+   "label": "Capital / rotable spare",
+   "guidance": "Record the OEM part number and the machine it fits; rotables carry their own serial so their repair history follows them.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "OEM part number",
+    "Compatible machine",
+    "Asset name",
+    "Lifecycle status",
+    "Rated apparent power",
+    "Primary voltage",
+    "Secondary voltage"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-CSP-INS-001-ASM-001",
+    "ME-CSP-INS-001-ASM-002",
+    "ME-CSP-INS-001-ASM-003",
+    "ME-CSP-INS-001-ASM-004",
+    "ME-CSP-INS-001-ASM-005",
+    "ME-CSP-INS-001-ASM-006",
+    "ME-CSP-INS-001-ASM-007",
+    "ME-CSP-INS-001-ASM-008",
+    "ME-CSP-INS-001-ASM-009",
+    "ME-CSP-INS-001-ASM-010"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "transformer"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 10
+  },
+  "assemblies": [
+   {
+    "code": "ME-CSP-INS-001-ASM-001",
+    "name": "Core and windings",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "transformer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0479"
+   },
+   {
+    "code": "ME-CSP-INS-001-ASM-002",
+    "name": "Tank and oil containment",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "transformer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0480"
+   },
+   {
+    "code": "ME-CSP-INS-001-ASM-003",
+    "name": "HV bushings",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "transformer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0481"
+   },
+   {
+    "code": "ME-CSP-INS-001-ASM-004",
+    "name": "LV bushings and terminals",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "transformer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0482"
+   },
+   {
+    "code": "ME-CSP-INS-001-ASM-005",
+    "name": "Radiators and fans",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "transformer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0483"
+   },
+   {
+    "code": "ME-CSP-INS-001-ASM-006",
+    "name": "Tap changer assembly",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "transformer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0484"
+   },
+   {
+    "code": "ME-CSP-INS-001-ASM-007",
+    "name": "Conservator and breather",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "transformer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0485"
+   },
+   {
+    "code": "ME-CSP-INS-001-ASM-008",
+    "name": "Gas and pressure protection",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "transformer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0486"
+   },
+   {
+    "code": "ME-CSP-INS-001-ASM-009",
+    "name": "Temperature instruments",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "transformer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0487"
+   },
+   {
+    "code": "ME-CSP-INS-001-ASM-010",
+    "name": "Earthing and surge protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "transformer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0488"
+   }
+  ]
+ },
+ {
+  "code": "ME-CSP-INS-002",
+  "groupCode": "ME",
+  "categoryCode": "ME-CSP",
+  "subcategoryCode": "ME-CSP-INS",
+  "name": "Spare Kiln / Mill Component",
+  "description": "Strategic spare shell, girth gear or roller.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SPARE",
+   "PRF-T-CAPITAL-SPARE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-010",
+   "ATT-MNT-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708030",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-IDN-029",
+    "ATT-TLG-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CAPITAL_SPARE",
+   "label": "Capital / rotable spare",
+   "guidance": "Record the OEM part number and the machine it fits; rotables carry their own serial so their repair history follows them.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "OEM part number",
+    "Compatible machine",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-CSP-INS-002-ASM-001",
+    "ME-CSP-INS-002-ASM-002",
+    "ME-CSP-INS-002-ASM-003",
+    "ME-CSP-INS-002-ASM-004",
+    "ME-CSP-INS-002-ASM-005",
+    "ME-CSP-INS-002-ASM-006",
+    "ME-CSP-INS-002-ASM-007",
+    "ME-CSP-INS-002-ASM-008"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "oven"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "ME-CSP-INS-002-ASM-001",
+    "name": "Heating chamber and lining",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "oven",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0289"
+   },
+   {
+    "code": "ME-CSP-INS-002-ASM-002",
+    "name": "Heater or burner train",
+    "technicalFamilyCode": "FUEL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "oven",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0290"
+   },
+   {
+    "code": "ME-CSP-INS-002-ASM-003",
+    "name": "Temperature sensors and controller",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "oven",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0291"
+   },
+   {
+    "code": "ME-CSP-INS-002-ASM-004",
+    "name": "Air circulation and exhaust",
+    "technicalFamilyCode": "AIR",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "oven",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0292"
+   },
+   {
+    "code": "ME-CSP-INS-002-ASM-005",
+    "name": "Door and seals",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "oven",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0293"
+   },
+   {
+    "code": "ME-CSP-INS-002-ASM-006",
+    "name": "Product supports or transport",
+    "technicalFamilyCode": "BELT",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "oven",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0294"
+   },
+   {
+    "code": "ME-CSP-INS-002-ASM-007",
+    "name": "Overtemperature protection",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "oven",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0295"
+   },
+   {
+    "code": "ME-CSP-INS-002-ASM-008",
+    "name": "Insulation and external panels",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "oven",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0296"
+   }
+  ]
+ },
+ {
+  "code": "ME-CSP-INS-003",
+  "groupCode": "ME",
+  "categoryCode": "ME-CSP",
+  "subcategoryCode": "ME-CSP-INS",
+  "name": "Spare Filler Valve Set",
+  "description": "Complete spare set of filler valves.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SPARE",
+   "PRF-T-CAPITAL-SPARE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-010",
+   "ATT-MNT-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708030",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-IDN-029",
+    "ATT-TLG-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CAPITAL_SPARE",
+   "label": "Capital / rotable spare",
+   "guidance": "Record the OEM part number and the machine it fits; rotables carry their own serial so their repair history follows them.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "OEM part number",
+    "Compatible machine",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-CSP-INS-003-ASM-001",
+    "ME-CSP-INS-003-ASM-002",
+    "ME-CSP-INS-003-ASM-003",
+    "ME-CSP-INS-003-ASM-004",
+    "ME-CSP-INS-003-ASM-005",
+    "ME-CSP-INS-003-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "valve"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "ME-CSP-INS-003-ASM-001",
+    "name": "Valve body and bonnet",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "valve",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0433"
+   },
+   {
+    "code": "ME-CSP-INS-003-ASM-002",
+    "name": "Closure element and seat",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "valve",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0434"
+   },
+   {
+    "code": "ME-CSP-INS-003-ASM-003",
+    "name": "Stem and packing gland",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "valve",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0435"
+   },
+   {
+    "code": "ME-CSP-INS-003-ASM-004",
+    "name": "Actuator or manual operator",
+    "technicalFamilyCode": "PNE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "valve",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0436"
+   },
+   {
+    "code": "ME-CSP-INS-003-ASM-005",
+    "name": "Positioner and feedback",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "valve",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0437"
+   },
+   {
+    "code": "ME-CSP-INS-003-ASM-006",
+    "name": "End connections and gaskets",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "valve",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0438"
+   }
+  ]
+ },
+ {
+  "code": "ME-CSP-INS-004",
+  "groupCode": "ME",
+  "categoryCode": "ME-CSP",
+  "subcategoryCode": "ME-CSP-INS",
+  "name": "Spare Compressor Airend",
+  "description": "Spare compression element (airend) kept to replace a failed compressor element without long lead times.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SPARE",
+   "PRF-T-CAPITAL-SPARE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-010",
+   "ATT-MNT-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708030",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-IDN-029",
+    "ATT-TLG-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CAPITAL_SPARE",
+   "label": "Capital / rotable spare",
+   "guidance": "Record the OEM part number and the machine it fits; rotables carry their own serial so their repair history follows them.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "OEM part number",
+    "Compatible machine",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-CSP-INS-004-ASM-001",
+    "ME-CSP-INS-004-ASM-002",
+    "ME-CSP-INS-004-ASM-003",
+    "ME-CSP-INS-004-ASM-004",
+    "ME-CSP-INS-004-ASM-005",
+    "ME-CSP-INS-004-ASM-006",
+    "ME-CSP-INS-004-ASM-007",
+    "ME-CSP-INS-004-ASM-008",
+    "ME-CSP-INS-004-ASM-009",
+    "ME-CSP-INS-004-ASM-010",
+    "ME-CSP-INS-004-ASM-011",
+    "ME-CSP-INS-004-ASM-012",
+    "ME-CSP-INS-004-ASM-013"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "compressor"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 13
+  },
+  "assemblies": [
+   {
+    "code": "ME-CSP-INS-004-ASM-001",
+    "name": "Compression element or airend",
+    "technicalFamilyCode": "ROT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "compressor",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0383"
+   },
+   {
+    "code": "ME-CSP-INS-004-ASM-002",
+    "name": "Inlet filter and unloading valve",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "compressor",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0384"
+   },
+   {
+    "code": "ME-CSP-INS-004-ASM-003",
+    "name": "Drive motor and coupling",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "compressor",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0385"
+   },
+   {
+    "code": "ME-CSP-INS-004-ASM-004",
+    "name": "Lubrication pump and oil circuit",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "compressor",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0386"
+   },
+   {
+    "code": "ME-CSP-INS-004-ASM-005",
+    "name": "Oil separator and filters",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "compressor",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0387"
+   },
+   {
+    "code": "ME-CSP-INS-004-ASM-006",
+    "name": "Aftercooler and intercooler",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "compressor",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0388"
+   },
+   {
+    "code": "ME-CSP-INS-004-ASM-007",
+    "name": "Discharge manifold and check valve",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "compressor",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0389"
+   },
+   {
+    "code": "ME-CSP-INS-004-ASM-008",
+    "name": "Pressure relief device",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "compressor",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0177"
+   },
+   {
+    "code": "ME-CSP-INS-004-ASM-009",
+    "name": "Condensate separator and drain",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "compressor",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0390"
+   },
+   {
+    "code": "ME-CSP-INS-004-ASM-010",
+    "name": "Cooling fan and air path",
+    "technicalFamilyCode": "AIR",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "compressor",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0391"
+   },
+   {
+    "code": "ME-CSP-INS-004-ASM-011",
+    "name": "Pressure and temperature instruments",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 11,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "compressor",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0392"
+   },
+   {
+    "code": "ME-CSP-INS-004-ASM-012",
+    "name": "Control and protection system",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 12,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "compressor",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0393"
+   },
+   {
+    "code": "ME-CSP-INS-004-ASM-013",
+    "name": "Vibration isolation mounts",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 13,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "compressor",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0394"
+   }
+  ]
+ },
+ {
+  "code": "ME-CSP-INS-005",
+  "groupCode": "ME",
+  "categoryCode": "ME-CSP",
+  "subcategoryCode": "ME-CSP-INS",
+  "name": "Spare PLC / Drive Set",
+  "description": "Strategic spare controllers and drives.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SPARE",
+   "PRF-CONTROL",
+   "PRF-T-CAPITAL-SPARE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-TLG-010",
+   "ATT-MNT-020",
+   "ATT-CTL-001",
+   "ATT-CTL-002",
+   "ATT-CTL-003",
+   "ATT-CTL-004",
+   "ATT-CTL-005",
+   "ATT-CTL-015",
+   "ATT-CTL-006",
+   "ATT-CTL-007",
+   "ATT-CTL-008",
+   "ATT-CTL-009",
+   "ATT-CTL-010",
+   "ATT-CTL-011",
+   "ATT-CTL-012",
+   "ATT-CTL-017",
+   "ATT-CTL-018"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-IDN-029",
+   "ATT-TLG-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-CTL-001"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 73,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708030",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-IDN-029",
+    "ATT-TLG-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-CTL-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CAPITAL_SPARE",
+   "label": "Capital / rotable spare",
+   "guidance": "Record the OEM part number and the machine it fits; rotables carry their own serial so their repair history follows them.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "OEM part number",
+    "Compatible machine",
+    "Asset name",
+    "Lifecycle status",
+    "Controller type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-CSP-INS-005-ASM-001",
+    "ME-CSP-INS-005-ASM-002",
+    "ME-CSP-INS-005-ASM-003",
+    "ME-CSP-INS-005-ASM-004",
+    "ME-CSP-INS-005-ASM-005",
+    "ME-CSP-INS-005-ASM-006",
+    "ME-CSP-INS-005-ASM-007",
+    "ME-CSP-INS-005-ASM-008",
+    "ME-CSP-INS-005-ASM-009"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "control"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 9
+  },
+  "assemblies": [
+   {
+    "code": "ME-CSP-INS-005-ASM-001",
+    "name": "Controller CPU and memory",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0395"
+   },
+   {
+    "code": "ME-CSP-INS-005-ASM-002",
+    "name": "Power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0396"
+   },
+   {
+    "code": "ME-CSP-INS-005-ASM-003",
+    "name": "I/O modules and terminal blocks",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0397"
+   },
+   {
+    "code": "ME-CSP-INS-005-ASM-004",
+    "name": "Communication modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0398"
+   },
+   {
+    "code": "ME-CSP-INS-005-ASM-005",
+    "name": "Backplane and rack",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0399"
+   },
+   {
+    "code": "ME-CSP-INS-005-ASM-006",
+    "name": "HMI and local controls",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0400"
+   },
+   {
+    "code": "ME-CSP-INS-005-ASM-007",
+    "name": "Cabinet ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0401"
+   },
+   {
+    "code": "ME-CSP-INS-005-ASM-008",
+    "name": "Cable management and earthing",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0402"
+   },
+   {
+    "code": "ME-CSP-INS-005-ASM-009",
+    "name": "Backup and configuration records",
+    "technicalFamilyCode": "DATA",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0403"
+   }
+  ]
+ }
+]

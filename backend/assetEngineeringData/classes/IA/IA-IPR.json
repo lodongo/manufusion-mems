@@ -1,0 +1,1372 @@
+[
+ {
+  "code": "IA-IPR-IPR-001",
+  "groupCode": "IA",
+  "categoryCode": "IA-IPR",
+  "subcategoryCode": "IA-IPR-IPR",
+  "name": "Patent",
+  "description": "Patent granting exclusive rights to an invention for up to 20 years.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-REGISTERED-IP"
+  ],
+  "specificAttributes": [
+   "ATT-INT-012",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-004",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102010"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-002",
+    "ATT-INT-003",
+    "ATT-INT-005",
+    "ATT-INT-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REGISTERED_IP",
+   "label": "Registered IP",
+   "guidance": "From the registration certificate (KIPI / WIPO). Diary renewals so the right does not lapse.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Registration / grant number",
+    "Jurisdiction / territory",
+    "Expiry date",
+    "Next renewal / annuity due",
+    "Asset name",
+    "Lifecycle status",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-IPR-IPR-002",
+  "groupCode": "IA",
+  "categoryCode": "IA-IPR",
+  "subcategoryCode": "IA-IPR-IPR",
+  "name": "Utility Model",
+  "description": "Short-term protection for minor inventions (utility model or petty patent).",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-REGISTERED-IP"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-004",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102010"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-002",
+    "ATT-INT-003",
+    "ATT-INT-005",
+    "ATT-INT-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REGISTERED_IP",
+   "label": "Registered IP",
+   "guidance": "From the registration certificate (KIPI / WIPO). Diary renewals so the right does not lapse.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Registration / grant number",
+    "Jurisdiction / territory",
+    "Expiry date",
+    "Next renewal / annuity due",
+    "Asset name",
+    "Lifecycle status",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-IPR-IPR-003",
+  "groupCode": "IA",
+  "categoryCode": "IA-IPR",
+  "subcategoryCode": "IA-IPR-IPR",
+  "name": "Trademark / Brand",
+  "description": "Registered trademark protecting a brand name, logo or get-up.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-REGISTERED-IP"
+  ],
+  "specificAttributes": [
+   "ATT-INT-012",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-004",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102020"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-002",
+    "ATT-INT-003",
+    "ATT-INT-005",
+    "ATT-INT-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REGISTERED_IP",
+   "label": "Registered IP",
+   "guidance": "From the registration certificate (KIPI / WIPO). Diary renewals so the right does not lapse.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Registration / grant number",
+    "Jurisdiction / territory",
+    "Expiry date",
+    "Next renewal / annuity due",
+    "Asset name",
+    "Lifecycle status",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-IPR-IPR-004",
+  "groupCode": "IA",
+  "categoryCode": "IA-IPR",
+  "subcategoryCode": "IA-IPR-IPR",
+  "name": "Industrial Design",
+  "description": "Registered design protecting the appearance of a product or package.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-REGISTERED-IP"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-004",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102010"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-002",
+    "ATT-INT-003",
+    "ATT-INT-005",
+    "ATT-INT-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REGISTERED_IP",
+   "label": "Registered IP",
+   "guidance": "From the registration certificate (KIPI / WIPO). Diary renewals so the right does not lapse.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Registration / grant number",
+    "Jurisdiction / territory",
+    "Expiry date",
+    "Next renewal / annuity due",
+    "Asset name",
+    "Lifecycle status",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-IPR-IPR-005",
+  "groupCode": "IA",
+  "categoryCode": "IA-IPR",
+  "subcategoryCode": "IA-IPR-IPR",
+  "name": "Copyright",
+  "description": "Copyright in software, content or designs.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-REGISTERED-IP"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-004",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102050"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-002",
+    "ATT-INT-003",
+    "ATT-INT-005",
+    "ATT-INT-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REGISTERED_IP",
+   "label": "Registered IP",
+   "guidance": "From the registration certificate (KIPI / WIPO). Diary renewals so the right does not lapse.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Registration / grant number",
+    "Jurisdiction / territory",
+    "Expiry date",
+    "Next renewal / annuity due",
+    "Asset name",
+    "Lifecycle status",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-IPR-IPR-006",
+  "groupCode": "IA",
+  "categoryCode": "IA-IPR",
+  "subcategoryCode": "IA-IPR-IPR",
+  "name": "Plant Breeder's Right",
+  "description": "Right protecting a new plant variety such as a tea clone or seed variety.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-REGISTERED-IP"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-004",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102010"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-002",
+    "ATT-INT-003",
+    "ATT-INT-005",
+    "ATT-INT-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REGISTERED_IP",
+   "label": "Registered IP",
+   "guidance": "From the registration certificate (KIPI / WIPO). Diary renewals so the right does not lapse.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Registration / grant number",
+    "Jurisdiction / territory",
+    "Expiry date",
+    "Next renewal / annuity due",
+    "Asset name",
+    "Lifecycle status",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-IPR-KNW-001",
+  "groupCode": "IA",
+  "categoryCode": "IA-IPR",
+  "subcategoryCode": "IA-IPR-KNW",
+  "name": "Product Formula / Recipe",
+  "description": "Formulations and recipes kept as trade secrets.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-INTANGIBLE"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-008",
+   "ATT-INT-015"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-008",
+   "ATT-INT-015",
+   "ATT-INT-013",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-014"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-008",
+   "ATT-INT-015",
+   "ATT-INT-013",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102120"
+   ],
+   "depreciationGLCandidates": [
+    "61010040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-008",
+    "ATT-INT-015",
+    "ATT-INT-013",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INTANGIBLE",
+   "label": "Other intangible asset",
+   "guidance": "Describe the right, how it was acquired and its useful life.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Useful life",
+    "How acquired",
+    "Impairment review frequency",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-IPR-KNW-002",
+  "groupCode": "IA",
+  "categoryCode": "IA-IPR",
+  "subcategoryCode": "IA-IPR-KNW",
+  "name": "Process Know-how",
+  "description": "Proprietary process technology and operating know-how.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-INTANGIBLE"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-008",
+   "ATT-INT-015"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-008",
+   "ATT-INT-015",
+   "ATT-INT-013",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-014"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-008",
+   "ATT-INT-015",
+   "ATT-INT-013",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102130"
+   ],
+   "depreciationGLCandidates": [
+    "61010040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-008",
+    "ATT-INT-015",
+    "ATT-INT-013",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INTANGIBLE",
+   "label": "Other intangible asset",
+   "guidance": "Describe the right, how it was acquired and its useful life.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Useful life",
+    "How acquired",
+    "Impairment review frequency",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-IPR-KNW-003",
+  "groupCode": "IA",
+  "categoryCode": "IA-IPR",
+  "subcategoryCode": "IA-IPR-KNW",
+  "name": "Acquired Brand (Business Combination)",
+  "description": "Brand recognised on an acquisition.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-T-INTANGIBLE"
+  ],
+  "specificAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-008",
+   "ATT-INT-015"
+  ],
+  "attributes": [
+   "ATT-INT-001",
+   "ATT-INT-008",
+   "ATT-INT-015",
+   "ATT-INT-013",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-014"
+  ],
+  "requiredAttributes": [
+   "ATT-INT-001",
+   "ATT-INT-008",
+   "ATT-INT-015",
+   "ATT-INT-013",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 33,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11102020"
+   ],
+   "depreciationGLCandidates": [
+    "61010020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-INT-001",
+    "ATT-INT-008",
+    "ATT-INT-015",
+    "ATT-INT-013",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "INTANGIBLE",
+   "label": "Other intangible asset",
+   "guidance": "Describe the right, how it was acquired and its useful life.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Rights type",
+    "Useful life",
+    "How acquired",
+    "Impairment review frequency",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ }
+]

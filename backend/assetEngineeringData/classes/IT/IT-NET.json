@@ -1,0 +1,3332 @@
+[
+ {
+  "code": "IT-NET-SWR-001",
+  "groupCode": "IT",
+  "categoryCode": "IT-NET",
+  "subcategoryCode": "IT-NET-SWR",
+  "name": "Core / Distribution Switch",
+  "description": "High-capacity switch at the network core.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-NET-DEVICE",
+   "PRF-T-NETWORK-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-024",
+   "ATT-ICT-017",
+   "ATT-ICT-018",
+   "ATT-ICT-019",
+   "ATT-ICT-020",
+   "ATT-ICT-022",
+   "ATT-ICT-021",
+   "ATT-ICT-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 7,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707030",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007030",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807030",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-007",
+    "ATT-ICT-011",
+    "ATT-ICT-023",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "NETWORK_DEVICE",
+   "label": "Network / security device",
+   "guidance": "Firmware and support expiry matter for security — unsupported firewalls and switches must be replaced.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Firmware / software version",
+    "MAC address",
+    "Vendor support expiry",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-NET-SWR-001-ASM-001",
+    "IT-NET-SWR-001-ASM-002",
+    "IT-NET-SWR-001-ASM-003",
+    "IT-NET-SWR-001-ASM-004",
+    "IT-NET-SWR-001-ASM-005",
+    "IT-NET-SWR-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network_it"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "IT-NET-SWR-001-ASM-001",
+    "name": "Network interfaces and transceiver modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0830"
+   },
+   {
+    "code": "IT-NET-SWR-001-ASM-002",
+    "name": "Switching or routing processor",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0831"
+   },
+   {
+    "code": "IT-NET-SWR-001-ASM-003",
+    "name": "Power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0396"
+   },
+   {
+    "code": "IT-NET-SWR-001-ASM-004",
+    "name": "Cooling and enclosure",
+    "technicalFamilyCode": "AIR",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0832"
+   },
+   {
+    "code": "IT-NET-SWR-001-ASM-005",
+    "name": "Cabling and patch connections",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0833"
+   },
+   {
+    "code": "IT-NET-SWR-001-ASM-006",
+    "name": "Firmware and configuration",
+    "technicalFamilyCode": "DATA",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0834"
+   }
+  ]
+ },
+ {
+  "code": "IT-NET-SWR-002",
+  "groupCode": "IT",
+  "categoryCode": "IT-NET",
+  "subcategoryCode": "IT-NET-SWR",
+  "name": "Access Switch",
+  "description": "Switch connecting users and devices.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-NET-DEVICE",
+   "PRF-T-NETWORK-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-024",
+   "ATT-ICT-017",
+   "ATT-ICT-018",
+   "ATT-ICT-019",
+   "ATT-ICT-020",
+   "ATT-ICT-022",
+   "ATT-ICT-021",
+   "ATT-ICT-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 7,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707030",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007030",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807030",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-007",
+    "ATT-ICT-011",
+    "ATT-ICT-023",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "NETWORK_DEVICE",
+   "label": "Network / security device",
+   "guidance": "Firmware and support expiry matter for security — unsupported firewalls and switches must be replaced.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Firmware / software version",
+    "MAC address",
+    "Vendor support expiry",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-NET-SWR-002-ASM-001",
+    "IT-NET-SWR-002-ASM-002",
+    "IT-NET-SWR-002-ASM-003",
+    "IT-NET-SWR-002-ASM-004",
+    "IT-NET-SWR-002-ASM-005",
+    "IT-NET-SWR-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network_it"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "IT-NET-SWR-002-ASM-001",
+    "name": "Network interfaces and transceiver modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0830"
+   },
+   {
+    "code": "IT-NET-SWR-002-ASM-002",
+    "name": "Switching or routing processor",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0831"
+   },
+   {
+    "code": "IT-NET-SWR-002-ASM-003",
+    "name": "Power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0396"
+   },
+   {
+    "code": "IT-NET-SWR-002-ASM-004",
+    "name": "Cooling and enclosure",
+    "technicalFamilyCode": "AIR",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0832"
+   },
+   {
+    "code": "IT-NET-SWR-002-ASM-005",
+    "name": "Cabling and patch connections",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0833"
+   },
+   {
+    "code": "IT-NET-SWR-002-ASM-006",
+    "name": "Firmware and configuration",
+    "technicalFamilyCode": "DATA",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0834"
+   }
+  ]
+ },
+ {
+  "code": "IT-NET-SWR-003",
+  "groupCode": "IT",
+  "categoryCode": "IT-NET",
+  "subcategoryCode": "IT-NET-SWR",
+  "name": "Router",
+  "description": "Router connecting sites and the internet.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-NET-DEVICE",
+   "PRF-T-NETWORK-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-024",
+   "ATT-ICT-017",
+   "ATT-ICT-018",
+   "ATT-ICT-019",
+   "ATT-ICT-020",
+   "ATT-ICT-022",
+   "ATT-ICT-021",
+   "ATT-ICT-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 7,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707030",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007030",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807030",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-007",
+    "ATT-ICT-011",
+    "ATT-ICT-023",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "NETWORK_DEVICE",
+   "label": "Network / security device",
+   "guidance": "Firmware and support expiry matter for security — unsupported firewalls and switches must be replaced.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Firmware / software version",
+    "MAC address",
+    "Vendor support expiry",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-NET-SWR-003-ASM-001",
+    "IT-NET-SWR-003-ASM-002",
+    "IT-NET-SWR-003-ASM-003",
+    "IT-NET-SWR-003-ASM-004",
+    "IT-NET-SWR-003-ASM-005",
+    "IT-NET-SWR-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network_it"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "IT-NET-SWR-003-ASM-001",
+    "name": "Network interfaces and transceiver modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0830"
+   },
+   {
+    "code": "IT-NET-SWR-003-ASM-002",
+    "name": "Switching or routing processor",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0831"
+   },
+   {
+    "code": "IT-NET-SWR-003-ASM-003",
+    "name": "Power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0396"
+   },
+   {
+    "code": "IT-NET-SWR-003-ASM-004",
+    "name": "Cooling and enclosure",
+    "technicalFamilyCode": "AIR",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0832"
+   },
+   {
+    "code": "IT-NET-SWR-003-ASM-005",
+    "name": "Cabling and patch connections",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0833"
+   },
+   {
+    "code": "IT-NET-SWR-003-ASM-006",
+    "name": "Firmware and configuration",
+    "technicalFamilyCode": "DATA",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0834"
+   }
+  ]
+ },
+ {
+  "code": "IT-NET-SWR-004",
+  "groupCode": "IT",
+  "categoryCode": "IT-NET",
+  "subcategoryCode": "IT-NET-SWR",
+  "name": "SD-WAN Appliance",
+  "description": "Appliance managing wide-area links.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-NET-DEVICE",
+   "PRF-T-NETWORK-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-024",
+   "ATT-ICT-017",
+   "ATT-ICT-018",
+   "ATT-ICT-019",
+   "ATT-ICT-020",
+   "ATT-ICT-022",
+   "ATT-ICT-021",
+   "ATT-ICT-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 7,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707030",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007030",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807030",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-007",
+    "ATT-ICT-011",
+    "ATT-ICT-023",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "NETWORK_DEVICE",
+   "label": "Network / security device",
+   "guidance": "Firmware and support expiry matter for security — unsupported firewalls and switches must be replaced.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Firmware / software version",
+    "MAC address",
+    "Vendor support expiry",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-NET-SWR-004-ASM-001",
+    "IT-NET-SWR-004-ASM-002",
+    "IT-NET-SWR-004-ASM-003",
+    "IT-NET-SWR-004-ASM-004",
+    "IT-NET-SWR-004-ASM-005",
+    "IT-NET-SWR-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network_it"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "IT-NET-SWR-004-ASM-001",
+    "name": "Network interfaces and transceiver modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0830"
+   },
+   {
+    "code": "IT-NET-SWR-004-ASM-002",
+    "name": "Switching or routing processor",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0831"
+   },
+   {
+    "code": "IT-NET-SWR-004-ASM-003",
+    "name": "Power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0396"
+   },
+   {
+    "code": "IT-NET-SWR-004-ASM-004",
+    "name": "Cooling and enclosure",
+    "technicalFamilyCode": "AIR",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0832"
+   },
+   {
+    "code": "IT-NET-SWR-004-ASM-005",
+    "name": "Cabling and patch connections",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0833"
+   },
+   {
+    "code": "IT-NET-SWR-004-ASM-006",
+    "name": "Firmware and configuration",
+    "technicalFamilyCode": "DATA",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0834"
+   }
+  ]
+ },
+ {
+  "code": "IT-NET-SEC-001",
+  "groupCode": "IT",
+  "categoryCode": "IT-NET",
+  "subcategoryCode": "IT-NET-SEC",
+  "name": "Firewall",
+  "description": "Next-generation firewall inspecting and controlling network traffic.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-NET-DEVICE",
+   "PRF-T-NETWORK-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-024",
+   "ATT-ICT-017",
+   "ATT-ICT-018",
+   "ATT-ICT-019",
+   "ATT-ICT-020",
+   "ATT-ICT-022",
+   "ATT-ICT-021",
+   "ATT-ICT-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 7,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707030",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007030",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807030",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-007",
+    "ATT-ICT-011",
+    "ATT-ICT-023",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "NETWORK_DEVICE",
+   "label": "Network / security device",
+   "guidance": "Firmware and support expiry matter for security — unsupported firewalls and switches must be replaced.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Firmware / software version",
+    "MAC address",
+    "Vendor support expiry",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-NET-SEC-001-ASM-001",
+    "IT-NET-SEC-001-ASM-002",
+    "IT-NET-SEC-001-ASM-003",
+    "IT-NET-SEC-001-ASM-004",
+    "IT-NET-SEC-001-ASM-005",
+    "IT-NET-SEC-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network_it"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "IT-NET-SEC-001-ASM-001",
+    "name": "Network interfaces and transceiver modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0830"
+   },
+   {
+    "code": "IT-NET-SEC-001-ASM-002",
+    "name": "Switching or routing processor",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0831"
+   },
+   {
+    "code": "IT-NET-SEC-001-ASM-003",
+    "name": "Power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0396"
+   },
+   {
+    "code": "IT-NET-SEC-001-ASM-004",
+    "name": "Cooling and enclosure",
+    "technicalFamilyCode": "AIR",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0832"
+   },
+   {
+    "code": "IT-NET-SEC-001-ASM-005",
+    "name": "Cabling and patch connections",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0833"
+   },
+   {
+    "code": "IT-NET-SEC-001-ASM-006",
+    "name": "Firmware and configuration",
+    "technicalFamilyCode": "DATA",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0834"
+   }
+  ]
+ },
+ {
+  "code": "IT-NET-SEC-002",
+  "groupCode": "IT",
+  "categoryCode": "IT-NET",
+  "subcategoryCode": "IT-NET-SEC",
+  "name": "VPN / Remote Access Appliance",
+  "description": "Appliance providing secure remote access.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-NET-DEVICE",
+   "PRF-T-NETWORK-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-024",
+   "ATT-ICT-017",
+   "ATT-ICT-018",
+   "ATT-ICT-019",
+   "ATT-ICT-020",
+   "ATT-ICT-022",
+   "ATT-ICT-021",
+   "ATT-ICT-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 7,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707030",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007030",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807030",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-007",
+    "ATT-ICT-011",
+    "ATT-ICT-023",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "NETWORK_DEVICE",
+   "label": "Network / security device",
+   "guidance": "Firmware and support expiry matter for security — unsupported firewalls and switches must be replaced.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Firmware / software version",
+    "MAC address",
+    "Vendor support expiry",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-NET-SEC-002-ASM-001",
+    "IT-NET-SEC-002-ASM-002",
+    "IT-NET-SEC-002-ASM-003",
+    "IT-NET-SEC-002-ASM-004",
+    "IT-NET-SEC-002-ASM-005",
+    "IT-NET-SEC-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network_it"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "IT-NET-SEC-002-ASM-001",
+    "name": "Network interfaces and transceiver modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0830"
+   },
+   {
+    "code": "IT-NET-SEC-002-ASM-002",
+    "name": "Switching or routing processor",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0831"
+   },
+   {
+    "code": "IT-NET-SEC-002-ASM-003",
+    "name": "Power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0396"
+   },
+   {
+    "code": "IT-NET-SEC-002-ASM-004",
+    "name": "Cooling and enclosure",
+    "technicalFamilyCode": "AIR",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0832"
+   },
+   {
+    "code": "IT-NET-SEC-002-ASM-005",
+    "name": "Cabling and patch connections",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0833"
+   },
+   {
+    "code": "IT-NET-SEC-002-ASM-006",
+    "name": "Firmware and configuration",
+    "technicalFamilyCode": "DATA",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0834"
+   }
+  ]
+ },
+ {
+  "code": "IT-NET-SEC-003",
+  "groupCode": "IT",
+  "categoryCode": "IT-NET",
+  "subcategoryCode": "IT-NET-SEC",
+  "name": "Network Access Control Appliance",
+  "description": "Appliance controlling device admission.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-NET-DEVICE",
+   "PRF-T-NETWORK-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-024",
+   "ATT-ICT-017",
+   "ATT-ICT-018",
+   "ATT-ICT-019",
+   "ATT-ICT-020",
+   "ATT-ICT-022",
+   "ATT-ICT-021",
+   "ATT-ICT-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 7,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707030",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007030",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807030",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-007",
+    "ATT-ICT-011",
+    "ATT-ICT-023",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "NETWORK_DEVICE",
+   "label": "Network / security device",
+   "guidance": "Firmware and support expiry matter for security — unsupported firewalls and switches must be replaced.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Firmware / software version",
+    "MAC address",
+    "Vendor support expiry",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-NET-SEC-003-ASM-001",
+    "IT-NET-SEC-003-ASM-002",
+    "IT-NET-SEC-003-ASM-003",
+    "IT-NET-SEC-003-ASM-004",
+    "IT-NET-SEC-003-ASM-005",
+    "IT-NET-SEC-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network_it"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "IT-NET-SEC-003-ASM-001",
+    "name": "Network interfaces and transceiver modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0830"
+   },
+   {
+    "code": "IT-NET-SEC-003-ASM-002",
+    "name": "Switching or routing processor",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0831"
+   },
+   {
+    "code": "IT-NET-SEC-003-ASM-003",
+    "name": "Power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0396"
+   },
+   {
+    "code": "IT-NET-SEC-003-ASM-004",
+    "name": "Cooling and enclosure",
+    "technicalFamilyCode": "AIR",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0832"
+   },
+   {
+    "code": "IT-NET-SEC-003-ASM-005",
+    "name": "Cabling and patch connections",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0833"
+   },
+   {
+    "code": "IT-NET-SEC-003-ASM-006",
+    "name": "Firmware and configuration",
+    "technicalFamilyCode": "DATA",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0834"
+   }
+  ]
+ },
+ {
+  "code": "IT-NET-WLS-001",
+  "groupCode": "IT",
+  "categoryCode": "IT-NET",
+  "subcategoryCode": "IT-NET-WLS",
+  "name": "Wireless Access Point",
+  "description": "Wi-Fi access point providing wireless coverage.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-NET-DEVICE",
+   "PRF-T-NETWORK-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-024",
+   "ATT-ICT-017",
+   "ATT-ICT-018",
+   "ATT-ICT-019",
+   "ATT-ICT-020",
+   "ATT-ICT-022",
+   "ATT-ICT-021",
+   "ATT-ICT-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 7,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707030",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007030",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807030",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-007",
+    "ATT-ICT-011",
+    "ATT-ICT-023",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "NETWORK_DEVICE",
+   "label": "Network / security device",
+   "guidance": "Firmware and support expiry matter for security — unsupported firewalls and switches must be replaced.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Firmware / software version",
+    "MAC address",
+    "Vendor support expiry",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-NET-WLS-001-ASM-001",
+    "IT-NET-WLS-001-ASM-002",
+    "IT-NET-WLS-001-ASM-003",
+    "IT-NET-WLS-001-ASM-004",
+    "IT-NET-WLS-001-ASM-005",
+    "IT-NET-WLS-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network_it"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "IT-NET-WLS-001-ASM-001",
+    "name": "Network interfaces and transceiver modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0830"
+   },
+   {
+    "code": "IT-NET-WLS-001-ASM-002",
+    "name": "Switching or routing processor",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0831"
+   },
+   {
+    "code": "IT-NET-WLS-001-ASM-003",
+    "name": "Power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0396"
+   },
+   {
+    "code": "IT-NET-WLS-001-ASM-004",
+    "name": "Cooling and enclosure",
+    "technicalFamilyCode": "AIR",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0832"
+   },
+   {
+    "code": "IT-NET-WLS-001-ASM-005",
+    "name": "Cabling and patch connections",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0833"
+   },
+   {
+    "code": "IT-NET-WLS-001-ASM-006",
+    "name": "Firmware and configuration",
+    "technicalFamilyCode": "DATA",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0834"
+   }
+  ]
+ },
+ {
+  "code": "IT-NET-WLS-002",
+  "groupCode": "IT",
+  "categoryCode": "IT-NET",
+  "subcategoryCode": "IT-NET-WLS",
+  "name": "Wireless Controller",
+  "description": "Controller managing and securing many access points.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-NET-DEVICE",
+   "PRF-T-NETWORK-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-024",
+   "ATT-ICT-017",
+   "ATT-ICT-018",
+   "ATT-ICT-019",
+   "ATT-ICT-020",
+   "ATT-ICT-022",
+   "ATT-ICT-021",
+   "ATT-ICT-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 7,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707030",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007030",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807030",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-007",
+    "ATT-ICT-011",
+    "ATT-ICT-023",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "NETWORK_DEVICE",
+   "label": "Network / security device",
+   "guidance": "Firmware and support expiry matter for security — unsupported firewalls and switches must be replaced.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Firmware / software version",
+    "MAC address",
+    "Vendor support expiry",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-NET-WLS-002-ASM-001",
+    "IT-NET-WLS-002-ASM-002",
+    "IT-NET-WLS-002-ASM-003",
+    "IT-NET-WLS-002-ASM-004",
+    "IT-NET-WLS-002-ASM-005",
+    "IT-NET-WLS-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network_it"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "IT-NET-WLS-002-ASM-001",
+    "name": "Network interfaces and transceiver modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0830"
+   },
+   {
+    "code": "IT-NET-WLS-002-ASM-002",
+    "name": "Switching or routing processor",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0831"
+   },
+   {
+    "code": "IT-NET-WLS-002-ASM-003",
+    "name": "Power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0396"
+   },
+   {
+    "code": "IT-NET-WLS-002-ASM-004",
+    "name": "Cooling and enclosure",
+    "technicalFamilyCode": "AIR",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0832"
+   },
+   {
+    "code": "IT-NET-WLS-002-ASM-005",
+    "name": "Cabling and patch connections",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0833"
+   },
+   {
+    "code": "IT-NET-WLS-002-ASM-006",
+    "name": "Firmware and configuration",
+    "technicalFamilyCode": "DATA",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0834"
+   }
+  ]
+ },
+ {
+  "code": "IT-NET-WLS-003",
+  "groupCode": "IT",
+  "categoryCode": "IT-NET",
+  "subcategoryCode": "IT-NET-WLS",
+  "name": "Point-to-Point Wireless Link",
+  "description": "Radio link between buildings or sites.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-NET-DEVICE",
+   "PRF-TELECOM",
+   "PRF-T-NETWORK-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-024",
+   "ATT-ICT-017",
+   "ATT-ICT-018",
+   "ATT-ICT-019",
+   "ATT-ICT-020",
+   "ATT-ICT-022",
+   "ATT-ICT-021",
+   "ATT-ICT-016",
+   "ATT-ICT-029",
+   "ATT-ICT-030",
+   "ATT-ICT-031",
+   "ATT-ICT-032",
+   "ATT-ICT-033",
+   "ATT-ICT-034",
+   "ATT-ICT-036"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-011",
+   "ATT-ICT-023",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 7,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707030",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007030",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807030",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-007",
+    "ATT-ICT-011",
+    "ATT-ICT-023",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "NETWORK_DEVICE",
+   "label": "Network / security device",
+   "guidance": "Firmware and support expiry matter for security — unsupported firewalls and switches must be replaced.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Firmware / software version",
+    "MAC address",
+    "Vendor support expiry",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-NET-WLS-003-ASM-001",
+    "IT-NET-WLS-003-ASM-002",
+    "IT-NET-WLS-003-ASM-003",
+    "IT-NET-WLS-003-ASM-004",
+    "IT-NET-WLS-003-ASM-005",
+    "IT-NET-WLS-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network_it"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "IT-NET-WLS-003-ASM-001",
+    "name": "Network interfaces and transceiver modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0830"
+   },
+   {
+    "code": "IT-NET-WLS-003-ASM-002",
+    "name": "Switching or routing processor",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0831"
+   },
+   {
+    "code": "IT-NET-WLS-003-ASM-003",
+    "name": "Power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0396"
+   },
+   {
+    "code": "IT-NET-WLS-003-ASM-004",
+    "name": "Cooling and enclosure",
+    "technicalFamilyCode": "AIR",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0832"
+   },
+   {
+    "code": "IT-NET-WLS-003-ASM-005",
+    "name": "Cabling and patch connections",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0833"
+   },
+   {
+    "code": "IT-NET-WLS-003-ASM-006",
+    "name": "Firmware and configuration",
+    "technicalFamilyCode": "DATA",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network_it",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0834"
+   }
+  ]
+ },
+ {
+  "code": "IT-NET-CAB-001",
+  "groupCode": "IT",
+  "categoryCode": "IT-NET",
+  "subcategoryCode": "IT-NET-CAB",
+  "name": "Structured Cabling System",
+  "description": "Copper and fibre cabling, patch panels and outlets for a building.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-NET-DEVICE",
+   "PRF-T-STRUCTURED-CABLING"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-038",
+   "ATT-ICT-039"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-ICT-038",
+   "ATT-ICT-039",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-023",
+   "ATT-ICT-024",
+   "ATT-ICT-017",
+   "ATT-ICT-018",
+   "ATT-ICT-019",
+   "ATT-ICT-020",
+   "ATT-ICT-022",
+   "ATT-ICT-021",
+   "ATT-CTL-007",
+   "ATT-ICT-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-ICT-038",
+   "ATT-ICT-039",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707030",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007030",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807030",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-ICT-038",
+    "ATT-ICT-039",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "STRUCTURED_CABLING",
+   "label": "Structured cabling",
+   "guidance": "Category and link count come from the installer’s certification test report.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Cabling category / fibre type",
+    "Outlets / links installed",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-NET-CAB-001-ASM-001",
+    "IT-NET-CAB-001-ASM-002",
+    "IT-NET-CAB-001-ASM-003",
+    "IT-NET-CAB-001-ASM-004"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "cable"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "IT-NET-CAB-001-ASM-001",
+    "name": "Cable or fiber core and sheath",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0045"
+   },
+   {
+    "code": "IT-NET-CAB-001-ASM-002",
+    "name": "Termination and patch connections",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0046"
+   },
+   {
+    "code": "IT-NET-CAB-001-ASM-003",
+    "name": "Supports, trays or ducts",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0047"
+   },
+   {
+    "code": "IT-NET-CAB-001-ASM-004",
+    "name": "Identification and test points",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0048"
+   }
+  ]
+ },
+ {
+  "code": "IT-NET-CAB-002",
+  "groupCode": "IT",
+  "categoryCode": "IT-NET",
+  "subcategoryCode": "IT-NET-CAB",
+  "name": "Fibre Backbone (Campus)",
+  "description": "Fibre cables linking buildings on a campus.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-NET-DEVICE",
+   "PRF-T-STRUCTURED-CABLING"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-034",
+   "ATT-ICT-038",
+   "ATT-ICT-039"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-ICT-038",
+   "ATT-ICT-039",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-023",
+   "ATT-ICT-024",
+   "ATT-ICT-017",
+   "ATT-ICT-018",
+   "ATT-ICT-019",
+   "ATT-ICT-020",
+   "ATT-ICT-022",
+   "ATT-ICT-021",
+   "ATT-CTL-007",
+   "ATT-ICT-016",
+   "ATT-ICT-034"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-ICT-038",
+   "ATT-ICT-039",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 15,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 63,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707030",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007030",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807030",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-ICT-038",
+    "ATT-ICT-039",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "STRUCTURED_CABLING",
+   "label": "Structured cabling",
+   "guidance": "Category and link count come from the installer’s certification test report.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Cabling category / fibre type",
+    "Outlets / links installed",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-NET-CAB-002-ASM-001",
+    "IT-NET-CAB-002-ASM-002",
+    "IT-NET-CAB-002-ASM-003",
+    "IT-NET-CAB-002-ASM-004"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "fibre"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "IT-NET-CAB-002-ASM-001",
+    "name": "Optical transmitter and receiver",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "fibre",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0041"
+   },
+   {
+    "code": "IT-NET-CAB-002-ASM-002",
+    "name": "Fiber connector and splice enclosure",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "fibre",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0042"
+   },
+   {
+    "code": "IT-NET-CAB-002-ASM-003",
+    "name": "Cable supports and protection",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "fibre",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0043"
+   },
+   {
+    "code": "IT-NET-CAB-002-ASM-004",
+    "name": "Optical test interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "fibre",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0044"
+   }
+  ]
+ }
+]

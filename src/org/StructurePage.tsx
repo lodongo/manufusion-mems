@@ -10,7 +10,7 @@ import StoredEnergy from './StoredEnergy';
 import StoredEnergyReview from './StoredEnergyReview';
 import AssemblyActivities from './AssemblyActivities';
 import LoadDefaultAssemblies from './LoadDefaultAssemblies';
-import StructureLibraryLink,{LibraryMigrationGate} from './StructureLibraryLink';
+import StructureLibraryLink from './StructureLibraryLink';
 import AssetMaintenanceDefaults from './AssetMaintenanceDefaults';
 import ActivityRiskRegister from './ActivityRiskRegister';
 import ActivityRiskLegacy from './ActivityRiskLegacy';
@@ -307,7 +307,6 @@ function NodeView({ id, canEdit, start }: { id: string; canEdit: boolean; start?
 
             {node?.level==='assembly'&&node.catalogueAssembly&&<AssetMaintenanceDefaults key={node.id} assemblyId={node.id}/>}
             {node&&(node.level==='work_center'||node.level==='assembly')&&<StructureLibraryLink key={'lib-'+node.id} node={node} onChanged={reload}/>}
-            {!node&&<LibraryMigrationGate/>}
             <nav aria-label='Path' className='flex flex-wrap items-center gap-1 text-sm'>
                 <button onClick={() => open('root')} className='flex items-center gap-1 rounded-lg px-2 py-1 text-emerald-300'>
                     <Home className='h-4 w-4' />
@@ -634,7 +633,6 @@ export function LegacyNodeView({ id, canEdit }: { id: string; canEdit: boolean }
 
             {node?.level==='assembly'&&node.catalogueAssembly&&<AssetMaintenanceDefaults key={node.id} assemblyId={node.id}/>}
             {node&&(node.level==='work_center'||node.level==='assembly')&&<StructureLibraryLink key={'lib-'+node.id} node={node} onChanged={reload}/>}
-            {!node&&<LibraryMigrationGate/>}
             <nav aria-label='Path' className='-mt-2 flex flex-wrap items-center gap-1 text-sm'>
                 <button onClick={() => open('root')} className='flex items-center gap-1 rounded-lg px-2 py-1 text-emerald-300'>
                     <Home className='h-4 w-4' />

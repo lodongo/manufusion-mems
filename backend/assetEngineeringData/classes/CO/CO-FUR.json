@@ -1,0 +1,3398 @@
+[
+ {
+  "code": "CO-FUR-OFF-001",
+  "groupCode": "CO",
+  "categoryCode": "CO-FUR",
+  "subcategoryCode": "CO-FUR-OFF",
+  "name": "Office Desk / Workstation",
+  "description": "Desk or workstation, recorded singly or as a set.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-FURNITURE",
+   "PRF-DIMENSIONS",
+   "PRF-T-FURNITURE"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-001"
+  ],
+  "attributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-002",
+   "ATT-FUR-003",
+   "ATT-FUR-004",
+   "ATT-FUR-005",
+   "ATT-PHY-007",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 48,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707010",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-001",
+    "ATT-IDN-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FURNITURE",
+   "label": "Furniture / fittings",
+   "guidance": "Furniture has no serial — stick an asset barcode on it and record that.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Main material",
+    "Barcode / RFID tag",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-FUR-OFF-001-ASM-001",
+    "CO-FUR-OFF-001-ASM-002",
+    "CO-FUR-OFF-001-ASM-003",
+    "CO-FUR-OFF-001-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-FUR-OFF-001-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-FUR-OFF-001-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-FUR-OFF-001-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-FUR-OFF-001-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-FUR-OFF-002",
+  "groupCode": "CO",
+  "categoryCode": "CO-FUR",
+  "subcategoryCode": "CO-FUR-OFF",
+  "name": "Office Chair",
+  "description": "Task or executive office chair.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-FURNITURE",
+   "PRF-DIMENSIONS",
+   "PRF-T-FURNITURE"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-003",
+   "ATT-FUR-001"
+  ],
+  "attributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-002",
+   "ATT-FUR-003",
+   "ATT-FUR-004",
+   "ATT-FUR-005",
+   "ATT-PHY-007",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 48,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707010",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-001",
+    "ATT-IDN-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FURNITURE",
+   "label": "Furniture / fittings",
+   "guidance": "Furniture has no serial — stick an asset barcode on it and record that.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Main material",
+    "Barcode / RFID tag",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-FUR-OFF-002-ASM-001",
+    "CO-FUR-OFF-002-ASM-002",
+    "CO-FUR-OFF-002-ASM-003",
+    "CO-FUR-OFF-002-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-FUR-OFF-002-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-FUR-OFF-002-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-FUR-OFF-002-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-FUR-OFF-002-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-FUR-OFF-003",
+  "groupCode": "CO",
+  "categoryCode": "CO-FUR",
+  "subcategoryCode": "CO-FUR-OFF",
+  "name": "Meeting / Boardroom Table",
+  "description": "Meeting or boardroom table.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-FURNITURE",
+   "PRF-DIMENSIONS",
+   "PRF-T-FURNITURE"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-001"
+  ],
+  "attributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-002",
+   "ATT-FUR-003",
+   "ATT-FUR-004",
+   "ATT-FUR-005",
+   "ATT-PHY-007",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 48,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707010",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-001",
+    "ATT-IDN-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FURNITURE",
+   "label": "Furniture / fittings",
+   "guidance": "Furniture has no serial — stick an asset barcode on it and record that.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Main material",
+    "Barcode / RFID tag",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-FUR-OFF-003-ASM-001",
+    "CO-FUR-OFF-003-ASM-002",
+    "CO-FUR-OFF-003-ASM-003",
+    "CO-FUR-OFF-003-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-FUR-OFF-003-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-FUR-OFF-003-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-FUR-OFF-003-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-FUR-OFF-003-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-FUR-OFF-004",
+  "groupCode": "CO",
+  "categoryCode": "CO-FUR",
+  "subcategoryCode": "CO-FUR-OFF",
+  "name": "Storage Cabinet / Filing Cabinet",
+  "description": "Steel or wooden storage and filing cabinets.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-FURNITURE",
+   "PRF-DIMENSIONS",
+   "PRF-T-FURNITURE"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-001"
+  ],
+  "attributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-002",
+   "ATT-FUR-003",
+   "ATT-FUR-004",
+   "ATT-FUR-005",
+   "ATT-PHY-007",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 48,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707010",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-001",
+    "ATT-IDN-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FURNITURE",
+   "label": "Furniture / fittings",
+   "guidance": "Furniture has no serial — stick an asset barcode on it and record that.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Main material",
+    "Barcode / RFID tag",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-FUR-OFF-004-ASM-001",
+    "CO-FUR-OFF-004-ASM-002",
+    "CO-FUR-OFF-004-ASM-003",
+    "CO-FUR-OFF-004-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-FUR-OFF-004-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-FUR-OFF-004-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-FUR-OFF-004-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-FUR-OFF-004-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-FUR-OFF-005",
+  "groupCode": "CO",
+  "categoryCode": "CO-FUR",
+  "subcategoryCode": "CO-FUR-OFF",
+  "name": "Office Partition / Screen System",
+  "description": "Free-standing partitions and desk screens dividing office space.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-FURNITURE",
+   "PRF-DIMENSIONS",
+   "PRF-T-FURNITURE"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-001"
+  ],
+  "attributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-002",
+   "ATT-FUR-003",
+   "ATT-FUR-004",
+   "ATT-FUR-005",
+   "ATT-PHY-007",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 48,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707010",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-001",
+    "ATT-IDN-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FURNITURE",
+   "label": "Furniture / fittings",
+   "guidance": "Furniture has no serial — stick an asset barcode on it and record that.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Main material",
+    "Barcode / RFID tag",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-FUR-OFF-005-ASM-001",
+    "CO-FUR-OFF-005-ASM-002",
+    "CO-FUR-OFF-005-ASM-003",
+    "CO-FUR-OFF-005-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-FUR-OFF-005-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-FUR-OFF-005-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-FUR-OFF-005-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-FUR-OFF-005-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-FUR-OFF-006",
+  "groupCode": "CO",
+  "categoryCode": "CO-FUR",
+  "subcategoryCode": "CO-FUR-OFF",
+  "name": "Reception Counter",
+  "description": "Reception desk at an entrance or customer area.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-FURNITURE",
+   "PRF-DIMENSIONS",
+   "PRF-T-FURNITURE"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-001"
+  ],
+  "attributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-002",
+   "ATT-FUR-003",
+   "ATT-FUR-004",
+   "ATT-FUR-005",
+   "ATT-PHY-007",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 48,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707010",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-001",
+    "ATT-IDN-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FURNITURE",
+   "label": "Furniture / fittings",
+   "guidance": "Furniture has no serial — stick an asset barcode on it and record that.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Main material",
+    "Barcode / RFID tag",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-FUR-OFF-006-ASM-001",
+    "CO-FUR-OFF-006-ASM-002",
+    "CO-FUR-OFF-006-ASM-003",
+    "CO-FUR-OFF-006-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-FUR-OFF-006-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-FUR-OFF-006-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-FUR-OFF-006-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-FUR-OFF-006-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-FUR-OFF-007",
+  "groupCode": "CO",
+  "categoryCode": "CO-FUR",
+  "subcategoryCode": "CO-FUR-OFF",
+  "name": "Locker Set",
+  "description": "Set of staff lockers in change rooms.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-FURNITURE",
+   "PRF-DIMENSIONS",
+   "PRF-POOLED",
+   "PRF-T-FURNITURE"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-001"
+  ],
+  "attributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-002",
+   "ATT-FUR-003",
+   "ATT-FUR-004",
+   "ATT-FUR-005",
+   "ATT-PHY-007",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-IDN-027"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707010",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-001",
+    "ATT-IDN-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-IDN-027"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FURNITURE",
+   "label": "Furniture / fittings",
+   "guidance": "Furniture has no serial — stick an asset barcode on it and record that.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Main material",
+    "Barcode / RFID tag",
+    "Asset name",
+    "Lifecycle status",
+    "Quantity"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-FUR-OFF-007-ASM-001",
+    "CO-FUR-OFF-007-ASM-002",
+    "CO-FUR-OFF-007-ASM-003",
+    "CO-FUR-OFF-007-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-FUR-OFF-007-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-FUR-OFF-007-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-FUR-OFF-007-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-FUR-OFF-007-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-FUR-WEL-001",
+  "groupCode": "CO",
+  "categoryCode": "CO-FUR",
+  "subcategoryCode": "CO-FUR-WEL",
+  "name": "Canteen Table & Bench Set",
+  "description": "Canteen tables and benches recorded as a set.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-FURNITURE",
+   "PRF-DIMENSIONS",
+   "PRF-POOLED",
+   "PRF-T-FURNITURE"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-001"
+  ],
+  "attributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-002",
+   "ATT-FUR-003",
+   "ATT-FUR-004",
+   "ATT-FUR-005",
+   "ATT-PHY-007",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-IDN-027"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707010",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-001",
+    "ATT-IDN-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-IDN-027"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FURNITURE",
+   "label": "Furniture / fittings",
+   "guidance": "Furniture has no serial — stick an asset barcode on it and record that.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Main material",
+    "Barcode / RFID tag",
+    "Asset name",
+    "Lifecycle status",
+    "Quantity"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-FUR-WEL-001-ASM-001",
+    "CO-FUR-WEL-001-ASM-002",
+    "CO-FUR-WEL-001-ASM-003",
+    "CO-FUR-WEL-001-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-FUR-WEL-001-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-FUR-WEL-001-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-FUR-WEL-001-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-FUR-WEL-001-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-FUR-WEL-002",
+  "groupCode": "CO",
+  "categoryCode": "CO-FUR",
+  "subcategoryCode": "CO-FUR-WEL",
+  "name": "Bed & Mattress Set",
+  "description": "Beds and mattresses for hostels and staff houses, recorded as a set.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-FURNITURE",
+   "PRF-DIMENSIONS",
+   "PRF-POOLED",
+   "PRF-T-FURNITURE"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-001"
+  ],
+  "attributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-002",
+   "ATT-FUR-003",
+   "ATT-FUR-004",
+   "ATT-FUR-005",
+   "ATT-PHY-007",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-IDN-027"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707010",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-001",
+    "ATT-IDN-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-IDN-027"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FURNITURE",
+   "label": "Furniture / fittings",
+   "guidance": "Furniture has no serial — stick an asset barcode on it and record that.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Main material",
+    "Barcode / RFID tag",
+    "Asset name",
+    "Lifecycle status",
+    "Quantity"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-FUR-WEL-002-ASM-001",
+    "CO-FUR-WEL-002-ASM-002",
+    "CO-FUR-WEL-002-ASM-003",
+    "CO-FUR-WEL-002-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-FUR-WEL-002-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-FUR-WEL-002-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-FUR-WEL-002-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-FUR-WEL-002-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-FUR-WEL-003",
+  "groupCode": "CO",
+  "categoryCode": "CO-FUR",
+  "subcategoryCode": "CO-FUR-WEL",
+  "name": "Sofa / Lounge Set",
+  "description": "Upholstered sofas and lounge chairs.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-FURNITURE",
+   "PRF-DIMENSIONS",
+   "PRF-T-FURNITURE"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-001"
+  ],
+  "attributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-002",
+   "ATT-FUR-003",
+   "ATT-FUR-004",
+   "ATT-FUR-005",
+   "ATT-PHY-007",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 48,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707010",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-001",
+    "ATT-IDN-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FURNITURE",
+   "label": "Furniture / fittings",
+   "guidance": "Furniture has no serial — stick an asset barcode on it and record that.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Main material",
+    "Barcode / RFID tag",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-FUR-WEL-003-ASM-001",
+    "CO-FUR-WEL-003-ASM-002",
+    "CO-FUR-WEL-003-ASM-003",
+    "CO-FUR-WEL-003-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-FUR-WEL-003-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-FUR-WEL-003-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-FUR-WEL-003-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-FUR-WEL-003-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-FUR-WEL-004",
+  "groupCode": "CO",
+  "categoryCode": "CO-FUR",
+  "subcategoryCode": "CO-FUR-WEL",
+  "name": "Wardrobe / Cupboard",
+  "description": "Wardrobe or cupboard in bedrooms and hostels.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-FURNITURE",
+   "PRF-DIMENSIONS",
+   "PRF-T-FURNITURE"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-001"
+  ],
+  "attributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-002",
+   "ATT-FUR-003",
+   "ATT-FUR-004",
+   "ATT-FUR-005",
+   "ATT-PHY-007",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 48,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707010",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-001",
+    "ATT-IDN-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FURNITURE",
+   "label": "Furniture / fittings",
+   "guidance": "Furniture has no serial — stick an asset barcode on it and record that.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Main material",
+    "Barcode / RFID tag",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-FUR-WEL-004-ASM-001",
+    "CO-FUR-WEL-004-ASM-002",
+    "CO-FUR-WEL-004-ASM-003",
+    "CO-FUR-WEL-004-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-FUR-WEL-004-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-FUR-WEL-004-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-FUR-WEL-004-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-FUR-WEL-004-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-FUR-WEL-005",
+  "groupCode": "CO",
+  "categoryCode": "CO-FUR",
+  "subcategoryCode": "CO-FUR-WEL",
+  "name": "Curtains & Soft Furnishings Set",
+  "description": "Curtains, rugs and soft furnishings recorded as a set.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-FURNITURE",
+   "PRF-DIMENSIONS",
+   "PRF-POOLED",
+   "PRF-T-FURNITURE"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-001"
+  ],
+  "attributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-002",
+   "ATT-FUR-003",
+   "ATT-FUR-004",
+   "ATT-FUR-005",
+   "ATT-PHY-007",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-IDN-027"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707010",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-001",
+    "ATT-IDN-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-IDN-027"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FURNITURE",
+   "label": "Furniture / fittings",
+   "guidance": "Furniture has no serial — stick an asset barcode on it and record that.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Main material",
+    "Barcode / RFID tag",
+    "Asset name",
+    "Lifecycle status",
+    "Quantity"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-FUR-WEL-005-ASM-001",
+    "CO-FUR-WEL-005-ASM-002",
+    "CO-FUR-WEL-005-ASM-003",
+    "CO-FUR-WEL-005-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-FUR-WEL-005-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-FUR-WEL-005-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-FUR-WEL-005-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-FUR-WEL-005-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-FUR-FIX-001",
+  "groupCode": "CO",
+  "categoryCode": "CO-FUR",
+  "subcategoryCode": "CO-FUR-FIX",
+  "name": "Built-in Cabinetry / Joinery",
+  "description": "Fitted cupboards, counters and joinery built into a building.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-FURNITURE",
+   "PRF-DIMENSIONS",
+   "PRF-T-FURNITURE"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-001"
+  ],
+  "attributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-002",
+   "ATT-FUR-003",
+   "ATT-FUR-004",
+   "ATT-FUR-005",
+   "ATT-PHY-007",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 48,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707010",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-001",
+    "ATT-IDN-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FURNITURE",
+   "label": "Furniture / fittings",
+   "guidance": "Furniture has no serial — stick an asset barcode on it and record that.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Main material",
+    "Barcode / RFID tag",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-FUR-FIX-001-ASM-001",
+    "CO-FUR-FIX-001-ASM-002",
+    "CO-FUR-FIX-001-ASM-003",
+    "CO-FUR-FIX-001-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-FUR-FIX-001-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-FUR-FIX-001-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-FUR-FIX-001-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-FUR-FIX-001-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-FUR-FIX-002",
+  "groupCode": "CO",
+  "categoryCode": "CO-FUR",
+  "subcategoryCode": "CO-FUR-FIX",
+  "name": "Window Blinds Set",
+  "description": "Window blinds installed throughout a building, recorded as a set.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-FURNITURE",
+   "PRF-DIMENSIONS",
+   "PRF-POOLED",
+   "PRF-T-FURNITURE"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-001"
+  ],
+  "attributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-002",
+   "ATT-FUR-003",
+   "ATT-FUR-004",
+   "ATT-FUR-005",
+   "ATT-PHY-007",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-IDN-027"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707010",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-001",
+    "ATT-IDN-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-IDN-027"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FURNITURE",
+   "label": "Furniture / fittings",
+   "guidance": "Furniture has no serial — stick an asset barcode on it and record that.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Main material",
+    "Barcode / RFID tag",
+    "Asset name",
+    "Lifecycle status",
+    "Quantity"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-FUR-FIX-002-ASM-001",
+    "CO-FUR-FIX-002-ASM-002",
+    "CO-FUR-FIX-002-ASM-003",
+    "CO-FUR-FIX-002-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-FUR-FIX-002-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-FUR-FIX-002-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-FUR-FIX-002-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-FUR-FIX-002-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-FUR-FIX-003",
+  "groupCode": "CO",
+  "categoryCode": "CO-FUR",
+  "subcategoryCode": "CO-FUR-FIX",
+  "name": "Carpet Installation",
+  "description": "Fitted carpet installed in offices or residences.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-FURNITURE",
+   "PRF-DIMENSIONS",
+   "PRF-T-FURNITURE"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-001"
+  ],
+  "attributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-002",
+   "ATT-FUR-003",
+   "ATT-FUR-004",
+   "ATT-FUR-005",
+   "ATT-PHY-007",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-001",
+   "ATT-IDN-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 48,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707010",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-001",
+    "ATT-IDN-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "FURNITURE",
+   "label": "Furniture / fittings",
+   "guidance": "Furniture has no serial — stick an asset barcode on it and record that.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Main material",
+    "Barcode / RFID tag",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-FUR-FIX-003-ASM-001",
+    "CO-FUR-FIX-003-ASM-002",
+    "CO-FUR-FIX-003-ASM-003",
+    "CO-FUR-FIX-003-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-FUR-FIX-003-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-FUR-FIX-003-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-FUR-FIX-003-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-FUR-FIX-003-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ }
+]

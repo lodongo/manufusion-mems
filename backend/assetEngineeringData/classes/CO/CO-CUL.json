@@ -1,0 +1,874 @@
+[
+ {
+  "code": "CO-CUL-ART-001",
+  "groupCode": "CO",
+  "categoryCode": "CO-CUL",
+  "subcategoryCode": "CO-CUL-ART",
+  "name": "Artwork",
+  "description": "Painting, sculpture or other work of art owned by the organization.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-COLLECTION",
+   "PRF-T-ART-COLLECTION"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-009",
+   "ATT-FUR-010",
+   "ATT-IDN-023",
+   "ATT-FUR-006",
+   "ATT-FUR-007",
+   "ATT-FUR-008"
+  ],
+  "attributes": [
+   "ATT-FUR-006",
+   "ATT-FUR-007",
+   "ATT-FUR-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-009",
+   "ATT-FUR-010"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-006",
+   "ATT-FUR-007",
+   "ATT-FUR-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 42,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707160"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-006",
+    "ATT-FUR-007",
+    "ATT-FUR-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "ART_COLLECTION",
+   "label": "Art / heritage item",
+   "guidance": "Provenance documents and the latest appraisal support the value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Artist / creator",
+    "Provenance",
+    "Appraised value",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-CUL-ART-001-ASM-001",
+    "CO-CUL-ART-001-ASM-002",
+    "CO-CUL-ART-001-ASM-003",
+    "CO-CUL-ART-001-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-CUL-ART-001-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-CUL-ART-001-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-CUL-ART-001-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-CUL-ART-001-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-CUL-ART-002",
+  "groupCode": "CO",
+  "categoryCode": "CO-CUL",
+  "subcategoryCode": "CO-CUL-ART",
+  "name": "Heritage / Museum Item",
+  "description": "Historical artefact or museum item.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-COLLECTION",
+   "PRF-T-ART-COLLECTION"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-009",
+   "ATT-FUR-010",
+   "ATT-IDN-023",
+   "ATT-FUR-006",
+   "ATT-FUR-007",
+   "ATT-FUR-008"
+  ],
+  "attributes": [
+   "ATT-FUR-006",
+   "ATT-FUR-007",
+   "ATT-FUR-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-009",
+   "ATT-FUR-010"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-006",
+   "ATT-FUR-007",
+   "ATT-FUR-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 42,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707160"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-006",
+    "ATT-FUR-007",
+    "ATT-FUR-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "ART_COLLECTION",
+   "label": "Art / heritage item",
+   "guidance": "Provenance documents and the latest appraisal support the value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Artist / creator",
+    "Provenance",
+    "Appraised value",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-CUL-ART-002-ASM-001",
+    "CO-CUL-ART-002-ASM-002",
+    "CO-CUL-ART-002-ASM-003",
+    "CO-CUL-ART-002-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-CUL-ART-002-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-CUL-ART-002-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-CUL-ART-002-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-CUL-ART-002-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-CUL-ART-003",
+  "groupCode": "CO",
+  "categoryCode": "CO-CUL",
+  "subcategoryCode": "CO-CUL-ART",
+  "name": "Archive Collection",
+  "description": "Collection of historical records and documents.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-COLLECTION",
+   "PRF-T-ART-COLLECTION"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-009",
+   "ATT-FUR-010",
+   "ATT-IDN-023",
+   "ATT-FUR-006",
+   "ATT-FUR-007",
+   "ATT-FUR-008"
+  ],
+  "attributes": [
+   "ATT-FUR-006",
+   "ATT-FUR-007",
+   "ATT-FUR-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-009",
+   "ATT-FUR-010"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-006",
+   "ATT-FUR-007",
+   "ATT-FUR-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 42,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707160"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-006",
+    "ATT-FUR-007",
+    "ATT-FUR-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "ART_COLLECTION",
+   "label": "Art / heritage item",
+   "guidance": "Provenance documents and the latest appraisal support the value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Artist / creator",
+    "Provenance",
+    "Appraised value",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-CUL-ART-003-ASM-001",
+    "CO-CUL-ART-003-ASM-002",
+    "CO-CUL-ART-003-ASM-003",
+    "CO-CUL-ART-003-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-CUL-ART-003-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-CUL-ART-003-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-CUL-ART-003-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-CUL-ART-003-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ },
+ {
+  "code": "CO-CUL-ART-004",
+  "groupCode": "CO",
+  "categoryCode": "CO-CUL",
+  "subcategoryCode": "CO-CUL-ART",
+  "name": "Monument / Memorial",
+  "description": "Monument or memorial owned by the organization.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-COLLECTION",
+   "PRF-T-ART-COLLECTION"
+  ],
+  "specificAttributes": [
+   "ATT-FUR-009",
+   "ATT-FUR-010",
+   "ATT-IDN-023",
+   "ATT-FUR-006",
+   "ATT-FUR-007",
+   "ATT-FUR-008"
+  ],
+  "attributes": [
+   "ATT-FUR-006",
+   "ATT-FUR-007",
+   "ATT-FUR-008",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-FUR-009",
+   "ATT-FUR-010"
+  ],
+  "requiredAttributes": [
+   "ATT-FUR-006",
+   "ATT-FUR-007",
+   "ATT-FUR-008",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 42,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707160"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-FUR-006",
+    "ATT-FUR-007",
+    "ATT-FUR-008",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "ART_COLLECTION",
+   "label": "Art / heritage item",
+   "guidance": "Provenance documents and the latest appraisal support the value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Artist / creator",
+    "Provenance",
+    "Appraised value",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CO-CUL-ART-004-ASM-001",
+    "CO-CUL-ART-004-ASM-002",
+    "CO-CUL-ART-004-ASM-003",
+    "CO-CUL-ART-004-ASM-004"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "furniture"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CO-CUL-ART-004-ASM-001",
+    "name": "Support frame and joints",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0001"
+   },
+   {
+    "code": "CO-CUL-ART-004-ASM-002",
+    "name": "Contact surfaces and finishes",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0002"
+   },
+   {
+    "code": "CO-CUL-ART-004-ASM-003",
+    "name": "Hinges, slides or adjustment mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0003"
+   },
+   {
+    "code": "CO-CUL-ART-004-ASM-004",
+    "name": "Retention and mounting hardware",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "furniture",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0004"
+   }
+  ]
+ }
+]

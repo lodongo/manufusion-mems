@@ -2,20 +2,21 @@
 // activities, tasks and task safety.
 //  - Equipment (work centre) gets a library asset type; its library assemblies are loaded as assembly records.
 //  - An assembly record links to one library assembly; re-linking keeps the earlier link in history.
-//  - The organization super administrator migrates earlier inherited (V3) links through a preview and an apply
-//    with a recorded reason. History is kept: earlier site activity configurations and PM preferences are marked
-//    superseded, never deleted; generated schedules and work orders keep their own definitions.
+//  - Equipment without an asset type loads the assemblies mapped to its asset class (library candidate assemblies).
+//  - Earlier V3 links were migrated automatically (libraryMigration.ts). Re-linking an assembly afterwards marks its
+//    earlier site activity configurations and PM preferences superseded; generated orders keep their definitions.
 // All writes use optimistic preconditions and are audited. Nothing here authorizes maintenance execution.
 import {commitChecked,fieldEq,getDoc,HttpError,isObj,listDocs,nowIso,runQuery,str,writeDoc,type Doc,type Obj} from './core';
 import {hasPerm,orgRoute,type OrgContext} from './guards';
 import {audit} from './audit';
 import {allowedAt} from './scopeGuard';
 import {activeLibrary,isLibraryReference,libraryAssets,libraryReference,rankMatches} from './assetEngineeringCatalogue';
+import {libraryDictionary,classAssemblyMappings} from './libraryDictionary';
 
 const col=(org:string)=>`organizations/${org}/structure`;
 const ID=/^[A-Za-z0-9_-]{1,120}$/;
 const ASSET=/^AEL-AST-\d{4}$/;
-const ASM=/^AEL-[A-Z0-9]{2,6}-\d{2}$/;
+const ASM=/^(?:AEL-[A-Z0-9]{2,6}-\d{2}|ASM-T-\d{4})$/;
 const norm=(v:unknown)=>str(v).trim().toLowerCase().replace(/\s+/g,' ');
 const reasonOf=(v:unknown,min=10)=>{const r=str(v).trim();if(r.length<min||r.length>500)throw new HttpError(400,'Enter a reason of '+min+' to 500 characters.');return r;};
 function record(ctx:OrgContext,action:string,target:string,details:string|Obj){
@@ -46,10 +47,10 @@ async function supersedeEarlierConfiguration(ctx:OrgContext,assemblyId:string,ke
  }
  return marked;
 }
-async function linkAssemblyDoc(ctx:OrgContext,d:Doc&{path:string},assetCode:string,assemblyCode:string,role:string,sequence:number,releaseId:string,reason:string,at:string,event:string){
+async function linkAssemblyDoc(ctx:OrgContext,d:Doc&{path:string},assetCode:string,assemblyCode:string,role:string,sequence:number,releaseId:string,reason:string,at:string,event:string,classMapping?:{classCode:string;mappingCode:string}){
  const before=isObj(d.data.catalogueAssembly)?d.data.catalogueAssembly:null;
  if(before&&isLibraryReference(before)&&str(before.assemblyCode)===assemblyCode&&str(before.assetCode)===assetCode)return {changed:false,superseded:0};
- const ref=libraryReference(assetCode,assemblyCode,role,sequence,ctx.uid,releaseId,at);
+ const ref=libraryReference(assetCode,assemblyCode,role,sequence,ctx.uid,releaseId,at,classMapping);
  const data={...d.data,catalogueAssembly:ref,catalogueAssemblyHistory:history(d.data,'catalogueAssemblyHistory',{at,by:ctx.uid,event,reason,previous:before}),updatedAt:at,updatedBy:ctx.uid};
  if(!await writeDoc(d.path,data,{updateTime:d.updateTime}))throw new HttpError(409,'The assembly changed while linking. Reload and retry.');
  const superseded=before?await supersedeEarlierConfiguration(ctx,d.id,assemblyCode,reason||event,at):0;
@@ -62,7 +63,7 @@ export async function loadLibraryAssemblies(ctx:OrgContext,equipmentId:string){
  const equipment=await nodeOf(ctx,equipmentId,'work_center');
  await requireDesignWrite(ctx,equipmentId);
  const ea=isObj(equipment.data.engineeringAsset)?equipment.data.engineeringAsset:null;
- if(!ea||!ASSET.test(str(ea.code)))return {available:false,created:0,linked:0,total:0,alreadyLoaded:0,manualMatches:[] as string[],message:'Choose the engineering library asset type for this equipment to load its assemblies.'};
+ if(!ea||!ASSET.test(str(ea.code)))return loadClassAssemblies(ctx,equipment);
  const lib=await libraryAssets();
  const asset=lib.assets.find(a=>a.code===str(ea.code));
  if(!asset)throw new HttpError(409,'The equipment asset type is not in the active library release. Choose it again.');
@@ -88,8 +89,37 @@ export async function loadLibraryAssemblies(ctx:OrgContext,equipmentId:string){
  return {available:true,created,linked,total:asset.assemblies.length,alreadyLoaded:already,manualMatches:[] as string[],message:created||linked?'Library assemblies loaded: '+created+' created, '+linked+' existing records linked.':'All library assemblies of this asset type are already linked.'};
 }
 
+/** Equipment without an asset type: load the candidate assemblies mapped to its asset class. Idempotent. */
+async function loadClassAssemblies(ctx:OrgContext,equipment:Doc){
+ const attrs=isObj(equipment.data.attributes)?equipment.data.attributes:{},classCode=str(attrs.equipmentClass);
+ const none={available:false,created:0,linked:0,total:0,alreadyLoaded:0,manualMatches:[] as string[],message:'Choose the engineering library asset type for this equipment to load its assemblies.'};
+ if(!classCode)return none;
+ const dict=await libraryDictionary(),mappings=classAssemblyMappings(dict,classCode);
+ if(!mappings.length)return none;
+ const children=(await runQuery({from:[{collectionId:'structure'}],where:fieldEq('parentId',equipment.id)},'organizations/'+ctx.orgId)).filter(n=>str(n.data.level)==='assembly');
+ const used=new Set(children.map(n=>n.id));
+ let next=1,created=0,linked=0,already=0;const at=nowIso();
+ for(const m of mappings){
+  const code=str(m.assemblyCode),mappingCode=str(m.code),name=str(m.name);
+  const linkedNode=children.find(n=>{const r=isObj(n.data.catalogueAssembly)?n.data.catalogueAssembly:null;return !!r&&isLibraryReference(r)&&(str(r.mappingCode)===mappingCode||(!str(r.classCode)&&str(r.assemblyCode)===code));});
+  if(linkedNode){already++;continue;}
+  const sameName=children.find(n=>str(n.data.status)!=='inactive'&&!(isObj(n.data.catalogueAssembly)&&isLibraryReference(n.data.catalogueAssembly))&&norm(name)===norm(n.data.name));
+  if(sameName){const fresh=await getDoc(col(ctx.orgId)+'/'+sameName.id);if(fresh){await linkAssemblyDoc(ctx,{...fresh,path:col(ctx.orgId)+'/'+fresh.id},'',code,name,Number(m.sequence)||1,dict.releaseId,'Loaded from asset class '+classCode,at,'load_class_assemblies',{classCode,mappingCode});linked++;}continue;}
+  while(next<=99&&used.has(str(equipment.data.code)+'-'+String(next).padStart(2,'0')))next++;
+  if(next>99)throw new HttpError(409,'Assembly numbering capacity is exhausted. Review existing assemblies.');
+  const segment=String(next++).padStart(2,'0'),id=str(equipment.data.code)+'-'+segment;used.add(id);
+  const ok=await commitChecked([{path:col(ctx.orgId)+'/'+id,precondition:{exists:false},data:{level:'assembly',tier:0,parentId:equipment.id,segment,code:id,name,description:'Engineering library assembly '+code+' mapped to asset class '+classCode+'. '+str(m.applicability),status:'active',managerUid:'',managerName:'',managerRoleCode:'',managerRoleTitle:'',attributes:{},roleCodes:[],createdAt:at,createdBy:ctx.uid,updatedAt:at,catalogueAssembly:libraryReference('',code,name,Number(m.sequence)||1,ctx.uid,dict.releaseId,at,{classCode,mappingCode}),catalogueAssemblyHistory:[{at,by:ctx.uid,event:'created_from_class',reason:'',previous:null}]}}]);
+  if(!ok)throw new HttpError(409,'Assembly records changed during loading. Reload; created records are kept.');
+  created++;
+ }
+ const latest=await getDoc(col(ctx.orgId)+'/'+equipment.id);
+ if(!latest)throw new HttpError(409,'Equipment changed. Reload.');
+ await writeDoc(col(ctx.orgId)+'/'+equipment.id,{...latest.data,defaultAssemblyImport:{source:'ael',classCode,releaseId:dict.releaseId,state:'loaded',total:mappings.length,created,linked,manualMatches:[],updatedAt:at},updatedAt:at},{updateTime:latest.updateTime});
+ await record(ctx,'org.structure.create','Class assemblies for '+str(equipment.data.code),{equipmentId:equipment.id,classCode,created,linked,alreadyLoaded:already,releaseId:dict.releaseId});
+ return {available:true,created,linked,total:mappings.length,alreadyLoaded:already,manualMatches:[] as string[],message:created||linked?'Class assemblies loaded: '+created+' created, '+linked+' existing records linked.':'All assemblies of this asset class are already linked.'};
+}
+
 function canRead(ctx:OrgContext){return ['ADM.structure','AST.view','MNT.view','SAF.view','MNT.admin'].some(p=>hasPerm(ctx.permissions,p))||ctx.role==='org_super_admin';}
-const requireSuper=(ctx:OrgContext)=>{if(ctx.role!=='org_super_admin')throw new HttpError(403,'Only the organization super administrator can migrate catalogue links.');};
 
 export const structureLibraryRoutes={
  // Library assets and assemblies with suggestions for the selected equipment or assembly.
@@ -115,7 +145,7 @@ export const structureLibraryRoutes={
     for(const code of preferred)if(!suggestedAssemblies.some(s=>s.code===code)){const a=lib.assemblies.find(x=>x.code===code);if(a)suggestedAssemblies.push({code,name:a.name,score:30});}
    }
   }
-  return {...lib,suggestedAssets,suggestedAssemblies,current,parentAssetCode:parentAsset,canMigrate:ctx.role==='org_super_admin',canEdit:id?hasPerm(ctx.permissions,'ADM.structure')&&await allowedAt(ctx,['ADM.structure'],id,'write'):false};
+  return {...lib,suggestedAssets,suggestedAssemblies,current,parentAssetCode:parentAsset,canEdit:id?hasPerm(ctx.permissions,'ADM.structure')&&await allowedAt(ctx,['ADM.structure'],id,'write'):false};
  })],
  // Sets the equipment's library asset type (and optionally loads its assemblies).
  'POST /api/org/structure/library/equipment-asset':[orgRoute('org.structure.library.equipment_asset','ADM.structure',async ctx=>{
@@ -142,7 +172,7 @@ export const structureLibraryRoutes={
   if(!ASM.test(code))throw new HttpError(400,'Choose a library assembly.');
   const d=await nodeOf(ctx,id,'assembly');await requireDesignWrite(ctx,id);
   const lib=await activeLibrary();
-  if(!lib.assemblies.some(a=>str(a.code)===code&&str(a.status)==='AUTHORED'))throw new HttpError(400,'The assembly is not an authored assembly in the active library release.');
+  if(!lib.assemblies.some(a=>str(a.code)===code&&str(a.status)==='AUTHORED')&&!lib.candidates.some(a=>str(a.code)===code))throw new HttpError(400,'The assembly is not in the active library release.');
   const before=isObj(d.data.catalogueAssembly)?d.data.catalogueAssembly:null;
   const reason=before?reasonOf(ctx.body.reason):str(ctx.body.reason).slice(0,500);
   const parent=await getDoc(col(ctx.orgId)+'/'+str(d.data.parentId));
@@ -150,61 +180,5 @@ export const structureLibraryRoutes={
   const assets=(await libraryAssets()).assets,ea=assets.find(a=>a.code===asset),slot=ea?.assemblies.find(a=>a.assemblyCode===code);
   const r=await linkAssemblyDoc(ctx,{...d,path:col(ctx.orgId)+'/'+id},slot?asset:'',code,slot?.role||'',slot?.sequence||1,lib.releaseId,reason,nowIso(),before?'relink':'link');
   return {ok:true,...r};
- })],
- // Preview of the migration from earlier inherited links to the library (organization super administrator).
- 'POST /api/org/structure/library/migration/preview':[orgRoute('org.structure.library.migration_preview','ADM.structure',async ctx=>{
-  requireSuper(ctx);
-  const [docs,lib,site,prefs]=await Promise.all([listDocs(col(ctx.orgId)),libraryAssets(),listDocs('organizations/'+ctx.orgId+'/site_catalogue_activities'),listDocs('organizations/'+ctx.orgId+'/maintenance_pm_asset_preferences')]);
-  const count=(rows:Doc[])=>{const m=new Map<string,number>();for(const r of rows)if(!r.data.catalogueSuperseded){const k=str(r.data.assemblyId);m.set(k,(m.get(k)||0)+1);}return m;};
-  const siteCount=count(site),prefCount=count(prefs.filter(p=>p.data.included===true));
-  const byId=new Map(docs.map(d=>[d.id,d]));
-  const live=docs.filter(d=>str(d.data.status)!=='inactive');
-  const equipment=live.filter(d=>str(d.data.level)==='work_center').map(d=>{const attrs=isObj(d.data.attributes)?d.data.attributes:{};const ea=isObj(d.data.engineeringAsset)?d.data.engineeringAsset:null;const best=ea?null:rankMatches([str(attrs.equipmentClassName),str(d.data.name)].join(' '),lib.assets,1)[0];
-   return {equipmentId:d.id,code:str(d.data.code),name:str(d.data.name),equipmentClass:str(attrs.equipmentClassName)||str(attrs.equipmentClass),assetCode:ea?str(ea.code):'',assetName:ea?str(ea.name):'',suggestedAssetCode:best?.item.code||'',suggestedAssetName:best?.item.name||'',score:best?.score||0,state:ea?'linked':'to_link'};});
-  const assemblies=live.filter(d=>str(d.data.level)==='assembly').map(d=>{
-   const ref=isObj(d.data.catalogueAssembly)?d.data.catalogueAssembly:null,parent=byId.get(str(d.data.parentId));
-   const parentAsset=isObj(parent?.data.engineeringAsset)?str((parent!.data.engineeringAsset as Obj).code):equipment.find(e=>e.equipmentId===parent?.id)?.suggestedAssetCode||'';
-   const preferred=new Set(lib.assets.find(a=>a.code===parentAsset)?.assemblies.map(a=>a.assemblyCode)||[]);
-   const linked=ref&&isLibraryReference(ref);
-   const best=linked?null:rankMatches(str(d.data.name),lib.assemblies.map(a=>({...a,aliases:[]})),6).map(x=>({...x,score:Math.min(100,x.score+(preferred.has(x.item.code)?30:0))})).sort((a,b)=>b.score-a.score)[0];
-   return {assemblyId:d.id,code:str(d.data.code),name:str(d.data.name),equipmentCode:str(parent?.data.code),equipmentName:str(parent?.data.name),source:linked?'ael':ref?'v3':'none',current:linked?str(ref!.assemblyCode):ref?str(ref.assemblyTypeCode)||str(ref.mappingCode):'',
-    suggestedAssemblyCode:best?.item.code||'',suggestedAssemblyName:best?.item.name||'',score:best?.score||0,siteActivities:siteCount.get(d.id)||0,pmPreferences:prefCount.get(d.id)||0,state:linked?'linked':'to_link'};
-  });
-  return {releaseId:lib.releaseId,libraryVersion:lib.libraryVersion,assets:lib.assets.map(a=>({code:a.code,name:a.name,assetGroup:a.assetGroup})),libraryAssemblies:lib.assemblies.map(a=>({code:a.code,name:a.name,family:a.family})),equipment,assemblies,
-   totals:{equipment:equipment.length,equipmentToLink:equipment.filter(e=>!e.assetCode).length,assemblies:assemblies.length,assembliesToLink:assemblies.filter(a=>a.state!=='linked').length,v3:assemblies.filter(a=>a.source==='v3').length}};
- })],
- 'POST /api/org/structure/library/migration/apply':[orgRoute('org.structure.library.migration_apply','ADM.structure',async ctx=>{
-  requireSuper(ctx);
-  const reason=reasonOf(ctx.body.reason,15);
-  const eq=Array.isArray(ctx.body.equipment)?ctx.body.equipment.filter(isObj):[],as=Array.isArray(ctx.body.assemblies)?ctx.body.assemblies.filter(isObj):[];
-  if(!eq.length&&!as.length)throw new HttpError(400,'Select records to migrate.');
-  if(eq.length+as.length>300)throw new HttpError(400,'Migrate at most 300 records per batch.');
-  if(eq.some(r=>!ID.test(str(r.equipmentId))||!ASSET.test(str(r.assetCode)))||as.some(r=>!ID.test(str(r.assemblyId))||!ASM.test(str(r.assemblyCode))))throw new HttpError(400,'Invalid migration rows.');
-  const lib=await libraryAssets(),at=nowIso();
-  let equipmentSet=0,linked=0,superseded=0;const failures:string[]=[];
-  for(const r of eq){
-   try{
-    const d=await nodeOf(ctx,str(r.equipmentId),'work_center'),asset=lib.assets.find(a=>a.code===str(r.assetCode));
-    if(!asset)throw new HttpError(400,'unknown asset type');
-    const before=isObj(d.data.engineeringAsset)?d.data.engineeringAsset:null;
-    if(before&&str(before.code)===asset.code)continue;
-    if(!await writeDoc(col(ctx.orgId)+'/'+d.id,{...d.data,engineeringAsset:{code:asset.code,name:asset.name,assetGroup:asset.assetGroup,releaseId:lib.releaseId,setAt:at,setBy:ctx.uid},engineeringAssetHistory:history(d.data,'engineeringAssetHistory',{at,by:ctx.uid,reason,previous:before,event:'migration'}),updatedAt:at,updatedBy:ctx.uid},{updateTime:d.updateTime}))throw new HttpError(409,'changed concurrently');
-    await record(ctx,'org.structure.library_asset',str(d.data.code)+' '+str(d.data.name),{equipmentId:d.id,assetCode:asset.code,previous:before?str(before.code):'',reason,event:'migration'});
-    equipmentSet++;
-   }catch(e){failures.push(str(r.equipmentId)+': '+(e instanceof Error?e.message:'failed'));}
-  }
-  for(const r of as){
-   try{
-    const d=await nodeOf(ctx,str(r.assemblyId),'assembly'),code=str(r.assemblyCode);
-    if(!lib.assemblies.some(a=>a.code===code&&a.status==='AUTHORED'))throw new HttpError(400,'unknown library assembly');
-    const parent=await getDoc(col(ctx.orgId)+'/'+str(d.data.parentId));
-    const assetCode=isObj(parent?.data.engineeringAsset)?str((parent!.data.engineeringAsset as Obj).code):'';
-    const slot=lib.assets.find(a=>a.code===assetCode)?.assemblies.find(a=>a.assemblyCode===code);
-    const out=await linkAssemblyDoc(ctx,{...d,path:col(ctx.orgId)+'/'+d.id},slot?assetCode:'',code,slot?.role||'',slot?.sequence||1,lib.releaseId,reason,at,'migration');
-    if(out.changed)linked++;superseded+=out.superseded;
-   }catch(e){failures.push(str(r.assemblyId)+': '+(e instanceof Error?e.message:'failed'));}
-  }
-  await record(ctx,'org.structure.library_migration','Engineering library migration',{equipmentSet,linked,superseded,failures:failures.length,reason,releaseId:lib.releaseId});
-  return {ok:failures.length===0,equipmentSet,linked,superseded,failures};
  })],
 };

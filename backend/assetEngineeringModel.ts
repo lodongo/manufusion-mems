@@ -18,7 +18,7 @@ import {TASK_QUESTIONS,taskClassificationVerdict,TASK_DECISION_REVISION} from '.
 import {defaultMaintenanceRiskMatrix,scoreMaintenanceRisk,type RiskMatrix} from './maintenanceTaskRisk';
 import {MAINTENANCE_PROGRAM_V2} from '../src/shared/maintenanceProgramClassification';
 
-export const AEL_SCHEMA_VERSION='1.1.0';
+export const AEL_SCHEMA_VERSION='2.0.0';
 export const AEL_METADATA_KEY='assetEngineeringLibrary';
 export type Obj=Record<string,any>;
 

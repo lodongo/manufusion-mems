@@ -1,0 +1,5250 @@
+[
+ {
+  "code": "UT-WTS-TRT-001",
+  "groupCode": "UT",
+  "categoryCode": "UT-WTS",
+  "subcategoryCode": "UT-WTS-TRT",
+  "name": "Reverse Osmosis Plant",
+  "description": "Membrane plant producing low-mineral water.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-WATER-TREATMENT",
+   "PRF-T-WATER-TREATMENT"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-037",
+   "ATT-ENV-001",
+   "ATT-ENV-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ENV-003",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-ENV-013",
+   "ATT-FLD-037"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 68,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704180",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004180"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804180"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-001",
+    "ATT-ENV-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WATER_TREATMENT",
+   "label": "Water treatment plant",
+   "guidance": "Capacity (m³/day) and process (RO, softening, UV) from the plant nameplate or O&M manual.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Treatment capacity",
+    "Treatment process",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-WTS-TRT-001-ASM-001",
+    "UT-WTS-TRT-001-ASM-002",
+    "UT-WTS-TRT-001-ASM-003",
+    "UT-WTS-TRT-001-ASM-004",
+    "UT-WTS-TRT-001-ASM-005",
+    "UT-WTS-TRT-001-ASM-006",
+    "UT-WTS-TRT-001-ASM-007",
+    "UT-WTS-TRT-001-ASM-008"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "membrane"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "engineeringAssetCode": "AEL-AST-0144",
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "UT-WTS-TRT-001-ASM-001",
+    "name": "Membrane pressure vessels",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0610"
+   },
+   {
+    "code": "UT-WTS-TRT-001-ASM-002",
+    "name": "Membrane elements",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0611"
+   },
+   {
+    "code": "UT-WTS-TRT-001-ASM-003",
+    "name": "High-pressure pump",
+    "technicalFamilyCode": "ROT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0612"
+   },
+   {
+    "code": "UT-WTS-TRT-001-ASM-004",
+    "name": "Pretreatment filter",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0613"
+   },
+   {
+    "code": "UT-WTS-TRT-001-ASM-005",
+    "name": "Feed, permeate and concentrate manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0614"
+   },
+   {
+    "code": "UT-WTS-TRT-001-ASM-006",
+    "name": "Conductivity and flow instruments",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0615"
+   },
+   {
+    "code": "UT-WTS-TRT-001-ASM-007",
+    "name": "Chemical cleaning skid",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0616"
+   },
+   {
+    "code": "UT-WTS-TRT-001-ASM-008",
+    "name": "Pressure and flow control valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0617"
+   }
+  ]
+ },
+ {
+  "code": "UT-WTS-TRT-002",
+  "groupCode": "UT",
+  "categoryCode": "UT-WTS",
+  "subcategoryCode": "UT-WTS-TRT",
+  "name": "Water Softener",
+  "description": "Ion-exchange unit removing hardness.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-WATER-TREATMENT",
+   "PRF-T-WATER-TREATMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-001",
+   "ATT-ENV-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ENV-003",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-ENV-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704180",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004180"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804180"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-001",
+    "ATT-ENV-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WATER_TREATMENT",
+   "label": "Water treatment plant",
+   "guidance": "Capacity (m³/day) and process (RO, softening, UV) from the plant nameplate or O&M manual.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Treatment capacity",
+    "Treatment process",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-WTS-TRT-002-ASM-001",
+    "UT-WTS-TRT-002-ASM-002",
+    "UT-WTS-TRT-002-ASM-003",
+    "UT-WTS-TRT-002-ASM-004",
+    "UT-WTS-TRT-002-ASM-005",
+    "UT-WTS-TRT-002-ASM-006",
+    "UT-WTS-TRT-002-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "water"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "UT-WTS-TRT-002-ASM-001",
+    "name": "Feed and transfer pumps",
+    "technicalFamilyCode": "ROT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0064"
+   },
+   {
+    "code": "UT-WTS-TRT-002-ASM-002",
+    "name": "Pretreatment filter assemblies",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0065"
+   },
+   {
+    "code": "UT-WTS-TRT-002-ASM-003",
+    "name": "Chemical dosing and mixing",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0066"
+   },
+   {
+    "code": "UT-WTS-TRT-002-ASM-004",
+    "name": "Process tank and piping",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0067"
+   },
+   {
+    "code": "UT-WTS-TRT-002-ASM-005",
+    "name": "Water quality analyzers",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0068"
+   },
+   {
+    "code": "UT-WTS-TRT-002-ASM-006",
+    "name": "Pressure and flow control",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0069"
+   },
+   {
+    "code": "UT-WTS-TRT-002-ASM-007",
+    "name": "Sludge or waste drainage",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0070"
+   }
+  ]
+ },
+ {
+  "code": "UT-WTS-TRT-003",
+  "groupCode": "UT",
+  "categoryCode": "UT-WTS",
+  "subcategoryCode": "UT-WTS-TRT",
+  "name": "Multimedia / Sand Filter",
+  "description": "Pressure filter removing suspended solids.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-WATER-TREATMENT",
+   "PRF-SEPARATION",
+   "PRF-T-WATER-TREATMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-001",
+   "ATT-ENV-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ENV-003",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-ENV-013",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-037",
+   "ATT-FLD-014"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-FLD-038"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 75,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704180",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004180"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804180"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-001",
+    "ATT-ENV-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-FLD-038"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WATER_TREATMENT",
+   "label": "Water treatment plant",
+   "guidance": "Capacity (m³/day) and process (RO, softening, UV) from the plant nameplate or O&M manual.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Treatment capacity",
+    "Treatment process",
+    "Asset name",
+    "Lifecycle status",
+    "Separation principle"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-WTS-TRT-003-ASM-001",
+    "UT-WTS-TRT-003-ASM-002",
+    "UT-WTS-TRT-003-ASM-003",
+    "UT-WTS-TRT-003-ASM-004",
+    "UT-WTS-TRT-003-ASM-005",
+    "UT-WTS-TRT-003-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "filter"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "UT-WTS-TRT-003-ASM-001",
+    "name": "Filter housing and cover",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0081"
+   },
+   {
+    "code": "UT-WTS-TRT-003-ASM-002",
+    "name": "Filter elements and support plate",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0082"
+   },
+   {
+    "code": "UT-WTS-TRT-003-ASM-003",
+    "name": "Inlet and outlet manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0083"
+   },
+   {
+    "code": "UT-WTS-TRT-003-ASM-004",
+    "name": "Differential pressure instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0084"
+   },
+   {
+    "code": "UT-WTS-TRT-003-ASM-005",
+    "name": "Drain, vent and backwash valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0085"
+   },
+   {
+    "code": "UT-WTS-TRT-003-ASM-006",
+    "name": "Seals and closure assemblies",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0086"
+   }
+  ]
+ },
+ {
+  "code": "UT-WTS-TRT-004",
+  "groupCode": "UT",
+  "categoryCode": "UT-WTS",
+  "subcategoryCode": "UT-WTS-TRT",
+  "name": "Activated Carbon Filter",
+  "description": "Filter removing chlorine and organics.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-WATER-TREATMENT",
+   "PRF-SEPARATION",
+   "PRF-T-WATER-TREATMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-001",
+   "ATT-ENV-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ENV-003",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-ENV-013",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-037",
+   "ATT-FLD-014"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-FLD-038"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 75,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704180",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004180"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804180"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-001",
+    "ATT-ENV-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-FLD-038"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WATER_TREATMENT",
+   "label": "Water treatment plant",
+   "guidance": "Capacity (m³/day) and process (RO, softening, UV) from the plant nameplate or O&M manual.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Treatment capacity",
+    "Treatment process",
+    "Asset name",
+    "Lifecycle status",
+    "Separation principle"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-WTS-TRT-004-ASM-001",
+    "UT-WTS-TRT-004-ASM-002",
+    "UT-WTS-TRT-004-ASM-003",
+    "UT-WTS-TRT-004-ASM-004",
+    "UT-WTS-TRT-004-ASM-005",
+    "UT-WTS-TRT-004-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "filter"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "UT-WTS-TRT-004-ASM-001",
+    "name": "Filter housing and cover",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0081"
+   },
+   {
+    "code": "UT-WTS-TRT-004-ASM-002",
+    "name": "Filter elements and support plate",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0082"
+   },
+   {
+    "code": "UT-WTS-TRT-004-ASM-003",
+    "name": "Inlet and outlet manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0083"
+   },
+   {
+    "code": "UT-WTS-TRT-004-ASM-004",
+    "name": "Differential pressure instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0084"
+   },
+   {
+    "code": "UT-WTS-TRT-004-ASM-005",
+    "name": "Drain, vent and backwash valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0085"
+   },
+   {
+    "code": "UT-WTS-TRT-004-ASM-006",
+    "name": "Seals and closure assemblies",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0086"
+   }
+  ]
+ },
+ {
+  "code": "UT-WTS-TRT-005",
+  "groupCode": "UT",
+  "categoryCode": "UT-WTS",
+  "subcategoryCode": "UT-WTS-TRT",
+  "name": "Ultraviolet Disinfection Unit",
+  "description": "Ultraviolet reactor disinfecting water without chemicals.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-WATER-TREATMENT",
+   "PRF-T-WATER-TREATMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-001",
+   "ATT-ENV-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ENV-003",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-ENV-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704180",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004180"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804180"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-001",
+    "ATT-ENV-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WATER_TREATMENT",
+   "label": "Water treatment plant",
+   "guidance": "Capacity (m³/day) and process (RO, softening, UV) from the plant nameplate or O&M manual.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Treatment capacity",
+    "Treatment process",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-WTS-TRT-005-ASM-001",
+    "UT-WTS-TRT-005-ASM-002",
+    "UT-WTS-TRT-005-ASM-003",
+    "UT-WTS-TRT-005-ASM-004",
+    "UT-WTS-TRT-005-ASM-005",
+    "UT-WTS-TRT-005-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "uv"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "UT-WTS-TRT-005-ASM-001",
+    "name": "UV lamp or emitter module",
+    "technicalFamilyCode": "OPT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "uv",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0087"
+   },
+   {
+    "code": "UT-WTS-TRT-005-ASM-002",
+    "name": "Quartz sleeve and treatment chamber",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "uv",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0088"
+   },
+   {
+    "code": "UT-WTS-TRT-005-ASM-003",
+    "name": "UV intensity sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "uv",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0089"
+   },
+   {
+    "code": "UT-WTS-TRT-005-ASM-004",
+    "name": "Lamp ballast and power",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "uv",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0090"
+   },
+   {
+    "code": "UT-WTS-TRT-005-ASM-005",
+    "name": "Cleaning or wiper system",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "uv",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0091"
+   },
+   {
+    "code": "UT-WTS-TRT-005-ASM-006",
+    "name": "Flow and safety interlocks",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "uv",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0092"
+   }
+  ]
+ },
+ {
+  "code": "UT-WTS-TRT-006",
+  "groupCode": "UT",
+  "categoryCode": "UT-WTS",
+  "subcategoryCode": "UT-WTS-TRT",
+  "name": "Chlorination / Dosing System",
+  "description": "Pumps and controls dosing chlorine or other chemicals into water.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-WATER-TREATMENT",
+   "PRF-T-WATER-TREATMENT"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-002",
+   "ATT-ENV-001",
+   "ATT-ENV-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ENV-003",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-ENV-013",
+   "ATT-FLD-002"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 68,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704180",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004180"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804180"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-001",
+    "ATT-ENV-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WATER_TREATMENT",
+   "label": "Water treatment plant",
+   "guidance": "Capacity (m³/day) and process (RO, softening, UV) from the plant nameplate or O&M manual.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Treatment capacity",
+    "Treatment process",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-WTS-TRT-006-ASM-001",
+    "UT-WTS-TRT-006-ASM-002",
+    "UT-WTS-TRT-006-ASM-003",
+    "UT-WTS-TRT-006-ASM-004",
+    "UT-WTS-TRT-006-ASM-005",
+    "UT-WTS-TRT-006-ASM-006",
+    "UT-WTS-TRT-006-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "water"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "UT-WTS-TRT-006-ASM-001",
+    "name": "Feed and transfer pumps",
+    "technicalFamilyCode": "ROT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0064"
+   },
+   {
+    "code": "UT-WTS-TRT-006-ASM-002",
+    "name": "Pretreatment filter assemblies",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0065"
+   },
+   {
+    "code": "UT-WTS-TRT-006-ASM-003",
+    "name": "Chemical dosing and mixing",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0066"
+   },
+   {
+    "code": "UT-WTS-TRT-006-ASM-004",
+    "name": "Process tank and piping",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0067"
+   },
+   {
+    "code": "UT-WTS-TRT-006-ASM-005",
+    "name": "Water quality analyzers",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0068"
+   },
+   {
+    "code": "UT-WTS-TRT-006-ASM-006",
+    "name": "Pressure and flow control",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0069"
+   },
+   {
+    "code": "UT-WTS-TRT-006-ASM-007",
+    "name": "Sludge or waste drainage",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0070"
+   }
+  ]
+ },
+ {
+  "code": "UT-WTS-TRT-007",
+  "groupCode": "UT",
+  "categoryCode": "UT-WTS",
+  "subcategoryCode": "UT-WTS-TRT",
+  "name": "Iron & Manganese Removal Filter",
+  "description": "Filter oxidising and removing iron.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-WATER-TREATMENT",
+   "PRF-T-WATER-TREATMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-001",
+   "ATT-ENV-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ENV-003",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-ENV-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704180",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004180"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804180"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-001",
+    "ATT-ENV-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WATER_TREATMENT",
+   "label": "Water treatment plant",
+   "guidance": "Capacity (m³/day) and process (RO, softening, UV) from the plant nameplate or O&M manual.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Treatment capacity",
+    "Treatment process",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-WTS-TRT-007-ASM-001",
+    "UT-WTS-TRT-007-ASM-002",
+    "UT-WTS-TRT-007-ASM-003",
+    "UT-WTS-TRT-007-ASM-004",
+    "UT-WTS-TRT-007-ASM-005",
+    "UT-WTS-TRT-007-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "filter"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "UT-WTS-TRT-007-ASM-001",
+    "name": "Filter housing and cover",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0081"
+   },
+   {
+    "code": "UT-WTS-TRT-007-ASM-002",
+    "name": "Filter elements and support plate",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0082"
+   },
+   {
+    "code": "UT-WTS-TRT-007-ASM-003",
+    "name": "Inlet and outlet manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0083"
+   },
+   {
+    "code": "UT-WTS-TRT-007-ASM-004",
+    "name": "Differential pressure instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0084"
+   },
+   {
+    "code": "UT-WTS-TRT-007-ASM-005",
+    "name": "Drain, vent and backwash valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0085"
+   },
+   {
+    "code": "UT-WTS-TRT-007-ASM-006",
+    "name": "Seals and closure assemblies",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0086"
+   }
+  ]
+ },
+ {
+  "code": "UT-WTS-TRT-008",
+  "groupCode": "UT",
+  "categoryCode": "UT-WTS",
+  "subcategoryCode": "UT-WTS-TRT",
+  "name": "Demineralisation Plant",
+  "description": "Ion-exchange plant producing demineralised water.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-WATER-TREATMENT",
+   "PRF-T-WATER-TREATMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-001",
+   "ATT-ENV-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ENV-003",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-ENV-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704180",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004180"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804180"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-001",
+    "ATT-ENV-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WATER_TREATMENT",
+   "label": "Water treatment plant",
+   "guidance": "Capacity (m³/day) and process (RO, softening, UV) from the plant nameplate or O&M manual.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Treatment capacity",
+    "Treatment process",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-WTS-TRT-008-ASM-001",
+    "UT-WTS-TRT-008-ASM-002",
+    "UT-WTS-TRT-008-ASM-003",
+    "UT-WTS-TRT-008-ASM-004",
+    "UT-WTS-TRT-008-ASM-005",
+    "UT-WTS-TRT-008-ASM-006",
+    "UT-WTS-TRT-008-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "water"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "UT-WTS-TRT-008-ASM-001",
+    "name": "Feed and transfer pumps",
+    "technicalFamilyCode": "ROT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0064"
+   },
+   {
+    "code": "UT-WTS-TRT-008-ASM-002",
+    "name": "Pretreatment filter assemblies",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0065"
+   },
+   {
+    "code": "UT-WTS-TRT-008-ASM-003",
+    "name": "Chemical dosing and mixing",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0066"
+   },
+   {
+    "code": "UT-WTS-TRT-008-ASM-004",
+    "name": "Process tank and piping",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0067"
+   },
+   {
+    "code": "UT-WTS-TRT-008-ASM-005",
+    "name": "Water quality analyzers",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0068"
+   },
+   {
+    "code": "UT-WTS-TRT-008-ASM-006",
+    "name": "Pressure and flow control",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0069"
+   },
+   {
+    "code": "UT-WTS-TRT-008-ASM-007",
+    "name": "Sludge or waste drainage",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0070"
+   }
+  ]
+ },
+ {
+  "code": "UT-WTS-TRT-009",
+  "groupCode": "UT",
+  "categoryCode": "UT-WTS",
+  "subcategoryCode": "UT-WTS-TRT",
+  "name": "Drinking Water Dispenser / Fountain",
+  "description": "Point-of-use drinking water dispenser or fountain for staff.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-WATER-TREATMENT",
+   "PRF-T-WATER-TREATMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-001",
+   "ATT-ENV-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ENV-003",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-ENV-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704180",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004180"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804180"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-001",
+    "ATT-ENV-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WATER_TREATMENT",
+   "label": "Water treatment plant",
+   "guidance": "Capacity (m³/day) and process (RO, softening, UV) from the plant nameplate or O&M manual.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Treatment capacity",
+    "Treatment process",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-WTS-TRT-009-ASM-001",
+    "UT-WTS-TRT-009-ASM-002",
+    "UT-WTS-TRT-009-ASM-003",
+    "UT-WTS-TRT-009-ASM-004",
+    "UT-WTS-TRT-009-ASM-005",
+    "UT-WTS-TRT-009-ASM-006",
+    "UT-WTS-TRT-009-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "water"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "UT-WTS-TRT-009-ASM-001",
+    "name": "Feed and transfer pumps",
+    "technicalFamilyCode": "ROT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0064"
+   },
+   {
+    "code": "UT-WTS-TRT-009-ASM-002",
+    "name": "Pretreatment filter assemblies",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0065"
+   },
+   {
+    "code": "UT-WTS-TRT-009-ASM-003",
+    "name": "Chemical dosing and mixing",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0066"
+   },
+   {
+    "code": "UT-WTS-TRT-009-ASM-004",
+    "name": "Process tank and piping",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0067"
+   },
+   {
+    "code": "UT-WTS-TRT-009-ASM-005",
+    "name": "Water quality analyzers",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0068"
+   },
+   {
+    "code": "UT-WTS-TRT-009-ASM-006",
+    "name": "Pressure and flow control",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0069"
+   },
+   {
+    "code": "UT-WTS-TRT-009-ASM-007",
+    "name": "Sludge or waste drainage",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0070"
+   }
+  ]
+ },
+ {
+  "code": "UT-WTS-DST-001",
+  "groupCode": "UT",
+  "categoryCode": "UT-WTS",
+  "subcategoryCode": "UT-WTS-DST",
+  "name": "Water Storage Tank (Packaged)",
+  "description": "Sectional steel, GRP or polymer tank.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-TANK",
+   "PRF-T-UTILITY-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-WHS-008",
+   "ATT-WHS-009",
+   "ATT-WHS-010",
+   "ATT-WHS-011",
+   "ATT-WHS-012",
+   "ATT-WHS-013",
+   "ATT-WHS-014",
+   "ATT-WHS-015",
+   "ATT-WHS-016",
+   "ATT-WHS-017",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-WHS-008",
+   "ATT-WHS-009"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 72,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704180",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004180"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804180"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-WHS-008",
+    "ATT-WHS-009"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "UTILITY_EQUIPMENT",
+   "label": "Utility equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status",
+    "Storage capacity",
+    "Capacity unit"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-WTS-DST-001-ASM-001",
+    "UT-WTS-DST-001-ASM-002",
+    "UT-WTS-DST-001-ASM-003",
+    "UT-WTS-DST-001-ASM-004",
+    "UT-WTS-DST-001-ASM-005",
+    "UT-WTS-DST-001-ASM-006",
+    "UT-WTS-DST-001-ASM-007",
+    "UT-WTS-DST-001-ASM-008",
+    "UT-WTS-DST-001-ASM-009",
+    "UT-WTS-DST-001-ASM-010"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "tank"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "engineeringAssetCode": "AEL-AST-0063",
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 10
+  },
+  "assemblies": [
+   {
+    "code": "UT-WTS-DST-001-ASM-001",
+    "name": "Vessel shell and floor",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "tank",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0049"
+   },
+   {
+    "code": "UT-WTS-DST-001-ASM-002",
+    "name": "Roof or top head",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "tank",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0050"
+   },
+   {
+    "code": "UT-WTS-DST-001-ASM-003",
+    "name": "Inlet and outlet nozzles",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "tank",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0051"
+   },
+   {
+    "code": "UT-WTS-DST-001-ASM-004",
+    "name": "Access manway and seal",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "tank",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0052"
+   },
+   {
+    "code": "UT-WTS-DST-001-ASM-005",
+    "name": "Vent and relief device",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "tank",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0053"
+   },
+   {
+    "code": "UT-WTS-DST-001-ASM-006",
+    "name": "Level and temperature instruments",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "tank",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0054"
+   },
+   {
+    "code": "UT-WTS-DST-001-ASM-007",
+    "name": "Drain and sampling manifold",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "tank",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0055"
+   },
+   {
+    "code": "UT-WTS-DST-001-ASM-008",
+    "name": "Internal spray or cleaning device",
+    "technicalFamilyCode": "HYG",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "tank",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0056"
+   },
+   {
+    "code": "UT-WTS-DST-001-ASM-009",
+    "name": "Agitator and shaft seal",
+    "technicalFamilyCode": "ROT",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "tank",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0057"
+   },
+   {
+    "code": "UT-WTS-DST-001-ASM-010",
+    "name": "Supports and anchorage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "tank",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0058"
+   }
+  ]
+ },
+ {
+  "code": "UT-WTS-DST-002",
+  "groupCode": "UT",
+  "categoryCode": "UT-WTS",
+  "subcategoryCode": "UT-WTS-DST",
+  "name": "Booster Pump Set (Utility)",
+  "description": "Pump set maintaining water pressure.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-PUMP",
+   "PRF-T-UTILITY-EQUIPMENT"
+  ],
+  "specificAttributes": [],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-FLD-016",
+   "ATT-FLD-001",
+   "ATT-FLD-002",
+   "ATT-FLD-004",
+   "ATT-FLD-003",
+   "ATT-FLD-017",
+   "ATT-FLD-018",
+   "ATT-FLD-015",
+   "ATT-FLD-006",
+   "ATT-ELC-004",
+   "ATT-FLD-047"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-FLD-016",
+   "ATT-FLD-002",
+   "ATT-FLD-004"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 72,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704180",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004180"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804180"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-FLD-016",
+    "ATT-FLD-002",
+    "ATT-FLD-004"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "UTILITY_EQUIPMENT",
+   "label": "Utility equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Asset name",
+    "Lifecycle status",
+    "Pump principle",
+    "Rated flow",
+    "Rated head"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-WTS-DST-002-ASM-001",
+    "UT-WTS-DST-002-ASM-002",
+    "UT-WTS-DST-002-ASM-003",
+    "UT-WTS-DST-002-ASM-004",
+    "UT-WTS-DST-002-ASM-005",
+    "UT-WTS-DST-002-ASM-006",
+    "UT-WTS-DST-002-ASM-007",
+    "UT-WTS-DST-002-ASM-008",
+    "UT-WTS-DST-002-ASM-009",
+    "UT-WTS-DST-002-ASM-010",
+    "UT-WTS-DST-002-ASM-011"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "pump"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 11
+  },
+  "assemblies": [
+   {
+    "code": "UT-WTS-DST-002-ASM-001",
+    "name": "Pump casing and pressure boundary",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "pump",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0563"
+   },
+   {
+    "code": "UT-WTS-DST-002-ASM-002",
+    "name": "Impeller or pumping element",
+    "technicalFamilyCode": "ROT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "pump",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0564"
+   },
+   {
+    "code": "UT-WTS-DST-002-ASM-003",
+    "name": "Pump shaft",
+    "technicalFamilyCode": "ROT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "pump",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0565"
+   },
+   {
+    "code": "UT-WTS-DST-002-ASM-004",
+    "name": "Bearing housing",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "pump",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0566"
+   },
+   {
+    "code": "UT-WTS-DST-002-ASM-005",
+    "name": "Shaft sealing system",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "pump",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0567"
+   },
+   {
+    "code": "UT-WTS-DST-002-ASM-006",
+    "name": "Suction and discharge connections",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "pump",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0568"
+   },
+   {
+    "code": "UT-WTS-DST-002-ASM-007",
+    "name": "Coupling and guard",
+    "technicalFamilyCode": "ROT",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "pump",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0569"
+   },
+   {
+    "code": "UT-WTS-DST-002-ASM-008",
+    "name": "Baseplate and alignment",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "pump",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0570"
+   },
+   {
+    "code": "UT-WTS-DST-002-ASM-009",
+    "name": "Motor or prime mover",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "pump",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0571"
+   },
+   {
+    "code": "UT-WTS-DST-002-ASM-010",
+    "name": "Lubrication circuit",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "pump",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0118"
+   },
+   {
+    "code": "UT-WTS-DST-002-ASM-011",
+    "name": "Pressure and flow instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 11,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "pump",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0572"
+   }
+  ]
+ },
+ {
+  "code": "UT-WTS-DST-003",
+  "groupCode": "UT",
+  "categoryCode": "UT-WTS",
+  "subcategoryCode": "UT-WTS-DST",
+  "name": "Hot Water Calorifier / Heater",
+  "description": "Tank heating domestic or process water.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-UTILITY-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-THM-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-THM-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-THM-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704180",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004180"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804180"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-THM-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "UTILITY_EQUIPMENT",
+   "label": "Utility equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Heating capacity",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-WTS-DST-003-ASM-001",
+    "UT-WTS-DST-003-ASM-002",
+    "UT-WTS-DST-003-ASM-003",
+    "UT-WTS-DST-003-ASM-004",
+    "UT-WTS-DST-003-ASM-005",
+    "UT-WTS-DST-003-ASM-006",
+    "UT-WTS-DST-003-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "water"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "UT-WTS-DST-003-ASM-001",
+    "name": "Feed and transfer pumps",
+    "technicalFamilyCode": "ROT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0064"
+   },
+   {
+    "code": "UT-WTS-DST-003-ASM-002",
+    "name": "Pretreatment filter assemblies",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0065"
+   },
+   {
+    "code": "UT-WTS-DST-003-ASM-003",
+    "name": "Chemical dosing and mixing",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0066"
+   },
+   {
+    "code": "UT-WTS-DST-003-ASM-004",
+    "name": "Process tank and piping",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0067"
+   },
+   {
+    "code": "UT-WTS-DST-003-ASM-005",
+    "name": "Water quality analyzers",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0068"
+   },
+   {
+    "code": "UT-WTS-DST-003-ASM-006",
+    "name": "Pressure and flow control",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0069"
+   },
+   {
+    "code": "UT-WTS-DST-003-ASM-007",
+    "name": "Sludge or waste drainage",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0070"
+   }
+  ]
+ },
+ {
+  "code": "UT-WTS-DST-004",
+  "groupCode": "UT",
+  "categoryCode": "UT-WTS",
+  "subcategoryCode": "UT-WTS-DST",
+  "name": "Heat Pump Water Heater",
+  "description": "Heat pump extracting heat from air or water to heat water efficiently.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-UTILITY-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-THM-002",
+   "ATT-THM-005"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-THM-002",
+   "ATT-THM-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-THM-002",
+   "ATT-THM-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 63,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704180",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004180"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804180"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-THM-002",
+    "ATT-THM-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "UTILITY_EQUIPMENT",
+   "label": "Utility equipment",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Heating capacity",
+    "COP / EER",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-WTS-DST-004-ASM-001",
+    "UT-WTS-DST-004-ASM-002",
+    "UT-WTS-DST-004-ASM-003",
+    "UT-WTS-DST-004-ASM-004",
+    "UT-WTS-DST-004-ASM-005",
+    "UT-WTS-DST-004-ASM-006",
+    "UT-WTS-DST-004-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "water"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "UT-WTS-DST-004-ASM-001",
+    "name": "Feed and transfer pumps",
+    "technicalFamilyCode": "ROT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0064"
+   },
+   {
+    "code": "UT-WTS-DST-004-ASM-002",
+    "name": "Pretreatment filter assemblies",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0065"
+   },
+   {
+    "code": "UT-WTS-DST-004-ASM-003",
+    "name": "Chemical dosing and mixing",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0066"
+   },
+   {
+    "code": "UT-WTS-DST-004-ASM-004",
+    "name": "Process tank and piping",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0067"
+   },
+   {
+    "code": "UT-WTS-DST-004-ASM-005",
+    "name": "Water quality analyzers",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0068"
+   },
+   {
+    "code": "UT-WTS-DST-004-ASM-006",
+    "name": "Pressure and flow control",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0069"
+   },
+   {
+    "code": "UT-WTS-DST-004-ASM-007",
+    "name": "Sludge or waste drainage",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0070"
+   }
+  ]
+ },
+ {
+  "code": "UT-WTS-TRT-010",
+  "groupCode": "UT",
+  "categoryCode": "UT-WTS",
+  "subcategoryCode": "UT-WTS-TRT",
+  "name": "Ultraviolet Advanced Oxidation Reactor",
+  "description": "Ultraviolet Advanced Oxidation Reactor: distinct generic technical configuration within UT-WTS-TRT; verify equipment function and classification at adoption.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-WATER-TREATMENT",
+   "PRF-T-WATER-TREATMENT"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-037",
+   "ATT-ENV-001",
+   "ATT-ENV-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ENV-003",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-ENV-013",
+   "ATT-FLD-037"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 68,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704180",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004180"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804180"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-001",
+    "ATT-ENV-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WATER_TREATMENT",
+   "label": "Water treatment plant",
+   "guidance": "Capacity (m³/day) and process (RO, softening, UV) from the plant nameplate or O&M manual.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Treatment capacity",
+    "Treatment process",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "candidateExtension": {
+   "basisClassCode": "UT-WTS-TRT-001",
+   "attributeProfileReviewRequired": true,
+   "financeReviewRequired": true,
+   "status": "DRAFT_CANDIDATE"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-WTS-TRT-010-ASM-001",
+    "UT-WTS-TRT-010-ASM-002",
+    "UT-WTS-TRT-010-ASM-003",
+    "UT-WTS-TRT-010-ASM-004",
+    "UT-WTS-TRT-010-ASM-005",
+    "UT-WTS-TRT-010-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "uv"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "UT-WTS-TRT-010-ASM-001",
+    "name": "UV lamp or emitter module",
+    "technicalFamilyCode": "OPT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "uv",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0087"
+   },
+   {
+    "code": "UT-WTS-TRT-010-ASM-002",
+    "name": "Quartz sleeve and treatment chamber",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "uv",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0088"
+   },
+   {
+    "code": "UT-WTS-TRT-010-ASM-003",
+    "name": "UV intensity sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "uv",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0089"
+   },
+   {
+    "code": "UT-WTS-TRT-010-ASM-004",
+    "name": "Lamp ballast and power",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "uv",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0090"
+   },
+   {
+    "code": "UT-WTS-TRT-010-ASM-005",
+    "name": "Cleaning or wiper system",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "uv",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0091"
+   },
+   {
+    "code": "UT-WTS-TRT-010-ASM-006",
+    "name": "Flow and safety interlocks",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "uv",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0092"
+   }
+  ]
+ },
+ {
+  "code": "UT-WTS-TRT-011",
+  "groupCode": "UT",
+  "categoryCode": "UT-WTS",
+  "subcategoryCode": "UT-WTS-TRT",
+  "name": "Electrodeionization Water Polishing Skid",
+  "description": "Electrodeionization Water Polishing Skid: distinct generic technical configuration within UT-WTS-TRT; verify equipment function and classification at adoption.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-WATER-TREATMENT",
+   "PRF-T-WATER-TREATMENT"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-037",
+   "ATT-ENV-001",
+   "ATT-ENV-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ENV-003",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-ENV-013",
+   "ATT-FLD-037"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 68,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704180",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004180"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804180"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-001",
+    "ATT-ENV-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WATER_TREATMENT",
+   "label": "Water treatment plant",
+   "guidance": "Capacity (m³/day) and process (RO, softening, UV) from the plant nameplate or O&M manual.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Treatment capacity",
+    "Treatment process",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "candidateExtension": {
+   "basisClassCode": "UT-WTS-TRT-001",
+   "attributeProfileReviewRequired": true,
+   "financeReviewRequired": true,
+   "status": "DRAFT_CANDIDATE"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-WTS-TRT-011-ASM-001",
+    "UT-WTS-TRT-011-ASM-002",
+    "UT-WTS-TRT-011-ASM-003",
+    "UT-WTS-TRT-011-ASM-004",
+    "UT-WTS-TRT-011-ASM-005",
+    "UT-WTS-TRT-011-ASM-006",
+    "UT-WTS-TRT-011-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "water"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "UT-WTS-TRT-011-ASM-001",
+    "name": "Feed and transfer pumps",
+    "technicalFamilyCode": "ROT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0064"
+   },
+   {
+    "code": "UT-WTS-TRT-011-ASM-002",
+    "name": "Pretreatment filter assemblies",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0065"
+   },
+   {
+    "code": "UT-WTS-TRT-011-ASM-003",
+    "name": "Chemical dosing and mixing",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0066"
+   },
+   {
+    "code": "UT-WTS-TRT-011-ASM-004",
+    "name": "Process tank and piping",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0067"
+   },
+   {
+    "code": "UT-WTS-TRT-011-ASM-005",
+    "name": "Water quality analyzers",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0068"
+   },
+   {
+    "code": "UT-WTS-TRT-011-ASM-006",
+    "name": "Pressure and flow control",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0069"
+   },
+   {
+    "code": "UT-WTS-TRT-011-ASM-007",
+    "name": "Sludge or waste drainage",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0070"
+   }
+  ]
+ },
+ {
+  "code": "UT-WTS-TRT-012",
+  "groupCode": "UT",
+  "categoryCode": "UT-WTS",
+  "subcategoryCode": "UT-WTS-TRT",
+  "name": "Ultrafiltration Water Treatment Skid",
+  "description": "Ultrafiltration Water Treatment Skid: distinct generic technical configuration within UT-WTS-TRT; verify equipment function and classification at adoption.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-WATER-TREATMENT",
+   "PRF-T-WATER-TREATMENT"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-037",
+   "ATT-ENV-001",
+   "ATT-ENV-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ENV-003",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-ENV-013",
+   "ATT-FLD-037"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 68,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704180",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004180"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804180"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-001",
+    "ATT-ENV-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WATER_TREATMENT",
+   "label": "Water treatment plant",
+   "guidance": "Capacity (m³/day) and process (RO, softening, UV) from the plant nameplate or O&M manual.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Treatment capacity",
+    "Treatment process",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "candidateExtension": {
+   "basisClassCode": "UT-WTS-TRT-001",
+   "attributeProfileReviewRequired": true,
+   "financeReviewRequired": true,
+   "status": "DRAFT_CANDIDATE"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-WTS-TRT-012-ASM-001",
+    "UT-WTS-TRT-012-ASM-002",
+    "UT-WTS-TRT-012-ASM-003",
+    "UT-WTS-TRT-012-ASM-004",
+    "UT-WTS-TRT-012-ASM-005",
+    "UT-WTS-TRT-012-ASM-006",
+    "UT-WTS-TRT-012-ASM-007",
+    "UT-WTS-TRT-012-ASM-008"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "membrane"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "UT-WTS-TRT-012-ASM-001",
+    "name": "Membrane pressure vessels",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0610"
+   },
+   {
+    "code": "UT-WTS-TRT-012-ASM-002",
+    "name": "Membrane elements",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0611"
+   },
+   {
+    "code": "UT-WTS-TRT-012-ASM-003",
+    "name": "High-pressure pump",
+    "technicalFamilyCode": "ROT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0612"
+   },
+   {
+    "code": "UT-WTS-TRT-012-ASM-004",
+    "name": "Pretreatment filter",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0613"
+   },
+   {
+    "code": "UT-WTS-TRT-012-ASM-005",
+    "name": "Feed, permeate and concentrate manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0614"
+   },
+   {
+    "code": "UT-WTS-TRT-012-ASM-006",
+    "name": "Conductivity and flow instruments",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0615"
+   },
+   {
+    "code": "UT-WTS-TRT-012-ASM-007",
+    "name": "Chemical cleaning skid",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0616"
+   },
+   {
+    "code": "UT-WTS-TRT-012-ASM-008",
+    "name": "Pressure and flow control valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0617"
+   }
+  ]
+ },
+ {
+  "code": "UT-WTS-TRT-013",
+  "groupCode": "UT",
+  "categoryCode": "UT-WTS",
+  "subcategoryCode": "UT-WTS-TRT",
+  "name": "Chemical-Free Electrochlorination Skid",
+  "description": "Chemical-Free Electrochlorination Skid: distinct generic technical configuration within UT-WTS-TRT; verify equipment function and classification at adoption.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-ELEC-SUPPLY",
+   "PRF-WATER-TREATMENT",
+   "PRF-T-WATER-TREATMENT"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-037",
+   "ATT-ENV-001",
+   "ATT-ENV-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ENV-003",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-ENV-013",
+   "ATT-FLD-037"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-001",
+   "ATT-ENV-002",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 68,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704180",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004180"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804180"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-001",
+    "ATT-ENV-002",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "WATER_TREATMENT",
+   "label": "Water treatment plant",
+   "guidance": "Capacity (m³/day) and process (RO, softening, UV) from the plant nameplate or O&M manual.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Treatment capacity",
+    "Treatment process",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "candidateExtension": {
+   "basisClassCode": "UT-WTS-TRT-001",
+   "attributeProfileReviewRequired": true,
+   "financeReviewRequired": true,
+   "status": "DRAFT_CANDIDATE"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "UT-WTS-TRT-013-ASM-001",
+    "UT-WTS-TRT-013-ASM-002",
+    "UT-WTS-TRT-013-ASM-003",
+    "UT-WTS-TRT-013-ASM-004",
+    "UT-WTS-TRT-013-ASM-005",
+    "UT-WTS-TRT-013-ASM-006",
+    "UT-WTS-TRT-013-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "water"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "UT-WTS-TRT-013-ASM-001",
+    "name": "Feed and transfer pumps",
+    "technicalFamilyCode": "ROT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0064"
+   },
+   {
+    "code": "UT-WTS-TRT-013-ASM-002",
+    "name": "Pretreatment filter assemblies",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0065"
+   },
+   {
+    "code": "UT-WTS-TRT-013-ASM-003",
+    "name": "Chemical dosing and mixing",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0066"
+   },
+   {
+    "code": "UT-WTS-TRT-013-ASM-004",
+    "name": "Process tank and piping",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0067"
+   },
+   {
+    "code": "UT-WTS-TRT-013-ASM-005",
+    "name": "Water quality analyzers",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0068"
+   },
+   {
+    "code": "UT-WTS-TRT-013-ASM-006",
+    "name": "Pressure and flow control",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0069"
+   },
+   {
+    "code": "UT-WTS-TRT-013-ASM-007",
+    "name": "Sludge or waste drainage",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "water",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0070"
+   }
+  ]
+ }
+]

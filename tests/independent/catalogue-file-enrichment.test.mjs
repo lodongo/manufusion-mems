@@ -5,7 +5,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { enrichCatalogue, TYPES } from '../../tools/catalogue/enrich.ts';
 import { checkCatalogueFile } from '../../backend/procurement.ts';
-import { checkAssetDictionaryFile } from '../../backend/assets.ts';
 import { catalogueGuidance } from '../../backend/catalogueGuidance.ts';
 
 const DATE = '2026-10-28';
@@ -120,7 +119,7 @@ test('assets: equipment needs maker, model and serial; land does not', () => {
     assert.ok(pump.setupGuidance.providers.usual.length > 0);
     assert.ok(!land.requiredAttributes.includes('ATT-IDN-005'), 'land has no serial number');
     assert.ok(land.requiredAttributes.includes('ATT-LND-001'));
-    assert.deepEqual(checkAssetDictionaryFile(file).errors, []);
+    for (const c of file.assetClasses) for (const a of c.requiredAttributes) assert.ok(c.attributes.includes(a), c.code + ' requires only its own attributes');
 });
 
 test('guidance from the file is sanitised before it reaches the screen', () => {

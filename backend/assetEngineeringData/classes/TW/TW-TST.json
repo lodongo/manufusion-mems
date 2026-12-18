@@ -1,0 +1,7040 @@
+[
+ {
+  "code": "TW-TST-ELT-001",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-ELT",
+  "name": "Insulation Resistance Tester",
+  "description": "Instrument applying high DC voltage to measure insulation resistance of cables and windings.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705040",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-ELT-001-ASM-001",
+    "TW-TST-ELT-001-ASM-002",
+    "TW-TST-ELT-001-ASM-003",
+    "TW-TST-ELT-001-ASM-004",
+    "TW-TST-ELT-001-ASM-005",
+    "TW-TST-ELT-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-ELT-001-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-ELT-001-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-ELT-001-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-ELT-001-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-ELT-001-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-ELT-001-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-ELT-002",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-ELT",
+  "name": "Earth Resistance Tester",
+  "description": "Instrument measuring the resistance of earth electrodes and grids.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705040",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-ELT-002-ASM-001",
+    "TW-TST-ELT-002-ASM-002",
+    "TW-TST-ELT-002-ASM-003",
+    "TW-TST-ELT-002-ASM-004",
+    "TW-TST-ELT-002-ASM-005",
+    "TW-TST-ELT-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-ELT-002-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-ELT-002-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-ELT-002-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-ELT-002-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-ELT-002-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-ELT-002-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-ELT-003",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-ELT",
+  "name": "Power Quality Analyser (Portable)",
+  "description": "Analyser measuring harmonics and energy.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705040",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-ELT-003-ASM-001",
+    "TW-TST-ELT-003-ASM-002",
+    "TW-TST-ELT-003-ASM-003",
+    "TW-TST-ELT-003-ASM-004",
+    "TW-TST-ELT-003-ASM-005",
+    "TW-TST-ELT-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-ELT-003-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-ELT-003-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-ELT-003-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-ELT-003-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-ELT-003-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-ELT-003-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-ELT-004",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-ELT",
+  "name": "Clamp Meter / Multimeter Set",
+  "description": "Hand-held meters recorded as a set.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-POOLED",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016",
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-IDN-027"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 53,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705040",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-IDN-027"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status",
+    "Quantity"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-ELT-004-ASM-001",
+    "TW-TST-ELT-004-ASM-002",
+    "TW-TST-ELT-004-ASM-003"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "clamp"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-ELT-004-ASM-001",
+    "name": "Jaws or contact faces",
+    "technicalFamilyCode": "TOOL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "clamp",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0761"
+   },
+   {
+    "code": "TW-TST-ELT-004-ASM-002",
+    "name": "Lead screw or clamping actuator",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "clamp",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0762"
+   },
+   {
+    "code": "TW-TST-ELT-004-ASM-003",
+    "name": "Frame and mounting",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "clamp",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0763"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-ELT-005",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-ELT",
+  "name": "Oscilloscope",
+  "description": "Instrument displaying and analysing electrical waveforms.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705040",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-ELT-005-ASM-001",
+    "TW-TST-ELT-005-ASM-002",
+    "TW-TST-ELT-005-ASM-003",
+    "TW-TST-ELT-005-ASM-004",
+    "TW-TST-ELT-005-ASM-005",
+    "TW-TST-ELT-005-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-ELT-005-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-ELT-005-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-ELT-005-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-ELT-005-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-ELT-005-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-ELT-005-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-ELT-006",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-ELT",
+  "name": "Protection Relay Test Set",
+  "description": "Secondary injection set testing protection relays.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705040",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-ELT-006-ASM-001",
+    "TW-TST-ELT-006-ASM-002",
+    "TW-TST-ELT-006-ASM-003",
+    "TW-TST-ELT-006-ASM-004",
+    "TW-TST-ELT-006-ASM-005",
+    "TW-TST-ELT-006-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-ELT-006-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-ELT-006-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-ELT-006-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-ELT-006-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-ELT-006-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-ELT-006-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-ELT-007",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-ELT",
+  "name": "Cable Fault Locator",
+  "description": "Instrument locating faults along buried cables.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705040",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-ELT-007-ASM-001",
+    "TW-TST-ELT-007-ASM-002",
+    "TW-TST-ELT-007-ASM-003",
+    "TW-TST-ELT-007-ASM-004",
+    "TW-TST-ELT-007-ASM-005",
+    "TW-TST-ELT-007-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-ELT-007-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-ELT-007-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-ELT-007-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-ELT-007-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-ELT-007-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-ELT-007-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-ELT-008",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-ELT",
+  "name": "PAT / Appliance Tester",
+  "description": "Tester checking portable electrical appliances for safety.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705040",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-ELT-008-ASM-001",
+    "TW-TST-ELT-008-ASM-002",
+    "TW-TST-ELT-008-ASM-003",
+    "TW-TST-ELT-008-ASM-004",
+    "TW-TST-ELT-008-ASM-005",
+    "TW-TST-ELT-008-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-ELT-008-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-ELT-008-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-ELT-008-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-ELT-008-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-ELT-008-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-ELT-008-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-MEC-001",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-MEC",
+  "name": "Vibration Analyser",
+  "description": "Hand-held analyser measuring and diagnosing machine vibration.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705040",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-MEC-001-ASM-001",
+    "TW-TST-MEC-001-ASM-002",
+    "TW-TST-MEC-001-ASM-003",
+    "TW-TST-MEC-001-ASM-004",
+    "TW-TST-MEC-001-ASM-005",
+    "TW-TST-MEC-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-MEC-001-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-MEC-001-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-MEC-001-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-MEC-001-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-MEC-001-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-MEC-001-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-MEC-002",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-MEC",
+  "name": "Thermal Imaging Camera",
+  "description": "Infrared camera showing surface temperatures to find electrical and mechanical faults.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705040",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-MEC-002-ASM-001",
+    "TW-TST-MEC-002-ASM-002",
+    "TW-TST-MEC-002-ASM-003",
+    "TW-TST-MEC-002-ASM-004",
+    "TW-TST-MEC-002-ASM-005",
+    "TW-TST-MEC-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-MEC-002-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-MEC-002-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-MEC-002-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-MEC-002-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-MEC-002-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-MEC-002-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-MEC-003",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-MEC",
+  "name": "Ultrasonic Leak / Bearing Detector",
+  "description": "Instrument detecting leaks and bearing faults.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705040",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-MEC-003-ASM-001",
+    "TW-TST-MEC-003-ASM-002",
+    "TW-TST-MEC-003-ASM-003",
+    "TW-TST-MEC-003-ASM-004",
+    "TW-TST-MEC-003-ASM-005",
+    "TW-TST-MEC-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-MEC-003-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-MEC-003-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-MEC-003-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-MEC-003-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-MEC-003-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-MEC-003-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-MEC-004",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-MEC",
+  "name": "Laser Shaft Alignment System",
+  "description": "Laser system aligning motor and pump shafts accurately.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705040",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-MEC-004-ASM-001",
+    "TW-TST-MEC-004-ASM-002",
+    "TW-TST-MEC-004-ASM-003",
+    "TW-TST-MEC-004-ASM-004",
+    "TW-TST-MEC-004-ASM-005",
+    "TW-TST-MEC-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-MEC-004-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-MEC-004-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-MEC-004-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-MEC-004-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-MEC-004-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-MEC-004-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-MEC-005",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-MEC",
+  "name": "Ultrasonic Thickness Gauge",
+  "description": "Instrument measuring wall thickness.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705040",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-MEC-005-ASM-001",
+    "TW-TST-MEC-005-ASM-002",
+    "TW-TST-MEC-005-ASM-003",
+    "TW-TST-MEC-005-ASM-004",
+    "TW-TST-MEC-005-ASM-005",
+    "TW-TST-MEC-005-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-MEC-005-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-MEC-005-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-MEC-005-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-MEC-005-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-MEC-005-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-MEC-005-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-MEC-006",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-MEC",
+  "name": "Borescope / Videoscope",
+  "description": "Flexible camera inspecting inside engines, pipes and vessels.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705040",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-MEC-006-ASM-001",
+    "TW-TST-MEC-006-ASM-002",
+    "TW-TST-MEC-006-ASM-003",
+    "TW-TST-MEC-006-ASM-004",
+    "TW-TST-MEC-006-ASM-005",
+    "TW-TST-MEC-006-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-MEC-006-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-MEC-006-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-MEC-006-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-MEC-006-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-MEC-006-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-MEC-006-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-MEC-007",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-MEC",
+  "name": "Balancing Instrument",
+  "description": "Instrument balancing rotors in place.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705040",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-MEC-007-ASM-001",
+    "TW-TST-MEC-007-ASM-002",
+    "TW-TST-MEC-007-ASM-003",
+    "TW-TST-MEC-007-ASM-004",
+    "TW-TST-MEC-007-ASM-005",
+    "TW-TST-MEC-007-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-MEC-007-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-MEC-007-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-MEC-007-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-MEC-007-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-MEC-007-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-MEC-007-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-MEC-008",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-MEC",
+  "name": "Tachometer / Stroboscope",
+  "description": "Instrument measuring rotational speed by contact, optical or strobe methods.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705040",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-MEC-008-ASM-001",
+    "TW-TST-MEC-008-ASM-002",
+    "TW-TST-MEC-008-ASM-003",
+    "TW-TST-MEC-008-ASM-004",
+    "TW-TST-MEC-008-ASM-005",
+    "TW-TST-MEC-008-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-MEC-008-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-MEC-008-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-MEC-008-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-MEC-008-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-MEC-008-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-MEC-008-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-CAL-001",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-CAL",
+  "name": "Pressure Calibrator / Dead-weight Tester",
+  "description": "Reference for pressure instruments.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705090",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005090"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805090"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-CAL-001-ASM-001",
+    "TW-TST-CAL-001-ASM-002",
+    "TW-TST-CAL-001-ASM-003",
+    "TW-TST-CAL-001-ASM-004",
+    "TW-TST-CAL-001-ASM-005",
+    "TW-TST-CAL-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-CAL-001-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-CAL-001-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-CAL-001-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-CAL-001-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-CAL-001-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-CAL-001-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-CAL-002",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-CAL",
+  "name": "Temperature Calibrator / Dry Block",
+  "description": "Dry-block or bath calibrator providing reference temperatures for sensors.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705090",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005090"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805090"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-CAL-002-ASM-001",
+    "TW-TST-CAL-002-ASM-002",
+    "TW-TST-CAL-002-ASM-003",
+    "TW-TST-CAL-002-ASM-004",
+    "TW-TST-CAL-002-ASM-005",
+    "TW-TST-CAL-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-CAL-002-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-CAL-002-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-CAL-002-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-CAL-002-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-CAL-002-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-CAL-002-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-CAL-003",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-CAL",
+  "name": "Process / Loop Calibrator",
+  "description": "Instrument simulating and measuring 4-20 mA and other signals to check loops.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705090",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005090"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805090"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-CAL-003-ASM-001",
+    "TW-TST-CAL-003-ASM-002",
+    "TW-TST-CAL-003-ASM-003",
+    "TW-TST-CAL-003-ASM-004",
+    "TW-TST-CAL-003-ASM-005",
+    "TW-TST-CAL-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-CAL-003-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-CAL-003-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-CAL-003-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-CAL-003-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-CAL-003-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-CAL-003-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-CAL-004",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-CAL",
+  "name": "Reference Weight Set",
+  "description": "Certified weights for scale calibration.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705090",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005090"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805090"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-CAL-004-ASM-001",
+    "TW-TST-CAL-004-ASM-002",
+    "TW-TST-CAL-004-ASM-003",
+    "TW-TST-CAL-004-ASM-004",
+    "TW-TST-CAL-004-ASM-005",
+    "TW-TST-CAL-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-CAL-004-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-CAL-004-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-CAL-004-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-CAL-004-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-CAL-004-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-CAL-004-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-CAL-005",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-CAL",
+  "name": "Gauge Block / Micrometer Set",
+  "description": "Certified gauge blocks, micrometers and calipers used as dimensional references.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-POOLED",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016",
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-IDN-027"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 53,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705090",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005090"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805090"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-IDN-027"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status",
+    "Quantity"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-CAL-005-ASM-001",
+    "TW-TST-CAL-005-ASM-002",
+    "TW-TST-CAL-005-ASM-003",
+    "TW-TST-CAL-005-ASM-004",
+    "TW-TST-CAL-005-ASM-005",
+    "TW-TST-CAL-005-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-CAL-005-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-CAL-005-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-CAL-005-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-CAL-005-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-CAL-005-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-CAL-005-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-SVY-001",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-SVY",
+  "name": "Total Station / Survey GPS",
+  "description": "Total station or GNSS receiver used for setting out and surveying land and structures.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705100",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005100"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805100"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-SVY-001-ASM-001",
+    "TW-TST-SVY-001-ASM-002",
+    "TW-TST-SVY-001-ASM-003",
+    "TW-TST-SVY-001-ASM-004",
+    "TW-TST-SVY-001-ASM-005",
+    "TW-TST-SVY-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-SVY-001-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-SVY-001-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-SVY-001-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-SVY-001-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-SVY-001-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-SVY-001-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-SVY-002",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-SVY",
+  "name": "Laser Level / Distance Meter",
+  "description": "Instruments for levelling and distance.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705100",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005100"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805100"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-SVY-002-ASM-001",
+    "TW-TST-SVY-002-ASM-002",
+    "TW-TST-SVY-002-ASM-003",
+    "TW-TST-SVY-002-ASM-004",
+    "TW-TST-SVY-002-ASM-005",
+    "TW-TST-SVY-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-SVY-002-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-SVY-002-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-SVY-002-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-SVY-002-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-SVY-002-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-SVY-002-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-SVY-003",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-SVY",
+  "name": "Gas Detector (Portable)",
+  "description": "Personal or area monitor detecting flammable and toxic gases and low oxygen.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-SAFETY-PORTABLE",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-SAF-018",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-SAF-018",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-SAF-021"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-SAF-018",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 43,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705100",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005100"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805100"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-SAF-018",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Gases detected",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-SVY-003-ASM-001",
+    "TW-TST-SVY-003-ASM-002",
+    "TW-TST-SVY-003-ASM-003",
+    "TW-TST-SVY-003-ASM-004",
+    "TW-TST-SVY-003-ASM-005",
+    "TW-TST-SVY-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-SVY-003-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-SVY-003-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-SVY-003-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-SVY-003-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-SVY-003-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-SVY-003-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-SVY-004",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-SVY",
+  "name": "Sound Level Meter / Dosimeter",
+  "description": "Instrument measuring noise exposure.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705100",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005100"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805100"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-SVY-004-ASM-001",
+    "TW-TST-SVY-004-ASM-002",
+    "TW-TST-SVY-004-ASM-003",
+    "TW-TST-SVY-004-ASM-004",
+    "TW-TST-SVY-004-ASM-005",
+    "TW-TST-SVY-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-SVY-004-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-SVY-004-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-SVY-004-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-SVY-004-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-SVY-004-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-SVY-004-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ },
+ {
+  "code": "TW-TST-SVY-005",
+  "groupCode": "TW",
+  "categoryCode": "TW-TST",
+  "subcategoryCode": "TW-TST-SVY",
+  "name": "Air Quality / Dust Monitor",
+  "description": "Instrument measuring airborne dust and particulates.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-CALIBRATION",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-T-TEST-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-018",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-019",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705100",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005100"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805100"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MNT-016",
+    "ATT-MNT-017",
+    "ATT-MNT-019",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "TEST_EQUIPMENT",
+   "label": "Test / measuring equipment",
+   "guidance": "Calibration certificate gives the number and due date; out-of-date instruments may not be used for acceptance tests.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Calibration required",
+    "Calibration interval",
+    "Calibration certificate number",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TW-TST-SVY-005-ASM-001",
+    "TW-TST-SVY-005-ASM-002",
+    "TW-TST-SVY-005-ASM-003",
+    "TW-TST-SVY-005-ASM-004",
+    "TW-TST-SVY-005-ASM-005",
+    "TW-TST-SVY-005-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "test"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "TW-TST-SVY-005-ASM-001",
+    "name": "Measurement sensor or test input",
+    "technicalFamilyCode": "METER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0764"
+   },
+   {
+    "code": "TW-TST-SVY-005-ASM-002",
+    "name": "Display and processor",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0765"
+   },
+   {
+    "code": "TW-TST-SVY-005-ASM-003",
+    "name": "Test leads and probes",
+    "technicalFamilyCode": "TOOL_E",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0766"
+   },
+   {
+    "code": "TW-TST-SVY-005-ASM-004",
+    "name": "Reference or calibration interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0767"
+   },
+   {
+    "code": "TW-TST-SVY-005-ASM-005",
+    "name": "Battery or power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0768"
+   },
+   {
+    "code": "TW-TST-SVY-005-ASM-006",
+    "name": "Housing and storage",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "test",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0769"
+   }
+  ]
+ }
+]

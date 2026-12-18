@@ -1,0 +1,3822 @@
+[
+ {
+  "code": "CI-HYD-DAM-001",
+  "groupCode": "CI",
+  "categoryCode": "CI-HYD",
+  "subcategoryCode": "CI-HYD-DAM",
+  "name": "Dam / Weir",
+  "description": "Embankment, gravity or weir structure impounding water for supply, irrigation or hydro power.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-009",
+   "ATT-CIV-023",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006",
+   "ATT-CIV-009",
+   "ATT-CIV-023"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 80,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10713010",
+    "10901030"
+   ],
+   "depreciationGLCandidates": [
+    "61013010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10813010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-HYD-DAM-001-ASM-001",
+    "CI-HYD-DAM-001-ASM-002",
+    "CI-HYD-DAM-001-ASM-003",
+    "CI-HYD-DAM-001-ASM-004",
+    "CI-HYD-DAM-001-ASM-005",
+    "CI-HYD-DAM-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-HYD-DAM-001-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-HYD-DAM-001-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-HYD-DAM-001-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-HYD-DAM-001-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-HYD-DAM-001-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-HYD-DAM-001-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-HYD-DAM-002",
+  "groupCode": "CI",
+  "categoryCode": "CI-HYD",
+  "subcategoryCode": "CI-HYD-DAM",
+  "name": "Earth Reservoir / Pan",
+  "description": "Excavated or embanked water storage pan or pond.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-009",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006",
+   "ATT-CIV-009"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 80,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 59,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10713010",
+    "10901030"
+   ],
+   "depreciationGLCandidates": [
+    "61013010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10813010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-HYD-DAM-002-ASM-001",
+    "CI-HYD-DAM-002-ASM-002",
+    "CI-HYD-DAM-002-ASM-003",
+    "CI-HYD-DAM-002-ASM-004",
+    "CI-HYD-DAM-002-ASM-005",
+    "CI-HYD-DAM-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-HYD-DAM-002-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-HYD-DAM-002-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-HYD-DAM-002-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-HYD-DAM-002-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-HYD-DAM-002-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-HYD-DAM-002-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-HYD-DAM-003",
+  "groupCode": "CI",
+  "categoryCode": "CI-HYD",
+  "subcategoryCode": "CI-HYD-DAM",
+  "name": "Lined Reservoir",
+  "description": "Geomembrane-lined reservoir for process or irrigation water.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-009",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006",
+   "ATT-CIV-009"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 80,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 59,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10713010",
+    "10901030"
+   ],
+   "depreciationGLCandidates": [
+    "61013010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10813010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-HYD-DAM-003-ASM-001",
+    "CI-HYD-DAM-003-ASM-002",
+    "CI-HYD-DAM-003-ASM-003",
+    "CI-HYD-DAM-003-ASM-004",
+    "CI-HYD-DAM-003-ASM-005",
+    "CI-HYD-DAM-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-HYD-DAM-003-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-HYD-DAM-003-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-HYD-DAM-003-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-HYD-DAM-003-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-HYD-DAM-003-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-HYD-DAM-003-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-HYD-DAM-004",
+  "groupCode": "CI",
+  "categoryCode": "CI-HYD",
+  "subcategoryCode": "CI-HYD-DAM",
+  "name": "Spillway & Outlet Works",
+  "description": "Overflow and outlet structures of a dam.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 80,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10713010",
+    "10901030"
+   ],
+   "depreciationGLCandidates": [
+    "61013010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10813010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-HYD-DAM-004-ASM-001",
+    "CI-HYD-DAM-004-ASM-002",
+    "CI-HYD-DAM-004-ASM-003",
+    "CI-HYD-DAM-004-ASM-004",
+    "CI-HYD-DAM-004-ASM-005",
+    "CI-HYD-DAM-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-HYD-DAM-004-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-HYD-DAM-004-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-HYD-DAM-004-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-HYD-DAM-004-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-HYD-DAM-004-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-HYD-DAM-004-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-HYD-BOR-001",
+  "groupCode": "CI",
+  "categoryCode": "CI-HYD",
+  "subcategoryCode": "CI-HYD-BOR",
+  "name": "Borehole",
+  "description": "Drilled, cased well with pump abstracting ground water.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-BOREHOLE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-015",
+   "ATT-CIV-016",
+   "ATT-CIV-017",
+   "ATT-CIV-018"
+  ],
+  "attributes": [
+   "ATT-CIV-015",
+   "ATT-CIV-016",
+   "ATT-CIV-017",
+   "ATT-CIV-018",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-003",
+   "ATT-CIV-004",
+   "ATT-CIV-005",
+   "ATT-CIV-006",
+   "ATT-CIV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-015",
+   "ATT-CIV-016",
+   "ATT-CIV-017",
+   "ATT-CIV-018",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 80,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10713020",
+    "10901030"
+   ],
+   "depreciationGLCandidates": [
+    "61013020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10813020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-015",
+    "ATT-CIV-016",
+    "ATT-CIV-017",
+    "ATT-CIV-018",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BOREHOLE",
+   "label": "Borehole / well",
+   "guidance": "Values are on the drilling completion report and the WRA abstraction permit.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Depth",
+    "Tested yield",
+    "Static water level",
+    "Abstraction permit",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-HYD-BOR-001-ASM-001",
+    "CI-HYD-BOR-001-ASM-002",
+    "CI-HYD-BOR-001-ASM-003",
+    "CI-HYD-BOR-001-ASM-004",
+    "CI-HYD-BOR-001-ASM-005",
+    "CI-HYD-BOR-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-HYD-BOR-001-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-HYD-BOR-001-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-HYD-BOR-001-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-HYD-BOR-001-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-HYD-BOR-001-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-HYD-BOR-001-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-HYD-BOR-002",
+  "groupCode": "CI",
+  "categoryCode": "CI-HYD",
+  "subcategoryCode": "CI-HYD-BOR",
+  "name": "Hand-Dug Well",
+  "description": "Shallow dug well, lined and covered.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-BOREHOLE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-015",
+   "ATT-CIV-016",
+   "ATT-CIV-017"
+  ],
+  "attributes": [
+   "ATT-CIV-015",
+   "ATT-CIV-016",
+   "ATT-CIV-017",
+   "ATT-CIV-018",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-003",
+   "ATT-CIV-004",
+   "ATT-CIV-005",
+   "ATT-CIV-006",
+   "ATT-CIV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-015",
+   "ATT-CIV-016",
+   "ATT-CIV-017",
+   "ATT-CIV-018",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 80,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10713020",
+    "10901030"
+   ],
+   "depreciationGLCandidates": [
+    "61013020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10813020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-015",
+    "ATT-CIV-016",
+    "ATT-CIV-017",
+    "ATT-CIV-018",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BOREHOLE",
+   "label": "Borehole / well",
+   "guidance": "Values are on the drilling completion report and the WRA abstraction permit.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Depth",
+    "Tested yield",
+    "Static water level",
+    "Abstraction permit",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-HYD-BOR-002-ASM-001",
+    "CI-HYD-BOR-002-ASM-002",
+    "CI-HYD-BOR-002-ASM-003",
+    "CI-HYD-BOR-002-ASM-004",
+    "CI-HYD-BOR-002-ASM-005",
+    "CI-HYD-BOR-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-HYD-BOR-002-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-HYD-BOR-002-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-HYD-BOR-002-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-HYD-BOR-002-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-HYD-BOR-002-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-HYD-BOR-002-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-HYD-BOR-003",
+  "groupCode": "CI",
+  "categoryCode": "CI-HYD",
+  "subcategoryCode": "CI-HYD-BOR",
+  "name": "Spring Protection Works",
+  "description": "Structure capturing a natural spring.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-BOREHOLE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-015",
+   "ATT-CIV-016",
+   "ATT-CIV-017"
+  ],
+  "attributes": [
+   "ATT-CIV-015",
+   "ATT-CIV-016",
+   "ATT-CIV-017",
+   "ATT-CIV-018",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-003",
+   "ATT-CIV-004",
+   "ATT-CIV-005",
+   "ATT-CIV-006",
+   "ATT-CIV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-015",
+   "ATT-CIV-016",
+   "ATT-CIV-017",
+   "ATT-CIV-018",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 80,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10713020",
+    "10901030"
+   ],
+   "depreciationGLCandidates": [
+    "61013020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10813020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-015",
+    "ATT-CIV-016",
+    "ATT-CIV-017",
+    "ATT-CIV-018",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BOREHOLE",
+   "label": "Borehole / well",
+   "guidance": "Values are on the drilling completion report and the WRA abstraction permit.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Depth",
+    "Tested yield",
+    "Static water level",
+    "Abstraction permit",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-HYD-BOR-003-ASM-001",
+    "CI-HYD-BOR-003-ASM-002",
+    "CI-HYD-BOR-003-ASM-003",
+    "CI-HYD-BOR-003-ASM-004",
+    "CI-HYD-BOR-003-ASM-005",
+    "CI-HYD-BOR-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-HYD-BOR-003-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-HYD-BOR-003-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-HYD-BOR-003-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-HYD-BOR-003-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-HYD-BOR-003-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-HYD-BOR-003-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-HYD-BOR-004",
+  "groupCode": "CI",
+  "categoryCode": "CI-HYD",
+  "subcategoryCode": "CI-HYD-BOR",
+  "name": "Intake Works",
+  "description": "River or lake intake with screens and pumps.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-BOREHOLE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-018",
+   "ATT-CIV-015",
+   "ATT-CIV-016",
+   "ATT-CIV-017"
+  ],
+  "attributes": [
+   "ATT-CIV-015",
+   "ATT-CIV-016",
+   "ATT-CIV-017",
+   "ATT-CIV-018",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-003",
+   "ATT-CIV-004",
+   "ATT-CIV-005",
+   "ATT-CIV-006",
+   "ATT-CIV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-015",
+   "ATT-CIV-016",
+   "ATT-CIV-017",
+   "ATT-CIV-018",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 80,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10713020",
+    "10901030"
+   ],
+   "depreciationGLCandidates": [
+    "61013020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10813020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-015",
+    "ATT-CIV-016",
+    "ATT-CIV-017",
+    "ATT-CIV-018",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BOREHOLE",
+   "label": "Borehole / well",
+   "guidance": "Values are on the drilling completion report and the WRA abstraction permit.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Depth",
+    "Tested yield",
+    "Static water level",
+    "Abstraction permit",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-HYD-BOR-004-ASM-001",
+    "CI-HYD-BOR-004-ASM-002",
+    "CI-HYD-BOR-004-ASM-003",
+    "CI-HYD-BOR-004-ASM-004",
+    "CI-HYD-BOR-004-ASM-005",
+    "CI-HYD-BOR-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-HYD-BOR-004-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-HYD-BOR-004-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-HYD-BOR-004-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-HYD-BOR-004-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-HYD-BOR-004-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-HYD-BOR-004-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-HYD-IRR-001",
+  "groupCode": "CI",
+  "categoryCode": "CI-HYD",
+  "subcategoryCode": "CI-HYD-IRR",
+  "name": "Irrigation Canal",
+  "description": "Open channel distributing irrigation water.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-IRRIGATION-WORKS"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-019",
+   "ATT-CIV-004",
+   "ATT-CIV-010"
+  ],
+  "attributes": [
+   "ATT-CIV-019",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-003",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-019",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 80,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 59,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10713030",
+    "10901030"
+   ],
+   "depreciationGLCandidates": [
+    "61013030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10813030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-019",
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "IRRIGATION_WORKS",
+   "label": "Irrigation / drainage works",
+   "guidance": "Area served and design come from the design report.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Area served",
+    "Main construction material",
+    "Design standard",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-HYD-IRR-001-ASM-001",
+    "CI-HYD-IRR-001-ASM-002",
+    "CI-HYD-IRR-001-ASM-003",
+    "CI-HYD-IRR-001-ASM-004",
+    "CI-HYD-IRR-001-ASM-005",
+    "CI-HYD-IRR-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-HYD-IRR-001-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-HYD-IRR-001-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-HYD-IRR-001-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-HYD-IRR-001-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-HYD-IRR-001-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-HYD-IRR-001-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-HYD-IRR-002",
+  "groupCode": "CI",
+  "categoryCode": "CI-HYD",
+  "subcategoryCode": "CI-HYD-IRR",
+  "name": "Irrigation Mainline & Hydrants",
+  "description": "Buried pipework and hydrants supplying fields.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-IRRIGATION-WORKS"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-019",
+   "ATT-CIV-020",
+   "ATT-CIV-004",
+   "ATT-CIV-010"
+  ],
+  "attributes": [
+   "ATT-CIV-019",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-003",
+   "ATT-CIV-005",
+   "ATT-CIV-006",
+   "ATT-CIV-020"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-019",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 80,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10713030",
+    "10901030"
+   ],
+   "depreciationGLCandidates": [
+    "61013030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10813030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-019",
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "IRRIGATION_WORKS",
+   "label": "Irrigation / drainage works",
+   "guidance": "Area served and design come from the design report.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Area served",
+    "Main construction material",
+    "Design standard",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-HYD-IRR-002-ASM-001",
+    "CI-HYD-IRR-002-ASM-002",
+    "CI-HYD-IRR-002-ASM-003",
+    "CI-HYD-IRR-002-ASM-004",
+    "CI-HYD-IRR-002-ASM-005",
+    "CI-HYD-IRR-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-HYD-IRR-002-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-HYD-IRR-002-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-HYD-IRR-002-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-HYD-IRR-002-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-HYD-IRR-002-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-HYD-IRR-002-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-HYD-IRR-003",
+  "groupCode": "CI",
+  "categoryCode": "CI-HYD",
+  "subcategoryCode": "CI-HYD-IRR",
+  "name": "Drip Irrigation System",
+  "description": "Field drip laterals, filters and fertigation unit.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-IRRIGATION-WORKS"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-019",
+   "ATT-CIV-004",
+   "ATT-CIV-010"
+  ],
+  "attributes": [
+   "ATT-CIV-019",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-003",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-019",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 59,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10713030",
+    "10901030"
+   ],
+   "depreciationGLCandidates": [
+    "61013030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10813030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-019",
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "IRRIGATION_WORKS",
+   "label": "Irrigation / drainage works",
+   "guidance": "Area served and design come from the design report.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Area served",
+    "Main construction material",
+    "Design standard",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-HYD-IRR-003-ASM-001",
+    "CI-HYD-IRR-003-ASM-002",
+    "CI-HYD-IRR-003-ASM-003",
+    "CI-HYD-IRR-003-ASM-004",
+    "CI-HYD-IRR-003-ASM-005",
+    "CI-HYD-IRR-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-HYD-IRR-003-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-HYD-IRR-003-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-HYD-IRR-003-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-HYD-IRR-003-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-HYD-IRR-003-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-HYD-IRR-003-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-HYD-IRR-004",
+  "groupCode": "CI",
+  "categoryCode": "CI-HYD",
+  "subcategoryCode": "CI-HYD-IRR",
+  "name": "Field Drainage System",
+  "description": "Sub-surface drains and open drains removing excess water.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-IRRIGATION-WORKS"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-023",
+   "ATT-CIV-019",
+   "ATT-CIV-004",
+   "ATT-CIV-010"
+  ],
+  "attributes": [
+   "ATT-CIV-019",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-003",
+   "ATT-CIV-005",
+   "ATT-CIV-006",
+   "ATT-CIV-023"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-019",
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 80,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10713030",
+    "10901030"
+   ],
+   "depreciationGLCandidates": [
+    "61013030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10813030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-019",
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "IRRIGATION_WORKS",
+   "label": "Irrigation / drainage works",
+   "guidance": "Area served and design come from the design report.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Area served",
+    "Main construction material",
+    "Design standard",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-HYD-IRR-004-ASM-001",
+    "CI-HYD-IRR-004-ASM-002",
+    "CI-HYD-IRR-004-ASM-003",
+    "CI-HYD-IRR-004-ASM-004",
+    "CI-HYD-IRR-004-ASM-005",
+    "CI-HYD-IRR-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-HYD-IRR-004-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-HYD-IRR-004-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-HYD-IRR-004-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-HYD-IRR-004-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-HYD-IRR-004-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-HYD-IRR-004-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-HYD-FLD-001",
+  "groupCode": "CI",
+  "categoryCode": "CI-HYD",
+  "subcategoryCode": "CI-HYD-FLD",
+  "name": "Flood Wall / Dyke",
+  "description": "Embankment or wall protecting a site from flooding.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 80,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10713040",
+    "10901030"
+   ],
+   "depreciationGLCandidates": [
+    "61013040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10813040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-HYD-FLD-001-ASM-001",
+    "CI-HYD-FLD-001-ASM-002",
+    "CI-HYD-FLD-001-ASM-003",
+    "CI-HYD-FLD-001-ASM-004",
+    "CI-HYD-FLD-001-ASM-005",
+    "CI-HYD-FLD-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-HYD-FLD-001-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-HYD-FLD-001-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-HYD-FLD-001-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-HYD-FLD-001-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-HYD-FLD-001-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-HYD-FLD-001-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-HYD-FLD-002",
+  "groupCode": "CI",
+  "categoryCode": "CI-HYD",
+  "subcategoryCode": "CI-HYD-FLD",
+  "name": "Gabion & River Training Works",
+  "description": "Gabions, revetments and groynes protecting banks.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-CIVIL",
+   "PRF-T-CIVIL-STRUCTURE"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003"
+  ],
+  "attributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-004",
+   "ATT-CIV-010",
+   "ATT-CIV-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 80,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 5,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10713040",
+    "10901030"
+   ],
+   "depreciationGLCandidates": [
+    "61013040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10813040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-004",
+    "ATT-CIV-010",
+    "ATT-CIV-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CIVIL_STRUCTURE",
+   "label": "Civil structure",
+   "guidance": "Take design standard and loads from the design report or as-built drawings.",
+   "providers": {
+    "usual": [
+     "GENERAL",
+     "SPECIALIST"
+    ],
+    "usualLabels": [
+     "General contractor",
+     "Independent specialist"
+    ],
+    "note": "Facilities or estates team with registered contractors for structural, roofing and statutory work."
+   },
+   "mandatory": [
+    "Main construction material",
+    "Design standard",
+    "Design load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-HYD-FLD-002-ASM-001",
+    "CI-HYD-FLD-002-ASM-002",
+    "CI-HYD-FLD-002-ASM-003",
+    "CI-HYD-FLD-002-ASM-004",
+    "CI-HYD-FLD-002-ASM-005",
+    "CI-HYD-FLD-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-HYD-FLD-002-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-HYD-FLD-002-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-HYD-FLD-002-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-HYD-FLD-002-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-HYD-FLD-002-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-HYD-FLD-002-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ }
+]

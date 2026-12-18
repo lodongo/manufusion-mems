@@ -1,0 +1,3462 @@
+[
+ {
+  "code": "IA-SFT-ENT-001",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-ENT",
+  "name": "ERP System",
+  "description": "Enterprise resource planning licence and capitalised implementation.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-SOFTWARE-LICENCE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-006",
+   "ATT-SFT-008",
+   "ATT-SFT-009",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101040",
+    "11101030"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-002",
+    "ATT-SFT-003",
+    "ATT-SFT-004",
+    "ATT-SFT-005",
+    "ATT-SFT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SOFTWARE_LICENCE",
+   "label": "Software licence / subscription",
+   "guidance": "From the licence certificate or subscription order: metric (users, cores), quantity and end date.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Deployment model",
+    "Licence metric",
+    "Licensed quantity",
+    "Version",
+    "Subscription / support end",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-ENT-002",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-ENT",
+  "name": "MES / Plant Software",
+  "description": "Manufacturing execution software tracking production, quality and OEE.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-SOFTWARE-LICENCE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-006",
+   "ATT-SFT-008",
+   "ATT-SFT-009",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101040",
+    "11101030"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-002",
+    "ATT-SFT-003",
+    "ATT-SFT-004",
+    "ATT-SFT-005",
+    "ATT-SFT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SOFTWARE_LICENCE",
+   "label": "Software licence / subscription",
+   "guidance": "From the licence certificate or subscription order: metric (users, cores), quantity and end date.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Deployment model",
+    "Licence metric",
+    "Licensed quantity",
+    "Version",
+    "Subscription / support end",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-ENT-003",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-ENT",
+  "name": "CMMS / EAM Software",
+  "description": "Maintenance management software planning work orders and spares.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-SOFTWARE-LICENCE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-006",
+   "ATT-SFT-008",
+   "ATT-SFT-009",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101040",
+    "11101030"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-002",
+    "ATT-SFT-003",
+    "ATT-SFT-004",
+    "ATT-SFT-005",
+    "ATT-SFT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SOFTWARE_LICENCE",
+   "label": "Software licence / subscription",
+   "guidance": "From the licence certificate or subscription order: metric (users, cores), quantity and end date.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Deployment model",
+    "Licence metric",
+    "Licensed quantity",
+    "Version",
+    "Subscription / support end",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-ENT-004",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-ENT",
+  "name": "SCADA / HMI Software Licence",
+  "description": "Licences for SCADA, HMI and historian software.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-SOFTWARE-LICENCE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-006",
+   "ATT-SFT-008",
+   "ATT-SFT-009",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101040",
+    "11101030"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-002",
+    "ATT-SFT-003",
+    "ATT-SFT-004",
+    "ATT-SFT-005",
+    "ATT-SFT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SOFTWARE_LICENCE",
+   "label": "Software licence / subscription",
+   "guidance": "From the licence certificate or subscription order: metric (users, cores), quantity and end date.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Deployment model",
+    "Licence metric",
+    "Licensed quantity",
+    "Version",
+    "Subscription / support end",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-ENT-005",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-ENT",
+  "name": "LIMS / QMS Software",
+  "description": "Laboratory information or quality management software.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-SOFTWARE-LICENCE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-006",
+   "ATT-SFT-008",
+   "ATT-SFT-009",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101040",
+    "11101030"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-002",
+    "ATT-SFT-003",
+    "ATT-SFT-004",
+    "ATT-SFT-005",
+    "ATT-SFT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SOFTWARE_LICENCE",
+   "label": "Software licence / subscription",
+   "guidance": "From the licence certificate or subscription order: metric (users, cores), quantity and end date.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Deployment model",
+    "Licence metric",
+    "Licensed quantity",
+    "Version",
+    "Subscription / support end",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-ENT-006",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-ENT",
+  "name": "WMS / TMS Software",
+  "description": "Warehouse or transport management software.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-SOFTWARE-LICENCE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-006",
+   "ATT-SFT-008",
+   "ATT-SFT-009",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101040",
+    "11101030"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-002",
+    "ATT-SFT-003",
+    "ATT-SFT-004",
+    "ATT-SFT-005",
+    "ATT-SFT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SOFTWARE_LICENCE",
+   "label": "Software licence / subscription",
+   "guidance": "From the licence certificate or subscription order: metric (users, cores), quantity and end date.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Deployment model",
+    "Licence metric",
+    "Licensed quantity",
+    "Version",
+    "Subscription / support end",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-ENT-007",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-ENT",
+  "name": "CRM / Route-to-Market Software",
+  "description": "Customer and route-to-market software for sales and distribution.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-SOFTWARE-LICENCE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-006",
+   "ATT-SFT-008",
+   "ATT-SFT-009",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101040",
+    "11101030"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-002",
+    "ATT-SFT-003",
+    "ATT-SFT-004",
+    "ATT-SFT-005",
+    "ATT-SFT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SOFTWARE_LICENCE",
+   "label": "Software licence / subscription",
+   "guidance": "From the licence certificate or subscription order: metric (users, cores), quantity and end date.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Deployment model",
+    "Licence metric",
+    "Licensed quantity",
+    "Version",
+    "Subscription / support end",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-ENT-008",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-ENT",
+  "name": "HR & Payroll Software",
+  "description": "Human resources and payroll software.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-SOFTWARE-LICENCE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-006",
+   "ATT-SFT-008",
+   "ATT-SFT-009",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101040",
+    "11101030"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-002",
+    "ATT-SFT-003",
+    "ATT-SFT-004",
+    "ATT-SFT-005",
+    "ATT-SFT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SOFTWARE_LICENCE",
+   "label": "Software licence / subscription",
+   "guidance": "From the licence certificate or subscription order: metric (users, cores), quantity and end date.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Deployment model",
+    "Licence metric",
+    "Licensed quantity",
+    "Version",
+    "Subscription / support end",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-ENT-009",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-ENT",
+  "name": "Accounting / Finance Software",
+  "description": "Accounting and finance software.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-SOFTWARE-LICENCE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-006",
+   "ATT-SFT-008",
+   "ATT-SFT-009",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101040",
+    "11101030"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-002",
+    "ATT-SFT-003",
+    "ATT-SFT-004",
+    "ATT-SFT-005",
+    "ATT-SFT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SOFTWARE_LICENCE",
+   "label": "Software licence / subscription",
+   "guidance": "From the licence certificate or subscription order: metric (users, cores), quantity and end date.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Deployment model",
+    "Licence metric",
+    "Licensed quantity",
+    "Version",
+    "Subscription / support end",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-ENT-010",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-ENT",
+  "name": "BI / Analytics Platform",
+  "description": "Business intelligence and analytics platform.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-SOFTWARE-LICENCE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-006",
+   "ATT-SFT-008",
+   "ATT-SFT-009",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101040",
+    "11101030"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-002",
+    "ATT-SFT-003",
+    "ATT-SFT-004",
+    "ATT-SFT-005",
+    "ATT-SFT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SOFTWARE_LICENCE",
+   "label": "Software licence / subscription",
+   "guidance": "From the licence certificate or subscription order: metric (users, cores), quantity and end date.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Deployment model",
+    "Licence metric",
+    "Licensed quantity",
+    "Version",
+    "Subscription / support end",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-DEV-001",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-DEV",
+  "name": "Custom Business Application",
+  "description": "Application developed for the organization.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-DEVELOPED-SOFTWARE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-009",
+   "ATT-SFT-001",
+   "ATT-SFT-008"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-009",
+   "ATT-SFT-008",
+   "ATT-SFT-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-006",
+   "ATT-SFT-007",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-009",
+   "ATT-SFT-008",
+   "ATT-SFT-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008",
+   "ATT-SFT-002"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101020",
+    "11101030"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-009",
+    "ATT-SFT-008",
+    "ATT-SFT-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008",
+    "ATT-SFT-002"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "DEVELOPED_SOFTWARE",
+   "label": "Developed software",
+   "guidance": "Capitalise only development-phase costs; confirm you own the source code.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Development stage",
+    "Source code owned",
+    "Version",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life",
+    "Deployment model"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-DEV-002",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-DEV",
+  "name": "Mobile App",
+  "description": "Mobile application developed for customers or staff.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-DEVELOPED-SOFTWARE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-009",
+   "ATT-SFT-001",
+   "ATT-SFT-008"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-009",
+   "ATT-SFT-008",
+   "ATT-SFT-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-006",
+   "ATT-SFT-007",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-009",
+   "ATT-SFT-008",
+   "ATT-SFT-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008",
+   "ATT-SFT-002"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101020",
+    "11101030"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-009",
+    "ATT-SFT-008",
+    "ATT-SFT-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008",
+    "ATT-SFT-002"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "DEVELOPED_SOFTWARE",
+   "label": "Developed software",
+   "guidance": "Capitalise only development-phase costs; confirm you own the source code.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Development stage",
+    "Source code owned",
+    "Version",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life",
+    "Deployment model"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-DEV-003",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-DEV",
+  "name": "Website / Customer Portal",
+  "description": "Website, e-commerce site or customer portal.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-DEVELOPED-SOFTWARE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-009",
+   "ATT-SFT-001",
+   "ATT-SFT-008"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-009",
+   "ATT-SFT-008",
+   "ATT-SFT-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-006",
+   "ATT-SFT-007",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-009",
+   "ATT-SFT-008",
+   "ATT-SFT-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008",
+   "ATT-SFT-002"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101020",
+    "11101030"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-009",
+    "ATT-SFT-008",
+    "ATT-SFT-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008",
+    "ATT-SFT-002"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "DEVELOPED_SOFTWARE",
+   "label": "Developed software",
+   "guidance": "Capitalise only development-phase costs; confirm you own the source code.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Development stage",
+    "Source code owned",
+    "Version",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life",
+    "Deployment model"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-DEV-004",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-DEV",
+  "name": "AI / Machine Learning Model",
+  "description": "Developed AI or machine learning model with its data pipelines.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-DEVELOPED-SOFTWARE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-009",
+   "ATT-SFT-001",
+   "ATT-SFT-008"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-009",
+   "ATT-SFT-008",
+   "ATT-SFT-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-006",
+   "ATT-SFT-007",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-009",
+   "ATT-SFT-008",
+   "ATT-SFT-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008",
+   "ATT-SFT-002"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101020",
+    "11101030"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-009",
+    "ATT-SFT-008",
+    "ATT-SFT-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008",
+    "ATT-SFT-002"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "DEVELOPED_SOFTWARE",
+   "label": "Developed software",
+   "guidance": "Capitalise only development-phase costs; confirm you own the source code.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Development stage",
+    "Source code owned",
+    "Version",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life",
+    "Deployment model"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-DEV-005",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-DEV",
+  "name": "Integration / API Platform",
+  "description": "Integration or API platform connecting systems.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-DEVELOPED-SOFTWARE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-009",
+   "ATT-SFT-001",
+   "ATT-SFT-008"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-009",
+   "ATT-SFT-008",
+   "ATT-SFT-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-006",
+   "ATT-SFT-007",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-009",
+   "ATT-SFT-008",
+   "ATT-SFT-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008",
+   "ATT-SFT-002"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101020",
+    "11101030"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-009",
+    "ATT-SFT-008",
+    "ATT-SFT-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008",
+    "ATT-SFT-002"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "DEVELOPED_SOFTWARE",
+   "label": "Developed software",
+   "guidance": "Capitalise only development-phase costs; confirm you own the source code.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Development stage",
+    "Source code owned",
+    "Version",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life",
+    "Deployment model"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-INF-001",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-INF",
+  "name": "Operating System / Server Licences",
+  "description": "Server and client operating system licences.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-SOFTWARE-LICENCE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-006",
+   "ATT-SFT-008",
+   "ATT-SFT-009",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101050"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-002",
+    "ATT-SFT-003",
+    "ATT-SFT-004",
+    "ATT-SFT-005",
+    "ATT-SFT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SOFTWARE_LICENCE",
+   "label": "Software licence / subscription",
+   "guidance": "From the licence certificate or subscription order: metric (users, cores), quantity and end date.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Deployment model",
+    "Licence metric",
+    "Licensed quantity",
+    "Version",
+    "Subscription / support end",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-INF-002",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-INF",
+  "name": "Database Licence",
+  "description": "Database management system licences.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-SOFTWARE-LICENCE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-006",
+   "ATT-SFT-008",
+   "ATT-SFT-009",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101050"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-002",
+    "ATT-SFT-003",
+    "ATT-SFT-004",
+    "ATT-SFT-005",
+    "ATT-SFT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SOFTWARE_LICENCE",
+   "label": "Software licence / subscription",
+   "guidance": "From the licence certificate or subscription order: metric (users, cores), quantity and end date.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Deployment model",
+    "Licence metric",
+    "Licensed quantity",
+    "Version",
+    "Subscription / support end",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-INF-003",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-INF",
+  "name": "Security Software Licence",
+  "description": "Antivirus, endpoint detection and SIEM licences.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-SOFTWARE-LICENCE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-006",
+   "ATT-SFT-008",
+   "ATT-SFT-009",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101050"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-002",
+    "ATT-SFT-003",
+    "ATT-SFT-004",
+    "ATT-SFT-005",
+    "ATT-SFT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SOFTWARE_LICENCE",
+   "label": "Software licence / subscription",
+   "guidance": "From the licence certificate or subscription order: metric (users, cores), quantity and end date.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Deployment model",
+    "Licence metric",
+    "Licensed quantity",
+    "Version",
+    "Subscription / support end",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-INF-004",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-INF",
+  "name": "Productivity Suite Licence",
+  "description": "Office and collaboration suite licences.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-SOFTWARE-LICENCE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-006",
+   "ATT-SFT-008",
+   "ATT-SFT-009",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101050"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-002",
+    "ATT-SFT-003",
+    "ATT-SFT-004",
+    "ATT-SFT-005",
+    "ATT-SFT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SOFTWARE_LICENCE",
+   "label": "Software licence / subscription",
+   "guidance": "From the licence certificate or subscription order: metric (users, cores), quantity and end date.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Deployment model",
+    "Licence metric",
+    "Licensed quantity",
+    "Version",
+    "Subscription / support end",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "IA-SFT-INF-005",
+  "groupCode": "IA",
+  "categoryCode": "IA-SFT",
+  "subcategoryCode": "IA-SFT-INF",
+  "name": "CAD / Engineering Software",
+  "description": "CAD, simulation and engineering software licences.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-FINANCE",
+   "PRF-INTANGIBLE",
+   "PRF-SOFTWARE",
+   "PRF-T-SOFTWARE-LICENCE"
+  ],
+  "specificAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003"
+  ],
+  "attributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-INT-001",
+   "ATT-INT-002",
+   "ATT-INT-003",
+   "ATT-INT-004",
+   "ATT-INT-005",
+   "ATT-INT-006",
+   "ATT-INT-007",
+   "ATT-INT-008",
+   "ATT-INT-009",
+   "ATT-INT-010",
+   "ATT-INT-011",
+   "ATT-INT-012",
+   "ATT-INT-013",
+   "ATT-INT-014",
+   "ATT-INT-015",
+   "ATT-SFT-006",
+   "ATT-SFT-008",
+   "ATT-SFT-009",
+   "ATT-SFT-010",
+   "ATT-SFT-011",
+   "ATT-SFT-012"
+  ],
+  "requiredAttributes": [
+   "ATT-SFT-001",
+   "ATT-SFT-002",
+   "ATT-SFT-003",
+   "ATT-SFT-004",
+   "ATT-SFT-005",
+   "ATT-SFT-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-INT-001",
+   "ATT-INT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 8,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 45,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11101010"
+   ],
+   "depreciationGLCandidates": [
+    "61010010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11104010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-SFT-001",
+    "ATT-SFT-002",
+    "ATT-SFT-003",
+    "ATT-SFT-004",
+    "ATT-SFT-005",
+    "ATT-SFT-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-INT-001",
+    "ATT-INT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SOFTWARE_LICENCE",
+   "label": "Software licence / subscription",
+   "guidance": "From the licence certificate or subscription order: metric (users, cores), quantity and end date.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Own maintenance team"
+    ],
+    "note": "Not maintained — managed by the owner of the right (legal, finance or business owner)."
+   },
+   "mandatory": [
+    "Software category",
+    "Deployment model",
+    "Licence metric",
+    "Licensed quantity",
+    "Version",
+    "Subscription / support end",
+    "Asset name",
+    "Lifecycle status",
+    "Rights type",
+    "Useful life"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ }
+]

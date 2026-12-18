@@ -1,0 +1,3720 @@
+[
+ {
+  "code": "TR-RAL-LOC-001",
+  "groupCode": "TR",
+  "categoryCode": "TR-RAL",
+  "subcategoryCode": "TR-RAL-LOC",
+  "name": "Diesel Locomotive",
+  "description": "Diesel-electric or diesel-hydraulic locomotive.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-RAIL",
+   "PRF-ENGINE",
+   "PRF-T-LOCOMOTIVE"
+  ],
+  "specificAttributes": [
+   "ATT-RAL-001",
+   "ATT-RAL-004",
+   "ATT-RAL-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-004",
+   "ATT-RAL-002",
+   "ATT-RAL-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-RAL-003",
+   "ATT-RAL-006",
+   "ATT-RAL-007",
+   "ATT-ENR-008",
+   "ATT-MEC-015",
+   "ATT-MEC-016",
+   "ATT-MEC-017",
+   "ATT-MEC-018",
+   "ATT-ENR-003"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-004",
+   "ATT-RAL-002",
+   "ATT-RAL-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 35,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10706080",
+    "10901050"
+   ],
+   "depreciationGLCandidates": [
+    "61006080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10806080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-RAL-001",
+    "ATT-RAL-004",
+    "ATT-RAL-002",
+    "ATT-RAL-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LOCOMOTIVE",
+   "label": "Locomotive / traction unit",
+   "guidance": "From the builder’s plate and the rolling-stock register.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Track gauge",
+    "Traction",
+    "Maximum speed",
+    "Starting tractive effort",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TR-RAL-LOC-001-ASM-001",
+    "TR-RAL-LOC-001-ASM-002",
+    "TR-RAL-LOC-001-ASM-003",
+    "TR-RAL-LOC-001-ASM-004",
+    "TR-RAL-LOC-001-ASM-005",
+    "TR-RAL-LOC-001-ASM-006",
+    "TR-RAL-LOC-001-ASM-007",
+    "TR-RAL-LOC-001-ASM-008"
+   ],
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "rail"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "TR-RAL-LOC-001-ASM-001",
+    "name": "Carbody and underframe",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0798"
+   },
+   {
+    "code": "TR-RAL-LOC-001-ASM-002",
+    "name": "Bogie and wheelset assembly",
+    "technicalFamilyCode": "VEH",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0799"
+   },
+   {
+    "code": "TR-RAL-LOC-001-ASM-003",
+    "name": "Suspension and axle bearings",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0800"
+   },
+   {
+    "code": "TR-RAL-LOC-001-ASM-004",
+    "name": "Traction drive and converter",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0801"
+   },
+   {
+    "code": "TR-RAL-LOC-001-ASM-005",
+    "name": "Brake and pneumatic systems",
+    "technicalFamilyCode": "PNE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0802"
+   },
+   {
+    "code": "TR-RAL-LOC-001-ASM-006",
+    "name": "Couplers and draft gear",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0803"
+   },
+   {
+    "code": "TR-RAL-LOC-001-ASM-007",
+    "name": "Electrical and train control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0804"
+   },
+   {
+    "code": "TR-RAL-LOC-001-ASM-008",
+    "name": "Passenger doors and safety systems",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0805"
+   }
+  ]
+ },
+ {
+  "code": "TR-RAL-LOC-002",
+  "groupCode": "TR",
+  "categoryCode": "TR-RAL",
+  "subcategoryCode": "TR-RAL-LOC",
+  "name": "Electric Locomotive",
+  "description": "Locomotive powered from overhead lines.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-RAIL",
+   "PRF-T-LOCOMOTIVE"
+  ],
+  "specificAttributes": [
+   "ATT-RAL-001",
+   "ATT-RAL-004",
+   "ATT-RAL-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-004",
+   "ATT-RAL-002",
+   "ATT-RAL-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-RAL-003",
+   "ATT-RAL-006",
+   "ATT-RAL-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-004",
+   "ATT-RAL-002",
+   "ATT-RAL-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 35,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10706080",
+    "10901050"
+   ],
+   "depreciationGLCandidates": [
+    "61006080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10806080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-RAL-001",
+    "ATT-RAL-004",
+    "ATT-RAL-002",
+    "ATT-RAL-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LOCOMOTIVE",
+   "label": "Locomotive / traction unit",
+   "guidance": "From the builder’s plate and the rolling-stock register.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Track gauge",
+    "Traction",
+    "Maximum speed",
+    "Starting tractive effort",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TR-RAL-LOC-002-ASM-001",
+    "TR-RAL-LOC-002-ASM-002",
+    "TR-RAL-LOC-002-ASM-003",
+    "TR-RAL-LOC-002-ASM-004",
+    "TR-RAL-LOC-002-ASM-005",
+    "TR-RAL-LOC-002-ASM-006",
+    "TR-RAL-LOC-002-ASM-007",
+    "TR-RAL-LOC-002-ASM-008"
+   ],
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "rail"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "TR-RAL-LOC-002-ASM-001",
+    "name": "Carbody and underframe",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0798"
+   },
+   {
+    "code": "TR-RAL-LOC-002-ASM-002",
+    "name": "Bogie and wheelset assembly",
+    "technicalFamilyCode": "VEH",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0799"
+   },
+   {
+    "code": "TR-RAL-LOC-002-ASM-003",
+    "name": "Suspension and axle bearings",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0800"
+   },
+   {
+    "code": "TR-RAL-LOC-002-ASM-004",
+    "name": "Traction drive and converter",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0801"
+   },
+   {
+    "code": "TR-RAL-LOC-002-ASM-005",
+    "name": "Brake and pneumatic systems",
+    "technicalFamilyCode": "PNE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0802"
+   },
+   {
+    "code": "TR-RAL-LOC-002-ASM-006",
+    "name": "Couplers and draft gear",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0803"
+   },
+   {
+    "code": "TR-RAL-LOC-002-ASM-007",
+    "name": "Electrical and train control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0804"
+   },
+   {
+    "code": "TR-RAL-LOC-002-ASM-008",
+    "name": "Passenger doors and safety systems",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0805"
+   }
+  ]
+ },
+ {
+  "code": "TR-RAL-LOC-003",
+  "groupCode": "TR",
+  "categoryCode": "TR-RAL",
+  "subcategoryCode": "TR-RAL-LOC",
+  "name": "Shunting Locomotive",
+  "description": "Small locomotive moving wagons in sidings.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-RAIL",
+   "PRF-T-LOCOMOTIVE"
+  ],
+  "specificAttributes": [
+   "ATT-RAL-001",
+   "ATT-RAL-004",
+   "ATT-RAL-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-004",
+   "ATT-RAL-002",
+   "ATT-RAL-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-RAL-003",
+   "ATT-RAL-006",
+   "ATT-RAL-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-004",
+   "ATT-RAL-002",
+   "ATT-RAL-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 35,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10706080",
+    "10901050"
+   ],
+   "depreciationGLCandidates": [
+    "61006080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10806080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-RAL-001",
+    "ATT-RAL-004",
+    "ATT-RAL-002",
+    "ATT-RAL-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LOCOMOTIVE",
+   "label": "Locomotive / traction unit",
+   "guidance": "From the builder’s plate and the rolling-stock register.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Track gauge",
+    "Traction",
+    "Maximum speed",
+    "Starting tractive effort",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TR-RAL-LOC-003-ASM-001",
+    "TR-RAL-LOC-003-ASM-002",
+    "TR-RAL-LOC-003-ASM-003",
+    "TR-RAL-LOC-003-ASM-004",
+    "TR-RAL-LOC-003-ASM-005",
+    "TR-RAL-LOC-003-ASM-006",
+    "TR-RAL-LOC-003-ASM-007",
+    "TR-RAL-LOC-003-ASM-008"
+   ],
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "rail"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "TR-RAL-LOC-003-ASM-001",
+    "name": "Carbody and underframe",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0798"
+   },
+   {
+    "code": "TR-RAL-LOC-003-ASM-002",
+    "name": "Bogie and wheelset assembly",
+    "technicalFamilyCode": "VEH",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0799"
+   },
+   {
+    "code": "TR-RAL-LOC-003-ASM-003",
+    "name": "Suspension and axle bearings",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0800"
+   },
+   {
+    "code": "TR-RAL-LOC-003-ASM-004",
+    "name": "Traction drive and converter",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0801"
+   },
+   {
+    "code": "TR-RAL-LOC-003-ASM-005",
+    "name": "Brake and pneumatic systems",
+    "technicalFamilyCode": "PNE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0802"
+   },
+   {
+    "code": "TR-RAL-LOC-003-ASM-006",
+    "name": "Couplers and draft gear",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0803"
+   },
+   {
+    "code": "TR-RAL-LOC-003-ASM-007",
+    "name": "Electrical and train control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0804"
+   },
+   {
+    "code": "TR-RAL-LOC-003-ASM-008",
+    "name": "Passenger doors and safety systems",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0805"
+   }
+  ]
+ },
+ {
+  "code": "TR-RAL-LOC-004",
+  "groupCode": "TR",
+  "categoryCode": "TR-RAL",
+  "subcategoryCode": "TR-RAL-LOC",
+  "name": "Railcar / Multiple Unit",
+  "description": "Self-propelled passenger railcar or multiple unit.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-RAIL",
+   "PRF-T-LOCOMOTIVE"
+  ],
+  "specificAttributes": [
+   "ATT-RAL-001",
+   "ATT-RAL-004",
+   "ATT-RAL-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-004",
+   "ATT-RAL-002",
+   "ATT-RAL-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-RAL-003",
+   "ATT-RAL-006",
+   "ATT-RAL-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-004",
+   "ATT-RAL-002",
+   "ATT-RAL-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 35,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10706080",
+    "10901050"
+   ],
+   "depreciationGLCandidates": [
+    "61006080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10806080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-RAL-001",
+    "ATT-RAL-004",
+    "ATT-RAL-002",
+    "ATT-RAL-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LOCOMOTIVE",
+   "label": "Locomotive / traction unit",
+   "guidance": "From the builder’s plate and the rolling-stock register.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Track gauge",
+    "Traction",
+    "Maximum speed",
+    "Starting tractive effort",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TR-RAL-LOC-004-ASM-001",
+    "TR-RAL-LOC-004-ASM-002",
+    "TR-RAL-LOC-004-ASM-003",
+    "TR-RAL-LOC-004-ASM-004",
+    "TR-RAL-LOC-004-ASM-005",
+    "TR-RAL-LOC-004-ASM-006",
+    "TR-RAL-LOC-004-ASM-007",
+    "TR-RAL-LOC-004-ASM-008"
+   ],
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "rail"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "TR-RAL-LOC-004-ASM-001",
+    "name": "Carbody and underframe",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0798"
+   },
+   {
+    "code": "TR-RAL-LOC-004-ASM-002",
+    "name": "Bogie and wheelset assembly",
+    "technicalFamilyCode": "VEH",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0799"
+   },
+   {
+    "code": "TR-RAL-LOC-004-ASM-003",
+    "name": "Suspension and axle bearings",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0800"
+   },
+   {
+    "code": "TR-RAL-LOC-004-ASM-004",
+    "name": "Traction drive and converter",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0801"
+   },
+   {
+    "code": "TR-RAL-LOC-004-ASM-005",
+    "name": "Brake and pneumatic systems",
+    "technicalFamilyCode": "PNE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0802"
+   },
+   {
+    "code": "TR-RAL-LOC-004-ASM-006",
+    "name": "Couplers and draft gear",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0803"
+   },
+   {
+    "code": "TR-RAL-LOC-004-ASM-007",
+    "name": "Electrical and train control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0804"
+   },
+   {
+    "code": "TR-RAL-LOC-004-ASM-008",
+    "name": "Passenger doors and safety systems",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0805"
+   }
+  ]
+ },
+ {
+  "code": "TR-RAL-LOC-005",
+  "groupCode": "TR",
+  "categoryCode": "TR-RAL",
+  "subcategoryCode": "TR-RAL-LOC",
+  "name": "Rail-Road Vehicle",
+  "description": "Vehicle able to run on road and rail.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-RAIL",
+   "PRF-T-LOCOMOTIVE"
+  ],
+  "specificAttributes": [
+   "ATT-RAL-001",
+   "ATT-RAL-004",
+   "ATT-RAL-002"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-004",
+   "ATT-RAL-002",
+   "ATT-RAL-005",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-RAL-003",
+   "ATT-RAL-006",
+   "ATT-RAL-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-004",
+   "ATT-RAL-002",
+   "ATT-RAL-005",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 35,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10706080",
+    "10901050"
+   ],
+   "depreciationGLCandidates": [
+    "61006080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10806080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-RAL-001",
+    "ATT-RAL-004",
+    "ATT-RAL-002",
+    "ATT-RAL-005",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LOCOMOTIVE",
+   "label": "Locomotive / traction unit",
+   "guidance": "From the builder’s plate and the rolling-stock register.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Track gauge",
+    "Traction",
+    "Maximum speed",
+    "Starting tractive effort",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TR-RAL-LOC-005-ASM-001",
+    "TR-RAL-LOC-005-ASM-002",
+    "TR-RAL-LOC-005-ASM-003",
+    "TR-RAL-LOC-005-ASM-004",
+    "TR-RAL-LOC-005-ASM-005",
+    "TR-RAL-LOC-005-ASM-006",
+    "TR-RAL-LOC-005-ASM-007",
+    "TR-RAL-LOC-005-ASM-008"
+   ],
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "rail"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "TR-RAL-LOC-005-ASM-001",
+    "name": "Carbody and underframe",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0798"
+   },
+   {
+    "code": "TR-RAL-LOC-005-ASM-002",
+    "name": "Bogie and wheelset assembly",
+    "technicalFamilyCode": "VEH",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0799"
+   },
+   {
+    "code": "TR-RAL-LOC-005-ASM-003",
+    "name": "Suspension and axle bearings",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0800"
+   },
+   {
+    "code": "TR-RAL-LOC-005-ASM-004",
+    "name": "Traction drive and converter",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0801"
+   },
+   {
+    "code": "TR-RAL-LOC-005-ASM-005",
+    "name": "Brake and pneumatic systems",
+    "technicalFamilyCode": "PNE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0802"
+   },
+   {
+    "code": "TR-RAL-LOC-005-ASM-006",
+    "name": "Couplers and draft gear",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0803"
+   },
+   {
+    "code": "TR-RAL-LOC-005-ASM-007",
+    "name": "Electrical and train control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0804"
+   },
+   {
+    "code": "TR-RAL-LOC-005-ASM-008",
+    "name": "Passenger doors and safety systems",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0805"
+   }
+  ]
+ },
+ {
+  "code": "TR-RAL-ROL-001",
+  "groupCode": "TR",
+  "categoryCode": "TR-RAL",
+  "subcategoryCode": "TR-RAL-ROL",
+  "name": "Covered Wagon",
+  "description": "Box wagon for bagged and packaged goods.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-RAIL",
+   "PRF-T-ROLLING-STOCK"
+  ],
+  "specificAttributes": [
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007",
+   "ATT-RAL-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-RAL-002",
+   "ATT-RAL-004",
+   "ATT-RAL-005"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007",
+   "ATT-RAL-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 35,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10706080",
+    "10901050"
+   ],
+   "depreciationGLCandidates": [
+    "61006080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10806080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-RAL-001",
+    "ATT-RAL-006",
+    "ATT-RAL-007",
+    "ATT-RAL-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "ROLLING_STOCK",
+   "label": "Wagon / coach",
+   "guidance": "Wagon number is the serial; capacity and tare are stencilled on the side.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Track gauge",
+    "Wagon / coach type",
+    "Carrying capacity",
+    "Axle load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TR-RAL-ROL-001-ASM-001",
+    "TR-RAL-ROL-001-ASM-002",
+    "TR-RAL-ROL-001-ASM-003",
+    "TR-RAL-ROL-001-ASM-004",
+    "TR-RAL-ROL-001-ASM-005",
+    "TR-RAL-ROL-001-ASM-006",
+    "TR-RAL-ROL-001-ASM-007",
+    "TR-RAL-ROL-001-ASM-008"
+   ],
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "rail"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "TR-RAL-ROL-001-ASM-001",
+    "name": "Carbody and underframe",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0798"
+   },
+   {
+    "code": "TR-RAL-ROL-001-ASM-002",
+    "name": "Bogie and wheelset assembly",
+    "technicalFamilyCode": "VEH",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0799"
+   },
+   {
+    "code": "TR-RAL-ROL-001-ASM-003",
+    "name": "Suspension and axle bearings",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0800"
+   },
+   {
+    "code": "TR-RAL-ROL-001-ASM-004",
+    "name": "Traction drive and converter",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0801"
+   },
+   {
+    "code": "TR-RAL-ROL-001-ASM-005",
+    "name": "Brake and pneumatic systems",
+    "technicalFamilyCode": "PNE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0802"
+   },
+   {
+    "code": "TR-RAL-ROL-001-ASM-006",
+    "name": "Couplers and draft gear",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0803"
+   },
+   {
+    "code": "TR-RAL-ROL-001-ASM-007",
+    "name": "Electrical and train control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0804"
+   },
+   {
+    "code": "TR-RAL-ROL-001-ASM-008",
+    "name": "Passenger doors and safety systems",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0805"
+   }
+  ]
+ },
+ {
+  "code": "TR-RAL-ROL-002",
+  "groupCode": "TR",
+  "categoryCode": "TR-RAL",
+  "subcategoryCode": "TR-RAL-ROL",
+  "name": "Open / Gondola Wagon",
+  "description": "Open wagon carrying bulk materials such as coal, ore or ballast.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-RAIL",
+   "PRF-T-ROLLING-STOCK"
+  ],
+  "specificAttributes": [
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007",
+   "ATT-RAL-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-RAL-002",
+   "ATT-RAL-004",
+   "ATT-RAL-005"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007",
+   "ATT-RAL-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 35,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10706080",
+    "10901050"
+   ],
+   "depreciationGLCandidates": [
+    "61006080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10806080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-RAL-001",
+    "ATT-RAL-006",
+    "ATT-RAL-007",
+    "ATT-RAL-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "ROLLING_STOCK",
+   "label": "Wagon / coach",
+   "guidance": "Wagon number is the serial; capacity and tare are stencilled on the side.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Track gauge",
+    "Wagon / coach type",
+    "Carrying capacity",
+    "Axle load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TR-RAL-ROL-002-ASM-001",
+    "TR-RAL-ROL-002-ASM-002",
+    "TR-RAL-ROL-002-ASM-003",
+    "TR-RAL-ROL-002-ASM-004",
+    "TR-RAL-ROL-002-ASM-005",
+    "TR-RAL-ROL-002-ASM-006",
+    "TR-RAL-ROL-002-ASM-007",
+    "TR-RAL-ROL-002-ASM-008"
+   ],
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "rail"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "TR-RAL-ROL-002-ASM-001",
+    "name": "Carbody and underframe",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0798"
+   },
+   {
+    "code": "TR-RAL-ROL-002-ASM-002",
+    "name": "Bogie and wheelset assembly",
+    "technicalFamilyCode": "VEH",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0799"
+   },
+   {
+    "code": "TR-RAL-ROL-002-ASM-003",
+    "name": "Suspension and axle bearings",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0800"
+   },
+   {
+    "code": "TR-RAL-ROL-002-ASM-004",
+    "name": "Traction drive and converter",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0801"
+   },
+   {
+    "code": "TR-RAL-ROL-002-ASM-005",
+    "name": "Brake and pneumatic systems",
+    "technicalFamilyCode": "PNE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0802"
+   },
+   {
+    "code": "TR-RAL-ROL-002-ASM-006",
+    "name": "Couplers and draft gear",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0803"
+   },
+   {
+    "code": "TR-RAL-ROL-002-ASM-007",
+    "name": "Electrical and train control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0804"
+   },
+   {
+    "code": "TR-RAL-ROL-002-ASM-008",
+    "name": "Passenger doors and safety systems",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0805"
+   }
+  ]
+ },
+ {
+  "code": "TR-RAL-ROL-003",
+  "groupCode": "TR",
+  "categoryCode": "TR-RAL",
+  "subcategoryCode": "TR-RAL-ROL",
+  "name": "Flat / Container Wagon",
+  "description": "Flat wagon carrying containers or long loads.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-RAIL",
+   "PRF-T-ROLLING-STOCK"
+  ],
+  "specificAttributes": [
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007",
+   "ATT-RAL-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-RAL-002",
+   "ATT-RAL-004",
+   "ATT-RAL-005"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007",
+   "ATT-RAL-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 35,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10706080",
+    "10901050"
+   ],
+   "depreciationGLCandidates": [
+    "61006080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10806080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-RAL-001",
+    "ATT-RAL-006",
+    "ATT-RAL-007",
+    "ATT-RAL-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "ROLLING_STOCK",
+   "label": "Wagon / coach",
+   "guidance": "Wagon number is the serial; capacity and tare are stencilled on the side.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Track gauge",
+    "Wagon / coach type",
+    "Carrying capacity",
+    "Axle load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TR-RAL-ROL-003-ASM-001",
+    "TR-RAL-ROL-003-ASM-002",
+    "TR-RAL-ROL-003-ASM-003",
+    "TR-RAL-ROL-003-ASM-004",
+    "TR-RAL-ROL-003-ASM-005",
+    "TR-RAL-ROL-003-ASM-006",
+    "TR-RAL-ROL-003-ASM-007",
+    "TR-RAL-ROL-003-ASM-008"
+   ],
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "rail"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "TR-RAL-ROL-003-ASM-001",
+    "name": "Carbody and underframe",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0798"
+   },
+   {
+    "code": "TR-RAL-ROL-003-ASM-002",
+    "name": "Bogie and wheelset assembly",
+    "technicalFamilyCode": "VEH",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0799"
+   },
+   {
+    "code": "TR-RAL-ROL-003-ASM-003",
+    "name": "Suspension and axle bearings",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0800"
+   },
+   {
+    "code": "TR-RAL-ROL-003-ASM-004",
+    "name": "Traction drive and converter",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0801"
+   },
+   {
+    "code": "TR-RAL-ROL-003-ASM-005",
+    "name": "Brake and pneumatic systems",
+    "technicalFamilyCode": "PNE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0802"
+   },
+   {
+    "code": "TR-RAL-ROL-003-ASM-006",
+    "name": "Couplers and draft gear",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0803"
+   },
+   {
+    "code": "TR-RAL-ROL-003-ASM-007",
+    "name": "Electrical and train control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0804"
+   },
+   {
+    "code": "TR-RAL-ROL-003-ASM-008",
+    "name": "Passenger doors and safety systems",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0805"
+   }
+  ]
+ },
+ {
+  "code": "TR-RAL-ROL-004",
+  "groupCode": "TR",
+  "categoryCode": "TR-RAL",
+  "subcategoryCode": "TR-RAL-ROL",
+  "name": "Tank Wagon",
+  "description": "Tank wagon carrying fuel, molasses or liquids.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-RAIL",
+   "PRF-T-ROLLING-STOCK"
+  ],
+  "specificAttributes": [
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007",
+   "ATT-RAL-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-RAL-002",
+   "ATT-RAL-004",
+   "ATT-RAL-005"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007",
+   "ATT-RAL-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 35,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10706080",
+    "10901050"
+   ],
+   "depreciationGLCandidates": [
+    "61006080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10806080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-RAL-001",
+    "ATT-RAL-006",
+    "ATT-RAL-007",
+    "ATT-RAL-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "ROLLING_STOCK",
+   "label": "Wagon / coach",
+   "guidance": "Wagon number is the serial; capacity and tare are stencilled on the side.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Track gauge",
+    "Wagon / coach type",
+    "Carrying capacity",
+    "Axle load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TR-RAL-ROL-004-ASM-001",
+    "TR-RAL-ROL-004-ASM-002",
+    "TR-RAL-ROL-004-ASM-003",
+    "TR-RAL-ROL-004-ASM-004",
+    "TR-RAL-ROL-004-ASM-005",
+    "TR-RAL-ROL-004-ASM-006",
+    "TR-RAL-ROL-004-ASM-007",
+    "TR-RAL-ROL-004-ASM-008"
+   ],
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "rail"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "TR-RAL-ROL-004-ASM-001",
+    "name": "Carbody and underframe",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0798"
+   },
+   {
+    "code": "TR-RAL-ROL-004-ASM-002",
+    "name": "Bogie and wheelset assembly",
+    "technicalFamilyCode": "VEH",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0799"
+   },
+   {
+    "code": "TR-RAL-ROL-004-ASM-003",
+    "name": "Suspension and axle bearings",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0800"
+   },
+   {
+    "code": "TR-RAL-ROL-004-ASM-004",
+    "name": "Traction drive and converter",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0801"
+   },
+   {
+    "code": "TR-RAL-ROL-004-ASM-005",
+    "name": "Brake and pneumatic systems",
+    "technicalFamilyCode": "PNE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0802"
+   },
+   {
+    "code": "TR-RAL-ROL-004-ASM-006",
+    "name": "Couplers and draft gear",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0803"
+   },
+   {
+    "code": "TR-RAL-ROL-004-ASM-007",
+    "name": "Electrical and train control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0804"
+   },
+   {
+    "code": "TR-RAL-ROL-004-ASM-008",
+    "name": "Passenger doors and safety systems",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0805"
+   }
+  ]
+ },
+ {
+  "code": "TR-RAL-ROL-005",
+  "groupCode": "TR",
+  "categoryCode": "TR-RAL",
+  "subcategoryCode": "TR-RAL-ROL",
+  "name": "Hopper Wagon",
+  "description": "Wagon discharging grain, cement or clinker.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-RAIL",
+   "PRF-T-ROLLING-STOCK"
+  ],
+  "specificAttributes": [
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007",
+   "ATT-RAL-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-RAL-002",
+   "ATT-RAL-004",
+   "ATT-RAL-005"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007",
+   "ATT-RAL-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 35,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10706080",
+    "10901050"
+   ],
+   "depreciationGLCandidates": [
+    "61006080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10806080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-RAL-001",
+    "ATT-RAL-006",
+    "ATT-RAL-007",
+    "ATT-RAL-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "ROLLING_STOCK",
+   "label": "Wagon / coach",
+   "guidance": "Wagon number is the serial; capacity and tare are stencilled on the side.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Track gauge",
+    "Wagon / coach type",
+    "Carrying capacity",
+    "Axle load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TR-RAL-ROL-005-ASM-001",
+    "TR-RAL-ROL-005-ASM-002",
+    "TR-RAL-ROL-005-ASM-003",
+    "TR-RAL-ROL-005-ASM-004",
+    "TR-RAL-ROL-005-ASM-005",
+    "TR-RAL-ROL-005-ASM-006",
+    "TR-RAL-ROL-005-ASM-007",
+    "TR-RAL-ROL-005-ASM-008"
+   ],
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "rail"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "TR-RAL-ROL-005-ASM-001",
+    "name": "Carbody and underframe",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0798"
+   },
+   {
+    "code": "TR-RAL-ROL-005-ASM-002",
+    "name": "Bogie and wheelset assembly",
+    "technicalFamilyCode": "VEH",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0799"
+   },
+   {
+    "code": "TR-RAL-ROL-005-ASM-003",
+    "name": "Suspension and axle bearings",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0800"
+   },
+   {
+    "code": "TR-RAL-ROL-005-ASM-004",
+    "name": "Traction drive and converter",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0801"
+   },
+   {
+    "code": "TR-RAL-ROL-005-ASM-005",
+    "name": "Brake and pneumatic systems",
+    "technicalFamilyCode": "PNE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0802"
+   },
+   {
+    "code": "TR-RAL-ROL-005-ASM-006",
+    "name": "Couplers and draft gear",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0803"
+   },
+   {
+    "code": "TR-RAL-ROL-005-ASM-007",
+    "name": "Electrical and train control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0804"
+   },
+   {
+    "code": "TR-RAL-ROL-005-ASM-008",
+    "name": "Passenger doors and safety systems",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0805"
+   }
+  ]
+ },
+ {
+  "code": "TR-RAL-ROL-006",
+  "groupCode": "TR",
+  "categoryCode": "TR-RAL",
+  "subcategoryCode": "TR-RAL-ROL",
+  "name": "Passenger Coach",
+  "description": "Coach carrying passengers.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-RAIL",
+   "PRF-T-ROLLING-STOCK"
+  ],
+  "specificAttributes": [
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007",
+   "ATT-RAL-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-RAL-002",
+   "ATT-RAL-004",
+   "ATT-RAL-005"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007",
+   "ATT-RAL-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 35,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10706080",
+    "10901050"
+   ],
+   "depreciationGLCandidates": [
+    "61006080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10806080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-RAL-001",
+    "ATT-RAL-006",
+    "ATT-RAL-007",
+    "ATT-RAL-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "ROLLING_STOCK",
+   "label": "Wagon / coach",
+   "guidance": "Wagon number is the serial; capacity and tare are stencilled on the side.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Track gauge",
+    "Wagon / coach type",
+    "Carrying capacity",
+    "Axle load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TR-RAL-ROL-006-ASM-001",
+    "TR-RAL-ROL-006-ASM-002",
+    "TR-RAL-ROL-006-ASM-003",
+    "TR-RAL-ROL-006-ASM-004",
+    "TR-RAL-ROL-006-ASM-005",
+    "TR-RAL-ROL-006-ASM-006",
+    "TR-RAL-ROL-006-ASM-007",
+    "TR-RAL-ROL-006-ASM-008"
+   ],
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "rail"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "TR-RAL-ROL-006-ASM-001",
+    "name": "Carbody and underframe",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0798"
+   },
+   {
+    "code": "TR-RAL-ROL-006-ASM-002",
+    "name": "Bogie and wheelset assembly",
+    "technicalFamilyCode": "VEH",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0799"
+   },
+   {
+    "code": "TR-RAL-ROL-006-ASM-003",
+    "name": "Suspension and axle bearings",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0800"
+   },
+   {
+    "code": "TR-RAL-ROL-006-ASM-004",
+    "name": "Traction drive and converter",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0801"
+   },
+   {
+    "code": "TR-RAL-ROL-006-ASM-005",
+    "name": "Brake and pneumatic systems",
+    "technicalFamilyCode": "PNE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0802"
+   },
+   {
+    "code": "TR-RAL-ROL-006-ASM-006",
+    "name": "Couplers and draft gear",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0803"
+   },
+   {
+    "code": "TR-RAL-ROL-006-ASM-007",
+    "name": "Electrical and train control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0804"
+   },
+   {
+    "code": "TR-RAL-ROL-006-ASM-008",
+    "name": "Passenger doors and safety systems",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0805"
+   }
+  ]
+ },
+ {
+  "code": "TR-RAL-ROL-007",
+  "groupCode": "TR",
+  "categoryCode": "TR-RAL",
+  "subcategoryCode": "TR-RAL-ROL",
+  "name": "Track Maintenance Machine",
+  "description": "Tamper, ballast regulator or inspection car.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-RAIL",
+   "PRF-T-ROLLING-STOCK"
+  ],
+  "specificAttributes": [
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007",
+   "ATT-RAL-003",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-004",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-RAL-002",
+   "ATT-RAL-004",
+   "ATT-RAL-005"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-005",
+   "ATT-RAL-001",
+   "ATT-RAL-006",
+   "ATT-RAL-007",
+   "ATT-RAL-003",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 35,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10706080",
+    "10901050"
+   ],
+   "depreciationGLCandidates": [
+    "61006080"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10806080"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-005",
+    "ATT-RAL-001",
+    "ATT-RAL-006",
+    "ATT-RAL-007",
+    "ATT-RAL-003",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "ROLLING_STOCK",
+   "label": "Wagon / coach",
+   "guidance": "Wagon number is the serial; capacity and tare are stencilled on the side.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Serial or registration number",
+    "Track gauge",
+    "Wagon / coach type",
+    "Carrying capacity",
+    "Axle load",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "TR-RAL-ROL-007-ASM-001",
+    "TR-RAL-ROL-007-ASM-002",
+    "TR-RAL-ROL-007-ASM-003",
+    "TR-RAL-ROL-007-ASM-004",
+    "TR-RAL-ROL-007-ASM-005",
+    "TR-RAL-ROL-007-ASM-006",
+    "TR-RAL-ROL-007-ASM-007",
+    "TR-RAL-ROL-007-ASM-008"
+   ],
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "rail"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "TR-RAL-ROL-007-ASM-001",
+    "name": "Carbody and underframe",
+    "technicalFamilyCode": "STRUCT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0798"
+   },
+   {
+    "code": "TR-RAL-ROL-007-ASM-002",
+    "name": "Bogie and wheelset assembly",
+    "technicalFamilyCode": "VEH",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0799"
+   },
+   {
+    "code": "TR-RAL-ROL-007-ASM-003",
+    "name": "Suspension and axle bearings",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0800"
+   },
+   {
+    "code": "TR-RAL-ROL-007-ASM-004",
+    "name": "Traction drive and converter",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0801"
+   },
+   {
+    "code": "TR-RAL-ROL-007-ASM-005",
+    "name": "Brake and pneumatic systems",
+    "technicalFamilyCode": "PNE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0802"
+   },
+   {
+    "code": "TR-RAL-ROL-007-ASM-006",
+    "name": "Couplers and draft gear",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0803"
+   },
+   {
+    "code": "TR-RAL-ROL-007-ASM-007",
+    "name": "Electrical and train control",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0804"
+   },
+   {
+    "code": "TR-RAL-ROL-007-ASM-008",
+    "name": "Passenger doors and safety systems",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "rail",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0805"
+   }
+  ]
+ }
+]
