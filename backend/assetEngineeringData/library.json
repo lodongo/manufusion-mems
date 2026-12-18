@@ -3196,6 +3196,489 @@
      "quantity": "1"
     }
    ]
+  },
+  {
+   "code": "AEL-AST-0185",
+   "name": "Electric motor (standalone)",
+   "assetGroup": "Electrical",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Electric motor installed as its own asset, with its terminal box, bearings, cooling and mounting.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-RMT-01",
+     "role": "Alignment, vibration and reliability history",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-FND-01",
+     "role": "Base and mounting",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0186",
+   "name": "Geared drive unit",
+   "assetGroup": "Power transmission",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Gearbox or gear motor with its input coupling and drive motor.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-GBX-01",
+     "role": "Gearbox or reducer",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Drive motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-CPL-01",
+     "role": "Coupling",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-RMT-01",
+     "role": "Alignment and vibration",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-FND-01",
+     "role": "Base and mounting",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0187",
+   "name": "Case packer, cartoner and case erector",
+   "assetGroup": "Packaging lines",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-PLS",
+    "SEC-PPR",
+    "SEC-LOG"
+   ],
+   "description": "Secondary packaging machine that erects, loads, glues and closes cases, trays or cartons.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-RLC-01",
+     "role": "Infeed and outfeed conveyors",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-GLU-01",
+     "role": "Hot-melt adhesive system",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PNC-01",
+     "role": "Machine pneumatics",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SNS-01",
+     "role": "Machine sensors",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SFG-01",
+     "role": "Safeguarding",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PLC-01",
+     "role": "Machine control",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Drive motors",
+     "quantity": "4"
+    },
+    {
+     "assemblyCode": "AEL-VFD-01",
+     "role": "Drives",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-OPC-01",
+     "role": "Operator care points",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0188",
+   "name": "Bottle and crate washer",
+   "assetGroup": "Packaging lines",
+   "sectors": [
+    "SEC-FNB"
+   ],
+   "description": "Returnable bottle, crate or keg washer with soak, spray and rinse zones.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-BWS-01",
+     "role": "Washer",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PMP-01",
+     "role": "Circulation pumps",
+     "quantity": "6"
+    },
+    {
+     "assemblyCode": "AEL-HEX-01",
+     "role": "Heat exchangers",
+     "quantity": "2"
+    },
+    {
+     "assemblyCode": "AEL-CHC-01",
+     "role": "Infeed and discharge conveyors",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PLC-01",
+     "role": "Washer control",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-STD-01",
+     "role": "Steam supply and traps",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SFG-01",
+     "role": "Safeguarding",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-OPC-01",
+     "role": "Operator care points",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0189",
+   "name": "Coding and marking station",
+   "assetGroup": "Packaging lines",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-PLS",
+    "SEC-LOG",
+    "SEC-MFG"
+   ],
+   "description": "Inkjet, laser or thermal transfer coder at a conveyor, with code verification.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-COD-01",
+     "role": "Coder",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SNS-01",
+     "role": "Product detector",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MDT-01",
+     "role": "Code verification and reject",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0190",
+   "name": "Form-fill-seal packaging machine",
+   "assetGroup": "Packaging lines",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-AGR"
+   ],
+   "description": "Vertical or horizontal form-fill-seal, flow-wrap or sachet machine with dosing.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-FFS-01",
+     "role": "Form-fill-seal unit",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-WGH-01",
+     "role": "Weigher or dosing scale",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PNC-01",
+     "role": "Machine pneumatics",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SNS-01",
+     "role": "Machine sensors",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SFG-01",
+     "role": "Safeguarding",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PLC-01",
+     "role": "Machine control",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Drive motors",
+     "quantity": "3"
+    },
+    {
+     "assemblyCode": "AEL-OPC-01",
+     "role": "Operator care points",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0191",
+   "name": "Water filtration and softening plant",
+   "assetGroup": "Water treatment",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-WTR",
+    "SEC-PWR",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-AGR"
+   ],
+   "description": "Sand, carbon and softener vessels with UV disinfection and feed pumps.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-FLM-01",
+     "role": "Filtration, softening and UV",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PMP-01",
+     "role": "Feed pumps",
+     "quantity": "2"
+    },
+    {
+     "assemblyCode": "AEL-PIP-01",
+     "role": "Pipework and valves",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-INS-01",
+     "role": "Pressure and flow instruments",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-ANL-01",
+     "role": "Water quality analysers",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0192",
+   "name": "Commercial display cooler",
+   "assetGroup": "Refrigeration",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT"
+   ],
+   "description": "Self-contained refrigerated display cooler or freezer at an outlet or site.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-CLR-01",
+     "role": "Display cooler",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0193",
+   "name": "Trailer and semi-trailer",
+   "assetGroup": "Fleet",
+   "sectors": [
+    "SEC-LOG",
+    "SEC-TRN",
+    "SEC-FNB",
+    "SEC-AGR",
+    "SEC-MIN",
+    "SEC-OIL",
+    "SEC-CEM"
+   ],
+   "description": "Towed trailer or semi-trailer with its body.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-TRL-01",
+     "role": "Trailer",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0194",
+   "name": "Agricultural tractor",
+   "assetGroup": "Mobile equipment",
+   "sectors": [
+    "SEC-AGR"
+   ],
+   "description": "Wheeled tractor with engine, transmission, power take-off and hydraulic linkage.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-VEH-01",
+     "role": "Tractor engine, transmission, brakes and cab",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-HPU-01",
+     "role": "Hydraulics and three-point linkage",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0195",
+   "name": "Laboratory and test instrument",
+   "assetGroup": "Laboratory",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-WTR",
+    "SEC-HLT",
+    "SEC-MIN",
+    "SEC-PLS",
+    "SEC-PPR",
+    "SEC-AGR"
+   ],
+   "description": "Benchtop or floor-standing laboratory analyser or physical tester.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-LIN-01",
+     "role": "Instrument",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0196",
+   "name": "SCADA and control room",
+   "assetGroup": "Automation",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Supervisory servers, operator workstations, HMIs and the control network.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-SCD-01",
+     "role": "SCADA, HMI and historian",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-NET-01",
+     "role": "Control network",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-UPS-01",
+     "role": "Control room UPS",
+     "quantity": "1"
+    }
+   ]
   }
  ]
 }

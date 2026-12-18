@@ -1,0 +1,323 @@
+{
+ "code": "AEL-FLM-01",
+ "name": "Media filter, softener and UV disinfection train",
+ "family": "Water treatment",
+ "status": "AUTHORED",
+ "description": "Pressure vessels holding sand, multimedia, activated carbon or ion-exchange resin, with multiport or automatic valves for service, backwash and regeneration, a brine tank for softeners, pressure gauges and flow meters, and an ultraviolet reactor with lamps, quartz sleeves and an intensity sensor.",
+ "function": "Remove suspended solids, chlorine, hardness and iron, and disinfect water to the process water specification.",
+ "performanceStandard": "Outlet turbidity, chlorine, hardness and iron within the water specification; differential pressure within limits; UV intensity above the alarm level; regenerations on schedule.",
+ "operatingContext": "Vessels are under mains or pump pressure; brine and regenerant chemicals corrode; exhausted carbon breeds bacteria; a failed UV lamp lets microbes through unnoticed without the intensity alarm.",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-WTR",
+  "SEC-PWR",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-AGR"
+ ],
+ "typicalAssets": [
+  "Sand and multimedia filters",
+  "Activated carbon filters",
+  "Water softeners",
+  "Iron and manganese removal filters",
+  "UV disinfection units"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-011"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_06_101",
+  "SAF_03_06_106",
+  "SAF_03_07_103",
+  "SAF_03_07_126",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Pressurized process liquid",
+  "Reverse osmosis pressure vessel",
+  "CIP chemical circuit",
+  "Mixed incompatible chemical inventory",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-FLM-01-C01",
+   "name": "Filter and softener vessels",
+   "function": "Hold the media under pressure"
+  },
+  {
+   "code": "AEL-FLM-01-C02",
+   "name": "Media and resin",
+   "function": "Remove solids, chlorine, hardness or iron"
+  },
+  {
+   "code": "AEL-FLM-01-C03",
+   "name": "Control valves and backwash",
+   "function": "Switch service, backwash and regeneration"
+  },
+  {
+   "code": "AEL-FLM-01-C04",
+   "name": "Brine system",
+   "function": "Regenerate softener resin"
+  },
+  {
+   "code": "AEL-FLM-01-C05",
+   "name": "UV reactor, lamps and sleeves",
+   "function": "Disinfect water"
+  },
+  {
+   "code": "AEL-FLM-01-C06",
+   "name": "Gauges, meters and analysers",
+   "function": "Show performance"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-FLM-01-FM01",
+   "component": "Media and resin",
+   "function": "",
+   "failureMode": "Outlet quality out of specification",
+   "failureMasterCode": "FM-I-D9951FCAD589",
+   "failureMasterLabel": "Filter fails to retain particles",
+   "mechanism": "Media exhausted, channelled or fouled; resin exhausted or fouled with iron",
+   "causes": [
+    "Missed backwash",
+    "Media loss",
+    "Iron fouling"
+   ],
+   "localEffect": "Turbid, hard or chlorinated water",
+   "endEffect": "Product quality and scaling problems",
+   "detectionMethods": [
+    "Outlet analysis",
+    "Hardness test"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-FLM-01-A002",
+    "AEL-FLM-01-A003",
+    "AEL-FLM-01-A004",
+    "AEL-FLM-01-A005",
+    "AEL-FLM-01-A006",
+    "AEL-FLM-01-A007",
+    "AEL-FLM-01-A009",
+    "AEL-FLM-01-A011",
+    "AEL-FLM-01-A012",
+    "AEL-FLM-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-FLM-01-FM02",
+   "component": "Control valves and backwash",
+   "function": "",
+   "failureMode": "Backwash or regeneration fails",
+   "failureMasterCode": "FM-I-C3D91CC54786",
+   "failureMasterLabel": "Valve fails to isolate flow",
+   "mechanism": "Valve seals worn, controller fault, timer lost",
+   "causes": [
+    "Seal wear",
+    "Power loss",
+    "Controller fault"
+   ],
+   "localEffect": "Exhausted media in service",
+   "endEffect": "Quality failure",
+   "detectionMethods": [
+    "Regeneration log"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-FLM-01-A001",
+    "AEL-FLM-01-A008",
+    "AEL-FLM-01-A010",
+    "AEL-FLM-01-A011",
+    "AEL-FLM-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-FLM-01-FM03",
+   "component": "UV reactor, lamps and sleeves",
+   "function": "",
+   "failureMode": "UV dose too low",
+   "failureMasterCode": "FM-I-DEBEF46A9F8C",
+   "failureMasterLabel": "Emitter fails to deliver required flow",
+   "mechanism": "Lamp ageing, sleeve fouling, ballast failure",
+   "causes": [
+    "Lamp life exceeded",
+    "Scale on sleeve"
+   ],
+   "localEffect": "Microbes pass",
+   "endEffect": "Product contamination",
+   "detectionMethods": [
+    "UV intensity alarm"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 81,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-FLM-01-A002",
+    "AEL-FLM-01-A004",
+    "AEL-FLM-01-A005",
+    "AEL-FLM-01-A006",
+    "AEL-FLM-01-A007",
+    "AEL-FLM-01-A008",
+    "AEL-FLM-01-A009",
+    "AEL-FLM-01-A012",
+    "AEL-FLM-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-FLM-01-FM04",
+   "component": "Filter and softener vessels",
+   "function": "",
+   "failureMode": "Vessel leak or internal failure",
+   "failureMasterCode": "FM-I-41A347CAF2DF",
+   "failureMasterLabel": "Static seal fails to contain liquid",
+   "mechanism": "Corrosion, lining damage, laterals broken so media escapes",
+   "causes": [
+    "Corrosion",
+    "Pressure surge"
+   ],
+   "localEffect": "Leak or media in outlet",
+   "endEffect": "Downstream blockage",
+   "detectionMethods": [
+    "Visual check",
+    "Media in strainer"
+   ],
+   "severity": 6,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-FLM-01-A001",
+    "AEL-FLM-01-A005",
+    "AEL-FLM-01-A010",
+    "AEL-FLM-01-A013",
+    "AEL-FLM-01-A016"
+   ]
+  },
+  {
+   "code": "AEL-FLM-01-FM05",
+   "component": "Brine system",
+   "function": "",
+   "failureMode": "Brine not drawn",
+   "failureMasterCode": "FM-I-11F6BA96F4C4",
+   "failureMasterLabel": "Flow path fails to pass fluid",
+   "mechanism": "Salt bridging, injector blocked, brine valve fault",
+   "causes": [
+    "Salt bridging",
+    "Blocked injector"
+   ],
+   "localEffect": "Resin not regenerated",
+   "endEffect": "Hard water",
+   "detectionMethods": [
+    "Salt level",
+    "Hardness test"
+   ],
+   "severity": 5,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-FLM-01-A002",
+    "AEL-FLM-01-A003",
+    "AEL-FLM-01-A013",
+    "AEL-FLM-01-A015"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the water filtration train itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The water filtration train does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the water filtration train because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
+ "statistics": {
+  "coverage": {
+   "covered": 16,
+   "notApplicable": 3,
+   "missing": [],
+   "complete": true
+  },
+  "components": 6,
+  "failureModes": 5,
+  "highCriticality": 1,
+  "activities": 16,
+  "tasks": 16,
+  "steps": 86,
+  "risks": 25,
+  "mitigations": 124,
+  "measurements": 0,
+  "criticalSteps": 21,
+  "importedTasks": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
+   "MT02.08": 1,
+   "MT03.01": 1,
+   "MT03.02": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT11": 6,
+   "AT12": 1,
+   "AT07": 2,
+   "AT06": 1,
+   "AT10": 1,
+   "AT05": 2,
+   "AT04": 1,
+   "AT13": 1,
+   "AT01": 1
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 10,
+   "AC01": 5,
+   "AC05": 1
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

@@ -1,0 +1,324 @@
+{
+ "code": "AEL-LIN-01",
+ "name": "Laboratory and test instrument",
+ "family": "Instrumentation",
+ "status": "AUTHORED",
+ "description": "Benchtop or floor-standing instrument with a sample path or test fixture, a sensor or measuring cell, a light source, detector or load cell, an electronics and software unit, calibration standards and a computer link for results.",
+ "function": "Measure samples accurately and repeatably so release, process and quality decisions are correct.",
+ "performanceStandard": "Calibration and verification results within the acceptance limits; quality control samples within control limits; results traceable and data secure.",
+ "operatingContext": "Reagents and samples may be hazardous; drift and contamination give wrong results without obvious failure; results feed product release, so measurement errors are hidden failures.",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-WTR",
+  "SEC-HLT",
+  "SEC-MIN",
+  "SEC-PLS",
+  "SEC-PPR",
+  "SEC-AGR"
+ ],
+ "typicalAssets": [
+  "Titrators and analysers",
+  "Spectrophotometers",
+  "Beverage and food analysers",
+  "Physical and packaging testers",
+  "Materials testing machines"
+ ],
+ "disciplineCodes": [
+  "DIS-005",
+  "DIS-041"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_06_101",
+  "SAF_03_08_004",
+  "SAF_03_07_103",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Pressurized process liquid",
+  "Hot surface",
+  "CIP chemical circuit",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-LIN-01-C01",
+   "name": "Sample path or test fixture",
+   "function": "Present the sample to the measurement"
+  },
+  {
+   "code": "AEL-LIN-01-C02",
+   "name": "Sensor, cell or load cell",
+   "function": "Measure the property"
+  },
+  {
+   "code": "AEL-LIN-01-C03",
+   "name": "Source and detector",
+   "function": "Generate and read the signal"
+  },
+  {
+   "code": "AEL-LIN-01-C04",
+   "name": "Electronics and software",
+   "function": "Calculate and store results"
+  },
+  {
+   "code": "AEL-LIN-01-C05",
+   "name": "Calibration standards",
+   "function": "Prove accuracy"
+  },
+  {
+   "code": "AEL-LIN-01-C06",
+   "name": "Data link",
+   "function": "Transfer results to the laboratory system"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-LIN-01-FM01",
+   "component": "Sensor, cell or load cell",
+   "function": "",
+   "failureMode": "Measurement drifts out of tolerance",
+   "failureMasterCode": "FM-I-DF46F308B1D1",
+   "failureMasterLabel": "Sensor fails to maintain accuracy",
+   "mechanism": "Electrode ageing, cell contamination, load cell drift",
+   "causes": [
+    "Ageing",
+    "Contamination",
+    "Overload"
+   ],
+   "localEffect": "Biased results",
+   "endEffect": "Wrong release decisions",
+   "detectionMethods": [
+    "Calibration check",
+    "QC samples"
+   ],
+   "severity": 8,
+   "occurrence": 5,
+   "detection": 5,
+   "rpn": 200,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-LIN-01-A002",
+    "AEL-LIN-01-A005",
+    "AEL-LIN-01-A006",
+    "AEL-LIN-01-A007",
+    "AEL-LIN-01-A011",
+    "AEL-LIN-01-A013",
+    "AEL-LIN-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-LIN-01-FM02",
+   "component": "Sample path or test fixture",
+   "function": "",
+   "failureMode": "Sample path blocked or fixture damaged",
+   "failureMasterCode": "FM-I-11F6BA96F4C4",
+   "failureMasterLabel": "Flow path fails to pass fluid",
+   "mechanism": "Tubing, valves or needles blocked; fixtures worn",
+   "causes": [
+    "Particles",
+    "Viscous samples",
+    "Wear"
+   ],
+   "localEffect": "No result or carry-over",
+   "endEffect": "Delays and contamination of results",
+   "detectionMethods": [
+    "System suitability"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-LIN-01-A001",
+    "AEL-LIN-01-A003",
+    "AEL-LIN-01-A004",
+    "AEL-LIN-01-A008",
+    "AEL-LIN-01-A010"
+   ]
+  },
+  {
+   "code": "AEL-LIN-01-FM03",
+   "component": "Source and detector",
+   "function": "",
+   "failureMode": "Signal weak or noisy",
+   "failureMasterCode": "FM-I-86B136E02B4D",
+   "failureMasterLabel": "Sensor fails to produce stable signal",
+   "mechanism": "Lamp ageing, detector degradation, optics dirty",
+   "causes": [
+    "Lamp life",
+    "Dirty optics"
+   ],
+   "localEffect": "Poor precision",
+   "endEffect": "Repeat tests, wrong results",
+   "detectionMethods": [
+    "Lamp energy check"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-LIN-01-A001",
+    "AEL-LIN-01-A002",
+    "AEL-LIN-01-A004",
+    "AEL-LIN-01-A006",
+    "AEL-LIN-01-A007",
+    "AEL-LIN-01-A008",
+    "AEL-LIN-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-LIN-01-FM04",
+   "component": "Electronics and software",
+   "function": "",
+   "failureMode": "Software or data fault",
+   "failureMasterCode": "FM-I-FD80AFE2B75B",
+   "failureMasterLabel": "Signal processing fails to update output",
+   "mechanism": "Software corruption, wrong method, unauthorised change",
+   "causes": [
+    "No change control",
+    "Power interruption"
+   ],
+   "localEffect": "Lost or wrong results",
+   "endEffect": "Data integrity breach",
+   "detectionMethods": [
+    "Audit trail review"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 105,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-LIN-01-A001",
+    "AEL-LIN-01-A003",
+    "AEL-LIN-01-A008",
+    "AEL-LIN-01-A009",
+    "AEL-LIN-01-A011",
+    "AEL-LIN-01-A012",
+    "AEL-LIN-01-A014",
+    "AEL-LIN-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-LIN-01-FM05",
+   "component": "Calibration standards",
+   "function": "",
+   "failureMode": "Standards expired or contaminated",
+   "failureMasterCode": "FM-I-DF46F308B1D1",
+   "failureMasterLabel": "Sensor fails to maintain accuracy",
+   "mechanism": "Standards out of date or mishandled",
+   "causes": [
+    "Poor control",
+    "Storage"
+   ],
+   "localEffect": "False calibration",
+   "endEffect": "Biased results",
+   "detectionMethods": [
+    "Standard register"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 105,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-LIN-01-A002",
+    "AEL-LIN-01-A005",
+    "AEL-LIN-01-A006",
+    "AEL-LIN-01-A013"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the laboratory instrument itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the laboratory instrument because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The laboratory instrument is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.05",
+   "subcategoryName": "Safety Rectification",
+   "reason": "The laboratory instrument has no guard, interlock or machinery safeguard to rectify beyond its enclosure; laboratory safety (chemical handling, fume cupboards, PPE) is managed by the laboratory safety programme, and mechanical testers with moving crossheads are covered by their maker’s interlocks checked in the calibration activity."
+  }
+ ],
+ "statistics": {
+  "coverage": {
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
+  },
+  "components": 6,
+  "failureModes": 5,
+  "highCriticality": 1,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 78,
+  "risks": 12,
+  "mitigations": 60,
+  "measurements": 0,
+  "criticalSteps": 9,
+  "importedTasks": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
+   "MT02.08": 0,
+   "MT03.01": 1,
+   "MT03.02": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 0,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT11": 4,
+   "AT04": 2,
+   "AT07": 1,
+   "AT15": 2,
+   "AT03": 1,
+   "AT12": 1,
+   "AT02": 1,
+   "AT05": 2,
+   "AT01": 1
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 7,
+   "AC01": 8
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

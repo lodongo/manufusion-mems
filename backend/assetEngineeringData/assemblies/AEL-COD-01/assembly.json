@@ -1,0 +1,318 @@
+{
+ "code": "AEL-COD-01",
+ "name": "Product coding and marking unit",
+ "family": "Packaging machinery",
+ "status": "AUTHORED",
+ "description": "Print head (inkjet, thermal transfer or laser scan head) on a bracket at the conveyor, an ink, ribbon or laser source unit, a product detector and encoder, and a controller with the message, date and lot data from the line system.",
+ "function": "Print every product or pack with the correct, legible date, lot and code in the right place.",
+ "performanceStandard": "Code complete, legible and correct on every pack; position within the format tolerance; no missed codes; message data match the production order.",
+ "operatingContext": "Solvent inks are flammable and harmful; laser beams can injure eyes; dirty heads and wrong messages cause product to be held or recalled.",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-PLS",
+  "SEC-PPR",
+  "SEC-LOG",
+  "SEC-MFG",
+  "SEC-AGR"
+ ],
+ "typicalAssets": [
+  "Continuous inkjet coders",
+  "Thermal inkjet coders",
+  "Laser coders",
+  "Thermal transfer overprinters"
+ ],
+ "disciplineCodes": [
+  "DIS-003",
+  "DIS-004"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_05_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Compressed air header"
+ ],
+ "components": [
+  {
+   "code": "AEL-COD-01-C01",
+   "name": "Print head",
+   "function": "Mark the product"
+  },
+  {
+   "code": "AEL-COD-01-C02",
+   "name": "Ink, ribbon or laser source",
+   "function": "Supply the marking medium or beam"
+  },
+  {
+   "code": "AEL-COD-01-C03",
+   "name": "Product detector and encoder",
+   "function": "Trigger and pace each print"
+  },
+  {
+   "code": "AEL-COD-01-C04",
+   "name": "Controller and message data",
+   "function": "Hold the correct message"
+  },
+  {
+   "code": "AEL-COD-01-C05",
+   "name": "Mounting bracket",
+   "function": "Hold the head at the set distance"
+  },
+  {
+   "code": "AEL-COD-01-C06",
+   "name": "Extraction or fume filter",
+   "function": "Remove solvent or laser fume"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-COD-01-FM01",
+   "component": "Print head",
+   "function": "",
+   "failureMode": "Print missing or illegible",
+   "failureMasterCode": "FM-I-6240EE8B1137",
+   "failureMasterLabel": "Marking system fails to apply readable information",
+   "mechanism": "Nozzle or printhead blocked, ribbon wrinkled, laser lens dirty",
+   "causes": [
+    "Dirty head",
+    "Ink viscosity wrong",
+    "Worn printhead"
+   ],
+   "localEffect": "Unreadable codes",
+   "endEffect": "Product held or recalled",
+   "detectionMethods": [
+    "Code check",
+    "Vision reader"
+   ],
+   "severity": 8,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-COD-01-A001",
+    "AEL-COD-01-A002",
+    "AEL-COD-01-A004",
+    "AEL-COD-01-A005",
+    "AEL-COD-01-A006",
+    "AEL-COD-01-A007",
+    "AEL-COD-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-COD-01-FM02",
+   "component": "Controller and message data",
+   "function": "",
+   "failureMode": "Wrong date or lot printed",
+   "failureMasterCode": "FM-I-38A3F64D8DD2",
+   "failureMasterLabel": "Logic executes unintended command",
+   "mechanism": "Wrong message selected or clock wrong; manual entry error",
+   "causes": [
+    "Manual entry",
+    "Clock drift",
+    "No interlock to order"
+   ],
+   "localEffect": "Wrong code on product",
+   "endEffect": "Recall and regulatory breach",
+   "detectionMethods": [
+    "Start-of-run check",
+    "Vision verification"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-COD-01-A003",
+    "AEL-COD-01-A005",
+    "AEL-COD-01-A009",
+    "AEL-COD-01-A010",
+    "AEL-COD-01-A012",
+    "AEL-COD-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-COD-01-FM03",
+   "component": "Product detector and encoder",
+   "function": "",
+   "failureMode": "Code missed or misplaced",
+   "failureMasterCode": "FM-I-FF50CB772600",
+   "failureMasterLabel": "Signal path fails to transmit detection",
+   "mechanism": "Detector dirty or misaligned; encoder slipping",
+   "causes": [
+    "Detector knocked",
+    "Encoder wheel worn"
+   ],
+   "localEffect": "Codes missing or off position",
+   "endEffect": "Product held",
+   "detectionMethods": [
+    "Vision reader",
+    "Missed code count"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-COD-01-A002",
+    "AEL-COD-01-A003",
+    "AEL-COD-01-A009",
+    "AEL-COD-01-A012",
+    "AEL-COD-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-COD-01-FM04",
+   "component": "Ink, ribbon or laser source",
+   "function": "",
+   "failureMode": "Ink system fault or ribbon break",
+   "failureMasterCode": "FM-I-11DC091F03FE",
+   "failureMasterLabel": "Metering unit fails to dispense required quantity",
+   "mechanism": "Ink pump or filters fail; ribbon tension or core faults; laser tube power fall-off",
+   "causes": [
+    "Filter blocked",
+    "Ribbon tension",
+    "Laser ageing"
+   ],
+   "localEffect": "Coder stops or prints faint",
+   "endEffect": "Line stops or product held",
+   "detectionMethods": [
+    "Coder alarms",
+    "Print darkness check"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-COD-01-A001",
+    "AEL-COD-01-A002",
+    "AEL-COD-01-A004",
+    "AEL-COD-01-A006",
+    "AEL-COD-01-A007",
+    "AEL-COD-01-A008",
+    "AEL-COD-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-COD-01-FM05",
+   "component": "Extraction or fume filter",
+   "function": "",
+   "failureMode": "Fume or solvent not removed",
+   "failureMasterCode": "FM-I-C07D9B5A7A6E",
+   "failureMasterLabel": "Filter fails to remove particles",
+   "mechanism": "Extraction filter saturated or fan failed",
+   "causes": [
+    "Filter not changed"
+   ],
+   "localEffect": "Fume in the work area",
+   "endEffect": "Operator exposure and lens contamination",
+   "detectionMethods": [
+    "Extraction flow indicator"
+   ],
+   "severity": 6,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-COD-01-A004",
+    "AEL-COD-01-A006",
+    "AEL-COD-01-A011"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the coder itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The coder is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the coder because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT02.06",
+   "subcategoryName": "Preventive Overhaul",
+   "reason": "The coder is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  },
+  {
+   "subcategoryCode": "MT02.07",
+   "subcategoryName": "Failure-Finding Maintenance",
+   "reason": "The coder has no hidden protective function: missed or wrong codes are detected by the start-of-run check and the vision verification, which are tested under the inspection and reject assembly (AEL-MDT-01)."
+  }
+ ],
+ "statistics": {
+  "coverage": {
+   "covered": 14,
+   "notApplicable": 5,
+   "missing": [],
+   "complete": true
+  },
+  "components": 6,
+  "failureModes": 5,
+  "highCriticality": 1,
+  "activities": 14,
+  "tasks": 14,
+  "steps": 74,
+  "risks": 18,
+  "mitigations": 68,
+  "measurements": 0,
+  "criticalSteps": 11,
+  "importedTasks": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 1,
+   "MT03.02": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT11": 6,
+   "AT04": 2,
+   "AT07": 2,
+   "AT01": 2,
+   "AT05": 1,
+   "AT13": 1
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 5,
+   "AC01": 9
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

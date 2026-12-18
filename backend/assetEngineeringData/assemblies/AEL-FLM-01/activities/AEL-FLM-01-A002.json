@@ -1,0 +1,466 @@
+{
+ "code": "AEL-FLM-01-A002",
+ "name": "Restore outlet quality",
+ "categoryCode": "MT01",
+ "categoryName": "Breakdown Maintenance",
+ "subcategoryCode": "MT01.02",
+ "subcategoryName": "Partial Breakdown",
+ "activityTypeCode": "AT11",
+ "activityTypeName": "Repair and Replacement",
+ "nature": "CHECK_AND_DO",
+ "objective": "Restore water quality when the train runs but quality is out.",
+ "trigger": "",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-FLM-01-FM01",
+  "AEL-FLM-01-FM03",
+  "AEL-FLM-01-FM05"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_06_101",
+  "SAF_03_06_106",
+  "SAF_03_07_103",
+  "SAF_03_07_126"
+ ],
+ "energySourceLabels": [
+  "Pressurized process liquid",
+  "Reverse osmosis pressure vessel",
+  "CIP chemical circuit",
+  "Mixed incompatible chemical inventory"
+ ],
+ "durationMinutes": 90,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_04_007"
+ ],
+ "maxInitialScore": 40,
+ "maxResidualScore": 6,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-FLM-01-A002-T01",
+   "sequence": 1,
+   "name": "Find and correct the failing stage",
+   "nature": "CHECK_AND_DO",
+   "machineState": "STOPPED_NOT_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_06_101",
+    "SAF_03_06_106",
+    "SAF_03_07_103",
+    "SAF_03_07_126"
+   ],
+   "energySourceLabels": [
+    "Pressurized process liquid",
+    "Reverse osmosis pressure vessel",
+    "CIP chemical circuit",
+    "Mixed incompatible chemical inventory"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Stop the water filtration train with its normal control and confirm it is stopped; do not open guards or reach into moving parts.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Test water after each stage to find the failing one.",
+     "phase": "TEST",
+     "minutes": 27,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_112",
+      "SAF_01_08_131"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Backwash or regenerate the stage, or replace the UV lamp or clean its sleeve.",
+     "phase": "EXECUTE",
+     "minutes": 27,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_112",
+      "SAF_01_08_131"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Retest outlet quality before release.",
+     "phase": "EXECUTE",
+     "minutes": 26,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_112",
+      "SAF_01_08_131"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Outlet within specification"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Media filter, softener and UV disinfection train"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_01_005",
+    "SAF_09_03_002",
+    "SAF_09_01_004"
+   ],
+   "durationMinutes": 90,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [
+     "AC16"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_04_007"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-FLM-01-A002-T01-R01",
+     "hazardCode": "SAF_01_09_112",
+     "hazardLabel": "Pressure test rupture",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_06_101",
+     "energySourceLabel": "Pressurized process liquid",
+     "exposure": "Pressure or leak testing of the water filtration train during ‘Find and correct the failing stage’; a failed joint or component releases stored energy.",
+     "consequence": "Struck by fragments or jet during a pressure test",
+     "injuryCodes": [
+      "INJ-PRS-01",
+      "INJ-PRS-05"
+     ],
+     "injuryLabels": [
+      "Blunt or penetrating injury from fragments",
+      "Fatal rupture or blast trauma"
+     ],
+     "impactCode": "SAF_02_01_009",
+     "initial": {
+      "P": 2,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 40,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PRS-HC02-01",
+       "controlLabel": "Select lower pressure process where feasible",
+       "hierarchyCode": "HC02",
+       "instruction": "Use hydrostatic rather than pneumatic testing wherever the design allows.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 16,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PRS-HC03-01",
+       "controlLabel": "Design-rated vessels, piping, fittings and relief protection",
+       "hierarchyCode": "HC03",
+       "instruction": "Fit a calibrated gauge and a relief valve set at the test pressure on the test rig.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 16,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PRS-HC04-03",
+       "controlLabel": "Control pressure testing with exclusion zone",
+       "hierarchyCode": "HC04",
+       "instruction": "Barrier the test area; nobody approaches the water filtration train until pressure is held and stable at the inspection stage.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PRS-HC05-01",
+       "controlLabel": "Impact eye and face protection",
+       "hierarchyCode": "HC05",
+       "instruction": "Face shield for the person inspecting joints under test.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 2,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-FLM-01-A002-T01-R02",
+     "hazardCode": "SAF_01_08_131",
+     "hazardLabel": "Chemical burns from concentrated solution",
+     "hazardCategory": "Chemicals",
+     "energySourceCode": "SAF_03_07_103",
+     "energySourceLabel": "CIP chemical circuit",
+     "exposure": "Concentrated treatment chemical, acid or caustic used in the water filtration train during ‘Find and correct the failing stage’.",
+     "consequence": "Chemical burns to eyes and skin",
+     "injuryCodes": [
+      "INJ-ACID-01",
+      "INJ-ACID-02"
+     ],
+     "injuryLabels": [
+      "Chemical skin burns",
+      "Corneal damage or permanent vision loss"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 24,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ACID-HC03-01",
+       "controlLabel": "Closed chemical transfer and dosing",
+       "hierarchyCode": "HC03",
+       "instruction": "Transfer chemical through the closed dosing pump or drum pump, not by pouring.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ACID-HC03-06",
+       "controlLabel": "Accessible emergency eyewash and shower as consequence mitigation",
+       "hierarchyCode": "HC03",
+       "instruction": "Confirm the eyewash and shower are working before starting.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ACID-HC04-01",
+       "controlLabel": "SDS-based assessment and chemical compatibility review",
+       "hierarchyCode": "HC04",
+       "instruction": "Read the SDS for each chemical used at the water filtration train; never mix chemicals.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ACID-HC05-01",
+       "controlLabel": "Chemical-resistant gloves selected by permeation data",
+       "hierarchyCode": "HC05",
+       "instruction": "Chemical-resistant gloves selected for the chemical.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-ACID-HC05-02",
+       "controlLabel": "Splash goggles and face shield",
+       "hierarchyCode": "HC05",
+       "instruction": "Splash goggles and face shield.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 40,
+   "maxResidualScore": 6,
+   "activityCode": "AEL-FLM-01-A002"
+  }
+ ]
+}

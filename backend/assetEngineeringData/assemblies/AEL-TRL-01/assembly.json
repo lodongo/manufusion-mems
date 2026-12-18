@@ -1,0 +1,352 @@
+{
+ "code": "AEL-TRL-01",
+ "name": "Trailer, semi-trailer and towed body",
+ "family": "Fleet",
+ "status": "AUTHORED",
+ "description": "Chassis with axles, hubs and bearings, air or mechanical brakes with ABS where fitted, leaf or air suspension, tyres and wheels, a kingpin or drawbar coupling, landing legs, a body (deck, curtains, box, tank or tipper), lighting and reflectors, and on refrigerated trailers a body seal.",
+ "function": "Carry the load safely and legally behind the towing vehicle, braking, steering and signalling as required.",
+ "performanceStandard": "Roadworthy: brakes balanced and within efficiency limits, tyres within tread and pressure limits, lights and reflectors working, coupling secure, body and load securing intact; passes the statutory inspection.",
+ "operatingContext": "Heavy, often overloaded, on rough roads; brake and tyre failures cause crashes; coupling and landing leg work involves crush hazards; trailers are often parked away from the depot.",
+ "sectors": [
+  "SEC-LOG",
+  "SEC-TRN",
+  "SEC-FNB",
+  "SEC-AGR",
+  "SEC-MIN",
+  "SEC-OIL",
+  "SEC-CEM"
+ ],
+ "typicalAssets": [
+  "Flatbed and side-curtain semi-trailers",
+  "Refrigerated and tanker semi-trailers",
+  "Tipper and lowbed trailers",
+  "Farm and equipment trailers"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-003"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_002",
+  "SAF_03_05_001",
+  "SAF_03_03_001",
+  "SAF_03_03_005"
+ ],
+ "energySourceLabels": [
+  "DC supply",
+  "Compressed air header",
+  "Suspended load",
+  "Inclined conveyor"
+ ],
+ "components": [
+  {
+   "code": "AEL-TRL-01-C01",
+   "name": "Axles, hubs and bearings",
+   "function": "Carry the load and let wheels turn"
+  },
+  {
+   "code": "AEL-TRL-01-C02",
+   "name": "Brakes and ABS",
+   "function": "Slow and hold the trailer"
+  },
+  {
+   "code": "AEL-TRL-01-C03",
+   "name": "Suspension",
+   "function": "Support the load and absorb shocks"
+  },
+  {
+   "code": "AEL-TRL-01-C04",
+   "name": "Tyres and wheels",
+   "function": "Carry the load on the road"
+  },
+  {
+   "code": "AEL-TRL-01-C05",
+   "name": "Coupling and landing legs",
+   "function": "Connect to the tractor and support when parked"
+  },
+  {
+   "code": "AEL-TRL-01-C06",
+   "name": "Body and load securing",
+   "function": "Hold the load"
+  },
+  {
+   "code": "AEL-TRL-01-C07",
+   "name": "Lighting and reflectors",
+   "function": "Signal and show the trailer"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-TRL-01-FM01",
+   "component": "Brakes and ABS",
+   "function": "",
+   "failureMode": "Brakes ineffective or unbalanced",
+   "failureMasterCode": "FM-I-A4190FE0CA3B",
+   "failureMasterLabel": "Brake system fails to develop required braking force",
+   "mechanism": "Lining wear, seized slack adjusters, air leaks or chamber failure",
+   "causes": [
+    "Wear",
+    "Corrosion",
+    "Air leaks"
+   ],
+   "localEffect": "Long stopping distance or pull",
+   "endEffect": "Crash",
+   "detectionMethods": [
+    "Brake test",
+    "Pre-trip check"
+   ],
+   "severity": 10,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 120,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-TRL-01-A001",
+    "AEL-TRL-01-A002",
+    "AEL-TRL-01-A003",
+    "AEL-TRL-01-A004",
+    "AEL-TRL-01-A005",
+    "AEL-TRL-01-A006",
+    "AEL-TRL-01-A007",
+    "AEL-TRL-01-A008",
+    "AEL-TRL-01-A009",
+    "AEL-TRL-01-A010",
+    "AEL-TRL-01-A011",
+    "AEL-TRL-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-TRL-01-FM02",
+   "component": "Tyres and wheels",
+   "function": "",
+   "failureMode": "Tyre failure",
+   "failureMasterCode": "FM-I-274DE656C155",
+   "failureMasterLabel": "Component fails to withstand applied load",
+   "mechanism": "Underinflation, overload, cuts or wear; loose wheel nuts",
+   "causes": [
+    "Low pressure",
+    "Overload",
+    "Loose nuts"
+   ],
+   "localEffect": "Blow-out or lost wheel",
+   "endEffect": "Crash",
+   "detectionMethods": [
+    "Tyre check",
+    "Wheel nut indicators"
+   ],
+   "severity": 10,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 120,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-TRL-01-A001",
+    "AEL-TRL-01-A005",
+    "AEL-TRL-01-A006",
+    "AEL-TRL-01-A007",
+    "AEL-TRL-01-A008",
+    "AEL-TRL-01-A012",
+    "AEL-TRL-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-TRL-01-FM03",
+   "component": "Axles, hubs and bearings",
+   "function": "",
+   "failureMode": "Hub bearing failure",
+   "failureMasterCode": "FM-I-1EA1063C5697",
+   "failureMasterLabel": "Bearing fails to support smooth rotation",
+   "mechanism": "Lubricant loss, seal failure or wrong preload",
+   "causes": [
+    "Seal leak",
+    "Overload"
+   ],
+   "localEffect": "Hot hub, wheel wobble",
+   "endEffect": "Wheel fire or wheel loss",
+   "detectionMethods": [
+    "Hub temperature",
+    "Play check"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-TRL-01-A001",
+    "AEL-TRL-01-A004",
+    "AEL-TRL-01-A006",
+    "AEL-TRL-01-A009",
+    "AEL-TRL-01-A012",
+    "AEL-TRL-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-TRL-01-FM04",
+   "component": "Coupling and landing legs",
+   "function": "",
+   "failureMode": "Coupling not secure",
+   "failureMasterCode": "FM-I-4EAE66D22C3B",
+   "failureMasterLabel": "Holding device fails to retain position",
+   "mechanism": "Kingpin or jaw wear; drawbar eye wear; legs fail",
+   "causes": [
+    "Wear",
+    "No lubrication",
+    "Wrong coupling"
+   ],
+   "localEffect": "Trailer separation or collapse",
+   "endEffect": "Fatal crash or crush injury",
+   "detectionMethods": [
+    "Coupling check",
+    "Legs check"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 3,
+   "rpn": 60,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-TRL-01-A001",
+    "AEL-TRL-01-A004",
+    "AEL-TRL-01-A005",
+    "AEL-TRL-01-A008",
+    "AEL-TRL-01-A014",
+    "AEL-TRL-01-A016"
+   ]
+  },
+  {
+   "code": "AEL-TRL-01-FM05",
+   "component": "Lighting and reflectors",
+   "function": "",
+   "failureMode": "Lights not working",
+   "failureMasterCode": "FM-I-D2D11745E92B",
+   "failureMasterLabel": "Luminaire fails to emit required light",
+   "mechanism": "Lamp, socket or wiring corrosion",
+   "causes": [
+    "Water ingress",
+    "Cable damage"
+   ],
+   "localEffect": "Trailer not visible",
+   "endEffect": "Collision and legal breach",
+   "detectionMethods": [
+    "Pre-trip check"
+   ],
+   "severity": 7,
+   "occurrence": 5,
+   "detection": 2,
+   "rpn": 70,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-TRL-01-A003",
+    "AEL-TRL-01-A005",
+    "AEL-TRL-01-A008",
+    "AEL-TRL-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-TRL-01-FM06",
+   "component": "Suspension",
+   "function": "",
+   "failureMode": "Suspension failure",
+   "failureMasterCode": "FM-I-A069BE4865B0",
+   "failureMasterLabel": "Suspension fails to support required height",
+   "mechanism": "Spring leaf crack, air bag leak, worn bushes",
+   "causes": [
+    "Overload",
+    "Rough roads"
+   ],
+   "localEffect": "Ride height loss, poor handling",
+   "endEffect": "Load damage and instability",
+   "detectionMethods": [
+    "Ride height check"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-TRL-01-A006",
+    "AEL-TRL-01-A015",
+    "AEL-TRL-01-A016"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The trailer is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the trailer because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The trailer has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
+ "statistics": {
+  "coverage": {
+   "covered": 16,
+   "notApplicable": 3,
+   "missing": [],
+   "complete": true
+  },
+  "components": 7,
+  "failureModes": 6,
+  "highCriticality": 4,
+  "activities": 16,
+  "tasks": 16,
+  "steps": 79,
+  "risks": 28,
+  "mitigations": 111,
+  "measurements": 0,
+  "criticalSteps": 6,
+  "importedTasks": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
+   "MT02.08": 0,
+   "MT03.01": 1,
+   "MT03.02": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 0,
+   "MT03.07": 1,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT11": 5,
+   "AT04": 2,
+   "AT08": 1,
+   "AT07": 2,
+   "AT14": 1,
+   "AT09": 1,
+   "AT15": 1,
+   "AT05": 2,
+   "AT13": 1
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 10,
+   "AC01": 5,
+   "AC20": 1
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

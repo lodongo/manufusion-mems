@@ -1,0 +1,357 @@
+{
+ "code": "AEL-BWS-01",
+ "name": "Bottle washer (soak and rinse)",
+ "family": "Packaging machinery",
+ "status": "AUTHORED",
+ "description": "Multi-tank machine where a carrier chain with bottle pockets passes the bottles through caustic soak tanks, hot water zones, spray rinse zones and a final fresh-water rinse; with heaters or heat exchangers, circulation pumps, spray headers, a label remover and screens, a pre-rinse and an infeed and discharge transfer.",
+ "function": "Deliver every bottle clean, free of labels and caustic, at the right temperature and rate for filling.",
+ "performanceStandard": "Caustic strength and temperature within the hygiene specification; final rinse free of caustic (phenolphthalein negative); label removal and bottle breakage within limits; carrier speed matched to the filler.",
+ "operatingContext": "Hot caustic (1.5–2.5 % at 75–85 °C) attacks skin and eyes; labels, glass and pulp block screens and nozzles; the carrier chain is long and heavy; failures cause dirty bottles and product recalls.",
+ "sectors": [
+  "SEC-FNB"
+ ],
+ "typicalAssets": [
+  "Returnable glass bottle washers",
+  "Crate washers",
+  "Keg washers"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-011"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_003",
+  "SAF_03_08_114",
+  "SAF_03_08_004",
+  "SAF_03_07_103",
+  "SAF_03_07_102",
+  "SAF_03_08_001",
+  "SAF_03_06_101",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Conveyor",
+  "Hot liquid product",
+  "Hot surface",
+  "CIP chemical circuit",
+  "Caustic inventory",
+  "Furnace",
+  "Pressurized process liquid",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-BWS-01-C01",
+   "name": "Carrier chain and bottle pockets",
+   "function": "Carry bottles through every zone"
+  },
+  {
+   "code": "AEL-BWS-01-C02",
+   "name": "Soak tanks and caustic",
+   "function": "Detach dirt and labels"
+  },
+  {
+   "code": "AEL-BWS-01-C03",
+   "name": "Heaters and heat exchangers",
+   "function": "Hold tank temperatures"
+  },
+  {
+   "code": "AEL-BWS-01-C04",
+   "name": "Spray headers and pumps",
+   "function": "Rinse inside and outside of the bottles"
+  },
+  {
+   "code": "AEL-BWS-01-C05",
+   "name": "Label remover and screens",
+   "function": "Remove labels and pulp from the caustic"
+  },
+  {
+   "code": "AEL-BWS-01-C06",
+   "name": "Infeed and discharge transfer",
+   "function": "Load and unload bottles without breakage"
+  },
+  {
+   "code": "AEL-BWS-01-C07",
+   "name": "Dosing and conductivity control",
+   "function": "Hold caustic strength"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-BWS-01-FM01",
+   "component": "Spray headers and pumps",
+   "function": "",
+   "failureMode": "Spray jets blocked or misaligned",
+   "failureMasterCode": "FM-I-D8E343C00397",
+   "failureMasterLabel": "Cleaning flow fails to reach required surfaces",
+   "mechanism": "Pulp, glass and scale block nozzles; jets knocked out of line",
+   "causes": [
+    "Screen failure",
+    "Hard water scale",
+    "Broken glass"
+   ],
+   "localEffect": "Bottles not rinsed inside",
+   "endEffect": "Dirty bottles to the filler",
+   "detectionMethods": [
+    "Jet check",
+    "Empty bottle inspection"
+   ],
+   "severity": 8,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 160,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-BWS-01-A002",
+    "AEL-BWS-01-A004",
+    "AEL-BWS-01-A006",
+    "AEL-BWS-01-A008",
+    "AEL-BWS-01-A011",
+    "AEL-BWS-01-A012",
+    "AEL-BWS-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-BWS-01-FM02",
+   "component": "Soak tanks and caustic",
+   "function": "",
+   "failureMode": "Caustic strength or temperature low",
+   "failureMasterCode": "FM-I-198937118842",
+   "failureMasterLabel": "Temperature controller fails to sustain target",
+   "mechanism": "Dosing pump or conductivity probe fails; heater fouled; carry-over dilutes caustic",
+   "causes": [
+    "Probe drift",
+    "Steam valve fault",
+    "Scale on heater"
+   ],
+   "localEffect": "Poor cleaning",
+   "endEffect": "Microbial contamination of product",
+   "detectionMethods": [
+    "Conductivity reading",
+    "Titration"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-BWS-01-A002",
+    "AEL-BWS-01-A005",
+    "AEL-BWS-01-A007",
+    "AEL-BWS-01-A010",
+    "AEL-BWS-01-A011",
+    "AEL-BWS-01-A012",
+    "AEL-BWS-01-A013",
+    "AEL-BWS-01-A014",
+    "AEL-BWS-01-A015",
+    "AEL-BWS-01-A016"
+   ]
+  },
+  {
+   "code": "AEL-BWS-01-FM03",
+   "component": "Carrier chain and bottle pockets",
+   "function": "",
+   "failureMode": "Carrier chain stretched or pocket broken",
+   "failureMasterCode": "FM-I-5CEA71902F07",
+   "failureMasterLabel": "Chain fails to maintain pitch",
+   "mechanism": "Chain and bushing wear; pockets crack from glass jams",
+   "causes": [
+    "Lack of lubrication",
+    "Jams",
+    "Age"
+   ],
+   "localEffect": "Bottles misaligned at transfers",
+   "endEffect": "Breakage, jams and stoppage",
+   "detectionMethods": [
+    "Chain stretch measurement",
+    "Breakage count"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-BWS-01-A001",
+    "AEL-BWS-01-A003",
+    "AEL-BWS-01-A004",
+    "AEL-BWS-01-A006",
+    "AEL-BWS-01-A007",
+    "AEL-BWS-01-A008",
+    "AEL-BWS-01-A010",
+    "AEL-BWS-01-A014",
+    "AEL-BWS-01-A017"
+   ]
+  },
+  {
+   "code": "AEL-BWS-01-FM04",
+   "component": "Label remover and screens",
+   "function": "",
+   "failureMode": "Label remover or screen blocked",
+   "failureMasterCode": "FM-I-D9951FCAD589",
+   "failureMasterLabel": "Filter fails to retain particles",
+   "mechanism": "Labels and pulp overload the screen; remover drive fails",
+   "causes": [
+    "High label load",
+    "Drive failure"
+   ],
+   "localEffect": "Pulp in caustic and nozzles",
+   "endEffect": "Blocked jets, dirty bottles",
+   "detectionMethods": [
+    "Screen differential",
+    "Visual check"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-BWS-01-A002",
+    "AEL-BWS-01-A005"
+   ]
+  },
+  {
+   "code": "AEL-BWS-01-FM05",
+   "component": "Infeed and discharge transfer",
+   "function": "",
+   "failureMode": "Transfer mistiming breaks bottles",
+   "failureMasterCode": "FM-I-9A7DBE986D34",
+   "failureMasterLabel": "Positioning system fails to reach target",
+   "mechanism": "Cam or drive wear; overload clutch trips; timing lost",
+   "causes": [
+    "Clutch wear",
+    "Wrong adjustment"
+   ],
+   "localEffect": "Bottle breakage",
+   "endEffect": "Glass in machine and stoppage",
+   "detectionMethods": [
+    "Breakage count",
+    "Clutch trip log"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-BWS-01-A001",
+    "AEL-BWS-01-A003",
+    "AEL-BWS-01-A008",
+    "AEL-BWS-01-A012",
+    "AEL-BWS-01-A016",
+    "AEL-BWS-01-A017"
+   ]
+  },
+  {
+   "code": "AEL-BWS-01-FM06",
+   "component": "Dosing and conductivity control",
+   "function": "",
+   "failureMode": "Final rinse contains caustic",
+   "failureMasterCode": "FM-I-DF46F308B1D1",
+   "failureMasterLabel": "Sensor fails to maintain accuracy",
+   "mechanism": "Rinse water valve or conductivity sensor fails so caustic carries over",
+   "causes": [
+    "Valve stuck",
+    "Sensor fouled"
+   ],
+   "localEffect": "Caustic in bottles",
+   "endEffect": "Product contamination and injury risk to consumers",
+   "detectionMethods": [
+    "Phenolphthalein test",
+    "Rinse conductivity"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 3,
+   "rpn": 60,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-BWS-01-A005",
+    "AEL-BWS-01-A009",
+    "AEL-BWS-01-A013",
+    "AEL-BWS-01-A015"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the bottle washer itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the bottle washer because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
+ "statistics": {
+  "coverage": {
+   "covered": 17,
+   "notApplicable": 2,
+   "missing": [],
+   "complete": true
+  },
+  "components": 7,
+  "failureModes": 6,
+  "highCriticality": 1,
+  "activities": 17,
+  "tasks": 17,
+  "steps": 94,
+  "risks": 47,
+  "mitigations": 204,
+  "measurements": 0,
+  "criticalSteps": 32,
+  "importedTasks": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
+   "MT02.08": 1,
+   "MT03.01": 1,
+   "MT03.02": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT12": 4,
+   "AT04": 2,
+   "AT08": 1,
+   "AT07": 1,
+   "AT09": 1,
+   "AT06": 1,
+   "AT10": 1,
+   "AT05": 2,
+   "AT11": 2,
+   "AT13": 1,
+   "AT01": 1
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 13,
+   "AC01": 4
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

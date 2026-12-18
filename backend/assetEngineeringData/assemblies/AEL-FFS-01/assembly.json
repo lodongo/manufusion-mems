@@ -1,0 +1,329 @@
+{
+ "code": "AEL-FFS-01",
+ "name": "Form-fill-seal and flow-wrap sealing unit",
+ "family": "Packaging machinery",
+ "status": "AUTHORED",
+ "description": "Film reel unwind with dancer and splicing, a forming collar or folding box, film transport belts or rollers, heated longitudinal and cross seal jaws with temperature control, a knife, the product dosing interface (auger, multihead weigher or volumetric cups), a print-mark sensor and a servo or cam drive.",
+ "function": "Form, fill and seal packs with the right product quantity, tight seals and the right length.",
+ "performanceStandard": "Seals pass the leak and strength test; pack length and print registration within tolerance; fill weight within the legal and customer limits; jaw temperatures within ±3 °C.",
+ "operatingContext": "Hot jaws, knives and pinch points move fast; film variation and product in the seal cause leaks; poor registration wastes film; weight errors breach packaging law.",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-PLS",
+  "SEC-PPR",
+  "SEC-LOG",
+  "SEC-MFG",
+  "SEC-AGR"
+ ],
+ "typicalAssets": [
+  "Vertical form-fill-seal machines",
+  "Horizontal flow wrappers",
+  "Sachet and stick pack machines",
+  "Premade pouch fillers"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-004"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_08_004",
+  "SAF_03_05_001",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Hot surface",
+  "Compressed air header",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-FFS-01-C01",
+   "name": "Film unwind and splicer",
+   "function": "Feed film at constant tension"
+  },
+  {
+   "code": "AEL-FFS-01-C02",
+   "name": "Forming collar or folder",
+   "function": "Form the film into a tube or wrap"
+  },
+  {
+   "code": "AEL-FFS-01-C03",
+   "name": "Film transport",
+   "function": "Pull film the set length"
+  },
+  {
+   "code": "AEL-FFS-01-C04",
+   "name": "Seal jaws and heaters",
+   "function": "Make longitudinal and cross seals"
+  },
+  {
+   "code": "AEL-FFS-01-C05",
+   "name": "Knife",
+   "function": "Cut packs apart"
+  },
+  {
+   "code": "AEL-FFS-01-C06",
+   "name": "Dosing interface",
+   "function": "Deliver the product charge"
+  },
+  {
+   "code": "AEL-FFS-01-C07",
+   "name": "Registration sensor and drive",
+   "function": "Keep print and length in register"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-FFS-01-FM01",
+   "component": "Seal jaws and heaters",
+   "function": "",
+   "failureMode": "Seals leak or are weak",
+   "failureMasterCode": "FM-I-0961766E7D22",
+   "failureMasterLabel": "Sealing system fails to maintain process conditions",
+   "mechanism": "Jaw temperature, pressure or dwell wrong; product in the seal; worn jaw faces",
+   "causes": [
+    "Heater or thermocouple failure",
+    "Worn jaw serrations",
+    "Product in seal zone"
+   ],
+   "localEffect": "Leaking packs",
+   "endEffect": "Product spoilage and complaints",
+   "detectionMethods": [
+    "Leak test",
+    "Seal strength test"
+   ],
+   "severity": 8,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 160,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-FFS-01-A001",
+    "AEL-FFS-01-A002",
+    "AEL-FFS-01-A003",
+    "AEL-FFS-01-A004",
+    "AEL-FFS-01-A005",
+    "AEL-FFS-01-A006",
+    "AEL-FFS-01-A007",
+    "AEL-FFS-01-A008",
+    "AEL-FFS-01-A010",
+    "AEL-FFS-01-A011",
+    "AEL-FFS-01-A012",
+    "AEL-FFS-01-A013",
+    "AEL-FFS-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-FFS-01-FM02",
+   "component": "Registration sensor and drive",
+   "function": "",
+   "failureMode": "Print out of register or wrong length",
+   "failureMasterCode": "FM-I-9A7DBE986D34",
+   "failureMasterLabel": "Positioning system fails to reach target",
+   "mechanism": "Mark sensor dirty or set wrong; transport belts worn",
+   "causes": [
+    "Dirty sensor",
+    "Belt wear",
+    "Film stretch"
+   ],
+   "localEffect": "Cut through print",
+   "endEffect": "Film waste, rejected packs",
+   "detectionMethods": [
+    "Visual check",
+    "Length measurement"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 75,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-FFS-01-A002",
+    "AEL-FFS-01-A005",
+    "AEL-FFS-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-FFS-01-FM03",
+   "component": "Dosing interface",
+   "function": "",
+   "failureMode": "Fill weight out of limit",
+   "failureMasterCode": "FM-I-11DC091F03FE",
+   "failureMasterLabel": "Metering unit fails to dispense required quantity",
+   "mechanism": "Auger or cups worn, weigher out of calibration, product flow varies",
+   "causes": [
+    "Wear",
+    "Calibration drift",
+    "Product bridging"
+   ],
+   "localEffect": "Under- or over-filled packs",
+   "endEffect": "Legal breach or give-away",
+   "detectionMethods": [
+    "Checkweigher",
+    "Weight sampling"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-FFS-01-A003",
+    "AEL-FFS-01-A004",
+    "AEL-FFS-01-A005",
+    "AEL-FFS-01-A006",
+    "AEL-FFS-01-A010",
+    "AEL-FFS-01-A013",
+    "AEL-FFS-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-FFS-01-FM04",
+   "component": "Film transport",
+   "function": "",
+   "failureMode": "Film tracking off or tearing",
+   "failureMasterCode": "FM-I-F7A108CF575B",
+   "failureMasterLabel": "Conveyor fails to transport material",
+   "mechanism": "Pull belts worn or vacuum lost; unwind tension wrong; splice failure",
+   "causes": [
+    "Belt wear",
+    "Dancer fault",
+    "Poor splice"
+   ],
+   "localEffect": "Film breaks or wanders",
+   "endEffect": "Stoppage and waste",
+   "detectionMethods": [
+    "Stop log",
+    "Visual check"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 75,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-FFS-01-A001",
+    "AEL-FFS-01-A006",
+    "AEL-FFS-01-A007",
+    "AEL-FFS-01-A008",
+    "AEL-FFS-01-A009"
+   ]
+  },
+  {
+   "code": "AEL-FFS-01-FM05",
+   "component": "Knife",
+   "function": "",
+   "failureMode": "Packs not cut cleanly",
+   "failureMasterCode": "FM-I-274DE656C155",
+   "failureMasterLabel": "Component fails to withstand applied load",
+   "mechanism": "Knife edge worn or chipped; anvil worn",
+   "causes": [
+    "Wear",
+    "Product contamination"
+   ],
+   "localEffect": "Packs joined or torn",
+   "endEffect": "Rejects and jams",
+   "detectionMethods": [
+    "Visual check"
+   ],
+   "severity": 4,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-FFS-01-A004",
+    "AEL-FFS-01-A008",
+    "AEL-FFS-01-A012",
+    "AEL-FFS-01-A015"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the form-fill-seal unit itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the form-fill-seal unit because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT02.07",
+   "subcategoryName": "Failure-Finding Maintenance",
+   "reason": "The form-fill-seal unit has no hidden protective or standby function: its failures are evident in normal operation, so failure-finding proof testing does not apply. Protective devices around it are tested under the safeguarding and instrument assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The form-fill-seal unit is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  }
+ ],
+ "statistics": {
+  "coverage": {
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
+  },
+  "components": 7,
+  "failureModes": 5,
+  "highCriticality": 0,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 82,
+  "risks": 33,
+  "mitigations": 126,
+  "measurements": 0,
+  "criticalSteps": 24,
+  "importedTasks": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 0,
+   "MT02.06": 1,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 1,
+   "MT03.02": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT11": 6,
+   "AT04": 2,
+   "AT12": 1,
+   "AT07": 2,
+   "AT01": 2,
+   "AT05": 1,
+   "AT13": 1
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 8,
+   "AC01": 7
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}
