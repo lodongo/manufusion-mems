@@ -23,8 +23,8 @@ const canonical=(v:any):any=>Array.isArray(v)?v.map(canonical):v&&typeof v==='ob
 const canon=(v:unknown)=>JSON.stringify(canonical(v));
 const arr=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'):[];
 const s=(v:unknown)=>typeof v==='string'?v:'';
-const SUBS=MAINTENANCE_PROGRAM_V2.flatMap(g=>g.subcategories.map(x=>x.code));
-const SUBSET=new Set(SUBS);
+const SUBS:string[]=MAINTENANCE_PROGRAM_V2.flatMap(g=>g.subcategories.map(x=>x.code as string));
+const SUBSET=new Set<string>(SUBS);
 export const CANDIDATE_CODE=/^ASM-T-\d{4}$/;
 export const CLASS_CODE=/^[A-Z]{2}-[A-Z0-9]{2,4}-[A-Z0-9]{2,4}-\d{3}$/;
 export const PART={taxonomy:'TAXONOMY',catalogue:'CANDIDATES-CATALOGUE',preview:'PREVIEW-V4',classes:(cat:string)=>'CLASSES-'+cat,candidate:(code:string)=>'CANDIDATE-'+code};

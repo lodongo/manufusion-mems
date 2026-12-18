@@ -204,18 +204,19 @@ jobs:
           '
           # Deployment is not green until the current revision's full master projection is verified.
           sync_ok=false
-          for attempt in $(seq 1 60); do
+          for attempt in $(seq 1 90); do
             if curl --max-time 60 --fail --silent --show-error "$URL/health?masterSync=1" > "$RUNNER_TEMP/mems-master-sync.json"; then
               if node --input-type=module -e '
                 import {readFileSync} from "node:fs";
                 const h=JSON.parse(readFileSync(process.env.RUNNER_TEMP+"/mems-master-sync.json","utf8"));
                 const m=h.masterSync;
-                if(m?.asset?.status==="failed")console.log("Asset catalogue synchronization failed: "+JSON.stringify({kind:m.asset.failureKind||"unknown",stage:m.asset.failureStage||"unknown",part:m.asset.failedPart||"",code:m.asset.failureCode,retryable:m.asset.retryable,reason:m.asset.failureReason}));
+                if(m?.engineeringLibrary?.verified!==true)console.log("Engineering library not verified: "+JSON.stringify(m?.engineeringLibrary||{}));
+                if(m?.libraryMigration?.verified!==true)console.log("Library migration not complete: "+JSON.stringify(m?.libraryMigration||{}));
                 if(m?.failureDiagnostics?.verified!==true)console.log("Failure diagnostics metadata not verified: "+JSON.stringify({verified:m?.failureDiagnostics?.verified,version:m?.failureDiagnostics?.version,revision:m?.failureDiagnostics?.revision}));
                 if(m?.safety?.verified!==true)console.log("Safety/HR metadata not verified.");
-                if(h.revision!==process.env.GITHUB_SHA||!m?.safety?.verified||m?.failureDiagnostics?.verified!==true||m.failureDiagnostics.revision!==process.env.GITHUB_SHA||m?.asset?.verified!==true||!String(m.asset.alignmentRevision||"").endsWith("-"+process.env.GITHUB_SHA))process.exit(1);
-                console.log("Master database readback verified: "+m.asset.verifiedParts+"/"+m.asset.totalParts+" V3 parts; "+m.safety.lists+" controlled lists; "+m.safety.hrSkills+" GitHub HR skills.");
-                console.log(JSON.stringify(m.asset.totals));
+                if(h.revision!==process.env.GITHUB_SHA||!m?.safety?.verified||m?.failureDiagnostics?.verified!==true||m.failureDiagnostics.revision!==process.env.GITHUB_SHA||m?.engineeringLibrary?.verified!==true||m.engineeringLibrary.revision!==process.env.GITHUB_SHA||m?.libraryMigration?.verified!==true)process.exit(1);
+                console.log("Master database readback verified: engineering library "+m.engineeringLibrary.activeReleaseId+"; library migration "+m.libraryMigration.state+"; "+m.safety.lists+" controlled lists; "+m.safety.hrSkills+" GitHub HR skills.");
+                console.log(JSON.stringify(m.libraryMigration.totals));
                 console.log("Asset failure diagnostics verified: "+JSON.stringify(m.failureDiagnostics));
               '; then sync_ok=true; break; fi
             fi

@@ -444,3 +444,10 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - Maintenance assessment: adopted library activities are pre-filled. **+ Add activity** offers to copy another library activity of the assembly, with search and a contained, lazily scrolled list.
 - Checked at 360, 390 and 768 px, in Daylight and Dark, with no page errors and no horizontal overflow.
 
+
+## One library: V3 merged, migrated and removed (2026-12-18)
+
+- MEMS Admin, PRC · **Asset catalog** now shows the merged engineering library read-only: **Asset classes**, **Candidate assemblies** (activities, then tasks), **Tools reconciliation** and **Migration** status. Every table is a RichTable (search, column filters, sort, move/show columns, Excel export, saved templates) sized to the screen with its own scroll; the back button stays on top.
+- The V3 upload screen (`AssetDictionaryAdmin`), the V4 preview screen and the organization **Engineering library migration** screen are removed: migration runs automatically once on deploy.
+- Organization AST · Asset catalog shows the library version and counts; there is no import step.
+- Checked at 360, 390 and 768 px, in Daylight and Dark, with no page errors and no horizontal overflow.

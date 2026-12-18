@@ -2,34 +2,27 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
-test('V3 synchronization covers every catalogue population and verifies source and output checksums',()=>{
- const s=read('backend/assetCatalogueV3.ts');
- assert.match(s,/new Set\(\['assetClasses','assemblyTypes','assetClassAssemblies','maintenanceActivities','riskScenarioProfiles'\]\)/);
- for(const field of ['assetClassesReviewed','assemblyTypesReviewed','assetAssemblyMappingsReviewed','activitiesReviewed','riskProfilesReviewed'])assert.match(s,new RegExp('totals\\.'+field+'===COUNTS\\.'));
- assert.match(s,/verifyV3Part\(p,str\(source\?\.data\.json\)\)/);
- assert.match(s,/hash\(str\(data\.json\)\)!==data\.sha256/);
- assert.match(s,/verifiedProjection\(data\)/);
- assert.match(s,/contentSha256:hash\(rawJson\)/);
- assert.match(s,/process\.env\.MEMS_DEPLOY_SHA/);
- assert.match(s,/enrichAssetActivity\(row,/);
-});
-test('development deploy verification requires database master readback for the exact commit',()=>{
+
+test('development deploy verification requires the engineering library and the library migration for the exact commit',()=>{
  const server=read('backend/platform/server.ts'),workflow=read('.github/workflows/deploy-development.yml');
- assert.match(server,/syncControlledSafetyMetadata\(true\)\.then\(async s=>/);
- assert.match(server,/await syncAllAssetMetadata\(\)/);
+ assert.match(server,/await ensureEngineeringLibrary\(\)\)\);console\.log\('Engineering library migration: '\+JSON\.stringify\(await runLibraryMigration\(\)\)\)/);
+ assert.match(server,/libraryMigration:await libraryMigrationHealth\(\)/);
+ assert.doesNotMatch(server,/assetCatalogueV3|syncAllAssetMetadata/);
  assert.match(workflow,/masterSync=1/);
- assert.match(workflow,/m\?\.asset\?\.verified!==true/);
- assert.match(workflow,/endsWith\("-"\+process\.env\.GITHUB_SHA\)/);
+ assert.match(workflow,/m\?\.engineeringLibrary\?\.verified!==true\|\|m\.engineeringLibrary\.revision!==process\.env\.GITHUB_SHA\|\|m\?\.libraryMigration\?\.verified!==true/);
+ assert.match(workflow,/m\?\.failureDiagnostics\?\.verified!==true/);
 });
 
-test('development sync resumes failed transient seeds without bypassing verification',()=>{
- const s=read('backend/assetCatalogueV3.ts'),w=read('.github/workflows/deploy-development.yml');
- assert.match(s,/Promise.allSettled\(batch.map\(retryAssetPart\)\)/);
- assert.match(s,/attempt>=2\|\|!retryableSync\(e\)/);
- assert.match(s,/Date.now\(\)-lastAlignmentAttempt>=15000/);
- assert.match(s,/d.retryable===true/);
- assert.match(s,/void syncAllAssetMetadata\(\).catch/);
- assert.match(s,/failureKind:assetSyncFailureKind\(e\),failureStage:stage,failedPart/);
- assert.match(w,/m\?\.failureDiagnostics\?\.verified!==true/);
- assert.match(w,/m\?\.asset\?\.verified!==true/);
+test('the library migration is gated, idempotent, leased, audited and deletes V3 stores last',()=>{
+ const s=read('backend/libraryMigration.ts');
+ const gate=s.indexOf('await libraryMigrationGate()'),orgs=s.indexOf('await migrateOrganization('),v3=s.indexOf('for(const c of V3_STORES)removed+=await deleteCollection(c)');
+ assert.ok(gate>0&&orgs>gate&&v3>orgs,'gate, then organizations, then V3 stores');
+ assert.match(s,/if\(failures\.length\)\{/);
+ assert.match(s,/state:'complete'/);
+ assert.match(s,/takeLease\(owner\)/);
+ assert.match(s,/MATCH_THRESHOLD=50/);
+ for(const a of ['system.library_migration.organization','system.library_migration.complete','system.library_migration.blocked'])assert.ok(s.includes(a),a);
+ // Finance postings and audit are never deleted; executed work orders are kept and flagged.
+ assert.match(s,/catalogueRetired:/);
+ assert.doesNotMatch(s,/audit_events'\)|fin_journal\/'\+/);
 });

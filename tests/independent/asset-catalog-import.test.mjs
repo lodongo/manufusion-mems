@@ -40,19 +40,9 @@ test('UTF-8 chunks are lossless, <=650kB each and do not break emoji or Asian ch
     }
 });
 
-test('asset upload uses unique sessions, verified parts, targeted retries and safe activation',()=>{
-    const ui=read('src/admin/AssetDictionaryAdmin.tsx');
+test('the asset catalogue has no separate upload: classes come only from the engineering library release',()=>{
     const api=read('backend/assets.ts');
-    assert.ok(ui.includes('catalogUploadIssue(\'assets\',parsed)'));
-    assert.ok(ui.includes("'admin/material_catalog'"));
-    assert.ok(ui.includes('splitUtf8UploadParts(textAll)'));
-    assert.ok(ui.includes("'/api/admin/assets/catalog/chunk',{uploadId,index,data:payload,sha256:partHash}"));
-    assert.ok(ui.includes('missingChunks.filter(i=>Number.isInteger(i)'));
-    assert.ok(ui.includes('if(res.ok)reload()'));
-    assert.ok(api.includes('assetUploadPath(ctx.body.uploadId)'));
-    assert.ok(api.includes("/^[a-f0-9]{32}$/"));
-    assert.ok(api.includes('Upload part checksum mismatch. Retry this part.'));
-    assert.ok(api.includes('retryable:true,missingChunks'));
-    assert.ok(api.includes('if (errors.length) return reject(errors, warnings)'));
-    assert.ok(api.includes('await writeDoc(POINTER,'));
+    for(const route of ['/api/admin/assets/catalog/chunk','/api/admin/assets/dictionary/upload','/api/admin/assets/dictionary/activate','/api/org/assets/dictionary/import'])assert.ok(!api.includes(route),route+' removed');
+    assert.ok(api.includes('return libraryDictionary();'));
+    assert.ok(!api.includes('module_workspaces/AST/settings/dictionary'),'no V3 pointer');
 });

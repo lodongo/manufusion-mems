@@ -24,7 +24,8 @@ import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {statutoryActivitiesForAssembly} from '../../backend/assetPmMasterDefaults';
-import {V4_CANDIDATE_ACTIVITIES} from '../../backend/assetCatalogueV4Candidates';
+// The V4 preview is kept as the library's preview part (the earlier source module was removed).
+const V4_CANDIDATE_ACTIVITIES=(JSON.parse(readFileSync(new URL('../../backend/assetEngineeringData/previews/v4.json',import.meta.url),'utf8')) as {activities:unknown[]}).activities;
 import {MAINTENANCE_PROGRAM_V2} from '../../src/shared/maintenanceProgramClassification';
 
 type Obj=Record<string,any>;

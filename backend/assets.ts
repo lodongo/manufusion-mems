@@ -1,4 +1,5 @@
-import {assetCatalogueV3Routes,assetMaintenanceDefaults,readAssetMaintenanceDefaults} from './assetCatalogueV3';
+import {libraryDictionary,classMaintenanceDefaults,classAssemblyMappings,type LibraryDictionary} from './libraryDictionary';
+import {candidateAssemblyDefaults} from './libraryCandidateCatalogue';
 import {equipmentDefaultsPending} from './equipmentDefaultAssemblies';
 import {compareAssetTools} from './assetToolReconciliation.mjs';
 import {publishedToolCatalogueForReconciliation} from './maintenanceToolCatalogue';
@@ -39,12 +40,9 @@ import { allowedTargets, lifecycleOf } from './astLifecycleModel';
 // ---------------------------------------------------------------------------
 // Asset Management (AST)
 //
-// 1. Asset master dictionary (MEMS-wide reference, versioned):
-//    module_workspaces/AST/settings/dictionary                { activeVid, ... } pointer
-//    module_workspaces/AST/dictionary_versions/{vid}          version record and status
-//    module_workspaces/AST/dictionary_versions/{vid}/upload/* raw upload chunks (deleted after processing)
-//    module_workspaces/AST/dictionary_versions/{vid}/parts/*  validated sections stored as JSON text
-//    Upload and validation by MEMS admins; activation by a super admin only, after typing the version.
+// 1. Asset master dictionary: the asset classes, attributes and taxonomy of the active verified Asset Engineering
+//    Library release (libraryDictionary.ts). It is edited in GitHub and approved in MEMS Admin; there is no separate
+//    upload. Classes map to library assemblies, which carry the activities, tasks and task safety.
 //
 // 2. Organization asset register:
 //    organizations/{orgId}/assets/{AST-000001}
@@ -54,240 +52,27 @@ import { allowedTargets, lifecycleOf } from './astLifecycleModel';
 // ---------------------------------------------------------------------------
 
 const AST_ROOT = 'module_workspaces/AST';
-// Must be a document path (even number of segments). The earlier path module_workspaces/AST/dictionary named a
-// collection, so Firestore rejected the write with 400 INVALID_ARGUMENT and the catalog never showed as loaded.
-const POINTER = `${AST_ROOT}/settings/dictionary`;
-const VERSIONS = `${AST_ROOT}/dictionary_versions`;
-const MAX_UPLOAD_BYTES = 48_000_000;
-const MAX_CHUNKS = 140;
-const PART_BYTES = 700_000;
-const SECTIONS = ['attributeDomains', 'attributes', 'profiles', 'groups', 'categories', 'subcategories', 'assetClasses'] as const;
-type Section = (typeof SECTIONS)[number];
 const DATA_TYPES = ['text', 'integer', 'decimal', 'boolean', 'date', 'enum', 'multi_select', 'country', 'currency', 'file'];
-const VID_RE = /^v\d{1,3}_\d{1,3}_\d{1,3}$/;
 const TAG_RE = /^AST-\d{6}$/;
 const NODE_ID_RE = /^[A-Za-z0-9_-]{1,120}$/;
 const LOCATION_LEVELS = ['site', 'department', 'cost_center', 'work_center'];
 
-const vidOf = (version: string) => `v${version.replace(/\./g, '_')}`;
 /** Any sensible code: letters, digits and common separators. No codification format is imposed on the catalog. */
 const CODE_RE = /^[A-Za-z0-9][A-Za-z0-9._ \/-]{0,59}$/;
-/** The one catalog kept in the database; each upload overrides it. */
-const CATALOG_VID = 'current';
-const STAGING = `${VERSIONS}/staging`;
-/** Mobile uploads use an isolated session so another user's upload cannot replace its parts. */
-function assetUploadPath(input:unknown):string{
-    const id=str(input);
-    if(!id)return STAGING; // Backward compatibility for earlier clients.
-    if(!/^[a-f0-9]{32}$/.test(id))throw new HttpError(400,'Invalid asset upload session ID.');
-    return `${VERSIONS}/staging_${id}`;
-}
-
 function rec(ctx: SecureContext, category: string, action: string, target: string, details = '', orgId = '') {
     return audit([{ category, action, actor: ctx.actor, meta: ctx.meta, target: { label: target }, details, orgId }]);
-}
-
-// ----- Dictionary validation -----
-
-interface Dict {
-    header: Obj;
-    attributeDomains: Obj[];
-    attributes: Obj[];
-    profiles: Obj[];
-    groups: Obj[];
-    categories: Obj[];
-    subcategories: Obj[];
-    assetClasses: Obj[];
 }
 
 const arr = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter(isObj) : []);
 const strs = (v: unknown): string[] => (Array.isArray(v) ? v.map(str).filter(Boolean) : []);
 
-function validateDictionary(raw: unknown): { dict: Dict; errors: string[]; warnings: string[]; stats: Record<string, number> } {
-    const errors: string[] = [];
-    const warnings: string[] = [];
-    const err = (m: string) => {
-        if (errors.length < 60) errors.push(m);
-    };
-    if (!isObj(raw)) throw new HttpError(400, 'The file is not a dictionary object.');
-    const dict: Dict = {
-        header: {},
-        attributeDomains: arr(raw.attributeDomains),
-        attributes: arr(raw.attributes),
-        profiles: arr(raw.profiles),
-        groups: arr(raw.groups),
-        categories: arr(raw.categories),
-        subcategories: arr(raw.subcategories),
-        assetClasses: arr(raw.assetClasses),
-    };
-    for (const [k, v] of Object.entries(raw)) if (!(SECTIONS as readonly string[]).includes(k)) dict.header[k] = v as Plain;
-
-    const unique = (list: Obj[], label: string, re: RegExp) => {
-        const seen = new Set<string>();
-        for (const item of list) {
-            const code = str(item.code);
-            if (!re.test(code)) err(`${label}: invalid code "${code.slice(0, 40)}".`);
-            else if (seen.has(code)) err(`${label}: duplicate code ${code}.`);
-            seen.add(code);
-            if (str(item.name).trim().length < 2) err(`${label} ${code}: name is missing.`);
-            if (str(item.name).length > 160) err(`${label} ${code}: name is too long.`);
-            if (str(item.description).length > 2000) err(`${label} ${code}: description is too long.`);
-        }
-        return seen;
-    };
-
-    const domains = unique(dict.attributeDomains, 'Attribute domain', CODE_RE);
-    const attrs = unique(dict.attributes, 'Attribute', CODE_RE);
-    for (const a of dict.attributes) {
-        const code = str(a.code);
-        if (!domains.has(str(a.domain))) err(`Attribute ${code}: unknown domain ${str(a.domain)}.`);
-        if (!DATA_TYPES.includes(str(a.dataType))) err(`Attribute ${code}: unknown data type ${str(a.dataType)}.`);
-        if (str(a.dataType) === 'enum' || str(a.dataType) === 'multi_select') {
-            const opts = arr(a.options);
-            if (!opts.length) err(`Attribute ${code}: options are missing.`);
-            if (new Set(opts.map((o) => str(o.code))).size !== opts.length) err(`Attribute ${code}: duplicate option codes.`);
-        }
-        const pattern = isObj(a.validation) ? str(a.validation.pattern) : '';
-        if (pattern) {
-            try {
-                if (pattern.length > 200) throw new Error('long');
-                new RegExp(pattern);
-            } catch {
-                err(`Attribute ${code}: invalid validation pattern.`);
-            }
-        }
-    }
-    const profiles = unique(dict.profiles, 'Profile', CODE_RE);
-    for (const p of dict.profiles) for (const a of arr(p.attributes)) if (!attrs.has(str(a.code))) err(`Profile ${str(p.code)}: unknown attribute ${str(a.code)}.`);
-    const groups = unique(dict.groups, 'Group', CODE_RE);
-    const cats = unique(dict.categories, 'Category', CODE_RE);
-    for (const c of dict.categories) if (!groups.has(str(c.groupCode))) err(`Category ${str(c.code)}: group ${str(c.groupCode)} does not match.`);
-    const subs = unique(dict.subcategories, 'Subcategory', CODE_RE);
-    for (const s of dict.subcategories) if (!cats.has(str(s.categoryCode))) err(`Subcategory ${str(s.code)}: category ${str(s.categoryCode)} does not match.`);
-    unique(dict.assetClasses, 'Asset class', CODE_RE);
-    for (const c of dict.assetClasses) {
-        const code = str(c.code);
-        if (!subs.has(str(c.subcategoryCode))) err(`Asset class ${code}: subcategory ${str(c.subcategoryCode)} does not match.`);
-        for (const p of strs(c.profiles)) if (!profiles.has(p)) err(`Asset class ${code}: unknown profile ${p}.`);
-        const list = strs(c.attributes);
-        for (const a of list) if (!attrs.has(a)) err(`Asset class ${code}: unknown attribute ${a}.`);
-        const listSet = new Set(list);
-        for (const a of strs(c.requiredAttributes)) if (!listSet.has(a)) err(`Asset class ${code}: required attribute ${a} is not in its attribute list.`);
-        if (!list.length) warnings.push(`Asset class ${code} has no attributes.`);
-    }
-    for(const message of catalogueFinanceErrors('assets',dict.assetClasses,isObj(raw.financialIntegration),isObj(raw.industryIntegration),isObj(raw.transactionIntegration)))err(message);
-    if (!dict.assetClasses.length) err('No asset classes found.');
-    const stats = {
-        groups: dict.groups.length,
-        categories: dict.categories.length,
-        subcategories: dict.subcategories.length,
-        assetClasses: dict.assetClasses.length,
-        attributes: dict.attributes.length,
-        profiles: dict.profiles.length,
-        attributeDomains: dict.attributeDomains.length,
-    };
-    return { dict, errors, warnings: warnings.slice(0, 30), stats };
-}
-
-/** Upload checks for an asset dictionary file without saving anything (used to verify generated dictionary files). */
-export function checkAssetDictionaryFile(raw: unknown) {
-    const { errors, warnings, stats } = validateDictionary(raw);
-    return { errors, warnings, stats, releaseProblems: integratedReleaseProblems('assets', raw) };
-}
-
-function splitParts(items: Obj[]): string[] {
-    const parts: string[] = [];
-    let current: string[] = [];
-    let bytes = 2;
-    for (const item of items) {
-        const s = JSON.stringify(item);
-        const b = Buffer.byteLength(s, 'utf8') + 1;
-        if (b > PART_BYTES) throw new HttpError(400, `Entry ${str(item.code)} is too large.`);
-        if (bytes + b > PART_BYTES && current.length) {
-            parts.push(`[${current.join(',')}]`);
-            current = [];
-            bytes = 2;
-        }
-        current.push(s);
-        bytes += b;
-    }
-    parts.push(`[${current.join(',')}]`);
-    return parts;
-}
-
 // ----- Dictionary loading (cached per warm instance) -----
 
-interface Loaded {
-    vid: string;
-    version: string;
-    header: Obj;
-    attributes: Map<string, Obj>;
-    domains: Obj[];
-    profiles: Map<string, Obj>;
-    groups: Obj[];
-    categories: Obj[];
-    subcategories: Obj[];
-    classes: Map<string, Obj>;
-}
+type Loaded = LibraryDictionary;
 
-const cache = new Map<string, Loaded>();
-
-async function loadVersion(vid: string, base: string = VERSIONS): Promise<Loaded> {
-    const cacheKey = `${base}/${vid}`;
-    const hit = cache.get(cacheKey);
-    if (hit) return hit;
-    const doc = await getDoc(`${base}/${vid}`);
-    if (!doc || !['validated', 'active', 'superseded', 'imported'].includes(str(doc.data.status))) throw new HttpError(404, 'Dictionary version not available.');
-    const counts = isObj(doc.data.sections) ? doc.data.sections : {};
-    const read = async (section: Section): Promise<Obj[]> => {
-        const n = num(counts[section]) ?? 0;
-        const docs = await Promise.all(Array.from({ length: n }, (_, i) => getDoc(`${base}/${vid}/parts/${section}_${i}`)));
-        return docs.flatMap((d) => {
-            try {
-                return arr(JSON.parse(str(d?.data.json) || '[]'));
-            } catch {
-                return [];
-            }
-        });
-    };
-    const [domains, attributes, profiles, groups, categories, subcategories, classes] = await Promise.all(SECTIONS.map(read));
-    let header: Obj = {};
-    try {
-        header = JSON.parse(str(doc.data.headerJson) || '{}') as Obj;
-    } catch {
-        header = {};
-    }
-    const loaded: Loaded = {
-        vid,
-        version: str(doc.data.version),
-        header,
-        domains,
-        attributes: new Map(attributes.map((a) => [str(a.code), a])),
-        profiles: new Map(profiles.map((p) => [str(p.code), p])),
-        groups,
-        categories,
-        subcategories,
-        classes: new Map(classes.map((c) => [str(c.code), c])),
-    };
-    if (cache.size > 6) cache.clear();
-    cache.set(cacheKey, loaded);
-    return loaded;
-}
-
-const loadedStamp = new Map<string, string>();
-
+/** The asset dictionary is the active verified engineering library release (one reference for every module). */
 export async function activeDictionary(): Promise<Loaded> {
-    const pointer = await getDoc(POINTER);
-    const vid = str(pointer?.data.activeVid);
-    if (!vid) throw new HttpError(400, 'The asset catalog has not been loaded yet. A MEMS administrator uploads it under MEMS Admin, Asset catalog.');
-    // Uploads override the catalog in place, so drop a cached copy older than the last upload.
-    const key = `${VERSIONS}/${vid}`;
-    const stamp = str(pointer?.data.activatedAt);
-    if (loadedStamp.get(key) !== stamp) {
-        cache.delete(key);
-        loadedStamp.set(key, stamp);
-    }
-    return loadVersion(vid);
+    return libraryDictionary();
 }
 
 /** Asset classes under one category and subcategory, for the purchase requirement dropdowns. Null when the catalog is not loaded. */
@@ -362,74 +147,10 @@ export async function assetCatalogSummary(): Promise<{
     };
 }
 
-const orgDictBase = (orgId: string) => `organizations/${orgId}/asset_dictionary`;
-
-/** The organization's own saved copy of the asset master data (imported from the MEMS active version). */
+/** Organizations read the asset dictionary straight from the active engineering library release. */
 async function orgDictionary(ctx: OrgContext): Promise<Loaded> {
-    // Organizations read the asset catalog straight from the database and configure their own assets from it.
     void ctx;
     return activeDictionary();
-}
-
-/**
- * Copies the MEMS published asset catalog into organizations/{orgId}/asset_dictionary/{vid}, verifies the copy
- * and records it on the organization. confirm = null means an automatic first-use import.
- */
-async function importDictionaryToOrg(ctx: OrgContext, confirm: string | null): Promise<Loaded> {
-    const pointer = await getDoc(POINTER);
-    const vid = str(pointer?.data.activeVid);
-    if (!vid) throw new HttpError(400, 'MEMS has not published the asset catalog yet. A MEMS administrator publishes it under MEMS Admin, Asset catalog.');
-    const source = await getDoc(`${VERSIONS}/${vid}`);
-    if (!source || str(source.data.status) !== 'active') throw new HttpError(400, 'The MEMS asset catalog is not available right now.');
-    const version = str(source.data.version);
-    if (confirm !== null && confirm !== version) throw new HttpError(400, 'Type the version number exactly to confirm.');
-    const meta = isObj(ctx.org.data.assetDictionary) ? ctx.org.data.assetDictionary : {};
-    if (str(meta.vid) === vid) {
-        if (confirm !== null) throw new HttpError(409, `Version ${version} is already saved to your organization.`);
-        return loadVersion(vid, orgDictBase(ctx.orgId));
-    }
-    const base = orgDictBase(ctx.orgId);
-    const counts = isObj(source.data.sections) ? source.data.sections : {};
-    const sections: Record<string, number> = {};
-    for (const section of SECTIONS) {
-        const n = num(counts[section]) ?? 0;
-        sections[section] = n;
-        for (let i = 0; i < n; i++) {
-            const part = await getDoc(`${VERSIONS}/${vid}/parts/${section}_${i}`);
-            if (!part) throw new HttpError(500, 'The MEMS asset catalog is incomplete. Please contact MEMS support.');
-            await writeDoc(`${base}/${vid}/parts/${section}_${i}`, { section, index: i, json: str(part.data.json) });
-        }
-    }
-    const now = nowIso();
-    const stats = isObj(source.data.stats) ? source.data.stats : {};
-    await writeDoc(`${base}/${vid}`, {
-        version,
-        status: 'imported',
-        sections,
-        headerJson: str(source.data.headerJson),
-        stats,
-        sourceVid: vid,
-        sourceSha256: str(source.data.sha256),
-        importedAt: now,
-        importedBy: ctx.uid,
-        importedByName: displayName(ctx),
-        automatic: confirm === null,
-    });
-    cache.delete(`${base}/${vid}`);
-    const check = await loadVersion(vid, base);
-    if (check.classes.size !== (num(stats.assetClasses) ?? check.classes.size)) throw new HttpError(500, 'The saved copy did not verify. Please try again.');
-    const saved: Obj = { vid, version, importedAt: now, importedBy: ctx.uid, importedByName: displayName(ctx), stats, previousVid: str(meta.vid), automatic: confirm === null };
-    await updateFields(`organizations/${ctx.orgId}`, { assetDictionary: saved });
-    ctx.org.data.assetDictionary = saved;
-    await rec(
-        ctx,
-        'data',
-        'org.assets.dictionary.imported',
-        `Asset catalog ${version}`,
-        `${check.classes.size} classes, ${check.attributes.size} attributes saved to the organization${confirm === null ? ' automatically on first use' : ''}${str(meta.version) ? `, replacing ${str(meta.version)}` : ''}`,
-        ctx.orgId
-    );
-    return check;
 }
 
 const canAdministerAssets = (ctx: OrgContext) => ctx.role === 'org_super_admin' || hasPerm(ctx.permissions, 'AST.admin');
@@ -665,7 +386,7 @@ function assetOut(doc: Doc, full = false) {
     return {
         ...base,
         description: str(d.description),
-        maintenanceDefaults: isObj(d.maintenanceDefaults) ? d.maintenanceDefaults : assetMaintenanceDefaults(str(d.dictionaryVersion),str(d.classCode)),
+        maintenanceDefaults: isObj(d.maintenanceDefaults) ? d.maintenanceDefaults : {},
         attributes: isObj(d.attributes) ? d.attributes : {},
         pending: isObj(d.pending) ? d.pending : null,
         pendingNote: str(d.pendingNote),
@@ -945,7 +666,7 @@ export async function createUnitAsset(ctx: OrgContext, unit: { id: string; code:
         categoryCode: str(c.categoryCode),
         subcategoryCode: str(c.subcategoryCode),
         dictionaryVersion: dict.version,
-        maintenanceDefaults: assetMaintenanceDefaults(dict.version,classCode),
+        maintenanceDefaults: classMaintenanceDefaults(dict,classCode),
         attributes,
         nodeId: unit.id,
         nodeCode: unit.code,
@@ -1003,348 +724,7 @@ async function getWorkCenter(ctx: OrgContext, id: string, scope: Set<string> | '
 // ---------------------------------------------------------------------------
 
 export const assetRoutes = {
-    ...assetCatalogueV3Routes(validateDictionary,activeDictionary),
-    // ----- MEMS admin: dictionary versions -----
-    'POST /api/admin/assets/dictionary/status': [
-        staff('admin.assets.dictionary.status', 'read', async () => {
-            const [pointer, versions] = await Promise.all([getDoc(POINTER), listDocs(VERSIONS)]);
-            return {
-                activeVid: str(pointer?.data.activeVid),
-                activeVersion: str(pointer?.data.activeVersion),
-                activatedAt: str(pointer?.data.activatedAt),
-                activatedBy: str(pointer?.data.activatedBy),
-                versions: versions
-                    .map((v) => ({
-                        vid: v.id,
-                        version: str(v.data.version),
-                        status: str(v.data.status),
-                        size: num(v.data.size) ?? 0,
-                        sha256: str(v.data.sha256),
-                        uploadedBy: str(v.data.uploadedBy),
-                        createdAt: str(v.data.createdAt),
-                        validatedAt: str(v.data.validatedAt),
-                        stats: isObj(v.data.stats) ? v.data.stats : {},
-                        errors: strs(v.data.errors),
-                        warnings: strs(v.data.warnings),
-                        received: num(v.data.received) ?? 0,
-                        totalChunks: num(v.data.totalChunks) ?? 0,
-                    }))
-                    .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
-            };
-        }),
-    ],
-
-    'POST /api/admin/assets/dictionary/upload/begin': [
-        staff('admin.assets.dictionary.begin', 'write', async (ctx) => {
-            if (ctx.body.legacy !== true) throw new HttpError(410, 'The asset catalog is now uploaded under MEMS Admin, Asset catalog.');
-            const version = str(ctx.body.version);
-            if (!/^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(version)) throw new HttpError(400, 'The file must declare a version such as 2.0.0.');
-            const size = Number(ctx.body.size);
-            const totalChunks = Number(ctx.body.totalChunks);
-            const sha256 = str(ctx.body.sha256);
-            if (!Number.isInteger(size) || size < 100 || size > MAX_UPLOAD_BYTES) throw new HttpError(400, 'The file must be between 100 bytes and 48 MB.');
-            if (!Number.isInteger(totalChunks) || totalChunks < 1 || totalChunks > MAX_CHUNKS) throw new HttpError(400, 'Invalid chunk count.');
-            if (!/^[a-f0-9]{64}$/.test(sha256)) throw new HttpError(400, 'Invalid checksum.');
-            const vid = vidOf(version);
-            const existing = await getDoc(`${VERSIONS}/${vid}`);
-            if (existing && ['validated', 'active', 'superseded'].includes(str(existing.data.status))) {
-                throw new HttpError(409, `Version ${version} already exists. Dictionary versions are never overwritten; give the new file a higher version.`);
-            }
-            if (existing) for (const d of await listDocs(`${VERSIONS}/${vid}/upload`)) await deleteDoc(`${VERSIONS}/${vid}/upload/${d.id}`);
-            await writeDoc(`${VERSIONS}/${vid}`, { version, status: 'uploading', size, sha256, totalChunks, received: 0, uploadedBy: ctx.actor.email, createdAt: nowIso() });
-            await rec(ctx, 'admin', 'assets.dictionary.upload', `Dictionary ${version}`, `${size} bytes in ${totalChunks} parts`);
-            return { vid };
-        }),
-    ],
-
-    'POST /api/admin/assets/dictionary/upload/chunk': [
-        staff('admin.assets.dictionary.chunk', 'write', async (ctx) => {
-            if (ctx.body.legacy !== true) throw new HttpError(410, 'The asset catalog is now uploaded under MEMS Admin, Asset catalog.');
-            const vid = str(ctx.body.vid);
-            const index = Number(ctx.body.index);
-            const data = str(ctx.body.data);
-            if (!VID_RE.test(vid)) throw new HttpError(400, 'Invalid version.');
-            const v = await getDoc(`${VERSIONS}/${vid}`);
-            if (!v || str(v.data.status) !== 'uploading') throw new HttpError(400, 'Start the upload again.');
-            const total = num(v.data.totalChunks) ?? 0;
-            if (!Number.isInteger(index) || index < 0 || index >= total) throw new HttpError(400, 'Invalid part number.');
-            if (!data || Buffer.byteLength(data, 'utf8') > 900_000) throw new HttpError(400, 'Each part must be under 900 KB.');
-            await writeDoc(`${VERSIONS}/${vid}/upload/${String(index).padStart(3, '0')}`, { index, data });
-            await updateFields(`${VERSIONS}/${vid}`, { received: index + 1 });
-            return { ok: true };
-        }),
-    ],
-
-    'POST /api/admin/assets/dictionary/upload/finish': [
-        staff('admin.assets.dictionary.finish', 'write', async (ctx) => {
-            if (ctx.body.legacy !== true) throw new HttpError(410, 'The asset catalog is now uploaded under MEMS Admin, Asset catalog.');
-            const vid = str(ctx.body.vid);
-            if (!VID_RE.test(vid)) throw new HttpError(400, 'Invalid version.');
-            const v = await getDoc(`${VERSIONS}/${vid}`);
-            if (!v || str(v.data.status) !== 'uploading') throw new HttpError(400, 'Start the upload again.');
-            const total = num(v.data.totalChunks) ?? 0;
-            const chunks = (await listDocs(`${VERSIONS}/${vid}/upload`)).sort((a, b) => (num(a.data.index) ?? 0) - (num(b.data.index) ?? 0));
-            const cleanup = async () => {
-                for (const c of chunks) await deleteDoc(`${VERSIONS}/${vid}/upload/${c.id}`);
-            };
-            const failWith = async (errors: string[]) => {
-                await cleanup();
-                await updateFields(`${VERSIONS}/${vid}`, { status: 'failed', errors, validatedAt: nowIso() });
-                await rec(ctx, 'admin', 'assets.dictionary.rejected', `Dictionary ${str(v.data.version)}`, errors.slice(0, 3).join(' | '));
-                return { ok: false, errors, warnings: [] as string[], stats: {} };
-            };
-            if (chunks.length !== total || chunks.some((c, i) => num(c.data.index) !== i)) return failWith(['Some parts of the file did not arrive. Upload it again.']);
-            const textAll = chunks.map((c) => str(c.data.data)).join('');
-            const bytes = Buffer.from(textAll, 'utf8');
-            if (bytes.length !== num(v.data.size)) return failWith([`Size mismatch: expected ${num(v.data.size)} bytes, received ${bytes.length}.`]);
-            if (createHash('sha256').update(bytes).digest('hex') !== str(v.data.sha256)) return failWith(['Checksum mismatch: the file was altered or corrupted during upload.']);
-            let parsed: unknown;
-            try {
-                parsed = JSON.parse(textAll);
-            } catch {
-                return failWith(['The file is not valid JSON.']);
-            }
-            const { dict, errors, warnings, stats } = validateDictionary(parsed);
-            if (isObj(parsed) && vidOf(str(parsed.version)) !== vid) errors.unshift('The version inside the file does not match the upload.');
-            if (errors.length) return failWith(errors);
-            const headerJson = JSON.stringify(dict.header);
-            if (Buffer.byteLength(headerJson, 'utf8') > 200_000) return failWith(['The dictionary header is too large.']);
-            const sections: Record<string, number> = {};
-            for (const section of SECTIONS) {
-                const parts = splitParts(dict[section]);
-                sections[section] = parts.length;
-                for (let i = 0; i < parts.length; i++) await writeDoc(`${VERSIONS}/${vid}/parts/${section}_${i}`, { section, index: i, json: parts[i] });
-            }
-            await cleanup();
-            await updateFields(`${VERSIONS}/${vid}`, { status: 'validated', validatedAt: nowIso(), stats, sections, headerJson, errors: [], warnings });
-            cache.delete(`${VERSIONS}/${vid}`);
-            await rec(ctx, 'admin', 'assets.dictionary.validated', `Dictionary ${str(v.data.version)}`, `${stats.assetClasses} classes, ${stats.attributes} attributes, ${warnings.length} warnings`);
-            return { ok: true, errors: [], warnings, stats };
-        }),
-    ],
-
-    'POST /api/admin/assets/dictionary/activate': [
-        staff('admin.assets.dictionary.activate', 'super', async (ctx) => {
-            if (ctx.body.legacy !== true) throw new HttpError(410, 'The asset catalog is now uploaded under MEMS Admin, Asset catalog.');
-            const vid = str(ctx.body.vid);
-            if (!VID_RE.test(vid)) throw new HttpError(400, 'Invalid version.');
-            const v = await getDoc(`${VERSIONS}/${vid}`);
-            if (!v || !['validated', 'superseded'].includes(str(v.data.status))) throw new HttpError(400, 'Only a validated version can be published.');
-            if (str(ctx.body.confirm) !== str(v.data.version)) throw new HttpError(400, 'Type the version number exactly to confirm.');
-            const pointer = await getDoc(POINTER);
-            const previous = str(pointer?.data.activeVid);
-            await loadVersion(vid);
-            if (previous && previous !== vid) await updateFields(`${VERSIONS}/${previous}`, { status: 'superseded', supersededAt: nowIso() });
-            const now = nowIso();
-            await updateFields(`${VERSIONS}/${vid}`, { status: 'active', activatedAt: now, activatedBy: ctx.actor.email });
-            await writeDoc(POINTER, { activeVid: vid, activeVersion: str(v.data.version), activatedAt: now, activatedBy: ctx.actor.email, previousVid: previous, stats: isObj(v.data.stats) ? v.data.stats : {} });
-            await rec(ctx, 'admin', 'assets.dictionary.activated', `Dictionary ${str(v.data.version)}`, previous ? `Replaces ${previous}` : 'First active version');
-            return { ok: true };
-        }),
-    ],
-
-    'POST /api/admin/assets/dictionary/discard': [
-        staff('admin.assets.dictionary.discard', 'write', async (ctx) => {
-            if (ctx.body.legacy !== true) throw new HttpError(410, 'The asset catalog is now uploaded under MEMS Admin, Asset catalog.');
-            const vid = str(ctx.body.vid);
-            if (!VID_RE.test(vid)) throw new HttpError(400, 'Invalid version.');
-            const v = await getDoc(`${VERSIONS}/${vid}`);
-            if (!v) throw new HttpError(404, 'Version not found.');
-            if (['active', 'superseded'].includes(str(v.data.status))) throw new HttpError(400, 'Versions that were active are kept for traceability and cannot be removed.');
-            if (str(ctx.body.confirm) !== str(v.data.version)) throw new HttpError(400, 'Type the version number exactly to confirm.');
-            for (const sub of ['upload', 'parts']) for (const d of await listDocs(`${VERSIONS}/${vid}/${sub}`)) await deleteDoc(`${VERSIONS}/${vid}/${sub}/${d.id}`);
-            await deleteDoc(`${VERSIONS}/${vid}`);
-            cache.delete(`${VERSIONS}/${vid}`);
-            await rec(ctx, 'admin', 'assets.dictionary.discarded', `Dictionary ${str(v.data.version)}`);
-            return { ok: true };
-        }),
-    ],
-
-    // ----- MEMS admin: the asset catalog (one catalog in the database; each upload overrides it) -----
-    'POST /api/admin/assets/catalog/status': [
-        staff('admin.assets.catalog.status', 'read', async () => {
-            const pointer = await getDoc(POINTER);
-            const vid = str(pointer?.data.activeVid);
-            const doc = vid ? await getDoc(`${VERSIONS}/${vid}`) : null;
-            return {
-                loaded: !!vid,
-                version: str(pointer?.data.activeVersion),
-                fileName: str(doc?.data.fileName),
-                loadedAt: str(pointer?.data.activatedAt),
-                loadedBy: str(pointer?.data.activatedBy),
-                size: num(doc?.data.size) ?? 0,
-                sha256: str(doc?.data.sha256),
-                stats: isObj(pointer?.data.stats) ? pointer?.data.stats : {},
-            };
-        }),
-    ],
-
-    'POST /api/admin/assets/catalog/begin': [
-        staff('admin.assets.catalog.begin', 'write', async (ctx) => {
-            const size = Number(ctx.body.size);
-            const totalChunks = Number(ctx.body.totalChunks);
-            const sha256 = str(ctx.body.sha256);
-            const fileName = str(ctx.body.fileName).replace(/[^\w .()-]/g, '').slice(0, 120);
-            const uploadPath=assetUploadPath(ctx.body.uploadId);
-            if (!Number.isInteger(size) || size < 100 || size > MAX_UPLOAD_BYTES) throw new HttpError(400, 'The file must be between 100 bytes and 48 MB.');
-            if (!Number.isInteger(totalChunks) || totalChunks < 1 || totalChunks > MAX_CHUNKS) throw new HttpError(400, 'Invalid number of parts.');
-            if (!/^[a-f0-9]{64}$/.test(sha256)) throw new HttpError(400, 'Invalid checksum.');
-            for (const d of await listDocs(`${uploadPath}/upload`)) await deleteDoc(`${uploadPath}/upload/${d.id}`);
-            await writeDoc(uploadPath, { status: 'uploading', size, sha256, totalChunks, fileName, received: 0,
-                uploadedBy: ctx.actor.email, createdAt: nowIso(), uploadId:str(ctx.body.uploadId) });
-            return { ok: true };
-        }),
-    ],
-
-    'POST /api/admin/assets/catalog/chunk': [
-        staff('admin.assets.catalog.chunk', 'write', async (ctx) => {
-            const index = Number(ctx.body.index);
-            const data = str(ctx.body.data);
-            const uploadPath=assetUploadPath(ctx.body.uploadId);
-            const s = await getDoc(uploadPath);
-            if (!s || str(s.data.status) !== 'uploading' || str(s.data.uploadedBy) !== ctx.actor.email) throw new HttpError(400, 'Start the upload again.');
-            const total = num(s.data.totalChunks) ?? 0;
-            if (!Number.isInteger(index) || index < 0 || index >= total) throw new HttpError(400, 'Invalid part number.');
-            if (!data || Buffer.byteLength(data, 'utf8') > 900_000) throw new HttpError(400, 'Each part must be under 900 KB.');
-            const partHash=createHash('sha256').update(data,'utf8').digest('hex');
-            if(ctx.body.sha256!==undefined&&str(ctx.body.sha256)!==partHash)
-                throw new HttpError(400,'Upload part checksum mismatch. Retry this part.');
-            await writeDoc(`${uploadPath}/upload/${String(index).padStart(3, '0')}`, { index, data, sha256:partHash });
-            return { ok:true,index,sha256:partHash };
-        }),
-    ],
-
-    'POST /api/admin/assets/catalog/finish': [
-        staff('admin.assets.catalog.finish', 'write', async (ctx) => {
-            const uploadPath=assetUploadPath(ctx.body.uploadId);
-            const s = await getDoc(uploadPath);
-            if (!s || str(s.data.status) !== 'uploading' || str(s.data.uploadedBy) !== ctx.actor.email) throw new HttpError(400, 'Start the upload again.');
-            const total = num(s.data.totalChunks) ?? 0;
-            const chunks = (await listDocs(`${uploadPath}/upload`)).sort((a, b) => (num(a.data.index) ?? 0) - (num(b.data.index) ?? 0));
-            const cleanup = async () => {
-                for (const c of chunks) await deleteDoc(`${uploadPath}/upload/${c.id}`);
-                await deleteDoc(uploadPath);
-            };
-            const reject = async (errors: string[], warnings: string[] = []) => {
-                await cleanup();
-                await rec(ctx, 'admin', 'assets.catalog.rejected', str(s.data.fileName) || 'Asset catalog', errors.slice(0, 3).join(' | '));
-                return { ok: false, errors, warnings, stats: {} };
-            };
-            const received=new Set(chunks.map(c=>num(c.data.index)).filter((i):i is number=>i!==null));
-            const missingChunks=Array.from({length:total},(_,i)=>i).filter(i=>!received.has(i));
-            if(missingChunks.length){
-                // Keep session + successfully received parts: client can resend only missing ones.
-                return {ok:false,retryable:true,missingChunks,
-                    errors:[missingChunks.length+' of '+total+' upload parts were not received. Retrying the missing parts.'],
-                    warnings:[],stats:{}};
-            }
-            if(chunks.length!==total)return reject(['Upload has unexpected duplicate parts. Start the upload again.']);
-            const textAll = chunks.map((c) => str(c.data.data)).join('');
-            const bytes = Buffer.from(textAll, 'utf8');
-            if (bytes.length !== num(s.data.size)) return reject([`The file arrived incomplete (${bytes.length} of ${num(s.data.size)} bytes). Upload it again.`]);
-            if (createHash('sha256').update(bytes).digest('hex') !== str(s.data.sha256)) return reject(['The file was altered or corrupted during upload. Upload it again.']);
-            let parsed: unknown;
-            try {
-                parsed = JSON.parse(textAll);
-            } catch {
-                return reject(['The file is not valid JSON.']);
-            }
-            const { dict, errors, warnings, stats } = validateDictionary(parsed);
-            if (errors.length) return reject(errors, warnings);
-            if(isObj(parsed)&&('maintenanceActivities' in parsed||'assetClassAssemblies' in parsed||str(parsed.version)==='3.0.0-candidate.1'))return reject(['Use the reviewed V3 compressed seed package under PRC Asset catalog to preserve assembly and maintenance data.']);
-            const integrated=isObj(parsed)&&isObj(parsed.financialIntegration);
-            if(integrated){
-                const ref=(parsed as Obj).financialIntegration as Obj;
-                const releaseProblems=integratedReleaseProblems('assets',parsed);
-                if(releaseProblems.length)return reject(releaseProblems);
-                const gl=await getDoc('module_workspaces/FIN/catalogs/gl_accounts');
-                if(!gl||str(gl.data.status)!=='active'||str(gl.data.version)!==str(ref.referenceGLVersion))
-                    return reject(['Matching approved GL master '+str(ref.referenceGLVersion)+' must be imported before the asset catalogue.']);
-                const sections=isObj(gl.data.sections)?gl.data.sections:{};
-                const count=num(sections.items)??0;
-                const glPartsBase=str(gl.data.activeRelease)
-                    ?'module_workspaces/FIN/catalogs/gl_accounts/releases/'+str(gl.data.activeRelease)
-                    :'module_workspaces/FIN/catalogs/gl_accounts';
-                const parts=await Promise.all(Array.from({length:count},(_,i)=>getDoc(glPartsBase+'/parts/items_'+i)));
-                const codes=new Set<string>();
-                for(const part of parts){
-                    try{for(const account of arr(JSON.parse(str(part?.data.json)||'[]')))codes.add(str(account.code));}catch{return reject(['GL master account reference records cannot be read.']);}
-                }
-                const absent=new Set<string>();
-                for(const item of dict.assetClasses){
-                    const accounting=isObj(item.accounting)?item.accounting:{};
-                    const resolution=isObj(accounting.glResolution)?accounting.glResolution:{};
-                    for(const route of arr(resolution.transactionRoutes)){
-                        const code=str(route.glCode);
-                        if(code&&!codes.has(code))absent.add(code);
-                    }
-                }
-                if(absent.size)return reject(['GL master missing asset account references: '+[...absent].slice(0,15).join(', ')+'.']);
-                const unresolved=dict.assetClasses.filter(item=>{
-                    const a=isObj(item.accounting)?item.accounting:{};
-                    const r=isObj(a.glResolution)?a.glResolution:{};
-                    return str(r.mappingStatus)!=='approved';
-                });
-                if(unresolved.length)return reject([unresolved.length+' asset classes have unapproved GL mappings.']);
-            }
-            const headerJson = JSON.stringify(dict.header);
-            if (Buffer.byteLength(headerJson, 'utf8') > 200_000) return reject(['The catalog header is too large.']);
-            // The legacy in-place "current" dictionary stays readable; each new
-            // integrated release is written to a separate, immutable version.
-            const label = isObj(parsed) ? str(parsed.version).slice(0, 40) : '';
-            const releaseVid = integrated ? vidOf(label) : CATALOG_VID;
-            const base = `${VERSIONS}/${releaseVid}`;
-            const existing = integrated ? await getDoc(base) : null;
-            if (existing && str(existing.data.sha256) !== str(s.data.sha256))
-                return reject(['Asset catalogue version '+label+' already exists with different contents. Increase the version number.']);
-            const before = integrated ? [] : await listDocs(`${base}/parts`);
-            const written = new Set<string>();
-            const sections: Record<string, number> = {};
-            for (const section of SECTIONS) {
-                const parts = splitParts(dict[section]);
-                sections[section] = parts.length;
-                for (let i = 0; i < parts.length; i++) {
-                    await writeDoc(`${base}/parts/${section}_${i}`, { section, index: i, json: parts[i] });
-                    written.add(`${section}_${i}`);
-                }
-            }
-            for (const p of before) if (!written.has(p.id)) await deleteDoc(`${base}/parts/${p.id}`);
-            const now = nowIso();
-            const pointer = await getDoc(POINTER);
-            const previous = str(pointer?.data.activeVid);
-            await writeDoc(base, {
-                version: label,
-                status: 'active',
-                fileName: str(s.data.fileName),
-                size: num(s.data.size) ?? 0,
-                sha256: str(s.data.sha256),
-                stats,
-                sections,
-                headerJson,
-                warnings,
-                loadedAt: now,
-                loadedBy: ctx.actor.email,
-            });
-            await writeDoc(POINTER, {
-                activeVid: releaseVid, activeVersion: label, activatedAt: now,
-                activatedBy: ctx.actor.email, stats,
-                previousVid: previous, previousLoadedAt: str(pointer?.data.activatedAt)
-            });
-            if (previous && previous !== releaseVid) await updateFields(`${VERSIONS}/${previous}`, { status: 'superseded', supersededAt: now });
-            cache.delete(base);
-            await cleanup();
-            await rec(
-                ctx,
-                'admin',
-                'assets.catalog.loaded',
-                str(s.data.fileName) || 'Asset catalog',
-                `${stats.assetClasses} classes, ${stats.attributes} attributes saved to the database${pointer ? `, replacing the catalog loaded ${str(pointer.data.activatedAt)} by ${str(pointer.data.activatedBy)}` : ''}`
-            );
-            return { ok: true, errors: [], warnings, stats };
-        }),
-    ],
-
-    // Read-only reconciliation against the current published masters. No class creation or changes.
+    // Read-only reconciliation of library asset classes against the published tools catalogue. No changes.
     'POST /api/admin/assets/catalog/tool-reconciliation': [
         staff('admin.assets.catalog.tool_reconciliation', 'read', async () => {
             const d = await activeDictionary();
@@ -1357,59 +737,6 @@ export const assetRoutes = {
             return {assetVersion:d.version,assetCount:classes.length,toolVersion:tools.version,toolCount:tools.items.length,counts,rows};
         }),
     ],
-    'POST /api/admin/assets/catalog/export': [
-        staff('admin.assets.catalog.export', 'read', async (ctx) => {
-            const d = await activeDictionary();
-            await rec(ctx, 'admin', 'assets.catalog.exported', 'Asset catalog', 'Downloaded');
-            return {
-                ...d.header,
-                attributeDomains: d.domains,
-                attributes: Array.from(d.attributes.values()),
-                profiles: Array.from(d.profiles.values()),
-                groups: d.groups,
-                categories: d.categories,
-                subcategories: d.subcategories,
-                assetClasses: Array.from(d.classes.values()),
-            };
-        }),
-    ],
-
-    'POST /api/admin/assets/dictionary/export': [
-        staff('admin.assets.dictionary.export', 'read', async (ctx) => {
-            const vid = str(ctx.body.vid);
-            if (!VID_RE.test(vid)) throw new HttpError(400, 'Invalid version.');
-            const d = await loadVersion(vid);
-            await rec(ctx, 'admin', 'assets.dictionary.exported', `Asset catalog ${d.version}`, 'Downloaded');
-            return {
-                ...d.header,
-                attributeDomains: d.domains,
-                attributes: Array.from(d.attributes.values()),
-                profiles: Array.from(d.profiles.values()),
-                groups: d.groups,
-                categories: d.categories,
-                subcategories: d.subcategories,
-                assetClasses: Array.from(d.classes.values()),
-            };
-        }),
-    ],
-
-    'POST /api/admin/assets/dictionary/tree': [
-        staff('admin.assets.dictionary.tree', 'read', async ({ body }) => {
-            const vid = str(body.vid);
-            if (vid && !VID_RE.test(vid)) throw new HttpError(400, 'Invalid version.');
-            return treeOut(vid ? await loadVersion(vid) : await activeDictionary());
-        }),
-    ],
-
-    'POST /api/admin/assets/dictionary/class': [
-        staff('admin.assets.dictionary.class', 'read', async ({ body }) => {
-            const vid = str(body.vid);
-            if (vid && !VID_RE.test(vid)) throw new HttpError(400, 'Invalid version.');
-            const d = vid ? await loadVersion(vid) : await activeDictionary();
-            return classOut(d, str(body.code));
-        }),
-    ],
-
     // ----- Organization: dictionary (read only) -----
     'POST /api/org/assets/dictionary/tree': [
         orgRoute('org.assets.dictionary.tree', null, async (ctx) => {
@@ -1432,14 +759,18 @@ export const assetRoutes = {
         orgRoute('org.assets.defaults','AST.view',async ctx=>{
             requireAst(ctx);
             const tag=str(ctx.body.tag);
-            if(tag){
-                const asset=await getAsset(ctx,tag);
-                return readAssetMaintenanceDefaults(str(asset.data.classCode),str(asset.data.dictionaryVersion),str(ctx.body.mappingCode));
-            }
-            if(!hasPerm(ctx.permissions,'AST.create'))throw new HttpError(403,'Asset creation permission is required to preview defaults.');
-            const dict=await orgDictionary(ctx),classCode=str(ctx.body.classCode);
-            if(!dict.classes.has(classCode))throw new HttpError(400,'Choose an asset class from the catalogue.');
-            return readAssetMaintenanceDefaults(classCode,dict.version,str(ctx.body.mappingCode));
+            let classCode=str(ctx.body.classCode);
+            if(tag)classCode=str((await getAsset(ctx,tag)).data.classCode);
+            else if(!hasPerm(ctx.permissions,'AST.create'))throw new HttpError(403,'Asset creation permission is required to preview defaults.');
+            const dict=await orgDictionary(ctx);
+            if(!dict.classes.has(classCode))return {available:false,version:'',pinned:false,assemblies:[],coverage:null,executionAuthorized:false};
+            const assemblies=classAssemblyMappings(dict,classCode),c=dict.classes.get(classCode)!;
+            const base={available:true,source:'ael',version:'Engineering library '+dict.version,libraryVersion:dict.version,releaseId:dict.releaseId,pinned:false,assemblies,coverage:isObj(c.maintenanceScope)?c.maintenanceScope:null,engineeringAssetCode:str(c.engineeringAssetCode),executionAuthorized:false};
+            const mappingCode=str(ctx.body.mappingCode);
+            if(!mappingCode)return base;
+            const selected=assemblies.find(a=>str(a.code)===mappingCode);
+            if(!selected)throw new HttpError(400,'Choose an assembly mapped to this asset class.');
+            return {...await candidateAssemblyDefaults({source:'ael',assemblyCode:str(selected.assemblyCode),classCode,mappingCode}),assemblies,selectedMappingCode:mappingCode};
         }),
     ],
     'POST /api/org/assets/hierarchy': [
@@ -1622,7 +953,7 @@ export const assetRoutes = {
                 categoryCode: str(c.categoryCode),
                 subcategoryCode: str(c.subcategoryCode),
                 dictionaryVersion: dict.version,
-                maintenanceDefaults: assetMaintenanceDefaults(dict.version,classCode),
+                maintenanceDefaults: classMaintenanceDefaults(dict,classCode),
                 attributes,
                 ...location,
                 workCenterId: forWorkCenter,
@@ -1783,27 +1114,20 @@ export const assetRoutes = {
     'POST /api/org/assets/dictionary/status': [
         orgRoute('org.assets.dictionary.status', 'AST.view', async (ctx) => {
             requireAst(ctx);
-            const pointer = await getDoc(POINTER);
-            const loaded = !!str(pointer?.data.activeVid);
+            let d: Loaded | null = null;
+            try { d = await activeDictionary(); } catch { d = null; }
             return {
-                imported: loaded,
-                version: str(pointer?.data.activeVersion),
-                importedAt: str(pointer?.data.activatedAt),
-                importedByName: 'MEMS',
-                stats: isObj(pointer?.data.stats) ? pointer?.data.stats : {},
-                memsVersion: str(pointer?.data.activeVersion),
+                imported: !!d,
+                version: d?.version || '',
+                importedAt: '',
+                importedByName: 'MEMS engineering library',
+                stats: d ? { groups: d.groups.length, assetClasses: d.classes.size, attributes: d.attributes.size, categories: d.categories.length, subcategories: d.subcategories.length } : {},
+                memsVersion: d?.version || '',
+                releaseId: d?.releaseId || '',
+                source: 'ael',
                 updateAvailable: false,
                 canImport: false,
             };
-        }),
-    ],
-
-    'POST /api/org/assets/dictionary/import': [
-        orgRoute('org.assets.dictionary.import', null, async (ctx) => {
-            requireAst(ctx);
-            if (!canAdministerAssets(ctx)) throw new HttpError(403, 'Only an asset administrator can import the asset master data.');
-            const loaded = await importDictionaryToOrg(ctx, str(ctx.body.confirm));
-            return { ok: true, version: loaded.version };
         }),
     ],
 
@@ -1824,7 +1148,7 @@ export const assetRoutes = {
             const unitMeta = isObj(wc.data.attributes) ? wc.data.attributes : {};
             const out = { workCenter: { id: wc.id, code: str(wc.data.code), name: str(wc.data.name),
                 classCode: str(unitMeta.equipmentClass), className: str(unitMeta.equipmentClassName) },
-                astEnabled: modules.AST === true, dictionaryImported: !!str((await getDoc(POINTER))?.data.activeVid), can };
+                astEnabled: modules.AST === true, dictionaryImported: await activeDictionary().then(()=>true,()=>false), can };
             if (modules.AST !== true) return { ...out, asset: null, candidates: [] };
             const tag = isObj(wc.data.attributes) ? str(wc.data.attributes.assetTag) : '';
             const asset = TAG_RE.test(tag) ? await getDoc(`${assetCol(ctx.orgId)}/${tag}`) : null;

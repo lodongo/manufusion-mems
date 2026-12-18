@@ -334,7 +334,7 @@ export const assetEngineeringRoutes={
  'POST /api/admin/asset/engineering/release':[staff('admin.asset.engineering.release','read',async ctx=>{
   const id=str(ctx.body.releaseId,100)||await activeEngineeringRelease();
   const d=await releaseDoc(id);
-  return {id,source:d.data.source,libraryVersion:d.data.libraryVersion,index:readIndex(d),assemblies:d.data.assemblies,statistics:d.data.statistics,checksum:d.data.checksum};
+  return {id,source:d.data.source,libraryVersion:d.data.libraryVersion,index:readIndex(d),assemblies:d.data.assemblies,candidates:Array.isArray(d.data.candidates)?d.data.candidates:[],classCategories:Array.isArray(d.data.classCategories)?d.data.classCategories:[],statistics:d.data.statistics,checksum:d.data.checksum};
  })],
  'POST /api/admin/asset/engineering/assembly':[staff('admin.asset.engineering.assembly','read',async ctx=>{
   const code=str(ctx.body.code,64);

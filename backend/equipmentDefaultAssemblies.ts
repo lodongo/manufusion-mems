@@ -26,12 +26,17 @@ export function planDefaultAssemblies(mappings:Obj[],existing:Array<{id:string;d
 // A completed class/version import is not repeated on every visit. Preserve subsequent
 // user edits and same-name manual assemblies; incomplete imports resume automatically.
 // New assembly links come only from the engineering library. Equipment with a library asset type whose assemblies
-// are not yet loaded is pending; equipment without one is not loaded automatically (the asset type is chosen first).
+// are not yet loaded is pending; equipment without one loads the assemblies mapped to its asset class.
 export function equipmentDefaultsPending(data:Obj):boolean{
  if(str(data.level)!=='work_center'||str(data.status)==='inactive')return false;
  const ea=isObj(data.engineeringAsset)?data.engineeringAsset:null;
- if(!ea||!str(ea.code))return false;
  const marker=isObj(data.defaultAssemblyImport)?data.defaultAssemblyImport:{};
+ if(!ea||!str(ea.code)){
+  // Without an asset type, the assemblies mapped to the equipment's asset class are loaded (library candidates).
+  const classCode=str((isObj(data.attributes)?data.attributes:{}).equipmentClass);
+  if(!classCode)return false;
+  return str(marker.source)!=='ael'||str(marker.classCode)!==classCode||str(marker.state)!=='loaded';
+ }
  return str(marker.source)!=='ael'||str(marker.assetCode)!==str(ea.code)||str(marker.state)!=='loaded';
 }
 export async function loadEquipmentDefaultAssemblies(ctx:OrgContext,equipmentId:string){

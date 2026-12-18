@@ -201,6 +201,7 @@ import { supplierRelationshipRoutes } from './supplierRelationshipTemplate';
 import { haccpMasterRoutes, HACCP_KEY } from './haccpMaster';
 import {assetFailureRoutes,ASSET_FAILURE_KEYS} from './assetFailureMaster';
 import {assetEngineeringRoutes} from './assetEngineeringLibrary';
+import {libraryAdminRoutes} from './libraryAdminRoutes';
 import { MNT_PROGRAM_KEY } from './maintenanceClassificationMaster';
 import {maintenanceClassificationRoutes} from './maintenanceClassificationMaster';
 import { haccpAssessmentRoutes } from './haccpAssessment';
@@ -1791,6 +1792,7 @@ export const handler = router(recordWiredRoutes({
     ...haccpMasterRoutes,
     ...assetFailureRoutes,
     ...assetEngineeringRoutes,
+    ...libraryAdminRoutes,
     ...maintenanceClassificationRoutes,
     ...haccpAssessmentRoutes,
     ...stockTakeRoutes,

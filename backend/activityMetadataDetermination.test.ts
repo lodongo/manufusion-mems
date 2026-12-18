@@ -4,8 +4,9 @@ import {readFileSync} from 'node:fs';
 import {MAINTENANCE_DURATION_UNITS,durationFromMinutes,durationText,minutesFromQuantity,unitMinutes,validDuration} from '../src/shared/maintenanceDuration';
 import {ENERGY_FAMILIES,energyFamilies,energyFamiliesOfCode,energyQuestionRequirements} from './energyFamilies';
 import {assetEnergyDefaults,alignedTaskDecision,determineDurations,enrichAssetActivity,enrichPmActivity,riskEnergyCodes,statutoryActivitiesForAssembly} from './assetPmMasterDefaults';
-import {V4_CANDIDATE_ACTIVITIES} from './assetCatalogueV4Candidates';
-import {alignActivityReferences,taskEnergyAligned,type LiveReferences} from './assetCatalogueV3';
+import {alignActivityReferences,taskEnergyAligned,type LiveReferences} from './libraryCandidateCatalogue';
+// The V4 engineering preview rows are kept in the library as a reference part.
+const V4_CANDIDATE_ACTIVITIES=(JSON.parse(readFileSync(new URL('./assetEngineeringData/previews/v4.json',import.meta.url),'utf8')) as {activities:Array<{code:string;asset:string;assembly:string;technology:string;tasks:Array<Record<string,unknown>>}&Record<string,unknown>>}).activities;
 import {DEFAULT_MODULE_METADATA} from './moduleDefaults';
 import {SAF_DEFAULT_LISTS} from './safDefaults';
 import {HR_SKILL_DEFAULTS} from './hrSkillsDefaults';

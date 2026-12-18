@@ -15,10 +15,14 @@ import {HttpError,isObj,str,type Obj} from './core';
 import {activeEngineeringRelease,readReleaseAssembly,readReleaseHeader} from './assetEngineeringLibrary';
 import {alignedTaskDecision} from './assetPmMasterDefaults';
 import {MAINTENANCE_PROGRAM_V2} from '../src/shared/maintenanceProgramClassification';
+import {CANDIDATE_CODE} from './assetEngineeringExtension';
+import {candidateActivityIndex,candidateActivityDetail,candidateAssemblyDefaults,candidateEnergyDefaults} from './libraryCandidateCatalogue';
 
 export const AEL_SOURCE='ael';
 export const isLibraryReference=(r:unknown):boolean=>isObj(r)&&r.source===AEL_SOURCE;
 const CODE=/^AEL-[A-Z0-9-]{2,40}$/;
+/** Authored assemblies (AEL-…) or candidate assemblies merged from the V3 catalogue (ASM-T-nnnn). */
+export const isCandidateReference=(r:unknown)=>isObj(r)&&r.source===AEL_SOURCE&&CANDIDATE_CODE.test(str(r.assemblyCode));
 const arr=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const strs=(v:unknown):string[]=>Array.isArray(v)?v.map(x=>str(x)).filter(Boolean):[];
 const uniq=<T,>(a:T[])=>[...new Set(a)];
@@ -40,14 +44,15 @@ const ratings=(r:unknown)=>isObj(r)?{P:Number(r.P),S:Number(r.S),E:Number(r.E),A
 export async function activeLibrary(){
  const releaseId=await activeEngineeringRelease();
  const h=await readReleaseHeader(releaseId);
- return {releaseId,libraryVersion:str(h.libraryVersion),index:h.index as Obj,assemblies:arr(h.assemblies)};
+ return {releaseId,libraryVersion:str(h.libraryVersion),index:h.index as Obj,assemblies:arr(h.assemblies),candidates:arr(h.candidates)};
 }
 export async function libraryAssets(){
  const lib=await activeLibrary(),names=new Map(lib.assemblies.map(a=>[str(a.code),a]));
  return {releaseId:lib.releaseId,libraryVersion:lib.libraryVersion,sectors:arr(lib.index.sectors).map(s=>({code:str(s.code),name:str(s.name)})),
   assets:arr(lib.index.assets).map(a=>({code:str(a.code),name:str(a.name),assetGroup:str(a.assetGroup),sectors:strs(a.sectors),aliases:strs(a.aliases),description:str(a.description),
    assemblies:arr(a.assemblies).map((x,i)=>({sequence:i+1,assemblyCode:str(x.assemblyCode),role:str(x.role),quantity:str(x.quantity),name:str(names.get(str(x.assemblyCode))?.name),family:str(names.get(str(x.assemblyCode))?.family)}))})),
-  assemblies:lib.assemblies.map(a=>({code:str(a.code),name:str(a.name),family:str(a.family),status:str(a.status),sectors:strs(a.sectors),statistics:isObj(a.statistics)?a.statistics:{}}))};
+  assemblies:[...lib.assemblies.map(a=>({code:str(a.code),name:str(a.name),family:str(a.family),status:str(a.status),sectors:strs(a.sectors),statistics:isObj(a.statistics)?a.statistics:{}})),
+   ...lib.candidates.map(a=>({code:str(a.code),name:str(a.name),family:str(a.family),status:'CANDIDATE',sectors:[] as string[],statistics:isObj(a.statistics)?a.statistics:{}}))]};
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -126,8 +131,8 @@ const classificationLabels=new Map(MAINTENANCE_PROGRAM_V2.flatMap(g=>[[g.code,g.
 
 /** Compact activity index for the MNT, PM and SAF registers (same item shape as the earlier catalogue). */
 export async function libraryActivityIndex(refs:Array<{assemblyId:string;assemblyName:string;reference:Obj}>,includeTaskPreview=false){
- const out:Obj[]=[];
- for(const ref of refs.filter(r=>isLibraryReference(r.reference))){
+ const out:Obj[]=[...await candidateActivityIndex(refs.filter(r=>isCandidateReference(r.reference)),includeTaskPreview)];
+ for(const ref of refs.filter(r=>isLibraryReference(r.reference)&&!isCandidateReference(r.reference))){
   const {lib,asm}=await libraryAssembly(ref.reference);
   for(const act of arr(asm.activities)){
    const {activity:a,risks}=libraryActivityShape(asm,act,lib.releaseId,lib.libraryVersion);
@@ -142,7 +147,8 @@ export async function libraryActivityIndex(refs:Array<{assemblyId:string;assembl
  }
  return out;
 }
-export async function libraryActivityDetail(reference:Obj,activityCode:string){
+export async function libraryActivityDetail(reference:Obj,activityCode:string):Promise<Obj&{activity:Obj;risks:Obj[];hazards:Obj[];version:string;executionAuthorized:false}>{
+ if(isCandidateReference(reference))return candidateActivityDetail(reference,activityCode);
  const {lib,asm}=await libraryAssembly(reference);
  const act=arr(asm.activities).find(a=>str(a.code)===activityCode);
  if(!act)throw new HttpError(404,'Activity is not defined for this library assembly.');
@@ -151,7 +157,8 @@ export async function libraryActivityDetail(reference:Obj,activityCode:string){
  return {...shaped,version:lib.releaseId,libraryVersion:lib.libraryVersion,releaseId:lib.releaseId,assemblyCode:str(asm.code),executionAuthorized:false as const};
 }
 /** Inherited-defaults panel: the linked assembly with all activities, tasks, risks and hazards. */
-export async function libraryAssemblyDefaults(reference:Obj){
+export async function libraryAssemblyDefaults(reference:Obj):Promise<Obj>{
+ if(isCandidateReference(reference))return candidateAssemblyDefaults(reference);
  const {lib,asm}=await libraryAssembly(reference);
  const shaped=arr(asm.activities).map(a=>libraryActivityShape(asm,a,lib.releaseId,lib.libraryVersion));
  const mappingCode=str(reference.mappingCode)||str(asm.code);
@@ -164,12 +171,14 @@ export async function libraryAssemblyDefaults(reference:Obj){
 }
 /** Hazardous energy defaults of linked library assemblies (SAF hazardousEnergy codes). */
 export async function libraryEnergyDefaults(refs:Obj[]){
- const codes=new Set(refs.filter(isLibraryReference).map(r=>str(r.assemblyCode)));
- if(!codes.size)return [];
- const lib=await activeLibrary();
- return uniq(lib.assemblies.filter(a=>codes.has(str(a.code))).flatMap(a=>strs(a.energySourceCodes)));
+ const lib=refs.filter(isLibraryReference);
+ const candidates=lib.filter(isCandidateReference).map(r=>str(r.assemblyCode));
+ const codes=new Set(lib.filter(r=>!isCandidateReference(r)).map(r=>str(r.assemblyCode)));
+ const authored=codes.size?(await activeLibrary()).assemblies.filter(a=>codes.has(str(a.code))).flatMap(a=>strs(a.energySourceCodes)):[];
+ return uniq([...authored,...await candidateEnergyDefaults(candidates)]);
 }
 /** A new library reference for a structure assembly. */
-export function libraryReference(assetCode:string,assemblyCode:string,role:string,sequence:number,uid:string,releaseId:string,at:string){
- return {source:AEL_SOURCE,assetCode,assemblyCode,role,mappingCode:(assetCode||'AEL')+'/'+assemblyCode+'/'+String(sequence).padStart(2,'0'),linkedReleaseId:releaseId,linkedAt:at,linkedBy:uid,reviewRequired:true,executionAuthorized:false};
+export function libraryReference(assetCode:string,assemblyCode:string,role:string,sequence:number,uid:string,releaseId:string,at:string,classMapping?:{classCode:string;mappingCode:string}){
+ return {source:AEL_SOURCE,assetCode,assemblyCode,role,...(classMapping?{classCode:classMapping.classCode,mappingCode:classMapping.mappingCode}:{mappingCode:(assetCode||'AEL')+'/'+assemblyCode+'/'+String(sequence).padStart(2,'0')}),
+  linkedReleaseId:releaseId,linkedAt:at,linkedBy:uid,reviewRequired:true,executionAuthorized:false};
 }

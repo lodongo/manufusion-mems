@@ -18,7 +18,7 @@ import SafMetadataBrowser from './SafMetadataBrowser';
 import MfgContainerMetadataBrowser, {type MfgContainerMetadataRow} from './MfgContainerMetadataBrowser';
 import MfgPackagingMetadataBrowser, {type PackagingMetadataRow} from './MfgPackagingMetadataBrowser';
 import UtilityBrowser, { type Utility } from './UtilityBrowser';
-import AssetDictionaryAdmin from './AssetDictionaryAdmin';
+import AssetLibraryDictionary from './AssetLibraryDictionary';
 import AstLifecycleAdmin from './AstLifecycleAdmin';
 import ProcurementUnits, { type UomEntry } from './ProcurementUnits';
 import { appConfirm } from '../components/dialogs';
@@ -249,7 +249,7 @@ function ModuleDetail({
             {active === 'task_catalogue' && module?.code === 'MNT' && <MntTaskCatalogueAdmin canWrite={canWrite}/>}
             {active === 'tools' && module?.code === 'MNT' && <MntToolCatalogueAdmin canWrite={canWrite}/>}
             {active === 'srm_template' && module?.code === 'PRC' && <SupplierRelationshipAdmin canWrite={canWrite}/>}
-            {active === 'dictionary' && module?.code === 'PRC' && (module.initialized ? <AssetDictionaryAdmin canWrite={canWrite} isSuper={isSuper} /> : <Card tone='danger'><p className='text-sm text-slate-300'>Initialise PRC first.</p></Card>)}
+            {active === 'dictionary' && module?.code === 'PRC' && (module.initialized ? <AssetLibraryDictionary /> : <Card tone='danger'><p className='text-sm text-slate-300'>Initialise PRC first.</p></Card>)}
         </div>
     );
 }
