@@ -93,34 +93,8 @@ test('services: provider route and technical specifics are added; commercial man
     assert.deepEqual(checkCatalogueFile('services', file).errors, []);
 });
 
-test('assets: equipment needs maker, model and serial; land does not', () => {
-    const idn = (code, name) => ({ code, key: name.toLowerCase().replace(/[^a-z]+/g, '_'), name, dataType: 'text', domain: 'IDN', inputControl: 'text', description: name + '.' });
-    const file = {
-        dictionaryName: 'MEMS Universal Asset Master Dictionary',
-        version: '2.2.0',
-        attributeDomains: [{ code: 'IDN', name: 'Identity' }, { code: 'FLD', name: 'Fluid' }, { code: 'LND', name: 'Land' }, { code: 'MNT', name: 'Maintenance' }],
-        attributes: [
-            idn('ATT-IDN-001', 'Asset name'), idn('ATT-IDN-003', 'Manufacturer'), idn('ATT-IDN-004', 'Model or product identifier'), idn('ATT-IDN-005', 'Serial or registration number'),
-            { code: 'ATT-FLD-001', key: 'rated_flow', name: 'Rated flow', dataType: 'decimal', unit: 'm³/h', domain: 'FLD', inputControl: 'number', description: 'Rated flow.' },
-            { code: 'ATT-LND-001', key: 'land_area', name: 'Land area', dataType: 'decimal', unit: 'ha', domain: 'LND', inputControl: 'number', description: 'Land area.' },
-        ],
-        profiles: [],
-        groups: [{ code: 'ME', name: 'Mechanical' }, { code: 'LP', name: 'Land' }],
-        categories: [{ code: 'ME-PMP', name: 'Pumps', groupCode: 'ME' }, { code: 'LP-LND', name: 'Land', groupCode: 'LP' }],
-        subcategories: [{ code: 'ME-PMP-CEN', name: 'Centrifugal', categoryCode: 'ME-PMP' }, { code: 'LP-LND-PAR', name: 'Parcels', categoryCode: 'LP-LND' }],
-        assetClasses: [
-            { code: 'ME-PMP-CEN-001', name: 'End-Suction Centrifugal Pump', groupCode: 'ME', categoryCode: 'ME-PMP', subcategoryCode: 'ME-PMP-CEN', attributes: ['ATT-IDN-001', 'ATT-IDN-003', 'ATT-IDN-004', 'ATT-IDN-005', 'ATT-FLD-001'], requiredAttributes: ['ATT-IDN-001'] },
-            { code: 'LP-LND-PAR-001', name: 'Industrial Plot', groupCode: 'LP', categoryCode: 'LP-LND', subcategoryCode: 'LP-LND-PAR', attributes: ['ATT-IDN-001', 'ATT-LND-001'], requiredAttributes: ['ATT-IDN-001'] },
-        ],
-    };
-    enrichCatalogue('assets', file, TYPES.assets, { date: DATE });
-    const [pump, land] = file.assetClasses;
-    for (const c of ['ATT-IDN-003', 'ATT-IDN-004', 'ATT-IDN-005', 'ATT-FLD-001']) assert.ok(pump.requiredAttributes.includes(c), c);
-    assert.ok(pump.setupGuidance.providers.usual.length > 0);
-    assert.ok(!land.requiredAttributes.includes('ATT-IDN-005'), 'land has no serial number');
-    assert.ok(land.requiredAttributes.includes('ATT-LND-001'));
-    for (const c of file.assetClasses) for (const a of c.requiredAttributes) assert.ok(c.attributes.includes(a), c.code + ' requires only its own attributes');
-});
+// Asset classes are no longer generated as catalogue files: they live in the Asset Engineering Library
+// (backend/assetEngineeringData), validated by the library build (see backend/libraryMerge.test.ts).
 
 test('guidance from the file is sanitised before it reaches the screen', () => {
     const g = catalogueGuidance({ setupGuidance: { id: 'MOTOR', label: 'Electric motor', guidance: 'x'.repeat(5000), supply: { usual: ['OEM', 'HACK'], usualLabels: ['OEM — maker'], note: 'n' } } });

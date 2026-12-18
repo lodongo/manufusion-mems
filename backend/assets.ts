@@ -3,11 +3,9 @@ import {candidateAssemblyDefaults} from './libraryCandidateCatalogue';
 import {equipmentDefaultsPending} from './equipmentDefaultAssemblies';
 import {compareAssetTools} from './assetToolReconciliation.mjs';
 import {publishedToolCatalogueForReconciliation} from './maintenanceToolCatalogue';
-import {catalogueFinanceSummary,catalogueFinanceDetail,catalogueFinanceErrors} from './catalogueFinanceView';
-import {integratedReleaseProblems} from './catalogueReleaseGuard';
+import {catalogueFinanceSummary,catalogueFinanceDetail} from './catalogueFinanceView';
 import { industryAdoptionRecommendation } from './industryCatalog';
 
-import { createHash } from 'crypto';
 import { catalogueGuidance } from './catalogueGuidance';
 import {
     HttpError,
@@ -51,8 +49,6 @@ import { allowedTargets, lifecycleOf } from './astLifecycleModel';
 //    Users only see and use assets inside their assigned organization scope.
 // ---------------------------------------------------------------------------
 
-const AST_ROOT = 'module_workspaces/AST';
-const DATA_TYPES = ['text', 'integer', 'decimal', 'boolean', 'date', 'enum', 'multi_select', 'country', 'currency', 'file'];
 const TAG_RE = /^AST-\d{6}$/;
 const NODE_ID_RE = /^[A-Za-z0-9_-]{1,120}$/;
 const LOCATION_LEVELS = ['site', 'department', 'cost_center', 'work_center'];
@@ -152,8 +148,6 @@ async function orgDictionary(ctx: OrgContext): Promise<Loaded> {
     void ctx;
     return activeDictionary();
 }
-
-const canAdministerAssets = (ctx: OrgContext) => ctx.role === 'org_super_admin' || hasPerm(ctx.permissions, 'AST.admin');
 
 /** The catalog is read by asset users and by organization designers (to classify equipment units). */
 function needCatalogAccess(ctx: OrgContext) {

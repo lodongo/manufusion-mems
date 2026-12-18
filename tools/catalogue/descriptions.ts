@@ -135,29 +135,6 @@ const MATERIAL_RULES: Array<[RegExp, (a: Obj) => string]> = [
 ];
 const MATERIAL_FALLBACK = (a: Obj) => `${a.name}${a.unit ? ` (${a.unit})` : ''}: copy it from the label, datasheet or previous purchase order${a.dataType === 'enum' ? ' and pick the matching option' : ''}. If unsure, ask the supplier quoting the maker’s part number.`;
 
-// ---------------------------------------------------------------------------------------------- assets
-const ASSET_WHERE: Record<string, string> = {
-    IDN: 'Copy it from the nameplate, invoice, logbook or registration document.',
-    MNT: 'Take it from the maintenance plan, OEM manual or CMMS.',
-    FIN: 'Finance sets it from the fixed-asset policy.',
-    PHY: 'Measure it, or read it from the drawing or datasheet.',
-    BLD: 'From the approved building plans, as-built drawings or occupation certificate.',
-    LND: 'From the title deed, lease or survey plan.',
-    CIV: 'From the design report or as-built drawings.',
-    ICT: 'From the device label, system information or vendor portal.',
-    SFT: 'From the licence certificate, order or contract.',
-    INT: 'From the registration certificate or agreement.',
-    BIO: 'From the herd, flock or plantation register.',
-    MED: 'From the device label, user manual or PPB registration.',
-    LAB: 'From the instrument label, manual or qualification report.',
-    SAF: 'From the equipment label, commissioning certificate or service record.',
-    ENV: 'From the design report, licence or permit.',
-    FUR: 'Check the item or the supplier invoice.',
-    CMR: 'From the equipment label or placement agreement.',
-    MIN: 'From the licence or equipment datasheet.',
-};
-const ASSET_TECH = 'Read it from the nameplate or the maker’s datasheet — do not estimate.';
-
 export function describeExisting(kind: Kind, a: Obj): void {
     const desc = String(a.description ?? '');
     const n = norm(a.name);
@@ -172,8 +149,4 @@ export function describeExisting(kind: Kind, a: Obj): void {
         a.description = rule ? rule[1](a) : MATERIAL_FALLBACK(a);
         return;
     }
-    // assets: short descriptions get a where-to-find hint
-    if (desc.length >= 60 || /copy it from|read it from|from the /i.test(desc)) return;
-    const hint = ASSET_WHERE[a.domain] ?? ASSET_TECH;
-    a.description = `${desc ? desc.replace(/\s*$/, '').replace(/([^.])$/, '$1.') + ' ' : ''}${hint}`;
 }

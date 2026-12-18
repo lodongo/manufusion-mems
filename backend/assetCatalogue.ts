@@ -1,8 +1,8 @@
 // Single entry point for maintenance catalogue reads by structure assemblies.
 // The Asset Engineering Library is the only catalogue: authored assemblies (AEL-…) and candidate assemblies merged
-// from the V3 catalogue (ASM-T-nnnn) are read from the active verified release. An assembly that is not linked to the
+// from the earlier V3 catalogue (generic types, ASM-T-nnnn) are read from the active verified release. An assembly that is not linked to the
 // library has no catalogue activities until it is linked.
-import {isObj,str,type Obj} from './core';
+import {HttpError,isObj,str,type Obj} from './core';
 import {isLibraryReference,libraryActivityIndex,libraryActivityDetail,libraryAssemblyDefaults,libraryEnergyDefaults} from './assetEngineeringCatalogue';
 
 type Ref={assemblyId:string;assemblyName:string;reference:Obj};
@@ -15,7 +15,7 @@ export async function readCandidateActivityIndex(refs:Ref[],includeTaskPreview=f
  return lib.length?(await libraryActivityIndex(lib,includeTaskPreview)) as unknown as CatalogueCandidate[]:[];
 }
 export async function readCandidateActivityDetail(reference:Obj,activityCode:string){
- if(!isLibraryReference(reference))throw new HttpErrorLike(409,'This assembly is not linked to the engineering library. Link it first.');
+ if(!isLibraryReference(reference))throw new HttpError(409,'This assembly is not linked to the engineering library. Link it first.');
  return libraryActivityDetail(reference,activityCode);
 }
 export async function registeredAssemblyEnergyDefaults(refs:Obj[]){return libraryEnergyDefaults(refs.filter(isObj));}
@@ -25,4 +25,3 @@ export async function readLinkedAssemblyDefaults(reference:Obj){
  return libraryAssemblyDefaults(reference);
 }
 export const catalogueSourceOf=(reference:unknown)=>isLibraryReference(reference)?'ael':isObj(reference)&&str((reference as Obj).source)?str((reference as Obj).source):'';
-import {HttpError as HttpErrorLike} from './core';

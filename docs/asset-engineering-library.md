@@ -86,11 +86,11 @@ The build reports the link basis and the controls added.
 
 ## Limits
 
-Not yet covered: some batch-2 assemblies have no activity in a few subcategories (the build lists them as warnings); later batches author those and the remaining planned assemblies. Reference engineering content only. Installed equipment manuals, OEM limits, site isolation procedures, the organization risk matrix and legal requirements govern at adoption. Nothing in the library authorizes execution. Planned assemblies are authored in later batches. The v2 export carries component names, not V3 class or assembly codes; mapping to V3 codes follows once a V3 catalogue export is supplied.
+Not yet covered: some batch-2 assemblies have no activity in a few subcategories (the build lists them as warnings); later batches author those and the remaining planned assemblies. Reference engineering content only. Installed equipment manuals, OEM limits, site isolation procedures, the organization risk matrix and legal requirements govern at adoption. Nothing in the library authorizes execution. Planned assemblies are authored in later batches. Asset classes and their assembly mappings are now part of the library (see the sections below).
 
 ## One library: V3 merged without loss, migrated and deleted (2026-12-18, schema 2.0.0)
 
-The separately uploaded V3 asset catalogue is merged into the library and removed. Source: `tools/asset-engineering/sources/v3-seed.json.gz` (manifest sha256 `e993a328…`, 177 verified parts), imported by `tools/asset-engineering/import-v3.ts` into `backend/assetEngineeringData/`. A round trip rebuilds every V3 section byte-for-byte equivalent.
+The separately uploaded V3 asset catalogue is merged into the library and removed. It was imported once from the uploaded seed (manifest sha256 `e993a328…`, 177 verified parts) into `backend/assetEngineeringData/`, where a round trip rebuilt every V3 section byte-for-byte equivalent. The seed and the one-time importer were then deleted (see Final cleanup); the JSON files in `backend/assetEngineeringData/` are the only source.
 
 | Part | Content |
 | --- | --- |
@@ -206,3 +206,15 @@ The 998 assembly types merged from V3 are reviewed in MEMS Admin, PRC · Asset c
 ### Coverage tab
 
 Shows, per asset group: classes on a full asset type, generic approved, generic awaiting review, outside engineering, specialist plan and unassigned.
+
+## Final cleanup (2026-12-18)
+
+The library is the only asset catalogue. What was removed or changed:
+
+- **Source and tooling:** the uploaded V3 seed, the one-time importer (`import-v3.ts`) and its working file are deleted. The catalogue file tools (`tools/catalogue`) no longer have an asset mode; they enrich materials and services only. Asset classes are edited in the library data.
+- **Code:** the V3 default-assembly planner and its tests, the inherited-catalogue message in Organization design and unused imports are removed. PM snapshots refresh by library release only.
+- **Wording:** Organization design labels assemblies as "full library assembly" or "generic library type"; the asset defaults panel no longer mentions version-pinned candidates.
+- **Records:** a follow-up step (`2026.12.18-retired-snapshots`) runs after the migration and removes the retired catalogue's maintenance-defaults copy from asset records. Each removal is a masked update guarded by the record version and audited. The asset's creation stamp is kept as history, and current defaults always come from the library. Status: `/health?masterSync=1` → `libraryMigration.snapshotCleanup`.
+- **Health:** `v3Removed` now also requires the V4 staging store to be empty.
+- **Docs:** the superseded V4 expansion contract is removed; V4 preview activities remain in the library as `PREVIEW-V4`.
+- **Kept on purpose:** `libraryMigration.ts` (each new environment runs it once, production included), the v2 source used by the build, and the finance bundle audit script.

@@ -216,7 +216,7 @@ jobs:
                 if(m?.safety?.verified!==true)console.log("Safety/HR metadata not verified.");
                 if(h.revision!==process.env.GITHUB_SHA||!m?.safety?.verified||m?.failureDiagnostics?.verified!==true||m.failureDiagnostics.revision!==process.env.GITHUB_SHA||m?.engineeringLibrary?.verified!==true||m.engineeringLibrary.revision!==process.env.GITHUB_SHA||m?.libraryMigration?.verified!==true)process.exit(1);
                 console.log("Master database readback verified: engineering library "+m.engineeringLibrary.activeReleaseId+"; library migration "+m.libraryMigration.state+"; "+m.safety.lists+" controlled lists; "+m.safety.hrSkills+" GitHub HR skills.");
-                console.log(JSON.stringify(m.libraryMigration.totals));
+                console.log(JSON.stringify(m.libraryMigration.totals));console.log("Retired snapshot cleanup: "+JSON.stringify(m.libraryMigration.snapshotCleanup||{}));
                 console.log("Asset failure diagnostics verified: "+JSON.stringify(m.failureDiagnostics));
               '; then sync_ok=true; break; fi
             fi

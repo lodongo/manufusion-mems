@@ -1,6 +1,6 @@
 // Engineering library links in Organization design.
-// Equipment: choose the library asset type and load its assemblies. Assembly: link it to one library assembly.
-// Organization super administrator: preview and apply the migration of earlier inherited links to the library.
+// Equipment: choose the library asset type (or use the one its asset class is linked to) and load or switch its
+// assemblies with a preview. Assembly: link it to one library assembly.
 // Choices use the standard SelectionSheet (search, confirm). Changing an existing link needs a recorded reason.
 import {useMemo,useState} from 'react';
 import {BookOpen,Link2,RefreshCw} from 'lucide-react';
@@ -8,7 +8,6 @@ import {callBackend} from '../lib/backend';
 import {Alert,TextArea} from '../components/ui';
 import {Badge,Button,Card,Spinner,useLoad} from '../admin/kit';
 import SelectionSheet from '../components/SelectionSheet';
-import RichTable,{type Column} from '../components/RichTable';
 
 type LibAsset={code:string;name:string;assetGroup:string;sectors:string[];description:string;assemblies:Array<{sequence:number;assemblyCode:string;role:string;quantity:string;name:string;family:string}>};
 type LibAssembly={code:string;name:string;family:string;status:string};
@@ -35,7 +34,6 @@ export default function StructureLibraryLink({node,onChanged}:{node:NodeLite;onC
  const preview=useLoad(()=>equipment&&pending?callBackend<SwitchPreview>('/api/org/structure/library/equipment-asset',{equipmentId:node.id,assetCode:pending,preview:true}):Promise.resolve(null),[node.id,equipment,pending]);
  const current=d?.current||null;
  const currentCode=equipment?str(current?.code):(current?.source==='ael'?str(current?.assemblyCode):'');
- const legacy=!equipment&&!!current&&current.source!=='ael';
  const options=useMemo(()=>{
   if(!d)return [];
   if(equipment){const top=new Set(d.suggestedAssets.map(s=>s.code));return [...d.suggestedAssets.map(s=>({value:s.code,label:s.name+' · '+s.code+' · '+s.score+'% match',group:'Suggested',disabled:false})),...d.assets.filter(a=>!top.has(a.code)).map(a=>({value:a.code,label:a.name+' · '+a.code,group:a.assetGroup,disabled:false}))];}
@@ -65,7 +63,6 @@ export default function StructureLibraryLink({node,onChanged}:{node:NodeLite;onC
   {equipment?(asset?<div className='space-y-1 text-sm'><p><b>{asset.name}</b> <span className='font-mono text-xs text-soft'>{asset.code}</span></p><p className='text-xs text-soft'>{asset.assetGroup} · {asset.assemblies.length} assemblies: {asset.assemblies.map(a=>a.role||a.name).join(', ')}</p></div>
    :pending?null:<Alert tone='warn'>Choose the library asset type. Its assemblies, activities, tasks and safety requirements become this equipment's maintenance reference.</Alert>)
   :(assembly?<div className='space-y-1 text-sm'><p><b>{assembly.name}</b> <span className='font-mono text-xs text-soft'>{assembly.code}</span></p><p className='text-xs text-soft'>{assembly.family} · activities, tasks, risk assessments and isolation come from the library.</p></div>
-   :legacy?<Alert tone='warn'>This assembly still uses the earlier inherited catalogue. Link it to the library assembly; earlier site configurations are kept as history.</Alert>
    :<Alert tone='warn'>Not linked. Link this assembly to a library assembly to use its activities, tasks and safety requirements.</Alert>)}
   {!equipment&&!assembly&&d.suggestedAssemblies[0]&&<p className='text-xs text-soft'>Suggested: {d.suggestedAssemblies[0].name} ({d.suggestedAssemblies[0].code})</p>}
   {equipment&&!asset&&d.classAsset&&!pending&&<div className='space-y-2 rounded-xl border border-line p-3 text-sm'><p>Asset class <b>{d.classAsset.className}</b> uses the full asset type <b>{d.classAsset.name}</b> <span className='font-mono text-xs text-soft'>{d.classAsset.code}</span>.</p><p className='text-xs text-soft'>{d.assemblyCount?'Switching relinks matching assemblies to the full library assemblies and adds missing ones. Others keep their current link.':'Its assemblies, activities, tasks and safety load with it.'}</p>{d.canEdit&&<Button type='button' onClick={()=>{setPending(d.classAsset!.code);setReason('');}}><Link2 className='h-4 w-4'/>Use {d.classAsset.name}</Button>}</div>}

@@ -48,7 +48,7 @@ export default function AssetMaintenanceDefaults({tag,classCode,assemblyId,asset
  const detail=(value:Row,omit:string[]=[])=>Object.fromEntries(Object.entries(value).filter(([k])=>!omit.includes(k)));
  return <Card className='space-y-3'>
  <div className='flex items-center gap-2'><Wrench className='h-5 w-5 text-brand'/><h3 className='font-semibold'>Maintenance reference</h3></div>
- <p className='text-xs text-soft'>{d.version} · {d.pinned?'Version-pinned candidate defaults':'Current catalogue reference for an existing asset'} · {d.assemblies.length} candidate assemblies</p>
+ <p className='text-xs text-soft'>{d.version} · {d.assemblies.length} {d.assemblies.length===1?'assembly':'assemblies'}</p>
  {d.reviewStatus&&<p className='text-xs text-soft'>{d.reviewStatus.state==='approved'?'Generic type approved by '+d.reviewStatus.approvedBy+'. Sites still adopt activities under their own review.':'Generic type: engineering review required before relying on it.'}</p>}
  <Alert tone='warn'>Reference only: verify installed configuration, quantities, OEM method and site risk controls. Asset approval does not authorize these activities for execution.</Alert>
  <nav aria-label='Maintenance defaults breadcrumb' className='flex flex-wrap items-center gap-1 text-xs'>{crumbs.map((c,i)=><span key={i} className='flex gap-1 items-center'>{i>0&&<ChevronRight className='h-3 w-3'/>}<button type='button' onClick={c.click} className='rounded border border-line px-2 py-1 text-left'>{c.name}</button></span>)}</nav>

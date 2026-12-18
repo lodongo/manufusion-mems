@@ -9,7 +9,7 @@
  * example, so a person who is not a subject-matter expert can complete it without guessing.
  */
 
-export type LibKind = 'materials' | 'services' | 'assets';
+export type LibKind = 'materials' | 'services';
 export type LibDataType = 'text' | 'integer' | 'decimal' | 'boolean' | 'date' | 'enum' | 'multi_select' | 'country';
 export interface LibOption { code: string; label: string }
 export interface LibAttribute {
