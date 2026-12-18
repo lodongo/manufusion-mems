@@ -54,13 +54,14 @@ test('switching equipment to an asset type relinks matching assemblies, adds mis
  assert.deepEqual(again.already,['AEL-PMP-01']);assert.equal(again.relink.length,0);
 });
 
-test('class links follow maker-checker with segregation of duties and audit',()=>{
+test('class links apply directly with a reason and audit; no approval step remains',()=>{
  const s=readFileSync(new URL('./libraryAdminRoutes.ts',import.meta.url),'utf8');
- assert.match(s,/class-links\/submit':\[staff\('admin\.asset\.engineering\.class_links\.submit','write'/);
- assert.match(s,/class-links\/decide':\[staff\('admin\.asset\.engineering\.class_links\.decide','super'/);
- assert.match(s,/str\(pending\.submittedByUid\)===ctx\.uid\)\{failures\.push\(code\+': segregation of duties/);
- assert.match(s,/if\(approve&&decided\)await bumpVersion\(\)/);
- for(const a of ['class_links.submit','class_links.approve','class_links.return','class_links.dismiss','class_links.withdraw'])assert.ok(s.includes("'asset.engineering."+a+"'"),a);
+ assert.match(s,/class-links\/apply':\[staff\('admin\.asset\.engineering\.class_links\.apply','write'/);
+ assert.doesNotMatch(s,/class-links\/(submit|decide|withdraw)'/);
+ assert.doesNotMatch(s,/staff\('[^']+','super'/,'no super-administrator decision step');
+ assert.match(s,/if\(applied\)await bumpVersion\(\)/);
+ assert.match(s,/const reason=reasonOf\(ctx\.body\.reason\);/);
+ for(const a of ['class_links.apply','class_links.dismiss'])assert.ok(s.includes("'asset.engineering."+a+"'"),a);
  const links=readFileSync(new URL('./structureLibraryLinks.ts',import.meta.url),'utf8');
  assert.match(links,/\(before&&str\(before\.code\)!==code\)\|\|plan\.relink\.length\?reasonOf\(ctx\.body\.reason\)/,'switching relinked assemblies needs a reason');
  assert.match(links,/event:'from_class'/);

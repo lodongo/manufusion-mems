@@ -1,10 +1,10 @@
-// Approval of the generic (candidate) assembly types merged from the V3 catalogue.
+// Acceptance of the generic (candidate) assembly types merged from the V3 catalogue.
 //
-// Generic types carry broad activities and tasks; before approval they show as "review required". A MEMS administrator
-// submits types for approval (or revocation) with a reason; a super administrator who did not submit approves or
-// returns them. Approval records that engineering reviewed the generic content and accepts it as the reference for
-// classes that have no full asset type. It never authorizes execution: sites still adopt activities under their own
-// review, and the release content is unchanged. Decisions persist across library releases and are audited.
+// Generic types carry broad activities and tasks; until accepted they show as "review required". A MEMS administrator
+// accepts types (or revokes an acceptance) directly, with a reason; there is no approval step. Acceptance records that
+// engineering reviewed the generic content and accepts it as the reference for classes that have no full asset type.
+// It never authorizes execution: sites still adopt activities under their own review, and the release content is
+// unchanged. Decisions persist across library releases and are audited.
 import {getDoc,isObj,listDocs,str} from './core';
 
 export const CANDIDATE_REVIEWS='module_workspaces/AST/candidate_reviews';

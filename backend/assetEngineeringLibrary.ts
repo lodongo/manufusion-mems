@@ -10,10 +10,11 @@
 //  - create a draft from a release (or empty) and create, edit and delete at every level: library header, sectors,
 //    assets, assemblies, failure modes, activities, tasks, steps, hazards and mitigations;
 //  - upload a complete library JSON as a new draft;
-//  - submit for review; a super administrator who did not edit or submit the draft approves (segregation of duties),
-//    which publishes an immutable admin release and activates it; or returns it with a reason;
-//  - activate any verified earlier release (rollback) or a GitHub release waiting for review, with a recorded reason.
-// When an administrator release is active, a newer GitHub release does not replace it silently: it waits for review.
+//  - validate and publish a draft directly with a reason (no approval step): this publishes an immutable admin release
+//    and activates it;
+//  - activate any verified earlier release (rollback) or a newer GitHub release, with a recorded reason.
+// When an administrator release is active, a newer GitHub release does not replace it silently: an administrator
+// activates it.
 // Every write is audited. Nothing in the library authorizes maintenance execution.
 
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
@@ -169,7 +170,7 @@ async function publishRelease(source:'github'|'admin',p:Projection,meta:Obj){
 }
 
 let publishing:Promise<Obj>|null=null;
-/** Start-up synchronization of the GitHub source. Idempotent; never replaces an approved administrator release silently. */
+/** Start-up synchronization of the GitHub source. Idempotent; never replaces an administrator release silently. */
 export function ensureEngineeringLibrary(){
  if(publishing)return publishing;
  publishing=(async()=>{
@@ -264,7 +265,8 @@ async function draftDoc(id:string){
  if(!d)throw new HttpError(404,'Draft not found.');
  return d;
 }
-const editable=(d:{data:Obj})=>{if(!['editing','returned'].includes(String(d.data.status)))throw new HttpError(409,'The draft is '+d.data.status+'; withdraw it before editing.');};
+// Drafts left 'submitted' or 'returned' by the earlier approval step stay editable; published or discarded drafts are closed.
+const editable=(d:{data:Obj})=>{if(!['editing','returned','submitted'].includes(String(d.data.status)))throw new HttpError(409,'The draft is '+d.data.status+' and can no longer be edited.');};
 async function touchDraft(d:{data:Obj;updateTime?:string},ctx:Ctx,patch:Obj,event:string){
  const editors=[...new Set([...(d.data.editors||[]),ctx.uid])];
  const log=[...(d.data.log||[]).slice(-49),{at:nowIso(),by:ctx.actor.email||ctx.uid,event:event.slice(0,300)}];
@@ -327,8 +329,8 @@ const reqReason=(v:unknown)=>{const r=str(v,500);if(r.length<10)throw new HttpEr
 export const assetEngineeringRoutes={
  'POST /api/admin/asset/engineering/status':[staff('admin.asset.engineering.status','read',async()=>{
   const ptr=await getDoc(ROOT);
-  const releases=(await listDocs(RELEASES)).filter(d=>d.data.verified===true).map(d=>({id:d.id,source:d.data.source,libraryVersion:d.data.libraryVersion,createdAt:d.data.createdAt,createdBy:d.data.createdBy,approvedBy:d.data.approvedBy||'',githubRevision:d.data.githubRevision||'',statistics:d.data.statistics,basedOn:d.data.basedOn||''})).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
-  const drafts=(await listDocs(DRAFTS)).filter(d=>d.data.status!=='discarded'&&d.data.status!=='approved').map(d=>({id:d.id,title:d.data.title,status:d.data.status,createdBy:d.data.createdBy,updatedAt:d.data.updatedAt,submittedBy:d.data.submittedBy||'',changed:(d.data.changed||[]).length,deleted:(d.data.deleted||[]).length,baseReleaseId:d.data.baseReleaseId||''}));
+  const releases=(await listDocs(RELEASES)).filter(d=>d.data.verified===true).map(d=>({id:d.id,source:d.data.source,libraryVersion:d.data.libraryVersion,createdAt:d.data.createdAt,createdBy:d.data.createdBy,approvedBy:d.data.publishedBy||d.data.approvedBy||'',githubRevision:d.data.githubRevision||'',statistics:d.data.statistics,basedOn:d.data.basedOn||''})).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+  const drafts=(await listDocs(DRAFTS)).filter(d=>!['discarded','approved','published'].includes(String(d.data.status))).map(d=>({id:d.id,title:d.data.title,status:d.data.status,createdBy:d.data.createdBy,updatedAt:d.data.updatedAt,submittedBy:d.data.submittedBy||'',changed:(d.data.changed||[]).length,deleted:(d.data.deleted||[]).length,baseReleaseId:d.data.baseReleaseId||''}));
   return {activeReleaseId:ptr?.data.activeReleaseId||'',activeSource:ptr?.data.activeSource||'',githubReleaseId:ptr?.data.githubReleaseId||'',githubPending:ptr?.data.githubPending===true,githubRevision:ptr?.data.githubRevision||'',activatedAt:ptr?.data.activatedAt||'',activatedBy:ptr?.data.activatedBy||'',releases,drafts,schemaVersion:AEL_SCHEMA_VERSION};
  })],
  'POST /api/admin/asset/engineering/release':[staff('admin.asset.engineering.release','read',async ctx=>{
@@ -431,61 +433,34 @@ export const assetEngineeringRoutes={
   const p=await buildDraftProjection(d);
   return {valid:!p.errors.length,errors:p.errors.slice(0,200),warnings:p.warnings.slice(0,200),statistics:p.statistics,checksum:p.checksum};
  })],
- 'POST /api/admin/asset/engineering/draft/submit':[staff('admin.asset.engineering.draft.submit','write',async ctx=>{
+ // Publish a validated draft as the new release and activate it directly (no approval step). A reason is required and
+ // audited; the release records who published it and from which draft.
+ 'POST /api/admin/asset/engineering/draft/publish':[staff('admin.asset.engineering.draft.publish','write',async ctx=>{
   const d=await draftDoc(str(ctx.body.draftId,100));editable(d);
-  const p=await buildDraftProjection(d);
-  if(p.errors.length)throw new HttpError(400,'The draft has '+p.errors.length+' validation error(s). Validate and fix them before submitting.');
-  const note=str(ctx.body.note,500);
-  await touchDraft(d,ctx,{status:'submitted',submittedBy:who(ctx),submittedByUid:ctx.uid,submittedAt:nowIso(),submittedChecksum:p.checksum,submitNote:note,returnReason:''},'Submitted for review'+(note?': '+note:''));
-  await audit([{category:'admin',action:'asset.engineering.draft.submit',actor:ctx.actor,meta:ctx.meta,target:target(String(d.data.id),String(d.data.title)),details:'Submitted for approval; checksum '+p.checksum.slice(0,16)}]);
-  return {ok:true,statistics:p.statistics};
- })],
- 'POST /api/admin/asset/engineering/draft/withdraw':[staff('admin.asset.engineering.draft.withdraw','write',async ctx=>{
-  const d=await draftDoc(str(ctx.body.draftId,100));
-  if(d.data.status!=='submitted')throw new HttpError(409,'Only a submitted draft can be withdrawn.');
-  if(d.data.submittedByUid!==ctx.uid&&ctx.role!=='super_admin')throw new HttpError(403,'Only the submitter or a super administrator can withdraw the draft.');
-  await touchDraft(d,ctx,{status:'editing'},'Withdrawn from review');
-  await audit([{category:'admin',action:'asset.engineering.draft.withdraw',actor:ctx.actor,meta:ctx.meta,target:target(String(d.data.id),String(d.data.title)),details:'Withdrawn from review'}]);
-  return {ok:true};
- })],
- 'POST /api/admin/asset/engineering/draft/return':[staff('admin.asset.engineering.draft.return','super',async ctx=>{
-  const d=await draftDoc(str(ctx.body.draftId,100));
-  if(d.data.status!=='submitted')throw new HttpError(409,'Only a submitted draft can be returned.');
   const reason=reqReason(ctx.body.reason);
-  const log=[...(d.data.log||[]).slice(-49),{at:nowIso(),by:who(ctx),event:'Returned: '+reason}];
-  if(!await writeDoc(draftPath(String(d.data.id)),{...d.data,status:'returned',returnReason:reason,returnedBy:who(ctx),returnedAt:nowIso(),log},{updateTime:d.updateTime}))throw new HttpError(409,'The draft changed; reload.');
-  await audit([{category:'admin',action:'asset.engineering.draft.return',actor:ctx.actor,meta:ctx.meta,target:target(String(d.data.id),String(d.data.title)),details:reason}]);
-  return {ok:true};
- })],
- 'POST /api/admin/asset/engineering/draft/approve':[staff('admin.asset.engineering.draft.approve','super',async ctx=>{
-  const d=await draftDoc(str(ctx.body.draftId,100));
-  if(d.data.status!=='submitted')throw new HttpError(409,'Only a submitted draft can be approved.');
-  if((d.data.editors||[]).includes(ctx.uid)||d.data.submittedByUid===ctx.uid||d.data.createdByUid===ctx.uid)throw new HttpError(403,'Segregation of duties: a person who created, edited or submitted the draft cannot approve it.');
   const p=await buildDraftProjection(d);
-  if(p.errors.length)throw new HttpError(400,'The draft no longer validates; return it to the editors.');
-  if(p.checksum!==d.data.submittedChecksum)throw new HttpError(409,'The draft content differs from what was submitted. Return it for resubmission.');
-  const note=str(ctx.body.note,500);
-  const id=await publishRelease('admin',p,{createdBy:String(d.data.submittedBy||''),approvedBy:who(ctx),approvedAt:nowIso(),basedOn:d.data.baseReleaseId||'',draftId:d.data.id,approvalNote:note});
+  if(p.errors.length)throw new HttpError(400,'The draft has '+p.errors.length+' validation error(s). Validate and fix them before publishing.');
+  const at=nowIso();
+  const id=await publishRelease('admin',p,{createdBy:who(ctx),publishedBy:who(ctx),publishedAt:at,basedOn:d.data.baseReleaseId||'',draftId:d.data.id,publishReason:reason});
   const ptr=await getDoc(ROOT);
-  const data={...(ptr?.data||{}),activeReleaseId:id,activeSource:'admin',activatedAt:nowIso(),activatedBy:who(ctx),githubPending:!!ptr?.data.githubReleaseId&&ptr?.data.githubReleaseId!==id};
+  const data={...(ptr?.data||{}),activeReleaseId:id,activeSource:'admin',activatedAt:at,activatedBy:who(ctx),activationReason:reason,githubPending:!!ptr?.data.githubReleaseId&&ptr?.data.githubReleaseId!==id};
   if(!(ptr?await writeDoc(ROOT,data,{updateTime:ptr.updateTime}):await writeDoc(ROOT,data,{exists:false})))throw new HttpError(409,'The active release changed; retry.');
-  const log=[...(d.data.log||[]).slice(-49),{at:nowIso(),by:who(ctx),event:'Approved and published as '+id}];
-  await writeDoc(draftPath(String(d.data.id)),{...d.data,status:'approved',approvedBy:who(ctx),approvedAt:nowIso(),releaseId:id,log},{updateTime:d.updateTime});
+  const log=[...(d.data.log||[]).slice(-49),{at,by:who(ctx),event:'Published as '+id+': '+reason}];
+  await writeDoc(draftPath(String(d.data.id)),{...d.data,status:'published',publishedBy:who(ctx),publishedAt:at,releaseId:id,checksum:p.checksum,log},{updateTime:d.updateTime});
   cache.clear();
-  await audit([{category:'admin',action:'asset.engineering.release.approve',actor:ctx.actor,meta:ctx.meta,target:target(id,String(d.data.title)),details:'Approved draft '+d.data.id+' and activated release '+id+(note?': '+note:'')}]);
+  await audit([{category:'admin',action:'asset.engineering.release.publish',actor:ctx.actor,meta:ctx.meta,target:target(id,String(d.data.title)),details:'Published draft '+d.data.id+' as release '+id+'; checksum '+p.checksum.slice(0,16)+': '+reason}]);
   return {releaseId:id,statistics:p.statistics};
  })],
  'POST /api/admin/asset/engineering/draft/discard':[staff('admin.asset.engineering.draft.discard','write',async ctx=>{
   const d=await draftDoc(str(ctx.body.draftId,100));
-  if(!['editing','returned'].includes(String(d.data.status)))throw new HttpError(409,'Withdraw the draft before discarding it.');
-  if(d.data.createdByUid!==ctx.uid&&ctx.role!=='super_admin')throw new HttpError(403,'Only the creator or a super administrator can discard the draft.');
+  if(!['editing','returned','submitted'].includes(String(d.data.status)))throw new HttpError(409,'The draft is '+d.data.status+' and cannot be discarded.');
   const reason=reqReason(ctx.body.reason);
   const log=[...(d.data.log||[]).slice(-49),{at:nowIso(),by:who(ctx),event:'Discarded: '+reason}];
   if(!await writeDoc(draftPath(String(d.data.id)),{...d.data,status:'discarded',discardedBy:who(ctx),discardedAt:nowIso(),log},{updateTime:d.updateTime}))throw new HttpError(409,'The draft changed; reload.');
   await audit([{category:'admin',action:'asset.engineering.draft.discard',actor:ctx.actor,meta:ctx.meta,target:target(String(d.data.id),String(d.data.title)),details:reason}]);
   return {ok:true};
  })],
- 'POST /api/admin/asset/engineering/activate':[staff('admin.asset.engineering.activate','super',async ctx=>{
+ 'POST /api/admin/asset/engineering/activate':[staff('admin.asset.engineering.activate','write',async ctx=>{
   const id=str(ctx.body.releaseId,100);
   const rel=await releaseDoc(id);
   const reason=reqReason(ctx.body.reason);

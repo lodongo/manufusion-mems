@@ -134,17 +134,17 @@ test('GitHub to database: immutable verified releases, database-only runtime rea
  assert.match(read('backend/index.ts'),/\.\.\.assetEngineeringRoutes,/);
 });
 
-test('Admin workflow: staff-only, segregation of duties on approval, super approval, reasons and audit on every write',()=>{
+test('Admin workflow: staff-only, direct publish with validation, reasons and audit on every write; no approval step',()=>{
  const src=read('backend/assetEngineeringLibrary.ts');
  const routes=src.slice(src.indexOf('export const assetEngineeringRoutes'));
  const names=[...routes.matchAll(/'POST (\/api\/admin\/asset\/engineering\/[^']+)':\[staff\('([^']+)','(read|write|super)'/g)];
- assert.ok(names.length>=17,'every route behind the staff guard');
+ assert.ok(names.length>=14,'every route behind the staff guard');
  const level=Object.fromEntries(names.map(m=>[m[1].split('/engineering/')[1],m[3]]));
- for(const k of ['draft/approve','draft/return','activate'])assert.equal(level[k],'super',k+' needs a super administrator');
- for(const k of ['draft/create','draft/index','draft/assembly/save','draft/assembly/delete','draft/submit','draft/withdraw','draft/discard'])assert.equal(level[k],'write');
- assert.match(routes,/Segregation of duties: a person who created, edited or submitted the draft cannot approve it\./);
- assert.match(routes,/p\.checksum!==d\.data\.submittedChecksum/,'approves exactly what was submitted');
- for(const k of ['draft.create','draft.index','draft.assembly.save','draft.assembly.delete','draft.submit','draft.withdraw','draft.return','release.approve','draft.discard','release.activate'])assert.match(routes,new RegExp("action:'asset\\.engineering\\."+k.replace('.','\\.')+"'"),k+' audited');
+ assert.ok(!names.some(m=>m[3]==='super'),'no super-administrator approval step');
+ for(const k of ['draft/submit','draft/withdraw','draft/return','draft/approve'])assert.equal(level[k],undefined,k+' removed');
+ for(const k of ['draft/create','draft/index','draft/assembly/save','draft/assembly/delete','draft/publish','draft/discard','activate'])assert.equal(level[k],'write');
+ assert.match(routes,/if\(p\.errors\.length\)throw new HttpError\(400,'The draft has '\+p\.errors\.length\+' validation error\(s\)\. Validate and fix them before publishing\.'\)/,'publishes only a validated draft');
+ for(const k of ['draft.create','draft.index','draft.assembly.save','draft.assembly.delete','release.publish','draft.discard','release.activate'])assert.match(routes,new RegExp("action:'asset\\.engineering\\."+k.replace('.','\\.')+"'"),k+' audited');
  assert.match(routes,/reqReason\(ctx\.body\.reason\)/);
  assert.match(routes,/MAX_OPEN_DRAFTS/);
 });

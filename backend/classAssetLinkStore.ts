@@ -1,9 +1,9 @@
-// Approved links from asset classes to engineering library asset types, decided in MEMS Admin.
+// Links from asset classes to engineering library asset types, applied in MEMS Admin.
 //
-// The library release carries the curated links and a list of proposed links (advisory). A MEMS administrator submits
-// link changes; a super administrator who did not submit them approves or returns them (segregation of duties). Only
-// approved decisions take effect: they overlay the release value of engineeringAssetCode for that class. An approved
-// empty link removes a release link. Decisions are kept across library releases and audited.
+// The library release carries the curated links and a list of proposed links (advisory). A MEMS administrator applies
+// link changes directly with a reason (no approval step). Applied decisions overlay the release value of
+// engineeringAssetCode for that class; an applied empty link removes a release link. Decisions are kept across library
+// releases and audited.
 import {getDoc,isObj,listDocs,str,type Obj} from './core';
 
 export const CLASS_LINKS='module_workspaces/AST/class_asset_links';

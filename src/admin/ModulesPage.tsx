@@ -249,7 +249,7 @@ function ModuleDetail({
             {active === 'task_catalogue' && module?.code === 'MNT' && <MntTaskCatalogueAdmin canWrite={canWrite}/>}
             {active === 'tools' && module?.code === 'MNT' && <MntToolCatalogueAdmin canWrite={canWrite}/>}
             {active === 'srm_template' && module?.code === 'PRC' && <SupplierRelationshipAdmin canWrite={canWrite}/>}
-            {active === 'dictionary' && module?.code === 'PRC' && (module.initialized ? <AssetLibraryDictionary /> : <Card tone='danger'><p className='text-sm text-slate-300'>Initialise PRC first.</p></Card>)}
+            {active === 'dictionary' && module?.code === 'PRC' && (module.initialized ? <AssetLibraryDictionary canWrite={canWrite} /> : <Card tone='danger'><p className='text-sm text-slate-300'>Initialise PRC first.</p></Card>)}
         </div>
     );
 }
