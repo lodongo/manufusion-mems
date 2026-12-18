@@ -17,7 +17,7 @@ type Tab='classes'|'links'|'candidates'|'tools'|'migration';
 const API='/api/admin/asset/engineering/';
 const call=<T,>(p:string,b:Record<string,unknown>={})=>callBackend<T>(API+p,b);
 const codeCell=(c:string)=><span className='font-mono text-xs text-soft'>{c}</span>;
-const MODE:Record<string,string>={assemblies:'Assemblies',whole_asset:'Whole asset',specialist:'Specialist review'};
+const MODE:Record<string,string>={assemblies:'Assemblies',whole_asset:'Whole asset',outside_engineering:'Outside engineering',specialist_plan:'Specialist plan',unassigned:'Unassigned'};
 const TABS:Array<{key:Tab;label:string;icon:typeof Boxes}>=[{key:'classes',label:'Asset classes',icon:Database},{key:'links',label:'Class links',icon:Link2},{key:'candidates',label:'Candidate assemblies',icon:Boxes},{key:'tools',label:'Tools reconciliation',icon:Wrench},{key:'migration',label:'Migration',icon:GitMerge}];
 
 export default function AssetLibraryDictionary(){
@@ -43,12 +43,12 @@ export default function AssetLibraryDictionary(){
 function Classes({open}:{open:(c:string)=>void}){
  const d=useLoad(()=>call<{libraryVersion:string;classes:Row[];summary:Row}>('classes'),[]);
  const cols:Column<Row>[]=[{key:'code',label:'Code',value:r=>r.code,render:r=>codeCell(r.code)},{key:'name',label:'Asset class',value:r=>r.name},{key:'group',label:'Group',value:r=>r.group},{key:'category',label:'Category',value:r=>r.category},{key:'subcategory',label:'Subcategory',value:r=>r.subcategory},
-  {key:'mode',label:'Maintained by',value:r=>MODE[r.maintenanceMode]||'',render:r=><Badge tone={r.maintenanceMode==='specialist'?'warn':'brand'}>{MODE[r.maintenanceMode]||'—'}</Badge>},{key:'asset',label:'Engineering asset',value:r=>r.engineeringAssetCode},{key:'asm',label:'Assemblies',type:'number',value:r=>r.assemblies},{key:'attrs',label:'Attributes',type:'number',value:r=>r.attributes},{key:'req',label:'Required',type:'number',value:r=>r.requiredAttributes},{key:'life',label:'Useful life (years)',type:'number',value:r=>r.usefulLifeYears??''}];
+  {key:'mode',label:'Maintained by',value:r=>MODE[r.maintenanceMode]||'',render:r=><Badge tone={r.maintenanceMode==='unassigned'?'danger':r.maintenanceMode==='outside_engineering'?'muted':r.maintenanceMode==='specialist_plan'?'warn':'brand'}>{MODE[r.maintenanceMode]||'—'}</Badge>},{key:'basis',label:'Scope basis',value:r=>r.scopeBasis||''},{key:'asset',label:'Engineering asset',value:r=>r.engineeringAssetCode},{key:'asm',label:'Assemblies',type:'number',value:r=>r.assemblies},{key:'attrs',label:'Attributes',type:'number',value:r=>r.attributes},{key:'req',label:'Required',type:'number',value:r=>r.requiredAttributes},{key:'life',label:'Useful life (years)',type:'number',value:r=>r.usefulLifeYears??''}];
  if(d.loading&&!d.data)return <Spinner/>;
  if(d.error)return <Alert tone='error'>{d.error}</Alert>;
  const s=d.data?.summary;
  return <div className='flex min-h-0 flex-col gap-2'>
-  {s&&<div className='flex gap-2 overflow-x-auto text-xs' aria-label='Class coverage'>{([['Assemblies',s.assemblies,'brand'],['Whole asset',s.wholeAsset,'brand'],['Specialist review',s.specialist,s.specialist?'warn':'brand'],['Linked to asset type',s.linkedToAssetType,'brand']] as Array<[string,number,'brand'|'warn']>).map(([k,v,t])=><span key={k} className='shrink-0 whitespace-nowrap'><Badge tone={t}>{k} {v}/{s.classes}</Badge></span>)}</div>}
+  {s&&<div className='flex gap-2 overflow-x-auto text-xs' aria-label='Class coverage'>{([['Assemblies',s.assemblies,'brand'],['Whole asset',s.wholeAsset,'brand'],['Outside engineering',s.outsideEngineering,'brand'],['Specialist plan',s.specialistPlan,'brand'],['Unassigned',s.unassigned,s.unassigned?'warn':'brand'],['Linked to asset type',s.linkedToAssetType,'brand']] as Array<[string,number,'brand'|'warn']>).map(([k,v,t])=><span key={k} className='shrink-0 whitespace-nowrap'><Badge tone={t}>{k} {v}/{s.classes}</Badge></span>)}</div>}
   <RichTable id='admin.ael.classes' title={'Asset classes · '+(d.data?.libraryVersion||'')} columns={cols} rows={d.data?.classes||[]} rowKey={r=>r.code} onRowClick={r=>open(r.code)} fileName='ael-asset-classes' height='h-[calc(100dvh-16rem)]' mobileRecordFields={['code','name','mode','asm']}/>
  </div>;
 }
@@ -64,7 +64,7 @@ function Candidates({open}:{open:(c:string)=>void}){
 }
 
 function ClassDetail({code,onBack,openCandidate}:{code:string;onBack:()=>void;openCandidate:(c:string)=>void}){
- const d=useLoad(()=>call<{assetClass:Row;attributes:Row[];assemblies:Row[];maintenanceMode:string}>('class',{code}),[code]);
+ const d=useLoad(()=>call<{assetClass:Row;attributes:Row[];assemblies:Row[];maintenanceMode:string;scopeBasis:Row|null}>('class',{code}),[code]);
  const c=d.data?.assetClass;
  const asmCols:Column<Row>[]=[{key:'seq',label:'#',type:'number',value:r=>r.sequence},{key:'name',label:'Assembly',value:r=>r.name},{key:'type',label:'Assembly type',value:r=>r.assemblyCode,render:r=>codeCell(r.assemblyCode)},{key:'family',label:'Family',value:r=>r.technicalFamilyCode},{key:'req',label:'Required',value:r=>r.required?'Yes':'No'},{key:'basis',label:'Basis',value:r=>r.mappingBasis}];
  const attrCols:Column<Row>[]=[{key:'code',label:'Code',value:r=>r.code,render:r=>codeCell(r.code)},{key:'name',label:'Attribute',value:r=>r.name},{key:'type',label:'Type',value:r=>r.dataType},{key:'unit',label:'Unit',value:r=>r.unit},{key:'req',label:'Required',value:r=>r.required?'Yes':'No'}];
@@ -73,8 +73,8 @@ function ClassDetail({code,onBack,openCandidate}:{code:string;onBack:()=>void;op
   {d.loading&&!d.data&&<Spinner/>}{d.error&&<Alert tone='error'>{d.error}</Alert>}
   {c&&<><Card className='space-y-1'><p className='font-mono text-xs text-soft'>{c.code}</p><h3 className='font-semibold text-ink'>{c.name}</h3>{c.description&&<p className='text-sm text-soft'>{c.description}</p>}
    <p className='text-xs text-muted'>{MODE[d.data?.maintenanceMode||'']||''} · {c.engineeringAssetCode?'Engineering asset '+c.engineeringAssetCode+' · ':''}{(d.data?.assemblies||[]).length} {(d.data?.assemblies||[]).length===1?'assembly':'assemblies'} · {(d.data?.attributes||[]).length} attributes</p>
-   {d.data?.maintenanceMode==='specialist'&&<Alert tone='warn'>No assemblies or whole-asset activities: this class needs a specialist maintenance scope.</Alert>}</Card>
-   <RichTable id='admin.ael.class.assemblies' title='Mapped assemblies' columns={asmCols} rows={d.data?.assemblies||[]} rowKey={r=>r.code} onRowClick={r=>openCandidate(r.assemblyCode)} fileName={'ael-class-assemblies-'+code} height='h-[22rem]' mobileRecordFields={['seq','name','type']}/>
+   {d.data?.scopeBasis&&<div className='mt-2 space-y-1 rounded-xl border border-line p-3 text-sm'><p className='font-semibold'>{d.data.scopeBasis.basisName}</p><p className='text-soft'>{d.data.scopeBasis.reason}</p><p className='text-xs text-muted'>Managed by {d.data.scopeBasis.managedBy}.</p></div>}</Card>
+   {(d.data?.assemblies||[]).length>0&&<RichTable id='admin.ael.class.assemblies' title='Mapped assemblies' columns={asmCols} rows={d.data?.assemblies||[]} rowKey={r=>r.code} onRowClick={r=>openCandidate(r.assemblyCode)} fileName={'ael-class-assemblies-'+code} height='h-[22rem]' mobileRecordFields={['seq','name','type']}/>}
    <RichTable id='admin.ael.class.attributes' title='Attributes' columns={attrCols} rows={d.data?.attributes||[]} rowKey={r=>r.code} fileName={'ael-class-attributes-'+code} height='h-[22rem]' mobileRecordFields={['name','type','req']}/></>}
  </div>;
 }

@@ -142,3 +142,18 @@ Links a class to an engineering asset type so its equipment gets the full, autho
 - **Effect:** approved links are stored in `module_workspaces/AST/class_asset_links` and overlay the release value through `libraryDictionary`. They persist across library releases. Proposals and pending changes have no effect until approved.
 - **New equipment:** equipment whose class is linked gets the asset type automatically and loads its authored assemblies. This happens only if it has no assemblies yet. History event: `from_class`.
 - **Existing equipment:** Organization design shows the linked asset type and a preview of the switch. Matching assemblies (name score of 50 or more) are relinked, missing ones are added, and the rest keep their current link. A reason is required whenever existing assemblies are relinked. Earlier site activity setups are kept as superseded history.
+
+## Every class accounted for (2026-12-18)
+
+`class-maintenance-scope.json` records how each class without assemblies or a whole-asset type is maintained. The build merges the basis into the class's `maintenanceScope` (scope, basisCode, basisName, managedBy, reason). It fails if any such class has no basis, if a listed class has assemblies, or if a basis is incomplete.
+
+| Basis | Classes | Kept in service by |
+| --- | --- | --- |
+| Intangible asset or right | 40 | Finance and legal: renewal, compliance, amortisation, impairment |
+| Biological asset (husbandry or agronomy) | 28 | Farm and plantation management |
+| Software (IT service management) | 20 | IT: patching, upgrades, backup, access review, licence renewal |
+| Land or land right | 11 | Estates (buildings, roads and fencing on the land are separate classes) |
+| Specialist plan per item | 4 | Engineering: local plan per item, or reclassification |
+| Capitalised development cost | 1 | Finance and mine planning |
+
+**Coverage:** of the 2,066 classes, 1,838 are maintained by assemblies, 124 as a whole asset, 100 outside engineering maintenance and 4 by a specialist plan. 0 are unassigned, and the build keeps it that way. The Admin Asset classes tab shows coverage counts, a "Maintained by" column and a "Scope basis" column. The class detail and the asset register's maintenance reference show the basis and reason.

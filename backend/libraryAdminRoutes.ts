@@ -4,7 +4,7 @@
 import {HttpError,getDoc,isObj,listDocs,nowIso,str,writeDoc,type Obj} from './core';
 import {staff,type StaffContext} from './guards';
 import {audit} from './audit';
-import {libraryDictionary,releaseDictionary,classAssemblyMappings,classMaintenanceMode} from './libraryDictionary';
+import {libraryDictionary,releaseDictionary,classAssemblyMappings,classMaintenanceMode,classScopeBasis} from './libraryDictionary';
 import {activeLibrary} from './assetEngineeringCatalogue';
 import {CLASS_LINKS,CLASS_LINKS_VERSION,resetClassLinkMemo} from './classAssetLinkStore';
 import {candidateActivities} from './libraryCandidateCatalogue';
@@ -41,11 +41,12 @@ export const libraryAdminRoutes={
  'POST /api/admin/asset/engineering/classes':[staff('admin.asset.engineering.classes','read',async()=>{
   const d=await libraryDictionary(),groups=names(d.groups),cats=names(d.categories),subs=names(d.subcategories);
   const classes=[...d.classes.values()].map(c=>({code:str(c.code),name:str(c.name),groupCode:str(c.groupCode),group:groups.get(str(c.groupCode))||'',categoryCode:str(c.categoryCode),category:cats.get(str(c.categoryCode))||'',
-   subcategoryCode:str(c.subcategoryCode),subcategory:subs.get(str(c.subcategoryCode))||'',engineeringAssetCode:str(c.engineeringAssetCode),maintenanceMode:classMaintenanceMode(c),assemblies:classAssemblyMappings(d,str(c.code)).length,attributes:Array.isArray(c.attributes)?c.attributes.length:0,
+   subcategoryCode:str(c.subcategoryCode),subcategory:subs.get(str(c.subcategoryCode))||'',engineeringAssetCode:str(c.engineeringAssetCode),maintenanceMode:classMaintenanceMode(c),scopeBasis:classScopeBasis(c)?.basisName||'',assemblies:classAssemblyMappings(d,str(c.code)).length,attributes:Array.isArray(c.attributes)?c.attributes.length:0,
    requiredAttributes:Array.isArray(c.requiredAttributes)?c.requiredAttributes.length:0,usefulLifeYears:c.usefulLifeYears??null}));
   const count=(m:string)=>classes.filter(c=>c.maintenanceMode===m).length;
-  // Coverage: every class is maintained by mapped assemblies, as one whole asset, or awaits specialist scope.
-  return {releaseId:d.releaseId,libraryVersion:d.version,classes,summary:{classes:classes.length,assemblies:count('assemblies'),wholeAsset:count('whole_asset'),specialist:count('specialist'),linkedToAssetType:classes.filter(c=>c.engineeringAssetCode).length}};
+  // Coverage: every class is maintained by mapped assemblies, as one whole asset, outside engineering maintenance with a
+  // recorded basis, or by a specialist plan per item. Unassigned classes cannot pass the library build.
+  return {releaseId:d.releaseId,libraryVersion:d.version,classes,summary:{classes:classes.length,assemblies:count('assemblies'),wholeAsset:count('whole_asset'),outsideEngineering:count('outside_engineering'),specialistPlan:count('specialist_plan'),unassigned:count('unassigned'),linkedToAssetType:classes.filter(c=>c.engineeringAssetCode).length}};
  })],
  'POST /api/admin/asset/engineering/class':[staff('admin.asset.engineering.class','read',async ctx=>{
   const code=str(ctx.body.code);
@@ -53,7 +54,7 @@ export const libraryAdminRoutes={
   const d=await libraryDictionary(),c=d.classes.get(code);
   if(!c)throw new HttpError(404,'Asset class not found in the active library release.');
   const attrs=(Array.isArray(c.attributes)?c.attributes:[]).map(a=>{const x=d.attributes.get(str(a))||{};return {code:str(a),name:str(x.name)||str(x.label),dataType:str(x.dataType),unit:str(x.unit),required:Array.isArray(c.requiredAttributes)&&c.requiredAttributes.includes(a)};});
-  return {releaseId:d.releaseId,libraryVersion:d.version,assetClass:c,attributes:attrs,maintenanceMode:classMaintenanceMode(c),assemblies:classAssemblyMappings(d,code)};
+  return {releaseId:d.releaseId,libraryVersion:d.version,assetClass:c,attributes:attrs,maintenanceMode:classMaintenanceMode(c),scopeBasis:classScopeBasis(c),assemblies:classAssemblyMappings(d,code)};
  })],
  'POST /api/admin/asset/engineering/candidate':[staff('admin.asset.engineering.candidate','read',async ctx=>{
   const code=str(ctx.body.code);

@@ -107,11 +107,26 @@ export function classMaintenanceDefaults(d: LibraryDictionary, classCode: string
     };
 }
 
-/** How a class is maintained: by mapped assemblies, as one whole asset, or by specialist review (no assemblies). */
-export function classMaintenanceMode(c: Obj | undefined): 'assemblies' | 'whole_asset' | 'specialist' | '' {
+export type MaintenanceMode = 'assemblies' | 'whole_asset' | 'outside_engineering' | 'specialist_plan' | 'unassigned' | '';
+/**
+ * How a class is maintained: by mapped assemblies, as one whole asset, outside engineering maintenance (intangibles,
+ * software, land, biological assets, with a recorded basis), or by a specialist plan per item. 'unassigned' cannot pass
+ * the library build.
+ */
+export function classMaintenanceMode(c: Obj | undefined): MaintenanceMode {
     if (!c) return '';
     if (rows(c.assemblies).length) return 'assemblies';
-    return str((isObj(c.maintenanceScope) ? c.maintenanceScope : {}).wholeAssetMaintenanceTypeCode) ? 'whole_asset' : 'specialist';
+    const scope = isObj(c.maintenanceScope) ? c.maintenanceScope : {};
+    if (str(scope.wholeAssetMaintenanceTypeCode)) return 'whole_asset';
+    if (str(scope.scope) === 'OUTSIDE_ENGINEERING_MAINTENANCE') return 'outside_engineering';
+    if (str(scope.scope) === 'SPECIALIST_PLAN') return 'specialist_plan';
+    return 'unassigned';
+}
+
+/** The recorded basis of a class without assemblies (empty for classes with assemblies or a whole-asset type). */
+export function classScopeBasis(c: Obj | undefined): { basisCode: string; basisName: string; managedBy: string; reason: string } | null {
+    const scope = isObj(c?.maintenanceScope) ? (c!.maintenanceScope as Obj) : {};
+    return str(scope.basisCode) ? { basisCode: str(scope.basisCode), basisName: str(scope.basisName), managedBy: str(scope.managedBy), reason: str(scope.reason) } : null;
 }
 
 /**

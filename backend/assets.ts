@@ -1,4 +1,4 @@
-import {libraryDictionary,classMaintenanceDefaults,classAssemblyMappings,type LibraryDictionary} from './libraryDictionary';
+import {libraryDictionary,classMaintenanceDefaults,classAssemblyMappings,classScopeBasis,type LibraryDictionary} from './libraryDictionary';
 import {candidateAssemblyDefaults} from './libraryCandidateCatalogue';
 import {equipmentDefaultsPending} from './equipmentDefaultAssemblies';
 import {compareAssetTools} from './assetToolReconciliation.mjs';
@@ -765,7 +765,8 @@ export const assetRoutes = {
             const dict=await orgDictionary(ctx);
             if(!dict.classes.has(classCode))return {available:false,version:'',pinned:false,assemblies:[],coverage:null,executionAuthorized:false};
             const assemblies=classAssemblyMappings(dict,classCode),c=dict.classes.get(classCode)!;
-            const base={available:true,source:'ael',version:'Engineering library '+dict.version,libraryVersion:dict.version,releaseId:dict.releaseId,pinned:false,assemblies,coverage:isObj(c.maintenanceScope)?c.maintenanceScope:null,engineeringAssetCode:str(c.engineeringAssetCode),executionAuthorized:false};
+            const basis=classScopeBasis(c);
+            const base={available:true,source:'ael',scopeBasis:basis,version:'Engineering library '+dict.version,libraryVersion:dict.version,releaseId:dict.releaseId,pinned:false,assemblies,coverage:isObj(c.maintenanceScope)?c.maintenanceScope:null,engineeringAssetCode:str(c.engineeringAssetCode),executionAuthorized:false};
             const mappingCode=str(ctx.body.mappingCode);
             if(!mappingCode)return base;
             const selected=assemblies.find(a=>str(a.code)===mappingCode);

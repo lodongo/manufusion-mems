@@ -8,6 +8,8 @@
 //   candidates/<ASM-T-nnnn>.json          candidate assembly types: activities and tasks from the V3 catalogue, with
 //                                         every one of the 19 subcategories covered or justified not applicable
 //   previews/v4.json                      V4 engineering preview rows (reference only)
+//   class-maintenance-scope.json          how each class without assemblies is maintained (outside engineering
+//                                         maintenance with a basis, or a specialist plan per item); merged into classes
 //   class-link-proposals.json             proposed class → engineering asset type links (advisory; each applies only
 //                                         after review and approval in MEMS Admin)
 // These are validated here and published as release parts beside the authored assemblies. Nothing here authorizes
@@ -32,7 +34,8 @@ export const CLASS_CODE=/^[A-Z]{2}-[A-Z0-9]{2,4}-[A-Z0-9]{2,4}-\d{3}$/;
 export const PART={taxonomy:'TAXONOMY',catalogue:'CANDIDATES-CATALOGUE',preview:'PREVIEW-V4',proposals:'CLASS-LINK-PROPOSALS',classes:(cat:string)=>'CLASSES-'+cat,candidate:(code:string)=>'CANDIDATE-'+code};
 const MAX_PART_PACKED=800000;
 
-export type ExtensionRaw={taxonomy:Obj;classFiles:Array<{category:string;classes:Obj[]}>;catalogue:Obj;candidates:Obj[];preview:Obj|null;proposals?:Obj|null};
+export type ExtensionRaw={taxonomy:Obj;classFiles:Array<{category:string;classes:Obj[]}>;catalogue:Obj;candidates:Obj[];preview:Obj|null;proposals?:Obj|null;scope?:Obj|null};
+export const SCOPE_MODES=['OUTSIDE_ENGINEERING','SPECIALIST_PLAN'] as const;
 export const LINK_CONFIDENCE=['high','medium'] as const;
 
 /** Reads the GitHub source. Folder and file names must equal the record codes. */
@@ -53,8 +56,8 @@ export function readExtensionSource(dir:URL):ExtensionRaw|null{
  const candidates=readdirSync(candDir).filter(f=>f.endsWith('.json')&&f!=='catalogue.json').sort().map(f=>{
   const c=read(new URL(f,candDir));if(c.code+'.json'!==f)throw Error('Candidate file name must match its code: '+f);return c;
  });
- const pv=new URL('previews/v4.json',dir),pp=new URL('class-link-proposals.json',dir);
- return {taxonomy:read(tax),classFiles,catalogue:read(new URL('catalogue.json',candDir)),candidates,preview:existsSync(pv)?read(pv):null,proposals:existsSync(pp)?read(pp):null};
+ const pv=new URL('previews/v4.json',dir),pp=new URL('class-link-proposals.json',dir),ps=new URL('class-maintenance-scope.json',dir);
+ return {taxonomy:read(tax),classFiles,catalogue:read(new URL('catalogue.json',candDir)),candidates,preview:existsSync(pv)?read(pv):null,proposals:existsSync(pp)?read(pp):null,scope:existsSync(ps)?read(ps):null};
 }
 
 /** Validates the extension against the authored assemblies and engineering assets; returns release parts. */
@@ -125,7 +128,25 @@ export function normalizeExtension(raw:ExtensionRaw,authoredCodes:Set<string>,as
   candidateSummaries.push({code,name:s(c.name),family:s(c.technicalFamilyCode),status:'CANDIDATE',statistics:{activities:acts.length,tasks:acts.reduce((n,a)=>n+arr(a.tasks).length,0),coverage:{covered:covered.size,notApplicable:na.size,missing,complete:!missing.length}}});
  }
  // Classes
- const classCodes=new Set<string>(),mappingCodes=new Set<string>();let mappings=0,linkedClasses=0,classesWithAssemblies=0,wholeAssetClasses=0,specialistClasses=0;
+ const classCodes=new Set<string>(),mappingCodes=new Set<string>();let mappings=0,linkedClasses=0,classesWithAssemblies=0,wholeAssetClasses=0,outsideEngineeringClasses=0,specialistPlanClasses=0,unassignedClasses=0;
+ // Maintenance scope of classes without assemblies: a basis per class, merged into the class's maintenanceScope.
+ const bases=new Map<string,Obj>(Object.entries((raw.scope?.bases||{}) as Record<string,Obj>));
+ const scoped=new Map<string,string>(Object.entries((raw.scope?.classes||{}) as Record<string,string>));
+ for(const [k,b] of bases){
+  if(!/^[A-Z_]{3,40}$/.test(k))err('Scope basis '+k+': invalid code');
+  if(!(SCOPE_MODES as readonly string[]).includes(s(b.mode)))err('Scope basis '+k+': mode must be OUTSIDE_ENGINEERING or SPECIALIST_PLAN');
+  if(s(b.name).length<5||s(b.managedBy).length<10||s(b.reason).trim().length<40||s(b.reason).length>800)err('Scope basis '+k+': name, managed-by and a reason of 40 to 800 characters are required');
+ }
+ const usedScope=new Set<string>();
+ for(const f of raw.classFiles){
+  f.classes=f.classes.map(c=>{
+   const b=scoped.get(s(c.code)),basis=b?bases.get(b):undefined;
+   if(!b)return c;
+   usedScope.add(s(c.code));
+   if(!basis){err(s(c.code)+': unknown scope basis '+b);return c;}
+   return {...c,maintenanceScope:{...(c.maintenanceScope||{}),scope:s(basis.mode)==='SPECIALIST_PLAN'?'SPECIALIST_PLAN':'OUTSIDE_ENGINEERING_MAINTENANCE',basisCode:b,basisName:s(basis.name),managedBy:s(basis.managedBy),reason:s(basis.reason)}};
+  });
+ }
  for(const f of raw.classFiles){
   if(!categories.has(f.category))err('Class file '+f.category+': unknown category');
   for(const c of f.classes){
@@ -141,7 +162,7 @@ export function normalizeExtension(raw:ExtensionRaw,authoredCodes:Set<string>,as
    for(const a of Array.isArray(c.specificAttributes)?c.specificAttributes:[])if(!attrs.has(a))err(code+': specific attribute '+a+' is not in its attributes');
    if(c.engineeringAssetCode!==undefined){if(!assetCodes.has(s(c.engineeringAssetCode)))err(code+': unknown engineering asset '+c.engineeringAssetCode);else linkedClasses++;}
    if(!c.maintenanceScope||typeof c.maintenanceScope!=='object')err(code+': maintenance scope required');
-   // Every class is accounted for: mapped assemblies, one whole-asset assembly type, or a specialist scope.
+   // Every class is accounted for: mapped assemblies, one whole-asset assembly type, or a recorded scope basis.
    const scope=(c.maintenanceScope||{}) as Obj,whole=s(scope.wholeAssetMaintenanceTypeCode),nAsm=arr(c.assemblies).length;
    if(whole){
     if(!candidateCodes.has(whole))err(code+': unknown whole-asset assembly type '+whole);
@@ -149,7 +170,10 @@ export function normalizeExtension(raw:ExtensionRaw,authoredCodes:Set<string>,as
     if(s(scope.scope)!=='WHOLE_ASSET')err(code+': whole-asset type requires the WHOLE_ASSET scope');
     wholeAssetClasses++;
    }else if(nAsm)classesWithAssemblies++;
-   else specialistClasses++;
+   else if(s(scope.scope)==='OUTSIDE_ENGINEERING_MAINTENANCE')outsideEngineeringClasses++;
+   else if(s(scope.scope)==='SPECIALIST_PLAN')specialistPlanClasses++;
+   else{unassignedClasses++;err(code+': no assemblies, whole-asset type or scope basis; add it to class-maintenance-scope.json');}
+   if((nAsm||whole)&&scoped.has(code))err(code+': has assemblies or a whole-asset type; remove it from class-maintenance-scope.json');
    for(const m of arr(c.assemblies)){
     mappings++;
     if(!s(m.code)||mappingCodes.has(s(m.code)))err(code+': mapping code missing or duplicate '+m.code);mappingCodes.add(s(m.code));
@@ -161,6 +185,7 @@ export function normalizeExtension(raw:ExtensionRaw,authoredCodes:Set<string>,as
   parts.push({code:PART.classes(f.category),json,sha256:sha(json),summary:{}});
  }
  if(raw.classFiles.length!==new Set(raw.classFiles.map(f=>f.category)).size)err('A category has more than one class file');
+ for(const c of scoped.keys())if(!usedScope.has(c))err('Scope: unknown class '+c);
  const taxJson=canon(t),catJson=canon(cat);
  parts.push({code:PART.taxonomy,json:taxJson,sha256:sha(taxJson),summary:{}},{code:PART.catalogue,json:catJson,sha256:sha(catJson),summary:{}});
  if(raw.preview){const j=canon(raw.preview);parts.push({code:PART.preview,json:j,sha256:sha(j),summary:{}});}
@@ -184,7 +209,7 @@ export function normalizeExtension(raw:ExtensionRaw,authoredCodes:Set<string>,as
  for(const p of parts)if(gzipSync(Buffer.from(p.json,'utf8'),{level:9}).toString('base64').length>MAX_PART_PACKED)err(p.code+': too large for one database part; split it');
  parts.sort((a,b)=>a.code.localeCompare(b.code));
  candidateSummaries.sort((a,b)=>a.code.localeCompare(b.code));
- const statistics={groups:groups.size,categories:categories.size,subcategories:subcats.size,attributeDomains:domains.size,attributes:attributes.size,profiles:profiles.size,classes:classCodes.size,classAssemblyMappings:mappings,classesLinkedToEngineeringAssets:linkedClasses,classesWithAssemblies,wholeAssetClasses,specialistClasses,
+ const statistics={groups:groups.size,categories:categories.size,subcategories:subcats.size,attributeDomains:domains.size,attributes:attributes.size,profiles:profiles.size,classes:classCodes.size,classAssemblyMappings:mappings,classesLinkedToEngineeringAssets:linkedClasses,classesWithAssemblies,wholeAssetClasses,outsideEngineeringClasses,specialistPlanClasses,unassignedClasses,
   candidates:candidateCodes.size,candidateActivities:cActs,candidateTasks:cTasks,candidateNotApplicable:cNa,riskProfiles:risks.size,hazardProfiles:hazards.size,technicalFamilies:families.size,previewActivities:arr(raw.preview?.activities).length,classLinkProposals:proposals};
  return {parts,candidates:candidateSummaries,classCategories:raw.classFiles.map(f=>f.category).sort(),statistics,errors,warnings};
 }

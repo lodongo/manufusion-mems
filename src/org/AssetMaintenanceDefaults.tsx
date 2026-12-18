@@ -5,7 +5,7 @@ import { Alert } from '../components/ui';
 import { Button, Card, Spinner, useLoad } from '../admin/kit';
 import { durationText } from '../shared/maintenanceDuration';
 type Row=Record<string,unknown>;
-type Defaults={selectedMappingCode?:string;available:boolean;version:string;pinned:boolean;assemblies:Row[];coverage:Row|null;assembly?:Row;classification?:Row[];activities?:Row[];risks?:Row[];hazards?:Row[]};
+type Defaults={scopeBasis?:{basisName:string;managedBy:string;reason:string}|null;selectedMappingCode?:string;available:boolean;version:string;pinned:boolean;assemblies:Row[];coverage:Row|null;assembly?:Row;classification?:Row[];activities?:Row[];risks?:Row[];hazards?:Row[]};
 const rows=(v:unknown):Row[]=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)) as Row[]:[];
 const codes=(v:unknown):string[]=>Array.isArray(v)?v.filter((x):x is string=>typeof x==='string'):[];
 const text=(v:unknown)=>v===null||v===undefined?'Not specified':String(v);
@@ -35,6 +35,7 @@ export default function AssetMaintenanceDefaults({tag,classCode,assemblyId,asset
  if(source.error||!source.data)return <Card className='space-y-2'><Alert tone='error'>{source.error||'Defaults unavailable.'}</Alert><Button type='button' variant='secondary' onClick={()=>source.reload()}>Retry</Button></Card>;
  const d=source.data;
  if(!d.available)return <Card><Alert tone='warn'>Maintenance reference is unavailable for this record. The existing asset registration workflow remains available.</Alert></Card>;
+ if(!assemblyId&&!d.assemblies.length&&d.scopeBasis)return <Card className='space-y-2'><div className='flex items-center gap-2'><Wrench className='h-5 w-5 text-brand'/><h3 className='font-semibold'>Maintenance reference</h3></div><p className='text-sm font-semibold'>{d.scopeBasis.basisName}</p><p className='text-sm text-soft'>{d.scopeBasis.reason}</p><p className='text-xs text-soft'>Managed by {d.scopeBasis.managedBy}.</p></Card>;
  const mapping=assemblyId?(d.selectedMappingCode||''):selectedMapping;
  const map=d.assemblies.find(r=>code(r)===mapping);
  const cat=d.classification?.find(r=>code(r)===category);

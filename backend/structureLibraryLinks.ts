@@ -11,7 +11,7 @@ import {hasPerm,orgRoute,type OrgContext} from './guards';
 import {audit} from './audit';
 import {allowedAt} from './scopeGuard';
 import {activeLibrary,isCandidateReference,isLibraryReference,libraryAssets,libraryReference,matchScore,rankMatches} from './assetEngineeringCatalogue';
-import {libraryDictionary,classAssemblyMappings} from './libraryDictionary';
+import {libraryDictionary,classAssemblyMappings,classScopeBasis} from './libraryDictionary';
 
 const col=(org:string)=>`organizations/${org}/structure`;
 const ID=/^[A-Za-z0-9_-]{1,120}$/;
@@ -142,7 +142,8 @@ async function loadClassAssemblies(ctx:OrgContext,equipment:Doc):Promise<LoadOut
   // Specialist-scope class: nothing to load. Record it so the equipment is not shown as pending again.
   const latest=await getDoc(col(ctx.orgId)+'/'+equipment.id);
   if(latest)await writeDoc(col(ctx.orgId)+'/'+equipment.id,{...latest.data,defaultAssemblyImport:{source:'ael',classCode,releaseId:dict.releaseId,state:'loaded',total:0,created:0,linked:0,manualMatches:[],updatedAt:nowIso()}},{updateTime:latest.updateTime});
-  return {...none,available:true,message:'This asset class needs a specialist maintenance scope; no library assemblies apply. Choose an engineering library asset type if one fits.'};
+  const basis=classScopeBasis(dict.classes.get(classCode));
+  return {...none,available:true,message:basis?basis.basisName+': '+basis.managedBy+'. No library assemblies apply.':'No library assemblies apply to this asset class.'};
  }
  const children=(await runQuery({from:[{collectionId:'structure'}],where:fieldEq('parentId',equipment.id)},'organizations/'+ctx.orgId)).filter(n=>str(n.data.level)==='assembly');
  const used=new Set(children.map(n=>n.id));
