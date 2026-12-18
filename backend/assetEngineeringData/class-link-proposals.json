@@ -38,6 +38,42 @@
    "reason": "Control system hardware: controller, I/O, power and network assemblies largely apply."
   },
   {
+   "classCode": "AC-CTL-SUP-001",
+   "assetCode": "AEL-AST-0196",
+   "confidence": "high",
+   "reason": "Supervisory control hardware: SCADA, historian and HMI servers and workstations with the control network and UPS."
+  },
+  {
+   "classCode": "AC-CTL-SUP-002",
+   "assetCode": "AEL-AST-0196",
+   "confidence": "high",
+   "reason": "Supervisory control hardware: SCADA, historian and HMI servers and workstations with the control network and UPS."
+  },
+  {
+   "classCode": "AC-CTL-SUP-003",
+   "assetCode": "AEL-AST-0196",
+   "confidence": "high",
+   "reason": "Supervisory control hardware: SCADA, historian and HMI servers and workstations with the control network and UPS."
+  },
+  {
+   "classCode": "AC-CTL-SUP-004",
+   "assetCode": "AEL-AST-0196",
+   "confidence": "high",
+   "reason": "Supervisory control hardware: SCADA, historian and HMI servers and workstations with the control network and UPS."
+  },
+  {
+   "classCode": "AC-CTL-SUP-006",
+   "assetCode": "AEL-AST-0196",
+   "confidence": "high",
+   "reason": "Supervisory control hardware: SCADA, historian and HMI servers and workstations with the control network and UPS."
+  },
+  {
+   "classCode": "AC-CTL-SUP-007",
+   "assetCode": "AEL-AST-0196",
+   "confidence": "high",
+   "reason": "Supervisory control hardware: SCADA, historian and HMI servers and workstations with the control network and UPS."
+  },
+  {
    "classCode": "AC-INS-ANL-001",
    "assetCode": "AEL-AST-0112",
    "confidence": "high",
@@ -212,6 +248,120 @@
    "reason": "Industrial robot cell: robot, controller, tooling and safety."
   },
   {
+   "classCode": "AC-VIS-INS-003",
+   "assetCode": "AEL-AST-0081",
+   "confidence": "high",
+   "reason": "Inline inspection and reject system: sensors, vision, reject and verification."
+  },
+  {
+   "classCode": "AC-VIS-INS-004",
+   "assetCode": "AEL-AST-0081",
+   "confidence": "high",
+   "reason": "Inline inspection and reject system: sensors, vision, reject and verification."
+  },
+  {
+   "classCode": "AC-VIS-INS-005",
+   "assetCode": "AEL-AST-0081",
+   "confidence": "high",
+   "reason": "Inline inspection and reject system: sensors, vision, reject and verification."
+  },
+  {
+   "classCode": "AC-VIS-INS-006",
+   "assetCode": "AEL-AST-0081",
+   "confidence": "high",
+   "reason": "Inline inspection and reject system: sensors, vision, reject and verification."
+  },
+  {
+   "classCode": "AC-VIS-INS-007",
+   "assetCode": "AEL-AST-0081",
+   "confidence": "medium",
+   "reason": "Inline inspection station: inspection, reject and verification largely apply; the test head differs."
+  },
+  {
+   "classCode": "AC-VIS-INS-008",
+   "assetCode": "AEL-AST-0081",
+   "confidence": "high",
+   "reason": "Inline inspection and reject system: sensors, vision, reject and verification."
+  },
+  {
+   "classCode": "AC-VIS-INS-009",
+   "assetCode": "AEL-AST-0081",
+   "confidence": "high",
+   "reason": "Inline inspection and reject system: sensors, vision, reject and verification."
+  },
+  {
+   "classCode": "AC-VIS-INS-010",
+   "assetCode": "AEL-AST-0081",
+   "confidence": "medium",
+   "reason": "Inline inspection station: inspection, reject and verification largely apply; the test head differs."
+  },
+  {
+   "classCode": "AC-VIS-INS-011",
+   "assetCode": "AEL-AST-0081",
+   "confidence": "medium",
+   "reason": "Inline inspection station: inspection, reject and verification largely apply; the test head differs."
+  },
+  {
+   "classCode": "AC-VIS-INS-012",
+   "assetCode": "AEL-AST-0081",
+   "confidence": "medium",
+   "reason": "Inline inspection station: inspection, reject and verification largely apply; the test head differs."
+  },
+  {
+   "classCode": "AC-VIS-INS-013",
+   "assetCode": "AEL-AST-0081",
+   "confidence": "high",
+   "reason": "Inline inspection and reject system: sensors, vision, reject and verification."
+  },
+  {
+   "classCode": "AC-VIS-INS-014",
+   "assetCode": "AEL-AST-0081",
+   "confidence": "medium",
+   "reason": "Inline inspection station: inspection, reject and verification largely apply; the test head differs."
+  },
+  {
+   "classCode": "AC-VIS-INS-015",
+   "assetCode": "AEL-AST-0081",
+   "confidence": "high",
+   "reason": "Inline inspection and reject system: sensors, vision, reject and verification."
+  },
+  {
+   "classCode": "AC-VIS-INS-016",
+   "assetCode": "AEL-AST-0081",
+   "confidence": "medium",
+   "reason": "Inline inspection station: inspection, reject and verification largely apply; the test head differs."
+  },
+  {
+   "classCode": "AG-FLD-TRC-001",
+   "assetCode": "AEL-AST-0194",
+   "confidence": "high",
+   "reason": "Wheeled agricultural tractor: engine, transmission, brakes and hydraulic linkage."
+  },
+  {
+   "classCode": "AG-FLD-TRC-003",
+   "assetCode": "AEL-AST-0194",
+   "confidence": "medium",
+   "reason": "Self-propelled farm machine: engine, transmission and hydraulics apply; the harvesting or spraying head needs local additions."
+  },
+  {
+   "classCode": "AG-FLD-TRC-004",
+   "assetCode": "AEL-AST-0194",
+   "confidence": "medium",
+   "reason": "Self-propelled farm machine: engine, transmission and hydraulics apply; the harvesting or spraying head needs local additions."
+  },
+  {
+   "classCode": "AG-FLD-TRC-005",
+   "assetCode": "AEL-AST-0194",
+   "confidence": "medium",
+   "reason": "Self-propelled farm machine: engine, transmission and hydraulics apply; the harvesting or spraying head needs local additions."
+  },
+  {
+   "classCode": "AG-FLD-TRC-006",
+   "assetCode": "AEL-AST-0194",
+   "confidence": "medium",
+   "reason": "Self-propelled farm machine: engine, transmission and hydraulics apply; the harvesting or spraying head needs local additions."
+  },
+  {
    "classCode": "AG-NRS-EXT-005",
    "assetCode": "AEL-AST-0020",
    "confidence": "medium",
@@ -240,6 +390,42 @@
    "assetCode": "AEL-AST-0031",
    "confidence": "high",
    "reason": "Steam and condensate main: pipework, traps, insulation, valves and supports."
+  },
+  {
+   "classCode": "CO-MKT-COL-001",
+   "assetCode": "AEL-AST-0192",
+   "confidence": "high",
+   "reason": "Self-contained display cooler or freezer at an outlet."
+  },
+  {
+   "classCode": "CO-MKT-COL-002",
+   "assetCode": "AEL-AST-0192",
+   "confidence": "high",
+   "reason": "Self-contained display cooler or freezer at an outlet."
+  },
+  {
+   "classCode": "CO-MKT-COL-003",
+   "assetCode": "AEL-AST-0192",
+   "confidence": "high",
+   "reason": "Self-contained display cooler or freezer at an outlet."
+  },
+  {
+   "classCode": "CO-MKT-COL-004",
+   "assetCode": "AEL-AST-0192",
+   "confidence": "high",
+   "reason": "Self-contained display cooler or freezer at an outlet."
+  },
+  {
+   "classCode": "CO-MKT-COL-005",
+   "assetCode": "AEL-AST-0192",
+   "confidence": "medium",
+   "reason": "Solar direct-drive cooler: cabinet, doors and refrigeration apply; the solar power supply needs local additions."
+  },
+  {
+   "classCode": "CO-MKT-COL-006",
+   "assetCode": "AEL-AST-0192",
+   "confidence": "high",
+   "reason": "Self-contained display cooler or freezer at an outlet."
   },
   {
    "classCode": "EH-AIR-DST-001",
@@ -336,6 +522,330 @@
    "assetCode": "AEL-AST-0104",
    "confidence": "medium",
    "reason": "Drive panel: power section, cooling, controls and enclosure largely apply."
+  },
+  {
+   "classCode": "EL-MOT-MTR-001",
+   "assetCode": "AEL-AST-0185",
+   "confidence": "high",
+   "reason": "Low-voltage induction motor installed as its own asset: the authored motor assembly applies in full."
+  },
+  {
+   "classCode": "EL-MOT-MTR-002",
+   "assetCode": "AEL-AST-0185",
+   "confidence": "medium",
+   "reason": "Electric motor: bearings, cooling, terminal box, insulation and vibration care apply; brushes, slip rings, encoders or MV insulation need local additions."
+  },
+  {
+   "classCode": "EL-MOT-MTR-003",
+   "assetCode": "AEL-AST-0185",
+   "confidence": "medium",
+   "reason": "Electric motor: bearings, cooling, terminal box, insulation and vibration care apply; brushes, slip rings, encoders or MV insulation need local additions."
+  },
+  {
+   "classCode": "EL-MOT-MTR-004",
+   "assetCode": "AEL-AST-0185",
+   "confidence": "medium",
+   "reason": "Electric motor: bearings, cooling, terminal box, insulation and vibration care apply; brushes, slip rings, encoders or MV insulation need local additions."
+  },
+  {
+   "classCode": "EL-MOT-MTR-005",
+   "assetCode": "AEL-AST-0185",
+   "confidence": "medium",
+   "reason": "Electric motor: bearings, cooling, terminal box, insulation and vibration care apply; brushes, slip rings, encoders or MV insulation need local additions."
+  },
+  {
+   "classCode": "EL-MOT-MTR-006",
+   "assetCode": "AEL-AST-0185",
+   "confidence": "medium",
+   "reason": "Electric motor: bearings, cooling, terminal box, insulation and vibration care apply; brushes, slip rings, encoders or MV insulation need local additions."
+  },
+  {
+   "classCode": "EL-MOT-MTR-007",
+   "assetCode": "AEL-AST-0185",
+   "confidence": "high",
+   "reason": "Low-voltage induction motor installed as its own asset: the authored motor assembly applies in full."
+  },
+  {
+   "classCode": "EL-MOT-MTR-008",
+   "assetCode": "AEL-AST-0185",
+   "confidence": "high",
+   "reason": "Low-voltage induction motor installed as its own asset: the authored motor assembly applies in full."
+  },
+  {
+   "classCode": "EL-MOT-MTR-009",
+   "assetCode": "AEL-AST-0185",
+   "confidence": "medium",
+   "reason": "Electric motor: bearings, cooling, terminal box, insulation and vibration care apply; brushes, slip rings, encoders or MV insulation need local additions."
+  },
+  {
+   "classCode": "LB-ANL-CHM-001",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Laboratory analyser or tester: calibration, QC, sample path and data integrity."
+  },
+  {
+   "classCode": "LB-ANL-CHM-002",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Laboratory analyser or tester: calibration, QC, sample path and data integrity."
+  },
+  {
+   "classCode": "LB-ANL-CHM-003",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Laboratory analyser or tester: calibration, QC, sample path and data integrity."
+  },
+  {
+   "classCode": "LB-ANL-CHM-004",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Laboratory analyser or tester: calibration, QC, sample path and data integrity."
+  },
+  {
+   "classCode": "LB-ANL-CHM-005",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Laboratory analyser or tester: calibration, QC, sample path and data integrity."
+  },
+  {
+   "classCode": "LB-ANL-CHM-007",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Laboratory analyser or tester: calibration, QC, sample path and data integrity."
+  },
+  {
+   "classCode": "LB-ANL-CHM-008",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Laboratory analyser or tester: calibration, QC, sample path and data integrity."
+  },
+  {
+   "classCode": "LB-ANL-CHM-009",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Laboratory analyser or tester: calibration, QC, sample path and data integrity."
+  },
+  {
+   "classCode": "LB-ANL-SPC-001",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Laboratory analyser: calibration, QC, source and detector, and data integrity."
+  },
+  {
+   "classCode": "LB-ANL-SPC-002",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Laboratory analyser: calibration, QC, source and detector, and data integrity."
+  },
+  {
+   "classCode": "LB-ANL-SPC-003",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Laboratory analyser: calibration, QC, source and detector, and data integrity."
+  },
+  {
+   "classCode": "LB-ANL-SPC-004",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Laboratory analyser: calibration, QC, source and detector, and data integrity."
+  },
+  {
+   "classCode": "LB-ANL-SPC-005",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Laboratory analyser: calibration, QC, source and detector, and data integrity."
+  },
+  {
+   "classCode": "LB-ANL-SPC-006",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Laboratory analyser: calibration, QC, source and detector, and data integrity."
+  },
+  {
+   "classCode": "LB-FBQ-BEV-001",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Beverage quality instrument: calibration, QC and sample path."
+  },
+  {
+   "classCode": "LB-FBQ-BEV-002",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Beverage quality instrument: calibration, QC and sample path."
+  },
+  {
+   "classCode": "LB-FBQ-BEV-003",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Beverage quality instrument: calibration, QC and sample path."
+  },
+  {
+   "classCode": "LB-FBQ-BEV-004",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Beverage quality instrument: calibration, QC and sample path."
+  },
+  {
+   "classCode": "LB-FBQ-BEV-005",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Beverage quality instrument: calibration, QC and sample path."
+  },
+  {
+   "classCode": "LB-FBQ-BEV-006",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Beverage quality instrument: calibration, QC and sample path."
+  },
+  {
+   "classCode": "LB-FBQ-BEV-007",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Beverage quality instrument: calibration, QC and sample path."
+  },
+  {
+   "classCode": "LB-FBQ-FOO-001",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Food quality instrument: calibration, QC and sample path."
+  },
+  {
+   "classCode": "LB-FBQ-FOO-002",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Food quality instrument: calibration, QC and sample path."
+  },
+  {
+   "classCode": "LB-FBQ-FOO-003",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Food quality instrument: calibration, QC and sample path."
+  },
+  {
+   "classCode": "LB-FBQ-FOO-004",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Food quality instrument: calibration, QC and sample path."
+  },
+  {
+   "classCode": "LB-FBQ-FOO-005",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Food quality instrument: calibration, QC and sample path."
+  },
+  {
+   "classCode": "LB-FBQ-FOO-006",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Food quality instrument: calibration, QC and sample path."
+  },
+  {
+   "classCode": "LB-MIC-MIC-001",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "medium",
+   "reason": "Microbiology instrument: calibration, cleaning and data apply; biosafety care needs local additions."
+  },
+  {
+   "classCode": "LB-MIC-MIC-002",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "medium",
+   "reason": "Microbiology instrument: calibration, cleaning and data apply; biosafety care needs local additions."
+  },
+  {
+   "classCode": "LB-MIC-MIC-003",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "medium",
+   "reason": "Microbiology instrument: calibration, cleaning and data apply; biosafety care needs local additions."
+  },
+  {
+   "classCode": "LB-MIC-MIC-004",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "medium",
+   "reason": "Microbiology instrument: calibration, cleaning and data apply; biosafety care needs local additions."
+  },
+  {
+   "classCode": "LB-MIC-MIC-005",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "medium",
+   "reason": "Microbiology instrument: calibration, cleaning and data apply; biosafety care needs local additions."
+  },
+  {
+   "classCode": "LB-PHY-MAT-001",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Materials testing or measuring instrument: calibration, fixtures and data."
+  },
+  {
+   "classCode": "LB-PHY-MAT-002",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Materials testing or measuring instrument: calibration, fixtures and data."
+  },
+  {
+   "classCode": "LB-PHY-MAT-003",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Materials testing or measuring instrument: calibration, fixtures and data."
+  },
+  {
+   "classCode": "LB-PHY-MAT-004",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Materials testing or measuring instrument: calibration, fixtures and data."
+  },
+  {
+   "classCode": "LB-PHY-MAT-005",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Materials testing or measuring instrument: calibration, fixtures and data."
+  },
+  {
+   "classCode": "LB-PHY-MAT-006",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Materials testing or measuring instrument: calibration, fixtures and data."
+  },
+  {
+   "classCode": "LB-PHY-PKG-001",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Physical or packaging tester: load cell or sensor calibration, fixtures and data."
+  },
+  {
+   "classCode": "LB-PHY-PKG-002",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Physical or packaging tester: load cell or sensor calibration, fixtures and data."
+  },
+  {
+   "classCode": "LB-PHY-PKG-003",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Physical or packaging tester: load cell or sensor calibration, fixtures and data."
+  },
+  {
+   "classCode": "LB-PHY-PKG-004",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Physical or packaging tester: load cell or sensor calibration, fixtures and data."
+  },
+  {
+   "classCode": "LB-PHY-PKG-005",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Physical or packaging tester: load cell or sensor calibration, fixtures and data."
+  },
+  {
+   "classCode": "LB-PHY-PKG-006",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Physical or packaging tester: load cell or sensor calibration, fixtures and data."
+  },
+  {
+   "classCode": "LB-PHY-PKG-008",
+   "assetCode": "AEL-AST-0195",
+   "confidence": "high",
+   "reason": "Physical or packaging tester: load cell or sensor calibration, fixtures and data."
   },
   {
    "classCode": "LP-BLD-AGB-001",
@@ -614,6 +1124,36 @@
    "reason": "Agitated process vessel: confirm an agitator is fitted before approving."
   },
   {
+   "classCode": "ME-PWT-GBX-001",
+   "assetCode": "AEL-AST-0186",
+   "confidence": "high",
+   "reason": "Gearbox or gear motor: the authored gearbox, motor, coupling and alignment assemblies apply."
+  },
+  {
+   "classCode": "ME-PWT-GBX-002",
+   "assetCode": "AEL-AST-0186",
+   "confidence": "high",
+   "reason": "Gearbox or gear motor: the authored gearbox, motor, coupling and alignment assemblies apply."
+  },
+  {
+   "classCode": "ME-PWT-GBX-003",
+   "assetCode": "AEL-AST-0186",
+   "confidence": "high",
+   "reason": "Gearbox or gear motor: the authored gearbox, motor, coupling and alignment assemblies apply."
+  },
+  {
+   "classCode": "ME-PWT-GBX-005",
+   "assetCode": "AEL-AST-0186",
+   "confidence": "medium",
+   "reason": "Speed reducer: gearbox lubrication, bearing and alignment care apply; the reduction mechanism differs."
+  },
+  {
+   "classCode": "ME-PWT-GBX-007",
+   "assetCode": "AEL-AST-0186",
+   "confidence": "medium",
+   "reason": "Speed reducer: gearbox lubrication, bearing and alignment care apply; the reduction mechanism differs."
+  },
+  {
    "classCode": "ME-SEP-CTF-001",
    "assetCode": "AEL-AST-0061",
    "confidence": "medium",
@@ -818,6 +1358,24 @@
    "reason": "High-pressure homogeniser: pump block, valves, drive and lubrication."
   },
   {
+   "classCode": "PM-BEV-RCV-001",
+   "assetCode": "AEL-AST-0188",
+   "confidence": "high",
+   "reason": "Returnable bottle washer: soak, spray and rinse zones, pumps, heat exchangers and carrier."
+  },
+  {
+   "classCode": "PM-BEV-RCV-002",
+   "assetCode": "AEL-AST-0188",
+   "confidence": "medium",
+   "reason": "Washer for crates or kegs: spray, pump, heating and conveying assemblies largely apply."
+  },
+  {
+   "classCode": "PM-BEV-RCV-005",
+   "assetCode": "AEL-AST-0188",
+   "confidence": "medium",
+   "reason": "Washer for crates or kegs: spray, pump, heating and conveying assemblies largely apply."
+  },
+  {
    "classCode": "PM-BEV-SYR-002",
    "assetCode": "AEL-AST-0060",
    "confidence": "medium",
@@ -950,6 +1508,24 @@
    "reason": "Industrial oven: heating, controls, chamber and conveying items largely apply."
   },
   {
+   "classCode": "PM-PKG-LBC-004",
+   "assetCode": "AEL-AST-0189",
+   "confidence": "high",
+   "reason": "Coder: print head, ink, ribbon or laser source, detector and code verification."
+  },
+  {
+   "classCode": "PM-PKG-LBC-005",
+   "assetCode": "AEL-AST-0189",
+   "confidence": "high",
+   "reason": "Coder: print head, ink, ribbon or laser source, detector and code verification."
+  },
+  {
+   "classCode": "PM-PKG-LBC-006",
+   "assetCode": "AEL-AST-0189",
+   "confidence": "high",
+   "reason": "Coder: print head, ink, ribbon or laser source, detector and code verification."
+  },
+  {
    "classCode": "PM-PKG-LBC-007",
    "assetCode": "AEL-AST-0072",
    "confidence": "medium",
@@ -998,6 +1574,108 @@
    "reason": "Container conveyor: chain or air conveying, guides, drives and accumulation for bottles and cans."
   },
   {
+   "classCode": "PM-PKG-PRI-001",
+   "assetCode": "AEL-AST-0190",
+   "confidence": "high",
+   "reason": "Form-fill-seal or flow-wrap machine: film, sealing jaws, knife, dosing and drives."
+  },
+  {
+   "classCode": "PM-PKG-PRI-002",
+   "assetCode": "AEL-AST-0190",
+   "confidence": "high",
+   "reason": "Form-fill-seal or flow-wrap machine: film, sealing jaws, knife, dosing and drives."
+  },
+  {
+   "classCode": "PM-PKG-PRI-003",
+   "assetCode": "AEL-AST-0190",
+   "confidence": "high",
+   "reason": "Form-fill-seal or flow-wrap machine: film, sealing jaws, knife, dosing and drives."
+  },
+  {
+   "classCode": "PM-PKG-PRI-004",
+   "assetCode": "AEL-AST-0190",
+   "confidence": "high",
+   "reason": "Form-fill-seal or flow-wrap machine: film, sealing jaws, knife, dosing and drives."
+  },
+  {
+   "classCode": "PM-PKG-PRI-005",
+   "assetCode": "AEL-AST-0190",
+   "confidence": "medium",
+   "reason": "Filling and sealing machine: dosing, sealing, pneumatics and guarding largely apply."
+  },
+  {
+   "classCode": "PM-PKG-PRI-009",
+   "assetCode": "AEL-AST-0190",
+   "confidence": "medium",
+   "reason": "Filling and sealing machine: dosing, sealing, pneumatics and guarding largely apply."
+  },
+  {
+   "classCode": "PM-PKG-PRI-010",
+   "assetCode": "AEL-AST-0190",
+   "confidence": "medium",
+   "reason": "Filling and sealing machine: dosing, sealing, pneumatics and guarding largely apply."
+  },
+  {
+   "classCode": "PM-PKG-PRI-011",
+   "assetCode": "AEL-AST-0190",
+   "confidence": "medium",
+   "reason": "Filling and sealing machine: dosing, sealing, pneumatics and guarding largely apply."
+  },
+  {
+   "classCode": "PM-PKG-SEC-002",
+   "assetCode": "AEL-AST-0187",
+   "confidence": "high",
+   "reason": "Secondary packaging machine with conveyors, hot-melt, pneumatics, guarding and drives."
+  },
+  {
+   "classCode": "PM-PKG-SEC-003",
+   "assetCode": "AEL-AST-0187",
+   "confidence": "high",
+   "reason": "Secondary packaging machine with conveyors, hot-melt, pneumatics, guarding and drives."
+  },
+  {
+   "classCode": "PM-PKG-SEC-004",
+   "assetCode": "AEL-AST-0187",
+   "confidence": "high",
+   "reason": "Secondary packaging machine with conveyors, hot-melt, pneumatics, guarding and drives."
+  },
+  {
+   "classCode": "PM-PKG-SEC-005",
+   "assetCode": "AEL-AST-0187",
+   "confidence": "high",
+   "reason": "Secondary packaging machine with conveyors, hot-melt, pneumatics, guarding and drives."
+  },
+  {
+   "classCode": "PM-PKG-SEC-006",
+   "assetCode": "AEL-AST-0187",
+   "confidence": "high",
+   "reason": "Secondary packaging machine with conveyors, hot-melt, pneumatics, guarding and drives."
+  },
+  {
+   "classCode": "PM-PKG-SEC-007",
+   "assetCode": "AEL-AST-0187",
+   "confidence": "medium",
+   "reason": "Secondary packaging machine: conveyors, pneumatics, guarding and drives apply; no adhesive system in some designs."
+  },
+  {
+   "classCode": "PM-PKG-SEC-008",
+   "assetCode": "AEL-AST-0187",
+   "confidence": "medium",
+   "reason": "Secondary packaging machine: conveyors, pneumatics, guarding and drives apply; no adhesive system in some designs."
+  },
+  {
+   "classCode": "PM-PKG-SEC-009",
+   "assetCode": "AEL-AST-0187",
+   "confidence": "medium",
+   "reason": "Secondary packaging machine: conveyors, pneumatics, guarding and drives apply; no adhesive system in some designs."
+  },
+  {
+   "classCode": "PM-PKG-SEC-010",
+   "assetCode": "AEL-AST-0187",
+   "confidence": "high",
+   "reason": "Secondary packaging machine with conveyors, hot-melt, pneumatics, guarding and drives."
+  },
+  {
    "classCode": "PM-PKG-SEC-011",
    "assetCode": "AEL-AST-0073",
    "confidence": "high",
@@ -1016,6 +1694,42 @@
    "reason": "Shrink packer: film wrapping, sealing and shrink tunnel assemblies."
   },
   {
+   "classCode": "PM-PKG-SEC-015",
+   "assetCode": "AEL-AST-0187",
+   "confidence": "high",
+   "reason": "Secondary packaging machine with conveyors, hot-melt, pneumatics, guarding and drives."
+  },
+  {
+   "classCode": "PM-PKG-SEC-016",
+   "assetCode": "AEL-AST-0187",
+   "confidence": "medium",
+   "reason": "Secondary packaging machine: conveyors, pneumatics, guarding and drives apply; no adhesive system in some designs."
+  },
+  {
+   "classCode": "PM-PKG-SEC-017",
+   "assetCode": "AEL-AST-0187",
+   "confidence": "medium",
+   "reason": "Secondary packaging machine: conveyors, pneumatics, guarding and drives apply; no adhesive system in some designs."
+  },
+  {
+   "classCode": "PM-PKG-TER-002",
+   "assetCode": "AEL-AST-0074",
+   "confidence": "medium",
+   "reason": "Depalletiser: layer handling, hoist and pallet handling assemblies of the palletiser apply."
+  },
+  {
+   "classCode": "PM-PKG-TER-004",
+   "assetCode": "AEL-AST-0073",
+   "confidence": "medium",
+   "reason": "Stretch wrapper or hooder: film carriage, turntable or rotary arm, drives and guarding largely match the shrink and stretch wrapper assembly."
+  },
+  {
+   "classCode": "PM-PKG-TER-005",
+   "assetCode": "AEL-AST-0073",
+   "confidence": "medium",
+   "reason": "Stretch wrapper or hooder: film carriage, turntable or rotary arm, drives and guarding largely match the shrink and stretch wrapper assembly."
+  },
+  {
    "classCode": "PM-PKG-TER-009",
    "assetCode": "AEL-AST-0074",
    "confidence": "high",
@@ -1026,6 +1740,30 @@
    "assetCode": "AEL-AST-0074",
    "confidence": "high",
    "reason": "Layer palletiser: layer forming, hoist, pallet handling and safety assemblies."
+  },
+  {
+   "classCode": "PM-PKG-TER-012",
+   "assetCode": "AEL-AST-0074",
+   "confidence": "medium",
+   "reason": "Depalletiser: layer handling, hoist and pallet handling assemblies of the palletiser apply."
+  },
+  {
+   "classCode": "PM-PKG-TER-013",
+   "assetCode": "AEL-AST-0073",
+   "confidence": "medium",
+   "reason": "Stretch wrapper or hooder: film carriage, turntable or rotary arm, drives and guarding largely match the shrink and stretch wrapper assembly."
+  },
+  {
+   "classCode": "PM-PKG-TER-014",
+   "assetCode": "AEL-AST-0073",
+   "confidence": "medium",
+   "reason": "Stretch wrapper or hooder: film carriage, turntable or rotary arm, drives and guarding largely match the shrink and stretch wrapper assembly."
+  },
+  {
+   "classCode": "PM-PKG-TER-015",
+   "assetCode": "AEL-AST-0073",
+   "confidence": "medium",
+   "reason": "Stretch wrapper or hooder: film carriage, turntable or rotary arm, drives and guarding largely match the shrink and stretch wrapper assembly."
   },
   {
    "classCode": "PM-PLR-BLM-001",
@@ -1098,6 +1836,60 @@
    "assetCode": "AEL-AST-0161",
    "confidence": "medium",
    "reason": "Compact excavator or loader: hydraulic and undercarriage assemblies largely apply."
+  },
+  {
+   "classCode": "TR-TRL-TRL-001",
+   "assetCode": "AEL-AST-0193",
+   "confidence": "high",
+   "reason": "Semi-trailer or trailer: axles, brakes, tyres, suspension, coupling, body and lighting."
+  },
+  {
+   "classCode": "TR-TRL-TRL-002",
+   "assetCode": "AEL-AST-0193",
+   "confidence": "high",
+   "reason": "Semi-trailer or trailer: axles, brakes, tyres, suspension, coupling, body and lighting."
+  },
+  {
+   "classCode": "TR-TRL-TRL-003",
+   "assetCode": "AEL-AST-0193",
+   "confidence": "high",
+   "reason": "Semi-trailer or trailer: axles, brakes, tyres, suspension, coupling, body and lighting."
+  },
+  {
+   "classCode": "TR-TRL-TRL-004",
+   "assetCode": "AEL-AST-0193",
+   "confidence": "high",
+   "reason": "Semi-trailer or trailer: axles, brakes, tyres, suspension, coupling, body and lighting."
+  },
+  {
+   "classCode": "TR-TRL-TRL-005",
+   "assetCode": "AEL-AST-0193",
+   "confidence": "high",
+   "reason": "Semi-trailer or trailer: axles, brakes, tyres, suspension, coupling, body and lighting."
+  },
+  {
+   "classCode": "TR-TRL-TRL-006",
+   "assetCode": "AEL-AST-0193",
+   "confidence": "high",
+   "reason": "Semi-trailer or trailer: axles, brakes, tyres, suspension, coupling, body and lighting."
+  },
+  {
+   "classCode": "TR-TRL-TRL-007",
+   "assetCode": "AEL-AST-0193",
+   "confidence": "high",
+   "reason": "Semi-trailer or trailer: axles, brakes, tyres, suspension, coupling, body and lighting."
+  },
+  {
+   "classCode": "TR-TRL-TRL-008",
+   "assetCode": "AEL-AST-0193",
+   "confidence": "high",
+   "reason": "Semi-trailer or trailer: axles, brakes, tyres, suspension, coupling, body and lighting."
+  },
+  {
+   "classCode": "TR-TRL-TRL-009",
+   "assetCode": "AEL-AST-0193",
+   "confidence": "high",
+   "reason": "Semi-trailer or trailer: axles, brakes, tyres, suspension, coupling, body and lighting."
   },
   {
    "classCode": "UT-BSV-DOR-001",
@@ -1206,6 +1998,36 @@
    "assetCode": "AEL-AST-0030",
    "confidence": "medium",
    "reason": "Steam or hot-water boiler: burner, feedwater, controls, safety valves and blowdown apply; pressure parts differ."
+  },
+  {
+   "classCode": "UT-WTS-TRT-002",
+   "assetCode": "AEL-AST-0191",
+   "confidence": "high",
+   "reason": "Pressure filter, softener or UV unit in a water treatment train."
+  },
+  {
+   "classCode": "UT-WTS-TRT-003",
+   "assetCode": "AEL-AST-0191",
+   "confidence": "high",
+   "reason": "Pressure filter, softener or UV unit in a water treatment train."
+  },
+  {
+   "classCode": "UT-WTS-TRT-004",
+   "assetCode": "AEL-AST-0191",
+   "confidence": "high",
+   "reason": "Pressure filter, softener or UV unit in a water treatment train."
+  },
+  {
+   "classCode": "UT-WTS-TRT-005",
+   "assetCode": "AEL-AST-0191",
+   "confidence": "high",
+   "reason": "Pressure filter, softener or UV unit in a water treatment train."
+  },
+  {
+   "classCode": "UT-WTS-TRT-007",
+   "assetCode": "AEL-AST-0191",
+   "confidence": "high",
+   "reason": "Pressure filter, softener or UV unit in a water treatment train."
   }
  ]
 }

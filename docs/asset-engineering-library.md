@@ -157,3 +157,52 @@ Links a class to an engineering asset type so its equipment gets the full, autho
 | Capitalised development cost | 1 | Finance and mine planning |
 
 **Coverage:** of the 2,066 classes, 1,838 are maintained by assemblies, 124 as a whole asset, 100 outside engineering maintenance and 4 by a specialist plan. 0 are unassigned, and the build keeps it that way. The Admin Asset classes tab shows coverage counts, a "Maintained by" column and a "Scope basis" column. The class detail and the asset register's maintenance reference show the basis and reason.
+
+## Batch 4 content and generic type approval (2026-12-18)
+
+### Batch 4: eight new fully written assemblies
+
+Each has FMEA, activities with step-by-step tasks, risk assessments, and coverage of all 19 subcategories.
+
+| Code | Assembly |
+| --- | --- |
+| AEL-GLU-01 | Hot-melt adhesive system |
+| AEL-BWS-01 | Bottle washer |
+| AEL-COD-01 | Coding and marking unit |
+| AEL-FFS-01 | Form-fill-seal sealing unit |
+| AEL-FLM-01 | Media filter, softener and UV train |
+| AEL-CLR-01 | Commercial display cooler |
+| AEL-TRL-01 | Trailer and semi-trailer |
+| AEL-LIN-01 | Laboratory and test instrument |
+
+### Batch 4: twelve new asset types (AEL-AST-0185 to 0196)
+
+Each is built only from fully written assemblies:
+
+- 0185 Electric motor
+- 0186 Geared drive unit
+- 0187 Case packer, cartoner and erector
+- 0188 Bottle and crate washer
+- 0189 Coding and marking station
+- 0190 Form-fill-seal machine
+- 0191 Water filtration and softening plant
+- 0192 Commercial display cooler
+- 0193 Trailer
+- 0194 Agricultural tractor
+- 0195 Laboratory and test instrument
+- 0196 SCADA and control room
+
+**Library totals:** 110 fully written assemblies and 94 asset types. There are now 338 class link proposals (194 high, 144 medium), reviewed in Class links. Each class links only after approval.
+
+### Generic types
+
+The 998 assembly types merged from V3 are reviewed in MEMS Admin, PRC · Asset catalog · **Generic types**.
+
+- **Maker-checker:** a MEMS administrator submits types for approval (or requests revocation) with a reason. A super administrator who did not submit approves or returns the request. Pending requests can be withdrawn.
+- **Storage:** decisions are stored in `module_workspaces/AST/candidate_reviews`, persist across releases and are audited.
+- **Where approval shows:** on each generic activity (`genericReview`), on the defaults panel and in the Admin detail.
+- **Approval never authorizes execution.** Sites still adopt activities under their own review.
+
+### Coverage tab
+
+Shows, per asset group: classes on a full asset type, generic approved, generic awaiting review, outside engineering, specialist plan and unassigned.

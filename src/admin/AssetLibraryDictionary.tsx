@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {ArrowLeft,Boxes,Check,ClipboardList,Database,GitMerge,Link2,Send,Undo2,Wrench,X} from 'lucide-react';
+import {ArrowLeft,BarChart3,Boxes,Check,ClipboardList,Database,GitMerge,Link2,Send,ShieldCheck,Undo2,Wrench,X} from 'lucide-react';
 import {callBackend} from '../lib/backend';
 import {Card,Badge,Button,Spinner,useLoad} from './kit';
 import {Alert,TextArea} from '../components/ui';
@@ -13,15 +13,15 @@ import AssetToolReconciliation from './AssetToolReconciliation';
 // the tools reconciliation and the status of the one-time migration. Data is served from the active verified release.
 
 type Row=Record<string,any>;
-type Tab='classes'|'links'|'candidates'|'tools'|'migration';
+type Tab='coverage'|'classes'|'links'|'candidates'|'tools'|'migration';
 const API='/api/admin/asset/engineering/';
 const call=<T,>(p:string,b:Record<string,unknown>={})=>callBackend<T>(API+p,b);
 const codeCell=(c:string)=><span className='font-mono text-xs text-soft'>{c}</span>;
 const MODE:Record<string,string>={assemblies:'Assemblies',whole_asset:'Whole asset',outside_engineering:'Outside engineering',specialist_plan:'Specialist plan',unassigned:'Unassigned'};
-const TABS:Array<{key:Tab;label:string;icon:typeof Boxes}>=[{key:'classes',label:'Asset classes',icon:Database},{key:'links',label:'Class links',icon:Link2},{key:'candidates',label:'Candidate assemblies',icon:Boxes},{key:'tools',label:'Tools reconciliation',icon:Wrench},{key:'migration',label:'Migration',icon:GitMerge}];
+const TABS:Array<{key:Tab;label:string;icon:typeof Boxes}>=[{key:'coverage',label:'Coverage',icon:BarChart3},{key:'classes',label:'Asset classes',icon:Database},{key:'links',label:'Class links',icon:Link2},{key:'candidates',label:'Generic types',icon:Boxes},{key:'tools',label:'Tools reconciliation',icon:Wrench},{key:'migration',label:'Migration',icon:GitMerge}];
 
 export default function AssetLibraryDictionary(){
- const [tab,setTab]=useState<Tab>('classes');
+ const [tab,setTab]=useState<Tab>('coverage');
  const [cls,setCls]=useState('');
  const [cand,setCand]=useState('');
  if(tab==='tools')return <AssetToolReconciliation onBack={()=>setTab('classes')}/>;
@@ -34,8 +34,9 @@ export default function AssetLibraryDictionary(){
   </details>
   <div className='sticky top-0 z-10 flex gap-2 overflow-x-auto bg-page py-1' role='tablist'>{TABS.map(t=><button key={t.key} role='tab' aria-selected={tab===t.key} type='button' onClick={()=>setTab(t.key)} className={'flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-4 text-sm font-semibold '+(tab===t.key?'bg-brand text-onbrand':'border border-line text-soft')}><t.icon className='h-4 w-4'/>{t.label}</button>)}</div>
   {tab==='classes'&&<Classes open={setCls}/>}
+  {tab==='coverage'&&<Coverage/>}
   {tab==='links'&&<ClassLinks/>}
-  {tab==='candidates'&&<Candidates open={setCand}/>}
+  {tab==='candidates'&&<GenericTypes open={setCand}/>}
   {tab==='migration'&&<Migration/>}
  </div>;
 }
@@ -51,16 +52,6 @@ function Classes({open}:{open:(c:string)=>void}){
   {s&&<div className='flex gap-2 overflow-x-auto text-xs' aria-label='Class coverage'>{([['Assemblies',s.assemblies,'brand'],['Whole asset',s.wholeAsset,'brand'],['Outside engineering',s.outsideEngineering,'brand'],['Specialist plan',s.specialistPlan,'brand'],['Unassigned',s.unassigned,s.unassigned?'warn':'brand'],['Linked to asset type',s.linkedToAssetType,'brand']] as Array<[string,number,'brand'|'warn']>).map(([k,v,t])=><span key={k} className='shrink-0 whitespace-nowrap'><Badge tone={t}>{k} {v}/{s.classes}</Badge></span>)}</div>}
   <RichTable id='admin.ael.classes' title={'Asset classes · '+(d.data?.libraryVersion||'')} columns={cols} rows={d.data?.classes||[]} rowKey={r=>r.code} onRowClick={r=>open(r.code)} fileName='ael-asset-classes' height='h-[calc(100dvh-16rem)]' mobileRecordFields={['code','name','mode','asm']}/>
  </div>;
-}
-
-function Candidates({open}:{open:(c:string)=>void}){
- const d=useLoad(()=>call<Row>('release'),[]);
- const cols:Column<Row>[]=[{key:'code',label:'Code',value:r=>r.code,render:r=>codeCell(r.code)},{key:'name',label:'Assembly type',value:r=>r.name},{key:'family',label:'Technical family',value:r=>r.family},
-  {key:'act',label:'Activities',type:'number',value:r=>r.statistics?.activities??0},{key:'tasks',label:'Tasks',type:'number',value:r=>r.statistics?.tasks??0},
-  {key:'cov',label:'Coverage',value:r=>r.statistics?.coverage?.complete?'Complete':'Incomplete',render:r=><Badge tone={r.statistics?.coverage?.complete?'brand':'danger'}>{r.statistics?.coverage?.complete?'19/19 · '+r.statistics.coverage.notApplicable+' n/a':'Incomplete'}</Badge>}];
- if(d.loading&&!d.data)return <Spinner/>;
- if(d.error)return <Alert tone='error'>{d.error}</Alert>;
- return <RichTable id='admin.ael.candidates' title='Candidate assemblies' columns={cols} rows={d.data?.candidates||[]} rowKey={r=>r.code} onRowClick={r=>open(r.code)} fileName='ael-candidate-assemblies' height='h-[calc(100dvh-14rem)]' mobileRecordFields={['code','name','act','cov']}/>;
 }
 
 function ClassDetail({code,onBack,openCandidate}:{code:string;onBack:()=>void;openCandidate:(c:string)=>void}){
@@ -87,10 +78,10 @@ function CandidateDetail({code,onBack}:{code:string;onBack:()=>void}){
  const taskCols:Column<Row>[]=[{key:'code',label:'Code',value:r=>r.code,render:r=>codeCell(r.code)},{key:'name',label:'Task',value:r=>r.name},{key:'stage',label:'Stage',value:r=>r.stage||''},{key:'skills',label:'Skills',value:r=>(r.requiredSkills||[]).join(', ')},{key:'risks',label:'Risk scenarios',value:r=>(r.riskProfileRefs||[]).join(', ')},{key:'dur',label:'Minutes',type:'number',value:r=>Number(r.durationDetermination?.minutes??r.estimatedDurationMinutes)||0}];
  const a=d.data?.assembly;
  return <div className='flex min-h-0 flex-col gap-3'>
-  <div className='sticky top-0 z-10 bg-page py-1'><Button variant='secondary' type='button' onClick={()=>act?setAct(null):onBack()}><ArrowLeft className='h-4 w-4'/>{act?'Activities':'Candidate assemblies'}</Button></div>
+  <div className='sticky top-0 z-10 bg-page py-1'><Button variant='secondary' type='button' onClick={()=>act?setAct(null):onBack()}><ArrowLeft className='h-4 w-4'/>{act?'Activities':'Generic types'}</Button></div>
   {d.loading&&!d.data&&<Spinner/>}{d.error&&<Alert tone='error'>{d.error}</Alert>}
   {a&&!act&&<><Card className='space-y-1'><p className='font-mono text-xs text-soft'>{a.code}</p><h3 className='font-semibold text-ink'>{a.name}</h3>{a.description&&<p className='text-sm text-soft'>{a.description}</p>}
-   <p className='text-xs text-muted'>Candidate · review required before use · {(a.subcategoryExclusions||[]).length} subcategories declared not applicable</p></Card>
+   <p className='text-xs text-muted'>Generic type · {a.reviewStatus?.state==='approved'?'approved by '+a.reviewStatus.approvedBy:'review required before use'} · {(a.subcategoryExclusions||[]).length} subcategories declared not applicable</p></Card>
    <RichTable id='admin.ael.candidate.activities' title='Activities' columns={actCols} rows={d.data?.activities||[]} rowKey={r=>r.code} onRowClick={setAct} fileName={'ael-candidate-activities-'+code} height='h-[calc(100dvh-16rem)]' mobileRecordFields={['name','sub','freq','tasks']}/>
    {(a.subcategoryExclusions||[]).length>0&&<RichTable id='admin.ael.candidate.na' title='Not applicable subcategories' columns={[{key:'sub',label:'Subcategory',value:(r:Row)=>r.subcategoryCode},{key:'reason',label:'Engineering reason',value:(r:Row)=>r.reason}]} rows={a.subcategoryExclusions} rowKey={r=>r.subcategoryCode} fileName={'ael-candidate-na-'+code} height='h-[20rem]'/>}</>}
   {act&&<><Card className='space-y-1'><p className='font-mono text-xs text-soft'>{act.code}</p><h3 className='font-semibold text-ink'>{act.name}</h3>{act.expectedEndState&&<p className='text-sm text-soft'>{act.expectedEndState}</p>}</Card>
@@ -178,6 +169,88 @@ function ClassLinks(){
    <div className='space-y-3'>
     <ul className='max-h-56 space-y-1 overflow-y-auto overscroll-contain text-sm'>{action.rows.map(r=><li key={r.classCode} className='rounded-lg border border-line p-2'><span className='font-mono text-xs text-soft'>{r.classCode}</span> {r.className}{action.kind==='submit'&&<span className='block text-xs text-soft'>→ {(action.assetCode??r.proposedAssetCode)?x.assets.find(a=>a.code===(action.assetCode??r.proposedAssetCode))?.name:'No asset type'}</span>}{(action.kind==='approve'||action.kind==='return')&&<span className='block text-xs text-soft'>→ {r.pendingAssetName||'No asset type'} · submitted by {r.pendingBy}: {r.pendingReason}</span>}</li>)}</ul>
     {action.kind!=='withdraw'&&<TextArea label='Reason *' value={reason} maxLength={500} onChange={e=>setReason(e.target.value)} error={reason.trim().length>0&&reason.trim().length<10?'Enter at least 10 characters.':undefined} hint='Recorded in the audit trail and the link history.'/>}
+   </div>
+  </Sheet>}
+ </div>;
+}
+
+type CovRow={groupCode:string;group:string;classes:number;full:number;generic_approved:number;generic_review:number;outside_engineering:number;specialist_plan:number;unassigned:number;fullPercent:number};
+/** Coverage depth per asset group: full asset types, approved generic types, generic types awaiting review, recorded scopes. */
+function Coverage(){
+ const d=useLoad(()=>call<{libraryVersion:string;rows:CovRow[];total:Record<string,number>}>('coverage'),[]);
+ if(d.loading&&!d.data)return <Spinner/>;
+ if(d.error||!d.data)return <Alert tone='error'>{d.error||'Coverage is unavailable.'}</Alert>;
+ const t=d.data.total,pct=(n:number)=>Math.round(100*n/Math.max(1,t.classes));
+ const cols:Column<CovRow>[]=[{key:'group',label:'Asset group',value:r=>r.group},{key:'classes',label:'Classes',type:'number',value:r=>r.classes},{key:'full',label:'Full asset type',type:'number',value:r=>r.full},{key:'pct',label:'Full %',type:'number',value:r=>r.fullPercent},
+  {key:'ga',label:'Generic approved',type:'number',value:r=>r.generic_approved},{key:'gr',label:'Generic, review required',type:'number',value:r=>r.generic_review},{key:'out',label:'Outside engineering',type:'number',value:r=>r.outside_engineering},{key:'sp',label:'Specialist plan',type:'number',value:r=>r.specialist_plan},{key:'un',label:'Unassigned',type:'number',value:r=>r.unassigned}];
+ return <div className='flex min-h-0 flex-col gap-2'>
+  <div className='flex gap-2 overflow-x-auto text-xs' aria-label='Coverage totals'>{([['Full asset type',t.full,'brand'],['Generic approved',t.generic_approved,'brand'],['Generic, review required',t.generic_review,'warn'],['Outside engineering',t.outside_engineering,'muted'],['Specialist plan',t.specialist_plan,'muted'],['Unassigned',t.unassigned,t.unassigned?'danger':'brand']] as Array<[string,number,'brand'|'warn'|'muted'|'danger']>).map(([k,v,tone])=><span key={k} className='shrink-0 whitespace-nowrap'><Badge tone={tone}>{k} {v} · {pct(v)}%</Badge></span>)}</div>
+  <details className='text-xs text-soft'><summary className='cursor-pointer py-1'>What the columns mean</summary><p className='pb-1'>Full asset type: the class uses fully written assemblies (FMEA, step-by-step tasks, risk assessments). Generic: the class uses generic types merged from V3; approved means engineering reviewed and accepted them. Outside engineering and specialist plan: recorded scopes for classes without assemblies.</p></details>
+  <RichTable id='admin.ael.coverage_groups' title={'Coverage by asset group · '+d.data.libraryVersion} columns={cols} rows={d.data.rows} rowKey={r=>r.groupCode} fileName='ael-coverage-by-group' height='h-[calc(100dvh-18rem)]' mobileRecordFields={['group','classes','full','gr']}/>
+ </div>;
+}
+
+type GenRow={code:string;name:string;family:string;activities:number;tasks:number;coverageComplete:boolean;classes:number;classesOnFullType:number;state:string;pendingAction:string;pendingBy:string;pendingByUid:string;pendingReason:string;approvedBy:string;approvedAt:string};
+type GenData={libraryVersion:string;rows:GenRow[];uid:string;canWrite:boolean;canApprove:boolean;summary:Record<string,number>};
+type GenAction={kind:'approve_request'|'revoke_request'|'approve'|'return'|'withdraw';rows:GenRow[]};
+const GEN_STATE:Record<string,{label:string;tone:'brand'|'warn'|'muted'}>={approved:{label:'Approved',tone:'brand'},pending:{label:'Waiting approval',tone:'warn'},review_required:{label:'Review required',tone:'muted'}};
+const GEN_ACTION:Record<GenAction['kind'],{title:string;verb:string}>={approve_request:{title:'Submit generic types for approval',verb:'Submit'},revoke_request:{title:'Request revocation of approval',verb:'Request revocation'},approve:{title:'Approve requests',verb:'Approve'},return:{title:'Return requests',verb:'Return'},withdraw:{title:'Withdraw requests',verb:'Withdraw'}};
+
+/** Generic (V3) assembly types: browse, and approve with maker-checker (a super administrator who did not submit approves). */
+function GenericTypes({open}:{open:(c:string)=>void}){
+ const d=useLoad(()=>call<GenData>('generic-types'),[]);
+ const [view,setView]=useState<'review'|'pending'|'approved'|'all'>('review');
+ const [selected,setSelected]=useState<string[]>([]);
+ const [action,setAction]=useState<GenAction|null>(null);
+ const [reason,setReason]=useState(''),[busy,setBusy]=useState(false),[msg,setMsg]=useState<{tone:'info'|'error';text:string}|null>(null);
+ if(d.loading&&!d.data)return <Spinner/>;
+ if(d.error||!d.data)return <Alert tone='error'>{d.error||'Generic types are unavailable.'}</Alert>;
+ const x=d.data,s=x.summary;
+ const rows=x.rows.filter(r=>view==='all'||(view==='review'?r.state==='review_required':r.state===view));
+ const chosen=rows.filter(r=>selected.includes(r.code));
+ const mine=(r:GenRow)=>r.pendingByUid===x.uid;
+ const can={req:x.canWrite&&chosen.length>0&&chosen.every(r=>r.state==='review_required'),revoke:x.canWrite&&chosen.length>0&&chosen.every(r=>r.state==='approved'),
+  decide:x.canApprove&&chosen.length>0&&chosen.every(r=>r.state==='pending'&&!mine(r)),withdraw:x.canWrite&&chosen.length>0&&chosen.every(r=>r.state==='pending'&&(mine(r)||x.canApprove))};
+ const pick=(kind:GenAction['kind'])=>{setMsg(null);setReason('');setAction({kind,rows:chosen});};
+ const reasonOk=action?.kind==='withdraw'||(reason.trim().length>=10&&reason.trim().length<=500);
+ const run=async()=>{
+  if(!action||busy||!reasonOk)return;setBusy(true);setMsg(null);
+  try{
+   const codes=action.rows.map(r=>r.code),r=reason.trim();
+   const out=action.kind==='approve_request'||action.kind==='revoke_request'?await call<{submitted:number;failures:string[]}>('generic-types/submit',{codes,action:action.kind==='revoke_request'?'revoke':'approve',reason:r})
+    :action.kind==='withdraw'?await call<{withdrawn:number;failures:string[]}>('generic-types/withdraw',{codes})
+    :await call<{decided:number;failures:string[]}>('generic-types/decide',{codes,approve:action.kind==='approve',reason:r});
+   const done=('submitted' in out?out.submitted:'withdrawn' in out?out.withdrawn:out.decided) as number;
+   setMsg({tone:out.failures.length?'error':'info',text:GEN_ACTION[action.kind].verb+': '+done+' type'+(done===1?'':'s')+(out.failures.length?'. Not done: '+out.failures.slice(0,6).join('; '):'.')});
+   setAction(null);setReason('');setSelected([]);d.reload();
+  }catch(e){setMsg({tone:'error',text:e instanceof Error?e.message:'The action failed.'});}finally{setBusy(false);}
+ };
+ const cols:Column<GenRow>[]=[{key:'code',label:'Code',value:r=>r.code,render:r=>codeCell(r.code)},{key:'name',label:'Generic type',value:r=>r.name},{key:'family',label:'Family',value:r=>r.family},
+  {key:'state',label:'Status',value:r=>GEN_STATE[r.state]?.label||r.state,render:r=><Badge tone={GEN_STATE[r.state]?.tone||'muted'}>{GEN_STATE[r.state]?.label||r.state}{r.state==='pending'&&r.pendingAction==='revoke'?' (revoke)':''}</Badge>},
+  {key:'classes',label:'Classes using it',type:'number',value:r=>r.classes},{key:'full',label:'Of which on full type',type:'number',value:r=>r.classesOnFullType},
+  {key:'act',label:'Activities',type:'number',value:r=>r.activities},{key:'tasks',label:'Tasks',type:'number',value:r=>r.tasks},
+  {key:'by',label:'Approved by',value:r=>r.approvedBy},{key:'pending',label:'Requested by',value:r=>r.pendingBy?r.pendingBy+': '+r.pendingReason:''}];
+ return <div className='flex min-h-0 flex-col gap-2'>
+  <div className='flex gap-2 overflow-x-auto text-xs' aria-label='Generic type summary'>{([['Types',s.types],['In use',s.inUse],['Approved',s.approved],['Waiting approval',s.pending],['Review required',s.reviewRequired]] as Array<[string,number]>).map(([k,v])=><span key={k} className='shrink-0 whitespace-nowrap'><Badge tone='muted'>{k} {v}</Badge></span>)}</div>
+  <div className='sticky top-0 z-10 space-y-2 bg-page py-1'>
+   <div className='flex gap-2 overflow-x-auto' role='tablist' aria-label='Generic type view'>{([['review','Review required'],['pending','Waiting approval'],['approved','Approved'],['all','All']] as const).map(([k,l])=><button key={k} role='tab' aria-selected={view===k} type='button' onClick={()=>{setView(k);setSelected([]);}} className={'min-h-11 shrink-0 rounded-xl px-4 text-sm font-semibold '+(view===k?'bg-brand text-onbrand':'border border-line text-soft')}>{l}</button>)}</div>
+   <div className='flex gap-2 overflow-x-auto' aria-label='Actions for selected generic types'>
+    {x.canWrite&&<Button className='shrink-0 whitespace-nowrap' type='button' disabled={!can.req} onClick={()=>pick('approve_request')}><Send className='h-4 w-4'/>Submit for approval ({chosen.length})</Button>}
+    {x.canApprove&&<Button className='shrink-0 whitespace-nowrap' type='button' disabled={!can.decide} onClick={()=>pick('approve')}><ShieldCheck className='h-4 w-4'/>Approve</Button>}
+    {x.canApprove&&<Button className='shrink-0 whitespace-nowrap' variant='secondary' type='button' disabled={!can.decide} onClick={()=>pick('return')}><Undo2 className='h-4 w-4'/>Return</Button>}
+    {x.canWrite&&<Button className='shrink-0 whitespace-nowrap' variant='secondary' type='button' disabled={!can.withdraw} onClick={()=>pick('withdraw')}><Undo2 className='h-4 w-4'/>Withdraw</Button>}
+    {x.canWrite&&<Button className='shrink-0 whitespace-nowrap' variant='secondary' type='button' disabled={!can.revoke} onClick={()=>pick('revoke_request')}><X className='h-4 w-4'/>Request revocation</Button>}
+    <Button className='shrink-0 whitespace-nowrap' variant='secondary' type='button' disabled={chosen.length!==1} onClick={()=>chosen[0]&&open(chosen[0].code)}><Boxes className='h-4 w-4'/>Open</Button>
+   </div>
+  </div>
+  {msg&&<Alert tone={msg.tone}>{msg.text}</Alert>}
+  <details className='text-xs text-soft'><summary className='cursor-pointer py-1'>What approval means</summary><p className='pb-1'>Approval records that engineering reviewed the generic activities and tasks and accepts them as the reference for classes without a full asset type. It does not authorize execution: sites still adopt activities under their own review. A super administrator who did not submit the request approves it.</p></details>
+  <RichTable id='admin.ael.generic_types' title={'Generic types · '+x.libraryVersion} columns={cols} rows={rows} rowKey={r=>r.code} fileName='ael-generic-types' height='h-[calc(100dvh-22rem)]' mobileRecordFields={['code','name','state','classes']}
+   selection={{keys:selected,onChange:setSelected,canSelect:()=>x.canWrite||x.canApprove}}/>
+  {action&&<Sheet title={GEN_ACTION[action.kind].title} onClose={()=>setAction(null)} footer={<><Button type='button' variant='secondary' onClick={()=>setAction(null)}>Cancel</Button><Button type='button' busy={busy} disabled={busy||!reasonOk} onClick={()=>void run()}>{GEN_ACTION[action.kind].verb} {action.rows.length}</Button></>}>
+   <div className='space-y-3'>
+    <ul className='max-h-56 space-y-1 overflow-y-auto overscroll-contain text-sm'>{action.rows.map(r=><li key={r.code} className='rounded-lg border border-line p-2'><span className='font-mono text-xs text-soft'>{r.code}</span> {r.name}<span className='block text-xs text-soft'>{r.activities} activities · {r.tasks} tasks · used by {r.classes} classes{r.pendingBy?' · requested by '+r.pendingBy+': '+r.pendingReason:''}</span></li>)}</ul>
+    {action.kind!=='withdraw'&&<TextArea label='Reason *' value={reason} maxLength={500} onChange={e=>setReason(e.target.value)} error={reason.trim().length>0&&reason.trim().length<10?'Enter at least 10 characters.':undefined} hint='Recorded in the audit trail and the review history.'/>}
    </div>
   </Sheet>}
  </div>;

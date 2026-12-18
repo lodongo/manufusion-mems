@@ -1,0 +1,360 @@
+{
+ "code": "AEL-CLR-01",
+ "name": "Commercial refrigerated display cooler",
+ "family": "Refrigeration",
+ "status": "AUTHORED",
+ "description": "Self-contained refrigerated cabinet with a hermetic compressor, condenser coil and fan, an evaporator coil and fan, capillary or expansion device, thermostat or electronic controller with defrost, glass doors with gaskets and self-closers, LED lighting, shelving and a power cord or connection; often fitted with a telemetry or door counter module.",
+ "function": "Hold displayed drinks or food at the set temperature with the doors and lighting working, at the lowest energy use.",
+ "performanceStandard": "Product temperature within the set range (for example 2–6 °C for chilled drinks); doors self-close and seal; lighting working; condenser clean; no refrigerant leak.",
+ "operatingContext": "Installed at outlets with dust, heat and unstable mains; condensers clog and doors are left open; units are moved between outlets; failures cost sales and product quality.",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT"
+ ],
+ "typicalAssets": [
+  "Visi-coolers (single and multi-door)",
+  "Chest coolers and freezers",
+  "Counter-top coolers",
+  "Open-front multideck chillers"
+ ],
+ "disciplineCodes": [
+  "DIS-022",
+  "DIS-003"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_08_008",
+  "SAF_03_06_112",
+  "SAF_03_02_118",
+  "SAF_03_02_001",
+  "SAF_03_02_119",
+  "SAF_03_08_004",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Refrigeration system",
+  "Refrigerant circuit pressure",
+  "Fan impeller",
+  "Rotating shaft",
+  "Compressor rotor",
+  "Hot surface",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-CLR-01-C01",
+   "name": "Compressor",
+   "function": "Compress refrigerant"
+  },
+  {
+   "code": "AEL-CLR-01-C02",
+   "name": "Condenser coil and fan",
+   "function": "Reject heat to the room"
+  },
+  {
+   "code": "AEL-CLR-01-C03",
+   "name": "Evaporator coil and fan",
+   "function": "Cool the cabinet air"
+  },
+  {
+   "code": "AEL-CLR-01-C04",
+   "name": "Controller, thermostat and defrost",
+   "function": "Hold temperature and defrost"
+  },
+  {
+   "code": "AEL-CLR-01-C05",
+   "name": "Doors, gaskets and closers",
+   "function": "Keep cold air in"
+  },
+  {
+   "code": "AEL-CLR-01-C06",
+   "name": "Lighting and power supply",
+   "function": "Light product and supply power"
+  },
+  {
+   "code": "AEL-CLR-01-C07",
+   "name": "Telemetry module",
+   "function": "Report temperature, door openings and location"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-CLR-01-FM01",
+   "component": "Condenser coil and fan",
+   "function": "",
+   "failureMode": "Condenser blocked or fan failed",
+   "failureMasterCode": "FM-I-891785A52D1E",
+   "failureMasterLabel": "Heat exchanger fails to transfer required heat",
+   "mechanism": "Dust and grease block the coil; fan motor fails",
+   "causes": [
+    "Dusty location",
+    "No cleaning",
+    "Fan bearing wear"
+   ],
+   "localEffect": "High head pressure and warm cabinet",
+   "endEffect": "Warm product, compressor failure",
+   "detectionMethods": [
+    "Cabinet temperature",
+    "Visual check"
+   ],
+   "severity": 6,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 108,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CLR-01-A001",
+    "AEL-CLR-01-A002",
+    "AEL-CLR-01-A004",
+    "AEL-CLR-01-A006",
+    "AEL-CLR-01-A007",
+    "AEL-CLR-01-A008",
+    "AEL-CLR-01-A011",
+    "AEL-CLR-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-CLR-01-FM02",
+   "component": "Compressor",
+   "function": "",
+   "failureMode": "Compressor does not run",
+   "failureMasterCode": "FM-I-78F11C8EF362",
+   "failureMasterLabel": "Compressor fails to develop required pressure ratio",
+   "mechanism": "Overheating, low voltage, start relay or capacitor failure, refrigerant loss",
+   "causes": [
+    "Low or unstable mains",
+    "Blocked condenser",
+    "Leak"
+   ],
+   "localEffect": "No cooling",
+   "endEffect": "Warm product and lost sales",
+   "detectionMethods": [
+    "Temperature alarm",
+    "Compressor current"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CLR-01-A001",
+    "AEL-CLR-01-A003",
+    "AEL-CLR-01-A006",
+    "AEL-CLR-01-A007",
+    "AEL-CLR-01-A008",
+    "AEL-CLR-01-A009",
+    "AEL-CLR-01-A010",
+    "AEL-CLR-01-A011",
+    "AEL-CLR-01-A012",
+    "AEL-CLR-01-A016"
+   ]
+  },
+  {
+   "code": "AEL-CLR-01-FM03",
+   "component": "Doors, gaskets and closers",
+   "function": "",
+   "failureMode": "Door does not seal",
+   "failureMasterCode": "FM-I-7DE3E71E6555",
+   "failureMasterLabel": "Closure system fails to achieve required seal",
+   "mechanism": "Gasket torn or hardened, closer broken, door misaligned",
+   "causes": [
+    "Heavy use",
+    "Impact",
+    "Age"
+   ],
+   "localEffect": "Warm air entry and icing",
+   "endEffect": "Warm product, high energy use",
+   "detectionMethods": [
+    "Gasket check",
+    "Frost build-up"
+   ],
+   "severity": 5,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CLR-01-A002",
+    "AEL-CLR-01-A003",
+    "AEL-CLR-01-A004",
+    "AEL-CLR-01-A005",
+    "AEL-CLR-01-A008",
+    "AEL-CLR-01-A009",
+    "AEL-CLR-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-CLR-01-FM04",
+   "component": "Controller, thermostat and defrost",
+   "function": "",
+   "failureMode": "Temperature not controlled",
+   "failureMasterCode": "FM-I-198937118842",
+   "failureMasterLabel": "Temperature controller fails to sustain target",
+   "mechanism": "Sensor fails, controller set wrong, defrost fails so evaporator ices",
+   "causes": [
+    "Sensor failure",
+    "Tampering",
+    "Defrost heater failure"
+   ],
+   "localEffect": "Too warm or frozen product",
+   "endEffect": "Product loss",
+   "detectionMethods": [
+    "Temperature log"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CLR-01-A001",
+    "AEL-CLR-01-A003",
+    "AEL-CLR-01-A005",
+    "AEL-CLR-01-A014",
+    "AEL-CLR-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-CLR-01-FM05",
+   "component": "Lighting and power supply",
+   "function": "",
+   "failureMode": "Lighting or power fault",
+   "failureMasterCode": "FM-I-D2D11745E92B",
+   "failureMasterLabel": "Luminaire fails to emit required light",
+   "mechanism": "LED driver or strip fails; plug, cord or socket damaged",
+   "causes": [
+    "Mains surges",
+    "Cord damage"
+   ],
+   "localEffect": "Dark cabinet or electrical hazard",
+   "endEffect": "Lost sales, shock risk",
+   "detectionMethods": [
+    "Visual check",
+    "Plug inspection"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 2,
+   "rpn": 48,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CLR-01-A005",
+    "AEL-CLR-01-A006",
+    "AEL-CLR-01-A008",
+    "AEL-CLR-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-CLR-01-FM06",
+   "component": "Evaporator coil and fan",
+   "function": "",
+   "failureMode": "Evaporator iced or fan failed",
+   "failureMasterCode": "FM-I-227D1A49F32B",
+   "failureMasterLabel": "Fan fails to deliver required airflow",
+   "mechanism": "Defrost failure or door open; fan motor or blade fails",
+   "causes": [
+    "Door left open",
+    "Fan wear"
+   ],
+   "localEffect": "Uneven cooling",
+   "endEffect": "Warm product at the top shelves",
+   "detectionMethods": [
+    "Temperature spread"
+   ],
+   "severity": 5,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CLR-01-A002",
+    "AEL-CLR-01-A008"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the display cooler itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.07",
+   "subcategoryName": "Failure-Finding Maintenance",
+   "reason": "The display cooler has no hidden protective or standby function: its failures are evident in normal operation, so failure-finding proof testing does not apply. Protective devices around it are tested under the safeguarding and instrument assemblies."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary refrigeration repairs (for example bypassing a fan, sealing a refrigerant leak with additives or wiring a compressor without its protection) are not allowed on display coolers in public outlets: they risk fire, refrigerant release and warm product, so faulty units are repaired permanently or swapped."
+  }
+ ],
+ "statistics": {
+  "coverage": {
+   "covered": 16,
+   "notApplicable": 3,
+   "missing": [],
+   "complete": true
+  },
+  "components": 7,
+  "failureModes": 6,
+  "highCriticality": 0,
+  "activities": 16,
+  "tasks": 16,
+  "steps": 84,
+  "risks": 23,
+  "mitigations": 101,
+  "measurements": 0,
+  "criticalSteps": 11,
+  "importedTasks": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 0,
+   "MT02.06": 1,
+   "MT02.07": 0,
+   "MT02.08": 1,
+   "MT03.01": 1,
+   "MT03.02": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT11": 4,
+   "AT04": 2,
+   "AT12": 1,
+   "AT07": 2,
+   "AT03": 1,
+   "AT09": 1,
+   "AT10": 1,
+   "AT05": 2,
+   "AT13": 1,
+   "AT01": 1
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 7,
+   "AC01": 7,
+   "AC05": 1,
+   "AC20": 1
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

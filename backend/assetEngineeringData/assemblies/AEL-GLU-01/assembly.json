@@ -1,0 +1,357 @@
+{
+ "code": "AEL-GLU-01",
+ "name": "Hot-melt adhesive system",
+ "family": "Packaging machinery",
+ "status": "AUTHORED",
+ "description": "Heated adhesive tank (melter) with level sensing and a piston or gear pump, heated hoses, electric or pneumatic applicator guns with nozzles, a pattern controller triggered by a product sensor, and temperature controllers for each zone.",
+ "function": "Melt adhesive and apply the set bead pattern at the right temperature and position so cases, cartons and labels stay closed and attached.",
+ "performanceStandard": "Each zone within ±5 °C of set point; bead pattern, weight and position within the specification; no char, no stringing and no open flaps at the case inspection.",
+ "operatingContext": "Adhesive at 150–180 °C under pump pressure; charring and contaminated pellets block filters and nozzles; heated hoses and guns cause burns; a failed bead lets cases open in the warehouse.",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-PLS",
+  "SEC-PPR",
+  "SEC-LOG",
+  "SEC-MFG",
+  "SEC-AGR"
+ ],
+ "typicalAssets": [
+  "Case packers and wrap-around packers",
+  "Cartoners and case erectors",
+  "Case and carton sealers",
+  "Wraparound labellers"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-003"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_08_004",
+  "SAF_03_08_114",
+  "SAF_03_05_001",
+  "SAF_03_06_101",
+  "SAF_03_02_001",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Hot surface",
+  "Hot liquid product",
+  "Compressed air header",
+  "Pressurized process liquid",
+  "Rotating shaft",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-GLU-01-C01",
+   "name": "Melter tank and heaters",
+   "function": "Melt and hold adhesive at temperature"
+  },
+  {
+   "code": "AEL-GLU-01-C02",
+   "name": "Adhesive pump",
+   "function": "Pressurise adhesive to the hoses"
+  },
+  {
+   "code": "AEL-GLU-01-C03",
+   "name": "Heated hoses",
+   "function": "Carry adhesive to the guns at temperature"
+  },
+  {
+   "code": "AEL-GLU-01-C04",
+   "name": "Applicator guns and nozzles",
+   "function": "Apply the bead pattern"
+  },
+  {
+   "code": "AEL-GLU-01-C05",
+   "name": "Pattern controller and product sensor",
+   "function": "Time each bead to the product"
+  },
+  {
+   "code": "AEL-GLU-01-C06",
+   "name": "Filters and pressure relief",
+   "function": "Keep particles out and limit pressure"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-GLU-01-FM01",
+   "component": "Applicator guns and nozzles",
+   "function": "",
+   "failureMode": "Nozzle blocked or gun not firing",
+   "failureMasterCode": "FM-I-DEBEF46A9F8C",
+   "failureMasterLabel": "Emitter fails to deliver required flow",
+   "mechanism": "Char, filler or dirt blocks the nozzle; gun module seal or solenoid fails",
+   "causes": [
+    "Char from overheating",
+    "Contaminated pellets",
+    "Worn gun module"
+   ],
+   "localEffect": "Missing or thin beads",
+   "endEffect": "Open cases and cartons, product damage",
+   "detectionMethods": [
+    "Bead visual check",
+    "Case inspection"
+   ],
+   "severity": 7,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 140,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-GLU-01-A001",
+    "AEL-GLU-01-A002",
+    "AEL-GLU-01-A003",
+    "AEL-GLU-01-A004",
+    "AEL-GLU-01-A005",
+    "AEL-GLU-01-A007",
+    "AEL-GLU-01-A008",
+    "AEL-GLU-01-A011",
+    "AEL-GLU-01-A012",
+    "AEL-GLU-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-GLU-01-FM02",
+   "component": "Melter tank and heaters",
+   "function": "",
+   "failureMode": "Adhesive not at temperature",
+   "failureMasterCode": "FM-I-485FC1573506",
+   "failureMasterLabel": "Heater fails to deliver required heat",
+   "mechanism": "Heater cartridge or RTD fails; controller drifts; tank chars and insulates",
+   "causes": [
+    "Heater burnout",
+    "RTD failure",
+    "Char build-up"
+   ],
+   "localEffect": "Cold or charred adhesive",
+   "endEffect": "Poor bond, blocked system",
+   "detectionMethods": [
+    "Zone temperature display",
+    "Bond test"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-GLU-01-A001",
+    "AEL-GLU-01-A002",
+    "AEL-GLU-01-A004",
+    "AEL-GLU-01-A005",
+    "AEL-GLU-01-A006",
+    "AEL-GLU-01-A009",
+    "AEL-GLU-01-A011",
+    "AEL-GLU-01-A012",
+    "AEL-GLU-01-A015",
+    "AEL-GLU-01-A016"
+   ]
+  },
+  {
+   "code": "AEL-GLU-01-FM03",
+   "component": "Heated hoses",
+   "function": "",
+   "failureMode": "Hose not heating or leaking",
+   "failureMasterCode": "FM-I-D62C5626D328",
+   "failureMasterLabel": "Heat supply fails to reach process",
+   "mechanism": "Hose element or sensor fails; hose damaged by bending or wear",
+   "causes": [
+    "Tight bend radius",
+    "Abrasion",
+    "Age"
+   ],
+   "localEffect": "Adhesive freezes in the hose",
+   "endEffect": "Line stoppage, burn hazard on leak",
+   "detectionMethods": [
+    "Hose temperature alarm",
+    "Leak check"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-GLU-01-A001",
+    "AEL-GLU-01-A005",
+    "AEL-GLU-01-A006",
+    "AEL-GLU-01-A007",
+    "AEL-GLU-01-A008",
+    "AEL-GLU-01-A010",
+    "AEL-GLU-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-GLU-01-FM04",
+   "component": "Adhesive pump",
+   "function": "",
+   "failureMode": "Pump does not deliver pressure",
+   "failureMasterCode": "FM-I-2F005D0CEB4B",
+   "failureMasterLabel": "Pump fails to deliver required flow",
+   "mechanism": "Piston seals or gear pump wear; filter blocked; air motor fails",
+   "causes": [
+    "Worn seals",
+    "Blocked filter",
+    "Low air pressure"
+   ],
+   "localEffect": "Low or pulsing bead",
+   "endEffect": "Open cases",
+   "detectionMethods": [
+    "Pressure gauge",
+    "Bead weight"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-GLU-01-A001",
+    "AEL-GLU-01-A002",
+    "AEL-GLU-01-A006",
+    "AEL-GLU-01-A008",
+    "AEL-GLU-01-A016"
+   ]
+  },
+  {
+   "code": "AEL-GLU-01-FM05",
+   "component": "Pattern controller and product sensor",
+   "function": "",
+   "failureMode": "Bead placed in the wrong position",
+   "failureMasterCode": "FM-I-FF50CB772600",
+   "failureMasterLabel": "Signal path fails to transmit detection",
+   "mechanism": "Product sensor misaligned or dirty; encoder slip; wrong recipe",
+   "causes": [
+    "Sensor knocked",
+    "Format change error"
+   ],
+   "localEffect": "Glue off the flap",
+   "endEffect": "Poor seal and contamination of the machine",
+   "detectionMethods": [
+    "Case inspection"
+   ],
+   "severity": 5,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-GLU-01-A003",
+    "AEL-GLU-01-A011",
+    "AEL-GLU-01-A014",
+    "AEL-GLU-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-GLU-01-FM06",
+   "component": "Filters and pressure relief",
+   "function": "",
+   "failureMode": "Relief does not open",
+   "failureMasterCode": "FM-I-118C02F85B66",
+   "failureMasterLabel": "Relief device fails to relieve pressure",
+   "mechanism": "Relief valve seized with charred adhesive",
+   "causes": [
+    "Char",
+    "Never tested"
+   ],
+   "localEffect": "Overpressure on blocked guns",
+   "endEffect": "Hose burst and hot adhesive spray",
+   "detectionMethods": [
+    "Relief test"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 7,
+   "rpn": 126,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-GLU-01-A004",
+    "AEL-GLU-01-A009",
+    "AEL-GLU-01-A013"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the hot-melt adhesive system itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The hot-melt adhesive system is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on heated adhesive hoses, guns or the melter: a temporary joint or bypass on a pressurised hot-melt line can release adhesive at 150–180 °C, so every defect is repaired permanently with approved parts."
+  }
+ ],
+ "statistics": {
+  "coverage": {
+   "covered": 16,
+   "notApplicable": 3,
+   "missing": [],
+   "complete": true
+  },
+  "components": 6,
+  "failureModes": 6,
+  "highCriticality": 1,
+  "activities": 16,
+  "tasks": 16,
+  "steps": 84,
+  "risks": 27,
+  "mitigations": 100,
+  "measurements": 0,
+  "criticalSteps": 15,
+  "importedTasks": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
+   "MT02.08": 0,
+   "MT03.01": 1,
+   "MT03.02": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT11": 4,
+   "AT04": 2,
+   "AT12": 1,
+   "AT07": 3,
+   "AT06": 1,
+   "AT05": 2,
+   "AT13": 1,
+   "AT01": 1,
+   "AT09": 1
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 10,
+   "AC01": 6
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}
