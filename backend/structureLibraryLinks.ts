@@ -95,7 +95,13 @@ async function loadClassAssemblies(ctx:OrgContext,equipment:Doc){
  const none={available:false,created:0,linked:0,total:0,alreadyLoaded:0,manualMatches:[] as string[],message:'Choose the engineering library asset type for this equipment to load its assemblies.'};
  if(!classCode)return none;
  const dict=await libraryDictionary(),mappings=classAssemblyMappings(dict,classCode);
- if(!mappings.length)return none;
+ if(!dict.classes.has(classCode))return none;
+ if(!mappings.length){
+  // Specialist-scope class: nothing to load. Record it so the equipment is not shown as pending again.
+  const latest=await getDoc(col(ctx.orgId)+'/'+equipment.id);
+  if(latest)await writeDoc(col(ctx.orgId)+'/'+equipment.id,{...latest.data,defaultAssemblyImport:{source:'ael',classCode,releaseId:dict.releaseId,state:'loaded',total:0,created:0,linked:0,manualMatches:[],updatedAt:nowIso()}},{updateTime:latest.updateTime});
+  return {...none,available:true,message:'This asset class needs a specialist maintenance scope; no library assemblies apply. Choose an engineering library asset type if one fits.'};
+ }
  const children=(await runQuery({from:[{collectionId:'structure'}],where:fieldEq('parentId',equipment.id)},'organizations/'+ctx.orgId)).filter(n=>str(n.data.level)==='assembly');
  const used=new Set(children.map(n=>n.id));
  let next=1,created=0,linked=0,already=0;const at=nowIso();

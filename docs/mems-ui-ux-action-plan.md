@@ -451,3 +451,4 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - The V3 upload screen (`AssetDictionaryAdmin`), the V4 preview screen and the organization **Engineering library migration** screen are removed: migration runs automatically once on deploy.
 - Organization AST · Asset catalog shows the library version and counts; there is no import step.
 - Checked at 360, 390 and 768 px, in Daylight and Dark, with no page errors and no horizontal overflow.
+- 2026-12-18: Asset classes tab adds coverage chips and a "Maintained by" column (Assemblies, Whole asset, Specialist review). The chip row scrolls sideways on phones. Organization design shows the load action for equipment whose class defines its assemblies. Checked at 360, 390 and 768 px in Daylight and Dark.

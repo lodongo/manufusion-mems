@@ -73,17 +73,50 @@ export function classMaintenanceDefaults(d: LibraryDictionary, classCode: string
         releaseId: d.releaseId,
         classCode,
         engineeringAssetCode: str(c.engineeringAssetCode),
-        assemblyCount: Array.isArray(c.assemblies) ? c.assemblies.length : 0,
+        assemblyCount: classAssemblyMappings(d, classCode).length,
+        maintenanceMode: classMaintenanceMode(c),
         mode: 'library_candidate',
         executionAuthorized: false,
         reviewRequired: true,
     };
 }
 
-/** Class assemblies (mappings) as the defaults panel lists them. */
+/** How a class is maintained: by mapped assemblies, as one whole asset, or by specialist review (no assemblies). */
+export function classMaintenanceMode(c: Obj | undefined): 'assemblies' | 'whole_asset' | 'specialist' | '' {
+    if (!c) return '';
+    if (rows(c.assemblies).length) return 'assemblies';
+    return str((isObj(c.maintenanceScope) ? c.maintenanceScope : {}).wholeAssetMaintenanceTypeCode) ? 'whole_asset' : 'specialist';
+}
+
+/**
+ * A class maintained as one unit (for example tools, moulds and dies) has no assemblies; its activities are defined on
+ * one whole-asset assembly type. It is presented as a single mapping so every consumer loads it the same way.
+ */
+export function wholeAssetMapping(c: Obj): Obj | null {
+    const scope = isObj(c.maintenanceScope) ? c.maintenanceScope : {};
+    const code = str(scope.wholeAssetMaintenanceTypeCode);
+    if (!code || rows(c.assemblies).length) return null;
+    return {
+        code: str(c.code) + '-WHOLE',
+        name: str(c.name) + ' (whole asset)',
+        assemblyCode: code,
+        technicalFamilyCode: 'TOOL',
+        sequence: 1,
+        quantity: 1,
+        repeatable: false,
+        required: true,
+        applicability: 'Maintained as one unit: activities and tasks apply to the whole asset.',
+        mappingBasis: str(scope.mappingBasis) || 'WHOLE_ASSET',
+        wholeAsset: true,
+        reviewRequired: true,
+    };
+}
+
+/** Class assemblies (mappings) as the defaults panel lists them; a whole-asset class has exactly one. */
 export function classAssemblyMappings(d: LibraryDictionary, classCode: string): Obj[] {
     const c = d.classes.get(classCode);
-    return rows(c?.assemblies)
+    const whole = c ? wholeAssetMapping(c) : null;
+    return (whole ? [whole] : rows(c?.assemblies))
         .map((m): Obj => ({ ...m, assemblyTypeCode: str(m.assemblyCode), classCode }))
         .sort((a, b) => Number(a.sequence ?? 0) - Number(b.sequence ?? 0));
 }
