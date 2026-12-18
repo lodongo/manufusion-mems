@@ -73,7 +73,7 @@ The build reports the link basis and the controls added.
 
 - On start-up in development, the bundled source is validated against the controlled masters. These are the SAF hazards, energy, mitigations, injuries, impacts, permits, PPE and activity classes, plus maintenance subcategories, disciplines, frequencies and the failure mode master. It is then published as an immutable, checksum-verified release under `module_workspaces/AST/engineering_library/pointer`, with one gzip part per assembly, and read back before it is marked verified.
 - Runtime reads come only from the database; there is no bundled-file fallback.
-- If the active release is a GitHub release, a new GitHub release replaces it. If the active release was approved in MEMS Admin, a newer GitHub release waits as **pending review**; a super administrator activates it with a recorded reason.
+- If the active release is a GitHub release, a new GitHub release replaces it. If the active release was published in MEMS Admin, a newer GitHub release is not activated automatically: a MEMS administrator activates it, with a reason.
 - `/health?masterSync=1` reports `engineeringLibrary` verification for the deployed revision.
 
 ## Review and control in MEMS Admin
@@ -82,7 +82,7 @@ The build reports the link basis and the controls added.
 - **Download** a release or a draft as a complete library JSON, and the **JSON schema** (draft 2020-12; derived fields are marked `readOnly`).
 - **Drafts**: create from the active release, then create, edit and delete at every level: library header, sectors, assets, assemblies, components, failure modes, activities, tasks, steps, risks and mitigations. Every form is verified before it is applied; the server validates and recalculates on save.
 - **Upload JSON**: a complete library file becomes a new draft. Each assembly is validated and rejected assemblies are listed. It never goes live directly.
-- **Workflow**: validate → submit (writer) → approve or return (super administrator). A person who created, edited or submitted the draft cannot approve it, and approval publishes exactly the submitted checksum. Any earlier verified release can be reactivated (rollback) with a reason. Every write is audited; at most 8 drafts are open at once.
+- **Workflow** (changed 2026-12-18, no approval step): validate → publish. A MEMS administrator publishes a validated draft directly, with a reason; it becomes the active release. Any earlier verified release can be reactivated (rollback) with a reason. Every write is audited; at most 8 drafts are open at once.
 
 ## Limits
 
@@ -135,11 +135,10 @@ Links a class to an engineering asset type so its equipment gets the full, autho
   - the confidence is missing or not valid;
   - the reason is shorter than 20 characters.
 - **Review:** MEMS Admin, PRC · Asset catalog · **Class links**.
-  - A MEMS administrator submits links with a reason; a link can also be changed or removed.
-  - A super administrator approves or returns the submitted links, with a reason. The person who submitted a change cannot approve it (segregation of duties).
+  - A MEMS administrator applies, changes or removes a link directly, with a reason (no approval step since 2026-12-18).
   - Proposals that don't apply are dismissed. Pending changes can be withdrawn.
   - Every step is audited and kept in the link history.
-- **Effect:** approved links are stored in `module_workspaces/AST/class_asset_links` and overlay the release value through `libraryDictionary`. They persist across library releases. Proposals and pending changes have no effect until approved.
+- **Effect:** applied links are stored in `module_workspaces/AST/class_asset_links` and overlay the release value through `libraryDictionary`. They persist across library releases. Proposals and pending changes have no effect until approved.
 - **New equipment:** equipment whose class is linked gets the asset type automatically and loads its authored assemblies. This happens only if it has no assemblies yet. History event: `from_class`.
 - **Existing equipment:** Organization design shows the linked asset type and a preview of the switch. Matching assemblies (name score of 50 or more) are relinked, missing ones are added, and the rest keep their current link. A reason is required whenever existing assemblies are relinked. Earlier site activity setups are kept as superseded history.
 
@@ -198,9 +197,9 @@ Each is built only from fully written assemblies:
 
 The 998 assembly types merged from V3 are reviewed in MEMS Admin, PRC · Asset catalog · **Generic types**.
 
-- **Maker-checker:** a MEMS administrator submits types for approval (or requests revocation) with a reason. A super administrator who did not submit approves or returns the request. Pending requests can be withdrawn.
+- **Acceptance** (no approval step since 2026-12-18): a MEMS administrator accepts types, or revokes an acceptance, directly with a reason.
 - **Storage:** decisions are stored in `module_workspaces/AST/candidate_reviews`, persist across releases and are audited.
-- **Where approval shows:** on each generic activity (`genericReview`), on the defaults panel and in the Admin detail.
+- **Where acceptance shows:** on each generic activity (`genericReview`), on the defaults panel and in the Admin detail.
 - **Approval never authorizes execution.** Sites still adopt activities under their own review.
 
 ### Coverage tab
@@ -218,3 +217,27 @@ The library is the only asset catalogue. What was removed or changed:
 - **Health:** `v3Removed` now also requires the V4 staging store to be empty.
 - **Docs:** the superseded V4 expansion contract is removed; V4 preview activities remain in the library as `PREVIEW-V4`.
 - **Kept on purpose:** `libraryMigration.ts` (each new environment runs it once, production included), the v2 source used by the build, and the finance bundle audit script.
+
+## MEMS Admin without approvals, and the card browser (2026-12-18)
+
+MEMS Admin changes no longer wait for a second person. Each still needs a reason (10–500 characters), is validated and is audited (`reason_required`, `audit_trail`).
+
+| Area | Before | Now |
+| --- | --- | --- |
+| Class → asset type links | submit, then a different super administrator approves | `class-links/apply` (write): applies at once; `dismiss` unchanged |
+| Generic types | submit, then a different super administrator approves | `generic-types/set` (write): accept or revoke at once |
+| Library releases (drafts) | submit, then a super administrator who did not edit approves | `draft/publish` (write): validates, publishes and activates; `activate` is write |
+| Security documentation | independent approval, then publish | `security-docs/publish` (write) from a saved draft |
+
+- Changes left waiting by the earlier approval step are offered again: pending links show as proposals, pending generic type requests as review required, and submitted drafts as editable.
+- HR employee admin had no approval step; its role-conflict checks are a security control and are unchanged. Organization registration and application decisions are MEMS Admin's own decisions on external requests and are unchanged.
+
+**Browse** (MEMS Admin, PRC · Asset catalog, the first tab) drills down with cards: asset group → category → subcategory → asset class → assembly → activity → task.
+
+- Tabs appear only where a level holds more than one kind of content:
+  - a class has Asset type, Generic assemblies, Attributes, Scope and Asset type link;
+  - an authored assembly has Activities, Failure modes, Components and Not applicable;
+  - a generic assembly has Activities and Not applicable;
+  - a task has Details, Steps and Risks.
+- The action bar stays on top: back, a tappable path, search at the list levels, and the tabs. Only the content scrolls, and long lists load as you scroll.
+- The link and acceptance changes can be made from the class and the generic assembly cards.

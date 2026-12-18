@@ -4,23 +4,22 @@ import {readFileSync} from 'node:fs';
 import {reviewStatus} from './candidateReviewStore';
 import {engineeringSource} from './assetEngineeringLibrary';
 
-test('generic types show review required until an approval is recorded',()=>{
+test('generic types show review required until acceptance is recorded',()=>{
  const approved=new Map([['ASM-T-0001',{approvedBy:'A. Checker',approvedAt:'2026-12-18T10:00:00Z',reason:'Reviewed against OEM manuals'}]]);
  assert.equal(reviewStatus('ASM-T-0001',approved).state,'approved');
  assert.equal(reviewStatus('ASM-T-0001',approved).approvedBy,'A. Checker');
  assert.equal(reviewStatus('ASM-T-0002',approved).state,'review_required');
 });
 
-test('generic type approval follows maker-checker with segregation of duties and audit',()=>{
+test('generic types are accepted or revoked directly with a reason and audit',()=>{
  const s=readFileSync(new URL('./libraryAdminRoutes.ts',import.meta.url),'utf8');
- assert.match(s,/generic-types\/submit':\[staff\('admin\.asset\.engineering\.generic_types\.submit','write'/);
- assert.match(s,/generic-types\/decide':\[staff\('admin\.asset\.engineering\.generic_types\.decide','super'/);
- assert.match(s,/str\(pending\.submittedByUid\)===ctx\.uid\)\{failures\.push\(code\+': segregation of duties/);
- assert.match(s,/if\(approve&&decided\)await bumpReviewVersion\(\)/);
- for(const a of ['generic_types.submit','generic_types.approve','generic_types.return','generic_types.withdraw'])assert.ok(s.includes("'asset.engineering."+a+"'"),a);
+ assert.match(s,/generic-types\/set':\[staff\('admin\.asset\.engineering\.generic_types\.set','write'/);
+ assert.doesNotMatch(s,/generic-types\/(submit|decide|withdraw)'/);
+ assert.match(s,/if\(changed\)await bumpReviewVersion\(\)/);
+ for(const a of ['generic_types.accept','generic_types.revoke'])assert.ok(s.includes("'asset.engineering."+a+"'"),a);
  const c=readFileSync(new URL('./libraryCandidateCatalogue.ts',import.meta.url),'utf8');
  assert.match(c,/reviewStatus:reviewStatus\(code,reviews\.approved\)/);
- assert.match(c,/executionAuthorized:false/,'approval never authorizes execution');
+ assert.match(c,/executionAuthorized:false/,'acceptance never authorizes execution');
 });
 
 test('batch 4 adds fully written assemblies and asset types with complete coverage',()=>{

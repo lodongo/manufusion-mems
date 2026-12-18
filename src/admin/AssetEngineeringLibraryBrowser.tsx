@@ -8,7 +8,7 @@ import Sheet from '../components/Sheet';
 
 // Asset Engineering Library: GitHub-sourced, database-served FMEA library with Admin review.
 // Browse any release or draft at every level; in a draft, create, edit and delete at every level; upload a full JSON as a
-// new draft; download a release or draft as JSON and the JSON schema; submit, return, approve (segregated) and activate.
+// new draft; download a release or draft as JSON and the JSON schema; validate and publish a draft, activate a release.
 // The server recomputes every derived value (RPN, risk scores, residual, decision-tree verdict, permits) on save.
 
 type Row=Record<string,any>;
@@ -99,7 +99,7 @@ function RecordEditor({title,defs,initial,onSave,onClose,onDelete}:{title:string
 // ---------------------------------------------------------------------------------------------------------------
 // Main browser
 // ---------------------------------------------------------------------------------------------------------------
-export default function AssetEngineeringLibraryBrowser({canWrite,isSuper}:{canWrite:boolean;isSuper:boolean}){
+export default function AssetEngineeringLibraryBrowser({canWrite}:{canWrite:boolean;isSuper?:boolean}){
  const status=useLoad(()=>call<Status>('status'),[]);
  const masters=useLoad(()=>call<Masters>('masters'),[]);
  const [source,setSource]=useState<Source|null>(null);
@@ -133,7 +133,7 @@ export default function AssetEngineeringLibraryBrowser({canWrite,isSuper}:{canWr
   setSource({kind:'draft',id:draftId});
   if(failed.length)throw new Error(failed.length+' assembly(ies) were rejected and are not in the draft: '+failed.slice(0,5).join(' | '));
  };
- if(source)return <LibraryView source={source} masters={masters.data} canWrite={canWrite} isSuper={isSuper} onBack={()=>{setSource(null);status.reload();}} onExport={()=>run('Downloading',()=>exportJson(source),'Downloaded.')} onOpenRelease={id=>setSource({kind:'release',id})}/>;
+ if(source)return <LibraryView source={source} masters={masters.data} canWrite={canWrite} onBack={()=>{setSource(null);status.reload();}} onExport={()=>run('Downloading',()=>exportJson(source),'Downloaded.')} onOpenRelease={id=>setSource({kind:'release',id})}/>;
  return <Card className='space-y-3'>
   <div className='flex items-start gap-3'>
    <span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand'><Layers className='h-5 w-5'/></span>
@@ -144,9 +144,9 @@ export default function AssetEngineeringLibraryBrowser({canWrite,isSuper}:{canWr
   {busy&&<p className='flex items-center gap-2 text-sm text-soft' role='status'><Spinner/>{busy}</p>}
   {s&&<>
    {s.githubPending&&<div className='mems-warning space-y-2 rounded-xl p-3 text-sm'>
-    <p className='font-semibold'>A newer GitHub release is waiting for review.</p><p>The active release was approved in MEMS Admin, so the GitHub release {s.githubReleaseId} was not activated automatically.</p>
+    <p className='font-semibold'>A newer GitHub release is available.</p><p>The active release was published in MEMS Admin, so the GitHub release {s.githubReleaseId} was not activated automatically. Review it and activate it when ready.</p>
     <div className='flex flex-wrap gap-2'><Button variant='secondary' type='button' onClick={()=>setSource({kind:'release',id:s.githubReleaseId})}><BookOpen className='h-4 w-4'/>Review GitHub release</Button>
-     {isSuper&&<Button type='button' busy={busy==='Activating'} onClick={()=>{const reason=window.prompt('Reason for activating the GitHub release (at least 10 characters)')||'';if(reason)void run('Activating',()=>call('activate',{releaseId:s.githubReleaseId,reason}),'GitHub release activated.');}}><GitBranch className='h-4 w-4'/>Activate</Button>}</div>
+     {canWrite&&<Button type='button' busy={busy==='Activating'} onClick={()=>{const reason=window.prompt('Reason for activating the GitHub release (at least 10 characters)')||'';if(reason)void run('Activating',()=>call('activate',{releaseId:s.githubReleaseId,reason}),'GitHub release activated.');}}><GitBranch className='h-4 w-4'/>Activate</Button>}</div>
    </div>}
    <ActiveSummary s={s}/>
    <div className='grid grid-cols-2 gap-2 sm:grid-cols-4'>
@@ -154,7 +154,7 @@ export default function AssetEngineeringLibraryBrowser({canWrite,isSuper}:{canWr
     <Button variant='secondary' type='button' disabled={!s.activeReleaseId||!!busy} onClick={()=>run('Downloading',()=>exportJson({kind:'release',id:s.activeReleaseId}),'Active release downloaded as JSON.')}><Download className='h-4 w-4'/>Download JSON</Button>
     <Button variant='secondary' type='button' disabled={!!busy} onClick={()=>run('Downloading schema',async()=>download('asset-engineering-library-schema-'+s.schemaVersion+'.json',(await call<{schema:Row}>('schema')).schema))}><FileJson className='h-4 w-4'/>Schema</Button>
     {canWrite&&<Button variant='secondary' type='button' disabled={!!busy} onClick={()=>fileRef.current?.click()}><Upload className='h-4 w-4'/>Upload JSON</Button>}
-    <input ref={fileRef} type='file' accept='application/json,.json' className='hidden' onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)void run('Uploading',()=>upload(f),'Upload complete. Review the draft, validate and submit it for approval.');}}/>
+    <input ref={fileRef} type='file' accept='application/json,.json' className='hidden' onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)void run('Uploading',()=>upload(f),'Upload complete. Review the draft, validate and publish it.');}}/>
    </div>
    {canWrite&&<Button variant='secondary' type='button' disabled={!s.activeReleaseId||!!busy} onClick={()=>{const title=window.prompt('Title for the new draft (what you intend to change)')||'';if(title)void run('Creating draft',async()=>{const r=await call<{draftId:string}>('draft/create',{title,baseReleaseId:s.activeReleaseId});setSource({kind:'draft',id:r.draftId});});}}><Pencil className='h-4 w-4'/>New draft from active release</Button>}
    <Section title={'Drafts ('+s.drafts.length+')'}>
@@ -166,14 +166,14 @@ export default function AssetEngineeringLibraryBrowser({canWrite,isSuper}:{canWr
     {s.releases.map(r=><div key={r.id} className='flex flex-wrap items-center gap-2 rounded-xl border border-line p-3'>
      <span className='min-w-0 flex-1'><span className='block truncate text-sm font-semibold text-ink'>{r.libraryVersion} {r.id===s.activeReleaseId&&<Badge tone='brand'>Active</Badge>}</span><span className='block text-xs text-muted'>{r.source==='github'?'GitHub '+String(r.githubRevision).slice(0,7):'Admin · approved by '+r.approvedBy} · {String(r.createdAt).slice(0,16).replace('T',' ')} · {r.statistics?.assemblies} assemblies · {r.statistics?.tasks} tasks</span></span>
      <Button variant='secondary' type='button' onClick={()=>setSource({kind:'release',id:r.id})}>Open</Button>
-     {isSuper&&r.id!==s.activeReleaseId&&<Button variant='secondary' type='button' onClick={()=>{const reason=window.prompt('Reason for activating '+r.id+' (at least 10 characters)')||'';if(reason)void run('Activating',()=>call('activate',{releaseId:r.id,reason}),'Release activated.');}}><RotateCcw className='h-4 w-4'/>Activate</Button>}
+     {canWrite&&r.id!==s.activeReleaseId&&<Button variant='secondary' type='button' onClick={()=>{const reason=window.prompt('Reason for activating '+r.id+' (at least 10 characters)')||'';if(reason)void run('Activating',()=>call('activate',{releaseId:r.id,reason}),'Release activated.');}}><RotateCcw className='h-4 w-4'/>Activate</Button>}
     </div>)}
    </Section>
   </>}
  </Card>;
 }
 function Section({title,children}:{title:string;children:ReactNode}){return <section className='space-y-2'><h4 className='text-xs font-bold uppercase tracking-wider text-muted'>{title}</h4>{children}</section>;}
-function DraftBadge({status}:{status:string}){return <Badge tone={status==='submitted'?'warn':status==='returned'?'danger':'muted'}>{status}</Badge>;}
+function DraftBadge({status}:{status:string}){return <Badge tone='muted'>{status==='submitted'||status==='returned'?'editing':status}</Badge>;}
 function ActiveSummary({s}:{s:Status}){
  const r=s.releases.find(x=>x.id===s.activeReleaseId);
  if(!r)return <Alert tone='info'>The library is synchronizing from GitHub. Reload in a minute.</Alert>;
@@ -190,7 +190,7 @@ function ActiveSummary({s}:{s:Status}){
 // Library view: release (read-only) or draft (editable)
 // ---------------------------------------------------------------------------------------------------------------
 type Nav={level:'library'}|{level:'assembly';code:string}|{level:'activity';code:string;a:number}|{level:'task';code:string;a:number;t:number}|{level:'risk';code:string;a:number;t:number;r:number};
-function LibraryView({source,masters,canWrite,isSuper,onBack,onExport,onOpenRelease}:{source:Source;masters:Masters|null|undefined;canWrite:boolean;isSuper:boolean;onBack:()=>void;onExport:()=>void;onOpenRelease:(id:string)=>void}){
+function LibraryView({source,masters,canWrite,onBack,onExport,onOpenRelease}:{source:Source;masters:Masters|null|undefined;canWrite:boolean;onBack:()=>void;onExport:()=>void;onOpenRelease:(id:string)=>void}){
  const head=useLoad(()=>source.kind==='release'?call<Row>('release',{releaseId:source.id}):call<Row>('draft',{draftId:source.id}),[source.kind,source.id]);
  const [nav,setNav]=useState<Nav>({level:'library'});
  const [tab,setTab]=useState<'assemblies'|'assets'|'sectors'|'standards'>('assemblies');
@@ -200,7 +200,7 @@ function LibraryView({source,masters,canWrite,isSuper,onBack,onExport,onOpenRele
  const [msg,setMsg]=useState<{tone:'error'|'success';text:string;list?:string[]}|null>(null);
  const [busy,setBusy]=useState('');
  const draft=source.kind==='draft'?head.data:null;
- const isEditable=!!draft&&canWrite&&['editing','returned'].includes(String(draft.status));
+ const isEditable=!!draft&&canWrite&&['editing','returned','submitted'].includes(String(draft.status));
  useEffect(()=>{if(head.data){setIndex(clone(head.data.index));setIndexDirty(false);}},[head.data]);
  const code=nav.level==='library'?'':nav.code;
  useEffect(()=>{
@@ -235,7 +235,7 @@ function LibraryView({source,masters,canWrite,isSuper,onBack,onExport,onOpenRele
   const r=await call<Row>(p,{draftId:source.id,...extra});
   if(p==='draft/validate'){setMsg({tone:r.valid?'success':'error',text:r.valid?'The draft validates: '+r.statistics.assemblies+' assemblies, '+r.statistics.tasks+' tasks, '+r.warnings.length+' warning(s).':'The draft has '+r.errors.length+' error(s).',list:(r.valid?r.warnings:r.errors).slice(0,25)});return;}
   setMsg({tone:'success',text:ok||'Done.'});head.reload();
-  if(p==='draft/approve'&&r.releaseId)onOpenRelease(String(r.releaseId));
+  if(p==='draft/publish'&&r.releaseId)onOpenRelease(String(r.releaseId));
  });
  const title=source.kind==='release'?'Release '+(head.data?.libraryVersion||''):'Draft: '+(draft?.title||'');
  const crumb=nav.level==='library'?'':asm?(asm.code+(nav.level!=='assembly'?' › '+(asm.activities?.[(nav as Row).a]?.name||''):'')):'';
@@ -251,14 +251,10 @@ function LibraryView({source,masters,canWrite,isSuper,onBack,onExport,onOpenRele
     {indexDirty&&isEditable&&nav.level==='library'&&<Button type='button' busy={busy==='Saving library header'} onClick={saveIndex}><Save className='h-4 w-4'/>Save library header</Button>}
     {nav.level==='library'&&<Button variant='secondary' type='button' onClick={onExport}><Download className='h-4 w-4'/>JSON</Button>}
     {draft&&nav.level==='library'&&<Button variant='secondary' type='button' busy={busy==='Validating'} onClick={()=>lifecycle('draft/validate','Validating')}><ShieldCheck className='h-4 w-4'/>Validate</Button>}
-    {isEditable&&nav.level==='library'&&!dirty&&<Button type='button' onClick={()=>{const note=window.prompt('Note for the reviewer (optional)')??null;if(note!==null)void lifecycle('draft/submit','Submitting',{note},'Submitted for approval. A super administrator who did not edit the draft must approve it.');}}><Send className='h-4 w-4'/>Submit</Button>}
-    {draft?.status==='submitted'&&<Button variant='secondary' type='button' onClick={()=>lifecycle('draft/withdraw','Withdrawing',{},'Withdrawn to editing.')}>Withdraw</Button>}
-    {draft?.status==='submitted'&&isSuper&&<Button type='button' onClick={()=>{if(window.confirm('Approve and activate this draft as the new library release?')){const note=window.prompt('Approval note (optional)')??'';void lifecycle('draft/approve','Approving',{note},'Approved and activated.');}}}><CheckCircle2 className='h-4 w-4'/>Approve</Button>}
-    {draft?.status==='submitted'&&isSuper&&<Button variant='danger' type='button' onClick={()=>{const reason=window.prompt('Reason for returning the draft (at least 10 characters)')||'';if(reason)void lifecycle('draft/return','Returning',{reason},'Returned to the editors.');}}>Return</Button>}
+    {isEditable&&nav.level==='library'&&!dirty&&<Button type='button' onClick={()=>{const reason=window.prompt('Reason for publishing this draft as the active library release (at least 10 characters)')||'';if(reason)void lifecycle('draft/publish','Publishing',{reason},'Published and activated.');}}><Send className='h-4 w-4'/>Publish</Button>}
     {isEditable&&nav.level==='library'&&<Button variant='danger' type='button' onClick={()=>{const reason=window.prompt('Reason for discarding the draft (at least 10 characters)')||'';if(reason)void run('Discarding',async()=>{await call('draft/discard',{draftId:source.id,reason});onBack();});}}><Trash2 className='h-4 w-4'/>Discard</Button>}
    </div>
    {msg&&<Alert tone={msg.tone}>{msg.text}{msg.list?.length?<ul className='mt-1 max-h-40 list-disc overflow-y-auto pl-4 text-xs'>{msg.list.map((x,i)=><li key={i}>{x}</li>)}</ul>:null}</Alert>}
-   {draft?.returnReason&&draft.status==='returned'&&<div className='mems-warning rounded-xl p-2 text-sm'>Returned: {draft.returnReason}</div>}
    {busy&&<p className='flex items-center gap-2 text-xs text-soft' role='status'><Spinner/>{busy}</p>}
   </div>
   <div className='min-h-0 flex-1 overflow-y-auto overscroll-contain p-3' data-ael-scroll>

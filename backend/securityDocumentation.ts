@@ -1,6 +1,6 @@
 import { storage } from './platform/sdk';
 import { audit } from './audit';
-import { HttpError, getDoc, listDocs, nowIso, randomId, str, updateFields, writeDoc } from './core';
+import { HttpError, getDoc, listDocs, nowIso, randomId, str, writeDoc } from './core';
 import { orgRoute, staff } from './guards';
 import { standardRoleTemplates } from './standardRoleTemplates';
 import { buildCatalogue, ROLE_TEMPLATES } from './permissionPolicy';
@@ -69,24 +69,19 @@ export const documentationRoutes = {
       return { id: revisionId };
     }),
   ],
-  'POST /api/admin/security-docs/approve': [
-    staff('admin.security-docs.approve','super', async (ctx) => {
-      const id = clean(ctx.body.id,100);
-      const doc = safeId(id) ? await getDoc(pathFor(id)) : null;
-      if (!doc || str(doc.data.status) !== 'draft') throw new HttpError(409,'Document must be a draft.');
-      if (str(doc.data.updatedBy) === ctx.uid) throw new HttpError(403,'Independent approval required.');
-      await updateFields(pathFor(id), {status:'approved', approvedBy:ctx.uid,approvedAt:nowIso()});
-      await audit([{category:'documentation',action:'security-document.approve',actor:ctx.actor,target:{type:'document',id}}]);
-      return {ok:true};
-    }),
-  ],
+  // A MEMS administrator publishes a saved draft directly (no approval step). A reason is required and audited.
   'POST /api/admin/security-docs/publish': [
-    staff('admin.security-docs.publish','super', async (ctx) => {
+    staff('admin.security-docs.publish','write', async (ctx) => {
       const id = clean(ctx.body.id,100);
+      const reason = clean(ctx.body.reason,500);
+      if (reason.length < 10) throw new HttpError(400,'Give a reason of at least 10 characters.');
       const doc = safeId(id) ? await getDoc(pathFor(id)) : null;
-      if (!doc || str(doc.data.status) !== 'approved' || !str(doc.data.approvedBy)) throw new HttpError(409,'Independent approval is required.');
-      await updateFields(pathFor(id), {status:'published',publishedBy:ctx.uid,publishedAt:nowIso()});
-      await audit([{category:'documentation',action:'security-document.publish',actor:ctx.actor,target:{type:'document',id}}]);
+      // 'approved' is a draft left by the earlier approval step.
+      if (!doc || !['draft','approved'].includes(str(doc.data.status))) throw new HttpError(409,'Only a saved draft can be published.');
+      if (!str(doc.data.title) || !Array.isArray(doc.data.sections) || !doc.data.sections.length) throw new HttpError(400,'The draft needs a title and at least one section.');
+      const at = nowIso();
+      if (!await writeDoc(pathFor(id), {...doc.data, status:'published', publishedBy:ctx.uid, publishedAt:at, publishReason:reason}, {updateTime: doc.updateTime})) throw new HttpError(409,'The document changed; reload and retry.');
+      await audit([{category:'documentation',action:'security-document.publish',actor:ctx.actor,target:{type:'document',id},details:reason}]);
       return {ok:true};
     }),
   ],
