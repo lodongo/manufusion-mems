@@ -1,0 +1,4818 @@
+[
+ {
+  "code": "AG-BIO-LIV-001",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-LIV",
+  "name": "Dairy Cattle Herd",
+  "description": "Herd of cows kept for milk production.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-LIVESTOCK",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-012"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301020"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-LIV-002",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-LIV",
+  "name": "Beef Cattle Herd",
+  "description": "Herd of cattle raised for meat.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-LIVESTOCK",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-012"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301070"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-LIV-003",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-LIV",
+  "name": "Breeding Bulls / Stock",
+  "description": "Bulls and breeding stock kept to produce offspring.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-LIVESTOCK",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-012"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301020"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-LIV-004",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-LIV",
+  "name": "Goats & Sheep Flock",
+  "description": "Flock of goats and sheep kept for meat, milk or fibre.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-LIVESTOCK",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-012"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301010"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-LIV-005",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-LIV",
+  "name": "Pigs",
+  "description": "Herd of pigs kept for breeding or meat.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-LIVESTOCK",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-012"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301010"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-LIV-006",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-LIV",
+  "name": "Layer Flock",
+  "description": "Flock of hens kept for egg production.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-LIVESTOCK",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-012"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301030"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-LIV-007",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-LIV",
+  "name": "Broiler Flock",
+  "description": "Flock of chickens grown for meat.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-LIVESTOCK",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-012"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301030"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-LIV-008",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-LIV",
+  "name": "Camels",
+  "description": "Herd of camels kept for milk, meat or transport.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-LIVESTOCK",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-012"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301010"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-LIV-009",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-LIV",
+  "name": "Bee Colonies (Apiary)",
+  "description": "Hives and colonies producing honey.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-LIVESTOCK",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-012"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301070"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-LIV-010",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-LIV",
+  "name": "Draught / Working Animals",
+  "description": "Oxen, donkeys or other animals used for draught work.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-LIVESTOCK",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-012"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 50,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301010"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-AQS-001",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-AQS",
+  "name": "Fish Stock (Pond / Cage)",
+  "description": "Tilapia, catfish or trout under culture.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-AQUACULTURE",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-AGR-020",
+   "ATT-AGR-021",
+   "ATT-BIO-011"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 52,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301060"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-AQS-002",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-AQS",
+  "name": "Broodstock",
+  "description": "Breeding fish kept to produce eggs and fry.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-AQUACULTURE",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-AGR-020",
+   "ATT-AGR-021",
+   "ATT-BIO-011"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 52,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301060"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-BRP-001",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-BRP",
+  "name": "Tea Bushes",
+  "description": "Block of tea bushes plucked for green leaf over many decades.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-PLANTATION",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-010",
+   "ATT-BIO-011"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-BIO-010"
+  ],
+  "usefulLifeYears": {
+   "min": 40,
+   "max": 100,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11302020",
+    "11302010"
+   ],
+   "depreciationGLCandidates": [
+    "61009050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11302030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-BIO-010"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status",
+    "Block area"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-BRP-002",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-BRP",
+  "name": "Coffee Trees",
+  "description": "Block of coffee trees producing cherry each season.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-PLANTATION",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-010",
+   "ATT-BIO-011"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-BIO-010"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 30,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11302020",
+    "11302010"
+   ],
+   "depreciationGLCandidates": [
+    "61009050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11302030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-BIO-010"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status",
+    "Block area"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-BRP-003",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-BRP",
+  "name": "Cocoa Trees",
+  "description": "Block of cocoa trees producing pods.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-PLANTATION",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-010",
+   "ATT-BIO-011"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-BIO-010"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 30,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11302020",
+    "11302010"
+   ],
+   "depreciationGLCandidates": [
+    "61009050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11302030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-BIO-010"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status",
+    "Block area"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-BRP-004",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-BRP",
+  "name": "Oil Palm",
+  "description": "Block of oil palms producing fresh fruit bunches.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-PLANTATION",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-010",
+   "ATT-BIO-011"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-BIO-010"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 25,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11302020",
+    "11302010"
+   ],
+   "depreciationGLCandidates": [
+    "61009050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11302030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-BIO-010"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status",
+    "Block area"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-BRP-005",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-BRP",
+  "name": "Fruit Orchard",
+  "description": "Citrus, mango, avocado or other orchard.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-PLANTATION",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-010",
+   "ATT-BIO-011"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-BIO-010"
+  ],
+  "usefulLifeYears": {
+   "min": 15,
+   "max": 30,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11302020",
+    "11302010"
+   ],
+   "depreciationGLCandidates": [
+    "61009050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11302030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-BIO-010"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status",
+    "Block area"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-BRP-006",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-BRP",
+  "name": "Macadamia / Nut Orchard",
+  "description": "Orchard of macadamia or other nut trees.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-PLANTATION",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-010",
+   "ATT-BIO-011"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-BIO-010"
+  ],
+  "usefulLifeYears": {
+   "min": 30,
+   "max": 50,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11302020",
+    "11302010"
+   ],
+   "depreciationGLCandidates": [
+    "61009050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11302030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-BIO-010"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status",
+    "Block area"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-BRP-007",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-BRP",
+  "name": "Banana Plantation",
+  "description": "Banana plantation producing bunches.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-PLANTATION",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-010",
+   "ATT-BIO-011"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-BIO-010"
+  ],
+  "usefulLifeYears": {
+   "min": 5,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11302020",
+    "11302010"
+   ],
+   "depreciationGLCandidates": [
+    "61009050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11302030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-BIO-010"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status",
+    "Block area"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-BRP-008",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-BRP",
+  "name": "Rubber Plantation",
+  "description": "Rubber trees tapped for latex.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-PLANTATION",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-010",
+   "ATT-BIO-011"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-BIO-010"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 30,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11302020",
+    "11302010"
+   ],
+   "depreciationGLCandidates": [
+    "61009050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11302030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-BIO-010"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status",
+    "Block area"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-BRP-009",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-BRP",
+  "name": "Vineyard",
+  "description": "Vineyard producing grapes.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-PLANTATION",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-010",
+   "ATT-BIO-011"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-BIO-010"
+  ],
+  "usefulLifeYears": {
+   "min": 20,
+   "max": 30,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11302020",
+    "11302010"
+   ],
+   "depreciationGLCandidates": [
+    "61009050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11302030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-BIO-010"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status",
+    "Block area"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-BRP-010",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-BRP",
+  "name": "Sisal Plantation",
+  "description": "Sisal plantation harvested for fibre.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-PLANTATION",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-010",
+   "ATT-BIO-011"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-BIO-010"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11302020",
+    "11302010"
+   ],
+   "depreciationGLCandidates": [
+    "61009050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "11302030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-BIO-010"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status",
+    "Block area"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-CON-001",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-CON",
+  "name": "Timber Plantation",
+  "description": "Pine, eucalyptus or cypress grown for timber or poles.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-PLANTATION",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-010",
+   "ATT-BIO-011"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-BIO-010"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301050"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-BIO-010"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status",
+    "Block area"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-CON-002",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-CON",
+  "name": "Sugarcane Crop (Standing)",
+  "description": "Standing sugarcane, including plant and ratoon crops, until harvest.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-PLANTATION",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-010",
+   "ATT-BIO-011"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-BIO-010"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301040"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-BIO-010"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status",
+    "Block area"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-CON-003",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-CON",
+  "name": "Growing Crops",
+  "description": "Annual crops growing in the field until harvest.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-PLANTATION",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-010",
+   "ATT-BIO-011"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-BIO-010"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301040"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-BIO-010"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status",
+    "Block area"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-CON-004",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-CON",
+  "name": "Nursery Seedlings",
+  "description": "Seedlings and cuttings in a nursery awaiting planting or sale.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-PLANTATION",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-010",
+   "ATT-BIO-011"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-BIO-010"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301040"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-BIO-010"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status",
+    "Block area"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-COL-001",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-COL",
+  "name": "Zoo / Sanctuary Animals",
+  "description": "Animals kept for conservation or exhibition.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 49,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301070"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ },
+ {
+  "code": "AG-BIO-COL-002",
+  "groupCode": "AG",
+  "categoryCode": "AG-BIO",
+  "subcategoryCode": "AG-BIO-COL",
+  "name": "Botanical Collection",
+  "description": "Plants kept for exhibition or research.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-BIOLOGICAL",
+   "PRF-PLANTATION",
+   "PRF-T-BIOLOGICAL"
+  ],
+  "specificAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005"
+  ],
+  "attributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-BIO-002",
+   "ATT-BIO-004",
+   "ATT-BIO-007",
+   "ATT-BIO-008",
+   "ATT-BIO-009",
+   "ATT-BIO-013",
+   "ATT-BIO-014",
+   "ATT-BIO-010",
+   "ATT-BIO-011"
+  ],
+  "requiredAttributes": [
+   "ATT-BIO-001",
+   "ATT-BIO-003",
+   "ATT-BIO-005",
+   "ATT-BIO-006",
+   "ATT-BIO-015",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-BIO-010"
+  ],
+  "usefulLifeYears": {
+   "min": 0,
+   "max": 0,
+   "depreciable": false
+  },
+  "synonyms": [],
+  "attributeCount": 51,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "11301070"
+   ],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-BIO-001",
+    "ATT-BIO-003",
+    "ATT-BIO-005",
+    "ATT-BIO-006",
+    "ATT-BIO-015",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-BIO-010"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BIOLOGICAL",
+   "label": "Biological asset",
+   "guidance": "Count from the herd / block register. Bearer plants are depreciated; consumable produce is valued at fair value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Species",
+    "Number of animals / plants",
+    "Production purpose",
+    "Bearer or consumable",
+    "Valuation basis",
+    "Asset name",
+    "Lifecycle status",
+    "Block area"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "assemblyCodes": [],
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "reviewRequired": true,
+   "executionAuthorized": false,
+   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+  },
+  "maintenanceScope": {
+   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
+   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
+   "assemblyCount": 0
+  },
+  "assemblies": []
+ }
+]

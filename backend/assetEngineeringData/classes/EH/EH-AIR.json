@@ -1,0 +1,2533 @@
+[
+ {
+  "code": "EH-AIR-DST-001",
+  "groupCode": "EH",
+  "categoryCode": "EH-AIR",
+  "subcategoryCode": "EH-AIR-DST",
+  "name": "Bag Filter / Baghouse",
+  "description": "Fabric filter collecting dust from process air or boiler flue gas.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-EMISSION",
+   "PRF-T-EMISSION-CONTROL"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-012",
+   "ATT-ENV-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 12,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [
+   "Dust collector"
+  ],
+  "attributeCount": 55,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704210",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004210"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804210"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-005",
+    "ATT-FLD-041",
+    "ATT-ENV-006",
+    "ATT-ENV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "EMISSION_CONTROL",
+   "label": "Air emission control",
+   "guidance": "Airflow and efficiency from the design data; the emission licence sets limits that are tested annually.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Emission control type",
+    "Air / gas flow",
+    "Removal efficiency",
+    "Discharge / emission permit",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-AIR-DST-001-ASM-001",
+    "EH-AIR-DST-001-ASM-002",
+    "EH-AIR-DST-001-ASM-003",
+    "EH-AIR-DST-001-ASM-004",
+    "EH-AIR-DST-001-ASM-005",
+    "EH-AIR-DST-001-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "filter"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-AIR-DST-001-ASM-001",
+    "name": "Filter housing and cover",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0081"
+   },
+   {
+    "code": "EH-AIR-DST-001-ASM-002",
+    "name": "Filter elements and support plate",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0082"
+   },
+   {
+    "code": "EH-AIR-DST-001-ASM-003",
+    "name": "Inlet and outlet manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0083"
+   },
+   {
+    "code": "EH-AIR-DST-001-ASM-004",
+    "name": "Differential pressure instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0084"
+   },
+   {
+    "code": "EH-AIR-DST-001-ASM-005",
+    "name": "Drain, vent and backwash valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0085"
+   },
+   {
+    "code": "EH-AIR-DST-001-ASM-006",
+    "name": "Seals and closure assemblies",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0086"
+   }
+  ]
+ },
+ {
+  "code": "EH-AIR-DST-002",
+  "groupCode": "EH",
+  "categoryCode": "EH-AIR",
+  "subcategoryCode": "EH-AIR-DST",
+  "name": "Cartridge Dust Collector",
+  "description": "Compact collector with pleated cartridges.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-EMISSION",
+   "PRF-T-EMISSION-CONTROL"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-012",
+   "ATT-ENV-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 12,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 55,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704210",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004210"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804210"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-005",
+    "ATT-FLD-041",
+    "ATT-ENV-006",
+    "ATT-ENV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "EMISSION_CONTROL",
+   "label": "Air emission control",
+   "guidance": "Airflow and efficiency from the design data; the emission licence sets limits that are tested annually.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Emission control type",
+    "Air / gas flow",
+    "Removal efficiency",
+    "Discharge / emission permit",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-AIR-DST-002-ASM-001",
+    "EH-AIR-DST-002-ASM-002",
+    "EH-AIR-DST-002-ASM-003",
+    "EH-AIR-DST-002-ASM-004",
+    "EH-AIR-DST-002-ASM-005",
+    "EH-AIR-DST-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "filter"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-AIR-DST-002-ASM-001",
+    "name": "Filter housing and cover",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0081"
+   },
+   {
+    "code": "EH-AIR-DST-002-ASM-002",
+    "name": "Filter elements and support plate",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0082"
+   },
+   {
+    "code": "EH-AIR-DST-002-ASM-003",
+    "name": "Inlet and outlet manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0083"
+   },
+   {
+    "code": "EH-AIR-DST-002-ASM-004",
+    "name": "Differential pressure instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0084"
+   },
+   {
+    "code": "EH-AIR-DST-002-ASM-005",
+    "name": "Drain, vent and backwash valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0085"
+   },
+   {
+    "code": "EH-AIR-DST-002-ASM-006",
+    "name": "Seals and closure assemblies",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0086"
+   }
+  ]
+ },
+ {
+  "code": "EH-AIR-DST-003",
+  "groupCode": "EH",
+  "categoryCode": "EH-AIR",
+  "subcategoryCode": "EH-AIR-DST",
+  "name": "Cyclone Dust Collector",
+  "description": "Cyclone removing coarse dust ahead of finer filters.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-EMISSION",
+   "PRF-T-EMISSION-CONTROL"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-012",
+   "ATT-ENV-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 12,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 55,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704210",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004210"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804210"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-005",
+    "ATT-FLD-041",
+    "ATT-ENV-006",
+    "ATT-ENV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "EMISSION_CONTROL",
+   "label": "Air emission control",
+   "guidance": "Airflow and efficiency from the design data; the emission licence sets limits that are tested annually.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Emission control type",
+    "Air / gas flow",
+    "Removal efficiency",
+    "Discharge / emission permit",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-AIR-DST-003-ASM-001",
+    "EH-AIR-DST-003-ASM-002",
+    "EH-AIR-DST-003-ASM-003",
+    "EH-AIR-DST-003-ASM-004",
+    "EH-AIR-DST-003-ASM-005",
+    "EH-AIR-DST-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "filter"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-AIR-DST-003-ASM-001",
+    "name": "Filter housing and cover",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0081"
+   },
+   {
+    "code": "EH-AIR-DST-003-ASM-002",
+    "name": "Filter elements and support plate",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0082"
+   },
+   {
+    "code": "EH-AIR-DST-003-ASM-003",
+    "name": "Inlet and outlet manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0083"
+   },
+   {
+    "code": "EH-AIR-DST-003-ASM-004",
+    "name": "Differential pressure instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0084"
+   },
+   {
+    "code": "EH-AIR-DST-003-ASM-005",
+    "name": "Drain, vent and backwash valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0085"
+   },
+   {
+    "code": "EH-AIR-DST-003-ASM-006",
+    "name": "Seals and closure assemblies",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0086"
+   }
+  ]
+ },
+ {
+  "code": "EH-AIR-DST-004",
+  "groupCode": "EH",
+  "categoryCode": "EH-AIR",
+  "subcategoryCode": "EH-AIR-DST",
+  "name": "Electrostatic Precipitator",
+  "description": "Precipitator collecting fine dust electrostatically from boiler or kiln gases.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-EMISSION",
+   "PRF-T-EMISSION-CONTROL"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-012",
+   "ATT-ENV-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 12,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 55,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704210",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004210"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804210"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-005",
+    "ATT-FLD-041",
+    "ATT-ENV-006",
+    "ATT-ENV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "EMISSION_CONTROL",
+   "label": "Air emission control",
+   "guidance": "Airflow and efficiency from the design data; the emission licence sets limits that are tested annually.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Emission control type",
+    "Air / gas flow",
+    "Removal efficiency",
+    "Discharge / emission permit",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-AIR-DST-004-ASM-001",
+    "EH-AIR-DST-004-ASM-002",
+    "EH-AIR-DST-004-ASM-003",
+    "EH-AIR-DST-004-ASM-004",
+    "EH-AIR-DST-004-ASM-005",
+    "EH-AIR-DST-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "filter"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-AIR-DST-004-ASM-001",
+    "name": "Filter housing and cover",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0081"
+   },
+   {
+    "code": "EH-AIR-DST-004-ASM-002",
+    "name": "Filter elements and support plate",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0082"
+   },
+   {
+    "code": "EH-AIR-DST-004-ASM-003",
+    "name": "Inlet and outlet manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0083"
+   },
+   {
+    "code": "EH-AIR-DST-004-ASM-004",
+    "name": "Differential pressure instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0084"
+   },
+   {
+    "code": "EH-AIR-DST-004-ASM-005",
+    "name": "Drain, vent and backwash valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0085"
+   },
+   {
+    "code": "EH-AIR-DST-004-ASM-006",
+    "name": "Seals and closure assemblies",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0086"
+   }
+  ]
+ },
+ {
+  "code": "EH-AIR-GAS-001",
+  "groupCode": "EH",
+  "categoryCode": "EH-AIR",
+  "subcategoryCode": "EH-AIR-GAS",
+  "name": "Wet Scrubber",
+  "description": "Scrubber washing gases or dust out of an air stream with liquid.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-EMISSION",
+   "PRF-T-EMISSION-CONTROL"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-012",
+   "ATT-ENV-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 12,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 55,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704210",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004210"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804210"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-005",
+    "ATT-FLD-041",
+    "ATT-ENV-006",
+    "ATT-ENV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "EMISSION_CONTROL",
+   "label": "Air emission control",
+   "guidance": "Airflow and efficiency from the design data; the emission licence sets limits that are tested annually.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Emission control type",
+    "Air / gas flow",
+    "Removal efficiency",
+    "Discharge / emission permit",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-AIR-GAS-001-ASM-001",
+    "EH-AIR-GAS-001-ASM-002",
+    "EH-AIR-GAS-001-ASM-003",
+    "EH-AIR-GAS-001-ASM-004",
+    "EH-AIR-GAS-001-ASM-005",
+    "EH-AIR-GAS-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "filter"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-AIR-GAS-001-ASM-001",
+    "name": "Filter housing and cover",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0081"
+   },
+   {
+    "code": "EH-AIR-GAS-001-ASM-002",
+    "name": "Filter elements and support plate",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0082"
+   },
+   {
+    "code": "EH-AIR-GAS-001-ASM-003",
+    "name": "Inlet and outlet manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0083"
+   },
+   {
+    "code": "EH-AIR-GAS-001-ASM-004",
+    "name": "Differential pressure instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0084"
+   },
+   {
+    "code": "EH-AIR-GAS-001-ASM-005",
+    "name": "Drain, vent and backwash valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0085"
+   },
+   {
+    "code": "EH-AIR-GAS-001-ASM-006",
+    "name": "Seals and closure assemblies",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0086"
+   }
+  ]
+ },
+ {
+  "code": "EH-AIR-GAS-002",
+  "groupCode": "EH",
+  "categoryCode": "EH-AIR",
+  "subcategoryCode": "EH-AIR-GAS",
+  "name": "Odour Control Unit",
+  "description": "Biofilter or carbon unit treating odours.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-EMISSION",
+   "PRF-T-EMISSION-CONTROL"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-012",
+   "ATT-ENV-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 12,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 55,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704210",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004210"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804210"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-005",
+    "ATT-FLD-041",
+    "ATT-ENV-006",
+    "ATT-ENV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "EMISSION_CONTROL",
+   "label": "Air emission control",
+   "guidance": "Airflow and efficiency from the design data; the emission licence sets limits that are tested annually.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Emission control type",
+    "Air / gas flow",
+    "Removal efficiency",
+    "Discharge / emission permit",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-AIR-GAS-002-ASM-001",
+    "EH-AIR-GAS-002-ASM-002",
+    "EH-AIR-GAS-002-ASM-003",
+    "EH-AIR-GAS-002-ASM-004",
+    "EH-AIR-GAS-002-ASM-005",
+    "EH-AIR-GAS-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "filter"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-AIR-GAS-002-ASM-001",
+    "name": "Filter housing and cover",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0081"
+   },
+   {
+    "code": "EH-AIR-GAS-002-ASM-002",
+    "name": "Filter elements and support plate",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0082"
+   },
+   {
+    "code": "EH-AIR-GAS-002-ASM-003",
+    "name": "Inlet and outlet manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0083"
+   },
+   {
+    "code": "EH-AIR-GAS-002-ASM-004",
+    "name": "Differential pressure instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0084"
+   },
+   {
+    "code": "EH-AIR-GAS-002-ASM-005",
+    "name": "Drain, vent and backwash valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0085"
+   },
+   {
+    "code": "EH-AIR-GAS-002-ASM-006",
+    "name": "Seals and closure assemblies",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0086"
+   }
+  ]
+ },
+ {
+  "code": "EH-AIR-GAS-003",
+  "groupCode": "EH",
+  "categoryCode": "EH-AIR",
+  "subcategoryCode": "EH-AIR-GAS",
+  "name": "Thermal Oxidiser",
+  "description": "Unit destroying volatile organic compounds by high-temperature oxidation.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-EMISSION",
+   "PRF-T-EMISSION-CONTROL"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-012",
+   "ATT-ENV-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 12,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 55,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704210",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004210"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804210"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-005",
+    "ATT-FLD-041",
+    "ATT-ENV-006",
+    "ATT-ENV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "EMISSION_CONTROL",
+   "label": "Air emission control",
+   "guidance": "Airflow and efficiency from the design data; the emission licence sets limits that are tested annually.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Emission control type",
+    "Air / gas flow",
+    "Removal efficiency",
+    "Discharge / emission permit",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-AIR-GAS-003-ASM-001",
+    "EH-AIR-GAS-003-ASM-002",
+    "EH-AIR-GAS-003-ASM-003",
+    "EH-AIR-GAS-003-ASM-004",
+    "EH-AIR-GAS-003-ASM-005",
+    "EH-AIR-GAS-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "filter"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-AIR-GAS-003-ASM-001",
+    "name": "Filter housing and cover",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0081"
+   },
+   {
+    "code": "EH-AIR-GAS-003-ASM-002",
+    "name": "Filter elements and support plate",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0082"
+   },
+   {
+    "code": "EH-AIR-GAS-003-ASM-003",
+    "name": "Inlet and outlet manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0083"
+   },
+   {
+    "code": "EH-AIR-GAS-003-ASM-004",
+    "name": "Differential pressure instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0084"
+   },
+   {
+    "code": "EH-AIR-GAS-003-ASM-005",
+    "name": "Drain, vent and backwash valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0085"
+   },
+   {
+    "code": "EH-AIR-GAS-003-ASM-006",
+    "name": "Seals and closure assemblies",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0086"
+   }
+  ]
+ },
+ {
+  "code": "EH-AIR-GAS-004",
+  "groupCode": "EH",
+  "categoryCode": "EH-AIR",
+  "subcategoryCode": "EH-AIR-GAS",
+  "name": "Continuous Emission Monitoring System",
+  "description": "Analysers measuring stack emissions.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-EMISSION",
+   "PRF-CALIBRATION",
+   "PRF-T-EMISSION-CONTROL"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-012",
+   "ATT-ENV-013",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 12,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 59,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704210",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004210"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804210"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-005",
+    "ATT-FLD-041",
+    "ATT-ENV-006",
+    "ATT-ENV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "EMISSION_CONTROL",
+   "label": "Air emission control",
+   "guidance": "Airflow and efficiency from the design data; the emission licence sets limits that are tested annually.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Emission control type",
+    "Air / gas flow",
+    "Removal efficiency",
+    "Discharge / emission permit",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-AIR-GAS-004-ASM-001",
+    "EH-AIR-GAS-004-ASM-002",
+    "EH-AIR-GAS-004-ASM-003",
+    "EH-AIR-GAS-004-ASM-004",
+    "EH-AIR-GAS-004-ASM-005",
+    "EH-AIR-GAS-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "filter"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-AIR-GAS-004-ASM-001",
+    "name": "Filter housing and cover",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0081"
+   },
+   {
+    "code": "EH-AIR-GAS-004-ASM-002",
+    "name": "Filter elements and support plate",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0082"
+   },
+   {
+    "code": "EH-AIR-GAS-004-ASM-003",
+    "name": "Inlet and outlet manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0083"
+   },
+   {
+    "code": "EH-AIR-GAS-004-ASM-004",
+    "name": "Differential pressure instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0084"
+   },
+   {
+    "code": "EH-AIR-GAS-004-ASM-005",
+    "name": "Drain, vent and backwash valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0085"
+   },
+   {
+    "code": "EH-AIR-GAS-004-ASM-006",
+    "name": "Seals and closure assemblies",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0086"
+   }
+  ]
+ },
+ {
+  "code": "EH-AIR-GAS-005",
+  "groupCode": "EH",
+  "categoryCode": "EH-AIR",
+  "subcategoryCode": "EH-AIR-GAS",
+  "name": "Stack / Chimney (Emission)",
+  "description": "Stack discharging treated gases at a height that disperses them safely.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-EMISSION",
+   "PRF-T-EMISSION-CONTROL"
+  ],
+  "specificAttributes": [
+   "ATT-ENV-012",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-ENV-012",
+   "ATT-ENV-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENV-005",
+   "ATT-FLD-041",
+   "ATT-ENV-006",
+   "ATT-ENV-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 12,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 55,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704210",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004210"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804210"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENV-005",
+    "ATT-FLD-041",
+    "ATT-ENV-006",
+    "ATT-ENV-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "EMISSION_CONTROL",
+   "label": "Air emission control",
+   "guidance": "Airflow and efficiency from the design data; the emission licence sets limits that are tested annually.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Emission control type",
+    "Air / gas flow",
+    "Removal efficiency",
+    "Discharge / emission permit",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-AIR-GAS-005-ASM-001",
+    "EH-AIR-GAS-005-ASM-002",
+    "EH-AIR-GAS-005-ASM-003",
+    "EH-AIR-GAS-005-ASM-004",
+    "EH-AIR-GAS-005-ASM-005",
+    "EH-AIR-GAS-005-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "filter"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "EH-AIR-GAS-005-ASM-001",
+    "name": "Filter housing and cover",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0081"
+   },
+   {
+    "code": "EH-AIR-GAS-005-ASM-002",
+    "name": "Filter elements and support plate",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0082"
+   },
+   {
+    "code": "EH-AIR-GAS-005-ASM-003",
+    "name": "Inlet and outlet manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0083"
+   },
+   {
+    "code": "EH-AIR-GAS-005-ASM-004",
+    "name": "Differential pressure instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0084"
+   },
+   {
+    "code": "EH-AIR-GAS-005-ASM-005",
+    "name": "Drain, vent and backwash valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0085"
+   },
+   {
+    "code": "EH-AIR-GAS-005-ASM-006",
+    "name": "Seals and closure assemblies",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0086"
+   }
+  ]
+ }
+]

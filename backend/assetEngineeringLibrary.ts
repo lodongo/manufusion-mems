@@ -16,7 +16,7 @@
 // When an administrator release is active, a newer GitHub release does not replace it silently: it waits for review.
 // Every write is audited. Nothing in the library authorizes maintenance execution.
 
-import {readFileSync,readdirSync} from 'node:fs';
+import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {createHash,randomUUID} from 'node:crypto';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {getDoc as rawGet,listDocs as rawList,writeDoc,commitChecked,deleteDoc,nowIso,HttpError} from './core';
@@ -24,6 +24,7 @@ import {staff} from './guards';
 import {audit} from './audit';
 import {loadMasters,normalizeAssembly,normalizeIndex,assemblySummary,AEL_SCHEMA_VERSION,AEL_METADATA_KEY,ACTIVITY_TYPES,MACHINE_STATES,MACHINE_STATE_LABELS,STEP_PHASES,MEASUREMENT_TYPES,FOLLOW_UP_TRIGGERS,FOLLOW_UP_ACTIONS,type Obj,type Masters} from './assetEngineeringModel';
 import {ENGINEERING_LIBRARY_SCHEMA} from './assetEngineeringSchema';
+import {readExtensionSource,normalizeExtension,PART,CANDIDATE_CODE} from './assetEngineeringExtension';
 
 const ROOT='module_workspaces/AST/engineering_library/pointer';
 const RELEASES='module_workspaces/AST/engineering_library/pointer/releases';
@@ -55,10 +56,12 @@ function masters(){
 // ---------------------------------------------------------------------------------------------------------------
 // Source (GitHub bundle) and release projection
 // ---------------------------------------------------------------------------------------------------------------
-type Part={code:string;json:string;sha256:string;summary:Obj};
-type Projection={index:Obj;indexJson:string;indexSha:string;parts:Part[];checksum:string;statistics:Obj};
+// A part carries its JSON, or (from the pre-built release) only its compressed form.
+type Part={code:string;json:string;sha256:string;summary:Obj;gz?:string};
+type Ext={parts:Part[];candidates:Obj[];classCategories:string[];statistics:Obj};
+type Projection={index:Obj;indexJson:string;indexSha:string;parts:Part[];checksum:string;statistics:Obj;candidates:Obj[];classCategories:string[]};
 
-function project(rawIndex:Obj,rawAssemblies:Obj[]):Projection&{errors:string[];warnings:string[]}{
+function project(rawIndex:Obj,rawAssemblies:Obj[],extension:Ext|((authored:Set<string>,assets:Set<string>)=>Ext&{errors:string[];warnings:string[]})|null=null):Projection&{errors:string[];warnings:string[]}{
  const m=masters(),errors:string[]=[],warnings:string[]=[];
  const parts:Part[]=[];const codes=new Set<string>();
  for(const raw of rawAssemblies){
@@ -74,13 +77,18 @@ function project(rawIndex:Obj,rawAssemblies:Obj[]):Projection&{errors:string[];w
  parts.sort((a,b)=>a.code.localeCompare(b.code));
  const idx=normalizeIndex(rawIndex,codes);
  errors.push(...idx.errors);warnings.push(...idx.warnings);
- const indexJson=canon(idx.index),indexSha=sha(indexJson);
- const checksum=sha(indexSha+'|'+parts.map(p=>p.code+':'+p.sha256).join('|'));
+ // The merged dictionary and candidate content (2.0) are validated against the authored codes and asset types.
+ const ext=typeof extension==='function'?extension(codes,new Set(idx.index.assets.map((a:Obj)=>String(a.code)))):extension;
+ if(ext&&'errors' in ext){const e=ext as unknown as {errors:string[];warnings:string[]};errors.push(...e.errors);warnings.push(...e.warnings);}
  const statistics={assemblies:parts.length,authored:parts.filter(p=>p.summary.status==='AUTHORED').length,
   ...['failureModes','activities','tasks','steps','risks','mitigations','intolerableResidual'].reduce((o:Obj,k)=>{o[k]=parts.reduce((n,p)=>n+(Number(p.summary.statistics?.[k])||0),0);return o;},{}),
-  sectors:idx.index.sectors.length,assets:idx.index.assets.length};
- return {index:idx.index,indexJson,indexSha,parts,checksum,statistics,errors,warnings};
+  sectors:idx.index.sectors.length,assets:idx.index.assets.length,...(ext?ext.statistics:{})};
+ const all=[...parts,...(ext?ext.parts:[])].sort((a,b)=>a.code.localeCompare(b.code));
+ const indexJson=canon(idx.index),indexSha=sha(indexJson);
+ const checksum=sha(indexSha+'|'+all.map(p=>p.code+':'+p.sha256).join('|'));
+ return {index:idx.index,indexJson,indexSha,parts:all,checksum,statistics,candidates:ext?ext.candidates:[],classCategories:ext?ext.classCategories:[],errors,warnings};
 }
+const assemblyParts=(p:{parts:Part[]})=>p.parts.filter(x=>x.summary&&x.summary.code);
 
 /**
  * Reads the GitHub source layout: assemblies/<CODE>/assembly.json (header, components, FMEA) and
@@ -105,7 +113,27 @@ export function readEngineeringAssemblies(dir:URL){
 export function engineeringSource(){
  const dir=new URL('./assetEngineeringData/',import.meta.url);
  const index=JSON.parse(readFileSync(new URL('library.json',dir),'utf8'));
- return project(index,readEngineeringAssemblies(dir));
+ const raw=readExtensionSource(dir);
+ return project(index,readEngineeringAssemblies(dir),raw?(authored,assets)=>normalizeExtension(raw,authored,assets):null);
+}
+// Built during the container build (tools/asset-engineering/release.ts) so start-up publishes without re-projecting
+// the whole library in memory. The checksums are still verified on every part written and read back.
+const PREBUILT=new URL('./assetEngineeringData/release.json',import.meta.url);
+export function prebuiltProjection():Projection|null{
+ if(!existsSync(PREBUILT))return null;
+ const b=JSON.parse(readFileSync(PREBUILT,'utf8'));
+ if(b.format!=='AEL_PREBUILT_1')throw Error('Unknown pre-built engineering library format');
+ const parts:Part[]=b.parts.map((x:Obj)=>({code:x.code,sha256:x.sha256,json:'',gz:x.gz,summary:x.summary||{}}));
+ const indexJson=unpack(b.indexGz);if(sha(indexJson)!==b.indexSha)throw Error('Pre-built engineering library index checksum mismatch');
+ const checksum=sha(b.indexSha+'|'+parts.map(p=>p.code+':'+p.sha256).join('|'));
+ if(checksum!==b.checksum)throw Error('Pre-built engineering library checksum mismatch');
+ return {index:JSON.parse(indexJson),indexJson,indexSha:b.indexSha,parts,checksum,statistics:b.statistics,candidates:b.candidates,classCategories:b.classCategories};
+}
+export function prebuildRelease(){
+ const p=engineeringSource();
+ if(p.errors.length)throw Error('Engineering library source invalid ('+p.errors.length+'): '+p.errors.slice(0,10).join(' | '));
+ return {format:'AEL_PREBUILT_1',indexGz:pack(p.indexJson),indexSha:p.indexSha,checksum:p.checksum,statistics:p.statistics,candidates:p.candidates,classCategories:p.classCategories,
+  parts:p.parts.map(x=>({code:x.code,sha256:x.sha256,gz:pack(x.json),...(x.summary&&x.summary.code?{summary:x.summary}:{})}))};
 }
 
 const releaseIdFor=(source:'github'|'admin',p:Projection)=>(source==='github'?'gh-':'adm-')+String(p.index.libraryVersion).toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40)+'-'+p.checksum.slice(0,16);
@@ -116,7 +144,7 @@ async function writeParts(base:string,parts:Part[]){
  const missing=parts.filter(p=>!have.has(p.code));
  for(let i=0;i<missing.length;i+=12){
   const batch=missing.slice(i,i+12);
-  if(!await commitChecked(batch.map(p=>({path:base+'/parts/'+p.code,data:{gz:pack(p.json),sha256:p.sha256,bytes:Buffer.byteLength(p.json)},precondition:{exists:false}})))){
+  if(!await commitChecked(batch.map(p=>({path:base+'/parts/'+p.code,data:{gz:p.gz||pack(p.json),sha256:p.sha256},precondition:{exists:false}})))){
    const cur=await Promise.all(batch.map(p=>getDoc(base+'/parts/'+p.code)));
    if(cur.some((d,j)=>d?.data.sha256!==batch[j].sha256))throw Error('Concurrent engineering library publication conflict');
   }
@@ -133,7 +161,7 @@ async function publishRelease(source:'github'|'admin',p:Projection,meta:Obj){
  await writeParts(base,p.parts);
  await verifyParts(base,p.parts);
  const data={id,source,checksum:p.checksum,indexGz:pack(p.indexJson),indexSha:p.indexSha,libraryVersion:p.index.libraryVersion,schemaVersion:AEL_SCHEMA_VERSION,
-  assemblies:p.parts.map(x=>({...x.summary,sha256:x.sha256})),statistics:p.statistics,partCount:p.parts.length,verified:true,executionAuthorized:false,createdAt:nowIso(),...meta};
+  assemblies:assemblyParts(p).map(x=>({...x.summary,sha256:x.sha256})),candidates:p.candidates,classCategories:p.classCategories,statistics:p.statistics,partCount:p.parts.length,verified:true,executionAuthorized:false,createdAt:nowIso(),...meta};
  if(Buffer.byteLength(JSON.stringify(data))>950000)throw Error('Engineering library release header too large');
  const ok=existing?await writeDoc(base,data,{updateTime:existing.updateTime}):await writeDoc(base,data,{exists:false});
  if(!ok)throw Error('Engineering library release changed concurrently; retry');
@@ -145,8 +173,10 @@ let publishing:Promise<Obj>|null=null;
 export function ensureEngineeringLibrary(){
  if(publishing)return publishing;
  publishing=(async()=>{
-  const p=engineeringSource();
-  if(p.errors.length)throw Error('Engineering library source invalid: '+p.errors.slice(0,5).join(' | '));
+  const pre=prebuiltProjection();
+  const p=pre??engineeringSource();
+  const errs=pre?[]:(p as unknown as {errors:string[]}).errors;
+  if(errs.length)throw Error('Engineering library source invalid: '+errs.slice(0,5).join(' | '));
   if(!await getDoc('modules/AST'))throw Error('Asset Management module unavailable');
   const revision=process.env.MEMS_DEPLOY_SHA||'local';
   const id=await publishRelease('github',p,{createdBy:'GITHUB',githubRevision:revision});
@@ -194,7 +224,7 @@ const headerCache=new Map<string,Obj>();
 export async function readReleaseHeader(releaseId:string):Promise<Obj>{
  if(headerCache.has(releaseId))return headerCache.get(releaseId)!;
  const d=await releaseDoc(releaseId);
- const v={id:releaseId,libraryVersion:d.data.libraryVersion,index:readIndex(d),assemblies:Array.isArray(d.data.assemblies)?d.data.assemblies:[],statistics:d.data.statistics};
+ const v={id:releaseId,libraryVersion:d.data.libraryVersion,index:readIndex(d),assemblies:Array.isArray(d.data.assemblies)?d.data.assemblies:[],candidates:Array.isArray(d.data.candidates)?d.data.candidates:[],classCategories:Array.isArray(d.data.classCategories)?d.data.classCategories:[],statistics:d.data.statistics};
  if(headerCache.size>20)headerCache.clear();headerCache.set(releaseId,v);return v;
 }
 export async function readReleaseAssembly(releaseId:string,code:string):Promise<Obj>{
@@ -207,6 +237,22 @@ export async function readReleaseAssembly(releaseId:string,code:string):Promise<
  if(sha(json)!==d.data.sha256)throw new HttpError(503,'Engineering library part integrity error.');
  const v=JSON.parse(json);if(cache.size>400)cache.clear();cache.set(key,v);return v;
 }
+
+const extCache=new Map<string,Obj>();
+/** A merged dictionary or candidate part of a verified release (taxonomy, class category, candidate assembly). */
+export async function readReleasePart(releaseId:string,code:string):Promise<Obj>{
+ if(!/^[A-Z0-9][A-Z0-9._-]{1,80}$/.test(code))throw new HttpError(400,'Invalid library part.');
+ const key=releaseId+'/'+code;if(extCache.has(key))return extCache.get(key)!;
+ await releaseDoc(releaseId);
+ const d=await getDoc(relPath(releaseId)+'/parts/'+code);
+ if(!d)throw new HttpError(404,'Library part '+code+' not found in this release.');
+ const json=unpack(String(d.data.gz));
+ if(sha(json)!==d.data.sha256)throw new HttpError(503,'Engineering library part integrity error.');
+ const v=JSON.parse(json);
+ // Class categories and candidates are re-read often; keep a bounded set (the largest part is about 1.6 MB).
+ if(extCache.size>300)extCache.clear();extCache.set(key,v);return v;
+}
+export const readReleaseCandidate=(releaseId:string,code:string)=>{if(!CANDIDATE_CODE.test(code))throw new HttpError(400,'Invalid candidate assembly code.');return readReleasePart(releaseId,PART.candidate(code));};
 
 // ---------------------------------------------------------------------------------------------------------------
 // Drafts
@@ -250,7 +296,25 @@ async function buildDraftProjection(d:{data:Obj}){
  const codes=await draftCodes(d);
  const assemblies:Obj[]=[];
  for(const c of codes)assemblies.push(await readDraftAssembly(d,c));
- return project(readIndex(d as {data:Obj}),assemblies);
+ // Drafts edit authored assemblies and the header; the merged dictionary and candidate content are carried over
+ // unchanged from the base release (or the active release for an uploaded file). They are edited in GitHub.
+ const ext=await releaseExtension(String(d.data.baseReleaseId||'')||await activeEngineeringRelease());
+ return project(readIndex(d as {data:Obj}),assemblies,ext);
+}
+async function releaseExtension(releaseId:string):Promise<Ext|null>{
+ const rel=await releaseDoc(releaseId);
+ const cands:Obj[]=Array.isArray(rel.data.candidates)?rel.data.candidates:[],cats:string[]=Array.isArray(rel.data.classCategories)?rel.data.classCategories:[];
+ if(!cands.length&&!cats.length)return null;
+ const codes=[PART.taxonomy,PART.catalogue,...cats.map(PART.classes),...cands.map(c=>PART.candidate(String(c.code)))];
+ const pv=await getDoc(relPath(releaseId)+'/parts/'+PART.preview);if(pv)codes.push(PART.preview);
+ const parts:Part[]=[];
+ for(let i=0;i<codes.length;i+=20)parts.push(...await Promise.all(codes.slice(i,i+20).map(async code=>{
+  const x=await getDoc(relPath(releaseId)+'/parts/'+code);
+  if(!x||sha(unpack(String(x.data.gz)))!==x.data.sha256)throw new HttpError(503,'Engineering library part integrity error: '+code);
+  return {code,json:'',gz:String(x.data.gz),sha256:String(x.data.sha256),summary:{}};
+ })));
+ const statistics=Object.fromEntries(Object.entries(rel.data.statistics||{}).filter(([k])=>['groups','categories','subcategories','attributeDomains','attributes','profiles','classes','classAssemblyMappings','classesLinkedToEngineeringAssets','candidates','candidateActivities','candidateTasks','candidateNotApplicable','riskProfiles','hazardProfiles','technicalFamilies','previewActivities'].includes(k)));
+ return {parts,candidates:cands,classCategories:cats,statistics};
 }
 
 // ---------------------------------------------------------------------------------------------------------------

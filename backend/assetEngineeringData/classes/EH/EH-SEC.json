@@ -1,0 +1,4450 @@
+[
+ {
+  "code": "EH-SEC-VID-001",
+  "groupCode": "EH",
+  "categoryCode": "EH-SEC",
+  "subcategoryCode": "EH-SEC-VID",
+  "name": "CCTV System",
+  "description": "Cameras, recorders, monitors and cabling providing video surveillance of a site.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-T-VIDEO-SURVEILLANCE"
+  ],
+  "specificAttributes": [
+   "ATT-SAF-004",
+   "ATT-SAF-012",
+   "ATT-SAF-013"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-004",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-001",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009",
+   "ATT-CTL-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-004",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-SAF-001"
+  ],
+  "usefulLifeYears": {
+   "min": 7,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 59,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707060",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-SAF-004",
+    "ATT-SAF-012",
+    "ATT-SAF-013",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-SAF-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "VIDEO_SURVEILLANCE",
+   "label": "Video surveillance",
+   "guidance": "Retention must meet your policy and the Data Protection Act; record firmware so security patches are tracked.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Connected devices",
+    "Camera resolution",
+    "Recording retention",
+    "Asset name",
+    "Lifecycle status",
+    "Protection / detection type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-SEC-VID-001-ASM-001",
+    "EH-SEC-VID-001-ASM-002",
+    "EH-SEC-VID-001-ASM-003",
+    "EH-SEC-VID-001-ASM-004",
+    "EH-SEC-VID-001-ASM-005"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "security"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "EH-SEC-VID-001-ASM-001",
+    "name": "Detection or imaging devices",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0793"
+   },
+   {
+    "code": "EH-SEC-VID-001-ASM-002",
+    "name": "Access mechanism and locks",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0794"
+   },
+   {
+    "code": "EH-SEC-VID-001-ASM-003",
+    "name": "Controller and alarm interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0795"
+   },
+   {
+    "code": "EH-SEC-VID-001-ASM-004",
+    "name": "Power supply and cabling",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0796"
+   },
+   {
+    "code": "EH-SEC-VID-001-ASM-005",
+    "name": "Recording and communications",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0797"
+   }
+  ]
+ },
+ {
+  "code": "EH-SEC-VID-002",
+  "groupCode": "EH",
+  "categoryCode": "EH-SEC",
+  "subcategoryCode": "EH-SEC-VID",
+  "name": "IP Camera",
+  "description": "Individual camera recorded separately.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-T-VIDEO-SURVEILLANCE"
+  ],
+  "specificAttributes": [
+   "ATT-SAF-004",
+   "ATT-SAF-012",
+   "ATT-SAF-013"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-004",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-001",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009",
+   "ATT-CTL-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-004",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-SAF-001"
+  ],
+  "usefulLifeYears": {
+   "min": 7,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 59,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707060",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-SAF-004",
+    "ATT-SAF-012",
+    "ATT-SAF-013",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-SAF-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "VIDEO_SURVEILLANCE",
+   "label": "Video surveillance",
+   "guidance": "Retention must meet your policy and the Data Protection Act; record firmware so security patches are tracked.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Connected devices",
+    "Camera resolution",
+    "Recording retention",
+    "Asset name",
+    "Lifecycle status",
+    "Protection / detection type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-SEC-VID-002-ASM-001",
+    "EH-SEC-VID-002-ASM-002",
+    "EH-SEC-VID-002-ASM-003",
+    "EH-SEC-VID-002-ASM-004",
+    "EH-SEC-VID-002-ASM-005"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "security"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "EH-SEC-VID-002-ASM-001",
+    "name": "Detection or imaging devices",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0793"
+   },
+   {
+    "code": "EH-SEC-VID-002-ASM-002",
+    "name": "Access mechanism and locks",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0794"
+   },
+   {
+    "code": "EH-SEC-VID-002-ASM-003",
+    "name": "Controller and alarm interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0795"
+   },
+   {
+    "code": "EH-SEC-VID-002-ASM-004",
+    "name": "Power supply and cabling",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0796"
+   },
+   {
+    "code": "EH-SEC-VID-002-ASM-005",
+    "name": "Recording and communications",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0797"
+   }
+  ]
+ },
+ {
+  "code": "EH-SEC-VID-003",
+  "groupCode": "EH",
+  "categoryCode": "EH-SEC",
+  "subcategoryCode": "EH-SEC-VID",
+  "name": "Network Video Recorder / VMS Server",
+  "description": "Recorder or server storing and managing CCTV footage.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-IT-DEVICE",
+   "PRF-T-VIDEO-SURVEILLANCE"
+  ],
+  "specificAttributes": [
+   "ATT-SAF-004",
+   "ATT-SAF-012",
+   "ATT-SAF-013"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-004",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-001",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-023",
+   "ATT-ICT-024",
+   "ATT-CTL-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-004",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-SAF-001"
+  ],
+  "usefulLifeYears": {
+   "min": 7,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 74,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707060",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-SAF-004",
+    "ATT-SAF-012",
+    "ATT-SAF-013",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-SAF-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "VIDEO_SURVEILLANCE",
+   "label": "Video surveillance",
+   "guidance": "Retention must meet your policy and the Data Protection Act; record firmware so security patches are tracked.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Connected devices",
+    "Camera resolution",
+    "Recording retention",
+    "Asset name",
+    "Lifecycle status",
+    "Protection / detection type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-SEC-VID-003-ASM-001",
+    "EH-SEC-VID-003-ASM-002",
+    "EH-SEC-VID-003-ASM-003",
+    "EH-SEC-VID-003-ASM-004",
+    "EH-SEC-VID-003-ASM-005"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "security"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "EH-SEC-VID-003-ASM-001",
+    "name": "Detection or imaging devices",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0793"
+   },
+   {
+    "code": "EH-SEC-VID-003-ASM-002",
+    "name": "Access mechanism and locks",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0794"
+   },
+   {
+    "code": "EH-SEC-VID-003-ASM-003",
+    "name": "Controller and alarm interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0795"
+   },
+   {
+    "code": "EH-SEC-VID-003-ASM-004",
+    "name": "Power supply and cabling",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0796"
+   },
+   {
+    "code": "EH-SEC-VID-003-ASM-005",
+    "name": "Recording and communications",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0797"
+   }
+  ]
+ },
+ {
+  "code": "EH-SEC-VID-004",
+  "groupCode": "EH",
+  "categoryCode": "EH-SEC",
+  "subcategoryCode": "EH-SEC-VID",
+  "name": "ANPR Camera System",
+  "description": "Cameras reading vehicle number plates at gates and weighbridges.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-T-VIDEO-SURVEILLANCE"
+  ],
+  "specificAttributes": [
+   "ATT-SAF-004",
+   "ATT-SAF-012",
+   "ATT-SAF-013"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-004",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-001",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009",
+   "ATT-CTL-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-004",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-SAF-001"
+  ],
+  "usefulLifeYears": {
+   "min": 7,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 59,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707060",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-SAF-004",
+    "ATT-SAF-012",
+    "ATT-SAF-013",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-SAF-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "VIDEO_SURVEILLANCE",
+   "label": "Video surveillance",
+   "guidance": "Retention must meet your policy and the Data Protection Act; record firmware so security patches are tracked.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Connected devices",
+    "Camera resolution",
+    "Recording retention",
+    "Asset name",
+    "Lifecycle status",
+    "Protection / detection type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-SEC-VID-004-ASM-001",
+    "EH-SEC-VID-004-ASM-002",
+    "EH-SEC-VID-004-ASM-003",
+    "EH-SEC-VID-004-ASM-004",
+    "EH-SEC-VID-004-ASM-005"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "security"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "EH-SEC-VID-004-ASM-001",
+    "name": "Detection or imaging devices",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0793"
+   },
+   {
+    "code": "EH-SEC-VID-004-ASM-002",
+    "name": "Access mechanism and locks",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0794"
+   },
+   {
+    "code": "EH-SEC-VID-004-ASM-003",
+    "name": "Controller and alarm interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0795"
+   },
+   {
+    "code": "EH-SEC-VID-004-ASM-004",
+    "name": "Power supply and cabling",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0796"
+   },
+   {
+    "code": "EH-SEC-VID-004-ASM-005",
+    "name": "Recording and communications",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0797"
+   }
+  ]
+ },
+ {
+  "code": "EH-SEC-ACC-001",
+  "groupCode": "EH",
+  "categoryCode": "EH-SEC",
+  "subcategoryCode": "EH-SEC-ACC",
+  "name": "Access Control System",
+  "description": "Controllers, card or biometric readers, locks and software controlling who enters each area.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-T-SECURITY-SYSTEM"
+  ],
+  "specificAttributes": [
+   "ATT-SAF-001",
+   "ATT-SAF-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 7,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707060",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-SAF-001",
+    "ATT-SAF-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SECURITY_SYSTEM",
+   "label": "Access control / intrusion",
+   "guidance": "Count readers, doors or zones from the as-built schedule.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Protection / detection type",
+    "Connected devices",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-SEC-ACC-001-ASM-001",
+    "EH-SEC-ACC-001-ASM-002",
+    "EH-SEC-ACC-001-ASM-003",
+    "EH-SEC-ACC-001-ASM-004",
+    "EH-SEC-ACC-001-ASM-005"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "security"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "EH-SEC-ACC-001-ASM-001",
+    "name": "Detection or imaging devices",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0793"
+   },
+   {
+    "code": "EH-SEC-ACC-001-ASM-002",
+    "name": "Access mechanism and locks",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0794"
+   },
+   {
+    "code": "EH-SEC-ACC-001-ASM-003",
+    "name": "Controller and alarm interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0795"
+   },
+   {
+    "code": "EH-SEC-ACC-001-ASM-004",
+    "name": "Power supply and cabling",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0796"
+   },
+   {
+    "code": "EH-SEC-ACC-001-ASM-005",
+    "name": "Recording and communications",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0797"
+   }
+  ]
+ },
+ {
+  "code": "EH-SEC-ACC-002",
+  "groupCode": "EH",
+  "categoryCode": "EH-SEC",
+  "subcategoryCode": "EH-SEC-ACC",
+  "name": "Turnstile / Speed Gate",
+  "description": "Turnstile or speed gate letting one authorised person through at a time.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-T-SECURITY-SYSTEM"
+  ],
+  "specificAttributes": [
+   "ATT-SAF-001",
+   "ATT-SAF-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 7,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707060",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-SAF-001",
+    "ATT-SAF-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SECURITY_SYSTEM",
+   "label": "Access control / intrusion",
+   "guidance": "Count readers, doors or zones from the as-built schedule.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Protection / detection type",
+    "Connected devices",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-SEC-ACC-002-ASM-001",
+    "EH-SEC-ACC-002-ASM-002",
+    "EH-SEC-ACC-002-ASM-003",
+    "EH-SEC-ACC-002-ASM-004",
+    "EH-SEC-ACC-002-ASM-005"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "security"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "EH-SEC-ACC-002-ASM-001",
+    "name": "Detection or imaging devices",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0793"
+   },
+   {
+    "code": "EH-SEC-ACC-002-ASM-002",
+    "name": "Access mechanism and locks",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0794"
+   },
+   {
+    "code": "EH-SEC-ACC-002-ASM-003",
+    "name": "Controller and alarm interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0795"
+   },
+   {
+    "code": "EH-SEC-ACC-002-ASM-004",
+    "name": "Power supply and cabling",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0796"
+   },
+   {
+    "code": "EH-SEC-ACC-002-ASM-005",
+    "name": "Recording and communications",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0797"
+   }
+  ]
+ },
+ {
+  "code": "EH-SEC-ACC-003",
+  "groupCode": "EH",
+  "categoryCode": "EH-SEC",
+  "subcategoryCode": "EH-SEC-ACC",
+  "name": "Boom Barrier",
+  "description": "Powered arm barrier controlling vehicle entry.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-T-SECURITY-SYSTEM"
+  ],
+  "specificAttributes": [
+   "ATT-SAF-001",
+   "ATT-SAF-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 7,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707060",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-SAF-001",
+    "ATT-SAF-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SECURITY_SYSTEM",
+   "label": "Access control / intrusion",
+   "guidance": "Count readers, doors or zones from the as-built schedule.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Protection / detection type",
+    "Connected devices",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-SEC-ACC-003-ASM-001",
+    "EH-SEC-ACC-003-ASM-002",
+    "EH-SEC-ACC-003-ASM-003",
+    "EH-SEC-ACC-003-ASM-004",
+    "EH-SEC-ACC-003-ASM-005"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "security"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "EH-SEC-ACC-003-ASM-001",
+    "name": "Detection or imaging devices",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0793"
+   },
+   {
+    "code": "EH-SEC-ACC-003-ASM-002",
+    "name": "Access mechanism and locks",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0794"
+   },
+   {
+    "code": "EH-SEC-ACC-003-ASM-003",
+    "name": "Controller and alarm interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0795"
+   },
+   {
+    "code": "EH-SEC-ACC-003-ASM-004",
+    "name": "Power supply and cabling",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0796"
+   },
+   {
+    "code": "EH-SEC-ACC-003-ASM-005",
+    "name": "Recording and communications",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0797"
+   }
+  ]
+ },
+ {
+  "code": "EH-SEC-ACC-004",
+  "groupCode": "EH",
+  "categoryCode": "EH-SEC",
+  "subcategoryCode": "EH-SEC-ACC",
+  "name": "Biometric Time & Attendance Terminal",
+  "description": "Fingerprint or face terminal recording staff attendance.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-T-SECURITY-SYSTEM"
+  ],
+  "specificAttributes": [
+   "ATT-SAF-001",
+   "ATT-SAF-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 7,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707060",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-SAF-001",
+    "ATT-SAF-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SECURITY_SYSTEM",
+   "label": "Access control / intrusion",
+   "guidance": "Count readers, doors or zones from the as-built schedule.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Protection / detection type",
+    "Connected devices",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-SEC-ACC-004-ASM-001",
+    "EH-SEC-ACC-004-ASM-002",
+    "EH-SEC-ACC-004-ASM-003",
+    "EH-SEC-ACC-004-ASM-004",
+    "EH-SEC-ACC-004-ASM-005"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "security"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "EH-SEC-ACC-004-ASM-001",
+    "name": "Detection or imaging devices",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0793"
+   },
+   {
+    "code": "EH-SEC-ACC-004-ASM-002",
+    "name": "Access mechanism and locks",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0794"
+   },
+   {
+    "code": "EH-SEC-ACC-004-ASM-003",
+    "name": "Controller and alarm interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0795"
+   },
+   {
+    "code": "EH-SEC-ACC-004-ASM-004",
+    "name": "Power supply and cabling",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0796"
+   },
+   {
+    "code": "EH-SEC-ACC-004-ASM-005",
+    "name": "Recording and communications",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0797"
+   }
+  ]
+ },
+ {
+  "code": "EH-SEC-ACC-005",
+  "groupCode": "EH",
+  "categoryCode": "EH-SEC",
+  "subcategoryCode": "EH-SEC-ACC",
+  "name": "Road Blocker / Tyre Killer",
+  "description": "Hydraulic road blocker or spike barrier stopping unauthorised vehicles.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-T-SECURITY-SYSTEM"
+  ],
+  "specificAttributes": [
+   "ATT-SAF-001",
+   "ATT-SAF-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 7,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707060",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-SAF-001",
+    "ATT-SAF-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SECURITY_SYSTEM",
+   "label": "Access control / intrusion",
+   "guidance": "Count readers, doors or zones from the as-built schedule.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Protection / detection type",
+    "Connected devices",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-SEC-ACC-005-ASM-001",
+    "EH-SEC-ACC-005-ASM-002",
+    "EH-SEC-ACC-005-ASM-003",
+    "EH-SEC-ACC-005-ASM-004",
+    "EH-SEC-ACC-005-ASM-005"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "security"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "EH-SEC-ACC-005-ASM-001",
+    "name": "Detection or imaging devices",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0793"
+   },
+   {
+    "code": "EH-SEC-ACC-005-ASM-002",
+    "name": "Access mechanism and locks",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0794"
+   },
+   {
+    "code": "EH-SEC-ACC-005-ASM-003",
+    "name": "Controller and alarm interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0795"
+   },
+   {
+    "code": "EH-SEC-ACC-005-ASM-004",
+    "name": "Power supply and cabling",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0796"
+   },
+   {
+    "code": "EH-SEC-ACC-005-ASM-005",
+    "name": "Recording and communications",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0797"
+   }
+  ]
+ },
+ {
+  "code": "EH-SEC-INT-001",
+  "groupCode": "EH",
+  "categoryCode": "EH-SEC",
+  "subcategoryCode": "EH-SEC-INT",
+  "name": "Intrusion Alarm System",
+  "description": "Panel, motion sensors, contacts and sirens detecting break-ins.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-T-SECURITY-SYSTEM"
+  ],
+  "specificAttributes": [
+   "ATT-SAF-001",
+   "ATT-SAF-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 7,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707060",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-SAF-001",
+    "ATT-SAF-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SECURITY_SYSTEM",
+   "label": "Access control / intrusion",
+   "guidance": "Count readers, doors or zones from the as-built schedule.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Protection / detection type",
+    "Connected devices",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-SEC-INT-001-ASM-001",
+    "EH-SEC-INT-001-ASM-002",
+    "EH-SEC-INT-001-ASM-003",
+    "EH-SEC-INT-001-ASM-004",
+    "EH-SEC-INT-001-ASM-005"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "security"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "EH-SEC-INT-001-ASM-001",
+    "name": "Detection or imaging devices",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0793"
+   },
+   {
+    "code": "EH-SEC-INT-001-ASM-002",
+    "name": "Access mechanism and locks",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0794"
+   },
+   {
+    "code": "EH-SEC-INT-001-ASM-003",
+    "name": "Controller and alarm interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0795"
+   },
+   {
+    "code": "EH-SEC-INT-001-ASM-004",
+    "name": "Power supply and cabling",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0796"
+   },
+   {
+    "code": "EH-SEC-INT-001-ASM-005",
+    "name": "Recording and communications",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0797"
+   }
+  ]
+ },
+ {
+  "code": "EH-SEC-INT-002",
+  "groupCode": "EH",
+  "categoryCode": "EH-SEC",
+  "subcategoryCode": "EH-SEC-INT",
+  "name": "Electric Fence Energiser & Monitor",
+  "description": "Energiser and alarm for an electric fence.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-T-SECURITY-SYSTEM"
+  ],
+  "specificAttributes": [
+   "ATT-SAF-001",
+   "ATT-SAF-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 7,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707060",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-SAF-001",
+    "ATT-SAF-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SECURITY_SYSTEM",
+   "label": "Access control / intrusion",
+   "guidance": "Count readers, doors or zones from the as-built schedule.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Protection / detection type",
+    "Connected devices",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-SEC-INT-002-ASM-001",
+    "EH-SEC-INT-002-ASM-002",
+    "EH-SEC-INT-002-ASM-003",
+    "EH-SEC-INT-002-ASM-004",
+    "EH-SEC-INT-002-ASM-005"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "security"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "EH-SEC-INT-002-ASM-001",
+    "name": "Detection or imaging devices",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0793"
+   },
+   {
+    "code": "EH-SEC-INT-002-ASM-002",
+    "name": "Access mechanism and locks",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0794"
+   },
+   {
+    "code": "EH-SEC-INT-002-ASM-003",
+    "name": "Controller and alarm interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0795"
+   },
+   {
+    "code": "EH-SEC-INT-002-ASM-004",
+    "name": "Power supply and cabling",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0796"
+   },
+   {
+    "code": "EH-SEC-INT-002-ASM-005",
+    "name": "Recording and communications",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0797"
+   }
+  ]
+ },
+ {
+  "code": "EH-SEC-INT-003",
+  "groupCode": "EH",
+  "categoryCode": "EH-SEC",
+  "subcategoryCode": "EH-SEC-INT",
+  "name": "Perimeter Intrusion Detection",
+  "description": "Fence sensors, beams or buried cables detecting intruders at the perimeter.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-T-SECURITY-SYSTEM"
+  ],
+  "specificAttributes": [
+   "ATT-SAF-001",
+   "ATT-SAF-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 7,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707060",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-SAF-001",
+    "ATT-SAF-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SECURITY_SYSTEM",
+   "label": "Access control / intrusion",
+   "guidance": "Count readers, doors or zones from the as-built schedule.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Protection / detection type",
+    "Connected devices",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-SEC-INT-003-ASM-001",
+    "EH-SEC-INT-003-ASM-002",
+    "EH-SEC-INT-003-ASM-003",
+    "EH-SEC-INT-003-ASM-004",
+    "EH-SEC-INT-003-ASM-005"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "security"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "EH-SEC-INT-003-ASM-001",
+    "name": "Detection or imaging devices",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0793"
+   },
+   {
+    "code": "EH-SEC-INT-003-ASM-002",
+    "name": "Access mechanism and locks",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0794"
+   },
+   {
+    "code": "EH-SEC-INT-003-ASM-003",
+    "name": "Controller and alarm interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0795"
+   },
+   {
+    "code": "EH-SEC-INT-003-ASM-004",
+    "name": "Power supply and cabling",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0796"
+   },
+   {
+    "code": "EH-SEC-INT-003-ASM-005",
+    "name": "Recording and communications",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0797"
+   }
+  ]
+ },
+ {
+  "code": "EH-SEC-INT-004",
+  "groupCode": "EH",
+  "categoryCode": "EH-SEC",
+  "subcategoryCode": "EH-SEC-INT",
+  "name": "Guard Tour System",
+  "description": "Checkpoints and reader proving guards completed their patrols.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-T-SECURITY-SYSTEM"
+  ],
+  "specificAttributes": [
+   "ATT-SAF-001",
+   "ATT-SAF-004"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 7,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707060",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-SAF-001",
+    "ATT-SAF-004",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SECURITY_SYSTEM",
+   "label": "Access control / intrusion",
+   "guidance": "Count readers, doors or zones from the as-built schedule.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Protection / detection type",
+    "Connected devices",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-SEC-INT-004-ASM-001",
+    "EH-SEC-INT-004-ASM-002",
+    "EH-SEC-INT-004-ASM-003",
+    "EH-SEC-INT-004-ASM-004",
+    "EH-SEC-INT-004-ASM-005"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "security"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "EH-SEC-INT-004-ASM-001",
+    "name": "Detection or imaging devices",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0793"
+   },
+   {
+    "code": "EH-SEC-INT-004-ASM-002",
+    "name": "Access mechanism and locks",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0794"
+   },
+   {
+    "code": "EH-SEC-INT-004-ASM-003",
+    "name": "Controller and alarm interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0795"
+   },
+   {
+    "code": "EH-SEC-INT-004-ASM-004",
+    "name": "Power supply and cabling",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0796"
+   },
+   {
+    "code": "EH-SEC-INT-004-ASM-005",
+    "name": "Recording and communications",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0797"
+   }
+  ]
+ },
+ {
+  "code": "EH-SEC-VLT-001",
+  "groupCode": "EH",
+  "categoryCode": "EH-SEC",
+  "subcategoryCode": "EH-SEC-VLT",
+  "name": "Safe / Strongroom",
+  "description": "Burglary-rated safe or strongroom door protecting cash and valuables.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-T-SAFE-VAULT"
+  ],
+  "specificAttributes": [
+   "ATT-SAF-017"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-SAF-017",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-SAF-017",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-SAF-001"
+  ],
+  "usefulLifeYears": {
+   "min": 7,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 59,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707060",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-SAF-017",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-SAF-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SAFE_VAULT",
+   "label": "Safe / screening equipment",
+   "guidance": "The certification plate inside the door shows the EN 1143-1 grade.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Security grade",
+    "Asset name",
+    "Lifecycle status",
+    "Protection / detection type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-SEC-VLT-001-ASM-001",
+    "EH-SEC-VLT-001-ASM-002",
+    "EH-SEC-VLT-001-ASM-003",
+    "EH-SEC-VLT-001-ASM-004",
+    "EH-SEC-VLT-001-ASM-005"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "security"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "EH-SEC-VLT-001-ASM-001",
+    "name": "Detection or imaging devices",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0793"
+   },
+   {
+    "code": "EH-SEC-VLT-001-ASM-002",
+    "name": "Access mechanism and locks",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0794"
+   },
+   {
+    "code": "EH-SEC-VLT-001-ASM-003",
+    "name": "Controller and alarm interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0795"
+   },
+   {
+    "code": "EH-SEC-VLT-001-ASM-004",
+    "name": "Power supply and cabling",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0796"
+   },
+   {
+    "code": "EH-SEC-VLT-001-ASM-005",
+    "name": "Recording and communications",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0797"
+   }
+  ]
+ },
+ {
+  "code": "EH-SEC-VLT-002",
+  "groupCode": "EH",
+  "categoryCode": "EH-SEC",
+  "subcategoryCode": "EH-SEC-VLT",
+  "name": "X-ray Baggage Scanner",
+  "description": "X-ray scanner screening bags and parcels at entrances.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-T-SAFE-VAULT"
+  ],
+  "specificAttributes": [
+   "ATT-MED-009",
+   "ATT-SAF-017"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-SAF-017",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009",
+   "ATT-MED-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-SAF-017",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-SAF-001"
+  ],
+  "usefulLifeYears": {
+   "min": 7,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707060",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-SAF-017",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-SAF-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SAFE_VAULT",
+   "label": "Safe / screening equipment",
+   "guidance": "The certification plate inside the door shows the EN 1143-1 grade.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Security grade",
+    "Asset name",
+    "Lifecycle status",
+    "Protection / detection type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-SEC-VLT-002-ASM-001",
+    "EH-SEC-VLT-002-ASM-002",
+    "EH-SEC-VLT-002-ASM-003",
+    "EH-SEC-VLT-002-ASM-004",
+    "EH-SEC-VLT-002-ASM-005"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "security"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "EH-SEC-VLT-002-ASM-001",
+    "name": "Detection or imaging devices",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0793"
+   },
+   {
+    "code": "EH-SEC-VLT-002-ASM-002",
+    "name": "Access mechanism and locks",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0794"
+   },
+   {
+    "code": "EH-SEC-VLT-002-ASM-003",
+    "name": "Controller and alarm interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0795"
+   },
+   {
+    "code": "EH-SEC-VLT-002-ASM-004",
+    "name": "Power supply and cabling",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0796"
+   },
+   {
+    "code": "EH-SEC-VLT-002-ASM-005",
+    "name": "Recording and communications",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0797"
+   }
+  ]
+ },
+ {
+  "code": "EH-SEC-VLT-003",
+  "groupCode": "EH",
+  "categoryCode": "EH-SEC",
+  "subcategoryCode": "EH-SEC-VLT",
+  "name": "Walk-through Metal Detector",
+  "description": "Walk-through detector screening people for metal objects.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-T-SAFE-VAULT"
+  ],
+  "specificAttributes": [
+   "ATT-SAF-017"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-SAF-017",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-SAF-017",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-SAF-001"
+  ],
+  "usefulLifeYears": {
+   "min": 7,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 59,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707060",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-SAF-017",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-SAF-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SAFE_VAULT",
+   "label": "Safe / screening equipment",
+   "guidance": "The certification plate inside the door shows the EN 1143-1 grade.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Security grade",
+    "Asset name",
+    "Lifecycle status",
+    "Protection / detection type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-SEC-VLT-003-ASM-001",
+    "EH-SEC-VLT-003-ASM-002",
+    "EH-SEC-VLT-003-ASM-003",
+    "EH-SEC-VLT-003-ASM-004",
+    "EH-SEC-VLT-003-ASM-005"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "security"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "EH-SEC-VLT-003-ASM-001",
+    "name": "Detection or imaging devices",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0793"
+   },
+   {
+    "code": "EH-SEC-VLT-003-ASM-002",
+    "name": "Access mechanism and locks",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0794"
+   },
+   {
+    "code": "EH-SEC-VLT-003-ASM-003",
+    "name": "Controller and alarm interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0795"
+   },
+   {
+    "code": "EH-SEC-VLT-003-ASM-004",
+    "name": "Power supply and cabling",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0796"
+   },
+   {
+    "code": "EH-SEC-VLT-003-ASM-005",
+    "name": "Recording and communications",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0797"
+   }
+  ]
+ },
+ {
+  "code": "EH-SEC-VLT-004",
+  "groupCode": "EH",
+  "categoryCode": "EH-SEC",
+  "subcategoryCode": "EH-SEC-VLT",
+  "name": "Cash Counting / Sorting Machine",
+  "description": "Machine counting and sorting banknotes and detecting counterfeits.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-SECURITY",
+   "PRF-T-SAFE-VAULT"
+  ],
+  "specificAttributes": [
+   "ATT-SAF-017"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-SAF-017",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-SAF-001",
+   "ATT-SAF-004",
+   "ATT-SAF-016",
+   "ATT-SAF-011",
+   "ATT-SAF-012",
+   "ATT-SAF-013",
+   "ATT-SAF-014",
+   "ATT-SAF-015",
+   "ATT-SAF-009"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-SAF-017",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-SAF-001"
+  ],
+  "usefulLifeYears": {
+   "min": 7,
+   "max": 12,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 59,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707060",
+    "10901040"
+   ],
+   "depreciationGLCandidates": [
+    "61007060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-SAF-017",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-SAF-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SAFE_VAULT",
+   "label": "Safe / screening equipment",
+   "guidance": "The certification plate inside the door shows the EN 1143-1 grade.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Security grade",
+    "Asset name",
+    "Lifecycle status",
+    "Protection / detection type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EH-SEC-VLT-004-ASM-001",
+    "EH-SEC-VLT-004-ASM-002",
+    "EH-SEC-VLT-004-ASM-003",
+    "EH-SEC-VLT-004-ASM-004",
+    "EH-SEC-VLT-004-ASM-005"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "security"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "EH-SEC-VLT-004-ASM-001",
+    "name": "Detection or imaging devices",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0793"
+   },
+   {
+    "code": "EH-SEC-VLT-004-ASM-002",
+    "name": "Access mechanism and locks",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0794"
+   },
+   {
+    "code": "EH-SEC-VLT-004-ASM-003",
+    "name": "Controller and alarm interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0795"
+   },
+   {
+    "code": "EH-SEC-VLT-004-ASM-004",
+    "name": "Power supply and cabling",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0796"
+   },
+   {
+    "code": "EH-SEC-VLT-004-ASM-005",
+    "name": "Recording and communications",
+    "technicalFamilyCode": "DATA",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "security",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0797"
+   }
+  ]
+ }
+]

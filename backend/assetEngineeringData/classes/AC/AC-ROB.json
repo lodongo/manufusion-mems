@@ -1,0 +1,3387 @@
+[
+ {
+  "code": "AC-ROB-ROB-001",
+  "groupCode": "AC",
+  "categoryCode": "AC-ROB",
+  "subcategoryCode": "AC-ROB-ROB",
+  "name": "Articulated Robot",
+  "description": "Six-axis robot for handling, welding or painting.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ROBOT",
+   "PRF-T-ROBOT"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046",
+   "ATT-CTL-001",
+   "ATT-CTL-011",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-MEC-048",
+   "ATT-MEC-031",
+   "ATT-CTL-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046",
+   "ATT-CTL-001",
+   "ATT-CTL-011",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-047",
+    "ATT-MEC-045",
+    "ATT-MEC-046",
+    "ATT-CTL-001",
+    "ATT-CTL-011",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "ROBOT",
+   "label": "Industrial robot",
+   "guidance": "Payload and reach are on the robot arm plate; the safety performance level comes from the cell risk assessment.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Robot type",
+    "Robot payload",
+    "Robot reach",
+    "Controller type",
+    "Performance level",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-ROB-ROB-001-ASM-001",
+    "AC-ROB-ROB-001-ASM-002",
+    "AC-ROB-ROB-001-ASM-003",
+    "AC-ROB-ROB-001-ASM-004",
+    "AC-ROB-ROB-001-ASM-005",
+    "AC-ROB-ROB-001-ASM-006",
+    "AC-ROB-ROB-001-ASM-007",
+    "AC-ROB-ROB-001-ASM-008",
+    "AC-ROB-ROB-001-ASM-009",
+    "AC-ROB-ROB-001-ASM-010"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "robot"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "engineeringAssetCode": "AEL-AST-0094",
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 10
+  },
+  "assemblies": [
+   {
+    "code": "AC-ROB-ROB-001-ASM-001",
+    "name": "Robot base and mounting",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0423"
+   },
+   {
+    "code": "AC-ROB-ROB-001-ASM-002",
+    "name": "Axis drives and servo motors",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0424"
+   },
+   {
+    "code": "AC-ROB-ROB-001-ASM-003",
+    "name": "Joint reducers and bearings",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0425"
+   },
+   {
+    "code": "AC-ROB-ROB-001-ASM-004",
+    "name": "Axis feedback and encoders",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0426"
+   },
+   {
+    "code": "AC-ROB-ROB-001-ASM-005",
+    "name": "End-effector and tool changer",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0427"
+   },
+   {
+    "code": "AC-ROB-ROB-001-ASM-006",
+    "name": "Pneumatic or vacuum supply",
+    "technicalFamilyCode": "PNE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0428"
+   },
+   {
+    "code": "AC-ROB-ROB-001-ASM-007",
+    "name": "Cable dress pack",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0429"
+   },
+   {
+    "code": "AC-ROB-ROB-001-ASM-008",
+    "name": "Robot controller and teach pendant",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0430"
+   },
+   {
+    "code": "AC-ROB-ROB-001-ASM-009",
+    "name": "Safety fencing, scanners and interlocks",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0431"
+   },
+   {
+    "code": "AC-ROB-ROB-001-ASM-010",
+    "name": "Lubrication and brake system",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0432"
+   }
+  ]
+ },
+ {
+  "code": "AC-ROB-ROB-002",
+  "groupCode": "AC",
+  "categoryCode": "AC-ROB",
+  "subcategoryCode": "AC-ROB-ROB",
+  "name": "SCARA Robot",
+  "description": "Fast four-axis robot for horizontal pick-and-place and assembly.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ROBOT",
+   "PRF-T-ROBOT"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046",
+   "ATT-CTL-001",
+   "ATT-CTL-011",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-MEC-048",
+   "ATT-MEC-031",
+   "ATT-CTL-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046",
+   "ATT-CTL-001",
+   "ATT-CTL-011",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-047",
+    "ATT-MEC-045",
+    "ATT-MEC-046",
+    "ATT-CTL-001",
+    "ATT-CTL-011",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "ROBOT",
+   "label": "Industrial robot",
+   "guidance": "Payload and reach are on the robot arm plate; the safety performance level comes from the cell risk assessment.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Robot type",
+    "Robot payload",
+    "Robot reach",
+    "Controller type",
+    "Performance level",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-ROB-ROB-002-ASM-001",
+    "AC-ROB-ROB-002-ASM-002",
+    "AC-ROB-ROB-002-ASM-003",
+    "AC-ROB-ROB-002-ASM-004",
+    "AC-ROB-ROB-002-ASM-005",
+    "AC-ROB-ROB-002-ASM-006",
+    "AC-ROB-ROB-002-ASM-007",
+    "AC-ROB-ROB-002-ASM-008",
+    "AC-ROB-ROB-002-ASM-009",
+    "AC-ROB-ROB-002-ASM-010"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "robot"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "engineeringAssetCode": "AEL-AST-0094",
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 10
+  },
+  "assemblies": [
+   {
+    "code": "AC-ROB-ROB-002-ASM-001",
+    "name": "Robot base and mounting",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0423"
+   },
+   {
+    "code": "AC-ROB-ROB-002-ASM-002",
+    "name": "Axis drives and servo motors",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0424"
+   },
+   {
+    "code": "AC-ROB-ROB-002-ASM-003",
+    "name": "Joint reducers and bearings",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0425"
+   },
+   {
+    "code": "AC-ROB-ROB-002-ASM-004",
+    "name": "Axis feedback and encoders",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0426"
+   },
+   {
+    "code": "AC-ROB-ROB-002-ASM-005",
+    "name": "End-effector and tool changer",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0427"
+   },
+   {
+    "code": "AC-ROB-ROB-002-ASM-006",
+    "name": "Pneumatic or vacuum supply",
+    "technicalFamilyCode": "PNE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0428"
+   },
+   {
+    "code": "AC-ROB-ROB-002-ASM-007",
+    "name": "Cable dress pack",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0429"
+   },
+   {
+    "code": "AC-ROB-ROB-002-ASM-008",
+    "name": "Robot controller and teach pendant",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0430"
+   },
+   {
+    "code": "AC-ROB-ROB-002-ASM-009",
+    "name": "Safety fencing, scanners and interlocks",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0431"
+   },
+   {
+    "code": "AC-ROB-ROB-002-ASM-010",
+    "name": "Lubrication and brake system",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0432"
+   }
+  ]
+ },
+ {
+  "code": "AC-ROB-ROB-003",
+  "groupCode": "AC",
+  "categoryCode": "AC-ROB",
+  "subcategoryCode": "AC-ROB-ROB",
+  "name": "Delta / Picker Robot",
+  "description": "High-speed robot picking products into packs.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ROBOT",
+   "PRF-T-ROBOT"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046",
+   "ATT-CTL-001",
+   "ATT-CTL-011",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-MEC-048",
+   "ATT-MEC-031",
+   "ATT-CTL-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046",
+   "ATT-CTL-001",
+   "ATT-CTL-011",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-047",
+    "ATT-MEC-045",
+    "ATT-MEC-046",
+    "ATT-CTL-001",
+    "ATT-CTL-011",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "ROBOT",
+   "label": "Industrial robot",
+   "guidance": "Payload and reach are on the robot arm plate; the safety performance level comes from the cell risk assessment.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Robot type",
+    "Robot payload",
+    "Robot reach",
+    "Controller type",
+    "Performance level",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-ROB-ROB-003-ASM-001",
+    "AC-ROB-ROB-003-ASM-002",
+    "AC-ROB-ROB-003-ASM-003",
+    "AC-ROB-ROB-003-ASM-004",
+    "AC-ROB-ROB-003-ASM-005",
+    "AC-ROB-ROB-003-ASM-006",
+    "AC-ROB-ROB-003-ASM-007",
+    "AC-ROB-ROB-003-ASM-008",
+    "AC-ROB-ROB-003-ASM-009",
+    "AC-ROB-ROB-003-ASM-010"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "robot"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 10
+  },
+  "assemblies": [
+   {
+    "code": "AC-ROB-ROB-003-ASM-001",
+    "name": "Robot base and mounting",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0423"
+   },
+   {
+    "code": "AC-ROB-ROB-003-ASM-002",
+    "name": "Axis drives and servo motors",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0424"
+   },
+   {
+    "code": "AC-ROB-ROB-003-ASM-003",
+    "name": "Joint reducers and bearings",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0425"
+   },
+   {
+    "code": "AC-ROB-ROB-003-ASM-004",
+    "name": "Axis feedback and encoders",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0426"
+   },
+   {
+    "code": "AC-ROB-ROB-003-ASM-005",
+    "name": "End-effector and tool changer",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0427"
+   },
+   {
+    "code": "AC-ROB-ROB-003-ASM-006",
+    "name": "Pneumatic or vacuum supply",
+    "technicalFamilyCode": "PNE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0428"
+   },
+   {
+    "code": "AC-ROB-ROB-003-ASM-007",
+    "name": "Cable dress pack",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0429"
+   },
+   {
+    "code": "AC-ROB-ROB-003-ASM-008",
+    "name": "Robot controller and teach pendant",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0430"
+   },
+   {
+    "code": "AC-ROB-ROB-003-ASM-009",
+    "name": "Safety fencing, scanners and interlocks",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0431"
+   },
+   {
+    "code": "AC-ROB-ROB-003-ASM-010",
+    "name": "Lubrication and brake system",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0432"
+   }
+  ]
+ },
+ {
+  "code": "AC-ROB-ROB-004",
+  "groupCode": "AC",
+  "categoryCode": "AC-ROB",
+  "subcategoryCode": "AC-ROB-ROB",
+  "name": "Collaborative Robot",
+  "description": "Robot designed to work beside people.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ROBOT",
+   "PRF-T-ROBOT"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046",
+   "ATT-CTL-001",
+   "ATT-CTL-011",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-MEC-048",
+   "ATT-MEC-031",
+   "ATT-CTL-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046",
+   "ATT-CTL-001",
+   "ATT-CTL-011",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-047",
+    "ATT-MEC-045",
+    "ATT-MEC-046",
+    "ATT-CTL-001",
+    "ATT-CTL-011",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "ROBOT",
+   "label": "Industrial robot",
+   "guidance": "Payload and reach are on the robot arm plate; the safety performance level comes from the cell risk assessment.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Robot type",
+    "Robot payload",
+    "Robot reach",
+    "Controller type",
+    "Performance level",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-ROB-ROB-004-ASM-001",
+    "AC-ROB-ROB-004-ASM-002",
+    "AC-ROB-ROB-004-ASM-003",
+    "AC-ROB-ROB-004-ASM-004",
+    "AC-ROB-ROB-004-ASM-005",
+    "AC-ROB-ROB-004-ASM-006",
+    "AC-ROB-ROB-004-ASM-007",
+    "AC-ROB-ROB-004-ASM-008",
+    "AC-ROB-ROB-004-ASM-009",
+    "AC-ROB-ROB-004-ASM-010"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "robot"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "engineeringAssetCode": "AEL-AST-0094",
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 10
+  },
+  "assemblies": [
+   {
+    "code": "AC-ROB-ROB-004-ASM-001",
+    "name": "Robot base and mounting",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0423"
+   },
+   {
+    "code": "AC-ROB-ROB-004-ASM-002",
+    "name": "Axis drives and servo motors",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0424"
+   },
+   {
+    "code": "AC-ROB-ROB-004-ASM-003",
+    "name": "Joint reducers and bearings",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0425"
+   },
+   {
+    "code": "AC-ROB-ROB-004-ASM-004",
+    "name": "Axis feedback and encoders",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0426"
+   },
+   {
+    "code": "AC-ROB-ROB-004-ASM-005",
+    "name": "End-effector and tool changer",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0427"
+   },
+   {
+    "code": "AC-ROB-ROB-004-ASM-006",
+    "name": "Pneumatic or vacuum supply",
+    "technicalFamilyCode": "PNE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0428"
+   },
+   {
+    "code": "AC-ROB-ROB-004-ASM-007",
+    "name": "Cable dress pack",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0429"
+   },
+   {
+    "code": "AC-ROB-ROB-004-ASM-008",
+    "name": "Robot controller and teach pendant",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0430"
+   },
+   {
+    "code": "AC-ROB-ROB-004-ASM-009",
+    "name": "Safety fencing, scanners and interlocks",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0431"
+   },
+   {
+    "code": "AC-ROB-ROB-004-ASM-010",
+    "name": "Lubrication and brake system",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0432"
+   }
+  ]
+ },
+ {
+  "code": "AC-ROB-ROB-005",
+  "groupCode": "AC",
+  "categoryCode": "AC-ROB",
+  "subcategoryCode": "AC-ROB-ROB",
+  "name": "Gantry / Cartesian Robot",
+  "description": "Robot moving along linear X, Y and Z axes over a work area.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ROBOT",
+   "PRF-T-ROBOT"
+  ],
+  "specificAttributes": [
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046",
+   "ATT-CTL-001",
+   "ATT-CTL-011",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-MEC-048",
+   "ATT-MEC-031",
+   "ATT-CTL-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046",
+   "ATT-CTL-001",
+   "ATT-CTL-011",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MEC-047",
+    "ATT-MEC-045",
+    "ATT-MEC-046",
+    "ATT-CTL-001",
+    "ATT-CTL-011",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "ROBOT",
+   "label": "Industrial robot",
+   "guidance": "Payload and reach are on the robot arm plate; the safety performance level comes from the cell risk assessment.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Robot type",
+    "Robot payload",
+    "Robot reach",
+    "Controller type",
+    "Performance level",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-ROB-ROB-005-ASM-001",
+    "AC-ROB-ROB-005-ASM-002",
+    "AC-ROB-ROB-005-ASM-003",
+    "AC-ROB-ROB-005-ASM-004",
+    "AC-ROB-ROB-005-ASM-005",
+    "AC-ROB-ROB-005-ASM-006",
+    "AC-ROB-ROB-005-ASM-007",
+    "AC-ROB-ROB-005-ASM-008",
+    "AC-ROB-ROB-005-ASM-009",
+    "AC-ROB-ROB-005-ASM-010"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "robot"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 10
+  },
+  "assemblies": [
+   {
+    "code": "AC-ROB-ROB-005-ASM-001",
+    "name": "Robot base and mounting",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0423"
+   },
+   {
+    "code": "AC-ROB-ROB-005-ASM-002",
+    "name": "Axis drives and servo motors",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0424"
+   },
+   {
+    "code": "AC-ROB-ROB-005-ASM-003",
+    "name": "Joint reducers and bearings",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0425"
+   },
+   {
+    "code": "AC-ROB-ROB-005-ASM-004",
+    "name": "Axis feedback and encoders",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0426"
+   },
+   {
+    "code": "AC-ROB-ROB-005-ASM-005",
+    "name": "End-effector and tool changer",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0427"
+   },
+   {
+    "code": "AC-ROB-ROB-005-ASM-006",
+    "name": "Pneumatic or vacuum supply",
+    "technicalFamilyCode": "PNE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0428"
+   },
+   {
+    "code": "AC-ROB-ROB-005-ASM-007",
+    "name": "Cable dress pack",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0429"
+   },
+   {
+    "code": "AC-ROB-ROB-005-ASM-008",
+    "name": "Robot controller and teach pendant",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0430"
+   },
+   {
+    "code": "AC-ROB-ROB-005-ASM-009",
+    "name": "Safety fencing, scanners and interlocks",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0431"
+   },
+   {
+    "code": "AC-ROB-ROB-005-ASM-010",
+    "name": "Lubrication and brake system",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0432"
+   }
+  ]
+ },
+ {
+  "code": "AC-ROB-MOT-001",
+  "groupCode": "AC",
+  "categoryCode": "AC-ROB",
+  "subcategoryCode": "AC-ROB-MOT",
+  "name": "Linear Actuator System",
+  "description": "Electric linear axis with motor and guide moving loads precisely.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ROBOT",
+   "PRF-T-AUTOMATION-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046",
+   "ATT-MEC-048",
+   "ATT-MEC-031",
+   "ATT-CTL-001",
+   "ATT-CTL-007",
+   "ATT-CTL-011"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MEC-047",
+   "ATT-MEC-045"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MEC-047",
+    "ATT-MEC-045"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "AUTOMATION_DEVICE",
+   "label": "Automation / identification / monitoring device",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Communication protocols",
+    "Asset name",
+    "Lifecycle status",
+    "Robot type",
+    "Robot payload"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-ROB-MOT-001-ASM-001",
+    "AC-ROB-MOT-001-ASM-002",
+    "AC-ROB-MOT-001-ASM-003",
+    "AC-ROB-MOT-001-ASM-004",
+    "AC-ROB-MOT-001-ASM-005",
+    "AC-ROB-MOT-001-ASM-006",
+    "AC-ROB-MOT-001-ASM-007",
+    "AC-ROB-MOT-001-ASM-008",
+    "AC-ROB-MOT-001-ASM-009",
+    "AC-ROB-MOT-001-ASM-010"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "robot"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 10
+  },
+  "assemblies": [
+   {
+    "code": "AC-ROB-MOT-001-ASM-001",
+    "name": "Robot base and mounting",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0423"
+   },
+   {
+    "code": "AC-ROB-MOT-001-ASM-002",
+    "name": "Axis drives and servo motors",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0424"
+   },
+   {
+    "code": "AC-ROB-MOT-001-ASM-003",
+    "name": "Joint reducers and bearings",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0425"
+   },
+   {
+    "code": "AC-ROB-MOT-001-ASM-004",
+    "name": "Axis feedback and encoders",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0426"
+   },
+   {
+    "code": "AC-ROB-MOT-001-ASM-005",
+    "name": "End-effector and tool changer",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0427"
+   },
+   {
+    "code": "AC-ROB-MOT-001-ASM-006",
+    "name": "Pneumatic or vacuum supply",
+    "technicalFamilyCode": "PNE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0428"
+   },
+   {
+    "code": "AC-ROB-MOT-001-ASM-007",
+    "name": "Cable dress pack",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0429"
+   },
+   {
+    "code": "AC-ROB-MOT-001-ASM-008",
+    "name": "Robot controller and teach pendant",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0430"
+   },
+   {
+    "code": "AC-ROB-MOT-001-ASM-009",
+    "name": "Safety fencing, scanners and interlocks",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0431"
+   },
+   {
+    "code": "AC-ROB-MOT-001-ASM-010",
+    "name": "Lubrication and brake system",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0432"
+   }
+  ]
+ },
+ {
+  "code": "AC-ROB-MOT-002",
+  "groupCode": "AC",
+  "categoryCode": "AC-ROB",
+  "subcategoryCode": "AC-ROB-MOT",
+  "name": "Servo Motion Package",
+  "description": "Matched set of servo motors and drives for a machine.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ROBOT",
+   "PRF-DRIVE",
+   "PRF-T-AUTOMATION-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046",
+   "ATT-MEC-048",
+   "ATT-MEC-031",
+   "ATT-CTL-001",
+   "ATT-CTL-007",
+   "ATT-CTL-011",
+   "ATT-ELC-037",
+   "ATT-ELC-001",
+   "ATT-ELC-006",
+   "ATT-ELC-038",
+   "ATT-ELC-039"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-ELC-037"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 63,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MEC-047",
+    "ATT-MEC-045",
+    "ATT-ELC-037"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "AUTOMATION_DEVICE",
+   "label": "Automation / identification / monitoring device",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Communication protocols",
+    "Asset name",
+    "Lifecycle status",
+    "Robot type",
+    "Robot payload",
+    "Drive rated output"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-ROB-MOT-002-ASM-001",
+    "AC-ROB-MOT-002-ASM-002",
+    "AC-ROB-MOT-002-ASM-003",
+    "AC-ROB-MOT-002-ASM-004",
+    "AC-ROB-MOT-002-ASM-005",
+    "AC-ROB-MOT-002-ASM-006",
+    "AC-ROB-MOT-002-ASM-007",
+    "AC-ROB-MOT-002-ASM-008",
+    "AC-ROB-MOT-002-ASM-009",
+    "AC-ROB-MOT-002-ASM-010"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "robot"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 10
+  },
+  "assemblies": [
+   {
+    "code": "AC-ROB-MOT-002-ASM-001",
+    "name": "Robot base and mounting",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0423"
+   },
+   {
+    "code": "AC-ROB-MOT-002-ASM-002",
+    "name": "Axis drives and servo motors",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0424"
+   },
+   {
+    "code": "AC-ROB-MOT-002-ASM-003",
+    "name": "Joint reducers and bearings",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0425"
+   },
+   {
+    "code": "AC-ROB-MOT-002-ASM-004",
+    "name": "Axis feedback and encoders",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0426"
+   },
+   {
+    "code": "AC-ROB-MOT-002-ASM-005",
+    "name": "End-effector and tool changer",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0427"
+   },
+   {
+    "code": "AC-ROB-MOT-002-ASM-006",
+    "name": "Pneumatic or vacuum supply",
+    "technicalFamilyCode": "PNE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0428"
+   },
+   {
+    "code": "AC-ROB-MOT-002-ASM-007",
+    "name": "Cable dress pack",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0429"
+   },
+   {
+    "code": "AC-ROB-MOT-002-ASM-008",
+    "name": "Robot controller and teach pendant",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0430"
+   },
+   {
+    "code": "AC-ROB-MOT-002-ASM-009",
+    "name": "Safety fencing, scanners and interlocks",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0431"
+   },
+   {
+    "code": "AC-ROB-MOT-002-ASM-010",
+    "name": "Lubrication and brake system",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0432"
+   }
+  ]
+ },
+ {
+  "code": "AC-ROB-MOT-003",
+  "groupCode": "AC",
+  "categoryCode": "AC-ROB",
+  "subcategoryCode": "AC-ROB-MOT",
+  "name": "Integrated Electronic Cam Controller",
+  "description": "Integrated Electronic Cam Controller: distinct generic technical configuration within AC-ROB-MOT; verify equipment function and classification at adoption.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ROBOT",
+   "PRF-T-AUTOMATION-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046",
+   "ATT-MEC-048",
+   "ATT-MEC-031",
+   "ATT-CTL-001",
+   "ATT-CTL-007",
+   "ATT-CTL-011"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MEC-047",
+   "ATT-MEC-045"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MEC-047",
+    "ATT-MEC-045"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "AUTOMATION_DEVICE",
+   "label": "Automation / identification / monitoring device",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Communication protocols",
+    "Asset name",
+    "Lifecycle status",
+    "Robot type",
+    "Robot payload"
+   ],
+   "release": "2026-10-28"
+  },
+  "candidateExtension": {
+   "basisClassCode": "AC-ROB-MOT-001",
+   "attributeProfileReviewRequired": true,
+   "financeReviewRequired": true,
+   "status": "DRAFT_CANDIDATE"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-ROB-MOT-003-ASM-001",
+    "AC-ROB-MOT-003-ASM-002",
+    "AC-ROB-MOT-003-ASM-003",
+    "AC-ROB-MOT-003-ASM-004",
+    "AC-ROB-MOT-003-ASM-005",
+    "AC-ROB-MOT-003-ASM-006",
+    "AC-ROB-MOT-003-ASM-007",
+    "AC-ROB-MOT-003-ASM-008",
+    "AC-ROB-MOT-003-ASM-009"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "control"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 9
+  },
+  "assemblies": [
+   {
+    "code": "AC-ROB-MOT-003-ASM-001",
+    "name": "Controller CPU and memory",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0395"
+   },
+   {
+    "code": "AC-ROB-MOT-003-ASM-002",
+    "name": "Power supply",
+    "technicalFamilyCode": "POWER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0396"
+   },
+   {
+    "code": "AC-ROB-MOT-003-ASM-003",
+    "name": "I/O modules and terminal blocks",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0397"
+   },
+   {
+    "code": "AC-ROB-MOT-003-ASM-004",
+    "name": "Communication modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0398"
+   },
+   {
+    "code": "AC-ROB-MOT-003-ASM-005",
+    "name": "Backplane and rack",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0399"
+   },
+   {
+    "code": "AC-ROB-MOT-003-ASM-006",
+    "name": "HMI and local controls",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0400"
+   },
+   {
+    "code": "AC-ROB-MOT-003-ASM-007",
+    "name": "Cabinet ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0401"
+   },
+   {
+    "code": "AC-ROB-MOT-003-ASM-008",
+    "name": "Cable management and earthing",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0402"
+   },
+   {
+    "code": "AC-ROB-MOT-003-ASM-009",
+    "name": "Backup and configuration records",
+    "technicalFamilyCode": "DATA",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "control",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0403"
+   }
+  ]
+ },
+ {
+  "code": "AC-ROB-MOT-004",
+  "groupCode": "AC",
+  "categoryCode": "AC-ROB",
+  "subcategoryCode": "AC-ROB-MOT",
+  "name": "Linear Motor Motion Axis",
+  "description": "Linear Motor Motion Axis: distinct generic technical configuration within AC-ROB-MOT; verify equipment function and classification at adoption.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ROBOT",
+   "PRF-T-AUTOMATION-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046",
+   "ATT-MEC-048",
+   "ATT-MEC-031",
+   "ATT-CTL-001",
+   "ATT-CTL-007",
+   "ATT-CTL-011"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MEC-047",
+   "ATT-MEC-045"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MEC-047",
+    "ATT-MEC-045"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "AUTOMATION_DEVICE",
+   "label": "Automation / identification / monitoring device",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Communication protocols",
+    "Asset name",
+    "Lifecycle status",
+    "Robot type",
+    "Robot payload"
+   ],
+   "release": "2026-10-28"
+  },
+  "candidateExtension": {
+   "basisClassCode": "AC-ROB-MOT-001",
+   "attributeProfileReviewRequired": true,
+   "financeReviewRequired": true,
+   "status": "DRAFT_CANDIDATE"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-ROB-MOT-004-ASM-001",
+    "AC-ROB-MOT-004-ASM-002",
+    "AC-ROB-MOT-004-ASM-003",
+    "AC-ROB-MOT-004-ASM-004",
+    "AC-ROB-MOT-004-ASM-005"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "servo"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 5
+  },
+  "assemblies": [
+   {
+    "code": "AC-ROB-MOT-004-ASM-001",
+    "name": "Encoder or resolver",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "servo",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0636"
+   },
+   {
+    "code": "AC-ROB-MOT-004-ASM-002",
+    "name": "Holding brake",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "servo",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0637"
+   },
+   {
+    "code": "AC-ROB-MOT-004-ASM-003",
+    "name": "Servo feedback cable",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "servo",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0638"
+   },
+   {
+    "code": "AC-ROB-MOT-004-ASM-004",
+    "name": "Servo motor rotor and winding",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "servo",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0639"
+   },
+   {
+    "code": "AC-ROB-MOT-004-ASM-005",
+    "name": "Servo drive power electronics",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "servo",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0640"
+   }
+  ]
+ },
+ {
+  "code": "AC-ROB-MOT-005",
+  "groupCode": "AC",
+  "categoryCode": "AC-ROB",
+  "subcategoryCode": "AC-ROB-MOT",
+  "name": "Multi-Axis Electronic Line Shaft",
+  "description": "Multi-Axis Electronic Line Shaft: distinct generic technical configuration within AC-ROB-MOT; verify equipment function and classification at adoption.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ROBOT",
+   "PRF-T-AUTOMATION-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-MEC-047",
+   "ATT-MEC-045",
+   "ATT-MEC-046",
+   "ATT-MEC-048",
+   "ATT-MEC-031",
+   "ATT-CTL-001",
+   "ATT-CTL-007",
+   "ATT-CTL-011"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MEC-047",
+   "ATT-MEC-045"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003240",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803240",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MEC-047",
+    "ATT-MEC-045"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "AUTOMATION_DEVICE",
+   "label": "Automation / identification / monitoring device",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Communication protocols",
+    "Asset name",
+    "Lifecycle status",
+    "Robot type",
+    "Robot payload"
+   ],
+   "release": "2026-10-28"
+  },
+  "candidateExtension": {
+   "basisClassCode": "AC-ROB-MOT-001",
+   "attributeProfileReviewRequired": true,
+   "financeReviewRequired": true,
+   "status": "DRAFT_CANDIDATE"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "AC-ROB-MOT-005-ASM-001",
+    "AC-ROB-MOT-005-ASM-002",
+    "AC-ROB-MOT-005-ASM-003",
+    "AC-ROB-MOT-005-ASM-004",
+    "AC-ROB-MOT-005-ASM-005",
+    "AC-ROB-MOT-005-ASM-006",
+    "AC-ROB-MOT-005-ASM-007",
+    "AC-ROB-MOT-005-ASM-008",
+    "AC-ROB-MOT-005-ASM-009",
+    "AC-ROB-MOT-005-ASM-010"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "robot"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 10
+  },
+  "assemblies": [
+   {
+    "code": "AC-ROB-MOT-005-ASM-001",
+    "name": "Robot base and mounting",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0423"
+   },
+   {
+    "code": "AC-ROB-MOT-005-ASM-002",
+    "name": "Axis drives and servo motors",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0424"
+   },
+   {
+    "code": "AC-ROB-MOT-005-ASM-003",
+    "name": "Joint reducers and bearings",
+    "technicalFamilyCode": "GEAR",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0425"
+   },
+   {
+    "code": "AC-ROB-MOT-005-ASM-004",
+    "name": "Axis feedback and encoders",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0426"
+   },
+   {
+    "code": "AC-ROB-MOT-005-ASM-005",
+    "name": "End-effector and tool changer",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0427"
+   },
+   {
+    "code": "AC-ROB-MOT-005-ASM-006",
+    "name": "Pneumatic or vacuum supply",
+    "technicalFamilyCode": "PNE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0428"
+   },
+   {
+    "code": "AC-ROB-MOT-005-ASM-007",
+    "name": "Cable dress pack",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0429"
+   },
+   {
+    "code": "AC-ROB-MOT-005-ASM-008",
+    "name": "Robot controller and teach pendant",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0430"
+   },
+   {
+    "code": "AC-ROB-MOT-005-ASM-009",
+    "name": "Safety fencing, scanners and interlocks",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0431"
+   },
+   {
+    "code": "AC-ROB-MOT-005-ASM-010",
+    "name": "Lubrication and brake system",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "robot",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0432"
+   }
+  ]
+ }
+]

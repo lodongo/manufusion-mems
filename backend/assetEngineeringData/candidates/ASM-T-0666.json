@@ -1,0 +1,1334 @@
+{
+ "code": "ASM-T-0666",
+ "name": "Drain and condensate trap",
+ "technicalFamilyCode": "DRAIN",
+ "function": "Drain or collect liquids safely — Drain and condensate trap",
+ "failureIndicators": [
+  "blocked drain",
+  "ponding",
+  "leaking joint",
+  "damaged cover"
+ ],
+ "inspectionMethod": "Inspect accessible flow path and covers; compare observed flow to service requirements",
+ "acceptanceBasis": "Unobstructed drainage; secure cover and no unacceptable leakage",
+ "sourceTemplateCodes": [
+  "airdryer"
+ ],
+ "applicability": "Candidate assembly definition; adopt only where verified by model documentation or physical asset survey.",
+ "maintenanceActivityCodes": [
+  "ASM-T-0666-MT01.01-01",
+  "ASM-T-0666-MT01.02-01",
+  "ASM-T-0666-MT01.03-01",
+  "ASM-T-0666-MT02.01-01",
+  "ASM-T-0666-MT02.01-02",
+  "ASM-T-0666-MT02.03-01",
+  "ASM-T-0666-MT03.01-01",
+  "ASM-T-0666-MT03.02-01",
+  "ASM-T-0666-MT03.03-01",
+  "ASM-T-0666-MT03.04-01",
+  "ASM-T-0666-MT03.05-01",
+  "ASM-T-0666-MT03.07-01"
+ ],
+ "status": "CANDIDATE",
+ "statutoryActivitiesGenerated": false,
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.02",
+   "reason": "Drain and condensate trap cannot be observed or cared for by operators during normal running; its condition is checked in the routine inspection instead."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "reason": "No economical measurable degradation trend exists for Drain and condensate trap (Drain or collect liquids safely); routine inspection and condition checks detect deterioration."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "reason": "No statutory examination or test regime names Drain and condensate trap; statutory inspections are planned on the parent equipment where a regulation applies."
+  },
+  {
+   "subcategoryCode": "MT02.06",
+   "reason": "Drain and condensate trap is restored by replacing the component rather than by a planned overhaul, so a scheduled overhaul does not apply."
+  },
+  {
+   "subcategoryCode": "MT02.07",
+   "reason": "Drain and condensate trap provides no protective or standby function whose failure stays hidden in normal operation, so there is nothing to proof-test."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "reason": "Drain and condensate trap is not held in standby or long idle periods separately from its equipment, so no idle-period preservation applies."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "reason": "Drain and condensate trap does not contact, measure or condition product, so it cannot cause a product quality deviation to correct."
+  },
+  {
+   "subcategoryCode": "MT03.08",
+   "reason": "Drain and condensate trap is replaced as a unit when beyond repair, so a corrective overhaul does not apply."
+  }
+ ],
+ "activities": [
+  {
+   "code": "ASM-T-0666-MT01.01-01",
+   "assemblyTypeCode": "ASM-T-0666",
+   "maintenanceCategoryCode": "MT01",
+   "maintenanceSubcategoryCode": "MT01.01",
+   "name": "Diagnose and restore total functional loss — Drain and condensate trap",
+   "activityKey": "RESTORE_TOTAL",
+   "description": "Restore the required function of Drain and condensate trap following a confirmed complete functional failure.",
+   "trigger": "Required assembly function unavailable",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Only after documented total loss of the defined required function; specialist route where required.",
+   "estimatedDurationMinutes": 55,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Unobstructed drainage; secure cover and no unacceptable leakage",
+   "tasks": [
+    {
+     "code": "ASM-T-0666-MT01.01-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Drain and condensate trap; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-SLIP-ISOLATE",
+      "RISK-BIO-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT01.01-01-T02",
+     "sequence": 2,
+     "name": "Analyze fault evidence",
+     "scope": "Review event logs, prior findings and measured conditions for Drain and condensate trap. Identify the credible failure mode and whether repair scope needs escalation.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Evidence-supported diagnosis, fault location and proposed method.",
+     "riskProfileRefs": [
+      "RISK-SLIP-REVIEW",
+      "RISK-BIO-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT01.01-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Restore drainage capacity or renew damaged covers and connections using approved access and hygiene procedure. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-SLIP-INTERVENE",
+      "RISK-BIO-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT01.01-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm drainage flow, cover integrity and clean condition. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-SLIP-TEST",
+      "RISK-BIO-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-BIO-INTERVENE",
+    "RISK-BIO-ISOLATE",
+    "RISK-BIO-REVIEW",
+    "RISK-BIO-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST",
+    "RISK-SLIP-INTERVENE",
+    "RISK-SLIP-ISOLATE",
+    "RISK-SLIP-REVIEW",
+    "RISK-SLIP-TEST"
+   ],
+   "hazardProfileRefs": [
+    "SLIP",
+    "BIO",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0666-MT01.02-01",
+   "assemblyTypeCode": "ASM-T-0666",
+   "maintenanceCategoryCode": "MT01",
+   "maintenanceSubcategoryCode": "MT01.02",
+   "name": "Diagnose and restore impaired function — Drain and condensate trap",
+   "activityKey": "RESTORE_PARTIAL",
+   "description": "Identify the cause of degraded required function and restore Drain and condensate trap to accepted duty.",
+   "trigger": "Functional failure with partial duty remaining",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Only when measured performance fails a required functional standard; not merely a potential defect.",
+   "estimatedDurationMinutes": 65,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Unobstructed drainage; secure cover and no unacceptable leakage",
+   "tasks": [
+    {
+     "code": "ASM-T-0666-MT01.02-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Drain and condensate trap; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-SLIP-ISOLATE",
+      "RISK-BIO-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT01.02-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Inspect covers, obstructions, leakage, ponding and accessible flow path. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-SLIP-OBSERVE",
+      "RISK-BIO-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT01.02-01-T03",
+     "sequence": 3,
+     "name": "Analyze fault evidence",
+     "scope": "Review event logs, prior findings and measured conditions for Drain and condensate trap. Identify the credible failure mode and whether repair scope needs escalation.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Evidence-supported diagnosis, fault location and proposed method.",
+     "riskProfileRefs": [
+      "RISK-SLIP-REVIEW",
+      "RISK-BIO-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT01.02-01-T04",
+     "sequence": 4,
+     "name": "Implement approved rectification",
+     "scope": "Restore drainage capacity or renew damaged covers and connections using approved access and hygiene procedure. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-SLIP-INTERVENE",
+      "RISK-BIO-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT01.02-01-T05",
+     "sequence": 5,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm drainage flow, cover integrity and clean condition. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-SLIP-TEST",
+      "RISK-BIO-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-BIO-INTERVENE",
+    "RISK-BIO-ISOLATE",
+    "RISK-BIO-OBSERVE",
+    "RISK-BIO-REVIEW",
+    "RISK-BIO-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST",
+    "RISK-SLIP-INTERVENE",
+    "RISK-SLIP-ISOLATE",
+    "RISK-SLIP-OBSERVE",
+    "RISK-SLIP-REVIEW",
+    "RISK-SLIP-TEST"
+   ],
+   "hazardProfileRefs": [
+    "SLIP",
+    "BIO",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0666-MT01.03-01",
+   "assemblyTypeCode": "ASM-T-0666",
+   "maintenanceCategoryCode": "MT01",
+   "maintenanceSubcategoryCode": "MT01.03",
+   "name": "Resolve intermittent functional failure — Drain and condensate trap",
+   "activityKey": "RESTORE_INTERMITTENT",
+   "description": "Correlate recurrence and operating context for Drain and condensate trap; repair the evidenced fault and verify stable function.",
+   "trigger": "Repeated transient loss of required function",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 75,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Unobstructed drainage; secure cover and no unacceptable leakage",
+   "tasks": [
+    {
+     "code": "ASM-T-0666-MT01.03-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Drain and condensate trap; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-SLIP-ISOLATE",
+      "RISK-BIO-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT01.03-01-T02",
+     "sequence": 2,
+     "name": "Correlate intermittent events",
+     "scope": "Compare timestamps, operating state, alarm history and repeat conditions. Do not recreate unsafe faults.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Evidence of recurrence and credible cause.",
+     "riskProfileRefs": [
+      "RISK-SLIP-REVIEW",
+      "RISK-BIO-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT01.03-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Restore drainage capacity or renew damaged covers and connections using approved access and hygiene procedure. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-SLIP-INTERVENE",
+      "RISK-BIO-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT01.03-01-T04",
+     "sequence": 4,
+     "name": "Verify stability under approved representative conditions",
+     "scope": "Review repeatability of drainage flow, cover integrity and clean condition under approved operating conditions; no unauthorized fault reproduction.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Stable function evidence and monitoring plan.",
+     "riskProfileRefs": [
+      "RISK-SLIP-TEST",
+      "RISK-BIO-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-BIO-INTERVENE",
+    "RISK-BIO-ISOLATE",
+    "RISK-BIO-REVIEW",
+    "RISK-BIO-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST",
+    "RISK-SLIP-INTERVENE",
+    "RISK-SLIP-ISOLATE",
+    "RISK-SLIP-REVIEW",
+    "RISK-SLIP-TEST"
+   ],
+   "hazardProfileRefs": [
+    "SLIP",
+    "BIO",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0666-MT02.01-01",
+   "assemblyTypeCode": "ASM-T-0666",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.01",
+   "name": "Routine condition inspection — Drain and condensate trap",
+   "activityKey": "ROUTINE_INSPECTION",
+   "description": "Inspect Drain and condensate trap for deterioration before functional failure.",
+   "trigger": "Approved calendar or usage interval",
+   "nature": "CHECK",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 20,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Unobstructed drainage; secure cover and no unacceptable leakage",
+   "tasks": [
+    {
+     "code": "ASM-T-0666-MT02.01-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Drain and condensate trap; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-SLIP-ISOLATE",
+      "RISK-BIO-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT02.01-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Inspect covers, obstructions, leakage, ponding and accessible flow path. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-SLIP-OBSERVE",
+      "RISK-BIO-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT02.01-01-T03",
+     "sequence": 3,
+     "name": "Record inspection and raise findings",
+     "scope": "Record measured deviations, evidence and the appropriate finding classification. Do not accept defects outside approved criteria.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Inspection result and linked finding if necessary.",
+     "riskProfileRefs": [
+      "RISK-SLIP-REVIEW",
+      "RISK-BIO-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-BIO-ISOLATE",
+    "RISK-BIO-OBSERVE",
+    "RISK-BIO-REVIEW",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-REVIEW",
+    "RISK-SLIP-ISOLATE",
+    "RISK-SLIP-OBSERVE",
+    "RISK-SLIP-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "SLIP",
+    "BIO",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0666-MT02.01-02",
+   "assemblyTypeCode": "ASM-T-0666",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.01",
+   "name": "Routine service — Drain and condensate trap",
+   "activityKey": "ROUTINE_SERVICE",
+   "description": "Perform applicable planned service on Drain and condensate trap.",
+   "trigger": "Approved interval and OEM service requirement",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 40,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Unobstructed drainage; secure cover and no unacceptable leakage",
+   "tasks": [
+    {
+     "code": "ASM-T-0666-MT02.01-02-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Drain and condensate trap; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-SLIP-ISOLATE",
+      "RISK-BIO-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT02.01-02-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Inspect covers, obstructions, leakage, ponding and accessible flow path. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-SLIP-OBSERVE",
+      "RISK-BIO-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT02.01-02-T03",
+     "sequence": 3,
+     "name": "Perform approved routine servicing",
+     "scope": "Perform the site-approved routine servicing actions relevant to Drain and condensate trap and its condition. Use the specified consumables, settings and access controls; no repair beyond authorization.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Service completed; findings, materials and deviations recorded.",
+     "riskProfileRefs": [
+      "RISK-SLIP-INTERVENE",
+      "RISK-BIO-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT02.01-02-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm drainage flow, cover integrity and clean condition. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-SLIP-TEST",
+      "RISK-BIO-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-BIO-INTERVENE",
+    "RISK-BIO-ISOLATE",
+    "RISK-BIO-OBSERVE",
+    "RISK-BIO-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-TEST",
+    "RISK-SLIP-INTERVENE",
+    "RISK-SLIP-ISOLATE",
+    "RISK-SLIP-OBSERVE",
+    "RISK-SLIP-TEST"
+   ],
+   "hazardProfileRefs": [
+    "SLIP",
+    "BIO",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0666-MT02.03-01",
+   "assemblyTypeCode": "ASM-T-0666",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.03",
+   "name": "Condition-based evaluation — Drain and condensate trap",
+   "activityKey": "CONDITION_CHECK",
+   "description": "Assess measured condition of Drain and condensate trap and determine need for intervention.",
+   "trigger": "Condition indication or threshold excursion before failure",
+   "nature": "CHECK",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 25,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Unobstructed drainage; secure cover and no unacceptable leakage",
+   "tasks": [
+    {
+     "code": "ASM-T-0666-MT02.03-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Drain and condensate trap; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-SLIP-ISOLATE",
+      "RISK-BIO-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT02.03-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Inspect covers, obstructions, leakage, ponding and accessible flow path. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-SLIP-OBSERVE",
+      "RISK-BIO-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT02.03-01-T03",
+     "sequence": 3,
+     "name": "Evaluate condition against limits",
+     "scope": "Compare as-found measurements to documented OEM or site limits and condition history; identify threshold excursion.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Condition disposition and recommended action.",
+     "riskProfileRefs": [
+      "RISK-SLIP-REVIEW",
+      "RISK-BIO-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-BIO-ISOLATE",
+    "RISK-BIO-OBSERVE",
+    "RISK-BIO-REVIEW",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-REVIEW",
+    "RISK-SLIP-ISOLATE",
+    "RISK-SLIP-OBSERVE",
+    "RISK-SLIP-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "SLIP",
+    "BIO",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0666-MT03.01-01",
+   "assemblyTypeCode": "ASM-T-0666",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.01",
+   "name": "Eliminate observed defect — Drain and condensate trap",
+   "activityKey": "DEFECT",
+   "description": "Correct specific observed defect on Drain and condensate trap.",
+   "trigger": "Defect identified before active functional failure",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 55,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Unobstructed drainage; secure cover and no unacceptable leakage",
+   "tasks": [
+    {
+     "code": "ASM-T-0666-MT03.01-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Drain and condensate trap; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-SLIP-ISOLATE",
+      "RISK-BIO-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.01-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Inspect covers, obstructions, leakage, ponding and accessible flow path. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-SLIP-OBSERVE",
+      "RISK-BIO-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.01-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Restore drainage capacity or renew damaged covers and connections using approved access and hygiene procedure. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-SLIP-INTERVENE",
+      "RISK-BIO-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.01-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm drainage flow, cover integrity and clean condition. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-SLIP-TEST",
+      "RISK-BIO-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-BIO-INTERVENE",
+    "RISK-BIO-ISOLATE",
+    "RISK-BIO-OBSERVE",
+    "RISK-BIO-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-TEST",
+    "RISK-SLIP-INTERVENE",
+    "RISK-SLIP-ISOLATE",
+    "RISK-SLIP-OBSERVE",
+    "RISK-SLIP-TEST"
+   ],
+   "hazardProfileRefs": [
+    "SLIP",
+    "BIO",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0666-MT03.02-01",
+   "assemblyTypeCode": "ASM-T-0666",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.02",
+   "name": "Permanent rectification — Drain and condensate trap",
+   "activityKey": "PERMANENT",
+   "description": "Replace temporary correction with approved enduring solution for Drain and condensate trap.",
+   "trigger": "Temporary repair or known non-durable correction",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 60,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Unobstructed drainage; secure cover and no unacceptable leakage",
+   "tasks": [
+    {
+     "code": "ASM-T-0666-MT03.02-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Drain and condensate trap; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-SLIP-ISOLATE",
+      "RISK-BIO-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.02-01-T02",
+     "sequence": 2,
+     "name": "Review temporary repair and permanent design",
+     "scope": "Review temporary repair evidence, approved design/specification and required engineering approval.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Permanent solution approved.",
+     "riskProfileRefs": [
+      "RISK-SLIP-REVIEW",
+      "RISK-BIO-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.02-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Restore drainage capacity or renew damaged covers and connections using approved access and hygiene procedure. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-SLIP-INTERVENE",
+      "RISK-BIO-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.02-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm drainage flow, cover integrity and clean condition. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-SLIP-TEST",
+      "RISK-BIO-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-BIO-INTERVENE",
+    "RISK-BIO-ISOLATE",
+    "RISK-BIO-REVIEW",
+    "RISK-BIO-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST",
+    "RISK-SLIP-INTERVENE",
+    "RISK-SLIP-ISOLATE",
+    "RISK-SLIP-REVIEW",
+    "RISK-SLIP-TEST"
+   ],
+   "hazardProfileRefs": [
+    "SLIP",
+    "BIO",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0666-MT03.03-01",
+   "assemblyTypeCode": "ASM-T-0666",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.03",
+   "name": "Implement verified root cause action — Drain and condensate trap",
+   "activityKey": "RCA_ACTION",
+   "description": "Implement the approved root-cause elimination measure on Drain and condensate trap.",
+   "trigger": "Approved RCA identifies an assembly-related cause",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 65,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Unobstructed drainage; secure cover and no unacceptable leakage",
+   "tasks": [
+    {
+     "code": "ASM-T-0666-MT03.03-01-T01",
+     "sequence": 1,
+     "name": "Confirm causal evidence and approved action",
+     "scope": "Link approved RCA, causal evidence and action owner. Confirm action addresses cause rather than symptom.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "RCA and action reference.",
+     "riskProfileRefs": [
+      "RISK-SLIP-REVIEW",
+      "RISK-BIO-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.03-01-T02",
+     "sequence": 2,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Drain and condensate trap; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-SLIP-ISOLATE",
+      "RISK-BIO-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.03-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Restore drainage capacity or renew damaged covers and connections using approved access and hygiene procedure. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-SLIP-INTERVENE",
+      "RISK-BIO-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.03-01-T04",
+     "sequence": 4,
+     "name": "Verify effectiveness",
+     "scope": "Confirm drainage flow, cover integrity and clean condition and establish monitoring to verify recurrence reduction over the approved period.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Immediate acceptance and follow-up effectiveness measure.",
+     "riskProfileRefs": [
+      "RISK-SLIP-TEST",
+      "RISK-BIO-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-BIO-INTERVENE",
+    "RISK-BIO-ISOLATE",
+    "RISK-BIO-REVIEW",
+    "RISK-BIO-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST",
+    "RISK-SLIP-INTERVENE",
+    "RISK-SLIP-ISOLATE",
+    "RISK-SLIP-REVIEW",
+    "RISK-SLIP-TEST"
+   ],
+   "hazardProfileRefs": [
+    "SLIP",
+    "BIO",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0666-MT03.04-01",
+   "assemblyTypeCode": "ASM-T-0666",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.04",
+   "name": "Improve reliability or maintainability — Drain and condensate trap",
+   "activityKey": "RELIABILITY",
+   "description": "Implement approved reliability improvement for Drain and condensate trap.",
+   "trigger": "Evidence of reliability weakness or recurring defect",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 65,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Unobstructed drainage; secure cover and no unacceptable leakage",
+   "tasks": [
+    {
+     "code": "ASM-T-0666-MT03.04-01-T01",
+     "sequence": 1,
+     "name": "Establish reliability baseline and design scope",
+     "scope": "Compare failure history, maintainability and condition data; require approved change scope.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Baseline, target and change approval.",
+     "riskProfileRefs": [
+      "RISK-SLIP-REVIEW",
+      "RISK-BIO-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.04-01-T02",
+     "sequence": 2,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Drain and condensate trap; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-SLIP-ISOLATE",
+      "RISK-BIO-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.04-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Restore drainage capacity or renew damaged covers and connections using approved access and hygiene procedure. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-SLIP-INTERVENE",
+      "RISK-BIO-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.04-01-T04",
+     "sequence": 4,
+     "name": "Verify change and monitor benefit",
+     "scope": "Confirm approved technical criteria and define post-change reliability monitoring.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Change validation, updated documentation and benefit measure.",
+     "riskProfileRefs": [
+      "RISK-SLIP-TEST",
+      "RISK-BIO-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-BIO-INTERVENE",
+    "RISK-BIO-ISOLATE",
+    "RISK-BIO-REVIEW",
+    "RISK-BIO-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST",
+    "RISK-SLIP-INTERVENE",
+    "RISK-SLIP-ISOLATE",
+    "RISK-SLIP-REVIEW",
+    "RISK-SLIP-TEST"
+   ],
+   "hazardProfileRefs": [
+    "SLIP",
+    "BIO",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0666-MT03.05-01",
+   "assemblyTypeCode": "ASM-T-0666",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.05",
+   "name": "Rectify identified safety deficiency — Drain and condensate trap",
+   "activityKey": "SAFETY_DEFECT",
+   "description": "Restore accepted safety condition for Drain and condensate trap; no release with unresolved critical defect.",
+   "trigger": "Asset-associated safety defect or failed safety requirement",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 60,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Unobstructed drainage; secure cover and no unacceptable leakage",
+   "tasks": [
+    {
+     "code": "ASM-T-0666-MT03.05-01-T01",
+     "sequence": 1,
+     "name": "Assess deficiency and establish restriction",
+     "scope": "Identify safety defect and actual hazard; document immediate isolation or restrictions under site safety governance.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Safety disposition and approved rectification.",
+     "riskProfileRefs": [
+      "RISK-SLIP-REVIEW",
+      "RISK-BIO-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.05-01-T02",
+     "sequence": 2,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Drain and condensate trap; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-SLIP-ISOLATE",
+      "RISK-BIO-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.05-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Restore drainage capacity or renew damaged covers and connections using approved access and hygiene procedure. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-SLIP-INTERVENE",
+      "RISK-BIO-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.05-01-T04",
+     "sequence": 4,
+     "name": "Independently verify safety acceptance",
+     "scope": "Qualified personnel validate affected safety measures and restore access/operation only under approved release.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Verified safety acceptance or retained restriction.",
+     "riskProfileRefs": [
+      "RISK-SLIP-TEST",
+      "RISK-BIO-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-BIO-INTERVENE",
+    "RISK-BIO-ISOLATE",
+    "RISK-BIO-REVIEW",
+    "RISK-BIO-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST",
+    "RISK-SLIP-INTERVENE",
+    "RISK-SLIP-ISOLATE",
+    "RISK-SLIP-REVIEW",
+    "RISK-SLIP-TEST"
+   ],
+   "hazardProfileRefs": [
+    "SLIP",
+    "BIO",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0666-MT03.07-01",
+   "assemblyTypeCode": "ASM-T-0666",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.07",
+   "name": "Restore intended performance — Drain and condensate trap",
+   "activityKey": "PERFORMANCE",
+   "description": "Restore performance of Drain and condensate trap to accepted condition without treating active functional failure as corrective work.",
+   "trigger": "Identified performance deterioration while required function remains available",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 55,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Unobstructed drainage; secure cover and no unacceptable leakage",
+   "tasks": [
+    {
+     "code": "ASM-T-0666-MT03.07-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Drain and condensate trap; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-SLIP-ISOLATE",
+      "RISK-BIO-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.07-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Inspect covers, obstructions, leakage, ponding and accessible flow path. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-SLIP-OBSERVE",
+      "RISK-BIO-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.07-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Restore drainage capacity or renew damaged covers and connections using approved access and hygiene procedure. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-SLIP-INTERVENE",
+      "RISK-BIO-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0666-MT03.07-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm drainage flow, cover integrity and clean condition. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-SLIP-TEST",
+      "RISK-BIO-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-BIO-INTERVENE",
+    "RISK-BIO-ISOLATE",
+    "RISK-BIO-OBSERVE",
+    "RISK-BIO-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-TEST",
+    "RISK-SLIP-INTERVENE",
+    "RISK-SLIP-ISOLATE",
+    "RISK-SLIP-OBSERVE",
+    "RISK-SLIP-TEST"
+   ],
+   "hazardProfileRefs": [
+    "SLIP",
+    "BIO",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  }
+ ]
+}

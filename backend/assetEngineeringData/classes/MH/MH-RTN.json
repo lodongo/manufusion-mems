@@ -1,0 +1,2688 @@
+[
+ {
+  "code": "MH-RTN-BEV-001",
+  "groupCode": "MH",
+  "categoryCode": "MH-RTN",
+  "subcategoryCode": "MH-RTN-BEV",
+  "name": "Returnable Glass Bottle Float",
+  "description": "Float of returnable glass bottles in trade, recorded by quantity.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-DIMENSIONS",
+   "PRF-RETURNABLE",
+   "PRF-T-RETURNABLE-POOL"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-003",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006"
+  ],
+  "attributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-WHS-023",
+   "ATT-WHS-024",
+   "ATT-WHS-025",
+   "ATT-WHS-026",
+   "ATT-PHY-017",
+   "ATT-CMR-007",
+   "ATT-PKG-003"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [
+   "RGB float",
+   "Empties"
+  ],
+  "attributeCount": 53,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-027",
+    "ATT-WHS-018",
+    "ATT-WHS-019",
+    "ATT-PHY-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "RETURNABLE_POOL",
+   "label": "Returnable containers / pooled items",
+   "guidance": "Pooled items are counted, not tagged one by one — record quantity in trade and on hand, and the deposit value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Quantity",
+    "Returnable / pooled",
+    "Deposit value",
+    "Primary material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MH-RTN-BEV-001-ASM-001",
+    "MH-RTN-BEV-001-ASM-002",
+    "MH-RTN-BEV-001-ASM-003"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "manual_returnable"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "MH-RTN-BEV-001-ASM-001",
+    "name": "Body and load surfaces",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0747"
+   },
+   {
+    "code": "MH-RTN-BEV-001-ASM-002",
+    "name": "Handles and stacking interfaces",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0748"
+   },
+   {
+    "code": "MH-RTN-BEV-001-ASM-003",
+    "name": "Closure or retaining features if fitted",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0749"
+   }
+  ]
+ },
+ {
+  "code": "MH-RTN-BEV-002",
+  "groupCode": "MH",
+  "categoryCode": "MH-RTN",
+  "subcategoryCode": "MH-RTN-BEV",
+  "name": "Plastic Crate Float",
+  "description": "Float of returnable plastic crates in the trade and at depots, recorded by quantity.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-DIMENSIONS",
+   "PRF-RETURNABLE",
+   "PRF-T-RETURNABLE-POOL"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-016",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006"
+  ],
+  "attributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-WHS-023",
+   "ATT-WHS-024",
+   "ATT-WHS-025",
+   "ATT-WHS-026",
+   "ATT-PHY-017",
+   "ATT-CMR-007",
+   "ATT-PKG-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 53,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-027",
+    "ATT-WHS-018",
+    "ATT-WHS-019",
+    "ATT-PHY-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "RETURNABLE_POOL",
+   "label": "Returnable containers / pooled items",
+   "guidance": "Pooled items are counted, not tagged one by one — record quantity in trade and on hand, and the deposit value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Quantity",
+    "Returnable / pooled",
+    "Deposit value",
+    "Primary material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MH-RTN-BEV-002-ASM-001",
+    "MH-RTN-BEV-002-ASM-002",
+    "MH-RTN-BEV-002-ASM-003"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "manual_returnable"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "MH-RTN-BEV-002-ASM-001",
+    "name": "Body and load surfaces",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0747"
+   },
+   {
+    "code": "MH-RTN-BEV-002-ASM-002",
+    "name": "Handles and stacking interfaces",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0748"
+   },
+   {
+    "code": "MH-RTN-BEV-002-ASM-003",
+    "name": "Closure or retaining features if fitted",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0749"
+   }
+  ]
+ },
+ {
+  "code": "MH-RTN-BEV-003",
+  "groupCode": "MH",
+  "categoryCode": "MH-RTN",
+  "subcategoryCode": "MH-RTN-BEV",
+  "name": "Beer / Beverage Keg",
+  "description": "Stainless keg for draught beer or soft drinks.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-DIMENSIONS",
+   "PRF-RETURNABLE",
+   "PRF-T-RETURNABLE-POOL"
+  ],
+  "specificAttributes": [
+   "ATT-PHY-017",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006"
+  ],
+  "attributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-WHS-023",
+   "ATT-WHS-024",
+   "ATT-WHS-025",
+   "ATT-WHS-026",
+   "ATT-PHY-017",
+   "ATT-CMR-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 52,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-027",
+    "ATT-WHS-018",
+    "ATT-WHS-019",
+    "ATT-PHY-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "RETURNABLE_POOL",
+   "label": "Returnable containers / pooled items",
+   "guidance": "Pooled items are counted, not tagged one by one — record quantity in trade and on hand, and the deposit value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Quantity",
+    "Returnable / pooled",
+    "Deposit value",
+    "Primary material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MH-RTN-BEV-003-ASM-001",
+    "MH-RTN-BEV-003-ASM-002",
+    "MH-RTN-BEV-003-ASM-003"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "manual_returnable"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "MH-RTN-BEV-003-ASM-001",
+    "name": "Body and load surfaces",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0747"
+   },
+   {
+    "code": "MH-RTN-BEV-003-ASM-002",
+    "name": "Handles and stacking interfaces",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0748"
+   },
+   {
+    "code": "MH-RTN-BEV-003-ASM-003",
+    "name": "Closure or retaining features if fitted",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0749"
+   }
+  ]
+ },
+ {
+  "code": "MH-RTN-BEV-004",
+  "groupCode": "MH",
+  "categoryCode": "MH-RTN",
+  "subcategoryCode": "MH-RTN-BEV",
+  "name": "Large Water Bottle (18.9 L)",
+  "description": "Returnable polycarbonate or PET bottle for dispensers.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-DIMENSIONS",
+   "PRF-RETURNABLE",
+   "PRF-T-RETURNABLE-POOL"
+  ],
+  "specificAttributes": [
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006"
+  ],
+  "attributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-WHS-023",
+   "ATT-WHS-024",
+   "ATT-WHS-025",
+   "ATT-WHS-026",
+   "ATT-PHY-017",
+   "ATT-CMR-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 52,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-027",
+    "ATT-WHS-018",
+    "ATT-WHS-019",
+    "ATT-PHY-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "RETURNABLE_POOL",
+   "label": "Returnable containers / pooled items",
+   "guidance": "Pooled items are counted, not tagged one by one — record quantity in trade and on hand, and the deposit value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Quantity",
+    "Returnable / pooled",
+    "Deposit value",
+    "Primary material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MH-RTN-BEV-004-ASM-001",
+    "MH-RTN-BEV-004-ASM-002",
+    "MH-RTN-BEV-004-ASM-003"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "manual_returnable"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "MH-RTN-BEV-004-ASM-001",
+    "name": "Body and load surfaces",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0747"
+   },
+   {
+    "code": "MH-RTN-BEV-004-ASM-002",
+    "name": "Handles and stacking interfaces",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0748"
+   },
+   {
+    "code": "MH-RTN-BEV-004-ASM-003",
+    "name": "Closure or retaining features if fitted",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0749"
+   }
+  ]
+ },
+ {
+  "code": "MH-RTN-BEV-005",
+  "groupCode": "MH",
+  "categoryCode": "MH-RTN",
+  "subcategoryCode": "MH-RTN-BEV",
+  "name": "CO2 Cylinder Float",
+  "description": "Cylinders supplied to customers with CO2.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-DIMENSIONS",
+   "PRF-RETURNABLE",
+   "PRF-T-RETURNABLE-POOL"
+  ],
+  "specificAttributes": [
+   "ATT-WHS-021",
+   "ATT-WHS-022",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006"
+  ],
+  "attributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-WHS-023",
+   "ATT-WHS-024",
+   "ATT-WHS-025",
+   "ATT-WHS-026",
+   "ATT-PHY-017",
+   "ATT-CMR-007",
+   "ATT-WHS-021",
+   "ATT-WHS-022"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-027",
+    "ATT-WHS-018",
+    "ATT-WHS-019",
+    "ATT-PHY-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "RETURNABLE_POOL",
+   "label": "Returnable containers / pooled items",
+   "guidance": "Pooled items are counted, not tagged one by one — record quantity in trade and on hand, and the deposit value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Quantity",
+    "Returnable / pooled",
+    "Deposit value",
+    "Primary material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MH-RTN-BEV-005-ASM-001",
+    "MH-RTN-BEV-005-ASM-002",
+    "MH-RTN-BEV-005-ASM-003"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "manual_returnable"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "MH-RTN-BEV-005-ASM-001",
+    "name": "Body and load surfaces",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0747"
+   },
+   {
+    "code": "MH-RTN-BEV-005-ASM-002",
+    "name": "Handles and stacking interfaces",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0748"
+   },
+   {
+    "code": "MH-RTN-BEV-005-ASM-003",
+    "name": "Closure or retaining features if fitted",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0749"
+   }
+  ]
+ },
+ {
+  "code": "MH-RTN-IND-001",
+  "groupCode": "MH",
+  "categoryCode": "MH-RTN",
+  "subcategoryCode": "MH-RTN-IND",
+  "name": "Pallet Pool",
+  "description": "Wooden or plastic pallets recorded by quantity.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-DIMENSIONS",
+   "PRF-RETURNABLE",
+   "PRF-T-RETURNABLE-POOL"
+  ],
+  "specificAttributes": [
+   "ATT-PKG-017",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006"
+  ],
+  "attributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-WHS-023",
+   "ATT-WHS-024",
+   "ATT-WHS-025",
+   "ATT-WHS-026",
+   "ATT-PHY-017",
+   "ATT-CMR-007",
+   "ATT-PKG-017"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 53,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-027",
+    "ATT-WHS-018",
+    "ATT-WHS-019",
+    "ATT-PHY-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "RETURNABLE_POOL",
+   "label": "Returnable containers / pooled items",
+   "guidance": "Pooled items are counted, not tagged one by one — record quantity in trade and on hand, and the deposit value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Quantity",
+    "Returnable / pooled",
+    "Deposit value",
+    "Primary material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MH-RTN-IND-001-ASM-001",
+    "MH-RTN-IND-001-ASM-002",
+    "MH-RTN-IND-001-ASM-003"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "manual_returnable"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "MH-RTN-IND-001-ASM-001",
+    "name": "Body and load surfaces",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0747"
+   },
+   {
+    "code": "MH-RTN-IND-001-ASM-002",
+    "name": "Handles and stacking interfaces",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0748"
+   },
+   {
+    "code": "MH-RTN-IND-001-ASM-003",
+    "name": "Closure or retaining features if fitted",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0749"
+   }
+  ]
+ },
+ {
+  "code": "MH-RTN-IND-002",
+  "groupCode": "MH",
+  "categoryCode": "MH-RTN",
+  "subcategoryCode": "MH-RTN-IND",
+  "name": "IBC (Intermediate Bulk Container)",
+  "description": "Caged 1,000 L tote for liquids, reused between filling and emptying.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-DIMENSIONS",
+   "PRF-RETURNABLE",
+   "PRF-T-RETURNABLE-POOL"
+  ],
+  "specificAttributes": [
+   "ATT-PHY-017",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006"
+  ],
+  "attributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-WHS-023",
+   "ATT-WHS-024",
+   "ATT-WHS-025",
+   "ATT-WHS-026",
+   "ATT-PHY-017",
+   "ATT-CMR-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 52,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-027",
+    "ATT-WHS-018",
+    "ATT-WHS-019",
+    "ATT-PHY-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "RETURNABLE_POOL",
+   "label": "Returnable containers / pooled items",
+   "guidance": "Pooled items are counted, not tagged one by one — record quantity in trade and on hand, and the deposit value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Quantity",
+    "Returnable / pooled",
+    "Deposit value",
+    "Primary material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MH-RTN-IND-002-ASM-001",
+    "MH-RTN-IND-002-ASM-002",
+    "MH-RTN-IND-002-ASM-003"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "manual_returnable"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "MH-RTN-IND-002-ASM-001",
+    "name": "Body and load surfaces",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0747"
+   },
+   {
+    "code": "MH-RTN-IND-002-ASM-002",
+    "name": "Handles and stacking interfaces",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0748"
+   },
+   {
+    "code": "MH-RTN-IND-002-ASM-003",
+    "name": "Closure or retaining features if fitted",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0749"
+   }
+  ]
+ },
+ {
+  "code": "MH-RTN-IND-003",
+  "groupCode": "MH",
+  "categoryCode": "MH-RTN",
+  "subcategoryCode": "MH-RTN-IND",
+  "name": "Steel / Plastic Drum Float",
+  "description": "Float of steel or plastic drums reused for chemicals, oils or concentrates.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-DIMENSIONS",
+   "PRF-RETURNABLE",
+   "PRF-T-RETURNABLE-POOL"
+  ],
+  "specificAttributes": [
+   "ATT-PHY-017",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006"
+  ],
+  "attributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-WHS-023",
+   "ATT-WHS-024",
+   "ATT-WHS-025",
+   "ATT-WHS-026",
+   "ATT-PHY-017",
+   "ATT-CMR-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 52,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-027",
+    "ATT-WHS-018",
+    "ATT-WHS-019",
+    "ATT-PHY-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "RETURNABLE_POOL",
+   "label": "Returnable containers / pooled items",
+   "guidance": "Pooled items are counted, not tagged one by one — record quantity in trade and on hand, and the deposit value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Quantity",
+    "Returnable / pooled",
+    "Deposit value",
+    "Primary material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MH-RTN-IND-003-ASM-001",
+    "MH-RTN-IND-003-ASM-002",
+    "MH-RTN-IND-003-ASM-003"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "manual_returnable"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "MH-RTN-IND-003-ASM-001",
+    "name": "Body and load surfaces",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0747"
+   },
+   {
+    "code": "MH-RTN-IND-003-ASM-002",
+    "name": "Handles and stacking interfaces",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0748"
+   },
+   {
+    "code": "MH-RTN-IND-003-ASM-003",
+    "name": "Closure or retaining features if fitted",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0749"
+   }
+  ]
+ },
+ {
+  "code": "MH-RTN-IND-004",
+  "groupCode": "MH",
+  "categoryCode": "MH-RTN",
+  "subcategoryCode": "MH-RTN-IND",
+  "name": "Roll Cage / Trolley",
+  "description": "Wheeled roll cages and trolleys used in distribution and retail delivery.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-DIMENSIONS",
+   "PRF-RETURNABLE",
+   "PRF-T-RETURNABLE-POOL"
+  ],
+  "specificAttributes": [
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006"
+  ],
+  "attributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-WHS-023",
+   "ATT-WHS-024",
+   "ATT-WHS-025",
+   "ATT-WHS-026",
+   "ATT-PHY-017",
+   "ATT-CMR-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 52,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-027",
+    "ATT-WHS-018",
+    "ATT-WHS-019",
+    "ATT-PHY-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "RETURNABLE_POOL",
+   "label": "Returnable containers / pooled items",
+   "guidance": "Pooled items are counted, not tagged one by one — record quantity in trade and on hand, and the deposit value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Quantity",
+    "Returnable / pooled",
+    "Deposit value",
+    "Primary material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MH-RTN-IND-004-ASM-001",
+    "MH-RTN-IND-004-ASM-002",
+    "MH-RTN-IND-004-ASM-003"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "manual_returnable"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "MH-RTN-IND-004-ASM-001",
+    "name": "Body and load surfaces",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0747"
+   },
+   {
+    "code": "MH-RTN-IND-004-ASM-002",
+    "name": "Handles and stacking interfaces",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0748"
+   },
+   {
+    "code": "MH-RTN-IND-004-ASM-003",
+    "name": "Closure or retaining features if fitted",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0749"
+   }
+  ]
+ },
+ {
+  "code": "MH-RTN-IND-005",
+  "groupCode": "MH",
+  "categoryCode": "MH-RTN",
+  "subcategoryCode": "MH-RTN-IND",
+  "name": "Plastic Tote / Bin",
+  "description": "Reusable totes for picking and transport.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-DIMENSIONS",
+   "PRF-RETURNABLE",
+   "PRF-T-RETURNABLE-POOL"
+  ],
+  "specificAttributes": [
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006"
+  ],
+  "attributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-WHS-023",
+   "ATT-WHS-024",
+   "ATT-WHS-025",
+   "ATT-WHS-026",
+   "ATT-PHY-017",
+   "ATT-CMR-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 52,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-027",
+    "ATT-WHS-018",
+    "ATT-WHS-019",
+    "ATT-PHY-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "RETURNABLE_POOL",
+   "label": "Returnable containers / pooled items",
+   "guidance": "Pooled items are counted, not tagged one by one — record quantity in trade and on hand, and the deposit value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Quantity",
+    "Returnable / pooled",
+    "Deposit value",
+    "Primary material",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MH-RTN-IND-005-ASM-001",
+    "MH-RTN-IND-005-ASM-002",
+    "MH-RTN-IND-005-ASM-003"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "manual_returnable"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "MH-RTN-IND-005-ASM-001",
+    "name": "Body and load surfaces",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0747"
+   },
+   {
+    "code": "MH-RTN-IND-005-ASM-002",
+    "name": "Handles and stacking interfaces",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0748"
+   },
+   {
+    "code": "MH-RTN-IND-005-ASM-003",
+    "name": "Closure or retaining features if fitted",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0749"
+   }
+  ]
+ },
+ {
+  "code": "MH-RTN-IND-006",
+  "groupCode": "MH",
+  "categoryCode": "MH-RTN",
+  "subcategoryCode": "MH-RTN-IND",
+  "name": "Gas Cylinder Fleet",
+  "description": "Owned high-pressure gas cylinders tracked by serial and test date.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-DIMENSIONS",
+   "PRF-RETURNABLE",
+   "PRF-STATUTORY",
+   "PRF-T-RETURNABLE-POOL"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-051",
+   "ATT-WHS-021",
+   "ATT-WHS-022",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006"
+  ],
+  "attributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-WHS-023",
+   "ATT-WHS-024",
+   "ATT-WHS-025",
+   "ATT-WHS-026",
+   "ATT-PHY-017",
+   "ATT-CMR-007",
+   "ATT-MNT-008",
+   "ATT-MNT-009",
+   "ATT-MNT-010",
+   "ATT-FLD-051",
+   "ATT-WHS-021",
+   "ATT-WHS-022"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-027",
+    "ATT-WHS-018",
+    "ATT-WHS-019",
+    "ATT-PHY-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "RETURNABLE_POOL",
+   "label": "Returnable containers / pooled items",
+   "guidance": "Pooled items are counted, not tagged one by one — record quantity in trade and on hand, and the deposit value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Quantity",
+    "Returnable / pooled",
+    "Deposit value",
+    "Primary material",
+    "Asset name",
+    "Lifecycle status",
+    "Statutory inspection required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MH-RTN-IND-006-ASM-001",
+    "MH-RTN-IND-006-ASM-002",
+    "MH-RTN-IND-006-ASM-003"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "manual_returnable"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "MH-RTN-IND-006-ASM-001",
+    "name": "Body and load surfaces",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0747"
+   },
+   {
+    "code": "MH-RTN-IND-006-ASM-002",
+    "name": "Handles and stacking interfaces",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0748"
+   },
+   {
+    "code": "MH-RTN-IND-006-ASM-003",
+    "name": "Closure or retaining features if fitted",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0749"
+   }
+  ]
+ },
+ {
+  "code": "MH-RTN-IND-007",
+  "groupCode": "MH",
+  "categoryCode": "MH-RTN",
+  "subcategoryCode": "MH-RTN-IND",
+  "name": "Shipping Container",
+  "description": "ISO container used for storage or transport.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-DIMENSIONS",
+   "PRF-RETURNABLE",
+   "PRF-T-RETURNABLE-POOL"
+  ],
+  "specificAttributes": [
+   "ATT-WHS-020",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006"
+  ],
+  "attributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-WHS-023",
+   "ATT-WHS-024",
+   "ATT-WHS-025",
+   "ATT-WHS-026",
+   "ATT-PHY-017",
+   "ATT-CMR-007",
+   "ATT-WHS-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019",
+   "ATT-PHY-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-WHS-020"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 10,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 53,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10708010",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61008010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10808010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-027",
+    "ATT-WHS-018",
+    "ATT-WHS-019",
+    "ATT-PHY-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-WHS-020"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "RETURNABLE_POOL",
+   "label": "Returnable containers / pooled items",
+   "guidance": "Pooled items are counted, not tagged one by one — record quantity in trade and on hand, and the deposit value.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Looked after by your own team or a general contractor."
+   },
+   "mandatory": [
+    "Quantity",
+    "Returnable / pooled",
+    "Deposit value",
+    "Primary material",
+    "Asset name",
+    "Lifecycle status",
+    "Container size"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MH-RTN-IND-007-ASM-001",
+    "MH-RTN-IND-007-ASM-002",
+    "MH-RTN-IND-007-ASM-003"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "manual_returnable"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 3
+  },
+  "assemblies": [
+   {
+    "code": "MH-RTN-IND-007-ASM-001",
+    "name": "Body and load surfaces",
+    "technicalFamilyCode": "SURFACE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0747"
+   },
+   {
+    "code": "MH-RTN-IND-007-ASM-002",
+    "name": "Handles and stacking interfaces",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0748"
+   },
+   {
+    "code": "MH-RTN-IND-007-ASM-003",
+    "name": "Closure or retaining features if fitted",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "manual_returnable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0749"
+   }
+  ]
+ }
+]

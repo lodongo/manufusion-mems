@@ -11,3 +11,4 @@ logs/
 .DS_Store
 gha-creds-*.json
 .tsbuild/
+backend/assetEngineeringData/release.json

@@ -1,0 +1,2104 @@
+[
+ {
+  "code": "MD-SUR-THE-001",
+  "groupCode": "MD",
+  "categoryCode": "MD-SUR",
+  "subcategoryCode": "MD-SUR-THE",
+  "name": "Operating Table",
+  "description": "Adjustable table positioning patients during surgery.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-MEDICAL",
+   "PRF-CALIBRATION",
+   "PRF-T-MEDICAL-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-MED-014",
+   "ATT-MED-015",
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003",
+   "ATT-MED-010",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-MED-004",
+   "ATT-MED-005",
+   "ATT-MED-011",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019",
+   "ATT-MED-014",
+   "ATT-MED-015"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003",
+   "ATT-MED-010",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10716040",
+    "10901100"
+   ],
+   "depreciationGLCandidates": [
+    "61016040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10816040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MED-001",
+    "ATT-MED-002",
+    "ATT-MED-003",
+    "ATT-MED-010",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "MEDICAL_DEVICE",
+   "label": "Medical device",
+   "guidance": "Model, serial and approval are on the device label and its PPB registration. Electrical safety test after every repair.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Clinical application",
+    "Medical device risk class",
+    "Regulatory approval reference",
+    "Electrical safety class",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MD-SUR-THE-001-ASM-001",
+    "MD-SUR-THE-001-ASM-002",
+    "MD-SUR-THE-001-ASM-003",
+    "MD-SUR-THE-001-ASM-004",
+    "MD-SUR-THE-001-ASM-005",
+    "MD-SUR-THE-001-ASM-006",
+    "MD-SUR-THE-001-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "medical"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "MD-SUR-THE-001-ASM-001",
+    "name": "Patient contact or sample interface",
+    "technicalFamilyCode": "MED",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0858"
+   },
+   {
+    "code": "MD-SUR-THE-001-ASM-002",
+    "name": "Measurement or therapy delivery module",
+    "technicalFamilyCode": "MED",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0859"
+   },
+   {
+    "code": "MD-SUR-THE-001-ASM-003",
+    "name": "Alarm and safety functions",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0860"
+   },
+   {
+    "code": "MD-SUR-THE-001-ASM-004",
+    "name": "Control and display assembly",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0861"
+   },
+   {
+    "code": "MD-SUR-THE-001-ASM-005",
+    "name": "Power supply and battery",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0862"
+   },
+   {
+    "code": "MD-SUR-THE-001-ASM-006",
+    "name": "Enclosure and mounting",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0863"
+   },
+   {
+    "code": "MD-SUR-THE-001-ASM-007",
+    "name": "Connection and accessory interface",
+    "technicalFamilyCode": "MED",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0864"
+   }
+  ]
+ },
+ {
+  "code": "MD-SUR-THE-002",
+  "groupCode": "MD",
+  "categoryCode": "MD-SUR",
+  "subcategoryCode": "MD-SUR-THE",
+  "name": "Surgical Light",
+  "description": "Shadow-free theatre light illuminating the surgical field.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-MEDICAL",
+   "PRF-CALIBRATION",
+   "PRF-T-MEDICAL-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003",
+   "ATT-MED-010",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-MED-004",
+   "ATT-MED-005",
+   "ATT-MED-011",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003",
+   "ATT-MED-010",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10716040",
+    "10901100"
+   ],
+   "depreciationGLCandidates": [
+    "61016040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10816040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MED-001",
+    "ATT-MED-002",
+    "ATT-MED-003",
+    "ATT-MED-010",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "MEDICAL_DEVICE",
+   "label": "Medical device",
+   "guidance": "Model, serial and approval are on the device label and its PPB registration. Electrical safety test after every repair.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Clinical application",
+    "Medical device risk class",
+    "Regulatory approval reference",
+    "Electrical safety class",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MD-SUR-THE-002-ASM-001",
+    "MD-SUR-THE-002-ASM-002",
+    "MD-SUR-THE-002-ASM-003",
+    "MD-SUR-THE-002-ASM-004",
+    "MD-SUR-THE-002-ASM-005",
+    "MD-SUR-THE-002-ASM-006",
+    "MD-SUR-THE-002-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "medical"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "MD-SUR-THE-002-ASM-001",
+    "name": "Patient contact or sample interface",
+    "technicalFamilyCode": "MED",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0858"
+   },
+   {
+    "code": "MD-SUR-THE-002-ASM-002",
+    "name": "Measurement or therapy delivery module",
+    "technicalFamilyCode": "MED",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0859"
+   },
+   {
+    "code": "MD-SUR-THE-002-ASM-003",
+    "name": "Alarm and safety functions",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0860"
+   },
+   {
+    "code": "MD-SUR-THE-002-ASM-004",
+    "name": "Control and display assembly",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0861"
+   },
+   {
+    "code": "MD-SUR-THE-002-ASM-005",
+    "name": "Power supply and battery",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0862"
+   },
+   {
+    "code": "MD-SUR-THE-002-ASM-006",
+    "name": "Enclosure and mounting",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0863"
+   },
+   {
+    "code": "MD-SUR-THE-002-ASM-007",
+    "name": "Connection and accessory interface",
+    "technicalFamilyCode": "MED",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0864"
+   }
+  ]
+ },
+ {
+  "code": "MD-SUR-THE-003",
+  "groupCode": "MD",
+  "categoryCode": "MD-SUR",
+  "subcategoryCode": "MD-SUR-THE",
+  "name": "Electrosurgical Unit",
+  "description": "Diathermy unit cutting and coagulating tissue with electrical current.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-MEDICAL",
+   "PRF-CALIBRATION",
+   "PRF-T-MEDICAL-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003",
+   "ATT-MED-010",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-MED-004",
+   "ATT-MED-005",
+   "ATT-MED-011",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003",
+   "ATT-MED-010",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10716040",
+    "10901100"
+   ],
+   "depreciationGLCandidates": [
+    "61016040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10816040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MED-001",
+    "ATT-MED-002",
+    "ATT-MED-003",
+    "ATT-MED-010",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "MEDICAL_DEVICE",
+   "label": "Medical device",
+   "guidance": "Model, serial and approval are on the device label and its PPB registration. Electrical safety test after every repair.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Clinical application",
+    "Medical device risk class",
+    "Regulatory approval reference",
+    "Electrical safety class",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MD-SUR-THE-003-ASM-001",
+    "MD-SUR-THE-003-ASM-002",
+    "MD-SUR-THE-003-ASM-003",
+    "MD-SUR-THE-003-ASM-004",
+    "MD-SUR-THE-003-ASM-005",
+    "MD-SUR-THE-003-ASM-006",
+    "MD-SUR-THE-003-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "medical"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "MD-SUR-THE-003-ASM-001",
+    "name": "Patient contact or sample interface",
+    "technicalFamilyCode": "MED",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0858"
+   },
+   {
+    "code": "MD-SUR-THE-003-ASM-002",
+    "name": "Measurement or therapy delivery module",
+    "technicalFamilyCode": "MED",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0859"
+   },
+   {
+    "code": "MD-SUR-THE-003-ASM-003",
+    "name": "Alarm and safety functions",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0860"
+   },
+   {
+    "code": "MD-SUR-THE-003-ASM-004",
+    "name": "Control and display assembly",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0861"
+   },
+   {
+    "code": "MD-SUR-THE-003-ASM-005",
+    "name": "Power supply and battery",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0862"
+   },
+   {
+    "code": "MD-SUR-THE-003-ASM-006",
+    "name": "Enclosure and mounting",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0863"
+   },
+   {
+    "code": "MD-SUR-THE-003-ASM-007",
+    "name": "Connection and accessory interface",
+    "technicalFamilyCode": "MED",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0864"
+   }
+  ]
+ },
+ {
+  "code": "MD-SUR-THE-004",
+  "groupCode": "MD",
+  "categoryCode": "MD-SUR",
+  "subcategoryCode": "MD-SUR-THE",
+  "name": "Surgical Microscope",
+  "description": "Microscope magnifying the surgical field for fine procedures.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-MEDICAL",
+   "PRF-CALIBRATION",
+   "PRF-T-MEDICAL-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003",
+   "ATT-MED-010",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-MED-004",
+   "ATT-MED-005",
+   "ATT-MED-011",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003",
+   "ATT-MED-010",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10716040",
+    "10901100"
+   ],
+   "depreciationGLCandidates": [
+    "61016040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10816040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MED-001",
+    "ATT-MED-002",
+    "ATT-MED-003",
+    "ATT-MED-010",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "MEDICAL_DEVICE",
+   "label": "Medical device",
+   "guidance": "Model, serial and approval are on the device label and its PPB registration. Electrical safety test after every repair.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Clinical application",
+    "Medical device risk class",
+    "Regulatory approval reference",
+    "Electrical safety class",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MD-SUR-THE-004-ASM-001",
+    "MD-SUR-THE-004-ASM-002",
+    "MD-SUR-THE-004-ASM-003",
+    "MD-SUR-THE-004-ASM-004",
+    "MD-SUR-THE-004-ASM-005",
+    "MD-SUR-THE-004-ASM-006",
+    "MD-SUR-THE-004-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "medical"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "MD-SUR-THE-004-ASM-001",
+    "name": "Patient contact or sample interface",
+    "technicalFamilyCode": "MED",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0858"
+   },
+   {
+    "code": "MD-SUR-THE-004-ASM-002",
+    "name": "Measurement or therapy delivery module",
+    "technicalFamilyCode": "MED",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0859"
+   },
+   {
+    "code": "MD-SUR-THE-004-ASM-003",
+    "name": "Alarm and safety functions",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0860"
+   },
+   {
+    "code": "MD-SUR-THE-004-ASM-004",
+    "name": "Control and display assembly",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0861"
+   },
+   {
+    "code": "MD-SUR-THE-004-ASM-005",
+    "name": "Power supply and battery",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0862"
+   },
+   {
+    "code": "MD-SUR-THE-004-ASM-006",
+    "name": "Enclosure and mounting",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0863"
+   },
+   {
+    "code": "MD-SUR-THE-004-ASM-007",
+    "name": "Connection and accessory interface",
+    "technicalFamilyCode": "MED",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "medical",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0864"
+   }
+  ]
+ },
+ {
+  "code": "MD-SUR-CSD-001",
+  "groupCode": "MD",
+  "categoryCode": "MD-SUR",
+  "subcategoryCode": "MD-SUR-CSD",
+  "name": "Medical Steam Steriliser",
+  "description": "Steam autoclave sterilising surgical instruments and linen.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-MEDICAL",
+   "PRF-CALIBRATION",
+   "PRF-PRESSURE-EQ",
+   "PRF-STATUTORY",
+   "PRF-T-MEDICAL-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003",
+   "ATT-MED-010",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-MED-004",
+   "ATT-MED-005",
+   "ATT-MED-011",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019",
+   "ATT-FLD-005",
+   "ATT-FLD-007",
+   "ATT-FLD-008",
+   "ATT-FLD-009",
+   "ATT-FLD-029",
+   "ATT-FLD-030",
+   "ATT-MNT-008",
+   "ATT-MNT-009",
+   "ATT-MNT-010"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003",
+   "ATT-MED-010",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016",
+   "ATT-MNT-008"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 69,
+  "requiredAttributeCount": 11,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10716040",
+    "10901100"
+   ],
+   "depreciationGLCandidates": [
+    "61016040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10816040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MED-001",
+    "ATT-MED-002",
+    "ATT-MED-003",
+    "ATT-MED-010",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016",
+    "ATT-MNT-008"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "MEDICAL_DEVICE",
+   "label": "Medical device",
+   "guidance": "Model, serial and approval are on the device label and its PPB registration. Electrical safety test after every repair.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Clinical application",
+    "Medical device risk class",
+    "Regulatory approval reference",
+    "Electrical safety class",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required",
+    "Statutory inspection required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MD-SUR-CSD-001-ASM-001",
+    "MD-SUR-CSD-001-ASM-002",
+    "MD-SUR-CSD-001-ASM-003",
+    "MD-SUR-CSD-001-ASM-004",
+    "MD-SUR-CSD-001-ASM-005",
+    "MD-SUR-CSD-001-ASM-006"
+   ],
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "medical_sterilizer"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "engineeringAssetCode": "AEL-AST-0170",
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "MD-SUR-CSD-001-ASM-001",
+    "name": "Sterilization chamber and door",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0865"
+   },
+   {
+    "code": "MD-SUR-CSD-001-ASM-002",
+    "name": "Door interlock and protection",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0866"
+   },
+   {
+    "code": "MD-SUR-CSD-001-ASM-003",
+    "name": "Steam or heat supply",
+    "technicalFamilyCode": "STEAM",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0867"
+   },
+   {
+    "code": "MD-SUR-CSD-001-ASM-004",
+    "name": "Vacuum and drain system",
+    "technicalFamilyCode": "VAC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0868"
+   },
+   {
+    "code": "MD-SUR-CSD-001-ASM-005",
+    "name": "Temperature and pressure sensors",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0869"
+   },
+   {
+    "code": "MD-SUR-CSD-001-ASM-006",
+    "name": "Cycle controller and records",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0870"
+   }
+  ]
+ },
+ {
+  "code": "MD-SUR-CSD-002",
+  "groupCode": "MD",
+  "categoryCode": "MD-SUR",
+  "subcategoryCode": "MD-SUR-CSD",
+  "name": "Washer-Disinfector",
+  "description": "Machine cleaning and thermally disinfecting instruments before sterilisation.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-MEDICAL",
+   "PRF-CALIBRATION",
+   "PRF-T-MEDICAL-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003",
+   "ATT-MED-010",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-MED-004",
+   "ATT-MED-005",
+   "ATT-MED-011",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003",
+   "ATT-MED-010",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10716040",
+    "10901100"
+   ],
+   "depreciationGLCandidates": [
+    "61016040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10816040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MED-001",
+    "ATT-MED-002",
+    "ATT-MED-003",
+    "ATT-MED-010",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "MEDICAL_DEVICE",
+   "label": "Medical device",
+   "guidance": "Model, serial and approval are on the device label and its PPB registration. Electrical safety test after every repair.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Clinical application",
+    "Medical device risk class",
+    "Regulatory approval reference",
+    "Electrical safety class",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MD-SUR-CSD-002-ASM-001",
+    "MD-SUR-CSD-002-ASM-002",
+    "MD-SUR-CSD-002-ASM-003",
+    "MD-SUR-CSD-002-ASM-004",
+    "MD-SUR-CSD-002-ASM-005",
+    "MD-SUR-CSD-002-ASM-006"
+   ],
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "medical_sterilizer"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "MD-SUR-CSD-002-ASM-001",
+    "name": "Sterilization chamber and door",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0865"
+   },
+   {
+    "code": "MD-SUR-CSD-002-ASM-002",
+    "name": "Door interlock and protection",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0866"
+   },
+   {
+    "code": "MD-SUR-CSD-002-ASM-003",
+    "name": "Steam or heat supply",
+    "technicalFamilyCode": "STEAM",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0867"
+   },
+   {
+    "code": "MD-SUR-CSD-002-ASM-004",
+    "name": "Vacuum and drain system",
+    "technicalFamilyCode": "VAC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0868"
+   },
+   {
+    "code": "MD-SUR-CSD-002-ASM-005",
+    "name": "Temperature and pressure sensors",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0869"
+   },
+   {
+    "code": "MD-SUR-CSD-002-ASM-006",
+    "name": "Cycle controller and records",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0870"
+   }
+  ]
+ },
+ {
+  "code": "MD-SUR-CSD-003",
+  "groupCode": "MD",
+  "categoryCode": "MD-SUR",
+  "subcategoryCode": "MD-SUR-CSD",
+  "name": "Low-Temperature Steriliser",
+  "description": "Hydrogen peroxide plasma or ethylene oxide steriliser for heat-sensitive devices.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-MEDICAL",
+   "PRF-CALIBRATION",
+   "PRF-T-MEDICAL-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003",
+   "ATT-MED-010",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-MED-004",
+   "ATT-MED-005",
+   "ATT-MED-011",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-MED-001",
+   "ATT-MED-002",
+   "ATT-MED-003",
+   "ATT-MED-010",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 60,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10716040",
+    "10901100"
+   ],
+   "depreciationGLCandidates": [
+    "61016040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10816040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-MED-001",
+    "ATT-MED-002",
+    "ATT-MED-003",
+    "ATT-MED-010",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "MEDICAL_DEVICE",
+   "label": "Medical device",
+   "guidance": "Model, serial and approval are on the device label and its PPB registration. Electrical safety test after every repair.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Clinical application",
+    "Medical device risk class",
+    "Regulatory approval reference",
+    "Electrical safety class",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "MD-SUR-CSD-003-ASM-001",
+    "MD-SUR-CSD-003-ASM-002",
+    "MD-SUR-CSD-003-ASM-003",
+    "MD-SUR-CSD-003-ASM-004",
+    "MD-SUR-CSD-003-ASM-005",
+    "MD-SUR-CSD-003-ASM-006"
+   ],
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "medical_sterilizer"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SPECIALIST_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "MD-SUR-CSD-003-ASM-001",
+    "name": "Sterilization chamber and door",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0865"
+   },
+   {
+    "code": "MD-SUR-CSD-003-ASM-002",
+    "name": "Door interlock and protection",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0866"
+   },
+   {
+    "code": "MD-SUR-CSD-003-ASM-003",
+    "name": "Steam or heat supply",
+    "technicalFamilyCode": "STEAM",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0867"
+   },
+   {
+    "code": "MD-SUR-CSD-003-ASM-004",
+    "name": "Vacuum and drain system",
+    "technicalFamilyCode": "VAC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0868"
+   },
+   {
+    "code": "MD-SUR-CSD-003-ASM-005",
+    "name": "Temperature and pressure sensors",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0869"
+   },
+   {
+    "code": "MD-SUR-CSD-003-ASM-006",
+    "name": "Cycle controller and records",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SPECIALIST_TEMPLATE",
+    "sourceTemplateCode": "medical_sterilizer",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0870"
+   }
+  ]
+ }
+]

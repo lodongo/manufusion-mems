@@ -1,0 +1,1710 @@
+{
+ "code": "ASM-T-0237",
+ "name": "Filling position sensor",
+ "technicalFamilyCode": "SENSE",
+ "function": "Measure or detect a process condition — Filling position sensor",
+ "failureIndicators": [
+  "drift",
+  "unstable signal",
+  "blocked sensing",
+  "loss of output"
+ ],
+ "inspectionMethod": "Compare as-found signal and traceable reference at approved test points",
+ "acceptanceBasis": "Accuracy, repeatability and alarm response within specification",
+ "sourceTemplateCodes": [
+  "linear_filler"
+ ],
+ "applicability": "Candidate assembly definition; adopt only where verified by model documentation or physical asset survey.",
+ "maintenanceActivityCodes": [
+  "ASM-T-0237-MT01.01-01",
+  "ASM-T-0237-MT01.02-01",
+  "ASM-T-0237-MT01.03-01",
+  "ASM-T-0237-MT02.01-01",
+  "ASM-T-0237-MT02.03-01",
+  "ASM-T-0237-MT02.04-01",
+  "ASM-T-0237-MT02.01-02",
+  "ASM-T-0237-MT02.07-01",
+  "ASM-T-0237-MT02.08-01",
+  "ASM-T-0237-MT03.01-01",
+  "ASM-T-0237-MT03.02-01",
+  "ASM-T-0237-MT03.03-01",
+  "ASM-T-0237-MT03.04-01",
+  "ASM-T-0237-MT03.05-01",
+  "ASM-T-0237-MT03.06-01",
+  "ASM-T-0237-MT03.07-01",
+  "ASM-T-0237-MT02.01-03",
+  "ASM-T-0237-MT03.01-02"
+ ],
+ "status": "CANDIDATE",
+ "statutoryActivitiesGenerated": false,
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.02",
+   "reason": "Filling position sensor cannot be observed or cared for by operators during normal running; its condition is checked in the routine inspection instead."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "reason": "No statutory examination or test regime names Filling position sensor; statutory inspections are planned on the parent equipment where a regulation applies."
+  },
+  {
+   "subcategoryCode": "MT02.06",
+   "reason": "Filling position sensor is restored by replacing the component rather than by a planned overhaul, so a scheduled overhaul does not apply."
+  },
+  {
+   "subcategoryCode": "MT03.08",
+   "reason": "Filling position sensor is replaced as a unit when beyond repair, so a corrective overhaul does not apply."
+  }
+ ],
+ "activities": [
+  {
+   "code": "ASM-T-0237-MT01.01-01",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT01",
+   "maintenanceSubcategoryCode": "MT01.01",
+   "name": "Diagnose and restore total functional loss — Filling position sensor",
+   "activityKey": "RESTORE_TOTAL",
+   "description": "Restore the required function of Filling position sensor following a confirmed complete functional failure.",
+   "trigger": "Required assembly function unavailable",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Only after documented total loss of the defined required function; specialist route where required.",
+   "estimatedDurationMinutes": 55,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Accuracy, repeatability and alarm response within specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT01.01-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Filling position sensor; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT01.01-01-T02",
+     "sequence": 2,
+     "name": "Analyze fault evidence",
+     "scope": "Review event logs, prior findings and measured conditions for Filling position sensor. Identify the credible failure mode and whether repair scope needs escalation.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Evidence-supported diagnosis, fault location and proposed method.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT01.01-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair connections or replace defective sensor; use traceable calibration under approved test method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT01.01-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm accuracy, repeatability, response and diagnostics. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0237-MT01.02-01",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT01",
+   "maintenanceSubcategoryCode": "MT01.02",
+   "name": "Diagnose and restore impaired function — Filling position sensor",
+   "activityKey": "RESTORE_PARTIAL",
+   "description": "Identify the cause of degraded required function and restore Filling position sensor to accepted duty.",
+   "trigger": "Functional failure with partial duty remaining",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Only when measured performance fails a required functional standard; not merely a potential defect.",
+   "estimatedDurationMinutes": 65,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Accuracy, repeatability and alarm response within specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT01.02-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Filling position sensor; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT01.02-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Compare signal, response, physical condition and reference measurement. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ELE-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT01.02-01-T03",
+     "sequence": 3,
+     "name": "Analyze fault evidence",
+     "scope": "Review event logs, prior findings and measured conditions for Filling position sensor. Identify the credible failure mode and whether repair scope needs escalation.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Evidence-supported diagnosis, fault location and proposed method.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT01.02-01-T04",
+     "sequence": 4,
+     "name": "Implement approved rectification",
+     "scope": "Repair connections or replace defective sensor; use traceable calibration under approved test method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT01.02-01-T05",
+     "sequence": 5,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm accuracy, repeatability, response and diagnostics. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-OBSERVE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0237-MT01.03-01",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT01",
+   "maintenanceSubcategoryCode": "MT01.03",
+   "name": "Resolve intermittent functional failure — Filling position sensor",
+   "activityKey": "RESTORE_INTERMITTENT",
+   "description": "Correlate recurrence and operating context for Filling position sensor; repair the evidenced fault and verify stable function.",
+   "trigger": "Repeated transient loss of required function",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 75,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Accuracy, repeatability and alarm response within specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT01.03-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Filling position sensor; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT01.03-01-T02",
+     "sequence": 2,
+     "name": "Correlate intermittent events",
+     "scope": "Compare timestamps, operating state, alarm history and repeat conditions. Do not recreate unsafe faults.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Evidence of recurrence and credible cause.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT01.03-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair connections or replace defective sensor; use traceable calibration under approved test method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT01.03-01-T04",
+     "sequence": 4,
+     "name": "Verify stability under approved representative conditions",
+     "scope": "Review repeatability of accuracy, repeatability, response and diagnostics under approved operating conditions; no unauthorized fault reproduction.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Stable function evidence and monitoring plan.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0237-MT02.01-01",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.01",
+   "name": "Routine condition inspection — Filling position sensor",
+   "activityKey": "ROUTINE_INSPECTION",
+   "description": "Inspect Filling position sensor for deterioration before functional failure.",
+   "trigger": "Approved calendar or usage interval",
+   "nature": "CHECK",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 20,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Accuracy, repeatability and alarm response within specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT02.01-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Filling position sensor; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT02.01-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Compare signal, response, physical condition and reference measurement. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ELE-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT02.01-01-T03",
+     "sequence": 3,
+     "name": "Record inspection and raise findings",
+     "scope": "Record measured deviations, evidence and the appropriate finding classification. Do not accept defects outside approved criteria.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Inspection result and linked finding if necessary.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-OBSERVE",
+    "RISK-ELE-REVIEW",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0237-MT02.01-02",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.01",
+   "name": "Scheduled calibration or verification — Filling position sensor",
+   "activityKey": "CALIBRATE",
+   "description": "Confirm or restore measurement accuracy of Filling position sensor before functional failure.",
+   "trigger": "Approved calibration interval",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 40,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Accuracy, repeatability and alarm response within specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT02.01-02-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Filling position sensor; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT02.01-02-T02",
+     "sequence": 2,
+     "name": "Record as-found reference comparison",
+     "scope": "Compare signal, response, physical condition and reference measurement. Use traceable approved standards and assess uncertainty.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found calibration data.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT02.01-02-T03",
+     "sequence": 3,
+     "name": "Perform authorized adjustment or verification",
+     "scope": "Where adjustment is permitted, use approved method and record changes; otherwise refer for specialist service.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Adjustment/verification record.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT02.01-02-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm accuracy, repeatability, response and diagnostics. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0237-MT02.01-03",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.01",
+   "name": "Sensor alignment and signal verification — Filling position sensor",
+   "activityKey": "TECHNICAL_SENSOR_ALIGNMENT_AND_SIGNAL_VERIFICATION",
+   "description": "Compare sensor target position, switching or analog output, diagnostics and reference condition.",
+   "trigger": "Approved preventive interval or condition trigger, as appropriate for this subcategory",
+   "nature": "CHECK",
+   "applicability": "Only where the specific component/function and trigger apply; verify actual equipment configuration.",
+   "estimatedDurationMinutes": 30,
+   "durationBasis": "Sum of candidate sequential task estimates. Not an approved standard time.",
+   "expectedEndState": "Recorded position, signal and reference result.",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT02.01-03-T01",
+     "sequence": 1,
+     "name": "Review scope and prerequisites",
+     "scope": "Confirm installed Filling position sensor, approved procedure, applicable competency, isolation and hazard controls. Confirm OEM limits and acceptance criteria.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Unverified planning estimate per installed assembly; validate site/OEM standard and work conditions.",
+     "completionEvidence": "Scope, authorized safe boundary and method reference.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Actual hazard applicability, verified controls, permits and competence required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT02.01-03-T02",
+     "sequence": 2,
+     "name": "Sensor alignment and signal verification",
+     "scope": "Compare sensor target position, switching or analog output, diagnostics and reference condition.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Unverified planning estimate per installed assembly; validate site/OEM standard and work conditions.",
+     "completionEvidence": "Recorded position, signal and reference result.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Actual hazard applicability, verified controls, permits and competence required.",
+     "stage": "test",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT02.01-03-T03",
+     "sequence": 3,
+     "name": "Confirm result and disposition",
+     "scope": "Record findings for Filling position sensor, compare with authorized acceptance criteria and escalate any failed criteria. For interventions, verify restoration and obtain applicable release.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Unverified planning estimate per installed assembly; validate site/OEM standard and work conditions.",
+     "completionEvidence": "Signed result, findings and release/restriction disposition.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Actual hazard applicability, verified controls, permits and competence required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0237-MT02.03-01",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.03",
+   "name": "Condition-based evaluation — Filling position sensor",
+   "activityKey": "CONDITION_CHECK",
+   "description": "Assess measured condition of Filling position sensor and determine need for intervention.",
+   "trigger": "Condition indication or threshold excursion before failure",
+   "nature": "CHECK",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 25,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Accuracy, repeatability and alarm response within specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT02.03-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Filling position sensor; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT02.03-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Compare signal, response, physical condition and reference measurement. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ELE-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT02.03-01-T03",
+     "sequence": 3,
+     "name": "Evaluate condition against limits",
+     "scope": "Compare as-found measurements to documented OEM or site limits and condition history; identify threshold excursion.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Condition disposition and recommended action.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-OBSERVE",
+    "RISK-ELE-REVIEW",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0237-MT02.04-01",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.04",
+   "name": "Predictive trend assessment — Filling position sensor",
+   "activityKey": "TREND",
+   "description": "Assess deterioration trend for Filling position sensor; do not invent a remaining-life prediction.",
+   "trigger": "Approved predictive monitoring plan and sufficient historical measurements",
+   "nature": "CHECK",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 30,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Accuracy, repeatability and alarm response within specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT02.04-01-T01",
+     "sequence": 1,
+     "name": "Review measurement validity",
+     "scope": "Check sensor health, data completeness and comparability of operating states.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Valid trend data and uncertainty.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT02.04-01-T02",
+     "sequence": 2,
+     "name": "Collect or review condition evidence",
+     "scope": "Compare signal, response, physical condition and reference measurement. Use approved monitoring access and record load/operating context.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Condition trend inputs.",
+     "riskProfileRefs": [
+      "RISK-ELE-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT02.04-01-T03",
+     "sequence": 3,
+     "name": "Forecast and recommend",
+     "scope": "Where data and validated method permit, estimate trend and intervention window; otherwise escalate for additional data.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Forecast basis, confidence and recommended inspection/intervention date.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-OBSERVE",
+    "RISK-ELE-REVIEW",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0237-MT02.07-01",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.07",
+   "name": "Hidden-function verification — Filling position sensor",
+   "activityKey": "PROOF_TEST",
+   "description": "Verify availability of the adopted hidden or protective function associated with Filling position sensor.",
+   "trigger": "Approved proof-test interval for a protective, standby or rarely demanded function",
+   "nature": "CHECK",
+   "applicability": "Only if the assembly provides a verified hidden/protective/standby function.",
+   "estimatedDurationMinutes": 35,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Accuracy, repeatability and alarm response within specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT02.07-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Filling position sensor; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT02.07-01-T02",
+     "sequence": 2,
+     "name": "Perform approved proof test",
+     "scope": "Qualified personnel follow the approved proof-test protocol with safe management of any temporary impairment. Do not bypass a protective function outside approved procedure.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Recorded proof-test results.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT02.07-01-T03",
+     "sequence": 3,
+     "name": "Restore and validate protective function",
+     "scope": "Verify restoration, protection status and independent sign-off as required.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Protection confirmed available or equipment retained out of service.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-TEST",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0237-MT02.08-01",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.08",
+   "name": "Lay-up and preservation — Filling position sensor",
+   "activityKey": "PRESERVE",
+   "description": "Protect Filling position sensor against deterioration while not in normal service.",
+   "trigger": "Planned non-use, storage or standby",
+   "nature": "DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 30,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Accuracy, repeatability and alarm response within specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT02.08-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Filling position sensor; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT02.08-01-T02",
+     "sequence": 2,
+     "name": "Apply approved preservation measures",
+     "scope": "Use manufacturer- and site-approved lay-up controls for Filling position sensor; protect susceptible surfaces, media, storage environment and interfaces as applicable.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Preservation actions and next review date recorded.",
+     "riskProfileRefs": [
+      "RISK-ELE-PRESERVE",
+      "RISK-ERG-PRESERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "preserve",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT02.08-01-T03",
+     "sequence": 3,
+     "name": "Confirm preservation and review date",
+     "scope": "Record storage conditions, protective measures, periodic inspection need and recommissioning prerequisites.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Preservation status and review date.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-PRESERVE",
+    "RISK-ELE-REVIEW",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-PRESERVE",
+    "RISK-ERG-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0237-MT03.01-01",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.01",
+   "name": "Eliminate observed defect — Filling position sensor",
+   "activityKey": "DEFECT",
+   "description": "Correct specific observed defect on Filling position sensor.",
+   "trigger": "Defect identified before active functional failure",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 55,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Accuracy, repeatability and alarm response within specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT03.01-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Filling position sensor; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.01-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Compare signal, response, physical condition and reference measurement. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ELE-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.01-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair connections or replace defective sensor; use traceable calibration under approved test method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.01-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm accuracy, repeatability, response and diagnostics. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-OBSERVE",
+    "RISK-ELE-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0237-MT03.01-02",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.01",
+   "name": "Correct sensor or connector deficiency — Filling position sensor",
+   "activityKey": "TECHNICAL_CORRECT_SENSOR_OR_CONNECTOR_DEFICIENCY",
+   "description": "Verify actual sensor fault and approved replacement or alignment specification.",
+   "trigger": "Documented defect, performance, quality, safety or RCA evidence consistent with subcategory",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Only where the specific component/function and trigger apply; verify actual equipment configuration.",
+   "estimatedDurationMinutes": 35,
+   "durationBasis": "Sum of candidate sequential task estimates. Not an approved standard time.",
+   "expectedEndState": "As-left response and controller input evidence.",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT03.01-02-T01",
+     "sequence": 1,
+     "name": "Review scope and prerequisites",
+     "scope": "Confirm installed Filling position sensor, approved procedure, applicable competency, isolation and hazard controls. Confirm OEM limits and acceptance criteria.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Unverified planning estimate per installed assembly; validate site/OEM standard and work conditions.",
+     "completionEvidence": "Scope, authorized safe boundary and method reference.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Actual hazard applicability, verified controls, permits and competence required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.01-02-T02",
+     "sequence": 2,
+     "name": "Correct sensor or connector deficiency",
+     "scope": "Verify actual sensor fault and approved replacement or alignment specification.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Unverified planning estimate per installed assembly; validate site/OEM standard and work conditions.",
+     "completionEvidence": "As-left response and controller input evidence.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Actual hazard applicability, verified controls, permits and competence required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.01-02-T03",
+     "sequence": 3,
+     "name": "Confirm result and disposition",
+     "scope": "Record findings for Filling position sensor, compare with authorized acceptance criteria and escalate any failed criteria. For interventions, verify restoration and obtain applicable release.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Unverified planning estimate per installed assembly; validate site/OEM standard and work conditions.",
+     "completionEvidence": "Signed result, findings and release/restriction disposition.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Actual hazard applicability, verified controls, permits and competence required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0237-MT03.02-01",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.02",
+   "name": "Permanent rectification — Filling position sensor",
+   "activityKey": "PERMANENT",
+   "description": "Replace temporary correction with approved enduring solution for Filling position sensor.",
+   "trigger": "Temporary repair or known non-durable correction",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 60,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Accuracy, repeatability and alarm response within specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT03.02-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Filling position sensor; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.02-01-T02",
+     "sequence": 2,
+     "name": "Review temporary repair and permanent design",
+     "scope": "Review temporary repair evidence, approved design/specification and required engineering approval.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Permanent solution approved.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.02-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair connections or replace defective sensor; use traceable calibration under approved test method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.02-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm accuracy, repeatability, response and diagnostics. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0237-MT03.03-01",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.03",
+   "name": "Implement verified root cause action — Filling position sensor",
+   "activityKey": "RCA_ACTION",
+   "description": "Implement the approved root-cause elimination measure on Filling position sensor.",
+   "trigger": "Approved RCA identifies an assembly-related cause",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 65,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Accuracy, repeatability and alarm response within specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT03.03-01-T01",
+     "sequence": 1,
+     "name": "Confirm causal evidence and approved action",
+     "scope": "Link approved RCA, causal evidence and action owner. Confirm action addresses cause rather than symptom.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "RCA and action reference.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.03-01-T02",
+     "sequence": 2,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Filling position sensor; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.03-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair connections or replace defective sensor; use traceable calibration under approved test method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.03-01-T04",
+     "sequence": 4,
+     "name": "Verify effectiveness",
+     "scope": "Confirm accuracy, repeatability, response and diagnostics and establish monitoring to verify recurrence reduction over the approved period.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Immediate acceptance and follow-up effectiveness measure.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0237-MT03.04-01",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.04",
+   "name": "Improve reliability or maintainability — Filling position sensor",
+   "activityKey": "RELIABILITY",
+   "description": "Implement approved reliability improvement for Filling position sensor.",
+   "trigger": "Evidence of reliability weakness or recurring defect",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 65,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Accuracy, repeatability and alarm response within specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT03.04-01-T01",
+     "sequence": 1,
+     "name": "Establish reliability baseline and design scope",
+     "scope": "Compare failure history, maintainability and condition data; require approved change scope.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Baseline, target and change approval.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.04-01-T02",
+     "sequence": 2,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Filling position sensor; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.04-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair connections or replace defective sensor; use traceable calibration under approved test method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.04-01-T04",
+     "sequence": 4,
+     "name": "Verify change and monitor benefit",
+     "scope": "Confirm approved technical criteria and define post-change reliability monitoring.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Change validation, updated documentation and benefit measure.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0237-MT03.05-01",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.05",
+   "name": "Rectify identified safety deficiency — Filling position sensor",
+   "activityKey": "SAFETY_DEFECT",
+   "description": "Restore accepted safety condition for Filling position sensor; no release with unresolved critical defect.",
+   "trigger": "Asset-associated safety defect or failed safety requirement",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 60,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Accuracy, repeatability and alarm response within specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT03.05-01-T01",
+     "sequence": 1,
+     "name": "Assess deficiency and establish restriction",
+     "scope": "Identify safety defect and actual hazard; document immediate isolation or restrictions under site safety governance.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Safety disposition and approved rectification.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.05-01-T02",
+     "sequence": 2,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Filling position sensor; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.05-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair connections or replace defective sensor; use traceable calibration under approved test method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.05-01-T04",
+     "sequence": 4,
+     "name": "Independently verify safety acceptance",
+     "scope": "Qualified personnel validate affected safety measures and restore access/operation only under approved release.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Verified safety acceptance or retained restriction.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0237-MT03.06-01",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.06",
+   "name": "Rectify quality-related assembly deficiency — Filling position sensor",
+   "activityKey": "QUALITY",
+   "description": "Remove the technical cause of a quality deviation involving Filling position sensor.",
+   "trigger": "Documented equipment-related quality nonconformity",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 60,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Accuracy, repeatability and alarm response within specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT03.06-01-T01",
+     "sequence": 1,
+     "name": "Review quality defect evidence and containment",
+     "scope": "Link quality nonconformity, affected product/process and QA containment where applicable.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Quality evidence and release criteria.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.06-01-T02",
+     "sequence": 2,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Filling position sensor; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.06-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair connections or replace defective sensor; use traceable calibration under approved test method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.06-01-T04",
+     "sequence": 4,
+     "name": "Verify technical and quality acceptance",
+     "scope": "Confirm accuracy, repeatability, response and diagnostics; request independent quality release where required.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Conforming samples/test results and QA disposition.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0237-MT03.07-01",
+   "assemblyTypeCode": "ASM-T-0237",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.07",
+   "name": "Restore intended performance — Filling position sensor",
+   "activityKey": "PERFORMANCE",
+   "description": "Restore performance of Filling position sensor to accepted condition without treating active functional failure as corrective work.",
+   "trigger": "Identified performance deterioration while required function remains available",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 55,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Accuracy, repeatability and alarm response within specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0237-MT03.07-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Filling position sensor; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.07-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Compare signal, response, physical condition and reference measurement. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ELE-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.07-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair connections or replace defective sensor; use traceable calibration under approved test method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0237-MT03.07-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm accuracy, repeatability, response and diagnostics. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-OBSERVE",
+    "RISK-ELE-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  }
+ ]
+}

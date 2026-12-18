@@ -28,6 +28,8 @@ RUN if [ -n "$GCP_PROD_PROJECT_ID" ]; then \
       test -n "$VITE_FIREBASE_APP_ID"; \
     else node scripts/dev-preflight.mjs build; fi
 RUN npm run build
+# Validate the engineering library and pre-build its release so start-up publishes without re-projecting it.
+RUN node --import tsx tools/asset-engineering/release.ts
 
 FROM node:22-bookworm-slim
 WORKDIR /app

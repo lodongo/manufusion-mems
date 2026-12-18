@@ -1,0 +1,3453 @@
+[
+ {
+  "code": "TW-ELT-INS-001",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-INS",
+  "name": "Insulated fastening hand tool",
+  "description": "Reusable insulated fastening hand tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-013",
+   "ATT-TLG-012",
+   "ATT-TLG-020",
+   "ATT-TLG-021"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-013",
+   "ATT-TLG-012",
+   "ATT-TLG-020",
+   "ATT-TLG-021"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-013"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 42,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-013",
+    "ATT-TLG-012",
+    "ATT-TLG-020",
+    "ATT-TLG-021"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Working profile or tip geometry"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Insulated slotted screwdriver",
+    "Insulated Phillips screwdriver",
+    "Insulated torque screwdriver",
+    "Insulated adjustable spanner",
+    "Insulated socket",
+    "Insulated ratchet",
+    "Insulated hex key",
+    "Insulated nut driver"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-013",
+    "ATT-TLG-012",
+    "ATT-TLG-020",
+    "ATT-TLG-021"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0919",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0919"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-INS-002",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-INS",
+  "name": "Insulated gripping and cutting hand tool",
+  "description": "Reusable insulated gripping and cutting hand tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-014",
+   "ATT-TLG-020",
+   "ATT-TLG-021"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-014",
+   "ATT-TLG-020",
+   "ATT-TLG-021"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-014"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-014",
+    "ATT-TLG-020",
+    "ATT-TLG-021"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Rated working capacity (with unit)"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Insulated combination pliers",
+    "Insulated long-nose pliers",
+    "Insulated diagonal cutter",
+    "Insulated cable knife",
+    "Insulated cable cutter"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-014",
+    "ATT-TLG-020",
+    "ATT-TLG-021"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0920",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0920"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-INS-003",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-INS",
+  "name": "High-voltage remote operating tool",
+  "description": "Reusable high-voltage remote operating tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-020",
+   "ATT-TLG-021",
+   "ATT-PHY-001",
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-020",
+   "ATT-TLG-021",
+   "ATT-PHY-001",
+   "ATT-TLG-002"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-020"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 42,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-020",
+    "ATT-TLG-021",
+    "ATT-PHY-001",
+    "ATT-TLG-002"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Rated working or insulation voltage"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Insulated fuse puller",
+    "High-voltage operating stick",
+    "Hot stick clamp tool"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-020",
+    "ATT-TLG-021",
+    "ATT-PHY-001",
+    "ATT-TLG-002"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0921",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0921"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-INS-004",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-INS",
+  "name": "Insulated electrical rescue tool",
+  "description": "Reusable insulated electrical rescue tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-020",
+   "ATT-TLG-021",
+   "ATT-PHY-001"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-020",
+   "ATT-TLG-021",
+   "ATT-PHY-001"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-020"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-020",
+    "ATT-TLG-021",
+    "ATT-PHY-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Rated working or insulation voltage"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Insulated rescue hook"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-020",
+    "ATT-TLG-021",
+    "ATT-PHY-001"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0922",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0922"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-CAB-001",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-CAB",
+  "name": "Cable insulation stripping tool",
+  "description": "Reusable cable insulation stripping tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-ELC-028",
+   "ATT-TLG-015",
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-ELC-028",
+   "ATT-TLG-015",
+   "ATT-TLG-002"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-ELC-028"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-ELC-028",
+    "ATT-TLG-015",
+    "ATT-TLG-002"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Conductor size"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Manual wire stripper",
+    "Automatic wire stripper",
+    "Precision wire stripper",
+    "Cable sheath stripper",
+    "Insulation scoring tool",
+    "Cable chamfering tool",
+    "Cable jacket slitter",
+    "Cable core separator",
+    "Cable armour removal tool",
+    "Cable lug stripping knife",
+    "Cable shaving tool"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-ELC-028",
+    "ATT-TLG-015",
+    "ATT-TLG-002"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0923",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0923"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-CAB-002",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-CAB",
+  "name": "Manual cable cutting tool",
+  "description": "Reusable manual cable cutting tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-ELC-028",
+   "ATT-TLG-015",
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-ELC-028",
+   "ATT-TLG-015",
+   "ATT-TLG-002"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-ELC-028"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-ELC-028",
+    "ATT-TLG-015",
+    "ATT-TLG-002"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Conductor size"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Armoured cable cutter",
+    "Ratchet cable cutter",
+    "Cable ring cutter"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-ELC-028",
+    "ATT-TLG-015",
+    "ATT-TLG-002"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0924",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0924"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-CAB-003",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-CAB",
+  "name": "Manual terminal crimping tool",
+  "description": "Reusable manual terminal crimping tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-022",
+   "ATT-ELC-028",
+   "ATT-TLG-016"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-022",
+   "ATT-ELC-028",
+   "ATT-TLG-016"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-022"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-022",
+    "ATT-ELC-028",
+    "ATT-TLG-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Connector or terminal family"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Ferrule crimper",
+    "Ratchet terminal crimper",
+    "Open-barrel terminal crimper",
+    "Closed-barrel terminal crimper",
+    "Battery lug crimper",
+    "Coax crimper",
+    "RJ45 crimper",
+    "MC4 crimper"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-022",
+    "ATT-ELC-028",
+    "ATT-TLG-016"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0925",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0925"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-CAB-004",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-CAB",
+  "name": "Terminal insertion and extraction tool",
+  "description": "Reusable terminal insertion and extraction tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-022",
+   "ATT-TLG-012",
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-022",
+   "ATT-TLG-012",
+   "ATT-TLG-002"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-022"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-022",
+    "ATT-TLG-012",
+    "ATT-TLG-002"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Connector or terminal family"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Insertion tool",
+    "Contact extraction tool",
+    "Terminal release pick",
+    "Cable tie tensioner",
+    "Cable gland spanner",
+    "Optical connector insertion tool"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-022",
+    "ATT-TLG-012",
+    "ATT-TLG-002"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0926",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0926"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-CAB-005",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-CAB",
+  "name": "Busbar manual fabrication tool",
+  "description": "Reusable busbar manual fabrication tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-012",
+   "ATT-PHY-006",
+   "ATT-TLG-014"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-012",
+   "ATT-PHY-006",
+   "ATT-TLG-014"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-012"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-012",
+    "ATT-PHY-006",
+    "ATT-TLG-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Working size or size range"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Busbar punch",
+    "Busbar bending tool",
+    "Busbar cutting tool"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-012",
+    "ATT-PHY-006",
+    "ATT-TLG-014"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0927",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0927"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-CAB-006",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-CAB",
+  "name": "Cable pulling and routing hand tool",
+  "description": "Reusable cable pulling and routing hand tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-015",
+   "ATT-TLG-016",
+   "ATT-PHY-001"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-015",
+   "ATT-TLG-016",
+   "ATT-PHY-001"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-015"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-015",
+    "ATT-TLG-016",
+    "ATT-PHY-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Maximum working diameter"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Fish tape",
+    "Cable pulling grip",
+    "Cable stocking",
+    "Cable pulling swivel",
+    "Cable roller",
+    "Corner cable roller"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-015",
+    "ATT-TLG-016",
+    "ATT-PHY-001"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0928",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0928"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-CAB-007",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-CAB",
+  "name": "Manual conduit fabrication tool",
+  "description": "Reusable manual conduit fabrication tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-015",
+   "ATT-PHY-006"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-015",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-015"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 40,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-015",
+    "ATT-PHY-006"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Maximum working diameter"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Conduit hand bender",
+    "Conduit reamer",
+    "Conduit threading die",
+    "Conduit cutter",
+    "Conduit knock-out punch",
+    "Electrical panel hole saw"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-015",
+    "ATT-PHY-006"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0929",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0929"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-CAB-008",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-CAB",
+  "name": "Earthing installation hand tool",
+  "description": "Reusable earthing installation hand tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-015",
+   "ATT-PHY-006"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-015",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-015"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 40,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-015",
+    "ATT-PHY-006"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Maximum working diameter"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Earth rod driver",
+    "Earth clamp installation tool"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-015",
+    "ATT-PHY-006"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0930",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0930"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-MTR-001",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-MTR",
+  "name": "Motor winding and coil-service hand tool",
+  "description": "Reusable motor winding and coil-service hand tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-012",
+   "ATT-ELC-028",
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-012",
+   "ATT-ELC-028",
+   "ATT-TLG-002"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-012"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-012",
+    "ATT-ELC-028",
+    "ATT-TLG-002"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Working size or size range"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Coil insertion tool",
+    "Slot wedge driver",
+    "Winding hook",
+    "Coil forming mandrel",
+    "Insulation forming tool",
+    "Winding tensioner",
+    "Coil lacing tool"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-012",
+    "ATT-ELC-028",
+    "ATT-TLG-002"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0931",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0931"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-MTR-002",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-MTR",
+  "name": "Commutator and motor brush service tool",
+  "description": "Reusable commutator and motor brush service tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-012",
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-012",
+   "ATT-TLG-002"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-012"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 40,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-012",
+    "ATT-TLG-002"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Working size or size range"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Commutator undercutting tool",
+    "Commutator burnishing tool",
+    "Brush seating stone",
+    "Brush spring gauge"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-012",
+    "ATT-TLG-002"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0932",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0932"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-PCB-001",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-PCB",
+  "name": "Precision electronics assembly hand tool",
+  "description": "Reusable precision electronics assembly hand tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-013",
+   "ATT-TLG-012",
+   "ATT-TLG-024",
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-013",
+   "ATT-TLG-012",
+   "ATT-TLG-024",
+   "ATT-TLG-002"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-013"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 42,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-013",
+    "ATT-TLG-012",
+    "ATT-TLG-024",
+    "ATT-TLG-002"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Working profile or tip geometry"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "ESD tweezers",
+    "Precision flush cutters",
+    "PCB holder",
+    "IC extraction tool",
+    "Chip insertion tool",
+    "Wire-wrap tool",
+    "Wire unwrap tool",
+    "Electronics spudger",
+    "Component lead former",
+    "ESD brush",
+    "PCB depaneling tool",
+    "Microscope probe holder"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-013",
+    "ATT-TLG-012",
+    "ATT-TLG-024",
+    "ATT-TLG-002"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0933",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0933"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-PCB-002",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-PCB",
+  "name": "Manual electronics soldering tool",
+  "description": "Reusable manual electronics soldering tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-023",
+   "ATT-ELC-004",
+   "ATT-TLG-013",
+   "ATT-TLG-024"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-023",
+   "ATT-ELC-004",
+   "ATT-TLG-013",
+   "ATT-TLG-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-023"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 42,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-023",
+    "ATT-ELC-004",
+    "ATT-TLG-013",
+    "ATT-TLG-024"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Maximum working temperature"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Soldering iron",
+    "Desoldering pump",
+    "Desoldering braid tool",
+    "Hot-air rework handpiece",
+    "Solder sucker"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-023",
+    "ATT-ELC-004",
+    "ATT-TLG-013",
+    "ATT-TLG-024"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0934",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0934"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-FBR-001",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-FBR",
+  "name": "Optical fibre preparation tool",
+  "description": "Reusable optical fibre preparation tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-025",
+   "ATT-TLG-015",
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-025",
+   "ATT-TLG-015",
+   "ATT-TLG-002"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-025"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-025",
+    "ATT-TLG-015",
+    "ATT-TLG-002"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Optical fibre type and construction"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Fibre cleaver",
+    "Fibre coating stripper",
+    "Fibre buffer stripper",
+    "Fibre ribbon splitter",
+    "Fibre splice protection tool"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-025",
+    "ATT-TLG-015",
+    "ATT-TLG-002"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0935",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0935"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-FBR-002",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-FBR",
+  "name": "Optical connector service tool",
+  "description": "Reusable optical connector service tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-022",
+   "ATT-TLG-025",
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-022",
+   "ATT-TLG-025",
+   "ATT-TLG-002"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-022"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-022",
+    "ATT-TLG-025",
+    "ATT-TLG-002"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Connector or terminal family"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Fibre connector cleaning pen",
+    "Fibre polishing puck",
+    "Fibre inspection probe"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-022",
+    "ATT-TLG-025",
+    "ATT-TLG-002"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0936",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0936"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-FBR-003",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-FBR",
+  "name": "Network cable termination hand tool",
+  "description": "Reusable network cable termination hand tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-022",
+   "ATT-TLG-002"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-022",
+   "ATT-TLG-002"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-022"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 40,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-022",
+    "ATT-TLG-002"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Connector or terminal family"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "IDC punch-down tool",
+    "Network cable punch-down tool",
+    "Network cable preparation tool"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-022",
+    "ATT-TLG-002"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0937",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0937"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-AUT-001",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-AUT",
+  "name": "Industrial automation service interface",
+  "description": "Reusable industrial automation service interface for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-026",
+   "ATT-TLG-002",
+   "ATT-TLG-020"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-026",
+   "ATT-TLG-002",
+   "ATT-TLG-020"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-026"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 41,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-026",
+    "ATT-TLG-002",
+    "ATT-TLG-020"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Supported communication protocol"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "PLC programming cable",
+    "USB serial adapter",
+    "Industrial communication converter",
+    "HART communicator",
+    "Fieldbus configuration interface",
+    "Profibus diagnostic adapter",
+    "Profinet diagnostic adapter",
+    "CAN interface",
+    "Modbus interface",
+    "IO-Link master service interface",
+    "Servo commissioning adapter",
+    "Safety controller configuration interface"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-026",
+    "ATT-TLG-002",
+    "ATT-TLG-020"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0938",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0938"
+  },
+  "assemblies": []
+ },
+ {
+  "code": "TW-ELT-AUT-002",
+  "groupCode": "TW",
+  "categoryCode": "TW-ELT",
+  "subcategoryCode": "TW-ELT-AUT",
+  "name": "Robot teaching and mastering tool",
+  "description": "Reusable robot teaching and mastering tool for maintenance and trade work. Select the construction variant and required technical specifications; do not use this class for consumable parts or for complete industrial equipment with an existing classification.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE"
+  ],
+  "specificAttributes": [
+   "ATT-TLG-011",
+   "ATT-TLG-002",
+   "ATT-TLG-026"
+  ],
+  "attributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-TLG-011",
+   "ATT-TLG-002",
+   "ATT-TLG-026"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-TLG-011",
+   "ATT-TLG-002"
+  ],
+  "usefulLifeYears": {
+   "min": null,
+   "max": null,
+   "depreciable": null
+  },
+  "synonyms": [],
+  "attributeCount": 40,
+  "requiredAttributeCount": 4,
+  "accountingIntegration": {
+   "assetGLCandidates": [],
+   "depreciationGLCandidates": [],
+   "accumulatedDepreciationCandidates": [],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true,
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-002",
+    "ATT-TLG-026"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "REUSABLE_SERVICE_TOOL",
+   "label": "Reusable service tool",
+   "guidance": "Specify variant, dimensions, capacity, compatibility and other applicable requirements. Check condition, inspection and calibration requirements before release for use.",
+   "providers": {
+    "usual": [
+     "IN_HOUSE",
+     "GENERAL"
+    ],
+    "usualLabels": [
+     "Own maintenance team",
+     "General contractor"
+    ],
+    "note": "Choose an actual approved supplier or service provider during planning, not assessment."
+   },
+   "mandatory": [
+    "Asset name",
+    "Lifecycle status",
+    "Tool construction / variant",
+    "Compatible machine"
+   ],
+   "release": "2026-11-16"
+  },
+  "maintenanceUse": {
+   "eligible": true,
+   "examples": [
+    "Robot teaching pendant",
+    "Robot mastering fixture",
+    "Encoder calibration fixture"
+   ],
+   "assessmentAttributes": [
+    "ATT-TLG-011",
+    "ATT-TLG-002",
+    "ATT-TLG-026"
+   ],
+   "reviewStatus": "PROPOSED_EXTENSION"
+  },
+  "maintenanceExtension": {
+   "scope": "WHOLE_ASSET",
+   "assemblyCodes": [],
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0939",
+   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "WHOLE_ASSET",
+   "mappingBasis": "SIMPLE_TOOL",
+   "assemblyCount": 0,
+   "wholeAssetMaintenanceTypeCode": "ASM-T-0939"
+  },
+  "assemblies": []
+ }
+]

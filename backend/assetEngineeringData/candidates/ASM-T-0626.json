@@ -1,0 +1,1788 @@
+{
+ "code": "ASM-T-0626",
+ "name": "Auxiliary DC power",
+ "technicalFamilyCode": "POWER",
+ "function": "Supply regulated or stored electrical energy — Auxiliary DC power",
+ "failureIndicators": [
+  "capacity loss",
+  "alarm",
+  "excessive ripple",
+  "abnormal heating"
+ ],
+ "inspectionMethod": "Review diagnostics, authorized capacity/condition test and electrical inspection",
+ "acceptanceBasis": "Supply and protection within approved electrical specification",
+ "sourceTemplateCodes": [
+  "switchgear"
+ ],
+ "applicability": "Candidate assembly definition; adopt only where verified by model documentation or physical asset survey.",
+ "maintenanceActivityCodes": [
+  "ASM-T-0626-MT01.01-01",
+  "ASM-T-0626-MT01.02-01",
+  "ASM-T-0626-MT01.03-01",
+  "ASM-T-0626-MT02.01-01",
+  "ASM-T-0626-MT02.01-02",
+  "ASM-T-0626-MT02.03-01",
+  "ASM-T-0626-MT02.04-01",
+  "ASM-T-0626-MT02.06-01",
+  "ASM-T-0626-MT02.07-01",
+  "ASM-T-0626-MT02.08-01",
+  "ASM-T-0626-MT03.01-01",
+  "ASM-T-0626-MT03.02-01",
+  "ASM-T-0626-MT03.03-01",
+  "ASM-T-0626-MT03.04-01",
+  "ASM-T-0626-MT03.05-01",
+  "ASM-T-0626-MT03.07-01",
+  "ASM-T-0626-MT03.08-01"
+ ],
+ "status": "CANDIDATE",
+ "statutoryActivitiesGenerated": false,
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.02",
+   "reason": "Auxiliary DC power cannot be observed or cared for by operators during normal running; its condition is checked in the routine inspection instead."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "reason": "No statutory examination or test regime names Auxiliary DC power; statutory inspections are planned on the parent equipment where a regulation applies."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "reason": "Auxiliary DC power does not contact, measure or condition product, so it cannot cause a product quality deviation to correct."
+  }
+ ],
+ "activities": [
+  {
+   "code": "ASM-T-0626-MT01.01-01",
+   "assemblyTypeCode": "ASM-T-0626",
+   "maintenanceCategoryCode": "MT01",
+   "maintenanceSubcategoryCode": "MT01.01",
+   "name": "Diagnose and restore total functional loss — Auxiliary DC power",
+   "activityKey": "RESTORE_TOTAL",
+   "description": "Restore the required function of Auxiliary DC power following a confirmed complete functional failure.",
+   "trigger": "Required assembly function unavailable",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Only after documented total loss of the defined required function; specialist route where required.",
+   "estimatedDurationMinutes": 105,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Supply and protection within approved electrical specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0626-MT01.01-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Auxiliary DC power; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-BAT-ISOLATE",
+      "RISK-ARC-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT01.01-01-T02",
+     "sequence": 2,
+     "name": "Analyze fault evidence",
+     "scope": "Review event logs, prior findings and measured conditions for Auxiliary DC power. Identify the credible failure mode and whether repair scope needs escalation.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Evidence-supported diagnosis, fault location and proposed method.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-BAT-REVIEW",
+      "RISK-ARC-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT01.01-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Qualified renewal of defective power or storage module using manufacturer-specific isolation and discharge method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 55,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-BAT-INTERVENE",
+      "RISK-ARC-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT01.01-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm supply quality, capacity, protection and alarm function. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-BAT-TEST",
+      "RISK-ARC-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ARC-INTERVENE",
+    "RISK-ARC-ISOLATE",
+    "RISK-ARC-REVIEW",
+    "RISK-ARC-TEST",
+    "RISK-BAT-INTERVENE",
+    "RISK-BAT-ISOLATE",
+    "RISK-BAT-REVIEW",
+    "RISK-BAT-TEST",
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "BAT",
+    "ARC"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0626-MT01.02-01",
+   "assemblyTypeCode": "ASM-T-0626",
+   "maintenanceCategoryCode": "MT01",
+   "maintenanceSubcategoryCode": "MT01.02",
+   "name": "Diagnose and restore impaired function — Auxiliary DC power",
+   "activityKey": "RESTORE_PARTIAL",
+   "description": "Identify the cause of degraded required function and restore Auxiliary DC power to accepted duty.",
+   "trigger": "Functional failure with partial duty remaining",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Only when measured performance fails a required functional standard; not merely a potential defect.",
+   "estimatedDurationMinutes": 125,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Supply and protection within approved electrical specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0626-MT01.02-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Auxiliary DC power; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-BAT-ISOLATE",
+      "RISK-ARC-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT01.02-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Review output stability, stored-energy condition, diagnostic logs and alarm evidence. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ELE-OBSERVE",
+      "RISK-BAT-OBSERVE",
+      "RISK-ARC-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT01.02-01-T03",
+     "sequence": 3,
+     "name": "Analyze fault evidence",
+     "scope": "Review event logs, prior findings and measured conditions for Auxiliary DC power. Identify the credible failure mode and whether repair scope needs escalation.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Evidence-supported diagnosis, fault location and proposed method.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-BAT-REVIEW",
+      "RISK-ARC-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT01.02-01-T04",
+     "sequence": 4,
+     "name": "Implement approved rectification",
+     "scope": "Qualified renewal of defective power or storage module using manufacturer-specific isolation and discharge method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 55,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-BAT-INTERVENE",
+      "RISK-ARC-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT01.02-01-T05",
+     "sequence": 5,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm supply quality, capacity, protection and alarm function. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-BAT-TEST",
+      "RISK-ARC-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ARC-INTERVENE",
+    "RISK-ARC-ISOLATE",
+    "RISK-ARC-OBSERVE",
+    "RISK-ARC-REVIEW",
+    "RISK-ARC-TEST",
+    "RISK-BAT-INTERVENE",
+    "RISK-BAT-ISOLATE",
+    "RISK-BAT-OBSERVE",
+    "RISK-BAT-REVIEW",
+    "RISK-BAT-TEST",
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-OBSERVE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "BAT",
+    "ARC"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0626-MT01.03-01",
+   "assemblyTypeCode": "ASM-T-0626",
+   "maintenanceCategoryCode": "MT01",
+   "maintenanceSubcategoryCode": "MT01.03",
+   "name": "Resolve intermittent functional failure — Auxiliary DC power",
+   "activityKey": "RESTORE_INTERMITTENT",
+   "description": "Correlate recurrence and operating context for Auxiliary DC power; repair the evidenced fault and verify stable function.",
+   "trigger": "Repeated transient loss of required function",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 130,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Supply and protection within approved electrical specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0626-MT01.03-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Auxiliary DC power; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-BAT-ISOLATE",
+      "RISK-ARC-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT01.03-01-T02",
+     "sequence": 2,
+     "name": "Correlate intermittent events",
+     "scope": "Compare timestamps, operating state, alarm history and repeat conditions. Do not recreate unsafe faults.",
+     "estimatedDurationMinutes": 35,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Evidence of recurrence and credible cause.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-BAT-REVIEW",
+      "RISK-ARC-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT01.03-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Qualified renewal of defective power or storage module using manufacturer-specific isolation and discharge method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 55,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-BAT-INTERVENE",
+      "RISK-ARC-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT01.03-01-T04",
+     "sequence": 4,
+     "name": "Verify stability under approved representative conditions",
+     "scope": "Review repeatability of supply quality, capacity, protection and alarm function under approved operating conditions; no unauthorized fault reproduction.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Stable function evidence and monitoring plan.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-BAT-TEST",
+      "RISK-ARC-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ARC-INTERVENE",
+    "RISK-ARC-ISOLATE",
+    "RISK-ARC-REVIEW",
+    "RISK-ARC-TEST",
+    "RISK-BAT-INTERVENE",
+    "RISK-BAT-ISOLATE",
+    "RISK-BAT-REVIEW",
+    "RISK-BAT-TEST",
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "BAT",
+    "ARC"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0626-MT02.01-01",
+   "assemblyTypeCode": "ASM-T-0626",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.01",
+   "name": "Routine condition inspection — Auxiliary DC power",
+   "activityKey": "ROUTINE_INSPECTION",
+   "description": "Inspect Auxiliary DC power for deterioration before functional failure.",
+   "trigger": "Approved calendar or usage interval",
+   "nature": "CHECK",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 40,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Supply and protection within approved electrical specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0626-MT02.01-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Auxiliary DC power; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-BAT-ISOLATE",
+      "RISK-ARC-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT02.01-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Review output stability, stored-energy condition, diagnostic logs and alarm evidence. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ELE-OBSERVE",
+      "RISK-BAT-OBSERVE",
+      "RISK-ARC-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT02.01-01-T03",
+     "sequence": 3,
+     "name": "Record inspection and raise findings",
+     "scope": "Record measured deviations, evidence and the appropriate finding classification. Do not accept defects outside approved criteria.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Inspection result and linked finding if necessary.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-BAT-REVIEW",
+      "RISK-ARC-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ARC-ISOLATE",
+    "RISK-ARC-OBSERVE",
+    "RISK-ARC-REVIEW",
+    "RISK-BAT-ISOLATE",
+    "RISK-BAT-OBSERVE",
+    "RISK-BAT-REVIEW",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-OBSERVE",
+    "RISK-ELE-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "BAT",
+    "ARC"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0626-MT02.01-02",
+   "assemblyTypeCode": "ASM-T-0626",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.01",
+   "name": "Routine service — Auxiliary DC power",
+   "activityKey": "ROUTINE_SERVICE",
+   "description": "Perform applicable planned service on Auxiliary DC power.",
+   "trigger": "Approved interval and OEM service requirement",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 75,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Supply and protection within approved electrical specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0626-MT02.01-02-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Auxiliary DC power; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-BAT-ISOLATE",
+      "RISK-ARC-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT02.01-02-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Review output stability, stored-energy condition, diagnostic logs and alarm evidence. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ELE-OBSERVE",
+      "RISK-BAT-OBSERVE",
+      "RISK-ARC-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT02.01-02-T03",
+     "sequence": 3,
+     "name": "Perform approved routine servicing",
+     "scope": "Perform the site-approved routine servicing actions relevant to Auxiliary DC power and its condition. Use the specified consumables, settings and access controls; no repair beyond authorization.",
+     "estimatedDurationMinutes": 25,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Service completed; findings, materials and deviations recorded.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-BAT-INTERVENE",
+      "RISK-ARC-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT02.01-02-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm supply quality, capacity, protection and alarm function. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-BAT-TEST",
+      "RISK-ARC-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ARC-INTERVENE",
+    "RISK-ARC-ISOLATE",
+    "RISK-ARC-OBSERVE",
+    "RISK-ARC-TEST",
+    "RISK-BAT-INTERVENE",
+    "RISK-BAT-ISOLATE",
+    "RISK-BAT-OBSERVE",
+    "RISK-BAT-TEST",
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-OBSERVE",
+    "RISK-ELE-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "BAT",
+    "ARC"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0626-MT02.03-01",
+   "assemblyTypeCode": "ASM-T-0626",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.03",
+   "name": "Condition-based evaluation — Auxiliary DC power",
+   "activityKey": "CONDITION_CHECK",
+   "description": "Assess measured condition of Auxiliary DC power and determine need for intervention.",
+   "trigger": "Condition indication or threshold excursion before failure",
+   "nature": "CHECK",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 45,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Supply and protection within approved electrical specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0626-MT02.03-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Auxiliary DC power; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-BAT-ISOLATE",
+      "RISK-ARC-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT02.03-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Review output stability, stored-energy condition, diagnostic logs and alarm evidence. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ELE-OBSERVE",
+      "RISK-BAT-OBSERVE",
+      "RISK-ARC-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT02.03-01-T03",
+     "sequence": 3,
+     "name": "Evaluate condition against limits",
+     "scope": "Compare as-found measurements to documented OEM or site limits and condition history; identify threshold excursion.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Condition disposition and recommended action.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-BAT-REVIEW",
+      "RISK-ARC-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ARC-ISOLATE",
+    "RISK-ARC-OBSERVE",
+    "RISK-ARC-REVIEW",
+    "RISK-BAT-ISOLATE",
+    "RISK-BAT-OBSERVE",
+    "RISK-BAT-REVIEW",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-OBSERVE",
+    "RISK-ELE-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "BAT",
+    "ARC"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0626-MT02.04-01",
+   "assemblyTypeCode": "ASM-T-0626",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.04",
+   "name": "Predictive trend assessment — Auxiliary DC power",
+   "activityKey": "TREND",
+   "description": "Assess deterioration trend for Auxiliary DC power; do not invent a remaining-life prediction.",
+   "trigger": "Approved predictive monitoring plan and sufficient historical measurements",
+   "nature": "CHECK",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 55,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Supply and protection within approved electrical specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0626-MT02.04-01-T01",
+     "sequence": 1,
+     "name": "Review measurement validity",
+     "scope": "Check sensor health, data completeness and comparability of operating states.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Valid trend data and uncertainty.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-BAT-REVIEW",
+      "RISK-ARC-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT02.04-01-T02",
+     "sequence": 2,
+     "name": "Collect or review condition evidence",
+     "scope": "Review output stability, stored-energy condition, diagnostic logs and alarm evidence. Use approved monitoring access and record load/operating context.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Condition trend inputs.",
+     "riskProfileRefs": [
+      "RISK-ELE-OBSERVE",
+      "RISK-BAT-OBSERVE",
+      "RISK-ARC-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT02.04-01-T03",
+     "sequence": 3,
+     "name": "Forecast and recommend",
+     "scope": "Where data and validated method permit, estimate trend and intervention window; otherwise escalate for additional data.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Forecast basis, confidence and recommended inspection/intervention date.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-BAT-REVIEW",
+      "RISK-ARC-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ARC-OBSERVE",
+    "RISK-ARC-REVIEW",
+    "RISK-BAT-OBSERVE",
+    "RISK-BAT-REVIEW",
+    "RISK-ELE-OBSERVE",
+    "RISK-ELE-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "BAT",
+    "ARC"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0626-MT02.06-01",
+   "assemblyTypeCode": "ASM-T-0626",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.06",
+   "name": "Planned preventive overhaul — Auxiliary DC power",
+   "activityKey": "PREVENTIVE_OVERHAUL",
+   "description": "Renew life-limited or wear components of Auxiliary DC power in an approved overhaul scope.",
+   "trigger": "Approved life, usage or condition renewal threshold before functional failure",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 185,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Supply and protection within approved electrical specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0626-MT02.06-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Auxiliary DC power; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-BAT-ISOLATE",
+      "RISK-ARC-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT02.06-01-T02",
+     "sequence": 2,
+     "name": "Review overhaul scope and parts",
+     "scope": "Confirm manufacturer scope, approved parts, lifting requirements and acceptance plan.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved overhaul specification.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-BAT-REVIEW",
+      "RISK-ARC-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT02.06-01-T03",
+     "sequence": 3,
+     "name": "Perform authorized overhaul",
+     "scope": "Qualified renewal of defective power or storage module using manufacturer-specific isolation and discharge method. Renew only components within the approved overhaul scope and record measurements.",
+     "estimatedDurationMinutes": 135,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Overhaul records and traceability.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-BAT-INTERVENE",
+      "RISK-ARC-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT02.06-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm supply quality, capacity, protection and alarm function. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-BAT-TEST",
+      "RISK-ARC-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ARC-INTERVENE",
+    "RISK-ARC-ISOLATE",
+    "RISK-ARC-REVIEW",
+    "RISK-ARC-TEST",
+    "RISK-BAT-INTERVENE",
+    "RISK-BAT-ISOLATE",
+    "RISK-BAT-REVIEW",
+    "RISK-BAT-TEST",
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "BAT",
+    "ARC"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0626-MT02.07-01",
+   "assemblyTypeCode": "ASM-T-0626",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.07",
+   "name": "Hidden-function verification — Auxiliary DC power",
+   "activityKey": "PROOF_TEST",
+   "description": "Verify availability of the adopted hidden or protective function associated with Auxiliary DC power.",
+   "trigger": "Approved proof-test interval for a protective, standby or rarely demanded function",
+   "nature": "CHECK",
+   "applicability": "Only if the assembly provides a verified hidden/protective/standby function.",
+   "estimatedDurationMinutes": 65,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Supply and protection within approved electrical specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0626-MT02.07-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Auxiliary DC power; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-BAT-ISOLATE",
+      "RISK-ARC-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT02.07-01-T02",
+     "sequence": 2,
+     "name": "Perform approved proof test",
+     "scope": "Qualified personnel follow the approved proof-test protocol with safe management of any temporary impairment. Do not bypass a protective function outside approved procedure.",
+     "estimatedDurationMinutes": 35,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Recorded proof-test results.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-BAT-TEST",
+      "RISK-ARC-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT02.07-01-T03",
+     "sequence": 3,
+     "name": "Restore and validate protective function",
+     "scope": "Verify restoration, protection status and independent sign-off as required.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Protection confirmed available or equipment retained out of service.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-BAT-TEST",
+      "RISK-ARC-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ARC-ISOLATE",
+    "RISK-ARC-TEST",
+    "RISK-BAT-ISOLATE",
+    "RISK-BAT-TEST",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "BAT",
+    "ARC"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0626-MT02.08-01",
+   "assemblyTypeCode": "ASM-T-0626",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.08",
+   "name": "Lay-up and preservation — Auxiliary DC power",
+   "activityKey": "PRESERVE",
+   "description": "Protect Auxiliary DC power against deterioration while not in normal service.",
+   "trigger": "Planned non-use, storage or standby",
+   "nature": "DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 50,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Supply and protection within approved electrical specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0626-MT02.08-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Auxiliary DC power; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-BAT-ISOLATE",
+      "RISK-ARC-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT02.08-01-T02",
+     "sequence": 2,
+     "name": "Apply approved preservation measures",
+     "scope": "Use manufacturer- and site-approved lay-up controls for Auxiliary DC power; protect susceptible surfaces, media, storage environment and interfaces as applicable.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Preservation actions and next review date recorded.",
+     "riskProfileRefs": [
+      "RISK-ELE-PRESERVE",
+      "RISK-BAT-PRESERVE",
+      "RISK-ARC-PRESERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "preserve",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT02.08-01-T03",
+     "sequence": 3,
+     "name": "Confirm preservation and review date",
+     "scope": "Record storage conditions, protective measures, periodic inspection need and recommissioning prerequisites.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Preservation status and review date.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-BAT-REVIEW",
+      "RISK-ARC-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ARC-ISOLATE",
+    "RISK-ARC-PRESERVE",
+    "RISK-ARC-REVIEW",
+    "RISK-BAT-ISOLATE",
+    "RISK-BAT-PRESERVE",
+    "RISK-BAT-REVIEW",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-PRESERVE",
+    "RISK-ELE-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "BAT",
+    "ARC"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0626-MT03.01-01",
+   "assemblyTypeCode": "ASM-T-0626",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.01",
+   "name": "Eliminate observed defect — Auxiliary DC power",
+   "activityKey": "DEFECT",
+   "description": "Correct specific observed defect on Auxiliary DC power.",
+   "trigger": "Defect identified before active functional failure",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 105,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Supply and protection within approved electrical specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0626-MT03.01-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Auxiliary DC power; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-BAT-ISOLATE",
+      "RISK-ARC-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.01-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Review output stability, stored-energy condition, diagnostic logs and alarm evidence. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ELE-OBSERVE",
+      "RISK-BAT-OBSERVE",
+      "RISK-ARC-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.01-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Qualified renewal of defective power or storage module using manufacturer-specific isolation and discharge method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 55,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-BAT-INTERVENE",
+      "RISK-ARC-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.01-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm supply quality, capacity, protection and alarm function. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-BAT-TEST",
+      "RISK-ARC-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ARC-INTERVENE",
+    "RISK-ARC-ISOLATE",
+    "RISK-ARC-OBSERVE",
+    "RISK-ARC-TEST",
+    "RISK-BAT-INTERVENE",
+    "RISK-BAT-ISOLATE",
+    "RISK-BAT-OBSERVE",
+    "RISK-BAT-TEST",
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-OBSERVE",
+    "RISK-ELE-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "BAT",
+    "ARC"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0626-MT03.02-01",
+   "assemblyTypeCode": "ASM-T-0626",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.02",
+   "name": "Permanent rectification — Auxiliary DC power",
+   "activityKey": "PERMANENT",
+   "description": "Replace temporary correction with approved enduring solution for Auxiliary DC power.",
+   "trigger": "Temporary repair or known non-durable correction",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 115,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Supply and protection within approved electrical specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0626-MT03.02-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Auxiliary DC power; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-BAT-ISOLATE",
+      "RISK-ARC-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.02-01-T02",
+     "sequence": 2,
+     "name": "Review temporary repair and permanent design",
+     "scope": "Review temporary repair evidence, approved design/specification and required engineering approval.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Permanent solution approved.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-BAT-REVIEW",
+      "RISK-ARC-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.02-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Qualified renewal of defective power or storage module using manufacturer-specific isolation and discharge method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 55,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-BAT-INTERVENE",
+      "RISK-ARC-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.02-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm supply quality, capacity, protection and alarm function. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-BAT-TEST",
+      "RISK-ARC-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ARC-INTERVENE",
+    "RISK-ARC-ISOLATE",
+    "RISK-ARC-REVIEW",
+    "RISK-ARC-TEST",
+    "RISK-BAT-INTERVENE",
+    "RISK-BAT-ISOLATE",
+    "RISK-BAT-REVIEW",
+    "RISK-BAT-TEST",
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "BAT",
+    "ARC"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0626-MT03.03-01",
+   "assemblyTypeCode": "ASM-T-0626",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.03",
+   "name": "Implement verified root cause action — Auxiliary DC power",
+   "activityKey": "RCA_ACTION",
+   "description": "Implement the approved root-cause elimination measure on Auxiliary DC power.",
+   "trigger": "Approved RCA identifies an assembly-related cause",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 125,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Supply and protection within approved electrical specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0626-MT03.03-01-T01",
+     "sequence": 1,
+     "name": "Confirm causal evidence and approved action",
+     "scope": "Link approved RCA, causal evidence and action owner. Confirm action addresses cause rather than symptom.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "RCA and action reference.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-BAT-REVIEW",
+      "RISK-ARC-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.03-01-T02",
+     "sequence": 2,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Auxiliary DC power; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-BAT-ISOLATE",
+      "RISK-ARC-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.03-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Qualified renewal of defective power or storage module using manufacturer-specific isolation and discharge method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 55,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-BAT-INTERVENE",
+      "RISK-ARC-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.03-01-T04",
+     "sequence": 4,
+     "name": "Verify effectiveness",
+     "scope": "Confirm supply quality, capacity, protection and alarm function and establish monitoring to verify recurrence reduction over the approved period.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Immediate acceptance and follow-up effectiveness measure.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-BAT-TEST",
+      "RISK-ARC-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ARC-INTERVENE",
+    "RISK-ARC-ISOLATE",
+    "RISK-ARC-REVIEW",
+    "RISK-ARC-TEST",
+    "RISK-BAT-INTERVENE",
+    "RISK-BAT-ISOLATE",
+    "RISK-BAT-REVIEW",
+    "RISK-BAT-TEST",
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "BAT",
+    "ARC"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0626-MT03.04-01",
+   "assemblyTypeCode": "ASM-T-0626",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.04",
+   "name": "Improve reliability or maintainability — Auxiliary DC power",
+   "activityKey": "RELIABILITY",
+   "description": "Implement approved reliability improvement for Auxiliary DC power.",
+   "trigger": "Evidence of reliability weakness or recurring defect",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 120,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Supply and protection within approved electrical specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0626-MT03.04-01-T01",
+     "sequence": 1,
+     "name": "Establish reliability baseline and design scope",
+     "scope": "Compare failure history, maintainability and condition data; require approved change scope.",
+     "estimatedDurationMinutes": 25,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Baseline, target and change approval.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-BAT-REVIEW",
+      "RISK-ARC-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.04-01-T02",
+     "sequence": 2,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Auxiliary DC power; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-BAT-ISOLATE",
+      "RISK-ARC-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.04-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Qualified renewal of defective power or storage module using manufacturer-specific isolation and discharge method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 55,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-BAT-INTERVENE",
+      "RISK-ARC-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.04-01-T04",
+     "sequence": 4,
+     "name": "Verify change and monitor benefit",
+     "scope": "Confirm approved technical criteria and define post-change reliability monitoring.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Change validation, updated documentation and benefit measure.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-BAT-TEST",
+      "RISK-ARC-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ARC-INTERVENE",
+    "RISK-ARC-ISOLATE",
+    "RISK-ARC-REVIEW",
+    "RISK-ARC-TEST",
+    "RISK-BAT-INTERVENE",
+    "RISK-BAT-ISOLATE",
+    "RISK-BAT-REVIEW",
+    "RISK-BAT-TEST",
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "BAT",
+    "ARC"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0626-MT03.05-01",
+   "assemblyTypeCode": "ASM-T-0626",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.05",
+   "name": "Rectify identified safety deficiency — Auxiliary DC power",
+   "activityKey": "SAFETY_DEFECT",
+   "description": "Restore accepted safety condition for Auxiliary DC power; no release with unresolved critical defect.",
+   "trigger": "Asset-associated safety defect or failed safety requirement",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 115,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Supply and protection within approved electrical specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0626-MT03.05-01-T01",
+     "sequence": 1,
+     "name": "Assess deficiency and establish restriction",
+     "scope": "Identify safety defect and actual hazard; document immediate isolation or restrictions under site safety governance.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Safety disposition and approved rectification.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-BAT-REVIEW",
+      "RISK-ARC-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.05-01-T02",
+     "sequence": 2,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Auxiliary DC power; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-BAT-ISOLATE",
+      "RISK-ARC-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.05-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Qualified renewal of defective power or storage module using manufacturer-specific isolation and discharge method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 55,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-BAT-INTERVENE",
+      "RISK-ARC-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.05-01-T04",
+     "sequence": 4,
+     "name": "Independently verify safety acceptance",
+     "scope": "Qualified personnel validate affected safety measures and restore access/operation only under approved release.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Verified safety acceptance or retained restriction.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-BAT-TEST",
+      "RISK-ARC-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ARC-INTERVENE",
+    "RISK-ARC-ISOLATE",
+    "RISK-ARC-REVIEW",
+    "RISK-ARC-TEST",
+    "RISK-BAT-INTERVENE",
+    "RISK-BAT-ISOLATE",
+    "RISK-BAT-REVIEW",
+    "RISK-BAT-TEST",
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "BAT",
+    "ARC"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0626-MT03.07-01",
+   "assemblyTypeCode": "ASM-T-0626",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.07",
+   "name": "Restore intended performance — Auxiliary DC power",
+   "activityKey": "PERFORMANCE",
+   "description": "Restore performance of Auxiliary DC power to accepted condition without treating active functional failure as corrective work.",
+   "trigger": "Identified performance deterioration while required function remains available",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 105,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Supply and protection within approved electrical specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0626-MT03.07-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Auxiliary DC power; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-BAT-ISOLATE",
+      "RISK-ARC-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.07-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Review output stability, stored-energy condition, diagnostic logs and alarm evidence. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ELE-OBSERVE",
+      "RISK-BAT-OBSERVE",
+      "RISK-ARC-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.07-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Qualified renewal of defective power or storage module using manufacturer-specific isolation and discharge method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 55,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-BAT-INTERVENE",
+      "RISK-ARC-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.07-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm supply quality, capacity, protection and alarm function. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-BAT-TEST",
+      "RISK-ARC-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ARC-INTERVENE",
+    "RISK-ARC-ISOLATE",
+    "RISK-ARC-OBSERVE",
+    "RISK-ARC-TEST",
+    "RISK-BAT-INTERVENE",
+    "RISK-BAT-ISOLATE",
+    "RISK-BAT-OBSERVE",
+    "RISK-BAT-TEST",
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-OBSERVE",
+    "RISK-ELE-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "BAT",
+    "ARC"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0626-MT03.08-01",
+   "assemblyTypeCode": "ASM-T-0626",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.08",
+   "name": "Defect-driven overhaul — Auxiliary DC power",
+   "activityKey": "CORRECTIVE_OVERHAUL",
+   "description": "Perform defect-driven major restoration of Auxiliary DC power.",
+   "trigger": "Documented defects justify major approved restoration",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 215,
+   "durationBasis": "Sum of sequential candidate task estimates, per assembly. Not an approved standard time.",
+   "expectedEndState": "Supply and protection within approved electrical specification",
+   "tasks": [
+    {
+     "code": "ASM-T-0626-MT03.08-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Auxiliary DC power; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ELE-ISOLATE",
+      "RISK-BAT-ISOLATE",
+      "RISK-ARC-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.08-01-T02",
+     "sequence": 2,
+     "name": "Confirm defect-driven overhaul scope",
+     "scope": "Review condition evidence, approved overhaul criteria, parts scope, specialist and handling requirements.",
+     "estimatedDurationMinutes": 25,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved overhaul scope and acceptance criteria.",
+     "riskProfileRefs": [
+      "RISK-ELE-REVIEW",
+      "RISK-BAT-REVIEW",
+      "RISK-ARC-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.08-01-T03",
+     "sequence": 3,
+     "name": "Perform approved major restoration",
+     "scope": "Qualified renewal of defective power or storage module using manufacturer-specific isolation and discharge method. Record findings, replaced items and deviations under approved overhaul method.",
+     "estimatedDurationMinutes": 160,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Overhaul measurement and parts records.",
+     "riskProfileRefs": [
+      "RISK-ELE-INTERVENE",
+      "RISK-BAT-INTERVENE",
+      "RISK-ARC-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0626-MT03.08-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm supply quality, capacity, protection and alarm function. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ELE-TEST",
+      "RISK-BAT-TEST",
+      "RISK-ARC-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-ARC-INTERVENE",
+    "RISK-ARC-ISOLATE",
+    "RISK-ARC-REVIEW",
+    "RISK-ARC-TEST",
+    "RISK-BAT-INTERVENE",
+    "RISK-BAT-ISOLATE",
+    "RISK-BAT-REVIEW",
+    "RISK-BAT-TEST",
+    "RISK-ELE-INTERVENE",
+    "RISK-ELE-ISOLATE",
+    "RISK-ELE-REVIEW",
+    "RISK-ELE-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ELE",
+    "BAT",
+    "ARC"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "DRAFT_REVIEW",
+   "executionAuthorized": false
+  }
+ ]
+}

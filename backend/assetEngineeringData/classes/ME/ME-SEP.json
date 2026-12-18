@@ -1,0 +1,5267 @@
+[
+ {
+  "code": "ME-SEP-CTF-001",
+  "groupCode": "ME",
+  "categoryCode": "ME-SEP",
+  "subcategoryCode": "ME-SEP-CTF",
+  "name": "Disc-Stack Centrifuge",
+  "description": "High-speed separator clarifying liquids.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SEPARATION",
+   "PRF-PIPING-CONN",
+   "PRF-HYGIENIC",
+   "PRF-T-SEPARATION"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-037",
+   "ATT-FLD-010",
+   "ATT-FLD-011",
+   "ATT-FLD-012",
+   "ATT-FLD-013",
+   "ATT-FLD-019",
+   "ATT-PRC-011",
+   "ATT-PRC-014",
+   "ATT-FLD-052"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 70,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003200",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803200",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-FLD-038",
+    "ATT-FLD-002",
+    "ATT-FLD-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SEPARATION",
+   "label": "Centrifuge / filter / membrane / screen",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Capacity and filtration rating from the nameplate or datasheet.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Separation principle",
+    "Rated flow",
+    "Wetted materials",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-SEP-CTF-001-ASM-001",
+    "ME-SEP-CTF-001-ASM-002",
+    "ME-SEP-CTF-001-ASM-003",
+    "ME-SEP-CTF-001-ASM-004",
+    "ME-SEP-CTF-001-ASM-005",
+    "ME-SEP-CTF-001-ASM-006",
+    "ME-SEP-CTF-001-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "separation"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "ME-SEP-CTF-001-ASM-001",
+    "name": "Feed distribution and dosing",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0119"
+   },
+   {
+    "code": "ME-SEP-CTF-001-ASM-002",
+    "name": "Separation element or screen",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0120"
+   },
+   {
+    "code": "ME-SEP-CTF-001-ASM-003",
+    "name": "Rotating bowl or separator drive",
+    "technicalFamilyCode": "ROT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0121"
+   },
+   {
+    "code": "ME-SEP-CTF-001-ASM-004",
+    "name": "Bearings and seals",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0122"
+   },
+   {
+    "code": "ME-SEP-CTF-001-ASM-005",
+    "name": "Solids discharge mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0123"
+   },
+   {
+    "code": "ME-SEP-CTF-001-ASM-006",
+    "name": "Collection and drain manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0124"
+   },
+   {
+    "code": "ME-SEP-CTF-001-ASM-007",
+    "name": "Process monitoring",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0125"
+   }
+  ]
+ },
+ {
+  "code": "ME-SEP-CTF-002",
+  "groupCode": "ME",
+  "categoryCode": "ME-SEP",
+  "subcategoryCode": "ME-SEP-CTF",
+  "name": "Decanter Centrifuge",
+  "description": "Horizontal centrifuge separating solids from slurries.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SEPARATION",
+   "PRF-PIPING-CONN",
+   "PRF-T-SEPARATION"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-037",
+   "ATT-FLD-010",
+   "ATT-FLD-011",
+   "ATT-FLD-012",
+   "ATT-FLD-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003200",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803200",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-FLD-038",
+    "ATT-FLD-002",
+    "ATT-FLD-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SEPARATION",
+   "label": "Centrifuge / filter / membrane / screen",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Capacity and filtration rating from the nameplate or datasheet.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Separation principle",
+    "Rated flow",
+    "Wetted materials",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-SEP-CTF-002-ASM-001",
+    "ME-SEP-CTF-002-ASM-002",
+    "ME-SEP-CTF-002-ASM-003",
+    "ME-SEP-CTF-002-ASM-004",
+    "ME-SEP-CTF-002-ASM-005",
+    "ME-SEP-CTF-002-ASM-006",
+    "ME-SEP-CTF-002-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "separation"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "engineeringAssetCode": "AEL-AST-0061",
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "ME-SEP-CTF-002-ASM-001",
+    "name": "Feed distribution and dosing",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0119"
+   },
+   {
+    "code": "ME-SEP-CTF-002-ASM-002",
+    "name": "Separation element or screen",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0120"
+   },
+   {
+    "code": "ME-SEP-CTF-002-ASM-003",
+    "name": "Rotating bowl or separator drive",
+    "technicalFamilyCode": "ROT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0121"
+   },
+   {
+    "code": "ME-SEP-CTF-002-ASM-004",
+    "name": "Bearings and seals",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0122"
+   },
+   {
+    "code": "ME-SEP-CTF-002-ASM-005",
+    "name": "Solids discharge mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0123"
+   },
+   {
+    "code": "ME-SEP-CTF-002-ASM-006",
+    "name": "Collection and drain manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0124"
+   },
+   {
+    "code": "ME-SEP-CTF-002-ASM-007",
+    "name": "Process monitoring",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0125"
+   }
+  ]
+ },
+ {
+  "code": "ME-SEP-CTF-003",
+  "groupCode": "ME",
+  "categoryCode": "ME-SEP",
+  "subcategoryCode": "ME-SEP-CTF",
+  "name": "Basket Centrifuge",
+  "description": "Batch centrifuge for crystals and solids.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SEPARATION",
+   "PRF-PIPING-CONN",
+   "PRF-T-SEPARATION"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-037",
+   "ATT-FLD-010",
+   "ATT-FLD-011",
+   "ATT-FLD-012",
+   "ATT-FLD-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003200",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803200",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-FLD-038",
+    "ATT-FLD-002",
+    "ATT-FLD-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SEPARATION",
+   "label": "Centrifuge / filter / membrane / screen",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Capacity and filtration rating from the nameplate or datasheet.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Separation principle",
+    "Rated flow",
+    "Wetted materials",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-SEP-CTF-003-ASM-001",
+    "ME-SEP-CTF-003-ASM-002",
+    "ME-SEP-CTF-003-ASM-003",
+    "ME-SEP-CTF-003-ASM-004",
+    "ME-SEP-CTF-003-ASM-005",
+    "ME-SEP-CTF-003-ASM-006",
+    "ME-SEP-CTF-003-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "separation"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "ME-SEP-CTF-003-ASM-001",
+    "name": "Feed distribution and dosing",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0119"
+   },
+   {
+    "code": "ME-SEP-CTF-003-ASM-002",
+    "name": "Separation element or screen",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0120"
+   },
+   {
+    "code": "ME-SEP-CTF-003-ASM-003",
+    "name": "Rotating bowl or separator drive",
+    "technicalFamilyCode": "ROT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0121"
+   },
+   {
+    "code": "ME-SEP-CTF-003-ASM-004",
+    "name": "Bearings and seals",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0122"
+   },
+   {
+    "code": "ME-SEP-CTF-003-ASM-005",
+    "name": "Solids discharge mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0123"
+   },
+   {
+    "code": "ME-SEP-CTF-003-ASM-006",
+    "name": "Collection and drain manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0124"
+   },
+   {
+    "code": "ME-SEP-CTF-003-ASM-007",
+    "name": "Process monitoring",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0125"
+   }
+  ]
+ },
+ {
+  "code": "ME-SEP-CTF-004",
+  "groupCode": "ME",
+  "categoryCode": "ME-SEP",
+  "subcategoryCode": "ME-SEP-CTF",
+  "name": "Hydrocyclone Cluster",
+  "description": "Static cyclones separating by density.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SEPARATION",
+   "PRF-PIPING-CONN",
+   "PRF-T-SEPARATION"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-037",
+   "ATT-FLD-010",
+   "ATT-FLD-011",
+   "ATT-FLD-012",
+   "ATT-FLD-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003200",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803200",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-FLD-038",
+    "ATT-FLD-002",
+    "ATT-FLD-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SEPARATION",
+   "label": "Centrifuge / filter / membrane / screen",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Capacity and filtration rating from the nameplate or datasheet.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Separation principle",
+    "Rated flow",
+    "Wetted materials",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-SEP-CTF-004-ASM-001",
+    "ME-SEP-CTF-004-ASM-002",
+    "ME-SEP-CTF-004-ASM-003",
+    "ME-SEP-CTF-004-ASM-004",
+    "ME-SEP-CTF-004-ASM-005",
+    "ME-SEP-CTF-004-ASM-006",
+    "ME-SEP-CTF-004-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "separation"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "ME-SEP-CTF-004-ASM-001",
+    "name": "Feed distribution and dosing",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0119"
+   },
+   {
+    "code": "ME-SEP-CTF-004-ASM-002",
+    "name": "Separation element or screen",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0120"
+   },
+   {
+    "code": "ME-SEP-CTF-004-ASM-003",
+    "name": "Rotating bowl or separator drive",
+    "technicalFamilyCode": "ROT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0121"
+   },
+   {
+    "code": "ME-SEP-CTF-004-ASM-004",
+    "name": "Bearings and seals",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0122"
+   },
+   {
+    "code": "ME-SEP-CTF-004-ASM-005",
+    "name": "Solids discharge mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0123"
+   },
+   {
+    "code": "ME-SEP-CTF-004-ASM-006",
+    "name": "Collection and drain manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0124"
+   },
+   {
+    "code": "ME-SEP-CTF-004-ASM-007",
+    "name": "Process monitoring",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0125"
+   }
+  ]
+ },
+ {
+  "code": "ME-SEP-FLT-001",
+  "groupCode": "ME",
+  "categoryCode": "ME-SEP",
+  "subcategoryCode": "ME-SEP-FLT",
+  "name": "Cartridge / Bag Filter Housing",
+  "description": "Housing holding cartridges or bags.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SEPARATION",
+   "PRF-PIPING-CONN",
+   "PRF-T-SEPARATION"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-035",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-FLD-035",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-036",
+   "ATT-FLD-037",
+   "ATT-FLD-010",
+   "ATT-FLD-011",
+   "ATT-FLD-012",
+   "ATT-FLD-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-FLD-035",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003200",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803200",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-FLD-038",
+    "ATT-FLD-002",
+    "ATT-FLD-014",
+    "ATT-FLD-035",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SEPARATION",
+   "label": "Centrifuge / filter / membrane / screen",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Capacity and filtration rating from the nameplate or datasheet.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Separation principle",
+    "Rated flow",
+    "Wetted materials",
+    "Filtration rating",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-SEP-FLT-001-ASM-001",
+    "ME-SEP-FLT-001-ASM-002",
+    "ME-SEP-FLT-001-ASM-003",
+    "ME-SEP-FLT-001-ASM-004",
+    "ME-SEP-FLT-001-ASM-005",
+    "ME-SEP-FLT-001-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "filter"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "ME-SEP-FLT-001-ASM-001",
+    "name": "Filter housing and cover",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0081"
+   },
+   {
+    "code": "ME-SEP-FLT-001-ASM-002",
+    "name": "Filter elements and support plate",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0082"
+   },
+   {
+    "code": "ME-SEP-FLT-001-ASM-003",
+    "name": "Inlet and outlet manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0083"
+   },
+   {
+    "code": "ME-SEP-FLT-001-ASM-004",
+    "name": "Differential pressure instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0084"
+   },
+   {
+    "code": "ME-SEP-FLT-001-ASM-005",
+    "name": "Drain, vent and backwash valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0085"
+   },
+   {
+    "code": "ME-SEP-FLT-001-ASM-006",
+    "name": "Seals and closure assemblies",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0086"
+   }
+  ]
+ },
+ {
+  "code": "ME-SEP-FLT-002",
+  "groupCode": "ME",
+  "categoryCode": "ME-SEP",
+  "subcategoryCode": "ME-SEP-FLT",
+  "name": "Pressure Sand / Media Filter",
+  "description": "Vessel with media bed filtering water.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SEPARATION",
+   "PRF-PIPING-CONN",
+   "PRF-PRESSURE-EQ",
+   "PRF-T-SEPARATION"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-037",
+   "ATT-FLD-010",
+   "ATT-FLD-011",
+   "ATT-FLD-012",
+   "ATT-FLD-013",
+   "ATT-FLD-005",
+   "ATT-FLD-007",
+   "ATT-FLD-008",
+   "ATT-FLD-009",
+   "ATT-FLD-029",
+   "ATT-FLD-030"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 72,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003200",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803200",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-FLD-038",
+    "ATT-FLD-002",
+    "ATT-FLD-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SEPARATION",
+   "label": "Centrifuge / filter / membrane / screen",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Capacity and filtration rating from the nameplate or datasheet.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Separation principle",
+    "Rated flow",
+    "Wetted materials",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-SEP-FLT-002-ASM-001",
+    "ME-SEP-FLT-002-ASM-002",
+    "ME-SEP-FLT-002-ASM-003",
+    "ME-SEP-FLT-002-ASM-004",
+    "ME-SEP-FLT-002-ASM-005",
+    "ME-SEP-FLT-002-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "filter"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "ME-SEP-FLT-002-ASM-001",
+    "name": "Filter housing and cover",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0081"
+   },
+   {
+    "code": "ME-SEP-FLT-002-ASM-002",
+    "name": "Filter elements and support plate",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0082"
+   },
+   {
+    "code": "ME-SEP-FLT-002-ASM-003",
+    "name": "Inlet and outlet manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0083"
+   },
+   {
+    "code": "ME-SEP-FLT-002-ASM-004",
+    "name": "Differential pressure instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0084"
+   },
+   {
+    "code": "ME-SEP-FLT-002-ASM-005",
+    "name": "Drain, vent and backwash valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0085"
+   },
+   {
+    "code": "ME-SEP-FLT-002-ASM-006",
+    "name": "Seals and closure assemblies",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0086"
+   }
+  ]
+ },
+ {
+  "code": "ME-SEP-FLT-003",
+  "groupCode": "ME",
+  "categoryCode": "ME-SEP",
+  "subcategoryCode": "ME-SEP-FLT",
+  "name": "Self-Cleaning Filter",
+  "description": "Automatic backflushing screen filter.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SEPARATION",
+   "PRF-PIPING-CONN",
+   "PRF-T-SEPARATION"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-037",
+   "ATT-FLD-010",
+   "ATT-FLD-011",
+   "ATT-FLD-012",
+   "ATT-FLD-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003200",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803200",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-FLD-038",
+    "ATT-FLD-002",
+    "ATT-FLD-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SEPARATION",
+   "label": "Centrifuge / filter / membrane / screen",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Capacity and filtration rating from the nameplate or datasheet.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Separation principle",
+    "Rated flow",
+    "Wetted materials",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-SEP-FLT-003-ASM-001",
+    "ME-SEP-FLT-003-ASM-002",
+    "ME-SEP-FLT-003-ASM-003",
+    "ME-SEP-FLT-003-ASM-004",
+    "ME-SEP-FLT-003-ASM-005",
+    "ME-SEP-FLT-003-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "filter"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "ME-SEP-FLT-003-ASM-001",
+    "name": "Filter housing and cover",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0081"
+   },
+   {
+    "code": "ME-SEP-FLT-003-ASM-002",
+    "name": "Filter elements and support plate",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0082"
+   },
+   {
+    "code": "ME-SEP-FLT-003-ASM-003",
+    "name": "Inlet and outlet manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0083"
+   },
+   {
+    "code": "ME-SEP-FLT-003-ASM-004",
+    "name": "Differential pressure instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0084"
+   },
+   {
+    "code": "ME-SEP-FLT-003-ASM-005",
+    "name": "Drain, vent and backwash valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0085"
+   },
+   {
+    "code": "ME-SEP-FLT-003-ASM-006",
+    "name": "Seals and closure assemblies",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0086"
+   }
+  ]
+ },
+ {
+  "code": "ME-SEP-FLT-004",
+  "groupCode": "ME",
+  "categoryCode": "ME-SEP",
+  "subcategoryCode": "ME-SEP-FLT",
+  "name": "Basket Strainer / Duplex Strainer",
+  "description": "Strainer protecting pumps and instruments.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SEPARATION",
+   "PRF-PIPING-CONN",
+   "PRF-T-SEPARATION"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-037",
+   "ATT-FLD-010",
+   "ATT-FLD-011",
+   "ATT-FLD-012",
+   "ATT-FLD-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003200",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803200",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-FLD-038",
+    "ATT-FLD-002",
+    "ATT-FLD-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SEPARATION",
+   "label": "Centrifuge / filter / membrane / screen",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Capacity and filtration rating from the nameplate or datasheet.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Separation principle",
+    "Rated flow",
+    "Wetted materials",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-SEP-FLT-004-ASM-001",
+    "ME-SEP-FLT-004-ASM-002",
+    "ME-SEP-FLT-004-ASM-003",
+    "ME-SEP-FLT-004-ASM-004",
+    "ME-SEP-FLT-004-ASM-005",
+    "ME-SEP-FLT-004-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "filter"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "ME-SEP-FLT-004-ASM-001",
+    "name": "Filter housing and cover",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0081"
+   },
+   {
+    "code": "ME-SEP-FLT-004-ASM-002",
+    "name": "Filter elements and support plate",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0082"
+   },
+   {
+    "code": "ME-SEP-FLT-004-ASM-003",
+    "name": "Inlet and outlet manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0083"
+   },
+   {
+    "code": "ME-SEP-FLT-004-ASM-004",
+    "name": "Differential pressure instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0084"
+   },
+   {
+    "code": "ME-SEP-FLT-004-ASM-005",
+    "name": "Drain, vent and backwash valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0085"
+   },
+   {
+    "code": "ME-SEP-FLT-004-ASM-006",
+    "name": "Seals and closure assemblies",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0086"
+   }
+  ]
+ },
+ {
+  "code": "ME-SEP-FLT-005",
+  "groupCode": "ME",
+  "categoryCode": "ME-SEP",
+  "subcategoryCode": "ME-SEP-FLT",
+  "name": "Sterile / Membrane Filter Housing",
+  "description": "Filter housing for sterile air or liquids.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SEPARATION",
+   "PRF-PIPING-CONN",
+   "PRF-HYGIENIC",
+   "PRF-T-SEPARATION"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-037",
+   "ATT-FLD-010",
+   "ATT-FLD-011",
+   "ATT-FLD-012",
+   "ATT-FLD-013",
+   "ATT-FLD-019",
+   "ATT-PRC-011",
+   "ATT-PRC-014",
+   "ATT-FLD-052"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 70,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003200",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803200",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-FLD-038",
+    "ATT-FLD-002",
+    "ATT-FLD-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SEPARATION",
+   "label": "Centrifuge / filter / membrane / screen",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Capacity and filtration rating from the nameplate or datasheet.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Separation principle",
+    "Rated flow",
+    "Wetted materials",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-SEP-FLT-005-ASM-001",
+    "ME-SEP-FLT-005-ASM-002",
+    "ME-SEP-FLT-005-ASM-003",
+    "ME-SEP-FLT-005-ASM-004",
+    "ME-SEP-FLT-005-ASM-005",
+    "ME-SEP-FLT-005-ASM-006",
+    "ME-SEP-FLT-005-ASM-007",
+    "ME-SEP-FLT-005-ASM-008"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "membrane"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "ME-SEP-FLT-005-ASM-001",
+    "name": "Membrane pressure vessels",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0610"
+   },
+   {
+    "code": "ME-SEP-FLT-005-ASM-002",
+    "name": "Membrane elements",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0611"
+   },
+   {
+    "code": "ME-SEP-FLT-005-ASM-003",
+    "name": "High-pressure pump",
+    "technicalFamilyCode": "ROT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0612"
+   },
+   {
+    "code": "ME-SEP-FLT-005-ASM-004",
+    "name": "Pretreatment filter",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0613"
+   },
+   {
+    "code": "ME-SEP-FLT-005-ASM-005",
+    "name": "Feed, permeate and concentrate manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0614"
+   },
+   {
+    "code": "ME-SEP-FLT-005-ASM-006",
+    "name": "Conductivity and flow instruments",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0615"
+   },
+   {
+    "code": "ME-SEP-FLT-005-ASM-007",
+    "name": "Chemical cleaning skid",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0616"
+   },
+   {
+    "code": "ME-SEP-FLT-005-ASM-008",
+    "name": "Pressure and flow control valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0617"
+   }
+  ]
+ },
+ {
+  "code": "ME-SEP-FLT-006",
+  "groupCode": "ME",
+  "categoryCode": "ME-SEP",
+  "subcategoryCode": "ME-SEP-FLT",
+  "name": "Oil Purifier / Filtration Cart",
+  "description": "Unit cleaning lubricating or transformer oil.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SEPARATION",
+   "PRF-PIPING-CONN",
+   "PRF-T-SEPARATION"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-037",
+   "ATT-FLD-010",
+   "ATT-FLD-011",
+   "ATT-FLD-012",
+   "ATT-FLD-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003200",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803200",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-FLD-038",
+    "ATT-FLD-002",
+    "ATT-FLD-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SEPARATION",
+   "label": "Centrifuge / filter / membrane / screen",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Capacity and filtration rating from the nameplate or datasheet.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Separation principle",
+    "Rated flow",
+    "Wetted materials",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-SEP-FLT-006-ASM-001",
+    "ME-SEP-FLT-006-ASM-002",
+    "ME-SEP-FLT-006-ASM-003",
+    "ME-SEP-FLT-006-ASM-004",
+    "ME-SEP-FLT-006-ASM-005",
+    "ME-SEP-FLT-006-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "filter"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "ME-SEP-FLT-006-ASM-001",
+    "name": "Filter housing and cover",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0081"
+   },
+   {
+    "code": "ME-SEP-FLT-006-ASM-002",
+    "name": "Filter elements and support plate",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0082"
+   },
+   {
+    "code": "ME-SEP-FLT-006-ASM-003",
+    "name": "Inlet and outlet manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0083"
+   },
+   {
+    "code": "ME-SEP-FLT-006-ASM-004",
+    "name": "Differential pressure instrumentation",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0084"
+   },
+   {
+    "code": "ME-SEP-FLT-006-ASM-005",
+    "name": "Drain, vent and backwash valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0085"
+   },
+   {
+    "code": "ME-SEP-FLT-006-ASM-006",
+    "name": "Seals and closure assemblies",
+    "technicalFamilyCode": "HYGVALVE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "filter",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0086"
+   }
+  ]
+ },
+ {
+  "code": "ME-SEP-MEM-001",
+  "groupCode": "ME",
+  "categoryCode": "ME-SEP",
+  "subcategoryCode": "ME-SEP-MEM",
+  "name": "Reverse Osmosis Unit (Process)",
+  "description": "RO concentrating or purifying process streams.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SEPARATION",
+   "PRF-PIPING-CONN",
+   "PRF-T-SEPARATION"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-037",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-FLD-037",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-010",
+   "ATT-FLD-011",
+   "ATT-FLD-012",
+   "ATT-FLD-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-FLD-037",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003200",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803200",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-FLD-038",
+    "ATT-FLD-002",
+    "ATT-FLD-014",
+    "ATT-FLD-037",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SEPARATION",
+   "label": "Centrifuge / filter / membrane / screen",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Capacity and filtration rating from the nameplate or datasheet.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Separation principle",
+    "Rated flow",
+    "Wetted materials",
+    "Membrane type",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-SEP-MEM-001-ASM-001",
+    "ME-SEP-MEM-001-ASM-002",
+    "ME-SEP-MEM-001-ASM-003",
+    "ME-SEP-MEM-001-ASM-004",
+    "ME-SEP-MEM-001-ASM-005",
+    "ME-SEP-MEM-001-ASM-006",
+    "ME-SEP-MEM-001-ASM-007",
+    "ME-SEP-MEM-001-ASM-008"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "membrane"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "engineeringAssetCode": "AEL-AST-0144",
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "ME-SEP-MEM-001-ASM-001",
+    "name": "Membrane pressure vessels",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0610"
+   },
+   {
+    "code": "ME-SEP-MEM-001-ASM-002",
+    "name": "Membrane elements",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0611"
+   },
+   {
+    "code": "ME-SEP-MEM-001-ASM-003",
+    "name": "High-pressure pump",
+    "technicalFamilyCode": "ROT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0612"
+   },
+   {
+    "code": "ME-SEP-MEM-001-ASM-004",
+    "name": "Pretreatment filter",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0613"
+   },
+   {
+    "code": "ME-SEP-MEM-001-ASM-005",
+    "name": "Feed, permeate and concentrate manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0614"
+   },
+   {
+    "code": "ME-SEP-MEM-001-ASM-006",
+    "name": "Conductivity and flow instruments",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0615"
+   },
+   {
+    "code": "ME-SEP-MEM-001-ASM-007",
+    "name": "Chemical cleaning skid",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0616"
+   },
+   {
+    "code": "ME-SEP-MEM-001-ASM-008",
+    "name": "Pressure and flow control valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0617"
+   }
+  ]
+ },
+ {
+  "code": "ME-SEP-MEM-002",
+  "groupCode": "ME",
+  "categoryCode": "ME-SEP",
+  "subcategoryCode": "ME-SEP-MEM",
+  "name": "Ultrafiltration Unit",
+  "description": "UF unit concentrating proteins or clarifying liquids.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SEPARATION",
+   "PRF-PIPING-CONN",
+   "PRF-T-SEPARATION"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-037",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-FLD-037",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-010",
+   "ATT-FLD-011",
+   "ATT-FLD-012",
+   "ATT-FLD-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-FLD-037",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003200",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803200",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-FLD-038",
+    "ATT-FLD-002",
+    "ATT-FLD-014",
+    "ATT-FLD-037",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SEPARATION",
+   "label": "Centrifuge / filter / membrane / screen",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Capacity and filtration rating from the nameplate or datasheet.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Separation principle",
+    "Rated flow",
+    "Wetted materials",
+    "Membrane type",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-SEP-MEM-002-ASM-001",
+    "ME-SEP-MEM-002-ASM-002",
+    "ME-SEP-MEM-002-ASM-003",
+    "ME-SEP-MEM-002-ASM-004",
+    "ME-SEP-MEM-002-ASM-005",
+    "ME-SEP-MEM-002-ASM-006",
+    "ME-SEP-MEM-002-ASM-007",
+    "ME-SEP-MEM-002-ASM-008"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "membrane"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "ME-SEP-MEM-002-ASM-001",
+    "name": "Membrane pressure vessels",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0610"
+   },
+   {
+    "code": "ME-SEP-MEM-002-ASM-002",
+    "name": "Membrane elements",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0611"
+   },
+   {
+    "code": "ME-SEP-MEM-002-ASM-003",
+    "name": "High-pressure pump",
+    "technicalFamilyCode": "ROT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0612"
+   },
+   {
+    "code": "ME-SEP-MEM-002-ASM-004",
+    "name": "Pretreatment filter",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0613"
+   },
+   {
+    "code": "ME-SEP-MEM-002-ASM-005",
+    "name": "Feed, permeate and concentrate manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0614"
+   },
+   {
+    "code": "ME-SEP-MEM-002-ASM-006",
+    "name": "Conductivity and flow instruments",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0615"
+   },
+   {
+    "code": "ME-SEP-MEM-002-ASM-007",
+    "name": "Chemical cleaning skid",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0616"
+   },
+   {
+    "code": "ME-SEP-MEM-002-ASM-008",
+    "name": "Pressure and flow control valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0617"
+   }
+  ]
+ },
+ {
+  "code": "ME-SEP-MEM-003",
+  "groupCode": "ME",
+  "categoryCode": "ME-SEP",
+  "subcategoryCode": "ME-SEP-MEM",
+  "name": "Ceramic Membrane Filter",
+  "description": "Crossflow ceramic filter for juices or beer.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SEPARATION",
+   "PRF-PIPING-CONN",
+   "PRF-T-SEPARATION"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-037",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-FLD-037",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-010",
+   "ATT-FLD-011",
+   "ATT-FLD-012",
+   "ATT-FLD-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-FLD-037",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003200",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803200",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-FLD-038",
+    "ATT-FLD-002",
+    "ATT-FLD-014",
+    "ATT-FLD-037",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SEPARATION",
+   "label": "Centrifuge / filter / membrane / screen",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Capacity and filtration rating from the nameplate or datasheet.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Separation principle",
+    "Rated flow",
+    "Wetted materials",
+    "Membrane type",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-SEP-MEM-003-ASM-001",
+    "ME-SEP-MEM-003-ASM-002",
+    "ME-SEP-MEM-003-ASM-003",
+    "ME-SEP-MEM-003-ASM-004",
+    "ME-SEP-MEM-003-ASM-005",
+    "ME-SEP-MEM-003-ASM-006",
+    "ME-SEP-MEM-003-ASM-007",
+    "ME-SEP-MEM-003-ASM-008"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "membrane"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "ME-SEP-MEM-003-ASM-001",
+    "name": "Membrane pressure vessels",
+    "technicalFamilyCode": "PRESS",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0610"
+   },
+   {
+    "code": "ME-SEP-MEM-003-ASM-002",
+    "name": "Membrane elements",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0611"
+   },
+   {
+    "code": "ME-SEP-MEM-003-ASM-003",
+    "name": "High-pressure pump",
+    "technicalFamilyCode": "ROT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0612"
+   },
+   {
+    "code": "ME-SEP-MEM-003-ASM-004",
+    "name": "Pretreatment filter",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0613"
+   },
+   {
+    "code": "ME-SEP-MEM-003-ASM-005",
+    "name": "Feed, permeate and concentrate manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0614"
+   },
+   {
+    "code": "ME-SEP-MEM-003-ASM-006",
+    "name": "Conductivity and flow instruments",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0615"
+   },
+   {
+    "code": "ME-SEP-MEM-003-ASM-007",
+    "name": "Chemical cleaning skid",
+    "technicalFamilyCode": "HYGPIPE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0616"
+   },
+   {
+    "code": "ME-SEP-MEM-003-ASM-008",
+    "name": "Pressure and flow control valves",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "membrane",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0617"
+   }
+  ]
+ },
+ {
+  "code": "ME-SEP-SCR-001",
+  "groupCode": "ME",
+  "categoryCode": "ME-SEP",
+  "subcategoryCode": "ME-SEP-SCR",
+  "name": "Vibrating Screen",
+  "description": "Vibrating deck screen grading or dewatering bulk solids.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SEPARATION",
+   "PRF-PIPING-CONN",
+   "PRF-T-SEPARATION"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-037",
+   "ATT-FLD-010",
+   "ATT-FLD-011",
+   "ATT-FLD-012",
+   "ATT-FLD-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003200",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803200",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-FLD-038",
+    "ATT-FLD-002",
+    "ATT-FLD-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SEPARATION",
+   "label": "Centrifuge / filter / membrane / screen",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Capacity and filtration rating from the nameplate or datasheet.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Separation principle",
+    "Rated flow",
+    "Wetted materials",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-SEP-SCR-001-ASM-001",
+    "ME-SEP-SCR-001-ASM-002",
+    "ME-SEP-SCR-001-ASM-003",
+    "ME-SEP-SCR-001-ASM-004",
+    "ME-SEP-SCR-001-ASM-005",
+    "ME-SEP-SCR-001-ASM-006",
+    "ME-SEP-SCR-001-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "separation"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "engineeringAssetCode": "AEL-AST-0053",
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "ME-SEP-SCR-001-ASM-001",
+    "name": "Feed distribution and dosing",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0119"
+   },
+   {
+    "code": "ME-SEP-SCR-001-ASM-002",
+    "name": "Separation element or screen",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0120"
+   },
+   {
+    "code": "ME-SEP-SCR-001-ASM-003",
+    "name": "Rotating bowl or separator drive",
+    "technicalFamilyCode": "ROT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0121"
+   },
+   {
+    "code": "ME-SEP-SCR-001-ASM-004",
+    "name": "Bearings and seals",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0122"
+   },
+   {
+    "code": "ME-SEP-SCR-001-ASM-005",
+    "name": "Solids discharge mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0123"
+   },
+   {
+    "code": "ME-SEP-SCR-001-ASM-006",
+    "name": "Collection and drain manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0124"
+   },
+   {
+    "code": "ME-SEP-SCR-001-ASM-007",
+    "name": "Process monitoring",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0125"
+   }
+  ]
+ },
+ {
+  "code": "ME-SEP-SCR-002",
+  "groupCode": "ME",
+  "categoryCode": "ME-SEP",
+  "subcategoryCode": "ME-SEP-SCR",
+  "name": "Rotary Sieve / Sifter",
+  "description": "Sieve removing oversize from powders.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SEPARATION",
+   "PRF-PIPING-CONN",
+   "PRF-T-SEPARATION"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-037",
+   "ATT-FLD-010",
+   "ATT-FLD-011",
+   "ATT-FLD-012",
+   "ATT-FLD-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003200",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803200",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-FLD-038",
+    "ATT-FLD-002",
+    "ATT-FLD-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SEPARATION",
+   "label": "Centrifuge / filter / membrane / screen",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Capacity and filtration rating from the nameplate or datasheet.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Separation principle",
+    "Rated flow",
+    "Wetted materials",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-SEP-SCR-002-ASM-001",
+    "ME-SEP-SCR-002-ASM-002",
+    "ME-SEP-SCR-002-ASM-003",
+    "ME-SEP-SCR-002-ASM-004",
+    "ME-SEP-SCR-002-ASM-005",
+    "ME-SEP-SCR-002-ASM-006",
+    "ME-SEP-SCR-002-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "separation"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "ME-SEP-SCR-002-ASM-001",
+    "name": "Feed distribution and dosing",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0119"
+   },
+   {
+    "code": "ME-SEP-SCR-002-ASM-002",
+    "name": "Separation element or screen",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0120"
+   },
+   {
+    "code": "ME-SEP-SCR-002-ASM-003",
+    "name": "Rotating bowl or separator drive",
+    "technicalFamilyCode": "ROT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0121"
+   },
+   {
+    "code": "ME-SEP-SCR-002-ASM-004",
+    "name": "Bearings and seals",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0122"
+   },
+   {
+    "code": "ME-SEP-SCR-002-ASM-005",
+    "name": "Solids discharge mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0123"
+   },
+   {
+    "code": "ME-SEP-SCR-002-ASM-006",
+    "name": "Collection and drain manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0124"
+   },
+   {
+    "code": "ME-SEP-SCR-002-ASM-007",
+    "name": "Process monitoring",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0125"
+   }
+  ]
+ },
+ {
+  "code": "ME-SEP-SCR-003",
+  "groupCode": "ME",
+  "categoryCode": "ME-SEP",
+  "subcategoryCode": "ME-SEP-SCR",
+  "name": "Magnetic Separator",
+  "description": "Magnets removing tramp iron from product.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SEPARATION",
+   "PRF-PIPING-CONN",
+   "PRF-INSPECTION",
+   "PRF-T-SEPARATION"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-037",
+   "ATT-FLD-010",
+   "ATT-FLD-011",
+   "ATT-FLD-012",
+   "ATT-FLD-013",
+   "ATT-PKG-023",
+   "ATT-PKG-024",
+   "ATT-PKG-025",
+   "ATT-PKG-026"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-PKG-023"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 70,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003200",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803200",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-FLD-038",
+    "ATT-FLD-002",
+    "ATT-FLD-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-PKG-023"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SEPARATION",
+   "label": "Centrifuge / filter / membrane / screen",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Capacity and filtration rating from the nameplate or datasheet.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Separation principle",
+    "Rated flow",
+    "Wetted materials",
+    "Asset name",
+    "Lifecycle status",
+    "Inspection type"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-SEP-SCR-003-ASM-001",
+    "ME-SEP-SCR-003-ASM-002",
+    "ME-SEP-SCR-003-ASM-003",
+    "ME-SEP-SCR-003-ASM-004",
+    "ME-SEP-SCR-003-ASM-005",
+    "ME-SEP-SCR-003-ASM-006",
+    "ME-SEP-SCR-003-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "separation"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "ME-SEP-SCR-003-ASM-001",
+    "name": "Feed distribution and dosing",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0119"
+   },
+   {
+    "code": "ME-SEP-SCR-003-ASM-002",
+    "name": "Separation element or screen",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0120"
+   },
+   {
+    "code": "ME-SEP-SCR-003-ASM-003",
+    "name": "Rotating bowl or separator drive",
+    "technicalFamilyCode": "ROT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0121"
+   },
+   {
+    "code": "ME-SEP-SCR-003-ASM-004",
+    "name": "Bearings and seals",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0122"
+   },
+   {
+    "code": "ME-SEP-SCR-003-ASM-005",
+    "name": "Solids discharge mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0123"
+   },
+   {
+    "code": "ME-SEP-SCR-003-ASM-006",
+    "name": "Collection and drain manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0124"
+   },
+   {
+    "code": "ME-SEP-SCR-003-ASM-007",
+    "name": "Process monitoring",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0125"
+   }
+  ]
+ },
+ {
+  "code": "ME-SEP-SCR-004",
+  "groupCode": "ME",
+  "categoryCode": "ME-SEP",
+  "subcategoryCode": "ME-SEP-SCR",
+  "name": "Cyclone Separator",
+  "description": "Cyclone separating dust or product from conveying air.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-DIMENSIONS",
+   "PRF-SEPARATION",
+   "PRF-PIPING-CONN",
+   "PRF-T-SEPARATION"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-001",
+   "ATT-PHY-002",
+   "ATT-PHY-003",
+   "ATT-PHY-004",
+   "ATT-PHY-005",
+   "ATT-FLD-039",
+   "ATT-FLD-040",
+   "ATT-FLD-035",
+   "ATT-FLD-036",
+   "ATT-FLD-037",
+   "ATT-FLD-010",
+   "ATT-FLD-011",
+   "ATT-FLD-012",
+   "ATT-FLD-013"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-FLD-038",
+   "ATT-FLD-002",
+   "ATT-FLD-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 10,
+   "max": 20,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "depreciationGLCandidates": [
+    "61003200",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10803200",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-FLD-038",
+    "ATT-FLD-002",
+    "ATT-FLD-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "SEPARATION",
+   "label": "Centrifuge / filter / membrane / screen",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Capacity and filtration rating from the nameplate or datasheet.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Separation principle",
+    "Rated flow",
+    "Wetted materials",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "ME-SEP-SCR-004-ASM-001",
+    "ME-SEP-SCR-004-ASM-002",
+    "ME-SEP-SCR-004-ASM-003",
+    "ME-SEP-SCR-004-ASM-004",
+    "ME-SEP-SCR-004-ASM-005",
+    "ME-SEP-SCR-004-ASM-006",
+    "ME-SEP-SCR-004-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "separation"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "ME-SEP-SCR-004-ASM-001",
+    "name": "Feed distribution and dosing",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0119"
+   },
+   {
+    "code": "ME-SEP-SCR-004-ASM-002",
+    "name": "Separation element or screen",
+    "technicalFamilyCode": "FILTER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0120"
+   },
+   {
+    "code": "ME-SEP-SCR-004-ASM-003",
+    "name": "Rotating bowl or separator drive",
+    "technicalFamilyCode": "ROT",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0121"
+   },
+   {
+    "code": "ME-SEP-SCR-004-ASM-004",
+    "name": "Bearings and seals",
+    "technicalFamilyCode": "BEARING",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0122"
+   },
+   {
+    "code": "ME-SEP-SCR-004-ASM-005",
+    "name": "Solids discharge mechanism",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0123"
+   },
+   {
+    "code": "ME-SEP-SCR-004-ASM-006",
+    "name": "Collection and drain manifold",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0124"
+   },
+   {
+    "code": "ME-SEP-SCR-004-ASM-007",
+    "name": "Process monitoring",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "separation",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0125"
+   }
+  ]
+ }
+]

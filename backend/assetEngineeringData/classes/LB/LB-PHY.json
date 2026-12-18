@@ -1,0 +1,5216 @@
+[
+ {
+  "code": "LB-PHY-MAT-001",
+  "groupCode": "LB",
+  "categoryCode": "LB-PHY",
+  "subcategoryCode": "LB-PHY-MAT",
+  "name": "Universal Testing Machine",
+  "description": "Machine testing tension, compression and bending.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-CALIBRATION",
+   "PRF-T-LAB-INSTRUMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LAB-016",
+   "ATT-LAB-011",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-LAB-011",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-015",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-LAB-011",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 63,
+  "requiredAttributeCount": 11,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-LAB-001",
+    "ATT-LAB-013",
+    "ATT-LAB-014",
+    "ATT-LAB-016",
+    "ATT-LAB-011",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAB_INSTRUMENT",
+   "label": "Laboratory instrument",
+   "guidance": "Instruments used for accredited (ISO/IEC 17025) or GMP results need qualification and controlled software (data integrity).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Measurement principle",
+    "Used for accredited tests",
+    "Data integrity compliance",
+    "Test standards",
+    "Maximum capacity",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LB-PHY-MAT-001-ASM-001",
+    "LB-PHY-MAT-001-ASM-002",
+    "LB-PHY-MAT-001-ASM-003",
+    "LB-PHY-MAT-001-ASM-004",
+    "LB-PHY-MAT-001-ASM-005",
+    "LB-PHY-MAT-001-ASM-006",
+    "LB-PHY-MAT-001-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lab"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "LB-PHY-MAT-001-ASM-001",
+    "name": "Sample chamber and holder",
+    "technicalFamilyCode": "BIO",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0349"
+   },
+   {
+    "code": "LB-PHY-MAT-001-ASM-002",
+    "name": "Measuring or analytical sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0350"
+   },
+   {
+    "code": "LB-PHY-MAT-001-ASM-003",
+    "name": "Sample delivery path",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0351"
+   },
+   {
+    "code": "LB-PHY-MAT-001-ASM-004",
+    "name": "Controller and software interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0352"
+   },
+   {
+    "code": "LB-PHY-MAT-001-ASM-005",
+    "name": "Power supply and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0353"
+   },
+   {
+    "code": "LB-PHY-MAT-001-ASM-006",
+    "name": "Calibration reference interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0354"
+   },
+   {
+    "code": "LB-PHY-MAT-001-ASM-007",
+    "name": "Enclosure and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0355"
+   }
+  ]
+ },
+ {
+  "code": "LB-PHY-MAT-002",
+  "groupCode": "LB",
+  "categoryCode": "LB-PHY",
+  "subcategoryCode": "LB-PHY-MAT",
+  "name": "Hardness Tester",
+  "description": "Rockwell, Brinell or Vickers tester.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-CALIBRATION",
+   "PRF-T-LAB-INSTRUMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LAB-016",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-015",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-LAB-001",
+    "ATT-LAB-013",
+    "ATT-LAB-014",
+    "ATT-LAB-016",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAB_INSTRUMENT",
+   "label": "Laboratory instrument",
+   "guidance": "Instruments used for accredited (ISO/IEC 17025) or GMP results need qualification and controlled software (data integrity).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Measurement principle",
+    "Used for accredited tests",
+    "Data integrity compliance",
+    "Test standards",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LB-PHY-MAT-002-ASM-001",
+    "LB-PHY-MAT-002-ASM-002",
+    "LB-PHY-MAT-002-ASM-003",
+    "LB-PHY-MAT-002-ASM-004",
+    "LB-PHY-MAT-002-ASM-005",
+    "LB-PHY-MAT-002-ASM-006",
+    "LB-PHY-MAT-002-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lab"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "LB-PHY-MAT-002-ASM-001",
+    "name": "Sample chamber and holder",
+    "technicalFamilyCode": "BIO",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0349"
+   },
+   {
+    "code": "LB-PHY-MAT-002-ASM-002",
+    "name": "Measuring or analytical sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0350"
+   },
+   {
+    "code": "LB-PHY-MAT-002-ASM-003",
+    "name": "Sample delivery path",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0351"
+   },
+   {
+    "code": "LB-PHY-MAT-002-ASM-004",
+    "name": "Controller and software interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0352"
+   },
+   {
+    "code": "LB-PHY-MAT-002-ASM-005",
+    "name": "Power supply and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0353"
+   },
+   {
+    "code": "LB-PHY-MAT-002-ASM-006",
+    "name": "Calibration reference interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0354"
+   },
+   {
+    "code": "LB-PHY-MAT-002-ASM-007",
+    "name": "Enclosure and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0355"
+   }
+  ]
+ },
+ {
+  "code": "LB-PHY-MAT-003",
+  "groupCode": "LB",
+  "categoryCode": "LB-PHY",
+  "subcategoryCode": "LB-PHY-MAT",
+  "name": "Impact Tester",
+  "description": "Pendulum tester measuring material toughness by Charpy or Izod methods.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-CALIBRATION",
+   "PRF-T-LAB-INSTRUMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LAB-016",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-015",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-LAB-001",
+    "ATT-LAB-013",
+    "ATT-LAB-014",
+    "ATT-LAB-016",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAB_INSTRUMENT",
+   "label": "Laboratory instrument",
+   "guidance": "Instruments used for accredited (ISO/IEC 17025) or GMP results need qualification and controlled software (data integrity).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Measurement principle",
+    "Used for accredited tests",
+    "Data integrity compliance",
+    "Test standards",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LB-PHY-MAT-003-ASM-001",
+    "LB-PHY-MAT-003-ASM-002",
+    "LB-PHY-MAT-003-ASM-003",
+    "LB-PHY-MAT-003-ASM-004",
+    "LB-PHY-MAT-003-ASM-005",
+    "LB-PHY-MAT-003-ASM-006",
+    "LB-PHY-MAT-003-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lab"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "LB-PHY-MAT-003-ASM-001",
+    "name": "Sample chamber and holder",
+    "technicalFamilyCode": "BIO",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0349"
+   },
+   {
+    "code": "LB-PHY-MAT-003-ASM-002",
+    "name": "Measuring or analytical sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0350"
+   },
+   {
+    "code": "LB-PHY-MAT-003-ASM-003",
+    "name": "Sample delivery path",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0351"
+   },
+   {
+    "code": "LB-PHY-MAT-003-ASM-004",
+    "name": "Controller and software interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0352"
+   },
+   {
+    "code": "LB-PHY-MAT-003-ASM-005",
+    "name": "Power supply and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0353"
+   },
+   {
+    "code": "LB-PHY-MAT-003-ASM-006",
+    "name": "Calibration reference interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0354"
+   },
+   {
+    "code": "LB-PHY-MAT-003-ASM-007",
+    "name": "Enclosure and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0355"
+   }
+  ]
+ },
+ {
+  "code": "LB-PHY-MAT-004",
+  "groupCode": "LB",
+  "categoryCode": "LB-PHY",
+  "subcategoryCode": "LB-PHY-MAT",
+  "name": "Coordinate Measuring Machine",
+  "description": "Machine measuring part geometry precisely with a probe.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-CALIBRATION",
+   "PRF-T-LAB-INSTRUMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LAB-016",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-015",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-LAB-001",
+    "ATT-LAB-013",
+    "ATT-LAB-014",
+    "ATT-LAB-016",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAB_INSTRUMENT",
+   "label": "Laboratory instrument",
+   "guidance": "Instruments used for accredited (ISO/IEC 17025) or GMP results need qualification and controlled software (data integrity).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Measurement principle",
+    "Used for accredited tests",
+    "Data integrity compliance",
+    "Test standards",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LB-PHY-MAT-004-ASM-001",
+    "LB-PHY-MAT-004-ASM-002",
+    "LB-PHY-MAT-004-ASM-003",
+    "LB-PHY-MAT-004-ASM-004",
+    "LB-PHY-MAT-004-ASM-005",
+    "LB-PHY-MAT-004-ASM-006",
+    "LB-PHY-MAT-004-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lab"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "LB-PHY-MAT-004-ASM-001",
+    "name": "Sample chamber and holder",
+    "technicalFamilyCode": "BIO",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0349"
+   },
+   {
+    "code": "LB-PHY-MAT-004-ASM-002",
+    "name": "Measuring or analytical sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0350"
+   },
+   {
+    "code": "LB-PHY-MAT-004-ASM-003",
+    "name": "Sample delivery path",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0351"
+   },
+   {
+    "code": "LB-PHY-MAT-004-ASM-004",
+    "name": "Controller and software interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0352"
+   },
+   {
+    "code": "LB-PHY-MAT-004-ASM-005",
+    "name": "Power supply and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0353"
+   },
+   {
+    "code": "LB-PHY-MAT-004-ASM-006",
+    "name": "Calibration reference interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0354"
+   },
+   {
+    "code": "LB-PHY-MAT-004-ASM-007",
+    "name": "Enclosure and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0355"
+   }
+  ]
+ },
+ {
+  "code": "LB-PHY-MAT-005",
+  "groupCode": "LB",
+  "categoryCode": "LB-PHY",
+  "subcategoryCode": "LB-PHY-MAT",
+  "name": "Profile Projector / Vision Measuring",
+  "description": "Optical or vision system measuring small parts and profiles.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-CALIBRATION",
+   "PRF-T-LAB-INSTRUMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LAB-016",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-015",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-LAB-001",
+    "ATT-LAB-013",
+    "ATT-LAB-014",
+    "ATT-LAB-016",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAB_INSTRUMENT",
+   "label": "Laboratory instrument",
+   "guidance": "Instruments used for accredited (ISO/IEC 17025) or GMP results need qualification and controlled software (data integrity).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Measurement principle",
+    "Used for accredited tests",
+    "Data integrity compliance",
+    "Test standards",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LB-PHY-MAT-005-ASM-001",
+    "LB-PHY-MAT-005-ASM-002",
+    "LB-PHY-MAT-005-ASM-003",
+    "LB-PHY-MAT-005-ASM-004",
+    "LB-PHY-MAT-005-ASM-005",
+    "LB-PHY-MAT-005-ASM-006",
+    "LB-PHY-MAT-005-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lab"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "LB-PHY-MAT-005-ASM-001",
+    "name": "Sample chamber and holder",
+    "technicalFamilyCode": "BIO",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0349"
+   },
+   {
+    "code": "LB-PHY-MAT-005-ASM-002",
+    "name": "Measuring or analytical sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0350"
+   },
+   {
+    "code": "LB-PHY-MAT-005-ASM-003",
+    "name": "Sample delivery path",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0351"
+   },
+   {
+    "code": "LB-PHY-MAT-005-ASM-004",
+    "name": "Controller and software interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0352"
+   },
+   {
+    "code": "LB-PHY-MAT-005-ASM-005",
+    "name": "Power supply and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0353"
+   },
+   {
+    "code": "LB-PHY-MAT-005-ASM-006",
+    "name": "Calibration reference interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0354"
+   },
+   {
+    "code": "LB-PHY-MAT-005-ASM-007",
+    "name": "Enclosure and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0355"
+   }
+  ]
+ },
+ {
+  "code": "LB-PHY-MAT-006",
+  "groupCode": "LB",
+  "categoryCode": "LB-PHY",
+  "subcategoryCode": "LB-PHY-MAT",
+  "name": "Surface Roughness Tester",
+  "description": "Instrument measuring surface roughness of machined or coated parts.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-CALIBRATION",
+   "PRF-T-LAB-INSTRUMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LAB-016",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-015",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-LAB-001",
+    "ATT-LAB-013",
+    "ATT-LAB-014",
+    "ATT-LAB-016",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAB_INSTRUMENT",
+   "label": "Laboratory instrument",
+   "guidance": "Instruments used for accredited (ISO/IEC 17025) or GMP results need qualification and controlled software (data integrity).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Measurement principle",
+    "Used for accredited tests",
+    "Data integrity compliance",
+    "Test standards",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LB-PHY-MAT-006-ASM-001",
+    "LB-PHY-MAT-006-ASM-002",
+    "LB-PHY-MAT-006-ASM-003",
+    "LB-PHY-MAT-006-ASM-004",
+    "LB-PHY-MAT-006-ASM-005",
+    "LB-PHY-MAT-006-ASM-006",
+    "LB-PHY-MAT-006-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lab"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "LB-PHY-MAT-006-ASM-001",
+    "name": "Sample chamber and holder",
+    "technicalFamilyCode": "BIO",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0349"
+   },
+   {
+    "code": "LB-PHY-MAT-006-ASM-002",
+    "name": "Measuring or analytical sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0350"
+   },
+   {
+    "code": "LB-PHY-MAT-006-ASM-003",
+    "name": "Sample delivery path",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0351"
+   },
+   {
+    "code": "LB-PHY-MAT-006-ASM-004",
+    "name": "Controller and software interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0352"
+   },
+   {
+    "code": "LB-PHY-MAT-006-ASM-005",
+    "name": "Power supply and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0353"
+   },
+   {
+    "code": "LB-PHY-MAT-006-ASM-006",
+    "name": "Calibration reference interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0354"
+   },
+   {
+    "code": "LB-PHY-MAT-006-ASM-007",
+    "name": "Enclosure and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0355"
+   }
+  ]
+ },
+ {
+  "code": "LB-PHY-PKG-001",
+  "groupCode": "LB",
+  "categoryCode": "LB-PHY",
+  "subcategoryCode": "LB-PHY-PKG",
+  "name": "Bottle Burst / Pressure Tester",
+  "description": "Tester raising internal pressure until a bottle or can bursts, checking strength.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-CALIBRATION",
+   "PRF-T-LAB-INSTRUMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LAB-016",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-015",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-LAB-001",
+    "ATT-LAB-013",
+    "ATT-LAB-014",
+    "ATT-LAB-016",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAB_INSTRUMENT",
+   "label": "Laboratory instrument",
+   "guidance": "Instruments used for accredited (ISO/IEC 17025) or GMP results need qualification and controlled software (data integrity).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Measurement principle",
+    "Used for accredited tests",
+    "Data integrity compliance",
+    "Test standards",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LB-PHY-PKG-001-ASM-001",
+    "LB-PHY-PKG-001-ASM-002",
+    "LB-PHY-PKG-001-ASM-003",
+    "LB-PHY-PKG-001-ASM-004",
+    "LB-PHY-PKG-001-ASM-005",
+    "LB-PHY-PKG-001-ASM-006",
+    "LB-PHY-PKG-001-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lab"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "LB-PHY-PKG-001-ASM-001",
+    "name": "Sample chamber and holder",
+    "technicalFamilyCode": "BIO",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0349"
+   },
+   {
+    "code": "LB-PHY-PKG-001-ASM-002",
+    "name": "Measuring or analytical sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0350"
+   },
+   {
+    "code": "LB-PHY-PKG-001-ASM-003",
+    "name": "Sample delivery path",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0351"
+   },
+   {
+    "code": "LB-PHY-PKG-001-ASM-004",
+    "name": "Controller and software interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0352"
+   },
+   {
+    "code": "LB-PHY-PKG-001-ASM-005",
+    "name": "Power supply and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0353"
+   },
+   {
+    "code": "LB-PHY-PKG-001-ASM-006",
+    "name": "Calibration reference interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0354"
+   },
+   {
+    "code": "LB-PHY-PKG-001-ASM-007",
+    "name": "Enclosure and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0355"
+   }
+  ]
+ },
+ {
+  "code": "LB-PHY-PKG-002",
+  "groupCode": "LB",
+  "categoryCode": "LB-PHY",
+  "subcategoryCode": "LB-PHY-PKG",
+  "name": "Top-load / Compression Tester",
+  "description": "Tester measuring vertical load capacity of bottles, cases and boxes.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-CALIBRATION",
+   "PRF-T-LAB-INSTRUMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LAB-016",
+   "ATT-LAB-011",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-LAB-011",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-015",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-LAB-011",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 63,
+  "requiredAttributeCount": 11,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-LAB-001",
+    "ATT-LAB-013",
+    "ATT-LAB-014",
+    "ATT-LAB-016",
+    "ATT-LAB-011",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAB_INSTRUMENT",
+   "label": "Laboratory instrument",
+   "guidance": "Instruments used for accredited (ISO/IEC 17025) or GMP results need qualification and controlled software (data integrity).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Measurement principle",
+    "Used for accredited tests",
+    "Data integrity compliance",
+    "Test standards",
+    "Maximum capacity",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LB-PHY-PKG-002-ASM-001",
+    "LB-PHY-PKG-002-ASM-002",
+    "LB-PHY-PKG-002-ASM-003",
+    "LB-PHY-PKG-002-ASM-004",
+    "LB-PHY-PKG-002-ASM-005",
+    "LB-PHY-PKG-002-ASM-006",
+    "LB-PHY-PKG-002-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lab"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "LB-PHY-PKG-002-ASM-001",
+    "name": "Sample chamber and holder",
+    "technicalFamilyCode": "BIO",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0349"
+   },
+   {
+    "code": "LB-PHY-PKG-002-ASM-002",
+    "name": "Measuring or analytical sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0350"
+   },
+   {
+    "code": "LB-PHY-PKG-002-ASM-003",
+    "name": "Sample delivery path",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0351"
+   },
+   {
+    "code": "LB-PHY-PKG-002-ASM-004",
+    "name": "Controller and software interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0352"
+   },
+   {
+    "code": "LB-PHY-PKG-002-ASM-005",
+    "name": "Power supply and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0353"
+   },
+   {
+    "code": "LB-PHY-PKG-002-ASM-006",
+    "name": "Calibration reference interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0354"
+   },
+   {
+    "code": "LB-PHY-PKG-002-ASM-007",
+    "name": "Enclosure and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0355"
+   }
+  ]
+ },
+ {
+  "code": "LB-PHY-PKG-003",
+  "groupCode": "LB",
+  "categoryCode": "LB-PHY",
+  "subcategoryCode": "LB-PHY-PKG",
+  "name": "Torque Tester (Caps)",
+  "description": "Tester measuring removal and application torque of caps and closures.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-CALIBRATION",
+   "PRF-T-LAB-INSTRUMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LAB-016",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-015",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-LAB-001",
+    "ATT-LAB-013",
+    "ATT-LAB-014",
+    "ATT-LAB-016",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAB_INSTRUMENT",
+   "label": "Laboratory instrument",
+   "guidance": "Instruments used for accredited (ISO/IEC 17025) or GMP results need qualification and controlled software (data integrity).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Measurement principle",
+    "Used for accredited tests",
+    "Data integrity compliance",
+    "Test standards",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LB-PHY-PKG-003-ASM-001",
+    "LB-PHY-PKG-003-ASM-002",
+    "LB-PHY-PKG-003-ASM-003",
+    "LB-PHY-PKG-003-ASM-004",
+    "LB-PHY-PKG-003-ASM-005",
+    "LB-PHY-PKG-003-ASM-006",
+    "LB-PHY-PKG-003-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lab"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "LB-PHY-PKG-003-ASM-001",
+    "name": "Sample chamber and holder",
+    "technicalFamilyCode": "BIO",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0349"
+   },
+   {
+    "code": "LB-PHY-PKG-003-ASM-002",
+    "name": "Measuring or analytical sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0350"
+   },
+   {
+    "code": "LB-PHY-PKG-003-ASM-003",
+    "name": "Sample delivery path",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0351"
+   },
+   {
+    "code": "LB-PHY-PKG-003-ASM-004",
+    "name": "Controller and software interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0352"
+   },
+   {
+    "code": "LB-PHY-PKG-003-ASM-005",
+    "name": "Power supply and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0353"
+   },
+   {
+    "code": "LB-PHY-PKG-003-ASM-006",
+    "name": "Calibration reference interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0354"
+   },
+   {
+    "code": "LB-PHY-PKG-003-ASM-007",
+    "name": "Enclosure and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0355"
+   }
+  ]
+ },
+ {
+  "code": "LB-PHY-PKG-004",
+  "groupCode": "LB",
+  "categoryCode": "LB-PHY",
+  "subcategoryCode": "LB-PHY-PKG",
+  "name": "Leak / Vacuum Tester",
+  "description": "Chamber or tester checking packs for leaks under vacuum or pressure.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-CALIBRATION",
+   "PRF-T-LAB-INSTRUMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LAB-016",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-015",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-LAB-001",
+    "ATT-LAB-013",
+    "ATT-LAB-014",
+    "ATT-LAB-016",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAB_INSTRUMENT",
+   "label": "Laboratory instrument",
+   "guidance": "Instruments used for accredited (ISO/IEC 17025) or GMP results need qualification and controlled software (data integrity).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Measurement principle",
+    "Used for accredited tests",
+    "Data integrity compliance",
+    "Test standards",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LB-PHY-PKG-004-ASM-001",
+    "LB-PHY-PKG-004-ASM-002",
+    "LB-PHY-PKG-004-ASM-003",
+    "LB-PHY-PKG-004-ASM-004",
+    "LB-PHY-PKG-004-ASM-005",
+    "LB-PHY-PKG-004-ASM-006",
+    "LB-PHY-PKG-004-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lab"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "LB-PHY-PKG-004-ASM-001",
+    "name": "Sample chamber and holder",
+    "technicalFamilyCode": "BIO",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0349"
+   },
+   {
+    "code": "LB-PHY-PKG-004-ASM-002",
+    "name": "Measuring or analytical sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0350"
+   },
+   {
+    "code": "LB-PHY-PKG-004-ASM-003",
+    "name": "Sample delivery path",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0351"
+   },
+   {
+    "code": "LB-PHY-PKG-004-ASM-004",
+    "name": "Controller and software interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0352"
+   },
+   {
+    "code": "LB-PHY-PKG-004-ASM-005",
+    "name": "Power supply and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0353"
+   },
+   {
+    "code": "LB-PHY-PKG-004-ASM-006",
+    "name": "Calibration reference interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0354"
+   },
+   {
+    "code": "LB-PHY-PKG-004-ASM-007",
+    "name": "Enclosure and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0355"
+   }
+  ]
+ },
+ {
+  "code": "LB-PHY-PKG-005",
+  "groupCode": "LB",
+  "categoryCode": "LB-PHY",
+  "subcategoryCode": "LB-PHY-PKG",
+  "name": "Drop / Vibration Tester",
+  "description": "Tester simulating drops and transport vibration on packed goods.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-CALIBRATION",
+   "PRF-T-LAB-INSTRUMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LAB-016",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-015",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-LAB-001",
+    "ATT-LAB-013",
+    "ATT-LAB-014",
+    "ATT-LAB-016",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAB_INSTRUMENT",
+   "label": "Laboratory instrument",
+   "guidance": "Instruments used for accredited (ISO/IEC 17025) or GMP results need qualification and controlled software (data integrity).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Measurement principle",
+    "Used for accredited tests",
+    "Data integrity compliance",
+    "Test standards",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LB-PHY-PKG-005-ASM-001",
+    "LB-PHY-PKG-005-ASM-002",
+    "LB-PHY-PKG-005-ASM-003",
+    "LB-PHY-PKG-005-ASM-004",
+    "LB-PHY-PKG-005-ASM-005",
+    "LB-PHY-PKG-005-ASM-006",
+    "LB-PHY-PKG-005-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lab"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "LB-PHY-PKG-005-ASM-001",
+    "name": "Sample chamber and holder",
+    "technicalFamilyCode": "BIO",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0349"
+   },
+   {
+    "code": "LB-PHY-PKG-005-ASM-002",
+    "name": "Measuring or analytical sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0350"
+   },
+   {
+    "code": "LB-PHY-PKG-005-ASM-003",
+    "name": "Sample delivery path",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0351"
+   },
+   {
+    "code": "LB-PHY-PKG-005-ASM-004",
+    "name": "Controller and software interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0352"
+   },
+   {
+    "code": "LB-PHY-PKG-005-ASM-005",
+    "name": "Power supply and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0353"
+   },
+   {
+    "code": "LB-PHY-PKG-005-ASM-006",
+    "name": "Calibration reference interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0354"
+   },
+   {
+    "code": "LB-PHY-PKG-005-ASM-007",
+    "name": "Enclosure and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0355"
+   }
+  ]
+ },
+ {
+  "code": "LB-PHY-PKG-006",
+  "groupCode": "LB",
+  "categoryCode": "LB-PHY",
+  "subcategoryCode": "LB-PHY-PKG",
+  "name": "Seam Inspection System (Cans)",
+  "description": "Saw and projector measuring double seams.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-CALIBRATION",
+   "PRF-T-LAB-INSTRUMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LAB-016",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-015",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-LAB-001",
+    "ATT-LAB-013",
+    "ATT-LAB-014",
+    "ATT-LAB-016",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAB_INSTRUMENT",
+   "label": "Laboratory instrument",
+   "guidance": "Instruments used for accredited (ISO/IEC 17025) or GMP results need qualification and controlled software (data integrity).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Measurement principle",
+    "Used for accredited tests",
+    "Data integrity compliance",
+    "Test standards",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LB-PHY-PKG-006-ASM-001",
+    "LB-PHY-PKG-006-ASM-002",
+    "LB-PHY-PKG-006-ASM-003",
+    "LB-PHY-PKG-006-ASM-004",
+    "LB-PHY-PKG-006-ASM-005",
+    "LB-PHY-PKG-006-ASM-006",
+    "LB-PHY-PKG-006-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lab"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "LB-PHY-PKG-006-ASM-001",
+    "name": "Sample chamber and holder",
+    "technicalFamilyCode": "BIO",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0349"
+   },
+   {
+    "code": "LB-PHY-PKG-006-ASM-002",
+    "name": "Measuring or analytical sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0350"
+   },
+   {
+    "code": "LB-PHY-PKG-006-ASM-003",
+    "name": "Sample delivery path",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0351"
+   },
+   {
+    "code": "LB-PHY-PKG-006-ASM-004",
+    "name": "Controller and software interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0352"
+   },
+   {
+    "code": "LB-PHY-PKG-006-ASM-005",
+    "name": "Power supply and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0353"
+   },
+   {
+    "code": "LB-PHY-PKG-006-ASM-006",
+    "name": "Calibration reference interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0354"
+   },
+   {
+    "code": "LB-PHY-PKG-006-ASM-007",
+    "name": "Enclosure and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0355"
+   }
+  ]
+ },
+ {
+  "code": "LB-PHY-PKG-007",
+  "groupCode": "LB",
+  "categoryCode": "LB-PHY",
+  "subcategoryCode": "LB-PHY-PKG",
+  "name": "Preform / Bottle Gauge Set",
+  "description": "Wall thickness and dimension gauges.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-CALIBRATION",
+   "PRF-T-LAB-INSTRUMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LAB-016",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-015",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-LAB-001",
+    "ATT-LAB-013",
+    "ATT-LAB-014",
+    "ATT-LAB-016",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAB_INSTRUMENT",
+   "label": "Laboratory instrument",
+   "guidance": "Instruments used for accredited (ISO/IEC 17025) or GMP results need qualification and controlled software (data integrity).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Measurement principle",
+    "Used for accredited tests",
+    "Data integrity compliance",
+    "Test standards",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LB-PHY-PKG-007-ASM-001",
+    "LB-PHY-PKG-007-ASM-002",
+    "LB-PHY-PKG-007-ASM-003",
+    "LB-PHY-PKG-007-ASM-004",
+    "LB-PHY-PKG-007-ASM-005",
+    "LB-PHY-PKG-007-ASM-006",
+    "LB-PHY-PKG-007-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lab"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "LB-PHY-PKG-007-ASM-001",
+    "name": "Sample chamber and holder",
+    "technicalFamilyCode": "BIO",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0349"
+   },
+   {
+    "code": "LB-PHY-PKG-007-ASM-002",
+    "name": "Measuring or analytical sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0350"
+   },
+   {
+    "code": "LB-PHY-PKG-007-ASM-003",
+    "name": "Sample delivery path",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0351"
+   },
+   {
+    "code": "LB-PHY-PKG-007-ASM-004",
+    "name": "Controller and software interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0352"
+   },
+   {
+    "code": "LB-PHY-PKG-007-ASM-005",
+    "name": "Power supply and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0353"
+   },
+   {
+    "code": "LB-PHY-PKG-007-ASM-006",
+    "name": "Calibration reference interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0354"
+   },
+   {
+    "code": "LB-PHY-PKG-007-ASM-007",
+    "name": "Enclosure and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0355"
+   }
+  ]
+ },
+ {
+  "code": "LB-PHY-PKG-008",
+  "groupCode": "LB",
+  "categoryCode": "LB-PHY",
+  "subcategoryCode": "LB-PHY-PKG",
+  "name": "Paper / Board Tester",
+  "description": "Burst, crush, edge crush and Cobb testers for paper and corrugated board.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-CALIBRATION",
+   "PRF-T-LAB-INSTRUMENT"
+  ],
+  "specificAttributes": [
+   "ATT-LAB-016",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-015",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-001",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-016",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-LAB-001",
+    "ATT-LAB-013",
+    "ATT-LAB-014",
+    "ATT-LAB-016",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAB_INSTRUMENT",
+   "label": "Laboratory instrument",
+   "guidance": "Instruments used for accredited (ISO/IEC 17025) or GMP results need qualification and controlled software (data integrity).",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Measurement principle",
+    "Used for accredited tests",
+    "Data integrity compliance",
+    "Test standards",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LB-PHY-PKG-008-ASM-001",
+    "LB-PHY-PKG-008-ASM-002",
+    "LB-PHY-PKG-008-ASM-003",
+    "LB-PHY-PKG-008-ASM-004",
+    "LB-PHY-PKG-008-ASM-005",
+    "LB-PHY-PKG-008-ASM-006",
+    "LB-PHY-PKG-008-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lab"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "LB-PHY-PKG-008-ASM-001",
+    "name": "Sample chamber and holder",
+    "technicalFamilyCode": "BIO",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0349"
+   },
+   {
+    "code": "LB-PHY-PKG-008-ASM-002",
+    "name": "Measuring or analytical sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0350"
+   },
+   {
+    "code": "LB-PHY-PKG-008-ASM-003",
+    "name": "Sample delivery path",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0351"
+   },
+   {
+    "code": "LB-PHY-PKG-008-ASM-004",
+    "name": "Controller and software interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0352"
+   },
+   {
+    "code": "LB-PHY-PKG-008-ASM-005",
+    "name": "Power supply and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0353"
+   },
+   {
+    "code": "LB-PHY-PKG-008-ASM-006",
+    "name": "Calibration reference interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0354"
+   },
+   {
+    "code": "LB-PHY-PKG-008-ASM-007",
+    "name": "Enclosure and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0355"
+   }
+  ]
+ },
+ {
+  "code": "LB-PHY-ENV-001",
+  "groupCode": "LB",
+  "categoryCode": "LB-PHY",
+  "subcategoryCode": "LB-PHY-ENV",
+  "name": "Climatic Test Chamber",
+  "description": "Chamber at controlled temperature and humidity.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-CALIBRATION",
+   "PRF-T-LAB-TEMPERATURE"
+  ],
+  "specificAttributes": [
+   "ATT-LAB-016",
+   "ATT-LAB-008",
+   "ATT-LAB-009"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-008",
+   "ATT-LAB-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-008",
+   "ATT-LAB-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-LAB-008",
+    "ATT-LAB-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAB_TEMPERATURE",
+   "label": "Incubator / oven / fridge / bath",
+   "guidance": "Range and volume from the label. Map temperature where results depend on it.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Temperature range",
+    "Chamber volume",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LB-PHY-ENV-001-ASM-001",
+    "LB-PHY-ENV-001-ASM-002",
+    "LB-PHY-ENV-001-ASM-003",
+    "LB-PHY-ENV-001-ASM-004",
+    "LB-PHY-ENV-001-ASM-005",
+    "LB-PHY-ENV-001-ASM-006",
+    "LB-PHY-ENV-001-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lab"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "LB-PHY-ENV-001-ASM-001",
+    "name": "Sample chamber and holder",
+    "technicalFamilyCode": "BIO",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0349"
+   },
+   {
+    "code": "LB-PHY-ENV-001-ASM-002",
+    "name": "Measuring or analytical sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0350"
+   },
+   {
+    "code": "LB-PHY-ENV-001-ASM-003",
+    "name": "Sample delivery path",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0351"
+   },
+   {
+    "code": "LB-PHY-ENV-001-ASM-004",
+    "name": "Controller and software interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0352"
+   },
+   {
+    "code": "LB-PHY-ENV-001-ASM-005",
+    "name": "Power supply and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0353"
+   },
+   {
+    "code": "LB-PHY-ENV-001-ASM-006",
+    "name": "Calibration reference interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0354"
+   },
+   {
+    "code": "LB-PHY-ENV-001-ASM-007",
+    "name": "Enclosure and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0355"
+   }
+  ]
+ },
+ {
+  "code": "LB-PHY-ENV-002",
+  "groupCode": "LB",
+  "categoryCode": "LB-PHY",
+  "subcategoryCode": "LB-PHY-ENV",
+  "name": "Salt Spray Chamber",
+  "description": "Chamber exposing samples to salt fog to test corrosion resistance.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-CALIBRATION",
+   "PRF-T-LAB-TEMPERATURE"
+  ],
+  "specificAttributes": [
+   "ATT-LAB-016",
+   "ATT-LAB-008",
+   "ATT-LAB-009"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-008",
+   "ATT-LAB-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-008",
+   "ATT-LAB-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-LAB-008",
+    "ATT-LAB-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAB_TEMPERATURE",
+   "label": "Incubator / oven / fridge / bath",
+   "guidance": "Range and volume from the label. Map temperature where results depend on it.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Temperature range",
+    "Chamber volume",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LB-PHY-ENV-002-ASM-001",
+    "LB-PHY-ENV-002-ASM-002",
+    "LB-PHY-ENV-002-ASM-003",
+    "LB-PHY-ENV-002-ASM-004",
+    "LB-PHY-ENV-002-ASM-005",
+    "LB-PHY-ENV-002-ASM-006",
+    "LB-PHY-ENV-002-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lab"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "LB-PHY-ENV-002-ASM-001",
+    "name": "Sample chamber and holder",
+    "technicalFamilyCode": "BIO",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0349"
+   },
+   {
+    "code": "LB-PHY-ENV-002-ASM-002",
+    "name": "Measuring or analytical sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0350"
+   },
+   {
+    "code": "LB-PHY-ENV-002-ASM-003",
+    "name": "Sample delivery path",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0351"
+   },
+   {
+    "code": "LB-PHY-ENV-002-ASM-004",
+    "name": "Controller and software interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0352"
+   },
+   {
+    "code": "LB-PHY-ENV-002-ASM-005",
+    "name": "Power supply and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0353"
+   },
+   {
+    "code": "LB-PHY-ENV-002-ASM-006",
+    "name": "Calibration reference interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0354"
+   },
+   {
+    "code": "LB-PHY-ENV-002-ASM-007",
+    "name": "Enclosure and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0355"
+   }
+  ]
+ },
+ {
+  "code": "LB-PHY-ENV-003",
+  "groupCode": "LB",
+  "categoryCode": "LB-PHY",
+  "subcategoryCode": "LB-PHY-ENV",
+  "name": "UV Weathering Chamber",
+  "description": "Chamber exposing samples to UV light and moisture to simulate weathering.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-LAB-INSTRUMENT",
+   "PRF-CALIBRATION",
+   "PRF-T-LAB-TEMPERATURE"
+  ],
+  "specificAttributes": [
+   "ATT-LAB-016",
+   "ATT-LAB-008",
+   "ATT-LAB-009"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-008",
+   "ATT-LAB-009",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-LAB-001",
+   "ATT-LAB-002",
+   "ATT-LAB-003",
+   "ATT-LAB-004",
+   "ATT-LAB-005",
+   "ATT-LAB-013",
+   "ATT-LAB-014",
+   "ATT-LAB-015",
+   "ATT-LAB-016",
+   "ATT-MNT-016",
+   "ATT-MNT-017",
+   "ATT-MNT-018",
+   "ATT-MNT-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-LAB-008",
+   "ATT-LAB-009",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-MNT-016"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 64,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10705070",
+    "10901060"
+   ],
+   "depreciationGLCandidates": [
+    "61005070"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10805070"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-LAB-008",
+    "ATT-LAB-009",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-MNT-016"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "LAB_TEMPERATURE",
+   "label": "Incubator / oven / fridge / bath",
+   "guidance": "Range and volume from the label. Map temperature where results depend on it.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Temperature range",
+    "Chamber volume",
+    "Asset name",
+    "Lifecycle status",
+    "Calibration required"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "LB-PHY-ENV-003-ASM-001",
+    "LB-PHY-ENV-003-ASM-002",
+    "LB-PHY-ENV-003-ASM-003",
+    "LB-PHY-ENV-003-ASM-004",
+    "LB-PHY-ENV-003-ASM-005",
+    "LB-PHY-ENV-003-ASM-006",
+    "LB-PHY-ENV-003-ASM-007"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "lab"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "LB-PHY-ENV-003-ASM-001",
+    "name": "Sample chamber and holder",
+    "technicalFamilyCode": "BIO",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0349"
+   },
+   {
+    "code": "LB-PHY-ENV-003-ASM-002",
+    "name": "Measuring or analytical sensor",
+    "technicalFamilyCode": "METER",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0350"
+   },
+   {
+    "code": "LB-PHY-ENV-003-ASM-003",
+    "name": "Sample delivery path",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0351"
+   },
+   {
+    "code": "LB-PHY-ENV-003-ASM-004",
+    "name": "Controller and software interface",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0352"
+   },
+   {
+    "code": "LB-PHY-ENV-003-ASM-005",
+    "name": "Power supply and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0353"
+   },
+   {
+    "code": "LB-PHY-ENV-003-ASM-006",
+    "name": "Calibration reference interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0354"
+   },
+   {
+    "code": "LB-PHY-ENV-003-ASM-007",
+    "name": "Enclosure and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "lab",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0355"
+   }
+  ]
+ }
+]

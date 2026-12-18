@@ -1,0 +1,1515 @@
+[
+ {
+  "code": "IT-PRT-PRT-001",
+  "groupCode": "IT",
+  "categoryCode": "IT-PRT",
+  "subcategoryCode": "IT-PRT-PRT",
+  "name": "Multifunction Printer / Copier",
+  "description": "Device printing, copying and scanning.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-T-PRINTER"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-027",
+   "ATT-ICT-028"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-027",
+   "ATT-ICT-028",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-023",
+   "ATT-ICT-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-027",
+   "ATT-ICT-028",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 4,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [
+   "MFP",
+   "Photocopier"
+  ],
+  "attributeCount": 54,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707070",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007070",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807070",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ICT-027",
+    "ATT-ICT-028",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRINTER",
+   "label": "Printer / imaging device",
+   "guidance": "Model and serial are on the rear label; speed in pages per minute.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Print technology",
+    "Print speed",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-PRT-PRT-001-ASM-001",
+    "IT-PRT-PRT-001-ASM-002",
+    "IT-PRT-PRT-001-ASM-003",
+    "IT-PRT-PRT-001-ASM-004",
+    "IT-PRT-PRT-001-ASM-005",
+    "IT-PRT-PRT-001-ASM-006",
+    "IT-PRT-PRT-001-ASM-007",
+    "IT-PRT-PRT-001-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "printing"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "IT-PRT-PRT-001-ASM-001",
+    "name": "Unwind and web tension",
+    "technicalFamilyCode": "BELT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0439"
+   },
+   {
+    "code": "IT-PRT-PRT-001-ASM-002",
+    "name": "Print or coating cylinder",
+    "technicalFamilyCode": "ROT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0440"
+   },
+   {
+    "code": "IT-PRT-PRT-001-ASM-003",
+    "name": "Registration and impression system",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0441"
+   },
+   {
+    "code": "IT-PRT-PRT-001-ASM-004",
+    "name": "Ink or coating supply",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0442"
+   },
+   {
+    "code": "IT-PRT-PRT-001-ASM-005",
+    "name": "Drying or curing section",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0443"
+   },
+   {
+    "code": "IT-PRT-PRT-001-ASM-006",
+    "name": "Rewind and take-up",
+    "technicalFamilyCode": "ROT",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0444"
+   },
+   {
+    "code": "IT-PRT-PRT-001-ASM-007",
+    "name": "Web guide and inspection sensors",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0445"
+   },
+   {
+    "code": "IT-PRT-PRT-001-ASM-008",
+    "name": "Cleaning and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0446"
+   }
+  ]
+ },
+ {
+  "code": "IT-PRT-PRT-002",
+  "groupCode": "IT",
+  "categoryCode": "IT-PRT",
+  "subcategoryCode": "IT-PRT-PRT",
+  "name": "Office Printer",
+  "description": "Laser or inkjet printer serving a team.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-T-PRINTER"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-027",
+   "ATT-ICT-028"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-027",
+   "ATT-ICT-028",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-023",
+   "ATT-ICT-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-027",
+   "ATT-ICT-028",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 4,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707070",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007070",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807070",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ICT-027",
+    "ATT-ICT-028",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRINTER",
+   "label": "Printer / imaging device",
+   "guidance": "Model and serial are on the rear label; speed in pages per minute.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Print technology",
+    "Print speed",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-PRT-PRT-002-ASM-001",
+    "IT-PRT-PRT-002-ASM-002",
+    "IT-PRT-PRT-002-ASM-003",
+    "IT-PRT-PRT-002-ASM-004",
+    "IT-PRT-PRT-002-ASM-005",
+    "IT-PRT-PRT-002-ASM-006",
+    "IT-PRT-PRT-002-ASM-007",
+    "IT-PRT-PRT-002-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "printing"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "IT-PRT-PRT-002-ASM-001",
+    "name": "Unwind and web tension",
+    "technicalFamilyCode": "BELT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0439"
+   },
+   {
+    "code": "IT-PRT-PRT-002-ASM-002",
+    "name": "Print or coating cylinder",
+    "technicalFamilyCode": "ROT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0440"
+   },
+   {
+    "code": "IT-PRT-PRT-002-ASM-003",
+    "name": "Registration and impression system",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0441"
+   },
+   {
+    "code": "IT-PRT-PRT-002-ASM-004",
+    "name": "Ink or coating supply",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0442"
+   },
+   {
+    "code": "IT-PRT-PRT-002-ASM-005",
+    "name": "Drying or curing section",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0443"
+   },
+   {
+    "code": "IT-PRT-PRT-002-ASM-006",
+    "name": "Rewind and take-up",
+    "technicalFamilyCode": "ROT",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0444"
+   },
+   {
+    "code": "IT-PRT-PRT-002-ASM-007",
+    "name": "Web guide and inspection sensors",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0445"
+   },
+   {
+    "code": "IT-PRT-PRT-002-ASM-008",
+    "name": "Cleaning and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0446"
+   }
+  ]
+ },
+ {
+  "code": "IT-PRT-PRT-003",
+  "groupCode": "IT",
+  "categoryCode": "IT-PRT",
+  "subcategoryCode": "IT-PRT-PRT",
+  "name": "Wide-Format Printer / Plotter",
+  "description": "Large-format printer or plotter for drawings and posters.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-T-PRINTER"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-027",
+   "ATT-ICT-028"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-027",
+   "ATT-ICT-028",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-023",
+   "ATT-ICT-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-027",
+   "ATT-ICT-028",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 4,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707070",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007070",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807070",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ICT-027",
+    "ATT-ICT-028",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRINTER",
+   "label": "Printer / imaging device",
+   "guidance": "Model and serial are on the rear label; speed in pages per minute.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Print technology",
+    "Print speed",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-PRT-PRT-003-ASM-001",
+    "IT-PRT-PRT-003-ASM-002",
+    "IT-PRT-PRT-003-ASM-003",
+    "IT-PRT-PRT-003-ASM-004",
+    "IT-PRT-PRT-003-ASM-005",
+    "IT-PRT-PRT-003-ASM-006",
+    "IT-PRT-PRT-003-ASM-007",
+    "IT-PRT-PRT-003-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "printing"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "IT-PRT-PRT-003-ASM-001",
+    "name": "Unwind and web tension",
+    "technicalFamilyCode": "BELT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0439"
+   },
+   {
+    "code": "IT-PRT-PRT-003-ASM-002",
+    "name": "Print or coating cylinder",
+    "technicalFamilyCode": "ROT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0440"
+   },
+   {
+    "code": "IT-PRT-PRT-003-ASM-003",
+    "name": "Registration and impression system",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0441"
+   },
+   {
+    "code": "IT-PRT-PRT-003-ASM-004",
+    "name": "Ink or coating supply",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0442"
+   },
+   {
+    "code": "IT-PRT-PRT-003-ASM-005",
+    "name": "Drying or curing section",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0443"
+   },
+   {
+    "code": "IT-PRT-PRT-003-ASM-006",
+    "name": "Rewind and take-up",
+    "technicalFamilyCode": "ROT",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0444"
+   },
+   {
+    "code": "IT-PRT-PRT-003-ASM-007",
+    "name": "Web guide and inspection sensors",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0445"
+   },
+   {
+    "code": "IT-PRT-PRT-003-ASM-008",
+    "name": "Cleaning and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0446"
+   }
+  ]
+ },
+ {
+  "code": "IT-PRT-PRT-004",
+  "groupCode": "IT",
+  "categoryCode": "IT-PRT",
+  "subcategoryCode": "IT-PRT-PRT",
+  "name": "Production Printer",
+  "description": "High-volume printer for invoices, statements or reports.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-T-PRINTER"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-027",
+   "ATT-ICT-028"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-027",
+   "ATT-ICT-028",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-023",
+   "ATT-ICT-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-027",
+   "ATT-ICT-028",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 4,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707070",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007070",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807070",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ICT-027",
+    "ATT-ICT-028",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRINTER",
+   "label": "Printer / imaging device",
+   "guidance": "Model and serial are on the rear label; speed in pages per minute.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Print technology",
+    "Print speed",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-PRT-PRT-004-ASM-001",
+    "IT-PRT-PRT-004-ASM-002",
+    "IT-PRT-PRT-004-ASM-003",
+    "IT-PRT-PRT-004-ASM-004",
+    "IT-PRT-PRT-004-ASM-005",
+    "IT-PRT-PRT-004-ASM-006",
+    "IT-PRT-PRT-004-ASM-007",
+    "IT-PRT-PRT-004-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "printing"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "IT-PRT-PRT-004-ASM-001",
+    "name": "Unwind and web tension",
+    "technicalFamilyCode": "BELT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0439"
+   },
+   {
+    "code": "IT-PRT-PRT-004-ASM-002",
+    "name": "Print or coating cylinder",
+    "technicalFamilyCode": "ROT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0440"
+   },
+   {
+    "code": "IT-PRT-PRT-004-ASM-003",
+    "name": "Registration and impression system",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0441"
+   },
+   {
+    "code": "IT-PRT-PRT-004-ASM-004",
+    "name": "Ink or coating supply",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0442"
+   },
+   {
+    "code": "IT-PRT-PRT-004-ASM-005",
+    "name": "Drying or curing section",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0443"
+   },
+   {
+    "code": "IT-PRT-PRT-004-ASM-006",
+    "name": "Rewind and take-up",
+    "technicalFamilyCode": "ROT",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0444"
+   },
+   {
+    "code": "IT-PRT-PRT-004-ASM-007",
+    "name": "Web guide and inspection sensors",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0445"
+   },
+   {
+    "code": "IT-PRT-PRT-004-ASM-008",
+    "name": "Cleaning and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0446"
+   }
+  ]
+ },
+ {
+  "code": "IT-PRT-PRT-005",
+  "groupCode": "IT",
+  "categoryCode": "IT-PRT",
+  "subcategoryCode": "IT-PRT-PRT",
+  "name": "Document Scanner",
+  "description": "High-speed document scanner for digitising records.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-T-PRINTER"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-027",
+   "ATT-ICT-028"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-027",
+   "ATT-ICT-028",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-023",
+   "ATT-ICT-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-027",
+   "ATT-ICT-028",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 4,
+   "max": 6,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707070",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007070",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807070",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ICT-027",
+    "ATT-ICT-028",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PRINTER",
+   "label": "Printer / imaging device",
+   "guidance": "Model and serial are on the rear label; speed in pages per minute.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Print technology",
+    "Print speed",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-PRT-PRT-005-ASM-001",
+    "IT-PRT-PRT-005-ASM-002",
+    "IT-PRT-PRT-005-ASM-003",
+    "IT-PRT-PRT-005-ASM-004",
+    "IT-PRT-PRT-005-ASM-005",
+    "IT-PRT-PRT-005-ASM-006",
+    "IT-PRT-PRT-005-ASM-007",
+    "IT-PRT-PRT-005-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "printing"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "IT-PRT-PRT-005-ASM-001",
+    "name": "Unwind and web tension",
+    "technicalFamilyCode": "BELT",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0439"
+   },
+   {
+    "code": "IT-PRT-PRT-005-ASM-002",
+    "name": "Print or coating cylinder",
+    "technicalFamilyCode": "ROT",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0440"
+   },
+   {
+    "code": "IT-PRT-PRT-005-ASM-003",
+    "name": "Registration and impression system",
+    "technicalFamilyCode": "GUIDE",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0441"
+   },
+   {
+    "code": "IT-PRT-PRT-005-ASM-004",
+    "name": "Ink or coating supply",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0442"
+   },
+   {
+    "code": "IT-PRT-PRT-005-ASM-005",
+    "name": "Drying or curing section",
+    "technicalFamilyCode": "HEAT",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0443"
+   },
+   {
+    "code": "IT-PRT-PRT-005-ASM-006",
+    "name": "Rewind and take-up",
+    "technicalFamilyCode": "ROT",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0444"
+   },
+   {
+    "code": "IT-PRT-PRT-005-ASM-007",
+    "name": "Web guide and inspection sensors",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0445"
+   },
+   {
+    "code": "IT-PRT-PRT-005-ASM-008",
+    "name": "Cleaning and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "printing",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0446"
+   }
+  ]
+ }
+]

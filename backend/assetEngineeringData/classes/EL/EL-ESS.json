@@ -1,0 +1,4152 @@
+[
+ {
+  "code": "EL-ESS-BAT-001",
+  "groupCode": "EL",
+  "categoryCode": "EL-ESS",
+  "subcategoryCode": "EL-ESS-BAT",
+  "name": "Battery Energy Storage System",
+  "description": "Containerised or rack batteries with inverter and management.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ENVIRONMENT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-BATTERY",
+   "PRF-T-BATTERY-STORAGE"
+  ],
+  "specificAttributes": [
+   "ATT-ENR-018",
+   "ATT-ENR-019",
+   "ATT-ENR-020"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENR-018",
+   "ATT-ENR-019",
+   "ATT-ENR-020",
+   "ATT-ENR-022",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-008",
+   "ATT-PHY-015",
+   "ATT-PHY-011",
+   "ATT-PHY-012",
+   "ATT-PHY-009",
+   "ATT-PHY-010",
+   "ATT-PHY-016",
+   "ATT-PHY-013",
+   "ATT-PHY-014",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ENR-021",
+   "ATT-ENR-023"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENR-018",
+   "ATT-ENR-019",
+   "ATT-ENR-020",
+   "ATT-ENR-022",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [
+   "BESS"
+  ],
+  "attributeCount": 71,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704120",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004120"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804120"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENR-018",
+    "ATT-ENR-019",
+    "ATT-ENR-020",
+    "ATT-ENR-022",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BATTERY_STORAGE",
+   "label": "Battery energy storage",
+   "guidance": "Values are on the battery rack label and datasheet. Lithium systems need a battery management system and fire assessment.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Battery chemistry",
+    "Usable energy capacity",
+    "Nominal battery voltage",
+    "Rated cycle life",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EL-ESS-BAT-001-ASM-001",
+    "EL-ESS-BAT-001-ASM-002",
+    "EL-ESS-BAT-001-ASM-003",
+    "EL-ESS-BAT-001-ASM-004",
+    "EL-ESS-BAT-001-ASM-005",
+    "EL-ESS-BAT-001-ASM-006",
+    "EL-ESS-BAT-001-ASM-007",
+    "EL-ESS-BAT-001-ASM-008"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "battery"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "EL-ESS-BAT-001-ASM-001",
+    "name": "Cell or module assemblies",
+    "technicalFamilyCode": "BATTERY",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0471"
+   },
+   {
+    "code": "EL-ESS-BAT-001-ASM-002",
+    "name": "Battery management system",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0472"
+   },
+   {
+    "code": "EL-ESS-BAT-001-ASM-003",
+    "name": "DC distribution and fuses",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0473"
+   },
+   {
+    "code": "EL-ESS-BAT-001-ASM-004",
+    "name": "DC disconnect and contactor",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0474"
+   },
+   {
+    "code": "EL-ESS-BAT-001-ASM-005",
+    "name": "Charger or inverter module",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0475"
+   },
+   {
+    "code": "EL-ESS-BAT-001-ASM-006",
+    "name": "Thermal management",
+    "technicalFamilyCode": "COOL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0476"
+   },
+   {
+    "code": "EL-ESS-BAT-001-ASM-007",
+    "name": "Cabinet and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0477"
+   },
+   {
+    "code": "EL-ESS-BAT-001-ASM-008",
+    "name": "Fire detection and alarms",
+    "technicalFamilyCode": "FIRE_SYS",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0478"
+   }
+  ]
+ },
+ {
+  "code": "EL-ESS-BAT-002",
+  "groupCode": "EL",
+  "categoryCode": "EL-ESS",
+  "subcategoryCode": "EL-ESS-BAT",
+  "name": "Solar Battery Bank",
+  "description": "Battery bank storing solar energy for use at night or during outages, with battery management.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ENVIRONMENT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-BATTERY",
+   "PRF-T-BATTERY-STORAGE"
+  ],
+  "specificAttributes": [
+   "ATT-ENR-018",
+   "ATT-ENR-019",
+   "ATT-ENR-020"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENR-018",
+   "ATT-ENR-019",
+   "ATT-ENR-020",
+   "ATT-ENR-022",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-008",
+   "ATT-PHY-015",
+   "ATT-PHY-011",
+   "ATT-PHY-012",
+   "ATT-PHY-009",
+   "ATT-PHY-010",
+   "ATT-PHY-016",
+   "ATT-PHY-013",
+   "ATT-PHY-014",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ENR-021",
+   "ATT-ENR-023"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENR-018",
+   "ATT-ENR-019",
+   "ATT-ENR-020",
+   "ATT-ENR-022",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 71,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704120",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004120"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804120"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENR-018",
+    "ATT-ENR-019",
+    "ATT-ENR-020",
+    "ATT-ENR-022",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BATTERY_STORAGE",
+   "label": "Battery energy storage",
+   "guidance": "Values are on the battery rack label and datasheet. Lithium systems need a battery management system and fire assessment.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Battery chemistry",
+    "Usable energy capacity",
+    "Nominal battery voltage",
+    "Rated cycle life",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EL-ESS-BAT-002-ASM-001",
+    "EL-ESS-BAT-002-ASM-002",
+    "EL-ESS-BAT-002-ASM-003",
+    "EL-ESS-BAT-002-ASM-004",
+    "EL-ESS-BAT-002-ASM-005",
+    "EL-ESS-BAT-002-ASM-006",
+    "EL-ESS-BAT-002-ASM-007",
+    "EL-ESS-BAT-002-ASM-008"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "solar"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "EL-ESS-BAT-002-ASM-001",
+    "name": "PV module assemblies",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "solar",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0495"
+   },
+   {
+    "code": "EL-ESS-BAT-002-ASM-002",
+    "name": "Mounting and racking",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "solar",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0496"
+   },
+   {
+    "code": "EL-ESS-BAT-002-ASM-003",
+    "name": "DC string cabling and combiner",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "solar",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0497"
+   },
+   {
+    "code": "EL-ESS-BAT-002-ASM-004",
+    "name": "DC isolators and surge protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "solar",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0498"
+   },
+   {
+    "code": "EL-ESS-BAT-002-ASM-005",
+    "name": "Inverter and grid protection",
+    "technicalFamilyCode": "DRIVE",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "solar",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0499"
+   },
+   {
+    "code": "EL-ESS-BAT-002-ASM-006",
+    "name": "Earthing and bonding",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "solar",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0038"
+   },
+   {
+    "code": "EL-ESS-BAT-002-ASM-007",
+    "name": "Irradiance and generation metering",
+    "technicalFamilyCode": "METER",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "solar",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0500"
+   },
+   {
+    "code": "EL-ESS-BAT-002-ASM-008",
+    "name": "Cleaning access and roof restraints",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "solar",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0501"
+   }
+  ]
+ },
+ {
+  "code": "EL-ESS-BAT-003",
+  "groupCode": "EL",
+  "categoryCode": "EL-ESS",
+  "subcategoryCode": "EL-ESS-BAT",
+  "name": "Traction Battery (Forklift)",
+  "description": "Spare traction battery for industrial trucks.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ENVIRONMENT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-BATTERY",
+   "PRF-T-BATTERY-STORAGE"
+  ],
+  "specificAttributes": [
+   "ATT-ENR-018",
+   "ATT-ENR-019",
+   "ATT-ENR-020"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENR-018",
+   "ATT-ENR-019",
+   "ATT-ENR-020",
+   "ATT-ENR-022",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-008",
+   "ATT-PHY-015",
+   "ATT-PHY-011",
+   "ATT-PHY-012",
+   "ATT-PHY-009",
+   "ATT-PHY-010",
+   "ATT-PHY-016",
+   "ATT-PHY-013",
+   "ATT-PHY-014",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ENR-021",
+   "ATT-ENR-023"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENR-018",
+   "ATT-ENR-019",
+   "ATT-ENR-020",
+   "ATT-ENR-022",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 71,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704120",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004120"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804120"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENR-018",
+    "ATT-ENR-019",
+    "ATT-ENR-020",
+    "ATT-ENR-022",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BATTERY_STORAGE",
+   "label": "Battery energy storage",
+   "guidance": "Values are on the battery rack label and datasheet. Lithium systems need a battery management system and fire assessment.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Battery chemistry",
+    "Usable energy capacity",
+    "Nominal battery voltage",
+    "Rated cycle life",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EL-ESS-BAT-003-ASM-001",
+    "EL-ESS-BAT-003-ASM-002",
+    "EL-ESS-BAT-003-ASM-003",
+    "EL-ESS-BAT-003-ASM-004",
+    "EL-ESS-BAT-003-ASM-005",
+    "EL-ESS-BAT-003-ASM-006",
+    "EL-ESS-BAT-003-ASM-007",
+    "EL-ESS-BAT-003-ASM-008"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "battery"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "EL-ESS-BAT-003-ASM-001",
+    "name": "Cell or module assemblies",
+    "technicalFamilyCode": "BATTERY",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0471"
+   },
+   {
+    "code": "EL-ESS-BAT-003-ASM-002",
+    "name": "Battery management system",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0472"
+   },
+   {
+    "code": "EL-ESS-BAT-003-ASM-003",
+    "name": "DC distribution and fuses",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0473"
+   },
+   {
+    "code": "EL-ESS-BAT-003-ASM-004",
+    "name": "DC disconnect and contactor",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0474"
+   },
+   {
+    "code": "EL-ESS-BAT-003-ASM-005",
+    "name": "Charger or inverter module",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0475"
+   },
+   {
+    "code": "EL-ESS-BAT-003-ASM-006",
+    "name": "Thermal management",
+    "technicalFamilyCode": "COOL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0476"
+   },
+   {
+    "code": "EL-ESS-BAT-003-ASM-007",
+    "name": "Cabinet and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0477"
+   },
+   {
+    "code": "EL-ESS-BAT-003-ASM-008",
+    "name": "Fire detection and alarms",
+    "technicalFamilyCode": "FIRE_SYS",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0478"
+   }
+  ]
+ },
+ {
+  "code": "EL-ESS-BAT-004",
+  "groupCode": "EL",
+  "categoryCode": "EL-ESS",
+  "subcategoryCode": "EL-ESS-BAT",
+  "name": "Battery Charger (Industrial)",
+  "description": "Charger for batteries and forklift fleets.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ENVIRONMENT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-BATTERY-STORAGE"
+  ],
+  "specificAttributes": [
+   "ATT-ELC-007",
+   "ATT-ENR-018",
+   "ATT-ENR-019",
+   "ATT-ENR-020"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENR-018",
+   "ATT-ENR-019",
+   "ATT-ENR-020",
+   "ATT-ENR-022",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-008",
+   "ATT-PHY-015",
+   "ATT-PHY-011",
+   "ATT-PHY-012",
+   "ATT-PHY-009",
+   "ATT-PHY-010",
+   "ATT-PHY-016",
+   "ATT-PHY-013",
+   "ATT-PHY-014",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ELC-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ENR-018",
+   "ATT-ENR-019",
+   "ATT-ENR-020",
+   "ATT-ENR-022",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 70,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704120",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004120"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804120"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ENR-018",
+    "ATT-ENR-019",
+    "ATT-ENR-020",
+    "ATT-ENR-022",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "BATTERY_STORAGE",
+   "label": "Battery energy storage",
+   "guidance": "Values are on the battery rack label and datasheet. Lithium systems need a battery management system and fire assessment.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Battery chemistry",
+    "Usable energy capacity",
+    "Nominal battery voltage",
+    "Rated cycle life",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EL-ESS-BAT-004-ASM-001",
+    "EL-ESS-BAT-004-ASM-002",
+    "EL-ESS-BAT-004-ASM-003",
+    "EL-ESS-BAT-004-ASM-004",
+    "EL-ESS-BAT-004-ASM-005",
+    "EL-ESS-BAT-004-ASM-006",
+    "EL-ESS-BAT-004-ASM-007",
+    "EL-ESS-BAT-004-ASM-008"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "battery"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "EL-ESS-BAT-004-ASM-001",
+    "name": "Cell or module assemblies",
+    "technicalFamilyCode": "BATTERY",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0471"
+   },
+   {
+    "code": "EL-ESS-BAT-004-ASM-002",
+    "name": "Battery management system",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0472"
+   },
+   {
+    "code": "EL-ESS-BAT-004-ASM-003",
+    "name": "DC distribution and fuses",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0473"
+   },
+   {
+    "code": "EL-ESS-BAT-004-ASM-004",
+    "name": "DC disconnect and contactor",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0474"
+   },
+   {
+    "code": "EL-ESS-BAT-004-ASM-005",
+    "name": "Charger or inverter module",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0475"
+   },
+   {
+    "code": "EL-ESS-BAT-004-ASM-006",
+    "name": "Thermal management",
+    "technicalFamilyCode": "COOL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0476"
+   },
+   {
+    "code": "EL-ESS-BAT-004-ASM-007",
+    "name": "Cabinet and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0477"
+   },
+   {
+    "code": "EL-ESS-BAT-004-ASM-008",
+    "name": "Fire detection and alarms",
+    "technicalFamilyCode": "FIRE_SYS",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0478"
+   }
+  ]
+ },
+ {
+  "code": "EL-ESS-UPS-001",
+  "groupCode": "EL",
+  "categoryCode": "EL-ESS",
+  "subcategoryCode": "EL-ESS-UPS",
+  "name": "UPS (Static)",
+  "description": "Static UPS with batteries giving clean, uninterrupted power to IT, control and laboratory loads.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ENVIRONMENT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-UPS",
+   "PRF-T-UPS"
+  ],
+  "specificAttributes": [
+   "ATT-ELC-007",
+   "ATT-ENR-024",
+   "ATT-ENR-025"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-007",
+   "ATT-ENR-024",
+   "ATT-ENR-025",
+   "ATT-ENR-018",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-008",
+   "ATT-PHY-015",
+   "ATT-PHY-011",
+   "ATT-PHY-012",
+   "ATT-PHY-009",
+   "ATT-PHY-010",
+   "ATT-PHY-016",
+   "ATT-PHY-013",
+   "ATT-PHY-014",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-007",
+   "ATT-ENR-024",
+   "ATT-ENR-025",
+   "ATT-ENR-018",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 69,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704120",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004120"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804120"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ELC-007",
+    "ATT-ENR-024",
+    "ATT-ENR-025",
+    "ATT-ENR-018",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "UPS",
+   "label": "UPS",
+   "guidance": "kVA and topology are on the UPS label; backup time from the commissioning report.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Rated apparent power",
+    "UPS topology",
+    "Backup runtime at full load",
+    "Battery chemistry",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EL-ESS-UPS-001-ASM-001",
+    "EL-ESS-UPS-001-ASM-002",
+    "EL-ESS-UPS-001-ASM-003",
+    "EL-ESS-UPS-001-ASM-004",
+    "EL-ESS-UPS-001-ASM-005",
+    "EL-ESS-UPS-001-ASM-006",
+    "EL-ESS-UPS-001-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "data_ups"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "EL-ESS-UPS-001-ASM-001",
+    "name": "Rectifier and charger",
+    "technicalFamilyCode": "POWER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0656"
+   },
+   {
+    "code": "EL-ESS-UPS-001-ASM-002",
+    "name": "Battery or energy storage modules",
+    "technicalFamilyCode": "BATTERY",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0657"
+   },
+   {
+    "code": "EL-ESS-UPS-001-ASM-003",
+    "name": "Inverter",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0658"
+   },
+   {
+    "code": "EL-ESS-UPS-001-ASM-004",
+    "name": "Static and maintenance bypass",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0659"
+   },
+   {
+    "code": "EL-ESS-UPS-001-ASM-005",
+    "name": "Input and output protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0660"
+   },
+   {
+    "code": "EL-ESS-UPS-001-ASM-006",
+    "name": "Cooling fans",
+    "technicalFamilyCode": "AIR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0661"
+   },
+   {
+    "code": "EL-ESS-UPS-001-ASM-007",
+    "name": "Monitoring and alarms",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0662"
+   }
+  ]
+ },
+ {
+  "code": "EL-ESS-UPS-002",
+  "groupCode": "EL",
+  "categoryCode": "EL-ESS",
+  "subcategoryCode": "EL-ESS-UPS",
+  "name": "Rotary UPS",
+  "description": "Flywheel and motor-generator UPS bridging the gap until generators take over.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ENVIRONMENT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-UPS",
+   "PRF-T-UPS"
+  ],
+  "specificAttributes": [
+   "ATT-ELC-007",
+   "ATT-ENR-024",
+   "ATT-ENR-025"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-007",
+   "ATT-ENR-024",
+   "ATT-ENR-025",
+   "ATT-ENR-018",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-008",
+   "ATT-PHY-015",
+   "ATT-PHY-011",
+   "ATT-PHY-012",
+   "ATT-PHY-009",
+   "ATT-PHY-010",
+   "ATT-PHY-016",
+   "ATT-PHY-013",
+   "ATT-PHY-014",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-007",
+   "ATT-ENR-024",
+   "ATT-ENR-025",
+   "ATT-ENR-018",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 69,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704120",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004120"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804120"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ELC-007",
+    "ATT-ENR-024",
+    "ATT-ENR-025",
+    "ATT-ENR-018",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "UPS",
+   "label": "UPS",
+   "guidance": "kVA and topology are on the UPS label; backup time from the commissioning report.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Rated apparent power",
+    "UPS topology",
+    "Backup runtime at full load",
+    "Battery chemistry",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EL-ESS-UPS-002-ASM-001",
+    "EL-ESS-UPS-002-ASM-002",
+    "EL-ESS-UPS-002-ASM-003",
+    "EL-ESS-UPS-002-ASM-004",
+    "EL-ESS-UPS-002-ASM-005",
+    "EL-ESS-UPS-002-ASM-006",
+    "EL-ESS-UPS-002-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "data_ups"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "EL-ESS-UPS-002-ASM-001",
+    "name": "Rectifier and charger",
+    "technicalFamilyCode": "POWER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0656"
+   },
+   {
+    "code": "EL-ESS-UPS-002-ASM-002",
+    "name": "Battery or energy storage modules",
+    "technicalFamilyCode": "BATTERY",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0657"
+   },
+   {
+    "code": "EL-ESS-UPS-002-ASM-003",
+    "name": "Inverter",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0658"
+   },
+   {
+    "code": "EL-ESS-UPS-002-ASM-004",
+    "name": "Static and maintenance bypass",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0659"
+   },
+   {
+    "code": "EL-ESS-UPS-002-ASM-005",
+    "name": "Input and output protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0660"
+   },
+   {
+    "code": "EL-ESS-UPS-002-ASM-006",
+    "name": "Cooling fans",
+    "technicalFamilyCode": "AIR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0661"
+   },
+   {
+    "code": "EL-ESS-UPS-002-ASM-007",
+    "name": "Monitoring and alarms",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0662"
+   }
+  ]
+ },
+ {
+  "code": "EL-ESS-UPS-003",
+  "groupCode": "EL",
+  "categoryCode": "EL-ESS",
+  "subcategoryCode": "EL-ESS-UPS",
+  "name": "Inverter / Power Backup",
+  "description": "Inverter with batteries for offices or homes.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ENVIRONMENT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-UPS",
+   "PRF-T-UPS"
+  ],
+  "specificAttributes": [
+   "ATT-ELC-007",
+   "ATT-ENR-024",
+   "ATT-ENR-025"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-007",
+   "ATT-ENR-024",
+   "ATT-ENR-025",
+   "ATT-ENR-018",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-008",
+   "ATT-PHY-015",
+   "ATT-PHY-011",
+   "ATT-PHY-012",
+   "ATT-PHY-009",
+   "ATT-PHY-010",
+   "ATT-PHY-016",
+   "ATT-PHY-013",
+   "ATT-PHY-014",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-007",
+   "ATT-ENR-024",
+   "ATT-ENR-025",
+   "ATT-ENR-018",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 69,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704120",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004120"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804120"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ELC-007",
+    "ATT-ENR-024",
+    "ATT-ENR-025",
+    "ATT-ENR-018",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "UPS",
+   "label": "UPS",
+   "guidance": "kVA and topology are on the UPS label; backup time from the commissioning report.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Rated apparent power",
+    "UPS topology",
+    "Backup runtime at full load",
+    "Battery chemistry",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EL-ESS-UPS-003-ASM-001",
+    "EL-ESS-UPS-003-ASM-002",
+    "EL-ESS-UPS-003-ASM-003",
+    "EL-ESS-UPS-003-ASM-004",
+    "EL-ESS-UPS-003-ASM-005",
+    "EL-ESS-UPS-003-ASM-006",
+    "EL-ESS-UPS-003-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "data_ups"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "EL-ESS-UPS-003-ASM-001",
+    "name": "Rectifier and charger",
+    "technicalFamilyCode": "POWER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0656"
+   },
+   {
+    "code": "EL-ESS-UPS-003-ASM-002",
+    "name": "Battery or energy storage modules",
+    "technicalFamilyCode": "BATTERY",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0657"
+   },
+   {
+    "code": "EL-ESS-UPS-003-ASM-003",
+    "name": "Inverter",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0658"
+   },
+   {
+    "code": "EL-ESS-UPS-003-ASM-004",
+    "name": "Static and maintenance bypass",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0659"
+   },
+   {
+    "code": "EL-ESS-UPS-003-ASM-005",
+    "name": "Input and output protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0660"
+   },
+   {
+    "code": "EL-ESS-UPS-003-ASM-006",
+    "name": "Cooling fans",
+    "technicalFamilyCode": "AIR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0661"
+   },
+   {
+    "code": "EL-ESS-UPS-003-ASM-007",
+    "name": "Monitoring and alarms",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0662"
+   }
+  ]
+ },
+ {
+  "code": "EL-ESS-PQL-001",
+  "groupCode": "EL",
+  "categoryCode": "EL-ESS",
+  "subcategoryCode": "EL-ESS-PQL",
+  "name": "Automatic Voltage Regulator / Stabiliser",
+  "description": "Servo or static stabiliser holding supply voltage within limits for sensitive equipment.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ENVIRONMENT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-POWER-QUALITY"
+  ],
+  "specificAttributes": [
+   "ATT-ELC-007",
+   "ATT-ELC-001"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-001",
+   "ATT-ELC-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-008",
+   "ATT-PHY-015",
+   "ATT-PHY-011",
+   "ATT-PHY-012",
+   "ATT-PHY-009",
+   "ATT-PHY-010",
+   "ATT-PHY-016",
+   "ATT-PHY-013",
+   "ATT-PHY-014",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-001",
+   "ATT-ELC-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704120",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004120"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804120"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ELC-001",
+    "ATT-ELC-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_QUALITY",
+   "label": "Power factor / voltage regulation",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. kvar or kVA rating is on the panel label.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Supply voltage",
+    "Rated apparent power",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EL-ESS-PQL-001-ASM-001",
+    "EL-ESS-PQL-001-ASM-002",
+    "EL-ESS-PQL-001-ASM-003",
+    "EL-ESS-PQL-001-ASM-004",
+    "EL-ESS-PQL-001-ASM-005",
+    "EL-ESS-PQL-001-ASM-006",
+    "EL-ESS-PQL-001-ASM-007",
+    "EL-ESS-PQL-001-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "battery"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "EL-ESS-PQL-001-ASM-001",
+    "name": "Cell or module assemblies",
+    "technicalFamilyCode": "BATTERY",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0471"
+   },
+   {
+    "code": "EL-ESS-PQL-001-ASM-002",
+    "name": "Battery management system",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0472"
+   },
+   {
+    "code": "EL-ESS-PQL-001-ASM-003",
+    "name": "DC distribution and fuses",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0473"
+   },
+   {
+    "code": "EL-ESS-PQL-001-ASM-004",
+    "name": "DC disconnect and contactor",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0474"
+   },
+   {
+    "code": "EL-ESS-PQL-001-ASM-005",
+    "name": "Charger or inverter module",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0475"
+   },
+   {
+    "code": "EL-ESS-PQL-001-ASM-006",
+    "name": "Thermal management",
+    "technicalFamilyCode": "COOL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0476"
+   },
+   {
+    "code": "EL-ESS-PQL-001-ASM-007",
+    "name": "Cabinet and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0477"
+   },
+   {
+    "code": "EL-ESS-PQL-001-ASM-008",
+    "name": "Fire detection and alarms",
+    "technicalFamilyCode": "FIRE_SYS",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0478"
+   }
+  ]
+ },
+ {
+  "code": "EL-ESS-PQL-002",
+  "groupCode": "EL",
+  "categoryCode": "EL-ESS",
+  "subcategoryCode": "EL-ESS-PQL",
+  "name": "Static VAR Compensator",
+  "description": "Dynamic reactive power compensation.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ENVIRONMENT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-POWER-QUALITY"
+  ],
+  "specificAttributes": [
+   "ATT-ELC-047",
+   "ATT-ELC-001"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-001",
+   "ATT-ELC-047",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-008",
+   "ATT-PHY-015",
+   "ATT-PHY-011",
+   "ATT-PHY-012",
+   "ATT-PHY-009",
+   "ATT-PHY-010",
+   "ATT-PHY-016",
+   "ATT-PHY-013",
+   "ATT-PHY-014",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-001",
+   "ATT-ELC-047",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704120",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004120"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804120"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ELC-001",
+    "ATT-ELC-047",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_QUALITY",
+   "label": "Power factor / voltage regulation",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. kvar or kVA rating is on the panel label.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Supply voltage",
+    "Reactive power rating",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EL-ESS-PQL-002-ASM-001",
+    "EL-ESS-PQL-002-ASM-002",
+    "EL-ESS-PQL-002-ASM-003",
+    "EL-ESS-PQL-002-ASM-004",
+    "EL-ESS-PQL-002-ASM-005",
+    "EL-ESS-PQL-002-ASM-006",
+    "EL-ESS-PQL-002-ASM-007",
+    "EL-ESS-PQL-002-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "battery"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "EL-ESS-PQL-002-ASM-001",
+    "name": "Cell or module assemblies",
+    "technicalFamilyCode": "BATTERY",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0471"
+   },
+   {
+    "code": "EL-ESS-PQL-002-ASM-002",
+    "name": "Battery management system",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0472"
+   },
+   {
+    "code": "EL-ESS-PQL-002-ASM-003",
+    "name": "DC distribution and fuses",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0473"
+   },
+   {
+    "code": "EL-ESS-PQL-002-ASM-004",
+    "name": "DC disconnect and contactor",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0474"
+   },
+   {
+    "code": "EL-ESS-PQL-002-ASM-005",
+    "name": "Charger or inverter module",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0475"
+   },
+   {
+    "code": "EL-ESS-PQL-002-ASM-006",
+    "name": "Thermal management",
+    "technicalFamilyCode": "COOL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0476"
+   },
+   {
+    "code": "EL-ESS-PQL-002-ASM-007",
+    "name": "Cabinet and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0477"
+   },
+   {
+    "code": "EL-ESS-PQL-002-ASM-008",
+    "name": "Fire detection and alarms",
+    "technicalFamilyCode": "FIRE_SYS",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0478"
+   }
+  ]
+ },
+ {
+  "code": "EL-ESS-PQL-003",
+  "groupCode": "EL",
+  "categoryCode": "EL-ESS",
+  "subcategoryCode": "EL-ESS-PQL",
+  "name": "Hydrogen Electrolyser",
+  "description": "Unit producing hydrogen from water and power.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ENVIRONMENT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-T-POWER-QUALITY"
+  ],
+  "specificAttributes": [
+   "ATT-ENR-030",
+   "ATT-ELC-001"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-001",
+   "ATT-ENR-030",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-008",
+   "ATT-PHY-015",
+   "ATT-PHY-011",
+   "ATT-PHY-012",
+   "ATT-PHY-009",
+   "ATT-PHY-010",
+   "ATT-PHY-016",
+   "ATT-PHY-013",
+   "ATT-PHY-014",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-001",
+   "ATT-ENR-030",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 66,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704120",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004120"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804120"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ELC-001",
+    "ATT-ENR-030",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_QUALITY",
+   "label": "Power factor / voltage regulation",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. kvar or kVA rating is on the panel label.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Supply voltage",
+    "Hydrogen production",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EL-ESS-PQL-003-ASM-001",
+    "EL-ESS-PQL-003-ASM-002",
+    "EL-ESS-PQL-003-ASM-003",
+    "EL-ESS-PQL-003-ASM-004",
+    "EL-ESS-PQL-003-ASM-005",
+    "EL-ESS-PQL-003-ASM-006",
+    "EL-ESS-PQL-003-ASM-007",
+    "EL-ESS-PQL-003-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "battery"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "EL-ESS-PQL-003-ASM-001",
+    "name": "Cell or module assemblies",
+    "technicalFamilyCode": "BATTERY",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0471"
+   },
+   {
+    "code": "EL-ESS-PQL-003-ASM-002",
+    "name": "Battery management system",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0472"
+   },
+   {
+    "code": "EL-ESS-PQL-003-ASM-003",
+    "name": "DC distribution and fuses",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0473"
+   },
+   {
+    "code": "EL-ESS-PQL-003-ASM-004",
+    "name": "DC disconnect and contactor",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0474"
+   },
+   {
+    "code": "EL-ESS-PQL-003-ASM-005",
+    "name": "Charger or inverter module",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0475"
+   },
+   {
+    "code": "EL-ESS-PQL-003-ASM-006",
+    "name": "Thermal management",
+    "technicalFamilyCode": "COOL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0476"
+   },
+   {
+    "code": "EL-ESS-PQL-003-ASM-007",
+    "name": "Cabinet and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0477"
+   },
+   {
+    "code": "EL-ESS-PQL-003-ASM-008",
+    "name": "Fire detection and alarms",
+    "technicalFamilyCode": "FIRE_SYS",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0478"
+   }
+  ]
+ },
+ {
+  "code": "EL-ESS-PQL-004",
+  "groupCode": "EL",
+  "categoryCode": "EL-ESS",
+  "subcategoryCode": "EL-ESS-PQL",
+  "name": "Fuel Cell System",
+  "description": "Unit generating power from hydrogen.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ENVIRONMENT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-GENERATOR",
+   "PRF-T-POWER-QUALITY"
+  ],
+  "specificAttributes": [
+   "ATT-ELC-001"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-001",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-008",
+   "ATT-PHY-015",
+   "ATT-PHY-011",
+   "ATT-PHY-012",
+   "ATT-PHY-009",
+   "ATT-PHY-010",
+   "ATT-PHY-016",
+   "ATT-PHY-013",
+   "ATT-PHY-014",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035",
+   "ATT-ENR-003",
+   "ATT-ENR-001",
+   "ATT-ELC-007",
+   "ATT-ENR-002",
+   "ATT-ENR-004",
+   "ATT-ENR-005",
+   "ATT-ENR-006",
+   "ATT-ENR-007"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-001",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-ENR-003",
+   "ATT-ENR-001"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 73,
+  "requiredAttributeCount": 8,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704120",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004120"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804120"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ELC-001",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-ENR-003",
+    "ATT-ENR-001"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "POWER_QUALITY",
+   "label": "Power factor / voltage regulation",
+   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. kvar or kVA rating is on the panel label.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Supply voltage",
+    "Asset name",
+    "Lifecycle status",
+    "Fuel / energy source",
+    "Rated electrical output"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EL-ESS-PQL-004-ASM-001",
+    "EL-ESS-PQL-004-ASM-002",
+    "EL-ESS-PQL-004-ASM-003",
+    "EL-ESS-PQL-004-ASM-004",
+    "EL-ESS-PQL-004-ASM-005",
+    "EL-ESS-PQL-004-ASM-006",
+    "EL-ESS-PQL-004-ASM-007",
+    "EL-ESS-PQL-004-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "battery"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "EL-ESS-PQL-004-ASM-001",
+    "name": "Cell or module assemblies",
+    "technicalFamilyCode": "BATTERY",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0471"
+   },
+   {
+    "code": "EL-ESS-PQL-004-ASM-002",
+    "name": "Battery management system",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0472"
+   },
+   {
+    "code": "EL-ESS-PQL-004-ASM-003",
+    "name": "DC distribution and fuses",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0473"
+   },
+   {
+    "code": "EL-ESS-PQL-004-ASM-004",
+    "name": "DC disconnect and contactor",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0474"
+   },
+   {
+    "code": "EL-ESS-PQL-004-ASM-005",
+    "name": "Charger or inverter module",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0475"
+   },
+   {
+    "code": "EL-ESS-PQL-004-ASM-006",
+    "name": "Thermal management",
+    "technicalFamilyCode": "COOL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0476"
+   },
+   {
+    "code": "EL-ESS-PQL-004-ASM-007",
+    "name": "Cabinet and ventilation",
+    "technicalFamilyCode": "AIR",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0477"
+   },
+   {
+    "code": "EL-ESS-PQL-004-ASM-008",
+    "name": "Fire detection and alarms",
+    "technicalFamilyCode": "FIRE_SYS",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "battery",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0478"
+   }
+  ]
+ },
+ {
+  "code": "EL-ESS-UPS-004",
+  "groupCode": "EL",
+  "categoryCode": "EL-ESS",
+  "subcategoryCode": "EL-ESS-UPS",
+  "name": "Modular Three-Phase Online UPS",
+  "description": "Modular Three-Phase Online UPS: distinct generic technical configuration within EL-ESS-UPS; verify equipment function and classification at adoption.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ENVIRONMENT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-UPS",
+   "PRF-T-UPS"
+  ],
+  "specificAttributes": [
+   "ATT-ELC-007",
+   "ATT-ENR-024",
+   "ATT-ENR-025"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-007",
+   "ATT-ENR-024",
+   "ATT-ENR-025",
+   "ATT-ENR-018",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-008",
+   "ATT-PHY-015",
+   "ATT-PHY-011",
+   "ATT-PHY-012",
+   "ATT-PHY-009",
+   "ATT-PHY-010",
+   "ATT-PHY-016",
+   "ATT-PHY-013",
+   "ATT-PHY-014",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-007",
+   "ATT-ENR-024",
+   "ATT-ENR-025",
+   "ATT-ENR-018",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 69,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704120",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004120"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804120"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ELC-007",
+    "ATT-ENR-024",
+    "ATT-ENR-025",
+    "ATT-ENR-018",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "UPS",
+   "label": "UPS",
+   "guidance": "kVA and topology are on the UPS label; backup time from the commissioning report.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Rated apparent power",
+    "UPS topology",
+    "Backup runtime at full load",
+    "Battery chemistry",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "candidateExtension": {
+   "basisClassCode": "EL-ESS-UPS-001",
+   "attributeProfileReviewRequired": true,
+   "financeReviewRequired": true,
+   "status": "DRAFT_CANDIDATE"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EL-ESS-UPS-004-ASM-001",
+    "EL-ESS-UPS-004-ASM-002",
+    "EL-ESS-UPS-004-ASM-003",
+    "EL-ESS-UPS-004-ASM-004",
+    "EL-ESS-UPS-004-ASM-005",
+    "EL-ESS-UPS-004-ASM-006",
+    "EL-ESS-UPS-004-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "data_ups"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "EL-ESS-UPS-004-ASM-001",
+    "name": "Rectifier and charger",
+    "technicalFamilyCode": "POWER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0656"
+   },
+   {
+    "code": "EL-ESS-UPS-004-ASM-002",
+    "name": "Battery or energy storage modules",
+    "technicalFamilyCode": "BATTERY",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0657"
+   },
+   {
+    "code": "EL-ESS-UPS-004-ASM-003",
+    "name": "Inverter",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0658"
+   },
+   {
+    "code": "EL-ESS-UPS-004-ASM-004",
+    "name": "Static and maintenance bypass",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0659"
+   },
+   {
+    "code": "EL-ESS-UPS-004-ASM-005",
+    "name": "Input and output protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0660"
+   },
+   {
+    "code": "EL-ESS-UPS-004-ASM-006",
+    "name": "Cooling fans",
+    "technicalFamilyCode": "AIR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0661"
+   },
+   {
+    "code": "EL-ESS-UPS-004-ASM-007",
+    "name": "Monitoring and alarms",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0662"
+   }
+  ]
+ },
+ {
+  "code": "EL-ESS-UPS-005",
+  "groupCode": "EL",
+  "categoryCode": "EL-ESS",
+  "subcategoryCode": "EL-ESS-UPS",
+  "name": "Industrial DC UPS System",
+  "description": "Industrial DC UPS System: distinct generic technical configuration within EL-ESS-UPS; verify equipment function and classification at adoption.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-ENVIRONMENT",
+   "PRF-ELEC-SUPPLY",
+   "PRF-UPS",
+   "PRF-T-UPS"
+  ],
+  "specificAttributes": [
+   "ATT-ELC-007",
+   "ATT-ENR-024",
+   "ATT-ENR-025"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-007",
+   "ATT-ENR-024",
+   "ATT-ENR-025",
+   "ATT-ENR-018",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-PHY-008",
+   "ATT-PHY-015",
+   "ATT-PHY-011",
+   "ATT-PHY-012",
+   "ATT-PHY-009",
+   "ATT-PHY-010",
+   "ATT-PHY-016",
+   "ATT-PHY-013",
+   "ATT-PHY-014",
+   "ATT-ELC-001",
+   "ATT-ELC-002",
+   "ATT-ELC-003",
+   "ATT-ELC-005",
+   "ATT-ELC-006",
+   "ATT-ELC-008",
+   "ATT-ELC-035"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ELC-007",
+   "ATT-ENR-024",
+   "ATT-ENR-025",
+   "ATT-ENR-018",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 8,
+   "max": 15,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 69,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10704120",
+    "10901020"
+   ],
+   "depreciationGLCandidates": [
+    "61004120"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10804120"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ELC-007",
+    "ATT-ENR-024",
+    "ATT-ENR-025",
+    "ATT-ENR-018",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "UPS",
+   "label": "UPS",
+   "guidance": "kVA and topology are on the UPS label; backup time from the commissioning report.",
+   "providers": {
+    "usual": [
+     "OEM",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM — the equipment maker’s own service team",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Serviced by the maker (OEM) or its authorised partner while under warranty and for software, calibration or safety-critical work; your own technicians do routine checks. Keep the OEM manual and parts list with the asset record."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Rated apparent power",
+    "UPS topology",
+    "Backup runtime at full load",
+    "Battery chemistry",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "candidateExtension": {
+   "basisClassCode": "EL-ESS-UPS-001",
+   "attributeProfileReviewRequired": true,
+   "financeReviewRequired": true,
+   "status": "DRAFT_CANDIDATE"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "EL-ESS-UPS-005-ASM-001",
+    "EL-ESS-UPS-005-ASM-002",
+    "EL-ESS-UPS-005-ASM-003",
+    "EL-ESS-UPS-005-ASM-004",
+    "EL-ESS-UPS-005-ASM-005",
+    "EL-ESS-UPS-005-ASM-006",
+    "EL-ESS-UPS-005-ASM-007"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "data_ups"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 7
+  },
+  "assemblies": [
+   {
+    "code": "EL-ESS-UPS-005-ASM-001",
+    "name": "Rectifier and charger",
+    "technicalFamilyCode": "POWER",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0656"
+   },
+   {
+    "code": "EL-ESS-UPS-005-ASM-002",
+    "name": "Battery or energy storage modules",
+    "technicalFamilyCode": "BATTERY",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0657"
+   },
+   {
+    "code": "EL-ESS-UPS-005-ASM-003",
+    "name": "Inverter",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0658"
+   },
+   {
+    "code": "EL-ESS-UPS-005-ASM-004",
+    "name": "Static and maintenance bypass",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0659"
+   },
+   {
+    "code": "EL-ESS-UPS-005-ASM-005",
+    "name": "Input and output protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0660"
+   },
+   {
+    "code": "EL-ESS-UPS-005-ASM-006",
+    "name": "Cooling fans",
+    "technicalFamilyCode": "AIR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0661"
+   },
+   {
+    "code": "EL-ESS-UPS-005-ASM-007",
+    "name": "Monitoring and alarms",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "data_ups",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0662"
+   }
+  ]
+ }
+]

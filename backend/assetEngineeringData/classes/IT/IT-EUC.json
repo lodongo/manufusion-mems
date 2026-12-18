@@ -1,0 +1,3940 @@
+[
+ {
+  "code": "IT-EUC-CMP-001",
+  "groupCode": "IT",
+  "categoryCode": "IT-EUC",
+  "subcategoryCode": "IT-EUC-CMP",
+  "name": "Desktop Computer",
+  "description": "Desktop personal computer in a tower, small form factor or mini case.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-T-COMPUTER"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-009",
+   "ATT-ICT-003",
+   "ATT-ICT-005",
+   "ATT-ICT-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-003",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-008",
+   "ATT-ICT-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-004",
+   "ATT-ICT-007",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-013",
+   "ATT-ICT-015",
+   "ATT-ICT-023",
+   "ATT-ICT-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-003",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-008",
+   "ATT-ICT-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 5,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 52,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007040",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807040",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ICT-003",
+    "ATT-ICT-005",
+    "ATT-ICT-006",
+    "ATT-ICT-008",
+    "ATT-ICT-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "COMPUTER",
+   "label": "Computer / laptop",
+   "guidance": "Model and serial are on the label underneath (or in system info). Company laptops must have disk encryption on.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Processor",
+    "Memory",
+    "Storage capacity",
+    "Operating system",
+    "Disk encryption enabled",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-EUC-CMP-001-ASM-001",
+    "IT-EUC-CMP-001-ASM-002",
+    "IT-EUC-CMP-001-ASM-003",
+    "IT-EUC-CMP-001-ASM-004",
+    "IT-EUC-CMP-001-ASM-005",
+    "IT-EUC-CMP-001-ASM-006",
+    "IT-EUC-CMP-001-ASM-007",
+    "IT-EUC-CMP-001-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "server"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "IT-EUC-CMP-001-ASM-001",
+    "name": "Processor and motherboard",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0835"
+   },
+   {
+    "code": "IT-EUC-CMP-001-ASM-002",
+    "name": "Memory modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0836"
+   },
+   {
+    "code": "IT-EUC-CMP-001-ASM-003",
+    "name": "Storage devices",
+    "technicalFamilyCode": "DATA",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0837"
+   },
+   {
+    "code": "IT-EUC-CMP-001-ASM-004",
+    "name": "Network interfaces",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0838"
+   },
+   {
+    "code": "IT-EUC-CMP-001-ASM-005",
+    "name": "Power supply modules",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0839"
+   },
+   {
+    "code": "IT-EUC-CMP-001-ASM-006",
+    "name": "Cooling fans and heatsinks",
+    "technicalFamilyCode": "AIR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0840"
+   },
+   {
+    "code": "IT-EUC-CMP-001-ASM-007",
+    "name": "Chassis and rack attachments",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0841"
+   },
+   {
+    "code": "IT-EUC-CMP-001-ASM-008",
+    "name": "Firmware and configuration records",
+    "technicalFamilyCode": "DATA",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0842"
+   }
+  ]
+ },
+ {
+  "code": "IT-EUC-CMP-002",
+  "groupCode": "IT",
+  "categoryCode": "IT-EUC",
+  "subcategoryCode": "IT-EUC-CMP",
+  "name": "Laptop Computer",
+  "description": "Portable notebook computer issued to an employee.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-T-COMPUTER"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-003",
+   "ATT-ICT-005",
+   "ATT-ICT-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-003",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-008",
+   "ATT-ICT-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-004",
+   "ATT-ICT-007",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-013",
+   "ATT-ICT-015",
+   "ATT-ICT-023",
+   "ATT-ICT-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-003",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-008",
+   "ATT-ICT-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 5,
+   "depreciable": true
+  },
+  "synonyms": [
+   "Notebook"
+  ],
+  "attributeCount": 52,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007040",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807040",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ICT-003",
+    "ATT-ICT-005",
+    "ATT-ICT-006",
+    "ATT-ICT-008",
+    "ATT-ICT-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "COMPUTER",
+   "label": "Computer / laptop",
+   "guidance": "Model and serial are on the label underneath (or in system info). Company laptops must have disk encryption on.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Processor",
+    "Memory",
+    "Storage capacity",
+    "Operating system",
+    "Disk encryption enabled",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-EUC-CMP-002-ASM-001",
+    "IT-EUC-CMP-002-ASM-002",
+    "IT-EUC-CMP-002-ASM-003",
+    "IT-EUC-CMP-002-ASM-004",
+    "IT-EUC-CMP-002-ASM-005",
+    "IT-EUC-CMP-002-ASM-006",
+    "IT-EUC-CMP-002-ASM-007",
+    "IT-EUC-CMP-002-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "server"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "IT-EUC-CMP-002-ASM-001",
+    "name": "Processor and motherboard",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0835"
+   },
+   {
+    "code": "IT-EUC-CMP-002-ASM-002",
+    "name": "Memory modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0836"
+   },
+   {
+    "code": "IT-EUC-CMP-002-ASM-003",
+    "name": "Storage devices",
+    "technicalFamilyCode": "DATA",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0837"
+   },
+   {
+    "code": "IT-EUC-CMP-002-ASM-004",
+    "name": "Network interfaces",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0838"
+   },
+   {
+    "code": "IT-EUC-CMP-002-ASM-005",
+    "name": "Power supply modules",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0839"
+   },
+   {
+    "code": "IT-EUC-CMP-002-ASM-006",
+    "name": "Cooling fans and heatsinks",
+    "technicalFamilyCode": "AIR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0840"
+   },
+   {
+    "code": "IT-EUC-CMP-002-ASM-007",
+    "name": "Chassis and rack attachments",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0841"
+   },
+   {
+    "code": "IT-EUC-CMP-002-ASM-008",
+    "name": "Firmware and configuration records",
+    "technicalFamilyCode": "DATA",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0842"
+   }
+  ]
+ },
+ {
+  "code": "IT-EUC-CMP-003",
+  "groupCode": "IT",
+  "categoryCode": "IT-EUC",
+  "subcategoryCode": "IT-EUC-CMP",
+  "name": "Workstation (High Performance)",
+  "description": "High-performance computer for engineering, design or data work.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-T-COMPUTER"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-003",
+   "ATT-ICT-005",
+   "ATT-ICT-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-003",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-008",
+   "ATT-ICT-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-004",
+   "ATT-ICT-007",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-013",
+   "ATT-ICT-015",
+   "ATT-ICT-023",
+   "ATT-ICT-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-003",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-008",
+   "ATT-ICT-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 5,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 52,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007040",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807040",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ICT-003",
+    "ATT-ICT-005",
+    "ATT-ICT-006",
+    "ATT-ICT-008",
+    "ATT-ICT-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "COMPUTER",
+   "label": "Computer / laptop",
+   "guidance": "Model and serial are on the label underneath (or in system info). Company laptops must have disk encryption on.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Processor",
+    "Memory",
+    "Storage capacity",
+    "Operating system",
+    "Disk encryption enabled",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-EUC-CMP-003-ASM-001",
+    "IT-EUC-CMP-003-ASM-002",
+    "IT-EUC-CMP-003-ASM-003",
+    "IT-EUC-CMP-003-ASM-004",
+    "IT-EUC-CMP-003-ASM-005",
+    "IT-EUC-CMP-003-ASM-006",
+    "IT-EUC-CMP-003-ASM-007",
+    "IT-EUC-CMP-003-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "server"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "IT-EUC-CMP-003-ASM-001",
+    "name": "Processor and motherboard",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0835"
+   },
+   {
+    "code": "IT-EUC-CMP-003-ASM-002",
+    "name": "Memory modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0836"
+   },
+   {
+    "code": "IT-EUC-CMP-003-ASM-003",
+    "name": "Storage devices",
+    "technicalFamilyCode": "DATA",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0837"
+   },
+   {
+    "code": "IT-EUC-CMP-003-ASM-004",
+    "name": "Network interfaces",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0838"
+   },
+   {
+    "code": "IT-EUC-CMP-003-ASM-005",
+    "name": "Power supply modules",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0839"
+   },
+   {
+    "code": "IT-EUC-CMP-003-ASM-006",
+    "name": "Cooling fans and heatsinks",
+    "technicalFamilyCode": "AIR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0840"
+   },
+   {
+    "code": "IT-EUC-CMP-003-ASM-007",
+    "name": "Chassis and rack attachments",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0841"
+   },
+   {
+    "code": "IT-EUC-CMP-003-ASM-008",
+    "name": "Firmware and configuration records",
+    "technicalFamilyCode": "DATA",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0842"
+   }
+  ]
+ },
+ {
+  "code": "IT-EUC-CMP-004",
+  "groupCode": "IT",
+  "categoryCode": "IT-EUC",
+  "subcategoryCode": "IT-EUC-CMP",
+  "name": "Thin Client",
+  "description": "Terminal accessing virtual desktops.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-T-COMPUTER"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-003",
+   "ATT-ICT-005",
+   "ATT-ICT-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-003",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-008",
+   "ATT-ICT-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-004",
+   "ATT-ICT-007",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-013",
+   "ATT-ICT-015",
+   "ATT-ICT-023",
+   "ATT-ICT-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-003",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-008",
+   "ATT-ICT-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 5,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 52,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007040",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807040",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ICT-003",
+    "ATT-ICT-005",
+    "ATT-ICT-006",
+    "ATT-ICT-008",
+    "ATT-ICT-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "COMPUTER",
+   "label": "Computer / laptop",
+   "guidance": "Model and serial are on the label underneath (or in system info). Company laptops must have disk encryption on.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Processor",
+    "Memory",
+    "Storage capacity",
+    "Operating system",
+    "Disk encryption enabled",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-EUC-CMP-004-ASM-001",
+    "IT-EUC-CMP-004-ASM-002",
+    "IT-EUC-CMP-004-ASM-003",
+    "IT-EUC-CMP-004-ASM-004",
+    "IT-EUC-CMP-004-ASM-005",
+    "IT-EUC-CMP-004-ASM-006",
+    "IT-EUC-CMP-004-ASM-007",
+    "IT-EUC-CMP-004-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "server"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "IT-EUC-CMP-004-ASM-001",
+    "name": "Processor and motherboard",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0835"
+   },
+   {
+    "code": "IT-EUC-CMP-004-ASM-002",
+    "name": "Memory modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0836"
+   },
+   {
+    "code": "IT-EUC-CMP-004-ASM-003",
+    "name": "Storage devices",
+    "technicalFamilyCode": "DATA",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0837"
+   },
+   {
+    "code": "IT-EUC-CMP-004-ASM-004",
+    "name": "Network interfaces",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0838"
+   },
+   {
+    "code": "IT-EUC-CMP-004-ASM-005",
+    "name": "Power supply modules",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0839"
+   },
+   {
+    "code": "IT-EUC-CMP-004-ASM-006",
+    "name": "Cooling fans and heatsinks",
+    "technicalFamilyCode": "AIR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0840"
+   },
+   {
+    "code": "IT-EUC-CMP-004-ASM-007",
+    "name": "Chassis and rack attachments",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0841"
+   },
+   {
+    "code": "IT-EUC-CMP-004-ASM-008",
+    "name": "Firmware and configuration records",
+    "technicalFamilyCode": "DATA",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0842"
+   }
+  ]
+ },
+ {
+  "code": "IT-EUC-CMP-005",
+  "groupCode": "IT",
+  "categoryCode": "IT-EUC",
+  "subcategoryCode": "IT-EUC-CMP",
+  "name": "All-in-One Computer",
+  "description": "Computer integrated with the display.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-T-COMPUTER"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-003",
+   "ATT-ICT-005",
+   "ATT-ICT-006"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-003",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-008",
+   "ATT-ICT-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-004",
+   "ATT-ICT-007",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-013",
+   "ATT-ICT-015",
+   "ATT-ICT-023",
+   "ATT-ICT-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-003",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-008",
+   "ATT-ICT-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 5,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 52,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007040",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807040",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ICT-003",
+    "ATT-ICT-005",
+    "ATT-ICT-006",
+    "ATT-ICT-008",
+    "ATT-ICT-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "COMPUTER",
+   "label": "Computer / laptop",
+   "guidance": "Model and serial are on the label underneath (or in system info). Company laptops must have disk encryption on.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Processor",
+    "Memory",
+    "Storage capacity",
+    "Operating system",
+    "Disk encryption enabled",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-EUC-CMP-005-ASM-001",
+    "IT-EUC-CMP-005-ASM-002",
+    "IT-EUC-CMP-005-ASM-003",
+    "IT-EUC-CMP-005-ASM-004",
+    "IT-EUC-CMP-005-ASM-005",
+    "IT-EUC-CMP-005-ASM-006",
+    "IT-EUC-CMP-005-ASM-007",
+    "IT-EUC-CMP-005-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "server"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "IT-EUC-CMP-005-ASM-001",
+    "name": "Processor and motherboard",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0835"
+   },
+   {
+    "code": "IT-EUC-CMP-005-ASM-002",
+    "name": "Memory modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0836"
+   },
+   {
+    "code": "IT-EUC-CMP-005-ASM-003",
+    "name": "Storage devices",
+    "technicalFamilyCode": "DATA",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0837"
+   },
+   {
+    "code": "IT-EUC-CMP-005-ASM-004",
+    "name": "Network interfaces",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0838"
+   },
+   {
+    "code": "IT-EUC-CMP-005-ASM-005",
+    "name": "Power supply modules",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0839"
+   },
+   {
+    "code": "IT-EUC-CMP-005-ASM-006",
+    "name": "Cooling fans and heatsinks",
+    "technicalFamilyCode": "AIR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0840"
+   },
+   {
+    "code": "IT-EUC-CMP-005-ASM-007",
+    "name": "Chassis and rack attachments",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0841"
+   },
+   {
+    "code": "IT-EUC-CMP-005-ASM-008",
+    "name": "Firmware and configuration records",
+    "technicalFamilyCode": "DATA",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0842"
+   }
+  ]
+ },
+ {
+  "code": "IT-EUC-MOB-001",
+  "groupCode": "IT",
+  "categoryCode": "IT-EUC",
+  "subcategoryCode": "IT-EUC-MOB",
+  "name": "Smartphone",
+  "description": "Company-owned mobile phone with SIM, managed by mobile device management.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-T-MOBILE-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-012",
+   "ATT-ICT-008",
+   "ATT-ICT-015"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-012",
+   "ATT-ICT-008",
+   "ATT-ICT-015",
+   "ATT-ICT-013",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-014",
+   "ATT-ICT-023",
+   "ATT-ICT-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-012",
+   "ATT-ICT-008",
+   "ATT-ICT-015",
+   "ATT-ICT-013",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 2,
+   "max": 3,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 53,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007040",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807040",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ICT-012",
+    "ATT-ICT-008",
+    "ATT-ICT-015",
+    "ATT-ICT-013",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "MOBILE_DEVICE",
+   "label": "Phone / tablet",
+   "guidance": "Dial *#06# for the IMEI. Company devices must be enrolled in device management so they can be wiped if lost.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "IMEI",
+    "Operating system",
+    "Managed (MDM / endpoint management)",
+    "Assigned user",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-EUC-MOB-001-ASM-001",
+    "IT-EUC-MOB-001-ASM-002",
+    "IT-EUC-MOB-001-ASM-003",
+    "IT-EUC-MOB-001-ASM-004",
+    "IT-EUC-MOB-001-ASM-005",
+    "IT-EUC-MOB-001-ASM-006",
+    "IT-EUC-MOB-001-ASM-007",
+    "IT-EUC-MOB-001-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "server"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "IT-EUC-MOB-001-ASM-001",
+    "name": "Processor and motherboard",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0835"
+   },
+   {
+    "code": "IT-EUC-MOB-001-ASM-002",
+    "name": "Memory modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0836"
+   },
+   {
+    "code": "IT-EUC-MOB-001-ASM-003",
+    "name": "Storage devices",
+    "technicalFamilyCode": "DATA",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0837"
+   },
+   {
+    "code": "IT-EUC-MOB-001-ASM-004",
+    "name": "Network interfaces",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0838"
+   },
+   {
+    "code": "IT-EUC-MOB-001-ASM-005",
+    "name": "Power supply modules",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0839"
+   },
+   {
+    "code": "IT-EUC-MOB-001-ASM-006",
+    "name": "Cooling fans and heatsinks",
+    "technicalFamilyCode": "AIR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0840"
+   },
+   {
+    "code": "IT-EUC-MOB-001-ASM-007",
+    "name": "Chassis and rack attachments",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0841"
+   },
+   {
+    "code": "IT-EUC-MOB-001-ASM-008",
+    "name": "Firmware and configuration records",
+    "technicalFamilyCode": "DATA",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0842"
+   }
+  ]
+ },
+ {
+  "code": "IT-EUC-MOB-002",
+  "groupCode": "IT",
+  "categoryCode": "IT-EUC",
+  "subcategoryCode": "IT-EUC-MOB",
+  "name": "Tablet",
+  "description": "Tablet used for sales, inspections, field work or presentations.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-T-MOBILE-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-012",
+   "ATT-ICT-008",
+   "ATT-ICT-015"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-012",
+   "ATT-ICT-008",
+   "ATT-ICT-015",
+   "ATT-ICT-013",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-014",
+   "ATT-ICT-023",
+   "ATT-ICT-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-012",
+   "ATT-ICT-008",
+   "ATT-ICT-015",
+   "ATT-ICT-013",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 4,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 53,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007040",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807040",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ICT-012",
+    "ATT-ICT-008",
+    "ATT-ICT-015",
+    "ATT-ICT-013",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "MOBILE_DEVICE",
+   "label": "Phone / tablet",
+   "guidance": "Dial *#06# for the IMEI. Company devices must be enrolled in device management so they can be wiped if lost.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "IMEI",
+    "Operating system",
+    "Managed (MDM / endpoint management)",
+    "Assigned user",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-EUC-MOB-002-ASM-001",
+    "IT-EUC-MOB-002-ASM-002",
+    "IT-EUC-MOB-002-ASM-003",
+    "IT-EUC-MOB-002-ASM-004",
+    "IT-EUC-MOB-002-ASM-005",
+    "IT-EUC-MOB-002-ASM-006",
+    "IT-EUC-MOB-002-ASM-007",
+    "IT-EUC-MOB-002-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "server"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "IT-EUC-MOB-002-ASM-001",
+    "name": "Processor and motherboard",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0835"
+   },
+   {
+    "code": "IT-EUC-MOB-002-ASM-002",
+    "name": "Memory modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0836"
+   },
+   {
+    "code": "IT-EUC-MOB-002-ASM-003",
+    "name": "Storage devices",
+    "technicalFamilyCode": "DATA",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0837"
+   },
+   {
+    "code": "IT-EUC-MOB-002-ASM-004",
+    "name": "Network interfaces",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0838"
+   },
+   {
+    "code": "IT-EUC-MOB-002-ASM-005",
+    "name": "Power supply modules",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0839"
+   },
+   {
+    "code": "IT-EUC-MOB-002-ASM-006",
+    "name": "Cooling fans and heatsinks",
+    "technicalFamilyCode": "AIR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0840"
+   },
+   {
+    "code": "IT-EUC-MOB-002-ASM-007",
+    "name": "Chassis and rack attachments",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0841"
+   },
+   {
+    "code": "IT-EUC-MOB-002-ASM-008",
+    "name": "Firmware and configuration records",
+    "technicalFamilyCode": "DATA",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0842"
+   }
+  ]
+ },
+ {
+  "code": "IT-EUC-MOB-003",
+  "groupCode": "IT",
+  "categoryCode": "IT-EUC",
+  "subcategoryCode": "IT-EUC-MOB",
+  "name": "Rugged Handheld / Mobile Computer",
+  "description": "Rugged device for warehouse, route sales or field work, often with scanner.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-T-MOBILE-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-012",
+   "ATT-ICT-008",
+   "ATT-ICT-015"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-012",
+   "ATT-ICT-008",
+   "ATT-ICT-015",
+   "ATT-ICT-013",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-014",
+   "ATT-ICT-023",
+   "ATT-ICT-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-012",
+   "ATT-ICT-008",
+   "ATT-ICT-015",
+   "ATT-ICT-013",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 5,
+   "depreciable": true
+  },
+  "synonyms": [
+   "PDA",
+   "Handheld terminal"
+  ],
+  "attributeCount": 53,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007040",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807040",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ICT-012",
+    "ATT-ICT-008",
+    "ATT-ICT-015",
+    "ATT-ICT-013",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "MOBILE_DEVICE",
+   "label": "Phone / tablet",
+   "guidance": "Dial *#06# for the IMEI. Company devices must be enrolled in device management so they can be wiped if lost.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "IMEI",
+    "Operating system",
+    "Managed (MDM / endpoint management)",
+    "Assigned user",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-EUC-MOB-003-ASM-001",
+    "IT-EUC-MOB-003-ASM-002",
+    "IT-EUC-MOB-003-ASM-003",
+    "IT-EUC-MOB-003-ASM-004",
+    "IT-EUC-MOB-003-ASM-005",
+    "IT-EUC-MOB-003-ASM-006",
+    "IT-EUC-MOB-003-ASM-007",
+    "IT-EUC-MOB-003-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "server"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "IT-EUC-MOB-003-ASM-001",
+    "name": "Processor and motherboard",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0835"
+   },
+   {
+    "code": "IT-EUC-MOB-003-ASM-002",
+    "name": "Memory modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0836"
+   },
+   {
+    "code": "IT-EUC-MOB-003-ASM-003",
+    "name": "Storage devices",
+    "technicalFamilyCode": "DATA",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0837"
+   },
+   {
+    "code": "IT-EUC-MOB-003-ASM-004",
+    "name": "Network interfaces",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0838"
+   },
+   {
+    "code": "IT-EUC-MOB-003-ASM-005",
+    "name": "Power supply modules",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0839"
+   },
+   {
+    "code": "IT-EUC-MOB-003-ASM-006",
+    "name": "Cooling fans and heatsinks",
+    "technicalFamilyCode": "AIR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0840"
+   },
+   {
+    "code": "IT-EUC-MOB-003-ASM-007",
+    "name": "Chassis and rack attachments",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0841"
+   },
+   {
+    "code": "IT-EUC-MOB-003-ASM-008",
+    "name": "Firmware and configuration records",
+    "technicalFamilyCode": "DATA",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0842"
+   }
+  ]
+ },
+ {
+  "code": "IT-EUC-MOB-004",
+  "groupCode": "IT",
+  "categoryCode": "IT-EUC",
+  "subcategoryCode": "IT-EUC-MOB",
+  "name": "Route Sales Device & Printer",
+  "description": "Handheld and mobile printer used for van sales.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-T-MOBILE-DEVICE"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-012",
+   "ATT-ICT-008",
+   "ATT-ICT-015"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-012",
+   "ATT-ICT-008",
+   "ATT-ICT-015",
+   "ATT-ICT-013",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-014",
+   "ATT-ICT-023",
+   "ATT-ICT-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-ICT-012",
+   "ATT-ICT-008",
+   "ATT-ICT-015",
+   "ATT-ICT-013",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 4,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 53,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007040",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807040",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-ICT-012",
+    "ATT-ICT-008",
+    "ATT-ICT-015",
+    "ATT-ICT-013",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "MOBILE_DEVICE",
+   "label": "Phone / tablet",
+   "guidance": "Dial *#06# for the IMEI. Company devices must be enrolled in device management so they can be wiped if lost.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "IMEI",
+    "Operating system",
+    "Managed (MDM / endpoint management)",
+    "Assigned user",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-EUC-MOB-004-ASM-001",
+    "IT-EUC-MOB-004-ASM-002",
+    "IT-EUC-MOB-004-ASM-003",
+    "IT-EUC-MOB-004-ASM-004",
+    "IT-EUC-MOB-004-ASM-005",
+    "IT-EUC-MOB-004-ASM-006",
+    "IT-EUC-MOB-004-ASM-007",
+    "IT-EUC-MOB-004-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "server"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "IT-EUC-MOB-004-ASM-001",
+    "name": "Processor and motherboard",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0835"
+   },
+   {
+    "code": "IT-EUC-MOB-004-ASM-002",
+    "name": "Memory modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0836"
+   },
+   {
+    "code": "IT-EUC-MOB-004-ASM-003",
+    "name": "Storage devices",
+    "technicalFamilyCode": "DATA",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0837"
+   },
+   {
+    "code": "IT-EUC-MOB-004-ASM-004",
+    "name": "Network interfaces",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0838"
+   },
+   {
+    "code": "IT-EUC-MOB-004-ASM-005",
+    "name": "Power supply modules",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0839"
+   },
+   {
+    "code": "IT-EUC-MOB-004-ASM-006",
+    "name": "Cooling fans and heatsinks",
+    "technicalFamilyCode": "AIR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0840"
+   },
+   {
+    "code": "IT-EUC-MOB-004-ASM-007",
+    "name": "Chassis and rack attachments",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0841"
+   },
+   {
+    "code": "IT-EUC-MOB-004-ASM-008",
+    "name": "Firmware and configuration records",
+    "technicalFamilyCode": "DATA",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0842"
+   }
+  ]
+ },
+ {
+  "code": "IT-EUC-PER-001",
+  "groupCode": "IT",
+  "categoryCode": "IT-EUC",
+  "subcategoryCode": "IT-EUC-PER",
+  "name": "Monitor / Display",
+  "description": "Computer monitor or display.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-T-IT-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-010",
+   "ATT-CTL-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-010",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-023",
+   "ATT-ICT-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-010",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 5,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007040",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807040",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-007",
+    "ATT-ICT-010",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "IT_EQUIPMENT",
+   "label": "IT / telecom / AV device",
+   "guidance": "Model and serial from the label; keep firmware current.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Firmware / software version",
+    "Screen size",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-EUC-PER-001-ASM-001",
+    "IT-EUC-PER-001-ASM-002",
+    "IT-EUC-PER-001-ASM-003",
+    "IT-EUC-PER-001-ASM-004"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "display"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "IT-EUC-PER-001-ASM-001",
+    "name": "Display panel or image module",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "display",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0843"
+   },
+   {
+    "code": "IT-EUC-PER-001-ASM-002",
+    "name": "Power supply and signal interface",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "display",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0844"
+   },
+   {
+    "code": "IT-EUC-PER-001-ASM-003",
+    "name": "Mounting and enclosure",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "display",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0845"
+   },
+   {
+    "code": "IT-EUC-PER-001-ASM-004",
+    "name": "Control electronics",
+    "technicalFamilyCode": "CTRL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "display",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0846"
+   }
+  ]
+ },
+ {
+  "code": "IT-EUC-PER-002",
+  "groupCode": "IT",
+  "categoryCode": "IT-EUC",
+  "subcategoryCode": "IT-EUC-PER",
+  "name": "Docking Station Set",
+  "description": "Docking stations recorded as a set.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-POOLED",
+   "PRF-T-IT-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-CTL-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-023",
+   "ATT-ICT-024",
+   "ATT-IDN-027",
+   "ATT-WHS-018",
+   "ATT-WHS-019"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-IDN-027"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 5,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 56,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007040",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807040",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-007",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-IDN-027"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "IT_EQUIPMENT",
+   "label": "IT / telecom / AV device",
+   "guidance": "Model and serial from the label; keep firmware current.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Firmware / software version",
+    "Asset name",
+    "Lifecycle status",
+    "Quantity"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-EUC-PER-002-ASM-001",
+    "IT-EUC-PER-002-ASM-002",
+    "IT-EUC-PER-002-ASM-003",
+    "IT-EUC-PER-002-ASM-004",
+    "IT-EUC-PER-002-ASM-005",
+    "IT-EUC-PER-002-ASM-006",
+    "IT-EUC-PER-002-ASM-007",
+    "IT-EUC-PER-002-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "server"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "IT-EUC-PER-002-ASM-001",
+    "name": "Processor and motherboard",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0835"
+   },
+   {
+    "code": "IT-EUC-PER-002-ASM-002",
+    "name": "Memory modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0836"
+   },
+   {
+    "code": "IT-EUC-PER-002-ASM-003",
+    "name": "Storage devices",
+    "technicalFamilyCode": "DATA",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0837"
+   },
+   {
+    "code": "IT-EUC-PER-002-ASM-004",
+    "name": "Network interfaces",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0838"
+   },
+   {
+    "code": "IT-EUC-PER-002-ASM-005",
+    "name": "Power supply modules",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0839"
+   },
+   {
+    "code": "IT-EUC-PER-002-ASM-006",
+    "name": "Cooling fans and heatsinks",
+    "technicalFamilyCode": "AIR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0840"
+   },
+   {
+    "code": "IT-EUC-PER-002-ASM-007",
+    "name": "Chassis and rack attachments",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0841"
+   },
+   {
+    "code": "IT-EUC-PER-002-ASM-008",
+    "name": "Firmware and configuration records",
+    "technicalFamilyCode": "DATA",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0842"
+   }
+  ]
+ },
+ {
+  "code": "IT-EUC-PER-003",
+  "groupCode": "IT",
+  "categoryCode": "IT-EUC",
+  "subcategoryCode": "IT-EUC-PER",
+  "name": "Barcode / Label Printer",
+  "description": "Thermal printer producing barcode and shipping labels.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-T-IT-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-027",
+   "ATT-CTL-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-027",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-023",
+   "ATT-ICT-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-027",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 5,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007040",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807040",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-007",
+    "ATT-ICT-027",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "IT_EQUIPMENT",
+   "label": "IT / telecom / AV device",
+   "guidance": "Model and serial from the label; keep firmware current.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Firmware / software version",
+    "Print technology",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-EUC-PER-003-ASM-001",
+    "IT-EUC-PER-003-ASM-002",
+    "IT-EUC-PER-003-ASM-003",
+    "IT-EUC-PER-003-ASM-004",
+    "IT-EUC-PER-003-ASM-005",
+    "IT-EUC-PER-003-ASM-006",
+    "IT-EUC-PER-003-ASM-007",
+    "IT-EUC-PER-003-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "server"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "IT-EUC-PER-003-ASM-001",
+    "name": "Processor and motherboard",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0835"
+   },
+   {
+    "code": "IT-EUC-PER-003-ASM-002",
+    "name": "Memory modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0836"
+   },
+   {
+    "code": "IT-EUC-PER-003-ASM-003",
+    "name": "Storage devices",
+    "technicalFamilyCode": "DATA",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0837"
+   },
+   {
+    "code": "IT-EUC-PER-003-ASM-004",
+    "name": "Network interfaces",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0838"
+   },
+   {
+    "code": "IT-EUC-PER-003-ASM-005",
+    "name": "Power supply modules",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0839"
+   },
+   {
+    "code": "IT-EUC-PER-003-ASM-006",
+    "name": "Cooling fans and heatsinks",
+    "technicalFamilyCode": "AIR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0840"
+   },
+   {
+    "code": "IT-EUC-PER-003-ASM-007",
+    "name": "Chassis and rack attachments",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0841"
+   },
+   {
+    "code": "IT-EUC-PER-003-ASM-008",
+    "name": "Firmware and configuration records",
+    "technicalFamilyCode": "DATA",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0842"
+   }
+  ]
+ },
+ {
+  "code": "IT-EUC-PER-004",
+  "groupCode": "IT",
+  "categoryCode": "IT-EUC",
+  "subcategoryCode": "IT-EUC-PER",
+  "name": "Receipt / Mobile Printer",
+  "description": "Small thermal printer for receipts, invoices or delivery notes.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-IT-DEVICE",
+   "PRF-T-IT-EQUIPMENT"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-027",
+   "ATT-CTL-007"
+  ],
+  "attributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-027",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-ICT-002",
+   "ATT-ICT-001",
+   "ATT-ICT-003",
+   "ATT-ICT-004",
+   "ATT-ICT-005",
+   "ATT-ICT-006",
+   "ATT-ICT-007",
+   "ATT-ICT-008",
+   "ATT-ICT-009",
+   "ATT-ICT-011",
+   "ATT-ICT-013",
+   "ATT-ICT-014",
+   "ATT-ICT-015",
+   "ATT-ICT-023",
+   "ATT-ICT-024"
+  ],
+  "requiredAttributes": [
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-CTL-007",
+   "ATT-ICT-027",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 3,
+   "max": 5,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 54,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "depreciationGLCandidates": [
+    "61007040",
+    "61009030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10807040",
+    "11002030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-IDN-003",
+    "ATT-IDN-004",
+    "ATT-IDN-005",
+    "ATT-CTL-007",
+    "ATT-ICT-027",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "IT_EQUIPMENT",
+   "label": "IT / telecom / AV device",
+   "guidance": "Model and serial from the label; keep firmware current.",
+   "providers": {
+    "usual": [
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Your IT team, with the vendor’s support contract for firmware, warranty replacement and security patches."
+   },
+   "mandatory": [
+    "Manufacturer",
+    "Model or product identifier",
+    "Serial or registration number",
+    "Firmware / software version",
+    "Print technology",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "IT-EUC-PER-004-ASM-001",
+    "IT-EUC-PER-004-ASM-002",
+    "IT-EUC-PER-004-ASM-003",
+    "IT-EUC-PER-004-ASM-004",
+    "IT-EUC-PER-004-ASM-005",
+    "IT-EUC-PER-004-ASM-006",
+    "IT-EUC-PER-004-ASM-007",
+    "IT-EUC-PER-004-ASM-008"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "server"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 8
+  },
+  "assemblies": [
+   {
+    "code": "IT-EUC-PER-004-ASM-001",
+    "name": "Processor and motherboard",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0835"
+   },
+   {
+    "code": "IT-EUC-PER-004-ASM-002",
+    "name": "Memory modules",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0836"
+   },
+   {
+    "code": "IT-EUC-PER-004-ASM-003",
+    "name": "Storage devices",
+    "technicalFamilyCode": "DATA",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0837"
+   },
+   {
+    "code": "IT-EUC-PER-004-ASM-004",
+    "name": "Network interfaces",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0838"
+   },
+   {
+    "code": "IT-EUC-PER-004-ASM-005",
+    "name": "Power supply modules",
+    "technicalFamilyCode": "POWER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0839"
+   },
+   {
+    "code": "IT-EUC-PER-004-ASM-006",
+    "name": "Cooling fans and heatsinks",
+    "technicalFamilyCode": "AIR",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0840"
+   },
+   {
+    "code": "IT-EUC-PER-004-ASM-007",
+    "name": "Chassis and rack attachments",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 7,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0841"
+   },
+   {
+    "code": "IT-EUC-PER-004-ASM-008",
+    "name": "Firmware and configuration records",
+    "technicalFamilyCode": "DATA",
+    "sequence": 8,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "server",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0842"
+   }
+  ]
+ }
+]

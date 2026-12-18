@@ -1,0 +1,6653 @@
+[
+ {
+  "code": "CI-NET-WAT-001",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-WAT",
+  "name": "Raw Water Pipeline",
+  "description": "Pipeline bringing untreated water from a source to treatment.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-T-PIPE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-CIV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714010",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-FLD-034",
+    "ATT-FLD-033",
+    "ATT-FLD-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PIPE_NETWORK",
+   "label": "Pipeline / pipe network",
+   "guidance": "Take length, diameter and material from the as-built drawings; pressure from the design or pressure test certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Nominal diameter",
+    "Pipe material",
+    "Operating pressure",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-WAT-001-ASM-001",
+    "CI-NET-WAT-001-ASM-002",
+    "CI-NET-WAT-001-ASM-003",
+    "CI-NET-WAT-001-ASM-004",
+    "CI-NET-WAT-001-ASM-005",
+    "CI-NET-WAT-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-WAT-001-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-NET-WAT-001-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-NET-WAT-001-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-NET-WAT-001-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-NET-WAT-001-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-NET-WAT-001-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-WAT-002",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-WAT",
+  "name": "Potable Water Main",
+  "description": "Pipeline distributing treated drinking water.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-T-PIPE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-014",
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-CIV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714010",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-FLD-034",
+    "ATT-FLD-033",
+    "ATT-FLD-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PIPE_NETWORK",
+   "label": "Pipeline / pipe network",
+   "guidance": "Take length, diameter and material from the as-built drawings; pressure from the design or pressure test certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Nominal diameter",
+    "Pipe material",
+    "Operating pressure",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-WAT-002-ASM-001",
+    "CI-NET-WAT-002-ASM-002",
+    "CI-NET-WAT-002-ASM-003",
+    "CI-NET-WAT-002-ASM-004",
+    "CI-NET-WAT-002-ASM-005",
+    "CI-NET-WAT-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-WAT-002-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-NET-WAT-002-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-NET-WAT-002-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-NET-WAT-002-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-NET-WAT-002-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-NET-WAT-002-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-WAT-003",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-WAT",
+  "name": "Water Pumping Station",
+  "description": "Pumping station boosting water through a network.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-PUMP",
+   "PRF-T-PIPE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-CIV-010",
+   "ATT-FLD-016",
+   "ATT-FLD-001",
+   "ATT-FLD-002",
+   "ATT-FLD-004",
+   "ATT-FLD-003",
+   "ATT-FLD-017",
+   "ATT-FLD-018",
+   "ATT-FLD-015",
+   "ATT-ELC-004",
+   "ATT-FLD-047"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-FLD-016",
+   "ATT-FLD-002",
+   "ATT-FLD-004"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714010",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-FLD-034",
+    "ATT-FLD-033",
+    "ATT-FLD-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-FLD-016",
+    "ATT-FLD-002",
+    "ATT-FLD-004"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PIPE_NETWORK",
+   "label": "Pipeline / pipe network",
+   "guidance": "Take length, diameter and material from the as-built drawings; pressure from the design or pressure test certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Nominal diameter",
+    "Pipe material",
+    "Operating pressure",
+    "Asset name",
+    "Lifecycle status",
+    "Pump principle",
+    "Rated flow",
+    "Rated head"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-WAT-003-ASM-001",
+    "CI-NET-WAT-003-ASM-002",
+    "CI-NET-WAT-003-ASM-003",
+    "CI-NET-WAT-003-ASM-004",
+    "CI-NET-WAT-003-ASM-005",
+    "CI-NET-WAT-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-WAT-003-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-NET-WAT-003-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-NET-WAT-003-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-NET-WAT-003-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-NET-WAT-003-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-NET-WAT-003-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-WAT-004",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-WAT",
+  "name": "Water Storage Reservoir (Network)",
+  "description": "Concrete or steel reservoir within a water network.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-TANK",
+   "PRF-T-PIPE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-CIV-010",
+   "ATT-WHS-008",
+   "ATT-WHS-009",
+   "ATT-WHS-010",
+   "ATT-WHS-011",
+   "ATT-WHS-012",
+   "ATT-WHS-013",
+   "ATT-WHS-014",
+   "ATT-WHS-015",
+   "ATT-WHS-016",
+   "ATT-WHS-017",
+   "ATT-PHY-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-WHS-008",
+   "ATT-WHS-009"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 68,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714010",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014010"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814010"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-FLD-034",
+    "ATT-FLD-033",
+    "ATT-FLD-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-WHS-008",
+    "ATT-WHS-009"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PIPE_NETWORK",
+   "label": "Pipeline / pipe network",
+   "guidance": "Take length, diameter and material from the as-built drawings; pressure from the design or pressure test certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Nominal diameter",
+    "Pipe material",
+    "Operating pressure",
+    "Asset name",
+    "Lifecycle status",
+    "Storage capacity",
+    "Capacity unit"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-WAT-004-ASM-001",
+    "CI-NET-WAT-004-ASM-002",
+    "CI-NET-WAT-004-ASM-003",
+    "CI-NET-WAT-004-ASM-004",
+    "CI-NET-WAT-004-ASM-005",
+    "CI-NET-WAT-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-WAT-004-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-NET-WAT-004-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-NET-WAT-004-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-NET-WAT-004-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-NET-WAT-004-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-NET-WAT-004-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-SEW-001",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-SEW",
+  "name": "Sewer Main",
+  "description": "Gravity or rising main carrying wastewater.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-T-PIPE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-CIV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714020",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-FLD-034",
+    "ATT-FLD-033",
+    "ATT-FLD-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PIPE_NETWORK",
+   "label": "Pipeline / pipe network",
+   "guidance": "Take length, diameter and material from the as-built drawings; pressure from the design or pressure test certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Nominal diameter",
+    "Pipe material",
+    "Operating pressure",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-SEW-001-ASM-001",
+    "CI-NET-SEW-001-ASM-002",
+    "CI-NET-SEW-001-ASM-003",
+    "CI-NET-SEW-001-ASM-004",
+    "CI-NET-SEW-001-ASM-005",
+    "CI-NET-SEW-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-SEW-001-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-NET-SEW-001-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-NET-SEW-001-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-NET-SEW-001-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-NET-SEW-001-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-NET-SEW-001-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-SEW-002",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-SEW",
+  "name": "Effluent Pipeline",
+  "description": "Pipeline conveying industrial effluent to treatment or discharge.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-T-PIPE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-CIV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714020",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-FLD-034",
+    "ATT-FLD-033",
+    "ATT-FLD-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PIPE_NETWORK",
+   "label": "Pipeline / pipe network",
+   "guidance": "Take length, diameter and material from the as-built drawings; pressure from the design or pressure test certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Nominal diameter",
+    "Pipe material",
+    "Operating pressure",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-SEW-002-ASM-001",
+    "CI-NET-SEW-002-ASM-002",
+    "CI-NET-SEW-002-ASM-003",
+    "CI-NET-SEW-002-ASM-004",
+    "CI-NET-SEW-002-ASM-005",
+    "CI-NET-SEW-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-SEW-002-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-NET-SEW-002-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-NET-SEW-002-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-NET-SEW-002-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-NET-SEW-002-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-NET-SEW-002-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-SEW-003",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-SEW",
+  "name": "Sewage Pumping Station",
+  "description": "Wet well with submersible or dry-well pumps, controls and standby power lifting sewage or effluent to a higher main.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-PUMP",
+   "PRF-T-PIPE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-CIV-010",
+   "ATT-FLD-016",
+   "ATT-FLD-001",
+   "ATT-FLD-002",
+   "ATT-FLD-004",
+   "ATT-FLD-003",
+   "ATT-FLD-017",
+   "ATT-FLD-018",
+   "ATT-FLD-015",
+   "ATT-ELC-004",
+   "ATT-FLD-047"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-FLD-016",
+   "ATT-FLD-002",
+   "ATT-FLD-004"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 10,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714020",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-FLD-034",
+    "ATT-FLD-033",
+    "ATT-FLD-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-FLD-016",
+    "ATT-FLD-002",
+    "ATT-FLD-004"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PIPE_NETWORK",
+   "label": "Pipeline / pipe network",
+   "guidance": "Take length, diameter and material from the as-built drawings; pressure from the design or pressure test certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Nominal diameter",
+    "Pipe material",
+    "Operating pressure",
+    "Asset name",
+    "Lifecycle status",
+    "Pump principle",
+    "Rated flow",
+    "Rated head"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-SEW-003-ASM-001",
+    "CI-NET-SEW-003-ASM-002",
+    "CI-NET-SEW-003-ASM-003",
+    "CI-NET-SEW-003-ASM-004",
+    "CI-NET-SEW-003-ASM-005",
+    "CI-NET-SEW-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "engineeringAssetCode": "AEL-AST-0005",
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-SEW-003-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-NET-SEW-003-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-NET-SEW-003-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-NET-SEW-003-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-NET-SEW-003-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-NET-SEW-003-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-SEW-004",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-SEW",
+  "name": "Stormwater Main",
+  "description": "Pipeline or culvert network carrying stormwater.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-T-PIPE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-CIV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714020",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014020"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814020"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-FLD-034",
+    "ATT-FLD-033",
+    "ATT-FLD-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PIPE_NETWORK",
+   "label": "Pipeline / pipe network",
+   "guidance": "Take length, diameter and material from the as-built drawings; pressure from the design or pressure test certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Nominal diameter",
+    "Pipe material",
+    "Operating pressure",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-SEW-004-ASM-001",
+    "CI-NET-SEW-004-ASM-002",
+    "CI-NET-SEW-004-ASM-003",
+    "CI-NET-SEW-004-ASM-004",
+    "CI-NET-SEW-004-ASM-005",
+    "CI-NET-SEW-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-SEW-004-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-NET-SEW-004-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-NET-SEW-004-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-NET-SEW-004-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-NET-SEW-004-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-NET-SEW-004-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-PWR-001",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-PWR",
+  "name": "Overhead Power Line (MV/HV)",
+  "description": "Overhead line on poles or towers carrying medium or high voltage.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-CABLE",
+   "PRF-T-CABLE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-ELC-050",
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-CIV-010",
+   "ATT-ELC-050",
+   "ATT-ELC-030",
+   "ATT-ELC-028",
+   "ATT-ELC-029",
+   "ATT-ELC-031"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-ELC-050"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714030",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-CIV-013",
+    "ATT-CIV-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-ELC-050"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CABLE_NETWORK",
+   "label": "Power / communications network",
+   "guidance": "Route length and medium from the as-built drawing; count poles, chambers or nodes.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Installation method",
+    "Number of connections / nodes",
+    "Asset name",
+    "Lifecycle status",
+    "Line voltage"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-PWR-001-ASM-001",
+    "CI-NET-PWR-001-ASM-002",
+    "CI-NET-PWR-001-ASM-003",
+    "CI-NET-PWR-001-ASM-004",
+    "CI-NET-PWR-001-ASM-005",
+    "CI-NET-PWR-001-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "power_network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-PWR-001-ASM-001",
+    "name": "Conductors or cable sections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0035"
+   },
+   {
+    "code": "CI-NET-PWR-001-ASM-002",
+    "name": "Insulators and supports",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0036"
+   },
+   {
+    "code": "CI-NET-PWR-001-ASM-003",
+    "name": "Terminations and joints",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0037"
+   },
+   {
+    "code": "CI-NET-PWR-001-ASM-004",
+    "name": "Earthing and bonding",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0038"
+   },
+   {
+    "code": "CI-NET-PWR-001-ASM-005",
+    "name": "Section isolation and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0039"
+   },
+   {
+    "code": "CI-NET-PWR-001-ASM-006",
+    "name": "Route and access structures",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0040"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-PWR-002",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-PWR",
+  "name": "Underground Power Cable (MV/HV)",
+  "description": "Buried medium- or high-voltage cable circuit, including joints, terminations and route markers.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-CABLE",
+   "PRF-T-CABLE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-ELC-050",
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-CIV-010",
+   "ATT-ELC-050",
+   "ATT-ELC-030",
+   "ATT-ELC-028",
+   "ATT-ELC-029",
+   "ATT-ELC-031"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-ELC-050"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714030",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-CIV-013",
+    "ATT-CIV-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-ELC-050"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CABLE_NETWORK",
+   "label": "Power / communications network",
+   "guidance": "Route length and medium from the as-built drawing; count poles, chambers or nodes.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Installation method",
+    "Number of connections / nodes",
+    "Asset name",
+    "Lifecycle status",
+    "Line voltage"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-PWR-002-ASM-001",
+    "CI-NET-PWR-002-ASM-002",
+    "CI-NET-PWR-002-ASM-003",
+    "CI-NET-PWR-002-ASM-004",
+    "CI-NET-PWR-002-ASM-005",
+    "CI-NET-PWR-002-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "power_network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-PWR-002-ASM-001",
+    "name": "Conductors or cable sections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0035"
+   },
+   {
+    "code": "CI-NET-PWR-002-ASM-002",
+    "name": "Insulators and supports",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0036"
+   },
+   {
+    "code": "CI-NET-PWR-002-ASM-003",
+    "name": "Terminations and joints",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0037"
+   },
+   {
+    "code": "CI-NET-PWR-002-ASM-004",
+    "name": "Earthing and bonding",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0038"
+   },
+   {
+    "code": "CI-NET-PWR-002-ASM-005",
+    "name": "Section isolation and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0039"
+   },
+   {
+    "code": "CI-NET-PWR-002-ASM-006",
+    "name": "Route and access structures",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0040"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-PWR-003",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-PWR",
+  "name": "LV Distribution Network",
+  "description": "Low-voltage overhead or underground network supplying buildings or housing.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-CABLE",
+   "PRF-T-CABLE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-CIV-010",
+   "ATT-ELC-050",
+   "ATT-ELC-030",
+   "ATT-ELC-028",
+   "ATT-ELC-029",
+   "ATT-ELC-031"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 62,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714030",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-CIV-013",
+    "ATT-CIV-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CABLE_NETWORK",
+   "label": "Power / communications network",
+   "guidance": "Route length and medium from the as-built drawing; count poles, chambers or nodes.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Installation method",
+    "Number of connections / nodes",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-PWR-003-ASM-001",
+    "CI-NET-PWR-003-ASM-002",
+    "CI-NET-PWR-003-ASM-003",
+    "CI-NET-PWR-003-ASM-004",
+    "CI-NET-PWR-003-ASM-005",
+    "CI-NET-PWR-003-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "power_network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-PWR-003-ASM-001",
+    "name": "Conductors or cable sections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0035"
+   },
+   {
+    "code": "CI-NET-PWR-003-ASM-002",
+    "name": "Insulators and supports",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0036"
+   },
+   {
+    "code": "CI-NET-PWR-003-ASM-003",
+    "name": "Terminations and joints",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0037"
+   },
+   {
+    "code": "CI-NET-PWR-003-ASM-004",
+    "name": "Earthing and bonding",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0038"
+   },
+   {
+    "code": "CI-NET-PWR-003-ASM-005",
+    "name": "Section isolation and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0039"
+   },
+   {
+    "code": "CI-NET-PWR-003-ASM-006",
+    "name": "Route and access structures",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0040"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-PWR-004",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-PWR",
+  "name": "Pole-Mounted Substation",
+  "description": "Transformer and protection on poles.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-TRANSFORMER",
+   "PRF-T-CABLE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-CIV-010",
+   "ATT-ELC-007",
+   "ATT-ELC-021",
+   "ATT-ELC-022",
+   "ATT-ELC-023",
+   "ATT-ELC-024",
+   "ATT-ELC-025",
+   "ATT-ELC-026",
+   "ATT-ELC-027",
+   "ATT-ELC-003",
+   "ATT-ELC-050"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014",
+   "ATT-ELC-007",
+   "ATT-ELC-021",
+   "ATT-ELC-022"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 9,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714030",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014030"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814030"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-CIV-013",
+    "ATT-CIV-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014",
+    "ATT-ELC-007",
+    "ATT-ELC-021",
+    "ATT-ELC-022"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CABLE_NETWORK",
+   "label": "Power / communications network",
+   "guidance": "Route length and medium from the as-built drawing; count poles, chambers or nodes.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Installation method",
+    "Number of connections / nodes",
+    "Asset name",
+    "Lifecycle status",
+    "Rated apparent power",
+    "Primary voltage",
+    "Secondary voltage"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-PWR-004-ASM-001",
+    "CI-NET-PWR-004-ASM-002",
+    "CI-NET-PWR-004-ASM-003",
+    "CI-NET-PWR-004-ASM-004",
+    "CI-NET-PWR-004-ASM-005",
+    "CI-NET-PWR-004-ASM-006"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "power_network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-PWR-004-ASM-001",
+    "name": "Conductors or cable sections",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0035"
+   },
+   {
+    "code": "CI-NET-PWR-004-ASM-002",
+    "name": "Insulators and supports",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0036"
+   },
+   {
+    "code": "CI-NET-PWR-004-ASM-003",
+    "name": "Terminations and joints",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0037"
+   },
+   {
+    "code": "CI-NET-PWR-004-ASM-004",
+    "name": "Earthing and bonding",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0038"
+   },
+   {
+    "code": "CI-NET-PWR-004-ASM-005",
+    "name": "Section isolation and protection",
+    "technicalFamilyCode": "ELEC",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0039"
+   },
+   {
+    "code": "CI-NET-PWR-004-ASM-006",
+    "name": "Route and access structures",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "power_network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0040"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-GAS-001",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-GAS",
+  "name": "Natural Gas Pipeline",
+  "description": "Steel or polyethylene pipeline transporting natural gas to or within a site, with valves, metering and cathodic protection.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-T-PIPE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-005",
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-CIV-010",
+   "ATT-FLD-005"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714040",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-FLD-034",
+    "ATT-FLD-033",
+    "ATT-FLD-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PIPE_NETWORK",
+   "label": "Pipeline / pipe network",
+   "guidance": "Take length, diameter and material from the as-built drawings; pressure from the design or pressure test certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Nominal diameter",
+    "Pipe material",
+    "Operating pressure",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-GAS-001-ASM-001",
+    "CI-NET-GAS-001-ASM-002",
+    "CI-NET-GAS-001-ASM-003",
+    "CI-NET-GAS-001-ASM-004",
+    "CI-NET-GAS-001-ASM-005",
+    "CI-NET-GAS-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-GAS-001-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-NET-GAS-001-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-NET-GAS-001-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-NET-GAS-001-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-NET-GAS-001-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-NET-GAS-001-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-GAS-002",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-GAS",
+  "name": "LPG Pipeline & Reticulation",
+  "description": "Pipework distributing LPG from bulk storage to users.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-T-PIPE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-005",
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-CIV-010",
+   "ATT-FLD-005"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714040",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-FLD-034",
+    "ATT-FLD-033",
+    "ATT-FLD-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PIPE_NETWORK",
+   "label": "Pipeline / pipe network",
+   "guidance": "Take length, diameter and material from the as-built drawings; pressure from the design or pressure test certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Nominal diameter",
+    "Pipe material",
+    "Operating pressure",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-GAS-002-ASM-001",
+    "CI-NET-GAS-002-ASM-002",
+    "CI-NET-GAS-002-ASM-003",
+    "CI-NET-GAS-002-ASM-004",
+    "CI-NET-GAS-002-ASM-005",
+    "CI-NET-GAS-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-GAS-002-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-NET-GAS-002-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-NET-GAS-002-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-NET-GAS-002-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-NET-GAS-002-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-NET-GAS-002-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-GAS-003",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-GAS",
+  "name": "Crude Oil Pipeline",
+  "description": "Pipeline transporting crude oil from fields or terminals, with pumping, metering and leak detection.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-T-PIPE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-CIV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714040",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-FLD-034",
+    "ATT-FLD-033",
+    "ATT-FLD-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PIPE_NETWORK",
+   "label": "Pipeline / pipe network",
+   "guidance": "Take length, diameter and material from the as-built drawings; pressure from the design or pressure test certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Nominal diameter",
+    "Pipe material",
+    "Operating pressure",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-GAS-003-ASM-001",
+    "CI-NET-GAS-003-ASM-002",
+    "CI-NET-GAS-003-ASM-003",
+    "CI-NET-GAS-003-ASM-004",
+    "CI-NET-GAS-003-ASM-005",
+    "CI-NET-GAS-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-GAS-003-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-NET-GAS-003-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-NET-GAS-003-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-NET-GAS-003-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-NET-GAS-003-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-NET-GAS-003-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-GAS-004",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-GAS",
+  "name": "Refined Products Pipeline",
+  "description": "Pipeline transporting fuels such as diesel and petrol.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-T-PIPE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-CIV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714040",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-FLD-034",
+    "ATT-FLD-033",
+    "ATT-FLD-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PIPE_NETWORK",
+   "label": "Pipeline / pipe network",
+   "guidance": "Take length, diameter and material from the as-built drawings; pressure from the design or pressure test certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Nominal diameter",
+    "Pipe material",
+    "Operating pressure",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-GAS-004-ASM-001",
+    "CI-NET-GAS-004-ASM-002",
+    "CI-NET-GAS-004-ASM-003",
+    "CI-NET-GAS-004-ASM-004",
+    "CI-NET-GAS-004-ASM-005",
+    "CI-NET-GAS-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-GAS-004-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-NET-GAS-004-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-NET-GAS-004-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-NET-GAS-004-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-NET-GAS-004-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-NET-GAS-004-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-GAS-005",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-GAS",
+  "name": "Fuel Hydrant System",
+  "description": "Underground fuel distribution to dispensing points (airports, depots).",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-T-PIPE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-CIV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714040",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014040"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814040"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-FLD-034",
+    "ATT-FLD-033",
+    "ATT-FLD-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PIPE_NETWORK",
+   "label": "Pipeline / pipe network",
+   "guidance": "Take length, diameter and material from the as-built drawings; pressure from the design or pressure test certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Nominal diameter",
+    "Pipe material",
+    "Operating pressure",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-GAS-005-ASM-001",
+    "CI-NET-GAS-005-ASM-002",
+    "CI-NET-GAS-005-ASM-003",
+    "CI-NET-GAS-005-ASM-004",
+    "CI-NET-GAS-005-ASM-005",
+    "CI-NET-GAS-005-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-GAS-005-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-NET-GAS-005-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-NET-GAS-005-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-NET-GAS-005-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-NET-GAS-005-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-NET-GAS-005-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-STM-001",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-STM",
+  "name": "Steam & Condensate Main",
+  "description": "Insulated mains distributing steam and returning condensate.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-T-PIPE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-FLD-005",
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-CIV-010",
+   "ATT-FLD-005"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714050",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814050"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-FLD-034",
+    "ATT-FLD-033",
+    "ATT-FLD-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PIPE_NETWORK",
+   "label": "Pipeline / pipe network",
+   "guidance": "Take length, diameter and material from the as-built drawings; pressure from the design or pressure test certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Nominal diameter",
+    "Pipe material",
+    "Operating pressure",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-STM-001-ASM-001",
+    "CI-NET-STM-001-ASM-002",
+    "CI-NET-STM-001-ASM-003",
+    "CI-NET-STM-001-ASM-004",
+    "CI-NET-STM-001-ASM-005",
+    "CI-NET-STM-001-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-STM-001-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-NET-STM-001-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-NET-STM-001-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-NET-STM-001-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-NET-STM-001-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-NET-STM-001-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-STM-002",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-STM",
+  "name": "Compressed Air Main",
+  "description": "Ring main distributing compressed air across the site.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-T-PIPE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-CIV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714050",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814050"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-FLD-034",
+    "ATT-FLD-033",
+    "ATT-FLD-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PIPE_NETWORK",
+   "label": "Pipeline / pipe network",
+   "guidance": "Take length, diameter and material from the as-built drawings; pressure from the design or pressure test certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Nominal diameter",
+    "Pipe material",
+    "Operating pressure",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-STM-002-ASM-001",
+    "CI-NET-STM-002-ASM-002",
+    "CI-NET-STM-002-ASM-003",
+    "CI-NET-STM-002-ASM-004",
+    "CI-NET-STM-002-ASM-005",
+    "CI-NET-STM-002-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-STM-002-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-NET-STM-002-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-NET-STM-002-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-NET-STM-002-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-NET-STM-002-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-NET-STM-002-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-STM-003",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-STM",
+  "name": "Pipe Rack / Pipe Bridge",
+  "description": "Steel or concrete structure carrying pipes and cables between buildings.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-CIVIL",
+   "PRF-T-PIPE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-CIV-010",
+   "ATT-CIV-001",
+   "ATT-CIV-002",
+   "ATT-CIV-008",
+   "ATT-CIV-007",
+   "ATT-CIV-003",
+   "ATT-CIV-004",
+   "ATT-CIV-005",
+   "ATT-CIV-006"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 65,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714050",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814050"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-FLD-034",
+    "ATT-FLD-033",
+    "ATT-FLD-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PIPE_NETWORK",
+   "label": "Pipeline / pipe network",
+   "guidance": "Take length, diameter and material from the as-built drawings; pressure from the design or pressure test certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Nominal diameter",
+    "Pipe material",
+    "Operating pressure",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-STM-003-ASM-001",
+    "CI-NET-STM-003-ASM-002",
+    "CI-NET-STM-003-ASM-003",
+    "CI-NET-STM-003-ASM-004",
+    "CI-NET-STM-003-ASM-005",
+    "CI-NET-STM-003-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-STM-003-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-NET-STM-003-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-NET-STM-003-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-NET-STM-003-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-NET-STM-003-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-NET-STM-003-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-STM-004",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-STM",
+  "name": "Process Transfer Pipeline",
+  "description": "Pipeline moving product, CO2, syrup, ammonia or chemicals between plant areas.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-T-PIPE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-CIV-010"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 57,
+  "requiredAttributeCount": 7,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714050",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014050"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814050"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-FLD-034",
+    "ATT-FLD-033",
+    "ATT-FLD-006",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "PIPE_NETWORK",
+   "label": "Pipeline / pipe network",
+   "guidance": "Take length, diameter and material from the as-built drawings; pressure from the design or pressure test certificate.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Nominal diameter",
+    "Pipe material",
+    "Operating pressure",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-STM-004-ASM-001",
+    "CI-NET-STM-004-ASM-002",
+    "CI-NET-STM-004-ASM-003",
+    "CI-NET-STM-004-ASM-004",
+    "CI-NET-STM-004-ASM-005",
+    "CI-NET-STM-004-ASM-006"
+   ],
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyTemplateCodes": [
+    "network"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+   "assemblyCount": 6
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-STM-004-ASM-001",
+    "name": "Main conduits or distribution lines",
+    "technicalFamilyCode": "PIPE",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0011"
+   },
+   {
+    "code": "CI-NET-STM-004-ASM-002",
+    "name": "Branch and isolation fittings",
+    "technicalFamilyCode": "VALVE",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0012"
+   },
+   {
+    "code": "CI-NET-STM-004-ASM-003",
+    "name": "Supports and anchor points",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0013"
+   },
+   {
+    "code": "CI-NET-STM-004-ASM-004",
+    "name": "Inspection chambers and access covers",
+    "technicalFamilyCode": "CIVIL",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0014"
+   },
+   {
+    "code": "CI-NET-STM-004-ASM-005",
+    "name": "Metering and monitoring",
+    "technicalFamilyCode": "METER",
+    "sequence": 5,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0015"
+   },
+   {
+    "code": "CI-NET-STM-004-ASM-006",
+    "name": "Drain or discharge points",
+    "technicalFamilyCode": "DRAIN",
+    "sequence": 6,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
+    "sourceTemplateCode": "network",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0016"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-TEL-001",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-TEL",
+  "name": "Fibre Optic Cable Route",
+  "description": "Buried or aerial fibre cable linking sites.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-T-CABLE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-ICT-034",
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-CIV-010",
+   "ATT-ICT-034",
+   "ATT-ELC-050"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 59,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714060",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-CIV-013",
+    "ATT-CIV-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CABLE_NETWORK",
+   "label": "Power / communications network",
+   "guidance": "Route length and medium from the as-built drawing; count poles, chambers or nodes.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Installation method",
+    "Number of connections / nodes",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-TEL-001-ASM-001",
+    "CI-NET-TEL-001-ASM-002",
+    "CI-NET-TEL-001-ASM-003",
+    "CI-NET-TEL-001-ASM-004"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "fibre"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-TEL-001-ASM-001",
+    "name": "Optical transmitter and receiver",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "fibre",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0041"
+   },
+   {
+    "code": "CI-NET-TEL-001-ASM-002",
+    "name": "Fiber connector and splice enclosure",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "fibre",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0042"
+   },
+   {
+    "code": "CI-NET-TEL-001-ASM-003",
+    "name": "Cable supports and protection",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "fibre",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0043"
+   },
+   {
+    "code": "CI-NET-TEL-001-ASM-004",
+    "name": "Optical test interface",
+    "technicalFamilyCode": "METER",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "fibre",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0044"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-TEL-002",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-TEL",
+  "name": "Duct & Manhole Network",
+  "description": "Network of underground ducts and access chambers through which communication and power cables are pulled.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-T-CABLE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-CIV-010",
+   "ATT-ELC-050"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 58,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714060",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-CIV-013",
+    "ATT-CIV-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CABLE_NETWORK",
+   "label": "Power / communications network",
+   "guidance": "Route length and medium from the as-built drawing; count poles, chambers or nodes.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Installation method",
+    "Number of connections / nodes",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-TEL-002-ASM-001",
+    "CI-NET-TEL-002-ASM-002",
+    "CI-NET-TEL-002-ASM-003",
+    "CI-NET-TEL-002-ASM-004"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "cable"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-TEL-002-ASM-001",
+    "name": "Cable or fiber core and sheath",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0045"
+   },
+   {
+    "code": "CI-NET-TEL-002-ASM-002",
+    "name": "Termination and patch connections",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0046"
+   },
+   {
+    "code": "CI-NET-TEL-002-ASM-003",
+    "name": "Supports, trays or ducts",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0047"
+   },
+   {
+    "code": "CI-NET-TEL-002-ASM-004",
+    "name": "Identification and test points",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0048"
+   }
+  ]
+ },
+ {
+  "code": "CI-NET-TEL-003",
+  "groupCode": "CI",
+  "categoryCode": "CI-NET",
+  "subcategoryCode": "CI-NET-TEL",
+  "name": "Telecom Tower / Mast",
+  "description": "Self-supporting or guyed tower for antennas.",
+  "profiles": [
+   "PRF-CORE",
+   "PRF-TANGIBLE",
+   "PRF-FINANCE",
+   "PRF-MAINT",
+   "PRF-NETWORK",
+   "PRF-TELECOM",
+   "PRF-T-CABLE-NETWORK"
+  ],
+  "specificAttributes": [
+   "ATT-CIV-021",
+   "ATT-CIV-022",
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013"
+  ],
+  "attributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-IDN-001",
+   "ATT-IDN-002",
+   "ATT-IDN-014",
+   "ATT-IDN-015",
+   "ATT-IDN-009",
+   "ATT-IDN-010",
+   "ATT-IDN-024",
+   "ATT-IDN-025",
+   "ATT-IDN-003",
+   "ATT-IDN-004",
+   "ATT-IDN-005",
+   "ATT-IDN-006",
+   "ATT-IDN-007",
+   "ATT-IDN-008",
+   "ATT-IDN-011",
+   "ATT-IDN-012",
+   "ATT-IDN-013",
+   "ATT-IDN-016",
+   "ATT-IDN-017",
+   "ATT-IDN-018",
+   "ATT-IDN-019",
+   "ATT-IDN-020",
+   "ATT-IDN-021",
+   "ATT-IDN-022",
+   "ATT-IDN-023",
+   "ATT-IDN-026",
+   "ATT-IDN-028",
+   "ATT-FIN-001",
+   "ATT-FIN-002",
+   "ATT-FIN-003",
+   "ATT-FIN-004",
+   "ATT-FIN-005",
+   "ATT-FIN-006",
+   "ATT-FIN-007",
+   "ATT-FIN-008",
+   "ATT-FIN-009",
+   "ATT-FIN-010",
+   "ATT-MNT-001",
+   "ATT-MNT-002",
+   "ATT-MNT-003",
+   "ATT-MNT-004",
+   "ATT-MNT-005",
+   "ATT-MNT-006",
+   "ATT-MNT-007",
+   "ATT-MNT-012",
+   "ATT-MNT-013",
+   "ATT-MNT-014",
+   "ATT-MNT-015",
+   "ATT-MNT-011",
+   "ATT-FLD-034",
+   "ATT-FLD-033",
+   "ATT-FLD-006",
+   "ATT-CIV-010",
+   "ATT-ICT-029",
+   "ATT-ICT-030",
+   "ATT-ICT-031",
+   "ATT-ICT-032",
+   "ATT-ICT-033",
+   "ATT-ICT-034",
+   "ATT-ICT-036",
+   "ATT-CIV-021",
+   "ATT-CIV-022",
+   "ATT-ELC-050"
+  ],
+  "requiredAttributes": [
+   "ATT-CIV-011",
+   "ATT-CIV-012",
+   "ATT-CIV-013",
+   "ATT-CIV-014",
+   "ATT-IDN-001",
+   "ATT-IDN-014"
+  ],
+  "usefulLifeYears": {
+   "min": 25,
+   "max": 60,
+   "depreciable": true
+  },
+  "synonyms": [],
+  "attributeCount": 67,
+  "requiredAttributeCount": 6,
+  "accountingIntegration": {
+   "assetGLCandidates": [
+    "10714060",
+    "10901080"
+   ],
+   "depreciationGLCandidates": [
+    "61014060"
+   ],
+   "accumulatedDepreciationCandidates": [
+    "10814060"
+   ],
+   "postingRuleKey": [
+    "legalEntity",
+    "ledger",
+    "assetAccountingClass",
+    "transactionEvent",
+    "capitalizationPolicy",
+    "depreciationArea",
+    "effectiveDate"
+   ],
+   "requiresFinanceApproval": true,
+   "classificationDoesNotDetermineRecognition": true
+  },
+  "identitySpecification": {
+   "classSpecificationAttributes": [
+    "ATT-CIV-011",
+    "ATT-CIV-012",
+    "ATT-CIV-013",
+    "ATT-CIV-014",
+    "ATT-IDN-001",
+    "ATT-IDN-014"
+   ],
+   "instanceIdentifiers": [
+    "manufacturer",
+    "model",
+    "serial_number",
+    "registration_number",
+    "asset_tag"
+   ],
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
+   "reviewStatus": "technical and finance policy validation required"
+  },
+  "setupGuidance": {
+   "id": "CABLE_NETWORK",
+   "label": "Power / communications network",
+   "guidance": "Route length and medium from the as-built drawing; count poles, chambers or nodes.",
+   "providers": {
+    "usual": [
+     "SPECIALIST",
+     "OEM_AUTH",
+     "IN_HOUSE"
+    ],
+    "usualLabels": [
+     "Independent specialist",
+     "OEM-authorised service partner",
+     "Own maintenance team"
+    ],
+    "note": "Routine care by your own team; overhauls and tests by a specialist workshop or the maker’s authorised partner."
+   },
+   "mandatory": [
+    "Network length",
+    "Network medium",
+    "Installation method",
+    "Number of connections / nodes",
+    "Asset name",
+    "Lifecycle status"
+   ],
+   "release": "2026-10-28"
+  },
+  "maintenanceExtension": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "assemblyCodes": [
+    "CI-NET-TEL-003-ASM-001",
+    "CI-NET-TEL-003-ASM-002",
+    "CI-NET-TEL-003-ASM-003",
+    "CI-NET-TEL-003-ASM-004"
+   ],
+   "mappingBasis": "CLASS_NAME",
+   "assemblyTemplateCodes": [
+    "cable"
+   ],
+   "reviewRequired": true,
+   "executionAuthorized": false
+  },
+  "maintenanceScope": {
+   "scope": "ASSEMBLY_CANDIDATES",
+   "mappingBasis": "CLASS_NAME",
+   "assemblyCount": 4
+  },
+  "assemblies": [
+   {
+    "code": "CI-NET-TEL-003-ASM-001",
+    "name": "Cable or fiber core and sheath",
+    "technicalFamilyCode": "DATA",
+    "sequence": 1,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0045"
+   },
+   {
+    "code": "CI-NET-TEL-003-ASM-002",
+    "name": "Termination and patch connections",
+    "technicalFamilyCode": "DATA",
+    "sequence": 2,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0046"
+   },
+   {
+    "code": "CI-NET-TEL-003-ASM-003",
+    "name": "Supports, trays or ducts",
+    "technicalFamilyCode": "FRAME",
+    "sequence": 3,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0047"
+   },
+   {
+    "code": "CI-NET-TEL-003-ASM-004",
+    "name": "Identification and test points",
+    "technicalFamilyCode": "DATA",
+    "sequence": 4,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "cable",
+    "reviewRequired": true,
+    "assemblyCode": "ASM-T-0048"
+   }
+  ]
+ }
+]
