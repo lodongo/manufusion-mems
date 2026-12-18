@@ -1,0 +1,1211 @@
+{
+ "note": "Proposed links from asset classes to engineering library asset types. Advisory: each link applies only after review and approval in MEMS Admin (PRC, Asset catalog, Class links). Confidence high means the same machine type; medium means the asset type assemblies largely apply and need checking.",
+ "proposals": [
+  {
+   "classCode": "AC-CTL-PLC-001",
+   "assetCode": "AEL-AST-0110",
+   "confidence": "high",
+   "reason": "PLC control system: CPU, I/O, power supply, network and software."
+  },
+  {
+   "classCode": "AC-CTL-PLC-003",
+   "assetCode": "AEL-AST-0110",
+   "confidence": "medium",
+   "reason": "Control system hardware: controller, I/O, power and network assemblies largely apply."
+  },
+  {
+   "classCode": "AC-CTL-PLC-004",
+   "assetCode": "AEL-AST-0110",
+   "confidence": "medium",
+   "reason": "Control system hardware: controller, I/O, power and network assemblies largely apply."
+  },
+  {
+   "classCode": "AC-CTL-PLC-005",
+   "assetCode": "AEL-AST-0110",
+   "confidence": "medium",
+   "reason": "Control system hardware: controller, I/O, power and network assemblies largely apply."
+  },
+  {
+   "classCode": "AC-CTL-PLC-006",
+   "assetCode": "AEL-AST-0110",
+   "confidence": "medium",
+   "reason": "Control system hardware: controller, I/O, power and network assemblies largely apply."
+  },
+  {
+   "classCode": "AC-CTL-PLC-009",
+   "assetCode": "AEL-AST-0110",
+   "confidence": "medium",
+   "reason": "Control system hardware: controller, I/O, power and network assemblies largely apply."
+  },
+  {
+   "classCode": "AC-INS-ANL-001",
+   "assetCode": "AEL-AST-0112",
+   "confidence": "high",
+   "reason": "Online analyser: sensor, sample system, transmitter and calibration."
+  },
+  {
+   "classCode": "AC-INS-ANL-002",
+   "assetCode": "AEL-AST-0112",
+   "confidence": "high",
+   "reason": "Online analyser: sensor, sample system, transmitter and calibration."
+  },
+  {
+   "classCode": "AC-INS-ANL-003",
+   "assetCode": "AEL-AST-0112",
+   "confidence": "high",
+   "reason": "Online analyser: sensor, sample system, transmitter and calibration."
+  },
+  {
+   "classCode": "AC-INS-ANL-004",
+   "assetCode": "AEL-AST-0112",
+   "confidence": "high",
+   "reason": "Online analyser: sensor, sample system, transmitter and calibration."
+  },
+  {
+   "classCode": "AC-INS-ANL-005",
+   "assetCode": "AEL-AST-0112",
+   "confidence": "high",
+   "reason": "Online analyser: sensor, sample system, transmitter and calibration."
+  },
+  {
+   "classCode": "AC-INS-ANL-006",
+   "assetCode": "AEL-AST-0112",
+   "confidence": "high",
+   "reason": "Online analyser: sensor, sample system, transmitter and calibration."
+  },
+  {
+   "classCode": "AC-INS-ANL-007",
+   "assetCode": "AEL-AST-0112",
+   "confidence": "high",
+   "reason": "Online analyser: sensor, sample system, transmitter and calibration."
+  },
+  {
+   "classCode": "AC-INS-FLW-001",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "high",
+   "reason": "Process instrument loop: transmitter, sensor, wiring, signal and calibration."
+  },
+  {
+   "classCode": "AC-INS-FLW-002",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "high",
+   "reason": "Process instrument loop: transmitter, sensor, wiring, signal and calibration."
+  },
+  {
+   "classCode": "AC-INS-FLW-003",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "high",
+   "reason": "Process instrument loop: transmitter, sensor, wiring, signal and calibration."
+  },
+  {
+   "classCode": "AC-INS-FLW-004",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "high",
+   "reason": "Process instrument loop: transmitter, sensor, wiring, signal and calibration."
+  },
+  {
+   "classCode": "AC-INS-FLW-005",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "high",
+   "reason": "Process instrument loop: transmitter, sensor, wiring, signal and calibration."
+  },
+  {
+   "classCode": "AC-INS-FLW-006",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "high",
+   "reason": "Process instrument loop: transmitter, sensor, wiring, signal and calibration."
+  },
+  {
+   "classCode": "AC-INS-LVL-001",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "high",
+   "reason": "Process instrument loop: transmitter, sensor, wiring, signal and calibration."
+  },
+  {
+   "classCode": "AC-INS-LVL-002",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "high",
+   "reason": "Process instrument loop: transmitter, sensor, wiring, signal and calibration."
+  },
+  {
+   "classCode": "AC-INS-LVL-003",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "high",
+   "reason": "Process instrument loop: transmitter, sensor, wiring, signal and calibration."
+  },
+  {
+   "classCode": "AC-INS-LVL-004",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "high",
+   "reason": "Process instrument loop: transmitter, sensor, wiring, signal and calibration."
+  },
+  {
+   "classCode": "AC-INS-LVL-005",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "medium",
+   "reason": "Field instrument: sensor, wiring and calibration apply; no transmitter loop in some cases."
+  },
+  {
+   "classCode": "AC-INS-LVL-006",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "medium",
+   "reason": "Field instrument: sensor, wiring and calibration apply; no transmitter loop in some cases."
+  },
+  {
+   "classCode": "AC-INS-PRS-001",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "high",
+   "reason": "Process instrument loop: transmitter, sensor, wiring, signal and calibration."
+  },
+  {
+   "classCode": "AC-INS-PRS-002",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "high",
+   "reason": "Process instrument loop: transmitter, sensor, wiring, signal and calibration."
+  },
+  {
+   "classCode": "AC-INS-PRS-003",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "medium",
+   "reason": "Field instrument: sensor, wiring and calibration apply; no transmitter loop in some cases."
+  },
+  {
+   "classCode": "AC-INS-PRS-004",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "medium",
+   "reason": "Field instrument: sensor, wiring and calibration apply; no transmitter loop in some cases."
+  },
+  {
+   "classCode": "AC-INS-TMP-001",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "high",
+   "reason": "Process instrument loop: transmitter, sensor, wiring, signal and calibration."
+  },
+  {
+   "classCode": "AC-INS-TMP-002",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "high",
+   "reason": "Process instrument loop: transmitter, sensor, wiring, signal and calibration."
+  },
+  {
+   "classCode": "AC-INS-TMP-003",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "medium",
+   "reason": "Field instrument: sensor, wiring and calibration apply; no transmitter loop in some cases."
+  },
+  {
+   "classCode": "AC-INS-TMP-004",
+   "assetCode": "AEL-AST-0111",
+   "confidence": "medium",
+   "reason": "Field instrument: sensor, wiring and calibration apply; no transmitter loop in some cases."
+  },
+  {
+   "classCode": "AC-ROB-ROB-003",
+   "assetCode": "AEL-AST-0094",
+   "confidence": "high",
+   "reason": "Industrial robot cell: robot, controller, tooling and safety."
+  },
+  {
+   "classCode": "AC-ROB-ROB-005",
+   "assetCode": "AEL-AST-0094",
+   "confidence": "high",
+   "reason": "Industrial robot cell: robot, controller, tooling and safety."
+  },
+  {
+   "classCode": "AG-NRS-EXT-005",
+   "assetCode": "AEL-AST-0020",
+   "confidence": "medium",
+   "reason": "Ventilation fan system: fan assemblies apply; ducting and shaft items may differ."
+  },
+  {
+   "classCode": "AG-NRS-PRO-008",
+   "assetCode": "AEL-AST-0050",
+   "confidence": "medium",
+   "reason": "Mobile crushing and screening plant: crusher assemblies apply; screen and track items need adding locally."
+  },
+  {
+   "classCode": "CI-CNT-TNK-009",
+   "assetCode": "AEL-AST-0064",
+   "confidence": "medium",
+   "reason": "Pressurised storage vessel: shell, relief, instruments and inspection; cryogenic or gas items differ."
+  },
+  {
+   "classCode": "CI-NET-PWR-004",
+   "assetCode": "AEL-AST-0101",
+   "confidence": "medium",
+   "reason": "MV switching or substation equipment: substation assemblies largely apply."
+  },
+  {
+   "classCode": "CI-NET-STM-001",
+   "assetCode": "AEL-AST-0031",
+   "confidence": "high",
+   "reason": "Steam and condensate main: pipework, traps, insulation, valves and supports."
+  },
+  {
+   "classCode": "EH-AIR-DST-001",
+   "assetCode": "AEL-AST-0143",
+   "confidence": "high",
+   "reason": "Dust extraction: filter, fan, ducting, discharge and explosion protection."
+  },
+  {
+   "classCode": "EL-ESS-UPS-001",
+   "assetCode": "AEL-AST-0103",
+   "confidence": "high",
+   "reason": "Static UPS: rectifier, inverter, batteries and bypass."
+  },
+  {
+   "classCode": "EL-ESS-UPS-002",
+   "assetCode": "AEL-AST-0103",
+   "confidence": "medium",
+   "reason": "UPS system: battery and switching assemblies apply; conversion technology differs."
+  },
+  {
+   "classCode": "EL-ESS-UPS-004",
+   "assetCode": "AEL-AST-0103",
+   "confidence": "high",
+   "reason": "Static UPS: rectifier, inverter, batteries and bypass."
+  },
+  {
+   "classCode": "EL-ESS-UPS-005",
+   "assetCode": "AEL-AST-0103",
+   "confidence": "medium",
+   "reason": "UPS system: battery and switching assemblies apply; conversion technology differs."
+  },
+  {
+   "classCode": "EL-GEN-DSL-004",
+   "assetCode": "AEL-AST-0102",
+   "confidence": "high",
+   "reason": "Engine generator set: engine, alternator, controls and fuel."
+  },
+  {
+   "classCode": "EL-GEN-REN-002",
+   "assetCode": "AEL-AST-0105",
+   "confidence": "high",
+   "reason": "Solar PV plant: modules, mounting, inverters, cabling and protection."
+  },
+  {
+   "classCode": "EL-HVS-SUB-001",
+   "assetCode": "AEL-AST-0101",
+   "confidence": "high",
+   "reason": "Packaged substation: transformer, MV and LV switchgear and enclosure."
+  },
+  {
+   "classCode": "EL-HVS-SWG-001",
+   "assetCode": "AEL-AST-0101",
+   "confidence": "medium",
+   "reason": "MV switching or substation equipment: substation assemblies largely apply."
+  },
+  {
+   "classCode": "EL-LVD-BRD-003",
+   "assetCode": "AEL-AST-0100",
+   "confidence": "high",
+   "reason": "Motor control centre: LV switchboard and MCC assemblies."
+  },
+  {
+   "classCode": "EL-LVD-BRD-005",
+   "assetCode": "AEL-AST-0100",
+   "confidence": "medium",
+   "reason": "LV switching panel: switchboard assemblies apply."
+  },
+  {
+   "classCode": "EL-MOT-DRV-003",
+   "assetCode": "AEL-AST-0104",
+   "confidence": "medium",
+   "reason": "Drive panel: power section, cooling, controls and enclosure largely apply."
+  },
+  {
+   "classCode": "EL-MOT-DRV-004",
+   "assetCode": "AEL-AST-0104",
+   "confidence": "medium",
+   "reason": "Drive panel: power section, cooling, controls and enclosure largely apply."
+  },
+  {
+   "classCode": "EL-MOT-DRV-005",
+   "assetCode": "AEL-AST-0104",
+   "confidence": "medium",
+   "reason": "Drive panel: power section, cooling, controls and enclosure largely apply."
+  },
+  {
+   "classCode": "EL-MOT-DRV-007",
+   "assetCode": "AEL-AST-0104",
+   "confidence": "medium",
+   "reason": "Drive panel: power section, cooling, controls and enclosure largely apply."
+  },
+  {
+   "classCode": "EL-MOT-DRV-008",
+   "assetCode": "AEL-AST-0104",
+   "confidence": "medium",
+   "reason": "Drive panel: power section, cooling, controls and enclosure largely apply."
+  },
+  {
+   "classCode": "LP-BLD-AGB-001",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-COM-001",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-COM-004",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-COM-006",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "medium",
+   "reason": "Building held as investment or temporary structure: structure and access assemblies apply."
+  },
+  {
+   "classCode": "LP-BLD-IND-001",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-IND-002",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-IND-003",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-IND-006",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-IND-007",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-IND-008",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-IND-009",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-INS-001",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-INS-002",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-INS-003",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-SVC-003",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-SVC-004",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-SVC-005",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-TMP-003",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "medium",
+   "reason": "Building held as investment or temporary structure: structure and access assemblies apply."
+  },
+  {
+   "classCode": "LP-BLD-WHS-001",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-WHS-002",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-WHS-004",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "LP-BLD-WHS-007",
+   "assetCode": "AEL-AST-0150",
+   "confidence": "high",
+   "reason": "Building: structure, roof, cladding, floors, access and drainage."
+  },
+  {
+   "classCode": "ME-CMP-AIR-003",
+   "assetCode": "AEL-AST-0011",
+   "confidence": "medium",
+   "reason": "High-pressure PET-blowing compressors are usually reciprocating boosters; confirm the design before approving."
+  },
+  {
+   "classCode": "ME-CMP-AIR-007",
+   "assetCode": "AEL-AST-0010",
+   "confidence": "medium",
+   "reason": "Portable compressors are usually rotary screw airends with a diesel engine; engine items need adding locally."
+  },
+  {
+   "classCode": "ME-CMP-AIR-008",
+   "assetCode": "AEL-AST-0011",
+   "confidence": "high",
+   "reason": "Two-stage reciprocating compressor: same piston, valve, cooling and drive assemblies."
+  },
+  {
+   "classCode": "ME-CMP-BLW-003",
+   "assetCode": "AEL-AST-0013",
+   "confidence": "high",
+   "reason": "Side channel blower: blower, motor, inlet filter, silencer and relief assemblies match the aeration blower."
+  },
+  {
+   "classCode": "ME-CMP-FAN-001",
+   "assetCode": "AEL-AST-0020",
+   "confidence": "high",
+   "reason": "Industrial fan: impeller, housing, bearings, drive and damper assemblies match the process exhaust fan."
+  },
+  {
+   "classCode": "ME-CMP-FAN-002",
+   "assetCode": "AEL-AST-0020",
+   "confidence": "high",
+   "reason": "Industrial fan: impeller, housing, bearings, drive and damper assemblies match the process exhaust fan."
+  },
+  {
+   "classCode": "ME-CMP-FAN-004",
+   "assetCode": "AEL-AST-0020",
+   "confidence": "high",
+   "reason": "Industrial fan: impeller, housing, bearings, drive and damper assemblies match the process exhaust fan."
+  },
+  {
+   "classCode": "ME-CMP-GAS-001",
+   "assetCode": "AEL-AST-0011",
+   "confidence": "medium",
+   "reason": "Process gas compressor, usually reciprocating; confirm the design before approving."
+  },
+  {
+   "classCode": "ME-CMP-GAS-004",
+   "assetCode": "AEL-AST-0011",
+   "confidence": "medium",
+   "reason": "Process gas compressor, usually reciprocating; confirm the design before approving."
+  },
+  {
+   "classCode": "ME-HEX-AIR-003",
+   "assetCode": "AEL-AST-0023",
+   "confidence": "medium",
+   "reason": "Evaporative condenser: fan, wet deck, basin, spray and water treatment assemblies match the cooling tower cell."
+  },
+  {
+   "classCode": "ME-PMP-CEN-008",
+   "assetCode": "AEL-AST-0001",
+   "confidence": "high",
+   "reason": "End-suction centrifugal process pump: same casing, impeller, seal, bearing and drive assemblies."
+  },
+  {
+   "classCode": "ME-PMP-CEN-012",
+   "assetCode": "AEL-AST-0001",
+   "confidence": "medium",
+   "reason": "Regenerative turbine pump: rotodynamic pump with similar seal, bearing and drive assemblies; impeller checks differ."
+  },
+  {
+   "classCode": "ME-PMP-PDP-003",
+   "assetCode": "AEL-AST-0002",
+   "confidence": "medium",
+   "reason": "Rotary positive-displacement pump: rotor, shaft seal, bearing, relief and drive assemblies largely match the lobe pump set."
+  },
+  {
+   "classCode": "ME-PMP-PDP-004",
+   "assetCode": "AEL-AST-0003",
+   "confidence": "medium",
+   "reason": "Screw pump: rotating-screw positive-displacement pump; confirm progressive-cavity (rotor/stator) design before approving."
+  },
+  {
+   "classCode": "ME-PMP-PDP-009",
+   "assetCode": "AEL-AST-0002",
+   "confidence": "medium",
+   "reason": "Rotary positive-displacement pump: rotor, shaft seal, bearing, relief and drive assemblies largely match the lobe pump set."
+  },
+  {
+   "classCode": "ME-PMP-PDP-010",
+   "assetCode": "AEL-AST-0002",
+   "confidence": "medium",
+   "reason": "Rotary positive-displacement pump: rotor, shaft seal, bearing, relief and drive assemblies largely match the lobe pump set."
+  },
+  {
+   "classCode": "ME-PMP-PDP-011",
+   "assetCode": "AEL-AST-0002",
+   "confidence": "medium",
+   "reason": "Rotary positive-displacement pump: rotor, shaft seal, bearing, relief and drive assemblies largely match the lobe pump set."
+  },
+  {
+   "classCode": "ME-PMP-PDP-012",
+   "assetCode": "AEL-AST-0002",
+   "confidence": "medium",
+   "reason": "Rotary positive-displacement pump: rotor, shaft seal, bearing, relief and drive assemblies largely match the lobe pump set."
+  },
+  {
+   "classCode": "ME-PMP-PKG-003",
+   "assetCode": "AEL-AST-0001",
+   "confidence": "high",
+   "reason": "Packaged centrifugal CIP supply/return pumps: centrifugal pump set assemblies apply."
+  },
+  {
+   "classCode": "ME-PMP-SUB-001",
+   "assetCode": "AEL-AST-0005",
+   "confidence": "medium",
+   "reason": "Submersible pump: motor, cable, seal and lifting assemblies apply; station and wet-well items may not."
+  },
+  {
+   "classCode": "ME-PRV-MIX-001",
+   "assetCode": "AEL-AST-0060",
+   "confidence": "high",
+   "reason": "Agitated mixing vessel: vessel, agitator, seal, gearbox and controls."
+  },
+  {
+   "classCode": "ME-PRV-MIX-002",
+   "assetCode": "AEL-AST-0060",
+   "confidence": "medium",
+   "reason": "Agitated process vessel: confirm an agitator is fitted before approving."
+  },
+  {
+   "classCode": "ME-PRV-PTK-003",
+   "assetCode": "AEL-AST-0063",
+   "confidence": "medium",
+   "reason": "Atmospheric tank with process duty; confirm it is not pressurised."
+  },
+  {
+   "classCode": "ME-PRV-PTK-005",
+   "assetCode": "AEL-AST-0060",
+   "confidence": "medium",
+   "reason": "Agitated process vessel: confirm an agitator is fitted before approving."
+  },
+  {
+   "classCode": "ME-SEP-CTF-001",
+   "assetCode": "AEL-AST-0061",
+   "confidence": "medium",
+   "reason": "Industrial centrifuge: bowl, drive, bearings, vibration and lubrication assemblies apply; bowl type differs."
+  },
+  {
+   "classCode": "ME-SEP-CTF-003",
+   "assetCode": "AEL-AST-0061",
+   "confidence": "medium",
+   "reason": "Industrial centrifuge: bowl, drive, bearings, vibration and lubrication assemblies apply; bowl type differs."
+  },
+  {
+   "classCode": "ME-SEP-SCR-002",
+   "assetCode": "AEL-AST-0053",
+   "confidence": "medium",
+   "reason": "Screening machine: deck, drive and isolation assemblies largely match the vibrating screen."
+  },
+  {
+   "classCode": "ME-SEP-SCR-004",
+   "assetCode": "AEL-AST-0143",
+   "confidence": "medium",
+   "reason": "Dust separator: part of a dust extraction system."
+  },
+  {
+   "classCode": "ME-VLV-CTL-005",
+   "assetCode": "AEL-AST-0065",
+   "confidence": "medium",
+   "reason": "Hygienic process valve with actuator and position feedback; control valve station assemblies largely apply."
+  },
+  {
+   "classCode": "ME-VLV-CTL-006",
+   "assetCode": "AEL-AST-0065",
+   "confidence": "medium",
+   "reason": "Hygienic process valve with actuator and position feedback; control valve station assemblies largely apply."
+  },
+  {
+   "classCode": "MH-CNV-UNT-003",
+   "assetCode": "AEL-AST-0043",
+   "confidence": "high",
+   "reason": "Container conveyor: chain or air conveying, guides, drives and accumulation for bottles and cans."
+  },
+  {
+   "classCode": "MH-CNV-UNT-011",
+   "assetCode": "AEL-AST-0043",
+   "confidence": "medium",
+   "reason": "Can conveyor with magnetic elevation; conveyor drive and guide assemblies apply."
+  },
+  {
+   "classCode": "MH-CNV-UNT-013",
+   "assetCode": "AEL-AST-0043",
+   "confidence": "high",
+   "reason": "Container conveyor: chain or air conveying, guides, drives and accumulation for bottles and cans."
+  },
+  {
+   "classCode": "MH-CNV-UNT-014",
+   "assetCode": "AEL-AST-0044",
+   "confidence": "medium",
+   "reason": "Zero-pressure accumulation roller conveyor: roller, drive and zone control assemblies apply."
+  },
+  {
+   "classCode": "MH-DOK-DOK-001",
+   "assetCode": "AEL-AST-0134",
+   "confidence": "high",
+   "reason": "Loading bay equipment: dock leveller, shelter and door assemblies."
+  },
+  {
+   "classCode": "MH-DOK-DOK-002",
+   "assetCode": "AEL-AST-0134",
+   "confidence": "high",
+   "reason": "Loading bay equipment: dock leveller, shelter and door assemblies."
+  },
+  {
+   "classCode": "MH-IND-AUT-003",
+   "assetCode": "AEL-AST-0132",
+   "confidence": "high",
+   "reason": "Lift truck: mast, hydraulics, drive, brakes, power source and safety."
+  },
+  {
+   "classCode": "MH-IND-FLT-001",
+   "assetCode": "AEL-AST-0132",
+   "confidence": "high",
+   "reason": "Lift truck: mast, hydraulics, drive, brakes, power source and safety."
+  },
+  {
+   "classCode": "MH-IND-FLT-002",
+   "assetCode": "AEL-AST-0132",
+   "confidence": "high",
+   "reason": "Lift truck: mast, hydraulics, drive, brakes, power source and safety."
+  },
+  {
+   "classCode": "MH-IND-FLT-003",
+   "assetCode": "AEL-AST-0132",
+   "confidence": "high",
+   "reason": "Lift truck: mast, hydraulics, drive, brakes, power source and safety."
+  },
+  {
+   "classCode": "MH-IND-FLT-004",
+   "assetCode": "AEL-AST-0132",
+   "confidence": "medium",
+   "reason": "Industrial truck: drive, brakes, hydraulics and safety largely apply."
+  },
+  {
+   "classCode": "MH-IND-WHT-002",
+   "assetCode": "AEL-AST-0132",
+   "confidence": "high",
+   "reason": "Lift truck: mast, hydraulics, drive, brakes, power source and safety."
+  },
+  {
+   "classCode": "MH-IND-WHT-003",
+   "assetCode": "AEL-AST-0132",
+   "confidence": "medium",
+   "reason": "Industrial truck: drive, brakes, hydraulics and safety largely apply."
+  },
+  {
+   "classCode": "MH-IND-WHT-008",
+   "assetCode": "AEL-AST-0132",
+   "confidence": "medium",
+   "reason": "Industrial truck: drive, brakes, hydraulics and safety largely apply."
+  },
+  {
+   "classCode": "MH-LFT-CRN-002",
+   "assetCode": "AEL-AST-0130",
+   "confidence": "high",
+   "reason": "Overhead crane: girder, hoist, travel drives, controls and safety."
+  },
+  {
+   "classCode": "MH-LFT-CRN-003",
+   "assetCode": "AEL-AST-0130",
+   "confidence": "medium",
+   "reason": "Crane: hoist, slewing or travel and safety assemblies largely apply."
+  },
+  {
+   "classCode": "MH-LFT-HST-001",
+   "assetCode": "AEL-AST-0131",
+   "confidence": "high",
+   "reason": "Powered hoist: hoist unit, rope or chain, trolley, controls and limits."
+  },
+  {
+   "classCode": "PM-BEV-BLW-007",
+   "assetCode": "AEL-AST-0082",
+   "confidence": "medium",
+   "reason": "Blow moulder: mould, heating, blowing and handling assemblies largely apply; process differs."
+  },
+  {
+   "classCode": "PM-BEV-BRW-012",
+   "assetCode": "AEL-AST-0061",
+   "confidence": "medium",
+   "reason": "Industrial centrifuge: bowl, drive, bearings, vibration and lubrication assemblies apply; bowl type differs."
+  },
+  {
+   "classCode": "PM-BEV-FIL-003",
+   "assetCode": "AEL-AST-0070",
+   "confidence": "medium",
+   "reason": "Filling machine: filling valve, product supply and container handling apply; layout differs."
+  },
+  {
+   "classCode": "PM-BEV-FIL-004",
+   "assetCode": "AEL-AST-0070",
+   "confidence": "high",
+   "reason": "Rotary filler: carousel, filling valves, product bowl, star wheels and drives."
+  },
+  {
+   "classCode": "PM-BEV-FIL-006",
+   "assetCode": "AEL-AST-0070",
+   "confidence": "medium",
+   "reason": "Filling machine: filling valve, product supply and container handling apply; layout differs."
+  },
+  {
+   "classCode": "PM-BEV-FIL-016",
+   "assetCode": "AEL-AST-0070",
+   "confidence": "medium",
+   "reason": "Filling machine: filling valve, product supply and container handling apply; layout differs."
+  },
+  {
+   "classCode": "PM-BEV-FIL-017",
+   "assetCode": "AEL-AST-0070",
+   "confidence": "medium",
+   "reason": "Filling machine: filling valve, product supply and container handling apply; layout differs."
+  },
+  {
+   "classCode": "PM-BEV-FIL-021",
+   "assetCode": "AEL-AST-0071",
+   "confidence": "high",
+   "reason": "Capper: capping heads, chute, sorter and torque control."
+  },
+  {
+   "classCode": "PM-BEV-HTT-001",
+   "assetCode": "AEL-AST-0076",
+   "confidence": "high",
+   "reason": "HTST pasteuriser: plate sections, holding tube, flow diversion and controls."
+  },
+  {
+   "classCode": "PM-BEV-HTT-004",
+   "assetCode": "AEL-AST-0076",
+   "confidence": "medium",
+   "reason": "Continuous heat treatment unit: heat exchange, holding, diversion and controls apply; temperatures differ."
+  },
+  {
+   "classCode": "PM-BEV-MIX-005",
+   "assetCode": "AEL-AST-0077",
+   "confidence": "high",
+   "reason": "High-pressure homogeniser: pump block, valves, drive and lubrication."
+  },
+  {
+   "classCode": "PM-BEV-SYR-002",
+   "assetCode": "AEL-AST-0060",
+   "confidence": "medium",
+   "reason": "Agitated process vessel: confirm an agitator is fitted before approving."
+  },
+  {
+   "classCode": "PM-BEV-SYR-003",
+   "assetCode": "AEL-AST-0060",
+   "confidence": "medium",
+   "reason": "Agitated process vessel: confirm an agitator is fitted before approving."
+  },
+  {
+   "classCode": "PM-BEV-SYR-004",
+   "assetCode": "AEL-AST-0076",
+   "confidence": "medium",
+   "reason": "Continuous heat treatment unit: heat exchange, holding, diversion and controls apply; temperatures differ."
+  },
+  {
+   "classCode": "PM-BMM-CER-003",
+   "assetCode": "AEL-AST-0093",
+   "confidence": "medium",
+   "reason": "Press: frame, ram, drive or hydraulics, tooling and guarding largely apply."
+  },
+  {
+   "classCode": "PM-CHM-COS-001",
+   "assetCode": "AEL-AST-0060",
+   "confidence": "medium",
+   "reason": "Agitated process vessel: confirm an agitator is fitted before approving."
+  },
+  {
+   "classCode": "PM-CHM-COS-002",
+   "assetCode": "AEL-AST-0060",
+   "confidence": "high",
+   "reason": "Agitated mixing vessel: vessel, agitator, seal, gearbox and controls."
+  },
+  {
+   "classCode": "PM-CHM-PNT-003",
+   "assetCode": "AEL-AST-0060",
+   "confidence": "high",
+   "reason": "Agitated mixing vessel: vessel, agitator, seal, gearbox and controls."
+  },
+  {
+   "classCode": "PM-CHM-SEP-006",
+   "assetCode": "AEL-AST-0052",
+   "confidence": "medium",
+   "reason": "Rotary drum: shell, tyres, trunnions, girth gear, seals and burner match the rotary kiln."
+  },
+  {
+   "classCode": "PM-CHM-SOP-005",
+   "assetCode": "AEL-AST-0060",
+   "confidence": "medium",
+   "reason": "Agitated process vessel: confirm an agitator is fitted before approving."
+  },
+  {
+   "classCode": "PM-DRY-FPR-001",
+   "assetCode": "AEL-AST-0060",
+   "confidence": "medium",
+   "reason": "Agitated process vessel: confirm an agitator is fitted before approving."
+  },
+  {
+   "classCode": "PM-DRY-HTT-001",
+   "assetCode": "AEL-AST-0076",
+   "confidence": "high",
+   "reason": "HTST pasteuriser: plate sections, holding tube, flow diversion and controls."
+  },
+  {
+   "classCode": "PM-DRY-HTT-003",
+   "assetCode": "AEL-AST-0076",
+   "confidence": "medium",
+   "reason": "Continuous heat treatment unit: heat exchange, holding, diversion and controls apply; temperatures differ."
+  },
+  {
+   "classCode": "PM-DRY-HTT-004",
+   "assetCode": "AEL-AST-0077",
+   "confidence": "high",
+   "reason": "High-pressure homogeniser: pump block, valves, drive and lubrication."
+  },
+  {
+   "classCode": "PM-FOD-CKG-003",
+   "assetCode": "AEL-AST-0078",
+   "confidence": "medium",
+   "reason": "Industrial oven: heating, controls, chamber and conveying items largely apply."
+  },
+  {
+   "classCode": "PM-FOD-CKG-006",
+   "assetCode": "AEL-AST-0080",
+   "confidence": "high",
+   "reason": "Retort: pressure vessel, steam and water circuits, controls and door safety."
+  },
+  {
+   "classCode": "PM-FOD-PRS-002",
+   "assetCode": "AEL-AST-0079",
+   "confidence": "medium",
+   "reason": "Food freezer: refrigeration, conveyor, airflow and defrost assemblies largely apply."
+  },
+  {
+   "classCode": "PM-FOD-PRS-003",
+   "assetCode": "AEL-AST-0079",
+   "confidence": "medium",
+   "reason": "Food freezer: refrigeration, conveyor, airflow and defrost assemblies largely apply."
+  },
+  {
+   "classCode": "PM-FOD-SUG-008",
+   "assetCode": "AEL-AST-0061",
+   "confidence": "medium",
+   "reason": "Industrial centrifuge: bowl, drive, bearings, vibration and lubrication assemblies apply; bowl type differs."
+  },
+  {
+   "classCode": "PM-GRN-MIL-002",
+   "assetCode": "AEL-AST-0053",
+   "confidence": "medium",
+   "reason": "Screening machine: deck, drive and isolation assemblies largely match the vibrating screen."
+  },
+  {
+   "classCode": "PM-MTL-FRM-002",
+   "assetCode": "AEL-AST-0093",
+   "confidence": "medium",
+   "reason": "Press: frame, ram, drive or hydraulics, tooling and guarding largely apply."
+  },
+  {
+   "classCode": "PM-MTL-FRM-009",
+   "assetCode": "AEL-AST-0093",
+   "confidence": "medium",
+   "reason": "Press: frame, ram, drive or hydraulics, tooling and guarding largely apply."
+  },
+  {
+   "classCode": "PM-MTL-SUR-004",
+   "assetCode": "AEL-AST-0078",
+   "confidence": "medium",
+   "reason": "Industrial oven: heating, controls, chamber and conveying items largely apply."
+  },
+  {
+   "classCode": "PM-PKG-LBC-007",
+   "assetCode": "AEL-AST-0072",
+   "confidence": "medium",
+   "reason": "Print and apply labeller: label application assemblies apply; printer items differ."
+  },
+  {
+   "classCode": "PM-PKG-LBC-008",
+   "assetCode": "AEL-AST-0072",
+   "confidence": "high",
+   "reason": "Rotary labeller: label stations, vacuum or glue system, turret and drives."
+  },
+  {
+   "classCode": "PM-PKG-LBC-009",
+   "assetCode": "AEL-AST-0072",
+   "confidence": "high",
+   "reason": "Rotary labeller: label stations, vacuum or glue system, turret and drives."
+  },
+  {
+   "classCode": "PM-PKG-LBC-010",
+   "assetCode": "AEL-AST-0072",
+   "confidence": "high",
+   "reason": "Rotary labeller: label stations, vacuum or glue system, turret and drives."
+  },
+  {
+   "classCode": "PM-PKG-LBC-011",
+   "assetCode": "AEL-AST-0072",
+   "confidence": "high",
+   "reason": "Rotary labeller: label stations, vacuum or glue system, turret and drives."
+  },
+  {
+   "classCode": "PM-PKG-LIN-006",
+   "assetCode": "AEL-AST-0043",
+   "confidence": "high",
+   "reason": "Container conveyor: chain or air conveying, guides, drives and accumulation for bottles and cans."
+  },
+  {
+   "classCode": "PM-PKG-LIN-007",
+   "assetCode": "AEL-AST-0043",
+   "confidence": "high",
+   "reason": "Container conveyor: chain or air conveying, guides, drives and accumulation for bottles and cans."
+  },
+  {
+   "classCode": "PM-PKG-LIN-008",
+   "assetCode": "AEL-AST-0043",
+   "confidence": "high",
+   "reason": "Container conveyor: chain or air conveying, guides, drives and accumulation for bottles and cans."
+  },
+  {
+   "classCode": "PM-PKG-SEC-011",
+   "assetCode": "AEL-AST-0073",
+   "confidence": "high",
+   "reason": "Shrink packer: film wrapping, sealing and shrink tunnel assemblies."
+  },
+  {
+   "classCode": "PM-PKG-SEC-012",
+   "assetCode": "AEL-AST-0073",
+   "confidence": "high",
+   "reason": "Shrink packer: film wrapping, sealing and shrink tunnel assemblies."
+  },
+  {
+   "classCode": "PM-PKG-SEC-013",
+   "assetCode": "AEL-AST-0073",
+   "confidence": "high",
+   "reason": "Shrink packer: film wrapping, sealing and shrink tunnel assemblies."
+  },
+  {
+   "classCode": "PM-PKG-TER-009",
+   "assetCode": "AEL-AST-0074",
+   "confidence": "high",
+   "reason": "Layer palletiser: layer forming, hoist, pallet handling and safety assemblies."
+  },
+  {
+   "classCode": "PM-PKG-TER-010",
+   "assetCode": "AEL-AST-0074",
+   "confidence": "high",
+   "reason": "Layer palletiser: layer forming, hoist, pallet handling and safety assemblies."
+  },
+  {
+   "classCode": "PM-PLR-BLM-001",
+   "assetCode": "AEL-AST-0082",
+   "confidence": "medium",
+   "reason": "Blow moulder: mould, heating, blowing and handling assemblies largely apply; process differs."
+  },
+  {
+   "classCode": "PM-PLR-BLM-002",
+   "assetCode": "AEL-AST-0082",
+   "confidence": "medium",
+   "reason": "Blow moulder: mould, heating, blowing and handling assemblies largely apply; process differs."
+  },
+  {
+   "classCode": "PM-PLR-EXT-006",
+   "assetCode": "AEL-AST-0091",
+   "confidence": "high",
+   "reason": "Extrusion line: extruder, die, cooling, haul-off and winding."
+  },
+  {
+   "classCode": "PM-PLR-INJ-004",
+   "assetCode": "AEL-AST-0090",
+   "confidence": "medium",
+   "reason": "Moulding machine: clamp, hydraulics, heating and controls largely apply."
+  },
+  {
+   "classCode": "PM-PLR-RBR-003",
+   "assetCode": "AEL-AST-0093",
+   "confidence": "medium",
+   "reason": "Press: frame, ram, drive or hydraulics, tooling and guarding largely apply."
+  },
+  {
+   "classCode": "PM-WOD-WWK-002",
+   "assetCode": "AEL-AST-0092",
+   "confidence": "medium",
+   "reason": "CNC machine: spindle, axes, controls, lubrication and guarding apply."
+  },
+  {
+   "classCode": "TR-CMV-PRM-001",
+   "assetCode": "AEL-AST-0160",
+   "confidence": "medium",
+   "reason": "Prime mover: truck assemblies apply; the coupling replaces the body."
+  },
+  {
+   "classCode": "TR-CMV-TRK-003",
+   "assetCode": "AEL-AST-0160",
+   "confidence": "high",
+   "reason": "Rigid truck: engine, transmission, brakes, chassis, body and electrics."
+  },
+  {
+   "classCode": "TR-CMV-TRK-004",
+   "assetCode": "AEL-AST-0160",
+   "confidence": "high",
+   "reason": "Rigid truck: engine, transmission, brakes, chassis, body and electrics."
+  },
+  {
+   "classCode": "TR-CMV-TRK-007",
+   "assetCode": "AEL-AST-0160",
+   "confidence": "high",
+   "reason": "Rigid truck: engine, transmission, brakes, chassis, body and electrics."
+  },
+  {
+   "classCode": "TR-CNP-CON-004",
+   "assetCode": "AEL-AST-0132",
+   "confidence": "medium",
+   "reason": "Industrial truck: drive, brakes, hydraulics and safety largely apply."
+  },
+  {
+   "classCode": "TR-CNP-CON-005",
+   "assetCode": "AEL-AST-0161",
+   "confidence": "medium",
+   "reason": "Compact excavator or loader: hydraulic and undercarriage assemblies largely apply."
+  },
+  {
+   "classCode": "UT-BSV-DOR-001",
+   "assetCode": "AEL-AST-0134",
+   "confidence": "medium",
+   "reason": "Industrial door: door and drive assemblies apply."
+  },
+  {
+   "classCode": "UT-BSV-DOR-002",
+   "assetCode": "AEL-AST-0134",
+   "confidence": "high",
+   "reason": "Loading bay equipment: dock leveller, shelter and door assemblies."
+  },
+  {
+   "classCode": "UT-BSV-LFT-002",
+   "assetCode": "AEL-AST-0133",
+   "confidence": "high",
+   "reason": "Lift: car, machine, doors, controller and safety gear."
+  },
+  {
+   "classCode": "UT-CAG-GEN-005",
+   "assetCode": "AEL-AST-0064",
+   "confidence": "medium",
+   "reason": "Pressurised storage vessel: shell, relief, instruments and inspection; cryogenic or gas items differ."
+  },
+  {
+   "classCode": "UT-HVC-AHU-003",
+   "assetCode": "AEL-AST-0021",
+   "confidence": "medium",
+   "reason": "Fan coil units: fan, coil, filter and condensate assemblies of the air handling unit apply at smaller scale."
+  },
+  {
+   "classCode": "UT-HVC-VNT-001",
+   "assetCode": "AEL-AST-0020",
+   "confidence": "medium",
+   "reason": "Ventilation fan system: fan assemblies apply; ducting and shaft items may differ."
+  },
+  {
+   "classCode": "UT-REF-CLD-005",
+   "assetCode": "AEL-AST-0182",
+   "confidence": "medium",
+   "reason": "Cold room evaporator unit: part of the cold room refrigeration plant."
+  },
+  {
+   "classCode": "UT-REF-PLT-003",
+   "assetCode": "AEL-AST-0024",
+   "confidence": "medium",
+   "reason": "Industrial refrigeration plant: compressor, condenser, receiver, safety and controls apply; refrigerant differs."
+  },
+  {
+   "classCode": "UT-REF-PLT-006",
+   "assetCode": "AEL-AST-0022",
+   "confidence": "medium",
+   "reason": "Absorption chiller: evaporator, condenser, pumps and controls apply; the absorption cycle replaces the compressor."
+  },
+  {
+   "classCode": "UT-REF-PLT-009",
+   "assetCode": "AEL-AST-0024",
+   "confidence": "medium",
+   "reason": "Industrial refrigeration plant: compressor, condenser, receiver, safety and controls apply; refrigerant differs."
+  },
+  {
+   "classCode": "UT-STM-AUX-001",
+   "assetCode": "AEL-AST-0063",
+   "confidence": "high",
+   "reason": "Atmospheric storage tank: shell, roof, vents, level, nozzles and bund."
+  },
+  {
+   "classCode": "UT-STM-AUX-003",
+   "assetCode": "AEL-AST-0031",
+   "confidence": "medium",
+   "reason": "Part of the steam and condensate system (traps and condensate return)."
+  },
+  {
+   "classCode": "UT-STM-AUX-004",
+   "assetCode": "AEL-AST-0063",
+   "confidence": "medium",
+   "reason": "Atmospheric tank with process duty; confirm it is not pressurised."
+  },
+  {
+   "classCode": "UT-STM-AUX-008",
+   "assetCode": "AEL-AST-0031",
+   "confidence": "medium",
+   "reason": "Part of the steam and condensate system (traps and condensate return)."
+  },
+  {
+   "classCode": "UT-STM-BLR-002",
+   "assetCode": "AEL-AST-0030",
+   "confidence": "medium",
+   "reason": "Steam or hot-water boiler: burner, feedwater, controls, safety valves and blowdown apply; pressure parts differ."
+  },
+  {
+   "classCode": "UT-STM-BLR-003",
+   "assetCode": "AEL-AST-0030",
+   "confidence": "medium",
+   "reason": "Steam or hot-water boiler: burner, feedwater, controls, safety valves and blowdown apply; pressure parts differ."
+  },
+  {
+   "classCode": "UT-STM-BLR-005",
+   "assetCode": "AEL-AST-0030",
+   "confidence": "medium",
+   "reason": "Steam or hot-water boiler: burner, feedwater, controls, safety valves and blowdown apply; pressure parts differ."
+  },
+  {
+   "classCode": "UT-STM-BLR-006",
+   "assetCode": "AEL-AST-0030",
+   "confidence": "medium",
+   "reason": "Steam or hot-water boiler: burner, feedwater, controls, safety valves and blowdown apply; pressure parts differ."
+  }
+ ]
+}

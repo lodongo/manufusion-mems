@@ -123,3 +123,22 @@ Every asset class is now accounted for in one of three ways:
 - **Equipment with a whole-asset class and no asset type:** shows the load action and loads its whole-asset assembly automatically.
 - **Equipment with a specialist-review class:** is marked as loaded with nothing to load, so it is not shown as pending.
 - Admin, PRC · Asset catalog: the Asset classes tab shows coverage counts and a "Maintained by" column.
+
+## Class links to asset types, and switching equipment (2026-12-18)
+
+Links a class to an engineering asset type so its equipment gets the full, authored assemblies instead of the generic candidate assemblies.
+
+- **Proposals:** `class-link-proposals.json` lists 201 curated proposals (99 high, 102 medium), each with a reason. It is published as the release part `CLASS-LINK-PROPOSALS`. The build rejects a proposal if:
+  - the class is unknown or already linked;
+  - the asset type is unknown;
+  - the class appears twice;
+  - the confidence is missing or not valid;
+  - the reason is shorter than 20 characters.
+- **Review:** MEMS Admin, PRC · Asset catalog · **Class links**.
+  - A MEMS administrator submits links with a reason; a link can also be changed or removed.
+  - A super administrator approves or returns the submitted links, with a reason. The person who submitted a change cannot approve it (segregation of duties).
+  - Proposals that don't apply are dismissed. Pending changes can be withdrawn.
+  - Every step is audited and kept in the link history.
+- **Effect:** approved links are stored in `module_workspaces/AST/class_asset_links` and overlay the release value through `libraryDictionary`. They persist across library releases. Proposals and pending changes have no effect until approved.
+- **New equipment:** equipment whose class is linked gets the asset type automatically and loads its authored assemblies. This happens only if it has no assemblies yet. History event: `from_class`.
+- **Existing equipment:** Organization design shows the linked asset type and a preview of the switch. Matching assemblies (name score of 50 or more) are relinked, missing ones are added, and the rest keep their current link. A reason is required whenever existing assemblies are relinked. Earlier site activity setups are kept as superseded history.

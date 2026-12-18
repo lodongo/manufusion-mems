@@ -4,6 +4,7 @@
 import {isObj,str,type Obj} from './core';
 import {activeEngineeringRelease,readReleaseHeader,readReleasePart} from './assetEngineeringLibrary';
 import {PART} from './assetEngineeringExtension';
+import {approvedClassLinks,withApprovedLink} from './classAssetLinkStore';
 
 export interface LibraryDictionary {
     vid: string;
@@ -49,8 +50,7 @@ async function load(releaseId: string): Promise<LibraryDictionary> {
     };
 }
 
-export async function libraryDictionary(): Promise<LibraryDictionary> {
-    const releaseId = await activeEngineeringRelease();
+async function release(releaseId: string): Promise<LibraryDictionary> {
     let hit = cache.get(releaseId);
     if (!hit) {
         if (cache.size > 2) cache.clear();
@@ -61,6 +61,32 @@ export async function libraryDictionary(): Promise<LibraryDictionary> {
         cache.set(releaseId, hit);
     }
     return hit;
+}
+
+const overlaid = new Map<string, LibraryDictionary>();
+
+/** The active release dictionary with the class links approved in MEMS Admin applied. */
+export async function libraryDictionary(): Promise<LibraryDictionary> {
+    const releaseId = await activeEngineeringRelease();
+    const [base, approved] = await Promise.all([release(releaseId), approvedClassLinks()]);
+    if (!approved.links.size) return base;
+    const key = releaseId + '|' + approved.version;
+    const hit = overlaid.get(key);
+    if (hit) return hit;
+    const classes = new Map(base.classes);
+    for (const code of approved.links.keys()) {
+        const c = classes.get(code);
+        if (c) classes.set(code, withApprovedLink(c, approved.links));
+    }
+    const d = { ...base, classes };
+    if (overlaid.size > 4) overlaid.clear();
+    overlaid.set(key, d);
+    return d;
+}
+
+/** The release dictionary without approved overlays (the GitHub values), for review screens. */
+export async function releaseDictionary(): Promise<LibraryDictionary> {
+    return release(await activeEngineeringRelease());
 }
 
 /** Class-level maintenance defaults marker stored on assets: library-linked, review required, never executable. */

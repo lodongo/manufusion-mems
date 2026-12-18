@@ -313,7 +313,7 @@ async function releaseExtension(releaseId:string):Promise<Ext|null>{
   if(!x||sha(unpack(String(x.data.gz)))!==x.data.sha256)throw new HttpError(503,'Engineering library part integrity error: '+code);
   return {code,json:'',gz:String(x.data.gz),sha256:String(x.data.sha256),summary:{}};
  })));
- const statistics=Object.fromEntries(Object.entries(rel.data.statistics||{}).filter(([k])=>['groups','categories','subcategories','attributeDomains','attributes','profiles','classes','classAssemblyMappings','classesLinkedToEngineeringAssets','classesWithAssemblies','wholeAssetClasses','specialistClasses','candidates','candidateActivities','candidateTasks','candidateNotApplicable','riskProfiles','hazardProfiles','technicalFamilies','previewActivities'].includes(k)));
+ const statistics=Object.fromEntries(Object.entries(rel.data.statistics||{}).filter(([k])=>['groups','categories','subcategories','attributeDomains','attributes','profiles','classes','classAssemblyMappings','classesLinkedToEngineeringAssets','classesWithAssemblies','wholeAssetClasses','specialistClasses','candidates','candidateActivities','candidateTasks','candidateNotApplicable','riskProfiles','hazardProfiles','technicalFamilies','previewActivities','classLinkProposals'].includes(k)));
  return {parts,candidates:cands,classCategories:cats,statistics};
 }
 
