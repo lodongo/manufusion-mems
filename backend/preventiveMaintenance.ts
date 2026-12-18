@@ -499,7 +499,8 @@ export const preventiveMaintenanceRoutes={
  const snapshotPath=(id:string)=>root(ctx)+'/maintenance_pm_local_catalogues/'+createHash('sha256').update(id).digest('hex');
  // Library-linked snapshots follow the active engineering library release, so an approved library change refreshes them.
  const libraryRelease=refs.some(r=>r.reference.source==='ael')?await activeEngineeringRelease():'';
- const refKey=(r:Obj)=>r.source==='ael'?['ael',str(r.assemblyCode),libraryRelease].join('|'):[str(r.version),str(r.manifestSha256),str(r.classCode),str(r.mappingCode),str(r.assemblyTypeCode)].join('|');
+ // Library-linked snapshots refresh when the library release changes; anything else is not catalogue-backed.
+ const refKey=(r:Obj)=>r.source==='ael'?['ael',str(r.assemblyCode),libraryRelease].join('|'):'unlinked';
  const snapshotDocs=saving||importSet.size||bootstrap?await Promise.all(refs.map(r=>getDoc(snapshotPath(r.assemblyId)))):await listDocs(root(ctx)+'/maintenance_pm_local_catalogues');
  const snapshots=new Map(snapshotDocs.filter(d=>!!d).map(d=>[str(d!.data.assemblyId),d!]));
  const refresh=b.refreshCatalogue===true&&!saving;

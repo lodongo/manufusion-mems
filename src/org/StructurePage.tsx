@@ -484,7 +484,7 @@ function NodeView({ id, canEdit, start }: { id: string; canEdit: boolean; start?
                                         <p className='truncate text-sm font-medium text-ink'>{c.name}</p>
                                         <p className='truncate text-xs text-muted'>
                                             <span className='font-mono'>{c.code}</span> · {labelOf(c, names)}
-                                            {c.status === 'inactive' ? ' · inactive' : ''}{c.catalogueAssembly?.reviewRequired?' · catalogue candidate':''}
+                                            {c.status === 'inactive' ? ' · inactive' : ''}{c.catalogueAssembly?.source==='ael'?(String(c.catalogueAssembly.assemblyCode||'').startsWith('ASM-T-')?' · generic library type':' · full library assembly'):''}
                                         </p>
                                         <p className='mt-1 text-xs text-brand'>{c.childCount ?? 0} lower units configured · tap to configure</p>
                                     </div>
@@ -798,7 +798,7 @@ export function LegacyNodeView({ id, canEdit }: { id: string; canEdit: boolean }
                                                 <p className='truncate text-sm text-white'>{c.name}</p>
                                                 <p className='text-xs text-slate-500'>
                                                     {labelOf(c, names)}
-                                                    {c.status === 'inactive' ? ' · inactive' : ''}{c.catalogueAssembly?.reviewRequired?' · catalogue candidate':''}
+                                                    {c.status === 'inactive' ? ' · inactive' : ''}{c.catalogueAssembly?.source==='ael'?(String(c.catalogueAssembly.assemblyCode||'').startsWith('ASM-T-')?' · generic library type':' · full library assembly'):''}
                                                 </p>
                                             </div>
                                             <ChevronRight className='h-4 w-4 shrink-0 text-slate-500' />

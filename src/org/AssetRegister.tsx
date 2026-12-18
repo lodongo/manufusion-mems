@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { AlertTriangle, CheckCircle2, ChevronDown, ChevronRight, ClipboardCheck, DownloadCloud, Pencil, Plus, Trash2, Undo2, XCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ChevronDown, ChevronRight, ClipboardCheck, Pencil, Plus, Trash2, Undo2, XCircle } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import AssetTechnicalDossier from './AssetTechnicalDossier';
 import AssetHierarchy from './AssetHierarchy';

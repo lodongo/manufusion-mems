@@ -1,9 +1,10 @@
 /* eslint-disable max-lines */
 /**
  * Catalogue enrichment: writes type-specific attributes, mandatory flags, pick-lists, plain guidance and the
- * usual supply / service route into the MEMS catalogue files (materials, services, assets).
+ * usual supply / service route into the MEMS catalogue files (materials and services). Asset classes live in the
+ * Asset Engineering Library (backend/assetEngineeringData) and are edited there.
  *
- *   node --import tsx tools/catalogue/enrich.ts --materials <in.json> --services <in.json> --assets <in.json> --out <dir>
+ *   node --import tsx tools/catalogue/enrich.ts --materials <in.json> --services <in.json> --out <dir>
  *
  * Nothing is removed from a catalogue: existing attributes are reused (matched by name) and kept on every entry;
  * generic mandatory flags are relaxed only where a specific rule now defines what is mandatory. Every change is
@@ -18,7 +19,6 @@ import { SUPPLY_LABEL, PROVIDER_LABEL } from './types';
 import { MATERIAL_TYPES } from './types-materials';
 import { MATERIAL_TYPES_2 } from './types-materials-2';
 import { SERVICE_TYPES } from './types-services';
-import { ASSET_TYPES } from './types-assets';
 import { describeExisting } from './descriptions';
 
 type Obj = Record<string, any>;
@@ -120,27 +120,6 @@ const SERVICES: Adapter = {
     newDomains: [],
 };
 
-const ASSETS: Adapter = {
-    kind: 'assets',
-    itemsKey: 'assetClasses',
-    l1: 'groups',
-    l2: 'categories',
-    l3: 'subcategories',
-    hierarchy: (it) => [it.groupCode, it.categoryCode, it.subcategoryCode],
-    newAttributeCode(lib, type, file) {
-        const d = this.domainFor(lib, type);
-        return `ATT-${d}-${String(nextSeq(file, `ATT-${d}-`)).padStart(3, '0')}`;
-    },
-    domainFor: (lib, type) => (lib.domain === 'IDENTITY' ? 'IDN' : lib.domain === 'COMPLIANCE' && !type.domain ? 'IDN' : type.domain ?? 'MNT'),
-    decorate(attr) {
-        attr.key = String(attr.name).toLowerCase().replace(/\([^)]*\)/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
-        attr.inputControl = CONTROL[attr.dataType] ?? 'text';
-    },
-    profilePrefix: 'PRF-T-',
-    isGeneric: () => false,
-    keepExistingRequired: true,
-    newDomains: [],
-};
 
 // ------------------------------------------------------------------------------------------------ helpers
 const within = (code: string, prefixes: string[]) => !prefixes.length || prefixes.some((p) => code === p || code.startsWith(p + '-'));
@@ -171,7 +150,7 @@ export interface Report {
 const CONVERT_EXISTING_TO_PICKLIST = false;
 
 export function enrichCatalogue(kind: Kind, file: Obj, types: TypeSpec[], opts: { date: string }): Report {
-    const ad = kind === 'materials' ? MATERIALS : kind === 'services' ? SERVICES : ASSETS;
+    const ad = kind === 'materials' ? MATERIALS : SERVICES;
     const items: Obj[] = file[ad.itemsKey];
     const attrs: Obj[] = file.attributes;
     const byCode = new Map(attrs.map((a) => [a.code, a]));
@@ -327,7 +306,7 @@ export function enrichCatalogue(kind: Kind, file: Obj, types: TypeSpec[], opts: 
         }
         report.relaxed += demoted.length;
         it.requiredAttributes = required;
-        // materials: the rule defines the short text; services and assets keep their own distinguishing attributes first
+        // materials: the rule defines the short text; services keep their own distinguishing attributes first
         const mergedSpec = kind === 'materials' ? spec : [...originalSpecific, ...spec].filter((c, i, a) => a.indexOf(c) === i);
         it.specificAttributes = mergedSpec.length ? mergedSpec : it.specificAttributes ?? [];
         if ('attributeCount' in it) it.attributeCount = it.attributes.length;
@@ -336,7 +315,6 @@ export function enrichCatalogue(kind: Kind, file: Obj, types: TypeSpec[], opts: 
         // identity specification follows the mandatory technical attributes
         if (it.identitySpecification && typeof it.identitySpecification === 'object') {
             if (kind === 'materials') it.identitySpecification.requiredDiscriminators = nonIdentityReq.length ? nonIdentityReq : it.identitySpecification.requiredDiscriminators;
-            if (kind === 'assets') it.identitySpecification.classSpecificationAttributes = required;
         }
 
         // set-up guidance written into the entry
@@ -439,7 +417,7 @@ function stamp(kind: Kind, file: Obj, date: string, report: Report) {
         file.generatedDate = date;
         file.enrichmentRelease = note;
     }
-    const items: Obj[] = file[kind === 'assets' ? 'assetClasses' : kind];
+    const items: Obj[] = file[kind];
     if (file.statistics && typeof file.statistics === 'object') {
         const assignments = items.reduce((n, i) => n + (i.attributes?.length ?? 0), 0);
         file.statistics.attributes = file.attributes.length;
@@ -459,7 +437,7 @@ function stamp(kind: Kind, file: Obj, date: string, report: Report) {
 /** Catch-all rules for a whole category: tried only after every specific rule has had its chance. */
 const CATCH_ALL = new Set(['MRO_GENERIC', 'OPS_CONSUMABLE', 'LAB_GENERAL', 'OFFICE_GENERAL', 'CONSTRUCTION_GENERAL', 'AGRI_HARDWARE', 'MEDICAL_GENERAL', 'FOOD_GENERAL', 'MERCH_GENERAL', 'SPECIALISED_GENERAL']);
 const orderMaterials = (all: TypeSpec[]) => [...all.filter((t) => !CATCH_ALL.has(t.id)), ...all.filter((t) => CATCH_ALL.has(t.id))];
-export const TYPES: Record<Kind, TypeSpec[]> = { materials: orderMaterials([...MATERIAL_TYPES_2.slice(0, 2), ...MATERIAL_TYPES, ...MATERIAL_TYPES_2.slice(2)]), services: SERVICE_TYPES, assets: ASSET_TYPES };
+export const TYPES: Record<Kind, TypeSpec[]> = { materials: orderMaterials([...MATERIAL_TYPES_2.slice(0, 2), ...MATERIAL_TYPES, ...MATERIAL_TYPES_2.slice(2)]), services: SERVICE_TYPES };
 
 // ------------------------------------------------------------------------------------------------ CLI
 const isMain = process.argv[1] && path.resolve(process.argv[1]).endsWith(path.join('tools', 'catalogue', 'enrich.ts'));
@@ -471,9 +449,9 @@ if (isMain) {
     const out = arg('out') || '.';
     const date = arg('date') || new Date().toISOString().slice(0, 10);
     fs.mkdirSync(out, { recursive: true });
-    const names: Record<Kind, string> = { materials: 'MEMS_Materials_Master_Technical_v5_3_0_INTEGRATED.json', services: 'mems_service_master_catalog_v3_3_INTEGRATED.json', assets: 'mems_asset_catalog_2_3_0_INTEGRATED.json' };
+    const names: Record<Kind, string> = { materials: 'MEMS_Materials_Master_Technical_v5_3_0_INTEGRATED.json', services: 'mems_service_master_catalog_v3_3_INTEGRATED.json' };
     const reports: Report[] = [];
-    for (const kind of ['materials', 'services', 'assets'] as Kind[]) {
+    for (const kind of ['materials', 'services'] as Kind[]) {
         const src = arg(kind);
         if (!src) continue;
         const file = JSON.parse(fs.readFileSync(src, 'utf8'));

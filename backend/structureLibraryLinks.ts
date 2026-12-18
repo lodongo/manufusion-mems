@@ -6,7 +6,7 @@
 //  - Earlier V3 links were migrated automatically (libraryMigration.ts). Re-linking an assembly afterwards marks its
 //    earlier site activity configurations and PM preferences superseded; generated orders keep their definitions.
 // All writes use optimistic preconditions and are audited. Nothing here authorizes maintenance execution.
-import {commitChecked,fieldEq,getDoc,HttpError,isObj,listDocs,nowIso,runQuery,str,writeDoc,type Doc,type Obj} from './core';
+import {commitChecked,fieldEq,getDoc,HttpError,isObj,nowIso,runQuery,str,writeDoc,type Doc,type Obj} from './core';
 import {hasPerm,orgRoute,type OrgContext} from './guards';
 import {audit} from './audit';
 import {allowedAt} from './scopeGuard';

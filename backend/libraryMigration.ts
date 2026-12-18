@@ -16,6 +16,9 @@
 //       record and flagged, so finance postings and history stay intact. Audit events are never deleted.
 //  3. After every organization is done, the V3 stores are deleted: the central catalogue versions, the pointer, the
 //     V4 candidate staging and each organization's saved catalogue copy.
+//  4. Once the migration is complete, a follow-up cleanup (own version and state) removes the retired catalogue's
+//     maintenance-defaults copy stored on asset records. The record's creation stamp (dictionaryVersion) is kept as
+//     history; current defaults are always read from the library.
 // Every step is audited under the system actor. Nothing here authorizes maintenance execution.
 import {FIRESTORE_BASE,deleteDoc,fieldEq,getDoc,googleRequest,isObj,listDocs,nowIso,runQuery,str,writeDoc,type Doc,type Obj} from './core';
 import {commit,type Write} from './finCore';
@@ -34,6 +37,8 @@ const LEASE='module_workspaces/AST/settings/library_migration_lease';
 const ORG_MARKER=(org:string)=>'module_workspaces/AST/library_migrations/'+org;
 const V3_STORES=['module_workspaces/AST/dictionary_versions','module_workspaces/AST/v4_candidate_releases'];
 const V3_POINTER='module_workspaces/AST/settings/dictionary';
+export const SNAPSHOT_CLEANUP_VERSION='2026.12.18-retired-snapshots';
+const CLEANUP_STATE='module_workspaces/AST/settings/library_snapshot_cleanup';
 const ACTOR={uid:'system',email:'system@mems',role:'system'};
 const rows=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const texts=(v:unknown):string[]=>Array.isArray(v)?v.map(str).filter(Boolean):[];
@@ -214,7 +219,7 @@ async function takeLease(owner:string){
 /** Runs the migration once per version. Safe to call on every start; completed work is skipped. */
 export async function runLibraryMigration(){
  const state=await getDoc(STATE);
- if(str(state?.data.version)===LIBRARY_MIGRATION_VERSION&&str(state?.data.state)==='complete')return {state:'complete',skipped:true};
+ if(str(state?.data.version)===LIBRARY_MIGRATION_VERSION&&str(state?.data.state)==='complete')return {state:'complete',skipped:true,snapshots:await cleanupRetiredSnapshots()};
  const gate=await libraryMigrationGate();
  if(!gate.ok){await record('system.library_migration.blocked','Engineering library migration',{problems:gate.problems});return {state:'blocked',problems:gate.problems};}
  const owner=Math.random().toString(36).slice(2);
@@ -246,10 +251,42 @@ export async function runLibraryMigration(){
  await writeDoc(STATE,{version:LIBRARY_MIGRATION_VERSION,state:'complete',releaseId:gate.releaseId,libraryVersion:gate.libraryVersion,organizations:orgIds.length,totals,v3DocumentsDeleted:removed,threshold:MATCH_THRESHOLD,completedAt:nowIso()});
  await record('system.library_migration.complete','Engineering library migration',{organizations:orgIds.length,totals,v3DocumentsDeleted:removed});
  await deleteDoc(LEASE);
- return {state:'complete',organizations:orgIds.length,totals,v3DocumentsDeleted:removed};
+ return {state:'complete',organizations:orgIds.length,totals,v3DocumentsDeleted:removed,snapshots:await cleanupRetiredSnapshots()};
+}
+
+/** A maintenance-defaults copy on an asset record that did not come from the engineering library. */
+export function retiredSnapshot(data:Obj):boolean{
+ return isObj(data.maintenanceDefaults)&&str(data.maintenanceDefaults.source)!=='ael';
+}
+
+/** Removes retired catalogue copies from asset records, once per cleanup version, after the migration completes.
+ *  Each removal is a masked update guarded by the record's version, so a concurrent edit is never overwritten;
+ *  a record that changed meanwhile is retried on the next start. */
+export async function cleanupRetiredSnapshots(){
+ const done=await getDoc(CLEANUP_STATE);
+ if(str(done?.data.version)===SNAPSHOT_CLEANUP_VERSION&&str(done?.data.state)==='complete')return {state:'complete',skipped:true};
+ const migration=await getDoc(STATE);
+ if(str(migration?.data.version)!==LIBRARY_MIGRATION_VERSION||str(migration?.data.state)!=='complete')return {state:'waiting_for_migration'};
+ const orgIds=await documentIds('organizations',300);
+ let cleaned=0;const failures:string[]=[];
+ for(const orgId of orgIds){
+  const assets=(await runQuery({from:[{collectionId:'assets'}]},'organizations/'+orgId)).filter(a=>retiredSnapshot(a.data));
+  let orgCleaned=0;
+  for(const a of assets){
+   try{await commit([{path:'organizations/'+orgId+'/assets/'+a.id,fields:{},mask:['maintenanceDefaults'],updateTime:a.updateTime}]);orgCleaned++;}
+   catch(e){failures.push(orgId+'/'+a.id+': '+(e instanceof Error?e.message:String(e)));}
+  }
+  if(orgCleaned){cleaned+=orgCleaned;await record('system.library_migration.snapshots','Retired catalogue copies removed from asset records',{assetsCleaned:orgCleaned},orgId);}
+ }
+ const state=failures.length?'partial':'complete';
+ await writeDoc(CLEANUP_STATE,{version:SNAPSHOT_CLEANUP_VERSION,state,organizations:orgIds.length,assetsCleaned:cleaned,failures:failures.slice(0,20),completedAt:nowIso()});
+ if(!failures.length)await record('system.library_migration.snapshots_complete','Retired catalogue copies removed',{organizations:orgIds.length,assetsCleaned:cleaned});
+ return {state,assetsCleaned:cleaned,failures:failures.length};
 }
 
 export async function libraryMigrationHealth(){
- const [s,pointer,v3]=await Promise.all([getDoc(STATE),getDoc(V3_POINTER),documentIds(V3_STORES[0],5)]);
- return {version:str(s?.data.version),state:str(s?.data.state)||'pending',organizations:s?.data.organizations??null,totals:s?.data.totals??null,v3Removed:!pointer&&!v3.length,completedAt:str(s?.data.completedAt),verified:str(s?.data.version)===LIBRARY_MIGRATION_VERSION&&str(s?.data.state)==='complete'&&!pointer&&!v3.length};
+ const [s,pointer,v3,v4,c]=await Promise.all([getDoc(STATE),getDoc(V3_POINTER),documentIds(V3_STORES[0],5),documentIds(V3_STORES[1],5),getDoc(CLEANUP_STATE)]);
+ const removed=!pointer&&!v3.length&&!v4.length;
+ const snapshotCleanup={version:str(c?.data.version),state:str(c?.data.state)||'pending',assetsCleaned:Number(c?.data.assetsCleaned||0)};
+ return {version:str(s?.data.version),state:str(s?.data.state)||'pending',organizations:s?.data.organizations??null,totals:s?.data.totals??null,v3Removed:removed,snapshotCleanup,completedAt:str(s?.data.completedAt),verified:str(s?.data.version)===LIBRARY_MIGRATION_VERSION&&str(s?.data.state)==='complete'&&removed};
 }

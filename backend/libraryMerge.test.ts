@@ -4,7 +4,7 @@ import {gzipSync} from 'node:zlib';
 import {engineeringSource} from './assetEngineeringLibrary';
 import {CANDIDATE_CODE,PART} from './assetEngineeringExtension';
 import {isCandidateReference,isLibraryReference,libraryReference} from './assetEngineeringCatalogue';
-import {assemblyPlan,MATCH_THRESHOLD} from './libraryMigration';
+import {assemblyPlan,MATCH_THRESHOLD,retiredSnapshot} from './libraryMigration';
 import {classAssemblyMappings,classMaintenanceDefaults,classMaintenanceMode,classScopeBasis,wholeAssetMapping,type LibraryDictionary} from './libraryDictionary';
 import {statutoryActivitiesForAssembly} from './assetPmMasterDefaults';
 
@@ -100,4 +100,10 @@ test('migration relinks V3 assemblies exactly, matches unlinked ones at 50 or ab
  assert.equal(assemblyPlan(null,'Qwerty zzz',candidates,library,new Set()).action,'unlinked');
  // A V3 link to an unknown type falls back to matching by name.
  assert.equal(assemblyPlan({...v3,assemblyTypeCode:'ASM-T-9999'},'Electric motor',candidates,library,new Set()).action,'match');
+});
+
+test('retired catalogue copies on asset records are recognised; library copies and records without one are kept',()=>{
+ assert.equal(retiredSnapshot({maintenanceDefaults:{version:'3.0.0',pinned:true,assemblies:[{assemblyTypeCode:'ASM-T-0001'}]}}),true);
+ assert.equal(retiredSnapshot({maintenanceDefaults:{source:'ael',libraryVersion:'2026.12.18-one-library'}}),false);
+ assert.equal(retiredSnapshot({dictionaryVersion:'3.0.0'}),false);
 });

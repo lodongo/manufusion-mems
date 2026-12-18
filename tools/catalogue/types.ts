@@ -1,5 +1,5 @@
 /** Type rules: which attributes make an entry of a given type unique, which are mandatory, and how it is sourced. */
-export type Kind = 'materials' | 'services' | 'assets';
+export type Kind = 'materials' | 'services';
 export type SupplyHint = 'OEM' | 'OCM' | 'GENERAL';
 export type ProviderHint = 'OEM' | 'OEM_AUTH' | 'SPECIALIST' | 'GENERAL' | 'IN_HOUSE';
 /** A library attribute code (MEMS.X) or an attribute the catalogue already has, by name ("@Rated power"). */
@@ -23,7 +23,7 @@ export interface TypeSpec {
     guidance: string;
     /** Materials: usual supply route and why. */
     supply?: { usual: SupplyHint[]; note: string };
-    /** Services and assets: who should do the work / service the asset. */
+    /** Services: who should do the work. */
     providers?: { usual: ProviderHint[]; note: string };
     /** Assets: attribute domain for new attributes (e.g. ELC, FLD). Services: SCP/TEC/QAC… */
     domain?: string;
