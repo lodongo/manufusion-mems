@@ -105,3 +105,21 @@ The separately uploaded V3 asset catalogue is merged into the library and remove
 - The release is pre-built in the Docker image (`tools/asset-engineering/release.ts`) and published to the database on start.
 - One-time migration (`backend/libraryMigration.ts`, version `2026.12.18-one-library`) runs on start after the release verifies: exact relink of V3-linked assemblies, matching of unlinked assemblies at score ≥ 50 (weaker matches stay unlinked), deletion of V3-derived PM schedules, preferences, site setups, snapshots and unstarted PM work orders (executed orders are kept and flagged; audit and finance postings are never deleted), then deletion of the V3 stores and organization copies. It is gated, leased, idempotent per organization and audited. Status: MEMS Admin, PRC · Asset catalog · Migration, and `/health?masterSync=1` → `libraryMigration`.
 - Removed: `assetCatalogueV3.ts`, `assetCatalogueV4Candidates.ts`, the V3 upload/activate/export routes, the organization import route, the Admin V3 and V4 screens and the manual migration screen.
+
+## Whole-asset classes load their activities (2026-12-18)
+
+Every asset class is now accounted for in one of three ways:
+
+| How it is maintained | Classes |
+| --- | --- |
+| Mapped assemblies | 1,838 |
+| Whole asset (tools, moulds, dies) | 124 |
+| Specialist review | 104 |
+
+- Each whole-asset class maps to one whole-asset assembly type, given as `maintenanceScope.wholeAssetMaintenanceTypeCode`.
+- `classAssemblyMappings` presents that type as a single mapping, `<classCode>-WHOLE`. The defaults panel, equipment loading, maintenance assessment and PM therefore load it like any other assembly. Review is required, and nothing authorizes execution.
+- The library build checks three things for every whole-asset class: the type exists, the class maps no other assemblies, and its scope is `WHOLE_ASSET`.
+- The release statistics count each group: `classesWithAssemblies`, `wholeAssetClasses` and `specialistClasses`.
+- **Equipment with a whole-asset class and no asset type:** shows the load action and loads its whole-asset assembly automatically.
+- **Equipment with a specialist-review class:** is marked as loaded with nothing to load, so it is not shown as pending.
+- Admin, PRC · Asset catalog: the Asset classes tab shows coverage counts and a "Maintained by" column.

@@ -5,7 +5,7 @@ import {engineeringSource} from './assetEngineeringLibrary';
 import {CANDIDATE_CODE,PART} from './assetEngineeringExtension';
 import {isCandidateReference,isLibraryReference,libraryReference} from './assetEngineeringCatalogue';
 import {assemblyPlan,MATCH_THRESHOLD} from './libraryMigration';
-import {classAssemblyMappings,classMaintenanceDefaults,type LibraryDictionary} from './libraryDictionary';
+import {classAssemblyMappings,classMaintenanceDefaults,classMaintenanceMode,wholeAssetMapping,type LibraryDictionary} from './libraryDictionary';
 import {statutoryActivitiesForAssembly} from './assetPmMasterDefaults';
 
 const p=engineeringSource();
@@ -47,6 +47,29 @@ test('class assemblies map to candidate assembly types and the asset defaults ne
  const d=classMaintenanceDefaults(dict,code);
  assert.equal(d.source,'ael');assert.equal(d.executionAuthorized,false);assert.equal(d.reviewRequired,true);
  assert.deepEqual(classMaintenanceDefaults(dict,'XX-XXX-XXX-999'),{});
+});
+
+test('every class is accounted for: mapped assemblies, one whole-asset assembly type, or specialist review',()=>{
+ const s=p.statistics as Record<string,number>;
+ assert.equal(s.classesWithAssemblies+s.wholeAssetClasses+s.specialistClasses,s.classes);
+ assert.equal(s.wholeAssetClasses,124);assert.equal(s.classesWithAssemblies,1838);assert.equal(s.specialistClasses,104);
+ const classes=p.classCategories.flatMap(c=>part(PART.classes(c))) as Array<Record<string,any>>;
+ const candidates=new Set(p.candidates.map(c=>String(c.code)));
+ const dict={classes:new Map(classes.map(c=>[c.code,c]))} as unknown as LibraryDictionary;
+ const whole=classes.filter(c=>classMaintenanceMode(c)==='whole_asset');
+ assert.equal(whole.length,124);
+ for(const c of whole){
+  const maps=classAssemblyMappings(dict,c.code);
+  assert.equal(maps.length,1,c.code+' loads one whole-asset assembly');
+  assert.ok(candidates.has(String(maps[0].assemblyCode)),c.code+' type exists');
+  assert.equal(maps[0].code,c.code+'-WHOLE');assert.equal(maps[0].wholeAsset,true);assert.equal(maps[0].reviewRequired,true);
+  assert.equal(classMaintenanceDefaults(dict,c.code).assemblyCount,1);
+  // The whole-asset type has activities for the maintenance program.
+  assert.ok(part(PART.candidate(String(maps[0].assemblyCode))).activities.length>0);
+ }
+ assert.equal(wholeAssetMapping(classes.find(c=>c.assemblies.length)!),null,'classes with assemblies keep their mappings');
+ const specialist=classes.filter(c=>classMaintenanceMode(c)==='specialist');
+ assert.ok(specialist.every(c=>classAssemblyMappings(dict,c.code).length===0));
 });
 
 test('candidate references are library references that keep the class mapping',()=>{

@@ -122,7 +122,7 @@ export function normalizeExtension(raw:ExtensionRaw,authoredCodes:Set<string>,as
   candidateSummaries.push({code,name:s(c.name),family:s(c.technicalFamilyCode),status:'CANDIDATE',statistics:{activities:acts.length,tasks:acts.reduce((n,a)=>n+arr(a.tasks).length,0),coverage:{covered:covered.size,notApplicable:na.size,missing,complete:!missing.length}}});
  }
  // Classes
- const classCodes=new Set<string>(),mappingCodes=new Set<string>();let mappings=0,linkedClasses=0;
+ const classCodes=new Set<string>(),mappingCodes=new Set<string>();let mappings=0,linkedClasses=0,classesWithAssemblies=0,wholeAssetClasses=0,specialistClasses=0;
  for(const f of raw.classFiles){
   if(!categories.has(f.category))err('Class file '+f.category+': unknown category');
   for(const c of f.classes){
@@ -138,6 +138,15 @@ export function normalizeExtension(raw:ExtensionRaw,authoredCodes:Set<string>,as
    for(const a of Array.isArray(c.specificAttributes)?c.specificAttributes:[])if(!attrs.has(a))err(code+': specific attribute '+a+' is not in its attributes');
    if(c.engineeringAssetCode!==undefined){if(!assetCodes.has(s(c.engineeringAssetCode)))err(code+': unknown engineering asset '+c.engineeringAssetCode);else linkedClasses++;}
    if(!c.maintenanceScope||typeof c.maintenanceScope!=='object')err(code+': maintenance scope required');
+   // Every class is accounted for: mapped assemblies, one whole-asset assembly type, or a specialist scope.
+   const scope=(c.maintenanceScope||{}) as Obj,whole=s(scope.wholeAssetMaintenanceTypeCode),nAsm=arr(c.assemblies).length;
+   if(whole){
+    if(!candidateCodes.has(whole))err(code+': unknown whole-asset assembly type '+whole);
+    if(nAsm)err(code+': a whole-asset class cannot also map assemblies');
+    if(s(scope.scope)!=='WHOLE_ASSET')err(code+': whole-asset type requires the WHOLE_ASSET scope');
+    wholeAssetClasses++;
+   }else if(nAsm)classesWithAssemblies++;
+   else specialistClasses++;
    for(const m of arr(c.assemblies)){
     mappings++;
     if(!s(m.code)||mappingCodes.has(s(m.code)))err(code+': mapping code missing or duplicate '+m.code);mappingCodes.add(s(m.code));
@@ -155,7 +164,7 @@ export function normalizeExtension(raw:ExtensionRaw,authoredCodes:Set<string>,as
  for(const p of parts)if(gzipSync(Buffer.from(p.json,'utf8'),{level:9}).toString('base64').length>MAX_PART_PACKED)err(p.code+': too large for one database part; split it');
  parts.sort((a,b)=>a.code.localeCompare(b.code));
  candidateSummaries.sort((a,b)=>a.code.localeCompare(b.code));
- const statistics={groups:groups.size,categories:categories.size,subcategories:subcats.size,attributeDomains:domains.size,attributes:attributes.size,profiles:profiles.size,classes:classCodes.size,classAssemblyMappings:mappings,classesLinkedToEngineeringAssets:linkedClasses,
+ const statistics={groups:groups.size,categories:categories.size,subcategories:subcats.size,attributeDomains:domains.size,attributes:attributes.size,profiles:profiles.size,classes:classCodes.size,classAssemblyMappings:mappings,classesLinkedToEngineeringAssets:linkedClasses,classesWithAssemblies,wholeAssetClasses,specialistClasses,
   candidates:candidateCodes.size,candidateActivities:cActs,candidateTasks:cTasks,candidateNotApplicable:cNa,riskProfiles:risks.size,hazardProfiles:hazards.size,technicalFamilies:families.size,previewActivities:arr(raw.preview?.activities).length};
  return {parts,candidates:candidateSummaries,classCategories:raw.classFiles.map(f=>f.category).sort(),statistics,errors,warnings};
 }
