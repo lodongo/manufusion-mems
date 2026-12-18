@@ -455,3 +455,4 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - 2026-12-18: Added a **Class links** tab to PRC · Asset catalog. It is a selectable RichTable with views (To review, Waiting approval, All) and an action bar that stays on top (Submit, Change link, Dismiss, Approve, Return, Withdraw). Each action opens a sheet showing the affected classes and a reason field (10–500 characters).
 - 2026-12-18: In Organization design, equipment shows its class's asset type with "Use …" and a "What happens" preview (relink, add, keep) before the switch is saved.
 - Both checked at 360, 390 and 768 px in Daylight and Dark: no page errors, no horizontal overflow, and the reason is enforced.
+- 2026-12-18: Asset classes coverage chips and a Scope basis column; the class detail and the asset register maintenance reference show the basis and reason for classes without assemblies. Checked at 360, 390 and 768 px in Daylight and Dark.
