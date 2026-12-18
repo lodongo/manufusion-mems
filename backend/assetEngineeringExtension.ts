@@ -8,6 +8,8 @@
 //   candidates/<ASM-T-nnnn>.json          candidate assembly types: activities and tasks from the V3 catalogue, with
 //                                         every one of the 19 subcategories covered or justified not applicable
 //   previews/v4.json                      V4 engineering preview rows (reference only)
+//   class-link-proposals.json             proposed class → engineering asset type links (advisory; each applies only
+//                                         after review and approval in MEMS Admin)
 // These are validated here and published as release parts beside the authored assemblies. Nothing here authorizes
 // execution: candidate content requires site and safety review before use, exactly as before the merge.
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
@@ -27,10 +29,11 @@ const SUBS:string[]=MAINTENANCE_PROGRAM_V2.flatMap(g=>g.subcategories.map(x=>x.c
 const SUBSET=new Set<string>(SUBS);
 export const CANDIDATE_CODE=/^ASM-T-\d{4}$/;
 export const CLASS_CODE=/^[A-Z]{2}-[A-Z0-9]{2,4}-[A-Z0-9]{2,4}-\d{3}$/;
-export const PART={taxonomy:'TAXONOMY',catalogue:'CANDIDATES-CATALOGUE',preview:'PREVIEW-V4',classes:(cat:string)=>'CLASSES-'+cat,candidate:(code:string)=>'CANDIDATE-'+code};
+export const PART={taxonomy:'TAXONOMY',catalogue:'CANDIDATES-CATALOGUE',preview:'PREVIEW-V4',proposals:'CLASS-LINK-PROPOSALS',classes:(cat:string)=>'CLASSES-'+cat,candidate:(code:string)=>'CANDIDATE-'+code};
 const MAX_PART_PACKED=800000;
 
-export type ExtensionRaw={taxonomy:Obj;classFiles:Array<{category:string;classes:Obj[]}>;catalogue:Obj;candidates:Obj[];preview:Obj|null};
+export type ExtensionRaw={taxonomy:Obj;classFiles:Array<{category:string;classes:Obj[]}>;catalogue:Obj;candidates:Obj[];preview:Obj|null;proposals?:Obj|null};
+export const LINK_CONFIDENCE=['high','medium'] as const;
 
 /** Reads the GitHub source. Folder and file names must equal the record codes. */
 export function readExtensionSource(dir:URL):ExtensionRaw|null{
@@ -50,8 +53,8 @@ export function readExtensionSource(dir:URL):ExtensionRaw|null{
  const candidates=readdirSync(candDir).filter(f=>f.endsWith('.json')&&f!=='catalogue.json').sort().map(f=>{
   const c=read(new URL(f,candDir));if(c.code+'.json'!==f)throw Error('Candidate file name must match its code: '+f);return c;
  });
- const pv=new URL('previews/v4.json',dir);
- return {taxonomy:read(tax),classFiles,catalogue:read(new URL('catalogue.json',candDir)),candidates,preview:existsSync(pv)?read(pv):null};
+ const pv=new URL('previews/v4.json',dir),pp=new URL('class-link-proposals.json',dir);
+ return {taxonomy:read(tax),classFiles,catalogue:read(new URL('catalogue.json',candDir)),candidates,preview:existsSync(pv)?read(pv):null,proposals:existsSync(pp)?read(pp):null};
 }
 
 /** Validates the extension against the authored assemblies and engineering assets; returns release parts. */
@@ -161,10 +164,27 @@ export function normalizeExtension(raw:ExtensionRaw,authoredCodes:Set<string>,as
  const taxJson=canon(t),catJson=canon(cat);
  parts.push({code:PART.taxonomy,json:taxJson,sha256:sha(taxJson),summary:{}},{code:PART.catalogue,json:catJson,sha256:sha(catJson),summary:{}});
  if(raw.preview){const j=canon(raw.preview);parts.push({code:PART.preview,json:j,sha256:sha(j),summary:{}});}
+ // Proposed class links: each class once, to a known asset type, only for a class not already linked in the source.
+ let proposals=0;
+ if(raw.proposals){
+  const linkedInSource=new Map(raw.classFiles.flatMap(f=>f.classes.map(c=>[s(c.code),s(c.engineeringAssetCode)] as const)));
+  const seen=new Set<string>();
+  for(const p of arr(raw.proposals.proposals)){
+   const cc=s(p.classCode),ac=s(p.assetCode),r=s(p.reason).trim();
+   if(!classCodes.has(cc))err('Link proposal: unknown class '+cc);
+   else if(linkedInSource.get(cc))err('Link proposal: class '+cc+' is already linked');
+   if(!assetCodes.has(ac))err('Link proposal '+cc+': unknown asset type '+ac);
+   if(!(LINK_CONFIDENCE as readonly string[]).includes(s(p.confidence)))err('Link proposal '+cc+': confidence must be high or medium');
+   if(r.length<20||r.length>400)err('Link proposal '+cc+': reason of 20 to 400 characters required');
+   if(seen.has(cc))err('Link proposal '+cc+': listed twice');
+   seen.add(cc);proposals++;
+  }
+  const j=canon({note:s(raw.proposals.note),proposals:arr(raw.proposals.proposals)});parts.push({code:PART.proposals,json:j,sha256:sha(j),summary:{}});
+ }
  for(const p of parts)if(gzipSync(Buffer.from(p.json,'utf8'),{level:9}).toString('base64').length>MAX_PART_PACKED)err(p.code+': too large for one database part; split it');
  parts.sort((a,b)=>a.code.localeCompare(b.code));
  candidateSummaries.sort((a,b)=>a.code.localeCompare(b.code));
  const statistics={groups:groups.size,categories:categories.size,subcategories:subcats.size,attributeDomains:domains.size,attributes:attributes.size,profiles:profiles.size,classes:classCodes.size,classAssemblyMappings:mappings,classesLinkedToEngineeringAssets:linkedClasses,classesWithAssemblies,wholeAssetClasses,specialistClasses,
-  candidates:candidateCodes.size,candidateActivities:cActs,candidateTasks:cTasks,candidateNotApplicable:cNa,riskProfiles:risks.size,hazardProfiles:hazards.size,technicalFamilies:families.size,previewActivities:arr(raw.preview?.activities).length};
+  candidates:candidateCodes.size,candidateActivities:cActs,candidateTasks:cTasks,candidateNotApplicable:cNa,riskProfiles:risks.size,hazardProfiles:hazards.size,technicalFamilies:families.size,previewActivities:arr(raw.preview?.activities).length,classLinkProposals:proposals};
  return {parts,candidates:candidateSummaries,classCategories:raw.classFiles.map(f=>f.category).sort(),statistics,errors,warnings};
 }

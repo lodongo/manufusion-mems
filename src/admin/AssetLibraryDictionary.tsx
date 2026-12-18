@@ -1,8 +1,10 @@
 import {useState} from 'react';
-import {ArrowLeft,Boxes,ClipboardList,Database,GitMerge,Wrench} from 'lucide-react';
+import {ArrowLeft,Boxes,Check,ClipboardList,Database,GitMerge,Link2,Send,Undo2,Wrench,X} from 'lucide-react';
 import {callBackend} from '../lib/backend';
 import {Card,Badge,Button,Spinner,useLoad} from './kit';
-import {Alert} from '../components/ui';
+import {Alert,TextArea} from '../components/ui';
+import Sheet from '../components/Sheet';
+import SelectionSheet from '../components/SelectionSheet';
 import RichTable,{type Column} from '../components/RichTable';
 import AssetToolReconciliation from './AssetToolReconciliation';
 
@@ -11,12 +13,12 @@ import AssetToolReconciliation from './AssetToolReconciliation';
 // the tools reconciliation and the status of the one-time migration. Data is served from the active verified release.
 
 type Row=Record<string,any>;
-type Tab='classes'|'candidates'|'tools'|'migration';
+type Tab='classes'|'links'|'candidates'|'tools'|'migration';
 const API='/api/admin/asset/engineering/';
 const call=<T,>(p:string,b:Record<string,unknown>={})=>callBackend<T>(API+p,b);
 const codeCell=(c:string)=><span className='font-mono text-xs text-soft'>{c}</span>;
 const MODE:Record<string,string>={assemblies:'Assemblies',whole_asset:'Whole asset',specialist:'Specialist review'};
-const TABS:Array<{key:Tab;label:string;icon:typeof Boxes}>=[{key:'classes',label:'Asset classes',icon:Database},{key:'candidates',label:'Candidate assemblies',icon:Boxes},{key:'tools',label:'Tools reconciliation',icon:Wrench},{key:'migration',label:'Migration',icon:GitMerge}];
+const TABS:Array<{key:Tab;label:string;icon:typeof Boxes}>=[{key:'classes',label:'Asset classes',icon:Database},{key:'links',label:'Class links',icon:Link2},{key:'candidates',label:'Candidate assemblies',icon:Boxes},{key:'tools',label:'Tools reconciliation',icon:Wrench},{key:'migration',label:'Migration',icon:GitMerge}];
 
 export default function AssetLibraryDictionary(){
  const [tab,setTab]=useState<Tab>('classes');
@@ -32,6 +34,7 @@ export default function AssetLibraryDictionary(){
   </details>
   <div className='sticky top-0 z-10 flex gap-2 overflow-x-auto bg-page py-1' role='tablist'>{TABS.map(t=><button key={t.key} role='tab' aria-selected={tab===t.key} type='button' onClick={()=>setTab(t.key)} className={'flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-4 text-sm font-semibold '+(tab===t.key?'bg-brand text-onbrand':'border border-line text-soft')}><t.icon className='h-4 w-4'/>{t.label}</button>)}</div>
   {tab==='classes'&&<Classes open={setCls}/>}
+  {tab==='links'&&<ClassLinks/>}
   {tab==='candidates'&&<Candidates open={setCand}/>}
   {tab==='migration'&&<Migration/>}
  </div>;
@@ -107,4 +110,75 @@ function Migration(){
   <dl className='grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 text-sm'>{items.map(([k,v])=><div key={k} className='contents'><dt className='text-muted'>{k}</dt><dd className='text-right font-semibold text-ink'>{v===undefined||v===null?'—':String(v)}</dd></div>)}</dl>
   <Button variant='secondary' type='button' onClick={()=>d.reload()}>Refresh</Button>
  </Card>;
+}
+
+type LinkRow={classCode:string;className:string;category:string;releaseAssetCode:string;currentAssetCode:string;currentAssetName:string;proposedAssetCode:string;proposedAssetName:string;confidence:string;proposalReason:string;state:string;pendingAssetCode:string;pendingAssetName:string;pendingBy:string;pendingByUid:string;pendingAt:string;pendingReason:string;approvedBy:string;approvedAt:string;dismissedReason:string};
+type LinkData={libraryVersion:string;rows:LinkRow[];assets:Array<{code:string;name:string;assetGroup:string}>;uid:string;canWrite:boolean;canApprove:boolean;summary:Record<string,number>};
+type Action={kind:'submit'|'dismiss'|'withdraw'|'approve'|'return';rows:LinkRow[];assetCode?:string};
+const STATE:Record<string,{label:string;tone:'brand'|'warn'|'muted'|'danger'}>={proposed:{label:'To review',tone:'warn'},pending:{label:'Waiting approval',tone:'warn'},approved:{label:'Approved',tone:'brand'},dismissed:{label:'Dismissed',tone:'muted'},linked:{label:'Linked',tone:'brand'}};
+const ACTION:Record<Action['kind'],{title:string;verb:string;path:string}>={submit:{title:'Submit links for approval',verb:'Submit',path:'class-links/submit'},dismiss:{title:'Dismiss proposals',verb:'Dismiss',path:'class-links/dismiss'},withdraw:{title:'Withdraw changes',verb:'Withdraw',path:'class-links/withdraw'},approve:{title:'Approve links',verb:'Approve',path:'class-links/decide'},return:{title:'Return changes',verb:'Return',path:'class-links/decide'}};
+
+/** Review proposed class → asset type links: a MEMS administrator submits, a different super administrator approves. */
+function ClassLinks(){
+ const d=useLoad(()=>call<LinkData>('class-links'),[]);
+ const [view,setView]=useState<'review'|'pending'|'all'>('review');
+ const [selected,setSelected]=useState<string[]>([]);
+ const [action,setAction]=useState<Action|null>(null);
+ const [picking,setPicking]=useState(false);
+ const [reason,setReason]=useState(''),[busy,setBusy]=useState(false),[msg,setMsg]=useState<{tone:'info'|'error';text:string}|null>(null);
+ if(d.loading&&!d.data)return <Spinner/>;
+ if(d.error||!d.data)return <Alert tone='error'>{d.error||'Class links are unavailable.'}</Alert>;
+ const x=d.data,s=x.summary;
+ const rows=x.rows.filter(r=>view==='all'||(view==='review'?r.state==='proposed':r.state==='pending'));
+ const chosen=rows.filter(r=>selected.includes(r.classCode));
+ const mine=(r:LinkRow)=>r.pendingByUid===x.uid;
+ const can={submit:x.canWrite&&chosen.length>0&&chosen.every(r=>r.state!=='pending'&&!!r.proposedAssetCode),dismiss:x.canWrite&&chosen.length>0&&chosen.every(r=>r.state==='proposed'),
+  withdraw:x.canWrite&&chosen.length>0&&chosen.every(r=>r.state==='pending'&&(mine(r)||x.canApprove)),decide:x.canApprove&&chosen.length>0&&chosen.every(r=>r.state==='pending'&&!mine(r)),change:x.canWrite&&chosen.length===1&&chosen[0].state!=='pending'};
+ const run=async()=>{
+  if(!action||busy)return;
+  const r=reason.trim();if(action.kind!=='withdraw'&&(r.length<10||r.length>500))return;
+  setBusy(true);setMsg(null);
+  try{
+   const codes=action.rows.map(z=>z.classCode);
+   const body=action.kind==='submit'?{items:action.rows.map(z=>({classCode:z.classCode,assetCode:action.assetCode??z.proposedAssetCode})),reason:r}:action.kind==='approve'||action.kind==='return'?{classCodes:codes,approve:action.kind==='approve',reason:r}:{classCodes:codes,reason:r};
+   const out=await call<{failures:string[]}&Record<string,number>>(ACTION[action.kind].path,body);
+   const done=out.submitted??out.dismissed??out.withdrawn??out.decided??0;
+   setMsg({tone:out.failures.length?'error':'info',text:ACTION[action.kind].verb+': '+done+' class'+(done===1?'':'es')+(out.failures.length?'. Not done: '+out.failures.slice(0,6).join('; '):'.')});
+   setAction(null);setReason('');setSelected([]);d.reload();
+  }catch(e){setMsg({tone:'error',text:e instanceof Error?e.message:'The action failed.'});}finally{setBusy(false);}
+ };
+ const cols:Column<LinkRow>[]=[{key:'code',label:'Class code',value:r=>r.classCode,render:r=>codeCell(r.classCode)},{key:'name',label:'Asset class',value:r=>r.className},{key:'category',label:'Category',value:r=>r.category},
+  {key:'proposed',label:'Proposed asset type',value:r=>r.proposedAssetName?r.proposedAssetName+' · '+r.proposedAssetCode:''},
+  {key:'conf',label:'Confidence',value:r=>r.confidence,render:r=>r.confidence?<Badge tone={r.confidence==='high'?'brand':'warn'}>{r.confidence==='high'?'High':'Medium'}</Badge>:''},
+  {key:'state',label:'Status',value:r=>STATE[r.state]?.label||r.state,render:r=><Badge tone={STATE[r.state]?.tone||'muted'}>{STATE[r.state]?.label||r.state}</Badge>},
+  {key:'current',label:'Current asset type',value:r=>r.currentAssetName?r.currentAssetName+' · '+r.currentAssetCode:''},
+  {key:'pending',label:'Waiting approval',value:r=>r.state==='pending'?(r.pendingAssetName||'No link')+' · '+r.pendingBy:''},
+  {key:'why',label:'Proposal reason',value:r=>r.proposalReason},{key:'note',label:'Submitted reason',value:r=>r.pendingReason||r.dismissedReason}];
+ const pick=(kind:Action['kind'],assetCode?:string)=>{setMsg(null);setReason('');setAction({kind,rows:chosen,assetCode});};
+ const reasonOk=action?.kind==='withdraw'||(reason.trim().length>=10&&reason.trim().length<=500);
+ return <div className='flex min-h-0 flex-col gap-2'>
+  <div className='flex gap-2 overflow-x-auto text-xs' aria-label='Class link summary'>{([['Proposals',s.proposals],['High',s.high],['Medium',s.medium],['To review',s.proposed],['Waiting approval',s.pending],['Approved',s.approved],['Dismissed',s.dismissed],['Classes linked',s.linkedClasses]] as Array<[string,number]>).map(([k,v])=><span key={k} className='shrink-0 whitespace-nowrap'><Badge tone='muted'>{k} {v}</Badge></span>)}</div>
+  <div className='sticky top-0 z-10 space-y-2 bg-page py-1'>
+   <div className='flex gap-2 overflow-x-auto' role='tablist' aria-label='Class link view'>{([['review','To review'],['pending','Waiting approval'],['all','All']] as const).map(([k,l])=><button key={k} role='tab' aria-selected={view===k} type='button' onClick={()=>{setView(k);setSelected([]);}} className={'min-h-11 shrink-0 rounded-xl px-4 text-sm font-semibold '+(view===k?'bg-brand text-onbrand':'border border-line text-soft')}>{l}</button>)}</div>
+   <div className='flex gap-2 overflow-x-auto' aria-label='Actions for selected classes'>
+    {x.canWrite&&<Button className='shrink-0 whitespace-nowrap' type='button' disabled={!can.submit} onClick={()=>pick('submit')}><Send className='h-4 w-4'/>Submit ({chosen.length})</Button>}
+    {x.canWrite&&<Button className='shrink-0 whitespace-nowrap' type='button' variant='secondary' disabled={!can.change} onClick={()=>setPicking(true)}><Link2 className='h-4 w-4'/>Change link</Button>}
+    {x.canWrite&&<Button className='shrink-0 whitespace-nowrap' type='button' variant='secondary' disabled={!can.dismiss} onClick={()=>pick('dismiss')}><X className='h-4 w-4'/>Dismiss</Button>}
+    {x.canApprove&&<Button className='shrink-0 whitespace-nowrap' type='button' disabled={!can.decide} onClick={()=>pick('approve')}><Check className='h-4 w-4'/>Approve</Button>}
+    {x.canApprove&&<Button className='shrink-0 whitespace-nowrap' type='button' variant='secondary' disabled={!can.decide} onClick={()=>pick('return')}><Undo2 className='h-4 w-4'/>Return</Button>}
+    {x.canWrite&&<Button className='shrink-0 whitespace-nowrap' type='button' variant='secondary' disabled={!can.withdraw} onClick={()=>pick('withdraw')}><Undo2 className='h-4 w-4'/>Withdraw</Button>}
+   </div>
+  </div>
+  {msg&&<Alert tone={msg.tone}>{msg.text}</Alert>}
+  <details className='text-xs text-soft'><summary className='cursor-pointer py-1'>How approval works</summary><p className='pb-1'>A link takes effect only after a super administrator who did not submit it approves it. New equipment of a linked class then uses the full asset type; existing equipment switches from its page in Organization design, with a reason.</p></details>
+  <RichTable id='admin.ael.class_links' title={'Class links · '+x.libraryVersion} columns={cols} rows={rows} rowKey={r=>r.classCode} fileName='ael-class-links' height='h-[calc(100dvh-22rem)]' mobileRecordFields={['code','name','proposed','conf','state']}
+   selection={{keys:selected,onChange:setSelected,canSelect:()=>x.canWrite||x.canApprove}}/>
+  {picking&&<SelectionSheet title='Asset type for this class' options={[{value:'__none__',label:'No asset type (remove the link)',group:'Remove',disabled:false},...x.assets.map(a=>({value:a.code,label:a.name+' · '+a.code,group:a.assetGroup,disabled:false}))]} selected={chosen[0]?.proposedAssetCode||''} onCancel={()=>setPicking(false)} onConfirm={v=>{setPicking(false);pick('submit',v==='__none__'?'':v);}}/>}
+  {action&&<Sheet title={ACTION[action.kind].title} onClose={()=>setAction(null)} footer={<><Button type='button' variant='secondary' onClick={()=>setAction(null)}>Cancel</Button><Button type='button' busy={busy} disabled={busy||!reasonOk} onClick={()=>void run()}>{ACTION[action.kind].verb} {action.rows.length}</Button></>}>
+   <div className='space-y-3'>
+    <ul className='max-h-56 space-y-1 overflow-y-auto overscroll-contain text-sm'>{action.rows.map(r=><li key={r.classCode} className='rounded-lg border border-line p-2'><span className='font-mono text-xs text-soft'>{r.classCode}</span> {r.className}{action.kind==='submit'&&<span className='block text-xs text-soft'>→ {(action.assetCode??r.proposedAssetCode)?x.assets.find(a=>a.code===(action.assetCode??r.proposedAssetCode))?.name:'No asset type'}</span>}{(action.kind==='approve'||action.kind==='return')&&<span className='block text-xs text-soft'>→ {r.pendingAssetName||'No asset type'} · submitted by {r.pendingBy}: {r.pendingReason}</span>}</li>)}</ul>
+    {action.kind!=='withdraw'&&<TextArea label='Reason *' value={reason} maxLength={500} onChange={e=>setReason(e.target.value)} error={reason.trim().length>0&&reason.trim().length<10?'Enter at least 10 characters.':undefined} hint='Recorded in the audit trail and the link history.'/>}
+   </div>
+  </Sheet>}
+ </div>;
 }

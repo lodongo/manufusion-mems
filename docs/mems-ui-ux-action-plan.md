@@ -452,3 +452,6 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - Organization AST · Asset catalog shows the library version and counts; there is no import step.
 - Checked at 360, 390 and 768 px, in Daylight and Dark, with no page errors and no horizontal overflow.
 - 2026-12-18: Asset classes tab adds coverage chips and a "Maintained by" column (Assemblies, Whole asset, Specialist review). The chip row scrolls sideways on phones. Organization design shows the load action for equipment whose class defines its assemblies. Checked at 360, 390 and 768 px in Daylight and Dark.
+- 2026-12-18: Added a **Class links** tab to PRC · Asset catalog. It is a selectable RichTable with views (To review, Waiting approval, All) and an action bar that stays on top (Submit, Change link, Dismiss, Approve, Return, Withdraw). Each action opens a sheet showing the affected classes and a reason field (10–500 characters).
+- 2026-12-18: In Organization design, equipment shows its class's asset type with "Use …" and a "What happens" preview (relink, add, keep) before the switch is saved.
+- Both checked at 360, 390 and 768 px in Daylight and Dark: no page errors, no horizontal overflow, and the reason is enforced.
