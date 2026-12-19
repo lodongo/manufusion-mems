@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {engineeringSource} from './assetEngineeringLibrary';
+import {taskDecisionPath} from './safTaskDecision';
+import {pmSafetyRequirements} from './catalogueSafety';
 import {PART} from './assetEngineeringExtension';
 import {enrichAssetActivity,assetEnergyDefaults,statutoryActivitiesForAssembly} from './assetPmMasterDefaults';
 import {deepenStandardType,depthIssues,depthRiskScenarios,validateFailureClasses,DEPTH_REVISION} from './standardTypeDepth';
@@ -36,6 +38,12 @@ test('standard types are completed to full depth: FMEA, timed steps, risk assess
    assert.ok(f.recommendedActions.length>0,f.code+' is addressed by an activity');
   }
   for(const a of d.activities)for(const t of a.tasks as Obj[]){
+   assert.ok(a.governingClass);
+   assert.ok(t.permitCodes.every((c:string)=>a.permits.includes(c)));
+   if(t.risks.length)assert.notEqual(t.decision.verdict.code,'AC01');
+   const draft=t.decisionTree.draftReview;
+   assert.equal(taskDecisionPath(draft.proposedAnswers).decision.code,t.decision.verdict.code);
+   assert.equal(draft.proposedClassCode,t.decision.verdict.code);
    assert.equal(t.durationMinutes,(t.steps as Obj[]).reduce((n,x)=>n+x.minutes,0),t.code+' duration is the sum of its steps');
    if(t.machineState==='STOPPED_ISOLATED'){
     assert.ok(t.steps.some((x:Obj)=>x.phase==='ISOLATE'&&x.holdPoint===true),t.code+' proves zero energy at a hold point');
@@ -66,4 +74,36 @@ test('published depth totals match the generator revision and cover every standa
  assert.equal(totals.intolerableResidual,0);
  const s=p.statistics as Obj;
  assert.equal(s.standardSteps,totals.steps);assert.equal(s.standardRisks,totals.risks);
+});
+
+test('isolated tasks without sources hold both the activity and PM enablement even with a supplied path',()=>{
+ const d=deep('ASM-T-0002');
+ const a=d.activities.find(a=>a.tasks.some((t:Obj)=>t.isolationReviewRequired));
+ assert.ok(a);
+ const t=a.tasks.find((t:Obj)=>t.isolationReviewRequired);
+ assert.equal(t.machineState,'STOPPED_ISOLATED');
+ assert.deepEqual(t.isolationEnergySourceCodes,[]);
+ assert.equal(t.energyAlignment.aligned,false);
+ assert.equal(t.decisionTree.draftReview.scopeGate.answer,'no');
+ assert.equal(t.decisionTree.draftReview.executionAuthorized,false);
+ assert.equal(a.determination.complete,false);
+ assert.ok(a.metadataIssues.some((i:string)=>i.includes(t.code)));
+ assert.match(pmSafetyRequirements(a,'AC03',[]).issue,/isolation/);
+ assert.deepEqual(depthIssues('ASM-T-0002',d),[]);
+ t.isolationReviewRequired=false;
+ assert.ok(depthIssues('ASM-T-0002',d).some(i=>i.includes('unresolved isolation')));
+});
+
+test('a bounded observation with risks goes to assessment without inventing energy exposure',()=>{
+ const d=deep('ASM-T-0001');
+ const a=d.activities.find(a=>a.tasks.some((t:Obj)=>t.machineState==='RUNNING'&&t.risks.length));
+ assert.ok(a);
+ const t=a.tasks.find((t:Obj)=>t.machineState==='RUNNING'&&t.risks.length);
+ assert.equal(t.decision.verdict.code,'AC20');
+ assert.equal(t.decision.answers.nonEnergy,'yes');
+ assert.equal(t.decision.answers.moving,'no');
+ assert.deepEqual(t.isolationEnergySourceCodes,[]);
+ assert.match(pmSafetyRequirements(a,'AC01',[]).issue,/No Risk/);
+ t.decision.verdict.code='AC01';
+ assert.ok(depthIssues('ASM-T-0001',d).some(i=>i.includes('No Risk')));
 });

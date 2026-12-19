@@ -233,7 +233,7 @@ function buildTask(a:Asm,t:Obj,sub:string,report:Obj){
  const exposed=intrusive&&(motion||otherIso);
  const answers:Record<string,string>={routine:sub==='MT02.02'?'yes':'no',stop:['RUNNING','NO_INTERVENTION','CONTROLLED_TEST'].includes(state)?'no':'yes',
   body:state==='STOPPED_ISOLATED'&&motion?'yes':'no',door:state==='STOPPED_ISOLATED'&&motion?'yes':'no',
-  moving:intrusive&&motion?'yes':'no',otherExposure:intrusive&&otherIso?'yes':'no',nonEnergy:f('nonEnergy')?'yes':'no',inching:'no',minorProtected:'no',loss:'no',
+  moving:intrusive&&motion?'yes':'no',otherExposure:intrusive&&otherIso?'yes':'no',nonEnergy:f('nonEnergy')||risks.length?'yes':'no',inching:'no',minorProtected:'no',loss:'no',
   infeasible:state==='CONTROLLED_TEST'&&exposed?'yes':'no',partial:state==='CONTROLLED_TEST'&&exposed?'yes':'no'};
  const profs=hz.map(h=>HZ[h.code].prof?PROFILES[HZ[h.code].prof!]:undefined);
  const applies=(i:number)=>intrusive||HZ[hz[i].code].always;

@@ -24,7 +24,7 @@ function answers(t:Task,ps:Profile[],sub:string){
  const a:Record<string,'yes'|'no'>={
   routine:sub==='MT02.02'?'yes':'no',stop:t.st==='R'||t.st==='X'?'no':'yes',
   body:f('body')||(intrusive&&ps.some(p=>p.flags.moving))?'yes':'no',door:f('door')||(t.st==='I'&&ps.some(p=>p.flags.moving))?'yes':'no',
-  moving:f('moving')?'yes':'no',otherExposure:f('other')?'yes':'no',nonEnergy:f('nonEnergy')?'yes':'no',inching:f('inching')?'yes':'no',
+  moving:f('moving')?'yes':'no',otherExposure:f('other')?'yes':'no',nonEnergy:f('nonEnergy')||ps.length?'yes':'no',inching:f('inching')?'yes':'no',
   minorProtected:f('minor')?'yes':'no',loss:'no',infeasible:f('live')?'yes':'no',partial:f('partial')?'yes':'no',
  };
  return {...a,...(t.q||{})};

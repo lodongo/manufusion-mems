@@ -300,11 +300,13 @@ function normalizeTask(m:Masters,is:Issues,path:string,raw:Obj,code:string,seque
  const rawRisks=(Array.isArray(raw?.risks)?raw.risks:[]).slice(0,15),riskCodes=assignCodes(is,path+'.risks',rawRisks,code+'-R',2);
  const risks=rawRisks.map((r:Obj,i:number)=>normalizeRisk(m,is,path+'.risks['+i+']',r,riskCodes[i]));
  const decision=taskDecision(m,is,path+'.decision',raw?.decision||{});
+ if(decision.verdict.code==='AC01'&&risks.length)is.err(path+'.decision','No Risk contradicts the task risk assessments. Reassess the exposure and permit questions.');
  if(decision.verdict.code&&decision.verdict.code!=='AC01'&&!risks.length)is.err(path+'.risks','a risk-bearing task needs at least one hazard risk assessment');
  if(new Set(risks.map((r:Obj)=>r.hazardCode)).size!==risks.length)is.err(path+'.risks','each hazard once per task');
  const taskHazards=new Set(risks.map((r:Obj)=>r.hazardCode));
  for(const s of steps)for(const h of s.hazardCodes)if(!taskHazards.has(h))is.err(path+'.steps['+(s.step-1)+'].hazardCodes','hazard '+h+' has no risk assessment in this task');
  const energySourceCodes=refCodes(is,path+'.energySourceCodes',raw?.energySourceCodes,m.energy,'hazardous energy source',{max:20});
+ if(machineState==='STOPPED_ISOLATED'&&!energySourceCodes.length)is.err(path+'.energySourceCodes','Isolation requires a controlled energy source.');
  for(const r of risks)if(r.energySourceCode&&!energySourceCodes.includes(r.energySourceCode))is.err(path,'risk '+r.code+' energy '+r.energySourceCode+' is not in the task energy sources');
  return {
   code,sequence,name:reqText(is,path+'.name',raw?.name,160,4),nature,machineState,objective:optText(raw?.objective,400),
@@ -322,7 +324,11 @@ function normalizeTask(m:Masters,is:Issues,path:string,raw:Obj,code:string,seque
  };
 }
 
-const classRank=(c:string)=>c==='AC01'?0:c==='AC02'?1:['AC03','AC06'].includes(c)?2:['AC22','AC05'].includes(c)?3:2;
+// A general assessment cannot displace a specific isolation or exception path.
+const classRank=(c:string)=>c==='AC01'?0:c==='AC20'?1:c==='AC02'?2:['AC22','AC05'].includes(c)?4:3;
+export function governingClassOf(verdicts:string[]){
+ return verdicts.slice().sort((a,b)=>classRank(b)-classRank(a))[0]||'';
+}
 function normalizeActivity(m:Masters,is:Issues,path:string,raw:Obj,code:string,fmCodes:Set<string>){
  const sub=m.subcategories.get(String(raw?.subcategoryCode||''));
  if(!sub)is.err(path+'.subcategoryCode','unknown maintenance subcategory '+JSON.stringify(raw?.subcategoryCode));
@@ -341,7 +347,7 @@ function normalizeActivity(m:Masters,is:Issues,path:string,raw:Obj,code:string,f
  const nature=NATURES.includes(raw?.nature)?raw.nature:'';
  if(!nature)is.err(path+'.nature','CHECK, DO or CHECK_AND_DO required');
  const verdicts=tasks.map((t:Obj)=>t.decision.verdict.code).filter(Boolean);
- const governing=verdicts.slice().sort((a:string,b:string)=>classRank(b)-classRank(a))[0]||'';
+ const governing=governingClassOf(verdicts);
  return {
   code,name:reqText(is,path+'.name',raw?.name,160,4),categoryCode:sub?.categoryCode||'',categoryName:sub?.categoryName||'',subcategoryCode:sub?.code||'',subcategoryName:sub?.name||'',
   activityTypeCode,activityTypeName:ACTIVITY_TYPE_CODES.get(activityTypeCode)?.name||'',

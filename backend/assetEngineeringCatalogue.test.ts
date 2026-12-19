@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readdirSync,readFileSync} from 'node:fs';
 import {engineeringSource} from './assetEngineeringLibrary';
 import {libraryActivityShape,frequencyOf,riskLevelOf,rankMatches,matchScore,isLibraryReference,libraryReference} from './assetEngineeringCatalogue';
+import {pmSafetyRequirements,catalogueSafetySummary} from './catalogueSafety';
 import {taskDecisionPath} from './safTaskDecision';
 import {defaultMaintenanceRiskMatrix,scoreMaintenanceRisk} from './maintenanceTaskRisk';
 import {normalizeAssetActivityReference} from './maintenanceTaskAssessment';
@@ -21,6 +22,16 @@ test('every library activity converts to the maintenance consumer shape with com
  for(const asm of assemblies)for(const act of asm.activities){
   const {activity:a,risks:r,hazards:h}=libraryActivityShape(asm,act,'gh-test-release','test');
   activities++;
+  assert.ok(a.governingClass,a.code);
+  assert.equal(a.governingClass,act.governingClass);
+  assert.deepEqual(a.permits,act.permits);
+  assert.deepEqual(a.permits,[...new Set(a.tasks.flatMap(t=>t.permitCodes))]);
+  assert.deepEqual(catalogueSafetySummary(a).permits,act.permits);
+  const pm=pmSafetyRequirements(a,a.governingClass,a.tasks);
+  assert.equal(pm.governingClass,act.governingClass);
+  assert.ok(act.permits.every((p:string)=>pm.permitCodes.includes(p)));
+  assert.equal(!!pm.issue,a.isolationReviewRequired);
+  assert.equal(a.determination.complete,!a.isolationReviewRequired);
   assert.ok(a.name&&a.maintenanceCategoryCode&&a.maintenanceSubcategoryCode.startsWith(a.maintenanceCategoryCode+'.'),a.code);
   assert.ok(machine.has(a.machineState)&&modes.has(a.activityModeCode)&&levels.has(a.riskLevelCode),a.code+' controlled references');
   if(a.frequency)assert.ok(units.has(a.frequency.unit)&&Number.isInteger(a.frequency.cycleLength)&&a.frequency.cycleLength>0,a.code+' frequency');
@@ -36,7 +47,15 @@ test('every library activity converts to the maintenance consumer shape with com
    const draft=t.decisionTree.draftReview as {proposedAnswers:Record<string,string>;proposedClassCode:string};
    const path=taskDecisionPath(draft.proposedAnswers);
    assert.equal(path.decision.code,draft.proposedClassCode,t.code+' verdict');
-   if(t.machineState==='STOPPED_ISOLATED')assert.deepEqual(t.isolationEnergySourceCodes,t.energySourceCodes);
+   if(t.riskProfileRefs.length)assert.notEqual(path.decision.code,'AC01',t.code);
+   const source=act.tasks.find((x:{code:string})=>x.code===t.code);
+   assert.deepEqual(t.decisionTree.draftReview.additionalClassCodes,source.decision.additionalClasses);
+   assert.deepEqual(t.permitCodes,source.decision.permits);
+   if(t.machineState==='STOPPED_ISOLATED'){
+    assert.deepEqual(t.isolationEnergySourceCodes,t.energySourceCodes);
+    assert.equal(t.isolationReviewRequired,path.decision.code!=='AC03');
+    if(t.isolationReviewRequired)assert.equal(t.decisionTree.draftReview.conclusionStatus,'review_required');
+   }
    for(const ref of t.riskProfileRefs){
     risks++;
     const risk=r.find(x=>x.code===ref),hazard=h.find(x=>x.profileCode===ref);

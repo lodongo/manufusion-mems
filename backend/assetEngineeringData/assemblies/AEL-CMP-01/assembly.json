@@ -461,7 +461,8 @@
   "intolerableResidual": 0,
   "tasksByClass": {
    "AC03": 28,
-   "AC01": 13
+   "AC20": 12,
+   "AC01": 1
   }
  },
  "references": [
