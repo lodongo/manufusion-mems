@@ -5,7 +5,7 @@ import { Alert } from '../components/ui';
 import { Button, Card, Spinner, useLoad } from '../admin/kit';
 import { durationText } from '../shared/maintenanceDuration';
 type Row=Record<string,unknown>;
-type Defaults={reviewStatus?:{state:string;approvedBy:string;approvedAt:string}|null;scopeBasis?:{basisName:string;managedBy:string;reason:string}|null;selectedMappingCode?:string;available:boolean;version:string;pinned:boolean;assemblies:Row[];coverage:Row|null;assembly?:Row;classification?:Row[];activities?:Row[];risks?:Row[];hazards?:Row[]};
+type Defaults={candidate?:boolean;scopeBasis?:{basisName:string;managedBy:string;reason:string}|null;selectedMappingCode?:string;available:boolean;version:string;pinned:boolean;assemblies:Row[];coverage:Row|null;assembly?:Row;classification?:Row[];activities?:Row[];risks?:Row[];hazards?:Row[]};
 const rows=(v:unknown):Row[]=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)) as Row[]:[];
 const codes=(v:unknown):string[]=>Array.isArray(v)?v.filter((x):x is string=>typeof x==='string'):[];
 const text=(v:unknown)=>v===null||v===undefined?'Not specified':String(v);
@@ -50,7 +50,7 @@ export default function AssetMaintenanceDefaults({tag,classCode,assemblyId,asset
  return <Card className='space-y-3'>
  <div className='flex items-center gap-2'><Wrench className='h-5 w-5 text-brand'/><h3 className='font-semibold'>Maintenance reference</h3></div>
  <p className='text-xs text-soft'>{d.version} · {d.assemblies.length} {d.assemblies.length===1?'assembly':'assemblies'}</p>
- {d.reviewStatus&&<p className='text-xs text-soft'>{d.reviewStatus.state==='approved'?'Standard type accepted by '+d.reviewStatus.approvedBy+'. Sites still adopt activities under their own review.':'Standard type: not yet accepted by engineering; confirm before relying on it.'}</p>}
+ {d.candidate&&<p className='text-xs text-soft'>Standard library type. Sites adopt activities under their own review.</p>}
  <Alert tone='warn'>Reference only: verify installed configuration, quantities, OEM method and site risk controls. Asset approval does not authorize these activities for execution.</Alert>
  <nav aria-label='Maintenance defaults breadcrumb' className='flex flex-wrap items-center gap-1 text-xs'>{crumbs.map((c,i)=><span key={i} className='flex gap-1 items-center'>{i>0&&<ChevronRight className='h-3 w-3'/>}<button type='button' onClick={c.click} className='rounded border border-line px-2 py-1 text-left'>{c.name}</button></span>)}</nav>
  {!mapping?<><h4 className='font-semibold text-sm'>Default assemblies</h4>{!d.assemblies.length&&<p className='text-sm text-soft'>No mapped default assemblies for this class. {text(d.coverage?.scope)}</p>}{d.assemblies.map(a=><Tile key={code(a)} name={title(a)} detail={code(a)+' · installed applicability not verified'} onClick={()=>reset(code(a))}/>)}</>:

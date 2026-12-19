@@ -8,7 +8,6 @@ import {audit} from './audit';
 import {libraryDictionary,releaseDictionary,classAssemblyMappings,classMaintenanceMode,classScopeBasis} from './libraryDictionary';
 import {activeLibrary,libraryAssets} from './assetEngineeringCatalogue';
 import {CLASS_LINKS,CLASS_LINKS_VERSION,resetClassLinkMemo} from './classAssetLinkStore';
-import {CANDIDATE_REVIEWS,CANDIDATE_REVIEWS_VERSION,approvedCandidates,resetCandidateReviewMemo,reviewStatus} from './standardTypeAcceptance';
 import {candidateActivities} from './libraryStandardTypes';
 import {activeEngineeringRelease,readReleaseHeader,readReleasePart} from './assetEngineeringLibrary';
 import {CANDIDATE_CODE,CLASS_CODE,PART} from './assetEngineeringExtension';
@@ -41,26 +40,17 @@ function record(ctx:StaffContext,action:string,label:string,details:Obj){
 // ---------------------------------------------------------------------------------------------------------------
 // Standard assembly types: accepted or revoked directly by a MEMS administrator, and coverage depth.
 // ---------------------------------------------------------------------------------------------------------------
-const typeCodesOf=(v:unknown,max=300)=>{const a=Array.isArray(v)?[...new Set(v.map(str))]:[];if(!a.length)throw new HttpError(400,'Select at least one standard type.');if(a.length>max)throw new HttpError(400,'Select at most '+max+' types per batch.');if(a.some(c=>!CANDIDATE_CODE.test(c)))throw new HttpError(400,'Invalid generic type code.');return a;};
-async function bumpReviewVersion(){
- const v=await getDoc(CANDIDATE_REVIEWS_VERSION);
- const data={version:String((Number(v?.data.version)||0)+1),updatedAt:nowIso()};
- if(!(v?await writeDoc(CANDIDATE_REVIEWS_VERSION,data,{updateTime:v.updateTime}):await writeDoc(CANDIDATE_REVIEWS_VERSION,data,{exists:false})))throw new HttpError(409,'Standard type acceptance changed at the same time. Retry.');
- resetCandidateReviewMemo();
-}
-/** How deeply each class is covered: full asset type, standard types accepted or not yet accepted, or a recorded scope. */
+/** How each class is covered: a full asset type, its standard assemblies, or a recorded scope. */
 async function classDepth(){
- const [d,reviews]=await Promise.all([libraryDictionary(),approvedCandidates()]);
+ const d=await libraryDictionary();
  const depth=new Map<string,string>();
  for(const c of d.classes.values()){
   const mode=classMaintenanceMode(c),code=str(c.code);
   if(str(c.engineeringAssetCode))depth.set(code,'full');
-  else if(mode==='assemblies'||mode==='whole_asset'){
-   const maps=classAssemblyMappings(d,code);
-   depth.set(code,maps.every(m=>reviews.approved.has(str(m.assemblyCode)))?'standard_accepted':'standard_pending');
-  }else depth.set(code,mode);
+  else if(mode==='assemblies'||mode==='whole_asset')depth.set(code,'standard');
+  else depth.set(code,mode);
  }
- return {d,reviews,depth};
+ return {d,depth};
 }
 
 export const libraryAdminRoutes={
@@ -80,10 +70,10 @@ export const libraryAdminRoutes={
   const d=await libraryDictionary(),c=d.classes.get(code);
   if(!c)throw new HttpError(404,'Asset class not found in the active library release.');
   const attrs=(Array.isArray(c.attributes)?c.attributes:[]).map(a=>{const x=d.attributes.get(str(a))||{};return {code:str(a),name:str(x.name)||str(x.label),dataType:str(x.dataType),unit:str(x.unit),required:Array.isArray(c.requiredAttributes)&&c.requiredAttributes.includes(a)};});
-  const [lib,reviews,proposals]=await Promise.all([libraryAssets(),approvedCandidates(),proposalsOf(d.releaseId)]);
+  const [lib,proposals]=await Promise.all([libraryAssets(),proposalsOf(d.releaseId)]);
   const assetCode=str(c.engineeringAssetCode),asset=assetCode?lib.assets.find(a=>a.code===assetCode)||null:null;
   const proposal=proposals.find(p=>str(p.classCode)===code)||null;
-  const assemblies=classAssemblyMappings(d,code).map(m=>({...m,reviewStatus:reviewStatus(str(m.assemblyCode),reviews.approved).state}));
+  const assemblies=classAssemblyMappings(d,code);
   return {releaseId:d.releaseId,libraryVersion:d.version,assetClass:c,attributes:attrs,maintenanceMode:classMaintenanceMode(c),scopeBasis:classScopeBasis(c),assemblies,
    assetType:asset?{code:asset.code,name:asset.name,assetGroup:asset.assetGroup,description:asset.description,assemblies:asset.assemblies}:null,
    proposal:proposal?{assetCode:str(proposal.assetCode),assetName:lib.assets.find(a=>a.code===str(proposal.assetCode))?.name||'',confidence:str(proposal.confidence),reason:str(proposal.reason)}:null,
@@ -166,47 +156,26 @@ export const libraryAdminRoutes={
   const groups=names(d.groups);
   const byGroup=new Map<string,Record<string,number>>();
   for(const c of d.classes.values()){
-   const g=str(c.groupCode),row=byGroup.get(g)||{classes:0,full:0,standard_accepted:0,standard_pending:0,outside_engineering:0,specialist_plan:0,unassigned:0};
+   const g=str(c.groupCode),row=byGroup.get(g)||{classes:0,full:0,standard:0,outside_engineering:0,specialist_plan:0,unassigned:0};
    row.classes++;row[depth.get(str(c.code))||'unassigned']=(row[depth.get(str(c.code))||'unassigned']||0)+1;byGroup.set(g,row);
   }
   const rows=[...byGroup.entries()].map(([g,r])=>({groupCode:g,group:groups.get(g)||g,...r,fullPercent:Math.round(100*r.full/Math.max(1,r.classes))})).sort((a,b)=>a.groupCode.localeCompare(b.groupCode));
-  const total=rows.reduce((t,r)=>{for(const k of ['classes','full','standard_accepted','standard_pending','outside_engineering','specialist_plan','unassigned'])t[k]=(t[k]||0)+Number((r as Record<string,unknown>)[k]||0);return t;},{} as Record<string,number>);
+  const total=rows.reduce((t,r)=>{for(const k of ['classes','full','standard','outside_engineering','specialist_plan','unassigned'])t[k]=(t[k]||0)+Number((r as Record<string,unknown>)[k]||0);return t;},{} as Record<string,number>);
   return {libraryVersion:d.version,releaseId:d.releaseId,rows,total};
  })],
  'POST /api/admin/asset/engineering/standard-types':[staff('admin.asset.engineering.standard_types','read',async ctx=>{
   const releaseId=await activeEngineeringRelease();
-  const [{d,reviews,depth},rel]=await Promise.all([classDepth(),readReleaseHeader(releaseId)]);
+  const [{d,depth},rel]=await Promise.all([classDepth(),readReleaseHeader(releaseId)]);
   const using=new Map<string,{classes:number;onFull:number}>();
   for(const c of d.classes.values())for(const m of classAssemblyMappings(d,str(c.code))){
    const k=str(m.assemblyCode),u=using.get(k)||{classes:0,onFull:0};u.classes++;if(depth.get(str(c.code))==='full')u.onFull++;using.set(k,u);
   }
   const rowsOut=rows(rel.candidates).map(c=>{
-   const code=str(c.code),a=reviews.approved.get(code),u=using.get(code)||{classes:0,onFull:0};
+   const code=str(c.code),u=using.get(code)||{classes:0,onFull:0};
    const st=isObj(c.statistics)?c.statistics:{};
    return {code,name:str(c.name),family:str(c.family),activities:Number(st.activities)||0,tasks:Number(st.tasks)||0,coverageComplete:isObj(st.coverage)&&st.coverage.complete===true,
-    classes:u.classes,classesOnFullType:u.onFull,state:a?'approved':'review_required',
-    approvedBy:a?.approvedBy||'',approvedAt:a?.approvedAt||''};
+    classes:u.classes,classesOnFullType:u.onFull};
   });
-  const count=(st:string)=>rowsOut.filter(r=>r.state===st).length;
-  return {libraryVersion:d.version,rows:rowsOut,canWrite:ctx.role!=='mems_support',summary:{types:rowsOut.length,approved:count('approved'),reviewRequired:count('review_required'),inUse:rowsOut.filter(r=>r.classes>0).length}};
- })],
- // Accept standard types as the reference (or revoke an acceptance) directly. Reason required, audited.
- 'POST /api/admin/asset/engineering/standard-types/set':[staff('admin.asset.engineering.standard_types.set','write',async ctx=>{
-  const reason=reasonOf(ctx.body.reason),codes=typeCodesOf(ctx.body.codes),action=str(ctx.body.action)==='revoke'?'revoke':'approve',at=nowIso();
-  const releaseId=await activeEngineeringRelease();
-  const known=new Set(rows((await readReleaseHeader(releaseId)).candidates).map(c=>str(c.code)));
-  const reviews=await approvedCandidates();let changed=0;const failures:string[]=[];
-  for(const code of codes){
-   if(!known.has(code)){failures.push(code+': not in the active library');continue;}
-   if(action==='approve'&&reviews.approved.has(code)){failures.push(code+': already accepted');continue;}
-   if(action==='revoke'&&!reviews.approved.has(code)){failures.push(code+': not accepted');continue;}
-   const doc=await getDoc(CANDIDATE_REVIEWS+'/'+code),x=doc?.data||{};
-   const data={...x,code,effective:{approved:action==='approve',approvedBy:who(ctx),approvedByUid:ctx.uid,approvedAt:at,approvalReason:reason},
-    log:logged(x,{at,by:who(ctx),event:action==='approve'?'accepted':'revoked',reason})};
-   if(doc?await writeDoc(CANDIDATE_REVIEWS+'/'+code,data,{updateTime:doc.updateTime}):await writeDoc(CANDIDATE_REVIEWS+'/'+code,data,{exists:false}))changed++;else failures.push(code+': changed at the same time');
-  }
-  if(changed)await bumpReviewVersion();
-  await record(ctx,action==='approve'?'asset.engineering.standard_types.accept':'asset.engineering.standard_types.revoke','Standard assembly types',{changed,failures:failures.length,reason,codes:codes.slice(0,80)});
-  return {ok:failures.length===0,changed,failures};
+  return {libraryVersion:d.version,rows:rowsOut,summary:{types:rowsOut.length,inUse:rowsOut.filter(r=>r.classes>0).length}};
  })],
 };
