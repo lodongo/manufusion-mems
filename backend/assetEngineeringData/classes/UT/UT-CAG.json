@@ -3010,6 +3010,7 @@
     "Statutory inspection required"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0064",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",

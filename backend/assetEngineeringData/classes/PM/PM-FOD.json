@@ -10432,6 +10432,7 @@
     "Statutory inspection required"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0080",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
@@ -13702,6 +13703,7 @@
     "Cooling capacity"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0079",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",

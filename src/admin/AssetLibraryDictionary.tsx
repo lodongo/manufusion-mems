@@ -132,7 +132,7 @@ function ClassLinks(){
  const pick=(kind:Action['kind'],assetCode?:string)=>{setMsg(null);setReason('');setAction({kind,rows:chosen,assetCode});};
  const reasonOk=reason.trim().length>=10&&reason.trim().length<=500;
  return <div className='flex min-h-0 flex-col gap-2'>
-  <div className='flex gap-2 overflow-x-auto text-xs' aria-label='Class link summary'>{([['Proposals',s.proposals],['High',s.high],['Medium',s.medium],['To review',s.proposed],['Applied',s.applied],['Dismissed',s.dismissed],['Classes linked',s.linkedClasses]] as Array<[string,number]>).map(([k,v])=><span key={k} className='shrink-0 whitespace-nowrap'><Badge tone='muted'>{k} {v}</Badge></span>)}</div>
+  <div className='flex gap-2 overflow-x-auto text-xs' aria-label='Class link summary'>{([['Classes linked',s.linkedClasses],['Proposals',s.proposals],['High',s.high],['Medium',s.medium],['To review',s.proposed],['Applied',s.applied],['Dismissed',s.dismissed]] as Array<[string,number]>).filter(([k,v])=>k==='Classes linked'||v>0).map(([k,v])=><span key={k} className='shrink-0 whitespace-nowrap'><Badge tone='muted'>{k} {v}</Badge></span>)}</div>
   <div className='sticky top-0 z-10 space-y-2 bg-page py-1'>
    <div className='flex gap-2 overflow-x-auto' role='tablist' aria-label='Class link view'>{([['review','To review'],['applied','Applied'],['all','All']] as const).map(([k,l])=><button key={k} role='tab' aria-selected={view===k} type='button' onClick={()=>{setView(k);setSelected([]);}} className={'min-h-11 shrink-0 rounded-xl px-4 text-sm font-semibold '+(view===k?'bg-brand text-onbrand':'border border-line text-soft')}>{l}</button>)}</div>
    {x.canWrite&&<div className='flex gap-2 overflow-x-auto' aria-label='Actions for selected classes'>

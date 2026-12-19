@@ -199,7 +199,7 @@ export default function CostCenterUtilitySupplies({costCenterId,onBack}:{
         <div className='mt-2 space-y-2'>
          {review.consumers.map(c=><div className='rounded-lg bg-page p-2 text-xs' key={c.equipmentId}>
           <p className='font-semibold'>{c.name} · {c.equipmentId}</p>
-          <p>{num(c.demand)} {review.determinant?.unit||''} · {c.legacy?'Historical direct supply; migration needed':'Cost-centre distribution'}</p>
+          <p>{num(c.demand)} {review.determinant?.unit||''} · {c.legacy?'Historical direct supply; move to cost-centre distribution':'Cost-centre distribution'}</p>
           {c.gaps.map((g,i)=><p className='text-amber-600' key={i}>{g.message}</p>)}
          </div>)}
         </div>

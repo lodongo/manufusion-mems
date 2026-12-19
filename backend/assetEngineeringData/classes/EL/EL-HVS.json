@@ -3561,6 +3561,7 @@
     "Secondary voltage"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0101",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",

@@ -1001,6 +1001,7 @@
     "Calibration required"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0081",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -1273,6 +1274,7 @@
     "Calibration required"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0081",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -1543,6 +1545,7 @@
     "Calibration required"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0081",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -2088,6 +2091,7 @@
     "Calibration required"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0081",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -2363,6 +2367,7 @@
     "Calibration required"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0081",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -2643,6 +2648,7 @@
     "Weighing capacity"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0081",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -2924,6 +2930,7 @@
     "Weighing capacity"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0081",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -3486,6 +3493,7 @@
     "Weighing capacity"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0081",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -4048,6 +4056,7 @@
     "Weighing capacity"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0081",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",

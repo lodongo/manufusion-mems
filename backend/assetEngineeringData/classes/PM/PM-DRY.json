@@ -2569,6 +2569,7 @@
     "Heat exchanger type"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0076",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -3478,6 +3479,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0077",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",

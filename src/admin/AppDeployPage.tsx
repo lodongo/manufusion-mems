@@ -4,7 +4,7 @@ import { Badge, Card } from './kit';
 
 /** Read-only hosting panel. Infrastructure changes happen outside the app. */
 export default function AppDeployPage() {
-    return <Screen title='MEMS Hosting' subtitle='Independent deployment foundation · migration status' actions={<Badge>Read-only</Badge>}>
+    return <Screen title='MEMS Hosting' subtitle='Where MEMS runs and how releases are controlled' actions={<Badge>Read-only</Badge>}>
         <div className='grid gap-3 sm:grid-cols-2'>
             <Card>
                 <h2 className='flex items-center gap-2 text-sm font-semibold text-ink'><Rocket className='h-5 w-5 text-brandsoft'/> Application</h2>
@@ -19,11 +19,11 @@ export default function AppDeployPage() {
             </Card>
         </div>
         <Card>
-            <h2 className='flex items-center gap-2 text-sm font-semibold text-ink'><ShieldCheck className='h-5 w-5 text-brandsoft'/> Migration safeguards</h2>
-            <p className='mt-2 text-sm text-muted'>Independent hosting requires verified IAM, environment-specific Firebase authentication, isolated Cloud Storage and authorized release procedures. This page does not change infrastructure or run migrations.</p>
+            <h2 className='flex items-center gap-2 text-sm font-semibold text-ink'><ShieldCheck className='h-5 w-5 text-brandsoft'/> Hosting safeguards</h2>
+            <p className='mt-2 text-sm text-muted'>Hosting uses verified IAM, environment-specific Firebase authentication, isolated Cloud Storage and authorized release procedures. Releases go through the GitHub deployment workflow; this page does not change infrastructure.</p>
         </Card>
         <Card>
-            <p className='flex items-start gap-2 text-sm text-muted'><Info className='h-4 w-4 shrink-0'/>Chat currently uses a 12-second authenticated refresh, pending independent real-time messaging. Do not enable commercial production until realtime and payment callbacks are verified.</p>
+            <p className='flex items-start gap-2 text-sm text-muted'><Info className='h-4 w-4 shrink-0'/>Chat uses a 12-second authenticated refresh. Verify real-time messaging and payment callbacks before enabling commercial production.</p>
         </Card>
     </Screen>;
 }

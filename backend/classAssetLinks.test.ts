@@ -10,11 +10,19 @@ import {libraryReference} from './assetEngineeringCatalogue';
 const p=engineeringSource();
 const part=(code:string)=>JSON.parse(p.parts.find(x=>x.code===code)!.json);
 
-test('class link proposals are published, validated and never override a curated link',()=>{
+test('every class has a decided engineering basis: linked to an asset type or kept on its standard assemblies',()=>{
  assert.deepEqual(p.errors,[]);
  const s=p.statistics as Record<string,number>;
  const props=part(PART.proposals).proposals as Array<Record<string,string>>;
- assert.equal(s.classLinkProposals,props.length);assert.ok(props.length>=200);
+ assert.equal(s.classLinkProposals,props.length);assert.equal(props.length,0,'no suggested links are left open');
+ const review=readFileSync(new URL('../docs/catalogues/class-asset-type-review.csv',import.meta.url),'utf8').trim().split('\n').slice(1);
+ const linked=new Map((p.classCategories.flatMap(c=>part(PART.classes(c))) as Array<Record<string,any>>).map(c=>[c.code,c.engineeringAssetCode]));
+ assert.equal(s.classesLinkedToEngineeringAssets,[...linked.values()].filter(Boolean).length);
+ for(const line of review){
+  const [classCode,,assetCode,,decision]=line.match(/("([^"]|"")*"|[^,]*)(,|$)/g)!.map(c=>c.replace(/,$/,'').replace(/^"|"$/g,''));
+  if(decision==='Linked')assert.equal(linked.get(classCode),assetCode,classCode+' is linked');
+  else assert.equal(linked.get(classCode),undefined,classCode+' keeps its standard assemblies');
+ }
  const classes=new Map((p.classCategories.flatMap(c=>part(PART.classes(c))) as Array<Record<string,any>>).map(c=>[c.code,c]));
  const assets=new Set((p.index as {assets:Array<{code:string}>}).assets.map(a=>a.code));
  for(const x of props){

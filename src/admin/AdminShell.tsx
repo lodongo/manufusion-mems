@@ -95,7 +95,7 @@ export default function AdminShell({
                     { key: 'automation_center', label: 'Automation Center', Icon: Activity },
                     { key: 'fx_monitor', label: 'FX automation and rates', Icon: Coins },
                     { key: 'firestore', label: 'Database explorer', Icon: FolderTree },
-                    { key: 'appdeploy', label: 'Hosting migration', Icon: Activity },
+                    { key: 'appdeploy', label: 'Hosting', Icon: Activity },
                 ] : []),
             ],
         },
