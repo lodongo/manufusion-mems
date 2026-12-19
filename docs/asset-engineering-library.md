@@ -60,7 +60,13 @@ When a class is linked, new equipment of that class loads the asset type's fully
 
 ### Standard assembly types
 
-- Standard types carry broad activities and tasks, with risk scenario references, durations and skills.
+- Every standard type is complete to the same depth as a fully written assembly:
+  - **Failure modes (FMEA):** each failure indicator maps to a failure class (`failureClasses` and `failureIndicators` in `standard-types/catalogue.json`). Each class is linked to the failure characteristic and failure mode masters. Each mode has a mechanism, causes, local and end effects, detection methods, severity, occurrence, detection and RPN. Every mode is addressed by at least one activity.
+  - **Tasks:** machine state, timed steps (prepare, isolate and prove zero energy at a hold point, execute, test, reinstate, record), acceptance criteria, follow-up, crew, PPE and permits. The duration is the sum of the steps.
+  - **Risk assessments:** each task has its own risks with hazard, energy source, exposure, consequence, injuries, initial rating, controls in hierarchy order with instructions and verification, and a residual rating. No residual is above the tolerable limit.
+  - **Safety decision:** the SAF decision tree is answered for every task and gives its safety class.
+- The depth is produced by `backend/standardTypeDepth.ts` from the type's own content and the controlled masters. It is the same every time, so it is not stored twice. Hand-written failure modes, steps, risks or decisions in a type's file are kept as written.
+- `standard-depth.json` records the totals. The build and the release both fail if any type is incomplete or the totals differ.
 - A MEMS administrator can accept a type as the engineering reference for classes that have no full asset type. Acceptance never authorizes execution.
 
 ## Source of truth: GitHub
@@ -120,7 +126,7 @@ Where tabs appear in Browse:
 
 - a class has Asset type, Standard assemblies, Attributes, Scope and Asset type link;
 - a fully written assembly has Activities, Failure modes, Components and Not applicable;
-- a standard type has Activities and Not applicable;
+- a standard type has Activities, Failure modes and Not applicable; its tasks show details (with safety class and permits), steps and risks;
 - a task has Details, Steps and Risks.
 
 Link and acceptance changes apply directly. Each requires a reason of 10–500 characters and is audited (`asset.engineering.class_links.apply`, `…dismiss`, `asset.engineering.standard_types.accept`, `…revoke`).
@@ -141,5 +147,6 @@ The library is reference engineering content:
 
 - Installed equipment manuals, OEM limits, site isolation procedures, the organization risk matrix and legal requirements govern at adoption.
 - Durations are planning estimates.
+- Standard type failure ratings, steps and risk ratings are engineering defaults for the type; site conditions and the installed equipment govern.
 - Measurement limits come from the installed equipment specification.
 - Nothing in the library authorizes execution.
