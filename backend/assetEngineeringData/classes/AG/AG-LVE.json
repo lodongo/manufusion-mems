@@ -105,16 +105,6 @@
   "attributeCount": 67,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708070",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008070"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808070"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -125,7 +115,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708070",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008070"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808070"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -143,8 +143,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FARM_EQUIPMENT",
@@ -170,29 +169,10 @@
     "Milking units / points",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AG-LVE-DAI-001-ASM-001",
-    "AG-LVE-DAI-001-ASM-002",
-    "AG-LVE-DAI-001-ASM-003",
-    "AG-LVE-DAI-001-ASM-004",
-    "AG-LVE-DAI-001-ASM-005",
-    "AG-LVE-DAI-001-ASM-006",
-    "AG-LVE-DAI-001-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "agriculture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -205,10 +185,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0871"
    },
    {
@@ -219,10 +198,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0872"
    },
    {
@@ -233,10 +211,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0873"
    },
    {
@@ -247,10 +224,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0874"
    },
    {
@@ -261,10 +237,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0875"
    },
    {
@@ -275,10 +250,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0876"
    },
    {
@@ -289,10 +263,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0877"
    }
   ]
@@ -403,16 +376,6 @@
   "attributeCount": 67,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708070",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008070"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808070"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -423,7 +386,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708070",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008070"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808070"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -441,8 +414,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FARM_EQUIPMENT",
@@ -468,29 +440,10 @@
     "Milking units / points",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AG-LVE-DAI-002-ASM-001",
-    "AG-LVE-DAI-002-ASM-002",
-    "AG-LVE-DAI-002-ASM-003",
-    "AG-LVE-DAI-002-ASM-004",
-    "AG-LVE-DAI-002-ASM-005",
-    "AG-LVE-DAI-002-ASM-006",
-    "AG-LVE-DAI-002-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "agriculture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -503,10 +456,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0871"
    },
    {
@@ -517,10 +469,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0872"
    },
    {
@@ -531,10 +482,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0873"
    },
    {
@@ -545,10 +495,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0874"
    },
    {
@@ -559,10 +508,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0875"
    },
    {
@@ -573,10 +521,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0876"
    },
    {
@@ -587,10 +534,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0877"
    }
   ]
@@ -713,16 +659,6 @@
   "attributeCount": 75,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708070",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008070"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808070"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -733,7 +669,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708070",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008070"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808070"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -754,8 +700,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FARM_EQUIPMENT",
@@ -784,29 +729,10 @@
     "Refrigerant",
     "Refrigerant charge",
     "Cooling capacity"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AG-LVE-DAI-003-ASM-001",
-    "AG-LVE-DAI-003-ASM-002",
-    "AG-LVE-DAI-003-ASM-003",
-    "AG-LVE-DAI-003-ASM-004",
-    "AG-LVE-DAI-003-ASM-005",
-    "AG-LVE-DAI-003-ASM-006",
-    "AG-LVE-DAI-003-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "agriculture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -819,10 +745,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0871"
    },
    {
@@ -833,10 +758,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0872"
    },
    {
@@ -847,10 +771,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0873"
    },
    {
@@ -861,10 +784,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0874"
    },
    {
@@ -875,10 +797,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0875"
    },
    {
@@ -889,10 +810,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0876"
    },
    {
@@ -903,10 +823,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0877"
    }
   ]
@@ -1018,16 +937,6 @@
   "attributeCount": 69,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708070",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008070"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808070"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1038,7 +947,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708070",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008070"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808070"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1056,8 +975,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FARM_EQUIPMENT",
@@ -1083,29 +1001,10 @@
     "Asset name",
     "Lifecycle status",
     "Quantity"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AG-LVE-DAI-004-ASM-001",
-    "AG-LVE-DAI-004-ASM-002",
-    "AG-LVE-DAI-004-ASM-003",
-    "AG-LVE-DAI-004-ASM-004",
-    "AG-LVE-DAI-004-ASM-005",
-    "AG-LVE-DAI-004-ASM-006",
-    "AG-LVE-DAI-004-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "agriculture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -1118,10 +1017,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0871"
    },
    {
@@ -1132,10 +1030,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0872"
    },
    {
@@ -1146,10 +1043,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0873"
    },
    {
@@ -1160,10 +1056,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0874"
    },
    {
@@ -1174,10 +1069,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0875"
    },
    {
@@ -1188,10 +1082,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0876"
    },
    {
@@ -1202,10 +1095,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0877"
    }
   ]
@@ -1316,16 +1208,6 @@
   "attributeCount": 67,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708070",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008070"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808070"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1336,7 +1218,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708070",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008070"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808070"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1354,8 +1246,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FARM_EQUIPMENT",
@@ -1381,32 +1272,10 @@
     "Working volume",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AG-LVE-FED-001-ASM-001",
-    "AG-LVE-FED-001-ASM-002",
-    "AG-LVE-FED-001-ASM-003",
-    "AG-LVE-FED-001-ASM-004",
-    "AG-LVE-FED-001-ASM-005",
-    "AG-LVE-FED-001-ASM-006",
-    "AG-LVE-FED-001-ASM-007",
-    "AG-LVE-FED-001-ASM-008",
-    "AG-LVE-FED-001-ASM-009",
-    "AG-LVE-FED-001-ASM-010"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "mixer"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 10
   },
@@ -1419,10 +1288,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0093"
    },
    {
@@ -1433,10 +1301,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0094"
    },
    {
@@ -1447,10 +1314,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0095"
    },
    {
@@ -1461,10 +1327,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0096"
    },
    {
@@ -1475,10 +1340,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0097"
    },
    {
@@ -1489,10 +1353,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0098"
    },
    {
@@ -1503,10 +1366,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0099"
    },
    {
@@ -1517,10 +1379,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0100"
    },
    {
@@ -1531,10 +1392,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0101"
    },
    {
@@ -1545,10 +1405,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0102"
    }
   ]
@@ -1655,16 +1514,6 @@
   "attributeCount": 66,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708070",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008070"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808070"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1675,7 +1524,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708070",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008070"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808070"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1692,8 +1551,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FARM_EQUIPMENT",
@@ -1718,31 +1576,10 @@
     "Serial or registration number",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AG-LVE-FED-002-ASM-001",
-    "AG-LVE-FED-002-ASM-002",
-    "AG-LVE-FED-002-ASM-003",
-    "AG-LVE-FED-002-ASM-004",
-    "AG-LVE-FED-002-ASM-005",
-    "AG-LVE-FED-002-ASM-006",
-    "AG-LVE-FED-002-ASM-007",
-    "AG-LVE-FED-002-ASM-008",
-    "AG-LVE-FED-002-ASM-009"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "machine_tool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 9
   },
@@ -1755,10 +1592,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine_tool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0314"
    },
    {
@@ -1769,10 +1605,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine_tool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0315"
    },
    {
@@ -1783,10 +1618,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine_tool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0316"
    },
    {
@@ -1797,10 +1631,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine_tool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0317"
    },
    {
@@ -1811,10 +1644,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine_tool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0318"
    },
    {
@@ -1825,10 +1657,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine_tool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0319"
    },
    {
@@ -1839,10 +1670,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine_tool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0320"
    },
    {
@@ -1853,10 +1683,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine_tool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0321"
    },
    {
@@ -1867,10 +1696,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine_tool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0275"
    }
   ]
@@ -1985,16 +1813,6 @@
   "attributeCount": 72,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708070",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008070"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808070"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2005,7 +1823,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708070",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008070"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808070"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2023,8 +1851,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FARM_EQUIPMENT",
@@ -2050,28 +1877,10 @@
     "Asset name",
     "Lifecycle status",
     "Weighing capacity"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AG-LVE-FED-003-ASM-001",
-    "AG-LVE-FED-003-ASM-002",
-    "AG-LVE-FED-003-ASM-003",
-    "AG-LVE-FED-003-ASM-004",
-    "AG-LVE-FED-003-ASM-005",
-    "AG-LVE-FED-003-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -2084,10 +1893,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -2098,10 +1906,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -2112,10 +1919,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -2126,10 +1932,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -2140,10 +1945,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -2154,10 +1958,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -2264,16 +2067,6 @@
   "attributeCount": 66,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708070",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008070"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808070"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2284,7 +2077,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708070",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008070"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808070"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2301,8 +2104,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FARM_EQUIPMENT",
@@ -2327,29 +2129,10 @@
     "Serial or registration number",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AG-LVE-FED-004-ASM-001",
-    "AG-LVE-FED-004-ASM-002",
-    "AG-LVE-FED-004-ASM-003",
-    "AG-LVE-FED-004-ASM-004",
-    "AG-LVE-FED-004-ASM-005",
-    "AG-LVE-FED-004-ASM-006",
-    "AG-LVE-FED-004-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "agriculture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -2362,10 +2145,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0871"
    },
    {
@@ -2376,10 +2158,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0872"
    },
    {
@@ -2390,10 +2171,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0873"
    },
    {
@@ -2404,10 +2184,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0874"
    },
    {
@@ -2418,10 +2197,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0875"
    },
    {
@@ -2432,10 +2210,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0876"
    },
    {
@@ -2446,10 +2223,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0877"
    }
   ]
@@ -2560,16 +2336,6 @@
   "attributeCount": 67,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708070",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008070"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808070"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2580,7 +2346,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708070",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008070"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808070"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2598,8 +2374,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FARM_EQUIPMENT",
@@ -2625,29 +2400,10 @@
     "Egg capacity",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AG-LVE-PLT-001-ASM-001",
-    "AG-LVE-PLT-001-ASM-002",
-    "AG-LVE-PLT-001-ASM-003",
-    "AG-LVE-PLT-001-ASM-004",
-    "AG-LVE-PLT-001-ASM-005",
-    "AG-LVE-PLT-001-ASM-006",
-    "AG-LVE-PLT-001-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "agriculture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -2660,10 +2416,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0871"
    },
    {
@@ -2674,10 +2429,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0872"
    },
    {
@@ -2688,10 +2442,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0873"
    },
    {
@@ -2702,10 +2455,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0874"
    },
    {
@@ -2716,10 +2468,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0875"
    },
    {
@@ -2730,10 +2481,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0876"
    },
    {
@@ -2744,10 +2494,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0877"
    }
   ]
@@ -2858,16 +2607,6 @@
   "attributeCount": 67,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708070",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008070"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808070"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2878,7 +2617,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708070",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008070"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808070"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2896,8 +2645,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FARM_EQUIPMENT",
@@ -2923,29 +2671,10 @@
     "Bird / animal capacity",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AG-LVE-PLT-002-ASM-001",
-    "AG-LVE-PLT-002-ASM-002",
-    "AG-LVE-PLT-002-ASM-003",
-    "AG-LVE-PLT-002-ASM-004",
-    "AG-LVE-PLT-002-ASM-005",
-    "AG-LVE-PLT-002-ASM-006",
-    "AG-LVE-PLT-002-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "agriculture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -2958,10 +2687,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0871"
    },
    {
@@ -2972,10 +2700,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0872"
    },
    {
@@ -2986,10 +2713,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0873"
    },
    {
@@ -3000,10 +2726,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0874"
    },
    {
@@ -3014,10 +2739,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0875"
    },
    {
@@ -3028,10 +2752,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0876"
    },
    {
@@ -3042,10 +2765,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0877"
    }
   ]
@@ -3156,16 +2878,6 @@
   "attributeCount": 67,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708070",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008070"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808070"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3176,7 +2888,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708070",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008070"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808070"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3194,8 +2916,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FARM_EQUIPMENT",
@@ -3221,29 +2942,10 @@
     "Bird / animal capacity",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AG-LVE-PLT-003-ASM-001",
-    "AG-LVE-PLT-003-ASM-002",
-    "AG-LVE-PLT-003-ASM-003",
-    "AG-LVE-PLT-003-ASM-004",
-    "AG-LVE-PLT-003-ASM-005",
-    "AG-LVE-PLT-003-ASM-006",
-    "AG-LVE-PLT-003-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "agriculture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -3256,10 +2958,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0871"
    },
    {
@@ -3270,10 +2971,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0872"
    },
    {
@@ -3284,10 +2984,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0873"
    },
    {
@@ -3298,10 +2997,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0874"
    },
    {
@@ -3312,10 +3010,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0875"
    },
    {
@@ -3326,10 +3023,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0876"
    },
    {
@@ -3340,10 +3036,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0877"
    }
   ]
@@ -3454,16 +3149,6 @@
   "attributeCount": 67,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708070",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008070"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808070"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3474,7 +3159,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708070",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008070"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808070"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3492,8 +3187,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FARM_EQUIPMENT",
@@ -3519,29 +3213,10 @@
     "Egg capacity",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AG-LVE-PLT-004-ASM-001",
-    "AG-LVE-PLT-004-ASM-002",
-    "AG-LVE-PLT-004-ASM-003",
-    "AG-LVE-PLT-004-ASM-004",
-    "AG-LVE-PLT-004-ASM-005",
-    "AG-LVE-PLT-004-ASM-006",
-    "AG-LVE-PLT-004-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "agriculture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -3554,10 +3229,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0871"
    },
    {
@@ -3568,10 +3242,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0872"
    },
    {
@@ -3582,10 +3255,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0873"
    },
    {
@@ -3596,10 +3268,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0874"
    },
    {
@@ -3610,10 +3281,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0875"
    },
    {
@@ -3624,10 +3294,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0876"
    },
    {
@@ -3638,10 +3307,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "agriculture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0877"
    }
   ]
@@ -3772,16 +3440,6 @@
   "attributeCount": 85,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708070",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008070"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808070"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3792,7 +3450,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708070",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008070"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808070"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3812,8 +3480,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FARM_EQUIPMENT",
@@ -3841,31 +3508,10 @@
     "Fan / blower type",
     "Air / gas flow",
     "Controller type"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AG-LVE-PLT-005-ASM-001",
-    "AG-LVE-PLT-005-ASM-002",
-    "AG-LVE-PLT-005-ASM-003",
-    "AG-LVE-PLT-005-ASM-004",
-    "AG-LVE-PLT-005-ASM-005",
-    "AG-LVE-PLT-005-ASM-006",
-    "AG-LVE-PLT-005-ASM-007",
-    "AG-LVE-PLT-005-ASM-008",
-    "AG-LVE-PLT-005-ASM-009"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "control"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 9
   },
@@ -3878,10 +3524,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0395"
    },
    {
@@ -3892,10 +3537,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0396"
    },
    {
@@ -3906,10 +3550,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0397"
    },
    {
@@ -3920,10 +3563,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0398"
    },
    {
@@ -3934,10 +3576,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0399"
    },
    {
@@ -3948,10 +3589,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0400"
    },
    {
@@ -3962,10 +3602,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0401"
    },
    {
@@ -3976,10 +3615,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0402"
    },
    {
@@ -3990,10 +3628,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0403"
    }
   ]

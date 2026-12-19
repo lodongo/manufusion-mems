@@ -113,16 +113,6 @@
   "attributeCount": 69,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707120",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -133,7 +123,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707120",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -154,8 +154,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "KITCHEN_EQUIPMENT",
@@ -184,30 +183,10 @@
     "Capacity",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-HSP-KIT-001-ASM-001",
-    "CO-HSP-KIT-001-ASM-002",
-    "CO-HSP-KIT-001-ASM-003",
-    "CO-HSP-KIT-001-ASM-004",
-    "CO-HSP-KIT-001-ASM-005",
-    "CO-HSP-KIT-001-ASM-006",
-    "CO-HSP-KIT-001-ASM-007",
-    "CO-HSP-KIT-001-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "oven"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -220,10 +199,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0289"
    },
    {
@@ -234,10 +212,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0290"
    },
    {
@@ -248,10 +225,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0291"
    },
    {
@@ -262,10 +238,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0292"
    },
    {
@@ -276,10 +251,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0293"
    },
    {
@@ -290,10 +264,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0294"
    },
    {
@@ -304,10 +277,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0295"
    },
    {
@@ -318,10 +290,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0296"
    }
   ]
@@ -445,16 +416,6 @@
   "attributeCount": 73,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707120",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -465,7 +426,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707120",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -486,8 +457,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "KITCHEN_EQUIPMENT",
@@ -516,30 +486,10 @@
     "Capacity",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-HSP-KIT-002-ASM-001",
-    "CO-HSP-KIT-002-ASM-002",
-    "CO-HSP-KIT-002-ASM-003",
-    "CO-HSP-KIT-002-ASM-004",
-    "CO-HSP-KIT-002-ASM-005",
-    "CO-HSP-KIT-002-ASM-006",
-    "CO-HSP-KIT-002-ASM-007",
-    "CO-HSP-KIT-002-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "oven"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -552,10 +502,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0289"
    },
    {
@@ -566,10 +515,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0290"
    },
    {
@@ -580,10 +528,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0291"
    },
    {
@@ -594,10 +541,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0292"
    },
    {
@@ -608,10 +554,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0293"
    },
    {
@@ -622,10 +567,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0294"
    },
    {
@@ -636,10 +580,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0295"
    },
    {
@@ -650,10 +593,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0296"
    }
   ]
@@ -774,16 +716,6 @@
   "attributeCount": 70,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707120",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -794,7 +726,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707120",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -815,8 +757,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "KITCHEN_EQUIPMENT",
@@ -845,30 +786,10 @@
     "Capacity",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-HSP-KIT-003-ASM-001",
-    "CO-HSP-KIT-003-ASM-002",
-    "CO-HSP-KIT-003-ASM-003",
-    "CO-HSP-KIT-003-ASM-004",
-    "CO-HSP-KIT-003-ASM-005",
-    "CO-HSP-KIT-003-ASM-006",
-    "CO-HSP-KIT-003-ASM-007",
-    "CO-HSP-KIT-003-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "oven"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -881,10 +802,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0289"
    },
    {
@@ -895,10 +815,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0290"
    },
    {
@@ -909,10 +828,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0291"
    },
    {
@@ -923,10 +841,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0292"
    },
    {
@@ -937,10 +854,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0293"
    },
    {
@@ -951,10 +867,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0294"
    },
    {
@@ -965,10 +880,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0295"
    },
    {
@@ -979,10 +893,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0296"
    }
   ]
@@ -1101,16 +1014,6 @@
   "attributeCount": 69,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707120",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1121,7 +1024,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707120",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1142,8 +1055,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "KITCHEN_EQUIPMENT",
@@ -1172,30 +1084,10 @@
     "Capacity",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-HSP-KIT-004-ASM-001",
-    "CO-HSP-KIT-004-ASM-002",
-    "CO-HSP-KIT-004-ASM-003",
-    "CO-HSP-KIT-004-ASM-004",
-    "CO-HSP-KIT-004-ASM-005",
-    "CO-HSP-KIT-004-ASM-006",
-    "CO-HSP-KIT-004-ASM-007",
-    "CO-HSP-KIT-004-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "oven"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -1208,10 +1100,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0289"
    },
    {
@@ -1222,10 +1113,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0290"
    },
    {
@@ -1236,10 +1126,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0291"
    },
    {
@@ -1250,10 +1139,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0292"
    },
    {
@@ -1264,10 +1152,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0293"
    },
    {
@@ -1278,10 +1165,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0294"
    },
    {
@@ -1292,10 +1178,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0295"
    },
    {
@@ -1306,10 +1191,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0296"
    }
   ]
@@ -1428,16 +1312,6 @@
   "attributeCount": 69,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707120",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1448,7 +1322,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707120",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1469,8 +1353,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "KITCHEN_EQUIPMENT",
@@ -1499,30 +1382,10 @@
     "Capacity",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-HSP-KIT-005-ASM-001",
-    "CO-HSP-KIT-005-ASM-002",
-    "CO-HSP-KIT-005-ASM-003",
-    "CO-HSP-KIT-005-ASM-004",
-    "CO-HSP-KIT-005-ASM-005",
-    "CO-HSP-KIT-005-ASM-006",
-    "CO-HSP-KIT-005-ASM-007",
-    "CO-HSP-KIT-005-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "oven"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -1535,10 +1398,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0289"
    },
    {
@@ -1549,10 +1411,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0290"
    },
    {
@@ -1563,10 +1424,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0291"
    },
    {
@@ -1577,10 +1437,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0292"
    },
    {
@@ -1591,10 +1450,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0293"
    },
    {
@@ -1605,10 +1463,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0294"
    },
    {
@@ -1619,10 +1476,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0295"
    },
    {
@@ -1633,10 +1489,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0296"
    }
   ]
@@ -1755,16 +1610,6 @@
   "attributeCount": 69,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707120",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1775,7 +1620,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707120",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1796,8 +1651,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "KITCHEN_EQUIPMENT",
@@ -1826,30 +1680,10 @@
     "Capacity",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-HSP-KIT-006-ASM-001",
-    "CO-HSP-KIT-006-ASM-002",
-    "CO-HSP-KIT-006-ASM-003",
-    "CO-HSP-KIT-006-ASM-004",
-    "CO-HSP-KIT-006-ASM-005",
-    "CO-HSP-KIT-006-ASM-006",
-    "CO-HSP-KIT-006-ASM-007",
-    "CO-HSP-KIT-006-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "oven"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -1862,10 +1696,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0289"
    },
    {
@@ -1876,10 +1709,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0290"
    },
    {
@@ -1890,10 +1722,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0291"
    },
    {
@@ -1904,10 +1735,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0292"
    },
    {
@@ -1918,10 +1748,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0293"
    },
    {
@@ -1932,10 +1761,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0294"
    },
    {
@@ -1946,10 +1774,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0295"
    },
    {
@@ -1960,10 +1787,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0296"
    }
   ]
@@ -2094,16 +1920,6 @@
   "attributeCount": 77,
   "requiredAttributeCount": 12,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707120",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2114,7 +1930,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707120",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2138,8 +1964,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "KITCHEN_EQUIPMENT",
@@ -2171,30 +1996,10 @@
     "Refrigerant",
     "Refrigerant charge",
     "Cooling capacity"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-HSP-KIT-007-ASM-001",
-    "CO-HSP-KIT-007-ASM-002",
-    "CO-HSP-KIT-007-ASM-003",
-    "CO-HSP-KIT-007-ASM-004",
-    "CO-HSP-KIT-007-ASM-005",
-    "CO-HSP-KIT-007-ASM-006",
-    "CO-HSP-KIT-007-ASM-007",
-    "CO-HSP-KIT-007-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "oven"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -2207,10 +2012,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0289"
    },
    {
@@ -2221,10 +2025,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0290"
    },
    {
@@ -2235,10 +2038,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0291"
    },
    {
@@ -2249,10 +2051,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0292"
    },
    {
@@ -2263,10 +2064,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0293"
    },
    {
@@ -2277,10 +2077,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0294"
    },
    {
@@ -2291,10 +2090,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0295"
    },
    {
@@ -2305,10 +2103,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0296"
    }
   ]
@@ -2427,16 +2224,6 @@
   "attributeCount": 69,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707120",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2447,7 +2234,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707120",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2468,8 +2265,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "KITCHEN_EQUIPMENT",
@@ -2498,30 +2294,10 @@
     "Capacity",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-HSP-KIT-008-ASM-001",
-    "CO-HSP-KIT-008-ASM-002",
-    "CO-HSP-KIT-008-ASM-003",
-    "CO-HSP-KIT-008-ASM-004",
-    "CO-HSP-KIT-008-ASM-005",
-    "CO-HSP-KIT-008-ASM-006",
-    "CO-HSP-KIT-008-ASM-007",
-    "CO-HSP-KIT-008-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "oven"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -2534,10 +2310,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0289"
    },
    {
@@ -2548,10 +2323,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0290"
    },
    {
@@ -2562,10 +2336,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0291"
    },
    {
@@ -2576,10 +2349,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0292"
    },
    {
@@ -2590,10 +2362,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0293"
    },
    {
@@ -2604,10 +2375,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0294"
    },
    {
@@ -2618,10 +2388,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0295"
    },
    {
@@ -2632,10 +2401,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0296"
    }
   ]
@@ -2754,16 +2522,6 @@
   "attributeCount": 69,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707120",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2774,7 +2532,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707120",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2795,8 +2563,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "KITCHEN_EQUIPMENT",
@@ -2825,30 +2592,10 @@
     "Capacity",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-HSP-KIT-009-ASM-001",
-    "CO-HSP-KIT-009-ASM-002",
-    "CO-HSP-KIT-009-ASM-003",
-    "CO-HSP-KIT-009-ASM-004",
-    "CO-HSP-KIT-009-ASM-005",
-    "CO-HSP-KIT-009-ASM-006",
-    "CO-HSP-KIT-009-ASM-007",
-    "CO-HSP-KIT-009-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "oven"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -2861,10 +2608,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0289"
    },
    {
@@ -2875,10 +2621,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0290"
    },
    {
@@ -2889,10 +2634,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0291"
    },
    {
@@ -2903,10 +2647,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0292"
    },
    {
@@ -2917,10 +2660,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0293"
    },
    {
@@ -2931,10 +2673,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0294"
    },
    {
@@ -2945,10 +2686,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0295"
    },
    {
@@ -2959,10 +2699,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0296"
    }
   ]
@@ -3081,16 +2820,6 @@
   "attributeCount": 69,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707120",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3101,7 +2830,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707120",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3122,8 +2861,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "KITCHEN_EQUIPMENT",
@@ -3152,30 +2890,10 @@
     "Capacity",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-HSP-KIT-010-ASM-001",
-    "CO-HSP-KIT-010-ASM-002",
-    "CO-HSP-KIT-010-ASM-003",
-    "CO-HSP-KIT-010-ASM-004",
-    "CO-HSP-KIT-010-ASM-005",
-    "CO-HSP-KIT-010-ASM-006",
-    "CO-HSP-KIT-010-ASM-007",
-    "CO-HSP-KIT-010-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "oven"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -3188,10 +2906,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0289"
    },
    {
@@ -3202,10 +2919,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0290"
    },
    {
@@ -3216,10 +2932,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0291"
    },
    {
@@ -3230,10 +2945,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0292"
    },
    {
@@ -3244,10 +2958,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0293"
    },
    {
@@ -3258,10 +2971,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0294"
    },
    {
@@ -3272,10 +2984,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0295"
    },
    {
@@ -3286,10 +2997,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0296"
    }
   ]
@@ -3403,16 +3113,6 @@
   "attributeCount": 68,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707120",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3423,7 +3123,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707120",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3442,8 +3152,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "COMMERCIAL_EQUIPMENT",
@@ -3468,26 +3177,10 @@
     "Capacity",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-HSP-HOS-001-ASM-001",
-    "CO-HSP-HOS-001-ASM-002",
-    "CO-HSP-HOS-001-ASM-003",
-    "CO-HSP-HOS-001-ASM-004"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "furniture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 4
   },
@@ -3500,10 +3193,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0001"
    },
    {
@@ -3514,10 +3206,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0002"
    },
    {
@@ -3528,10 +3219,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0003"
    },
    {
@@ -3542,10 +3232,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0004"
    }
   ]
@@ -3664,16 +3353,6 @@
   "attributeCount": 71,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707120",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3684,7 +3363,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707120",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3704,8 +3393,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "COMMERCIAL_EQUIPMENT",
@@ -3731,26 +3419,10 @@
     "Asset name",
     "Lifecycle status",
     "Quantity"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-HSP-HOS-002-ASM-001",
-    "CO-HSP-HOS-002-ASM-002",
-    "CO-HSP-HOS-002-ASM-003",
-    "CO-HSP-HOS-002-ASM-004"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "furniture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 4
   },
@@ -3763,10 +3435,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0001"
    },
    {
@@ -3777,10 +3448,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0002"
    },
    {
@@ -3791,10 +3461,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0003"
    },
    {
@@ -3805,10 +3474,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0004"
    }
   ]

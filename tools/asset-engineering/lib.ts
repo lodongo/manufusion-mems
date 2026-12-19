@@ -1,6 +1,6 @@
 // Shared expansion logic for the Asset Engineering Library authoring kit: masters, energy resolution, isolation and
 // reinstatement wording, step timing and activity-type inference. Used by build.ts (authored content) and
-// import-v2.ts (the MEMS Universal Maintenance Program v2 catalogue) so both produce the same shape and wording.
+// programme.ts (the MEMS Universal Maintenance Program) so both produce the same shape and wording.
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import type {Asm} from './dsl';

@@ -40,7 +40,7 @@
  "status": "AUTHORED",
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
+  "version": "",
   "activityId": "e0100b0b-ae5b-5c97-8760-9a908a9934d5"
  },
  "tasks": [
@@ -679,7 +679,7 @@
    "activityCode": "AEL-RO-01-A010",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
+    "version": "",
     "activityId": "e0100b0b-ae5b-5c97-8760-9a908a9934d5",
     "taskId": "c5fedcb2-0ff9-55e6-b57c-8598941500cc",
     "patternId": "dedb20b6-be4a-59b4-89d4-67407df681c5"

@@ -38,7 +38,7 @@
  "status": "AUTHORED",
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
+  "version": "",
   "activityId": "e956f692-f474-5c9e-ba94-545282cd7434"
  },
  "tasks": [
@@ -760,7 +760,7 @@
    "activityCode": "AEL-SFG-01-A033",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
+    "version": "",
     "activityId": "e956f692-f474-5c9e-ba94-545282cd7434",
     "taskId": "bb70c8f4-8f22-5eb1-9404-2af85cb74496",
     "patternId": "6a34975b-800f-5a30-8407-b7a93548f145"
@@ -1484,7 +1484,7 @@
    "activityCode": "AEL-SFG-01-A033",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
+    "version": "",
     "activityId": "e956f692-f474-5c9e-ba94-545282cd7434",
     "taskId": "f1321382-66b1-5358-9e87-0e218b40689e",
     "patternId": "1a4afea3-4e35-5a75-8bbb-8473fd81cd3f"

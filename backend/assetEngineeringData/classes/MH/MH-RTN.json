@@ -95,16 +95,6 @@
   "attributeCount": 53,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708010",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -115,7 +105,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708010",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -133,8 +133,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "RETURNABLE_POOL",
@@ -158,25 +157,10 @@
     "Primary material",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-RTN-BEV-001-ASM-001",
-    "MH-RTN-BEV-001-ASM-002",
-    "MH-RTN-BEV-001-ASM-003"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "manual_returnable"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 3
   },
@@ -189,10 +173,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0747"
    },
    {
@@ -203,10 +186,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0748"
    },
    {
@@ -217,10 +199,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0749"
    }
   ]
@@ -318,16 +299,6 @@
   "attributeCount": 53,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708010",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -338,7 +309,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708010",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -356,8 +337,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "RETURNABLE_POOL",
@@ -381,25 +361,10 @@
     "Primary material",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-RTN-BEV-002-ASM-001",
-    "MH-RTN-BEV-002-ASM-002",
-    "MH-RTN-BEV-002-ASM-003"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "manual_returnable"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 3
   },
@@ -412,10 +377,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0747"
    },
    {
@@ -426,10 +390,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0748"
    },
    {
@@ -440,10 +403,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0749"
    }
   ]
@@ -540,16 +502,6 @@
   "attributeCount": 52,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708010",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -560,7 +512,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708010",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -578,8 +540,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "RETURNABLE_POOL",
@@ -603,25 +564,10 @@
     "Primary material",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-RTN-BEV-003-ASM-001",
-    "MH-RTN-BEV-003-ASM-002",
-    "MH-RTN-BEV-003-ASM-003"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "manual_returnable"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 3
   },
@@ -634,10 +580,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0747"
    },
    {
@@ -648,10 +593,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0748"
    },
    {
@@ -662,10 +606,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0749"
    }
   ]
@@ -761,16 +704,6 @@
   "attributeCount": 52,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708010",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -781,7 +714,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708010",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -799,8 +742,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "RETURNABLE_POOL",
@@ -824,25 +766,10 @@
     "Primary material",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-RTN-BEV-004-ASM-001",
-    "MH-RTN-BEV-004-ASM-002",
-    "MH-RTN-BEV-004-ASM-003"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "manual_returnable"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 3
   },
@@ -855,10 +782,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0747"
    },
    {
@@ -869,10 +795,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0748"
    },
    {
@@ -883,10 +808,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0749"
    }
   ]
@@ -986,16 +910,6 @@
   "attributeCount": 54,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708010",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1006,7 +920,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708010",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1024,8 +948,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "RETURNABLE_POOL",
@@ -1049,25 +972,10 @@
     "Primary material",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-RTN-BEV-005-ASM-001",
-    "MH-RTN-BEV-005-ASM-002",
-    "MH-RTN-BEV-005-ASM-003"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "manual_returnable"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 3
   },
@@ -1080,10 +988,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0747"
    },
    {
@@ -1094,10 +1001,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0748"
    },
    {
@@ -1108,10 +1014,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0749"
    }
   ]
@@ -1209,16 +1114,6 @@
   "attributeCount": 53,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708010",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1229,7 +1124,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708010",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1247,8 +1152,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "RETURNABLE_POOL",
@@ -1272,25 +1176,10 @@
     "Primary material",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-RTN-IND-001-ASM-001",
-    "MH-RTN-IND-001-ASM-002",
-    "MH-RTN-IND-001-ASM-003"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "manual_returnable"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 3
   },
@@ -1303,10 +1192,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0747"
    },
    {
@@ -1317,10 +1205,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0748"
    },
    {
@@ -1331,10 +1218,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0749"
    }
   ]
@@ -1431,16 +1317,6 @@
   "attributeCount": 52,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708010",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1451,7 +1327,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708010",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1469,8 +1355,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "RETURNABLE_POOL",
@@ -1494,25 +1379,10 @@
     "Primary material",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-RTN-IND-002-ASM-001",
-    "MH-RTN-IND-002-ASM-002",
-    "MH-RTN-IND-002-ASM-003"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "manual_returnable"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 3
   },
@@ -1525,10 +1395,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0747"
    },
    {
@@ -1539,10 +1408,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0748"
    },
    {
@@ -1553,10 +1421,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0749"
    }
   ]
@@ -1653,16 +1520,6 @@
   "attributeCount": 52,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708010",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1673,7 +1530,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708010",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1691,8 +1558,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "RETURNABLE_POOL",
@@ -1716,25 +1582,10 @@
     "Primary material",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-RTN-IND-003-ASM-001",
-    "MH-RTN-IND-003-ASM-002",
-    "MH-RTN-IND-003-ASM-003"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "manual_returnable"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 3
   },
@@ -1747,10 +1598,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0747"
    },
    {
@@ -1761,10 +1611,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0748"
    },
    {
@@ -1775,10 +1624,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0749"
    }
   ]
@@ -1874,16 +1722,6 @@
   "attributeCount": 52,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708010",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1894,7 +1732,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708010",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1912,8 +1760,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "RETURNABLE_POOL",
@@ -1937,25 +1784,10 @@
     "Primary material",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-RTN-IND-004-ASM-001",
-    "MH-RTN-IND-004-ASM-002",
-    "MH-RTN-IND-004-ASM-003"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "manual_returnable"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 3
   },
@@ -1968,10 +1800,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0747"
    },
    {
@@ -1982,10 +1813,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0748"
    },
    {
@@ -1996,10 +1826,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0749"
    }
   ]
@@ -2095,16 +1924,6 @@
   "attributeCount": 52,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708010",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2115,7 +1934,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708010",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2133,8 +1962,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "RETURNABLE_POOL",
@@ -2158,25 +1986,10 @@
     "Primary material",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-RTN-IND-005-ASM-001",
-    "MH-RTN-IND-005-ASM-002",
-    "MH-RTN-IND-005-ASM-003"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "manual_returnable"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 3
   },
@@ -2189,10 +2002,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0747"
    },
    {
@@ -2203,10 +2015,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0748"
    },
    {
@@ -2217,10 +2028,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0749"
    }
   ]
@@ -2327,16 +2137,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708010",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2347,7 +2147,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708010",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2366,8 +2176,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "RETURNABLE_POOL",
@@ -2392,25 +2201,10 @@
     "Asset name",
     "Lifecycle status",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-RTN-IND-006-ASM-001",
-    "MH-RTN-IND-006-ASM-002",
-    "MH-RTN-IND-006-ASM-003"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "manual_returnable"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 3
   },
@@ -2423,10 +2217,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0747"
    },
    {
@@ -2437,10 +2230,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0748"
    },
    {
@@ -2451,10 +2243,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0749"
    }
   ]
@@ -2553,16 +2344,6 @@
   "attributeCount": 53,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708010",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2573,7 +2354,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708010",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2592,8 +2383,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "RETURNABLE_POOL",
@@ -2618,25 +2408,10 @@
     "Asset name",
     "Lifecycle status",
     "Container size"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-RTN-IND-007-ASM-001",
-    "MH-RTN-IND-007-ASM-002",
-    "MH-RTN-IND-007-ASM-003"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "manual_returnable"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 3
   },
@@ -2649,10 +2424,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0747"
    },
    {
@@ -2663,10 +2437,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0748"
    },
    {
@@ -2677,10 +2450,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "manual_returnable",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0749"
    }
   ]

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync,readFileSync} from 'node:fs';
+import {readdirSync,readFileSync} from 'node:fs';
 import {engineeringSource} from './assetEngineeringLibrary';
 import {libraryActivityShape,frequencyOf,riskLevelOf,rankMatches,matchScore,isLibraryReference,libraryReference} from './assetEngineeringCatalogue';
 import {taskDecisionPath} from './safTaskDecision';
@@ -10,7 +10,7 @@ import {DEFAULT_MODULE_METADATA} from './moduleDefaults';
 import {SAF_DEFAULT_LISTS} from './safDefaults';
 
 const p=engineeringSource();
-// Authored assemblies only; the merged dictionary and candidate parts are covered by the library merge tests.
+// Fully written assemblies only; the dictionary and standard-type parts are covered by libraryExtension.test.ts.
 const assemblies=p.parts.filter(x=>/^AEL-/.test(x.code)).map(x=>JSON.parse(x.json));
 const index=p.index as {assets:Array<{code:string;name:string;aliases?:string[];assetGroup:string;assemblies:Array<{assemblyCode:string}>}>};
 const codes=(list:string,key:string)=>new Set(((list==='SAF'?SAF_DEFAULT_LISTS:DEFAULT_MODULE_METADATA.MNT).find(l=>l.key===key)?.items||[]).map(i=>String((i as {code:string}).code)));
@@ -80,10 +80,6 @@ test('every maintenance consumer reads the catalogue through the single library-
  }
  const links=readFileSync(new URL('./structureLibraryLinks.ts',import.meta.url),'utf8');
  for(const s of ["reasonOf(ctx.body.reason)","precondition:{exists:false}","{updateTime:d.updateTime}","catalogueAssemblyHistory","catalogueSuperseded","org.structure.library_link","org.structure.library_asset","load_class_assemblies","executionAuthorized:false"])assert.ok(links.includes(s),s);
- // Migration is automatic only (libraryMigration.ts); there is no manual migration route.
- assert.ok(!links.includes("/api/org/structure/library/migration/"),"no manual migration route");
- const defaults=readFileSync(new URL('./equipmentDefaultAssemblies.ts',import.meta.url),'utf8');
- assert.ok(!defaults.includes('assetCatalogueV3'),'no new inherited links are created');
- // The retired V3 catalogue code is gone; the library is the only catalogue.
- for(const f of ['./assetCatalogueV3.ts','./assetCatalogueV4Candidates.ts','../src/admin/AssetDictionaryAdmin.tsx','../src/admin/V4EngineeringPreview.tsx'])assert.equal(existsSync(new URL(f,import.meta.url)),false,f+' removed');
+ // The library is the only catalogue: no other catalogue module or admin screen exists.
+ assert.deepEqual(readdirSync(new URL('.',import.meta.url)).filter(f=>/^assetCatalogue.+\.ts$/.test(f)&&!f.endsWith('.test.ts')),[]);
 });

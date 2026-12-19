@@ -1,0 +1,978 @@
+{
+ "code": "ASM-T-0098",
+ "name": "Baffle and internal supports",
+ "technicalFamilyCode": "FRAME",
+ "function": "Maintain equipment geometry and support — Baffle and internal supports",
+ "failureIndicators": [
+  "loose fixings",
+  "distortion",
+  "fretting",
+  "corrosion"
+ ],
+ "inspectionMethod": "Inspect mountings, joints and alignment against drawings",
+ "acceptanceBasis": "Mountings secure and geometry within approved tolerances",
+ "sourceTemplateCodes": [
+  "mixer"
+ ],
+ "applicability": "Standard assembly definition; apply where the installed equipment matches, confirmed from model documentation or a site survey.",
+ "maintenanceActivityCodes": [
+  "ASM-T-0098-MT02.01-01",
+  "ASM-T-0098-MT02.02-01",
+  "ASM-T-0098-MT02.03-01",
+  "ASM-T-0098-MT02.08-01",
+  "ASM-T-0098-MT03.01-01",
+  "ASM-T-0098-MT03.02-01",
+  "ASM-T-0098-MT03.03-01",
+  "ASM-T-0098-MT03.04-01",
+  "ASM-T-0098-MT03.05-01",
+  "ASM-T-0098-MT03.07-01"
+ ],
+ "status": "STANDARD",
+ "statutoryActivitiesGenerated": false,
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.01",
+   "reason": "Baffle and internal supports has no operating function of its own that can stop; a total breakdown is handled on the equipment it belongs to."
+  },
+  {
+   "subcategoryCode": "MT01.02",
+   "reason": "Baffle and internal supports has no operating function of its own that can partly fail; partial breakdowns are handled on the equipment it belongs to."
+  },
+  {
+   "subcategoryCode": "MT01.03",
+   "reason": "Baffle and internal supports has no operating function of its own that can fail intermittently; intermittent faults are handled on the equipment it belongs to."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "reason": "No economical measurable degradation trend exists for Baffle and internal supports (Maintain equipment geometry and support); routine inspection and condition checks detect deterioration."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "reason": "No statutory examination or test regime names Baffle and internal supports; statutory inspections are planned on the parent equipment where a regulation applies."
+  },
+  {
+   "subcategoryCode": "MT02.06",
+   "reason": "Baffle and internal supports is restored by replacing the component rather than by a planned overhaul, so a scheduled overhaul does not apply."
+  },
+  {
+   "subcategoryCode": "MT02.07",
+   "reason": "Baffle and internal supports provides no protective or standby function whose failure stays hidden in normal operation, so there is nothing to proof-test."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "reason": "Baffle and internal supports does not contact, measure or condition product, so it cannot cause a product quality deviation to correct."
+  },
+  {
+   "subcategoryCode": "MT03.08",
+   "reason": "Baffle and internal supports is replaced as a unit when beyond repair, so a corrective overhaul does not apply."
+  }
+ ],
+ "activities": [
+  {
+   "code": "ASM-T-0098-MT02.01-01",
+   "assemblyTypeCode": "ASM-T-0098",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.01",
+   "name": "Routine condition inspection — Baffle and internal supports",
+   "activityKey": "ROUTINE_INSPECTION",
+   "description": "Inspect Baffle and internal supports for deterioration before functional failure.",
+   "trigger": "Approved calendar or usage interval",
+   "nature": "CHECK",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 20,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Mountings secure and geometry within approved tolerances",
+   "tasks": [
+    {
+     "code": "ASM-T-0098-MT02.01-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Baffle and internal supports; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ERG-ISOLATE",
+      "RISK-CRU-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT02.01-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Measure anchorage, fastener condition, levelling and support distortion. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ERG-OBSERVE",
+      "RISK-CRU-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT02.01-01-T03",
+     "sequence": 3,
+     "name": "Record inspection and raise findings",
+     "scope": "Record measured deviations, evidence and the appropriate finding classification. Do not accept defects outside approved criteria.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Inspection result and linked finding if necessary.",
+     "riskProfileRefs": [
+      "RISK-ERG-REVIEW",
+      "RISK-CRU-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-OBSERVE",
+    "RISK-CRU-REVIEW",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ERG",
+    "CRU"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0098-MT02.02-01",
+   "assemblyTypeCode": "ASM-T-0098",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.02",
+   "name": "Operator basic condition check — Baffle and internal supports",
+   "activityKey": "OPERATOR_CARE",
+   "description": "Operator observes accessible condition of Baffle and internal supports without invasive maintenance.",
+   "trigger": "Authorized autonomous maintenance cycle",
+   "nature": "CHECK",
+   "applicability": "Only within trained operator scope, with no hazardous access or specialist work.",
+   "estimatedDurationMinutes": 20,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Mountings secure and geometry within approved tolerances",
+   "tasks": [
+    {
+     "code": "ASM-T-0098-MT02.02-01-T01",
+     "sequence": 1,
+     "name": "Confirm authorized observation boundary",
+     "scope": "Use approved operator inspection points only; no reaching into equipment, removing guards or electrical access.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Safe observation position confirmed.",
+     "riskProfileRefs": [
+      "RISK-ERG-OBSERVE",
+      "RISK-CRU-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT02.02-01-T02",
+     "sequence": 2,
+     "name": "Observe accessible condition",
+     "scope": "Observe external indicators relevant to Baffle and internal supports; report abnormal condition. No invasive test or adjustment.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Operator check record.",
+     "riskProfileRefs": [
+      "RISK-ERG-OBSERVE",
+      "RISK-CRU-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT02.02-01-T03",
+     "sequence": 3,
+     "name": "Report abnormality",
+     "scope": "Record finding and escalate to qualified maintenance as required.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Finding or all-well result.",
+     "riskProfileRefs": [
+      "RISK-ERG-REVIEW",
+      "RISK-CRU-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-OBSERVE",
+    "RISK-CRU-REVIEW",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ERG",
+    "CRU"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0098-MT02.03-01",
+   "assemblyTypeCode": "ASM-T-0098",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.03",
+   "name": "Condition-based evaluation — Baffle and internal supports",
+   "activityKey": "CONDITION_CHECK",
+   "description": "Assess measured condition of Baffle and internal supports and determine need for intervention.",
+   "trigger": "Condition indication or threshold excursion before failure",
+   "nature": "CHECK",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 25,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Mountings secure and geometry within approved tolerances",
+   "tasks": [
+    {
+     "code": "ASM-T-0098-MT02.03-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Baffle and internal supports; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ERG-ISOLATE",
+      "RISK-CRU-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT02.03-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Measure anchorage, fastener condition, levelling and support distortion. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ERG-OBSERVE",
+      "RISK-CRU-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT02.03-01-T03",
+     "sequence": 3,
+     "name": "Evaluate condition against limits",
+     "scope": "Compare as-found measurements to documented OEM or site limits and condition history; identify threshold excursion.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Condition disposition and recommended action.",
+     "riskProfileRefs": [
+      "RISK-ERG-REVIEW",
+      "RISK-CRU-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-OBSERVE",
+    "RISK-CRU-REVIEW",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ERG",
+    "CRU"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0098-MT02.08-01",
+   "assemblyTypeCode": "ASM-T-0098",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.08",
+   "name": "Lay-up and preservation — Baffle and internal supports",
+   "activityKey": "PRESERVE",
+   "description": "Protect Baffle and internal supports against deterioration while not in normal service.",
+   "trigger": "Planned non-use, storage or standby",
+   "nature": "DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 30,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Mountings secure and geometry within approved tolerances",
+   "tasks": [
+    {
+     "code": "ASM-T-0098-MT02.08-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Baffle and internal supports; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ERG-ISOLATE",
+      "RISK-CRU-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT02.08-01-T02",
+     "sequence": 2,
+     "name": "Apply approved preservation measures",
+     "scope": "Use manufacturer- and site-approved lay-up controls for Baffle and internal supports; protect susceptible surfaces, media, storage environment and interfaces as applicable.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Preservation actions and next review date recorded.",
+     "riskProfileRefs": [
+      "RISK-ERG-PRESERVE",
+      "RISK-CRU-PRESERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "preserve",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT02.08-01-T03",
+     "sequence": 3,
+     "name": "Confirm preservation and review date",
+     "scope": "Record storage conditions, protective measures, periodic inspection need and recommissioning prerequisites.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Preservation status and review date.",
+     "riskProfileRefs": [
+      "RISK-ERG-REVIEW",
+      "RISK-CRU-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-PRESERVE",
+    "RISK-CRU-REVIEW",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-PRESERVE",
+    "RISK-ERG-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ERG",
+    "CRU"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0098-MT03.01-01",
+   "assemblyTypeCode": "ASM-T-0098",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.01",
+   "name": "Eliminate observed defect — Baffle and internal supports",
+   "activityKey": "DEFECT",
+   "description": "Correct specific observed defect on Baffle and internal supports.",
+   "trigger": "Defect identified before active functional failure",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 55,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Mountings secure and geometry within approved tolerances",
+   "tasks": [
+    {
+     "code": "ASM-T-0098-MT03.01-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Baffle and internal supports; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ERG-ISOLATE",
+      "RISK-CRU-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.01-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Measure anchorage, fastener condition, levelling and support distortion. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ERG-OBSERVE",
+      "RISK-CRU-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.01-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Renew damaged mountings or secure approved fasteners to documented specification. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ERG-INTERVENE",
+      "RISK-CRU-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.01-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm alignment, seating and mounting integrity. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ERG-TEST",
+      "RISK-CRU-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-OBSERVE",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ERG",
+    "CRU"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0098-MT03.02-01",
+   "assemblyTypeCode": "ASM-T-0098",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.02",
+   "name": "Permanent rectification — Baffle and internal supports",
+   "activityKey": "PERMANENT",
+   "description": "Replace temporary correction with approved enduring solution for Baffle and internal supports.",
+   "trigger": "Temporary repair or known non-durable correction",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 60,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Mountings secure and geometry within approved tolerances",
+   "tasks": [
+    {
+     "code": "ASM-T-0098-MT03.02-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Baffle and internal supports; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ERG-ISOLATE",
+      "RISK-CRU-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.02-01-T02",
+     "sequence": 2,
+     "name": "Review temporary repair and permanent design",
+     "scope": "Review temporary repair evidence, approved design/specification and required engineering approval.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Permanent solution approved.",
+     "riskProfileRefs": [
+      "RISK-ERG-REVIEW",
+      "RISK-CRU-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.02-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Renew damaged mountings or secure approved fasteners to documented specification. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ERG-INTERVENE",
+      "RISK-CRU-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.02-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm alignment, seating and mounting integrity. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ERG-TEST",
+      "RISK-CRU-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-REVIEW",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ERG",
+    "CRU"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0098-MT03.03-01",
+   "assemblyTypeCode": "ASM-T-0098",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.03",
+   "name": "Implement verified root cause action — Baffle and internal supports",
+   "activityKey": "RCA_ACTION",
+   "description": "Implement the approved root-cause elimination measure on Baffle and internal supports.",
+   "trigger": "Approved RCA identifies an assembly-related cause",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 65,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Mountings secure and geometry within approved tolerances",
+   "tasks": [
+    {
+     "code": "ASM-T-0098-MT03.03-01-T01",
+     "sequence": 1,
+     "name": "Confirm causal evidence and approved action",
+     "scope": "Link approved RCA, causal evidence and action owner. Confirm action addresses cause rather than symptom.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "RCA and action reference.",
+     "riskProfileRefs": [
+      "RISK-ERG-REVIEW",
+      "RISK-CRU-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.03-01-T02",
+     "sequence": 2,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Baffle and internal supports; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ERG-ISOLATE",
+      "RISK-CRU-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.03-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Renew damaged mountings or secure approved fasteners to documented specification. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ERG-INTERVENE",
+      "RISK-CRU-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.03-01-T04",
+     "sequence": 4,
+     "name": "Verify effectiveness",
+     "scope": "Confirm alignment, seating and mounting integrity and establish monitoring to verify recurrence reduction over the approved period.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Immediate acceptance and follow-up effectiveness measure.",
+     "riskProfileRefs": [
+      "RISK-ERG-TEST",
+      "RISK-CRU-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-REVIEW",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ERG",
+    "CRU"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0098-MT03.04-01",
+   "assemblyTypeCode": "ASM-T-0098",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.04",
+   "name": "Improve reliability or maintainability — Baffle and internal supports",
+   "activityKey": "RELIABILITY",
+   "description": "Implement approved reliability improvement for Baffle and internal supports.",
+   "trigger": "Evidence of reliability weakness or recurring defect",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 65,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Mountings secure and geometry within approved tolerances",
+   "tasks": [
+    {
+     "code": "ASM-T-0098-MT03.04-01-T01",
+     "sequence": 1,
+     "name": "Establish reliability baseline and design scope",
+     "scope": "Compare failure history, maintainability and condition data; require approved change scope.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Baseline, target and change approval.",
+     "riskProfileRefs": [
+      "RISK-ERG-REVIEW",
+      "RISK-CRU-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.04-01-T02",
+     "sequence": 2,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Baffle and internal supports; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ERG-ISOLATE",
+      "RISK-CRU-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.04-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Renew damaged mountings or secure approved fasteners to documented specification. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ERG-INTERVENE",
+      "RISK-CRU-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.04-01-T04",
+     "sequence": 4,
+     "name": "Verify change and monitor benefit",
+     "scope": "Confirm approved technical criteria and define post-change reliability monitoring.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Change validation, updated documentation and benefit measure.",
+     "riskProfileRefs": [
+      "RISK-ERG-TEST",
+      "RISK-CRU-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-REVIEW",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ERG",
+    "CRU"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0098-MT03.05-01",
+   "assemblyTypeCode": "ASM-T-0098",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.05",
+   "name": "Rectify identified safety deficiency — Baffle and internal supports",
+   "activityKey": "SAFETY_DEFECT",
+   "description": "Restore accepted safety condition for Baffle and internal supports; no release with unresolved critical defect.",
+   "trigger": "Asset-associated safety defect or failed safety requirement",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 60,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Mountings secure and geometry within approved tolerances",
+   "tasks": [
+    {
+     "code": "ASM-T-0098-MT03.05-01-T01",
+     "sequence": 1,
+     "name": "Assess deficiency and establish restriction",
+     "scope": "Identify safety defect and actual hazard; document immediate isolation or restrictions under site safety governance.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Safety disposition and approved rectification.",
+     "riskProfileRefs": [
+      "RISK-ERG-REVIEW",
+      "RISK-CRU-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.05-01-T02",
+     "sequence": 2,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Baffle and internal supports; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ERG-ISOLATE",
+      "RISK-CRU-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.05-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Renew damaged mountings or secure approved fasteners to documented specification. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ERG-INTERVENE",
+      "RISK-CRU-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.05-01-T04",
+     "sequence": 4,
+     "name": "Independently verify safety acceptance",
+     "scope": "Qualified personnel validate affected safety measures and restore access/operation only under approved release.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Verified safety acceptance or retained restriction.",
+     "riskProfileRefs": [
+      "RISK-ERG-TEST",
+      "RISK-CRU-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-REVIEW",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ERG",
+    "CRU"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0098-MT03.07-01",
+   "assemblyTypeCode": "ASM-T-0098",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.07",
+   "name": "Restore intended performance — Baffle and internal supports",
+   "activityKey": "PERFORMANCE",
+   "description": "Restore performance of Baffle and internal supports to accepted condition without treating active functional failure as corrective work.",
+   "trigger": "Identified performance deterioration while required function remains available",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 55,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Mountings secure and geometry within approved tolerances",
+   "tasks": [
+    {
+     "code": "ASM-T-0098-MT03.07-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Baffle and internal supports; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ERG-ISOLATE",
+      "RISK-CRU-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.07-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Measure anchorage, fastener condition, levelling and support distortion. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ERG-OBSERVE",
+      "RISK-CRU-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.07-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Renew damaged mountings or secure approved fasteners to documented specification. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ERG-INTERVENE",
+      "RISK-CRU-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0098-MT03.07-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm alignment, seating and mounting integrity. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ERG-TEST",
+      "RISK-CRU-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-OBSERVE",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ERG",
+    "CRU"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  }
+ ]
+}

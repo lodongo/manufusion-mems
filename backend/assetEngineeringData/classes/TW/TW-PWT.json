@@ -78,16 +78,6 @@
   "attributeCount": 41,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10705110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61005110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10805110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -98,7 +88,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10705110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61005110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10805110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -117,8 +117,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_TOOL",
@@ -143,26 +142,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "TW-PWT-DRL-001-ASM-001",
-    "TW-PWT-DRL-001-ASM-002",
-    "TW-PWT-DRL-001-ASM-003",
-    "TW-PWT-DRL-001-ASM-004"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "battery_tool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 4
   },
@@ -175,10 +158,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery_tool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0750"
    },
    {
@@ -189,10 +171,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery_tool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0751"
    },
    {
@@ -203,10 +184,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery_tool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0752"
    },
    {
@@ -217,10 +197,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery_tool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0753"
    }
   ]
@@ -304,16 +283,6 @@
   "attributeCount": 41,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10705110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61005110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10805110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -324,7 +293,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10705110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61005110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10805110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -343,8 +322,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_TOOL",
@@ -369,29 +347,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "TW-PWT-DRL-002-ASM-001",
-    "TW-PWT-DRL-002-ASM-002",
-    "TW-PWT-DRL-002-ASM-003",
-    "TW-PWT-DRL-002-ASM-004",
-    "TW-PWT-DRL-002-ASM-005",
-    "TW-PWT-DRL-002-ASM-006",
-    "TW-PWT-DRL-002-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "portabletool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -404,10 +363,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0754"
    },
    {
@@ -418,10 +376,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0755"
    },
    {
@@ -432,10 +389,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0756"
    },
    {
@@ -446,10 +402,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0757"
    },
    {
@@ -460,10 +415,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0758"
    },
    {
@@ -474,10 +428,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0759"
    },
    {
@@ -488,10 +441,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0760"
    }
   ]
@@ -575,16 +527,6 @@
   "attributeCount": 41,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10705110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61005110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10805110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -595,7 +537,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10705110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61005110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10805110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -614,8 +566,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_TOOL",
@@ -640,29 +591,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "TW-PWT-DRL-003-ASM-001",
-    "TW-PWT-DRL-003-ASM-002",
-    "TW-PWT-DRL-003-ASM-003",
-    "TW-PWT-DRL-003-ASM-004",
-    "TW-PWT-DRL-003-ASM-005",
-    "TW-PWT-DRL-003-ASM-006",
-    "TW-PWT-DRL-003-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "portabletool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -675,10 +607,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0754"
    },
    {
@@ -689,10 +620,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0755"
    },
    {
@@ -703,10 +633,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0756"
    },
    {
@@ -717,10 +646,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0757"
    },
    {
@@ -731,10 +659,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0758"
    },
    {
@@ -745,10 +672,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0759"
    },
    {
@@ -759,10 +685,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0760"
    }
   ]
@@ -846,16 +771,6 @@
   "attributeCount": 41,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10705110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61005110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10805110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -866,7 +781,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10705110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61005110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10805110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -885,8 +810,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_TOOL",
@@ -911,29 +835,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "TW-PWT-DRL-004-ASM-001",
-    "TW-PWT-DRL-004-ASM-002",
-    "TW-PWT-DRL-004-ASM-003",
-    "TW-PWT-DRL-004-ASM-004",
-    "TW-PWT-DRL-004-ASM-005",
-    "TW-PWT-DRL-004-ASM-006",
-    "TW-PWT-DRL-004-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "portabletool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -946,10 +851,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0754"
    },
    {
@@ -960,10 +864,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0755"
    },
    {
@@ -974,10 +877,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0756"
    },
    {
@@ -988,10 +890,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0757"
    },
    {
@@ -1002,10 +903,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0758"
    },
    {
@@ -1016,10 +916,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0759"
    },
    {
@@ -1030,10 +929,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0760"
    }
   ]
@@ -1117,16 +1015,6 @@
   "attributeCount": 41,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10705110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61005110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10805110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1137,7 +1025,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10705110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61005110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10805110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1156,8 +1054,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_TOOL",
@@ -1182,29 +1079,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "TW-PWT-CUT-001-ASM-001",
-    "TW-PWT-CUT-001-ASM-002",
-    "TW-PWT-CUT-001-ASM-003",
-    "TW-PWT-CUT-001-ASM-004",
-    "TW-PWT-CUT-001-ASM-005",
-    "TW-PWT-CUT-001-ASM-006",
-    "TW-PWT-CUT-001-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "portabletool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -1217,10 +1095,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0754"
    },
    {
@@ -1231,10 +1108,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0755"
    },
    {
@@ -1245,10 +1121,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0756"
    },
    {
@@ -1259,10 +1134,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0757"
    },
    {
@@ -1273,10 +1147,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0758"
    },
    {
@@ -1287,10 +1160,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0759"
    },
    {
@@ -1301,10 +1173,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0760"
    }
   ]
@@ -1390,16 +1261,6 @@
   "attributeCount": 42,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10705110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61005110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10805110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1410,7 +1271,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10705110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61005110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10805110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1429,8 +1300,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_TOOL",
@@ -1455,29 +1325,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "TW-PWT-CUT-002-ASM-001",
-    "TW-PWT-CUT-002-ASM-002",
-    "TW-PWT-CUT-002-ASM-003",
-    "TW-PWT-CUT-002-ASM-004",
-    "TW-PWT-CUT-002-ASM-005",
-    "TW-PWT-CUT-002-ASM-006",
-    "TW-PWT-CUT-002-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "portabletool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -1490,10 +1341,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0754"
    },
    {
@@ -1504,10 +1354,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0755"
    },
    {
@@ -1518,10 +1367,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0756"
    },
    {
@@ -1532,10 +1380,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0757"
    },
    {
@@ -1546,10 +1393,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0758"
    },
    {
@@ -1560,10 +1406,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0759"
    },
    {
@@ -1574,10 +1419,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0760"
    }
   ]
@@ -1661,16 +1505,6 @@
   "attributeCount": 41,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10705110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61005110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10805110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1681,7 +1515,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10705110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61005110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10805110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1700,8 +1544,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_TOOL",
@@ -1726,29 +1569,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "TW-PWT-CUT-003-ASM-001",
-    "TW-PWT-CUT-003-ASM-002",
-    "TW-PWT-CUT-003-ASM-003",
-    "TW-PWT-CUT-003-ASM-004",
-    "TW-PWT-CUT-003-ASM-005",
-    "TW-PWT-CUT-003-ASM-006",
-    "TW-PWT-CUT-003-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "portabletool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -1761,10 +1585,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0754"
    },
    {
@@ -1775,10 +1598,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0755"
    },
    {
@@ -1789,10 +1611,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0756"
    },
    {
@@ -1803,10 +1624,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0757"
    },
    {
@@ -1817,10 +1637,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0758"
    },
    {
@@ -1831,10 +1650,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0759"
    },
    {
@@ -1845,10 +1663,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0760"
    }
   ]
@@ -1932,16 +1749,6 @@
   "attributeCount": 41,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10705110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61005110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10805110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1952,7 +1759,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10705110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61005110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10805110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1971,8 +1788,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_TOOL",
@@ -1997,29 +1813,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "TW-PWT-CUT-004-ASM-001",
-    "TW-PWT-CUT-004-ASM-002",
-    "TW-PWT-CUT-004-ASM-003",
-    "TW-PWT-CUT-004-ASM-004",
-    "TW-PWT-CUT-004-ASM-005",
-    "TW-PWT-CUT-004-ASM-006",
-    "TW-PWT-CUT-004-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "portabletool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -2032,10 +1829,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0754"
    },
    {
@@ -2046,10 +1842,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0755"
    },
    {
@@ -2060,10 +1855,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0756"
    },
    {
@@ -2074,10 +1868,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0757"
    },
    {
@@ -2088,10 +1881,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0758"
    },
    {
@@ -2102,10 +1894,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0759"
    },
    {
@@ -2116,10 +1907,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0760"
    }
   ]
@@ -2203,16 +1993,6 @@
   "attributeCount": 41,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10705110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61005110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10805110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2223,7 +2003,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10705110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61005110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10805110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2242,8 +2032,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_TOOL",
@@ -2268,29 +2057,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "TW-PWT-CUT-005-ASM-001",
-    "TW-PWT-CUT-005-ASM-002",
-    "TW-PWT-CUT-005-ASM-003",
-    "TW-PWT-CUT-005-ASM-004",
-    "TW-PWT-CUT-005-ASM-005",
-    "TW-PWT-CUT-005-ASM-006",
-    "TW-PWT-CUT-005-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "portabletool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -2303,10 +2073,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0754"
    },
    {
@@ -2317,10 +2086,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0755"
    },
    {
@@ -2331,10 +2099,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0756"
    },
    {
@@ -2345,10 +2112,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0757"
    },
    {
@@ -2359,10 +2125,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0758"
    },
    {
@@ -2373,10 +2138,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0759"
    },
    {
@@ -2387,10 +2151,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0760"
    }
   ]
@@ -2493,16 +2256,6 @@
   "attributeCount": 54,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10705110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61005110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10805110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2513,7 +2266,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10705110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61005110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10805110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2533,8 +2296,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_TOOL",
@@ -2560,29 +2322,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "TW-PWT-SPL-001-ASM-001",
-    "TW-PWT-SPL-001-ASM-002",
-    "TW-PWT-SPL-001-ASM-003",
-    "TW-PWT-SPL-001-ASM-004",
-    "TW-PWT-SPL-001-ASM-005",
-    "TW-PWT-SPL-001-ASM-006",
-    "TW-PWT-SPL-001-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "portabletool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -2595,10 +2338,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0754"
    },
    {
@@ -2609,10 +2351,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0755"
    },
    {
@@ -2623,10 +2364,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0756"
    },
    {
@@ -2637,10 +2377,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0757"
    },
    {
@@ -2651,10 +2390,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0758"
    },
    {
@@ -2665,10 +2403,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0759"
    },
    {
@@ -2679,10 +2416,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0760"
    }
   ]
@@ -2785,16 +2521,6 @@
   "attributeCount": 53,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10705110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61005110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10805110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2805,7 +2531,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10705110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61005110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10805110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2826,8 +2562,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_TOOL",
@@ -2854,29 +2589,10 @@
     "Lifecycle status",
     "Calibration required",
     "Minimum torque"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "TW-PWT-SPL-002-ASM-001",
-    "TW-PWT-SPL-002-ASM-002",
-    "TW-PWT-SPL-002-ASM-003",
-    "TW-PWT-SPL-002-ASM-004",
-    "TW-PWT-SPL-002-ASM-005",
-    "TW-PWT-SPL-002-ASM-006",
-    "TW-PWT-SPL-002-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "portabletool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -2889,10 +2605,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0754"
    },
    {
@@ -2903,10 +2618,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0755"
    },
    {
@@ -2917,10 +2631,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0756"
    },
    {
@@ -2931,10 +2644,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0757"
    },
    {
@@ -2945,10 +2657,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0758"
    },
    {
@@ -2959,10 +2670,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0759"
    },
    {
@@ -2973,10 +2683,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0760"
    }
   ]
@@ -3073,16 +2782,6 @@
   "attributeCount": 51,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10705110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61005110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10805110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3093,7 +2792,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10705110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61005110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10805110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3113,8 +2822,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_TOOL",
@@ -3140,29 +2848,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "TW-PWT-SPL-003-ASM-001",
-    "TW-PWT-SPL-003-ASM-002",
-    "TW-PWT-SPL-003-ASM-003",
-    "TW-PWT-SPL-003-ASM-004",
-    "TW-PWT-SPL-003-ASM-005",
-    "TW-PWT-SPL-003-ASM-006",
-    "TW-PWT-SPL-003-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "portabletool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -3175,10 +2864,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0754"
    },
    {
@@ -3189,10 +2877,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0755"
    },
    {
@@ -3203,10 +2890,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0756"
    },
    {
@@ -3217,10 +2903,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0757"
    },
    {
@@ -3231,10 +2916,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0758"
    },
    {
@@ -3245,10 +2929,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0759"
    },
    {
@@ -3259,10 +2942,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0760"
    }
   ]
@@ -3352,16 +3034,6 @@
   "attributeCount": 46,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10705110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61005110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10805110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3372,7 +3044,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10705110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61005110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10805110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3391,8 +3073,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_TOOL",
@@ -3417,29 +3098,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "TW-PWT-SPL-004-ASM-001",
-    "TW-PWT-SPL-004-ASM-002",
-    "TW-PWT-SPL-004-ASM-003",
-    "TW-PWT-SPL-004-ASM-004",
-    "TW-PWT-SPL-004-ASM-005",
-    "TW-PWT-SPL-004-ASM-006",
-    "TW-PWT-SPL-004-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "portabletool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -3452,10 +3114,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0754"
    },
    {
@@ -3466,10 +3127,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0755"
    },
    {
@@ -3480,10 +3140,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0756"
    },
    {
@@ -3494,10 +3153,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0757"
    },
    {
@@ -3508,10 +3166,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0758"
    },
    {
@@ -3522,10 +3179,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0759"
    },
    {
@@ -3536,10 +3192,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0760"
    }
   ]
@@ -3629,16 +3284,6 @@
   "attributeCount": 46,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10705110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61005110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10805110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3649,7 +3294,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10705110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61005110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10805110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3668,8 +3323,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_TOOL",
@@ -3694,29 +3348,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "TW-PWT-SPL-005-ASM-001",
-    "TW-PWT-SPL-005-ASM-002",
-    "TW-PWT-SPL-005-ASM-003",
-    "TW-PWT-SPL-005-ASM-004",
-    "TW-PWT-SPL-005-ASM-005",
-    "TW-PWT-SPL-005-ASM-006",
-    "TW-PWT-SPL-005-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "portabletool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -3729,10 +3364,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0754"
    },
    {
@@ -3743,10 +3377,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0755"
    },
    {
@@ -3757,10 +3390,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0756"
    },
    {
@@ -3771,10 +3403,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0757"
    },
    {
@@ -3785,10 +3416,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0758"
    },
    {
@@ -3799,10 +3429,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0759"
    },
    {
@@ -3813,10 +3442,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0760"
    }
   ]
@@ -3904,16 +3532,6 @@
   "attributeCount": 45,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10705110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61005110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10805110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3924,7 +3542,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10705110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61005110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10805110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3943,8 +3571,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_TOOL",
@@ -3969,29 +3596,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "TW-PWT-SPL-006-ASM-001",
-    "TW-PWT-SPL-006-ASM-002",
-    "TW-PWT-SPL-006-ASM-003",
-    "TW-PWT-SPL-006-ASM-004",
-    "TW-PWT-SPL-006-ASM-005",
-    "TW-PWT-SPL-006-ASM-006",
-    "TW-PWT-SPL-006-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "portabletool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -4004,10 +3612,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0754"
    },
    {
@@ -4018,10 +3625,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0755"
    },
    {
@@ -4032,10 +3638,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0756"
    },
    {
@@ -4046,10 +3651,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0757"
    },
    {
@@ -4060,10 +3664,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0758"
    },
    {
@@ -4074,10 +3677,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0759"
    },
    {
@@ -4088,10 +3690,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0760"
    }
   ]
@@ -4184,16 +3785,6 @@
   "attributeCount": 48,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10705110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61005110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10805110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4204,7 +3795,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10705110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61005110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10805110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4224,8 +3825,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_TOOL",
@@ -4251,29 +3851,10 @@
     "Asset name",
     "Lifecycle status",
     "Quantity"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "TW-PWT-SPL-007-ASM-001",
-    "TW-PWT-SPL-007-ASM-002",
-    "TW-PWT-SPL-007-ASM-003",
-    "TW-PWT-SPL-007-ASM-004",
-    "TW-PWT-SPL-007-ASM-005",
-    "TW-PWT-SPL-007-ASM-006",
-    "TW-PWT-SPL-007-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "portabletool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -4286,10 +3867,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0754"
    },
    {
@@ -4300,10 +3880,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0755"
    },
    {
@@ -4314,10 +3893,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0756"
    },
    {
@@ -4328,10 +3906,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0757"
    },
    {
@@ -4342,10 +3919,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0758"
    },
    {
@@ -4356,10 +3932,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0759"
    },
    {
@@ -4370,10 +3945,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0760"
    }
   ]
@@ -4461,16 +4035,6 @@
   "attributeCount": 45,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10705110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61005110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10805110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4481,7 +4045,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10705110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61005110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10805110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4500,8 +4074,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_TOOL",
@@ -4526,29 +4099,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "TW-PWT-SPL-008-ASM-001",
-    "TW-PWT-SPL-008-ASM-002",
-    "TW-PWT-SPL-008-ASM-003",
-    "TW-PWT-SPL-008-ASM-004",
-    "TW-PWT-SPL-008-ASM-005",
-    "TW-PWT-SPL-008-ASM-006",
-    "TW-PWT-SPL-008-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "portabletool"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -4561,10 +4115,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0754"
    },
    {
@@ -4575,10 +4128,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0755"
    },
    {
@@ -4589,10 +4141,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0756"
    },
    {
@@ -4603,10 +4154,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0757"
    },
    {
@@ -4617,10 +4167,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0758"
    },
    {
@@ -4631,10 +4180,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0759"
    },
    {
@@ -4645,10 +4193,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "portabletool",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0760"
    }
   ]

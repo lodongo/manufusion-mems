@@ -94,19 +94,6 @@
   "attributeCount": 52,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707040",
-    "10901040",
-    "11001060"
-   ],
-   "depreciationGLCandidates": [
-    "61007040",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807040",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -117,7 +104,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "suggestedDepreciationGL": [
+    "61007040",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807040",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -139,8 +139,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "COMPUTER",
@@ -168,30 +167,10 @@
     "Disk encryption enabled",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "IT-EUC-CMP-001-ASM-001",
-    "IT-EUC-CMP-001-ASM-002",
-    "IT-EUC-CMP-001-ASM-003",
-    "IT-EUC-CMP-001-ASM-004",
-    "IT-EUC-CMP-001-ASM-005",
-    "IT-EUC-CMP-001-ASM-006",
-    "IT-EUC-CMP-001-ASM-007",
-    "IT-EUC-CMP-001-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "server"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -204,10 +183,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0835"
    },
    {
@@ -218,10 +196,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0836"
    },
    {
@@ -232,10 +209,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0837"
    },
    {
@@ -246,10 +222,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0838"
    },
    {
@@ -260,10 +235,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0839"
    },
    {
@@ -274,10 +248,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0840"
    },
    {
@@ -288,10 +261,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0841"
    },
    {
@@ -302,10 +274,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0842"
    }
   ]
@@ -406,19 +377,6 @@
   "attributeCount": 52,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707040",
-    "10901040",
-    "11001060"
-   ],
-   "depreciationGLCandidates": [
-    "61007040",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807040",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -429,7 +387,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "suggestedDepreciationGL": [
+    "61007040",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807040",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -451,8 +422,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "COMPUTER",
@@ -480,30 +450,10 @@
     "Disk encryption enabled",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "IT-EUC-CMP-002-ASM-001",
-    "IT-EUC-CMP-002-ASM-002",
-    "IT-EUC-CMP-002-ASM-003",
-    "IT-EUC-CMP-002-ASM-004",
-    "IT-EUC-CMP-002-ASM-005",
-    "IT-EUC-CMP-002-ASM-006",
-    "IT-EUC-CMP-002-ASM-007",
-    "IT-EUC-CMP-002-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "server"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -516,10 +466,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0835"
    },
    {
@@ -530,10 +479,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0836"
    },
    {
@@ -544,10 +492,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0837"
    },
    {
@@ -558,10 +505,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0838"
    },
    {
@@ -572,10 +518,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0839"
    },
    {
@@ -586,10 +531,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0840"
    },
    {
@@ -600,10 +544,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0841"
    },
    {
@@ -614,10 +557,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0842"
    }
   ]
@@ -716,19 +658,6 @@
   "attributeCount": 52,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707040",
-    "10901040",
-    "11001060"
-   ],
-   "depreciationGLCandidates": [
-    "61007040",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807040",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -739,7 +668,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "suggestedDepreciationGL": [
+    "61007040",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807040",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -761,8 +703,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "COMPUTER",
@@ -790,30 +731,10 @@
     "Disk encryption enabled",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "IT-EUC-CMP-003-ASM-001",
-    "IT-EUC-CMP-003-ASM-002",
-    "IT-EUC-CMP-003-ASM-003",
-    "IT-EUC-CMP-003-ASM-004",
-    "IT-EUC-CMP-003-ASM-005",
-    "IT-EUC-CMP-003-ASM-006",
-    "IT-EUC-CMP-003-ASM-007",
-    "IT-EUC-CMP-003-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "server"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -826,10 +747,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0835"
    },
    {
@@ -840,10 +760,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0836"
    },
    {
@@ -854,10 +773,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0837"
    },
    {
@@ -868,10 +786,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0838"
    },
    {
@@ -882,10 +799,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0839"
    },
    {
@@ -896,10 +812,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0840"
    },
    {
@@ -910,10 +825,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0841"
    },
    {
@@ -924,10 +838,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0842"
    }
   ]
@@ -1026,19 +939,6 @@
   "attributeCount": 52,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707040",
-    "10901040",
-    "11001060"
-   ],
-   "depreciationGLCandidates": [
-    "61007040",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807040",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1049,7 +949,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "suggestedDepreciationGL": [
+    "61007040",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807040",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1071,8 +984,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "COMPUTER",
@@ -1100,30 +1012,10 @@
     "Disk encryption enabled",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "IT-EUC-CMP-004-ASM-001",
-    "IT-EUC-CMP-004-ASM-002",
-    "IT-EUC-CMP-004-ASM-003",
-    "IT-EUC-CMP-004-ASM-004",
-    "IT-EUC-CMP-004-ASM-005",
-    "IT-EUC-CMP-004-ASM-006",
-    "IT-EUC-CMP-004-ASM-007",
-    "IT-EUC-CMP-004-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "server"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -1136,10 +1028,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0835"
    },
    {
@@ -1150,10 +1041,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0836"
    },
    {
@@ -1164,10 +1054,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0837"
    },
    {
@@ -1178,10 +1067,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0838"
    },
    {
@@ -1192,10 +1080,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0839"
    },
    {
@@ -1206,10 +1093,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0840"
    },
    {
@@ -1220,10 +1106,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0841"
    },
    {
@@ -1234,10 +1119,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0842"
    }
   ]
@@ -1336,19 +1220,6 @@
   "attributeCount": 52,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707040",
-    "10901040",
-    "11001060"
-   ],
-   "depreciationGLCandidates": [
-    "61007040",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807040",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1359,7 +1230,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "suggestedDepreciationGL": [
+    "61007040",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807040",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1381,8 +1265,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "COMPUTER",
@@ -1410,30 +1293,10 @@
     "Disk encryption enabled",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "IT-EUC-CMP-005-ASM-001",
-    "IT-EUC-CMP-005-ASM-002",
-    "IT-EUC-CMP-005-ASM-003",
-    "IT-EUC-CMP-005-ASM-004",
-    "IT-EUC-CMP-005-ASM-005",
-    "IT-EUC-CMP-005-ASM-006",
-    "IT-EUC-CMP-005-ASM-007",
-    "IT-EUC-CMP-005-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "server"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -1446,10 +1309,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0835"
    },
    {
@@ -1460,10 +1322,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0836"
    },
    {
@@ -1474,10 +1335,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0837"
    },
    {
@@ -1488,10 +1348,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0838"
    },
    {
@@ -1502,10 +1361,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0839"
    },
    {
@@ -1516,10 +1374,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0840"
    },
    {
@@ -1530,10 +1387,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0841"
    },
    {
@@ -1544,10 +1400,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0842"
    }
   ]
@@ -1646,19 +1501,6 @@
   "attributeCount": 53,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707040",
-    "10901040",
-    "11001060"
-   ],
-   "depreciationGLCandidates": [
-    "61007040",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807040",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1669,7 +1511,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "suggestedDepreciationGL": [
+    "61007040",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807040",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1690,8 +1545,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MOBILE_DEVICE",
@@ -1718,30 +1572,10 @@
     "Assigned user",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "IT-EUC-MOB-001-ASM-001",
-    "IT-EUC-MOB-001-ASM-002",
-    "IT-EUC-MOB-001-ASM-003",
-    "IT-EUC-MOB-001-ASM-004",
-    "IT-EUC-MOB-001-ASM-005",
-    "IT-EUC-MOB-001-ASM-006",
-    "IT-EUC-MOB-001-ASM-007",
-    "IT-EUC-MOB-001-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "server"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -1754,10 +1588,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0835"
    },
    {
@@ -1768,10 +1601,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0836"
    },
    {
@@ -1782,10 +1614,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0837"
    },
    {
@@ -1796,10 +1627,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0838"
    },
    {
@@ -1810,10 +1640,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0839"
    },
    {
@@ -1824,10 +1653,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0840"
    },
    {
@@ -1838,10 +1666,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0841"
    },
    {
@@ -1852,10 +1679,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0842"
    }
   ]
@@ -1954,19 +1780,6 @@
   "attributeCount": 53,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707040",
-    "10901040",
-    "11001060"
-   ],
-   "depreciationGLCandidates": [
-    "61007040",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807040",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1977,7 +1790,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "suggestedDepreciationGL": [
+    "61007040",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807040",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1998,8 +1824,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MOBILE_DEVICE",
@@ -2026,30 +1851,10 @@
     "Assigned user",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "IT-EUC-MOB-002-ASM-001",
-    "IT-EUC-MOB-002-ASM-002",
-    "IT-EUC-MOB-002-ASM-003",
-    "IT-EUC-MOB-002-ASM-004",
-    "IT-EUC-MOB-002-ASM-005",
-    "IT-EUC-MOB-002-ASM-006",
-    "IT-EUC-MOB-002-ASM-007",
-    "IT-EUC-MOB-002-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "server"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -2062,10 +1867,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0835"
    },
    {
@@ -2076,10 +1880,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0836"
    },
    {
@@ -2090,10 +1893,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0837"
    },
    {
@@ -2104,10 +1906,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0838"
    },
    {
@@ -2118,10 +1919,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0839"
    },
    {
@@ -2132,10 +1932,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0840"
    },
    {
@@ -2146,10 +1945,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0841"
    },
    {
@@ -2160,10 +1958,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0842"
    }
   ]
@@ -2265,19 +2062,6 @@
   "attributeCount": 53,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707040",
-    "10901040",
-    "11001060"
-   ],
-   "depreciationGLCandidates": [
-    "61007040",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807040",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2288,7 +2072,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "suggestedDepreciationGL": [
+    "61007040",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807040",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2309,8 +2106,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MOBILE_DEVICE",
@@ -2337,30 +2133,10 @@
     "Assigned user",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "IT-EUC-MOB-003-ASM-001",
-    "IT-EUC-MOB-003-ASM-002",
-    "IT-EUC-MOB-003-ASM-003",
-    "IT-EUC-MOB-003-ASM-004",
-    "IT-EUC-MOB-003-ASM-005",
-    "IT-EUC-MOB-003-ASM-006",
-    "IT-EUC-MOB-003-ASM-007",
-    "IT-EUC-MOB-003-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "server"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -2373,10 +2149,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0835"
    },
    {
@@ -2387,10 +2162,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0836"
    },
    {
@@ -2401,10 +2175,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0837"
    },
    {
@@ -2415,10 +2188,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0838"
    },
    {
@@ -2429,10 +2201,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0839"
    },
    {
@@ -2443,10 +2214,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0840"
    },
    {
@@ -2457,10 +2227,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0841"
    },
    {
@@ -2471,10 +2240,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0842"
    }
   ]
@@ -2573,19 +2341,6 @@
   "attributeCount": 53,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707040",
-    "10901040",
-    "11001060"
-   ],
-   "depreciationGLCandidates": [
-    "61007040",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807040",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2596,7 +2351,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "suggestedDepreciationGL": [
+    "61007040",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807040",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2617,8 +2385,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MOBILE_DEVICE",
@@ -2645,30 +2412,10 @@
     "Assigned user",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "IT-EUC-MOB-004-ASM-001",
-    "IT-EUC-MOB-004-ASM-002",
-    "IT-EUC-MOB-004-ASM-003",
-    "IT-EUC-MOB-004-ASM-004",
-    "IT-EUC-MOB-004-ASM-005",
-    "IT-EUC-MOB-004-ASM-006",
-    "IT-EUC-MOB-004-ASM-007",
-    "IT-EUC-MOB-004-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "server"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -2681,10 +2428,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0835"
    },
    {
@@ -2695,10 +2441,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0836"
    },
    {
@@ -2709,10 +2454,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0837"
    },
    {
@@ -2723,10 +2467,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0838"
    },
    {
@@ -2737,10 +2480,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0839"
    },
    {
@@ -2751,10 +2493,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0840"
    },
    {
@@ -2765,10 +2506,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0841"
    },
    {
@@ -2779,10 +2519,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0842"
    }
   ]
@@ -2879,19 +2618,6 @@
   "attributeCount": 54,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707040",
-    "10901040",
-    "11001060"
-   ],
-   "depreciationGLCandidates": [
-    "61007040",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807040",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2902,7 +2628,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "suggestedDepreciationGL": [
+    "61007040",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807040",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2921,8 +2660,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "IT_EQUIPMENT",
@@ -2947,26 +2685,10 @@
     "Screen size",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "IT-EUC-PER-001-ASM-001",
-    "IT-EUC-PER-001-ASM-002",
-    "IT-EUC-PER-001-ASM-003",
-    "IT-EUC-PER-001-ASM-004"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "display"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 4
   },
@@ -2979,10 +2701,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "display",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0843"
    },
    {
@@ -2993,10 +2714,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "display",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0844"
    },
    {
@@ -3007,10 +2727,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "display",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0845"
    },
    {
@@ -3021,10 +2740,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "display",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0846"
    }
   ]
@@ -3123,19 +2841,6 @@
   "attributeCount": 56,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707040",
-    "10901040",
-    "11001060"
-   ],
-   "depreciationGLCandidates": [
-    "61007040",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807040",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3146,7 +2851,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "suggestedDepreciationGL": [
+    "61007040",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807040",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3165,8 +2883,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "IT_EQUIPMENT",
@@ -3191,30 +2908,10 @@
     "Asset name",
     "Lifecycle status",
     "Quantity"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "IT-EUC-PER-002-ASM-001",
-    "IT-EUC-PER-002-ASM-002",
-    "IT-EUC-PER-002-ASM-003",
-    "IT-EUC-PER-002-ASM-004",
-    "IT-EUC-PER-002-ASM-005",
-    "IT-EUC-PER-002-ASM-006",
-    "IT-EUC-PER-002-ASM-007",
-    "IT-EUC-PER-002-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "server"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -3227,10 +2924,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0835"
    },
    {
@@ -3241,10 +2937,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0836"
    },
    {
@@ -3255,10 +2950,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0837"
    },
    {
@@ -3269,10 +2963,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0838"
    },
    {
@@ -3283,10 +2976,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0839"
    },
    {
@@ -3297,10 +2989,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0840"
    },
    {
@@ -3311,10 +3002,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0841"
    },
    {
@@ -3325,10 +3015,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0842"
    }
   ]
@@ -3425,19 +3114,6 @@
   "attributeCount": 54,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707040",
-    "10901040",
-    "11001060"
-   ],
-   "depreciationGLCandidates": [
-    "61007040",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807040",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3448,7 +3124,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "suggestedDepreciationGL": [
+    "61007040",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807040",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3467,8 +3156,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "IT_EQUIPMENT",
@@ -3493,30 +3181,10 @@
     "Print technology",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "IT-EUC-PER-003-ASM-001",
-    "IT-EUC-PER-003-ASM-002",
-    "IT-EUC-PER-003-ASM-003",
-    "IT-EUC-PER-003-ASM-004",
-    "IT-EUC-PER-003-ASM-005",
-    "IT-EUC-PER-003-ASM-006",
-    "IT-EUC-PER-003-ASM-007",
-    "IT-EUC-PER-003-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "server"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -3529,10 +3197,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0835"
    },
    {
@@ -3543,10 +3210,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0836"
    },
    {
@@ -3557,10 +3223,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0837"
    },
    {
@@ -3571,10 +3236,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0838"
    },
    {
@@ -3585,10 +3249,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0839"
    },
    {
@@ -3599,10 +3262,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0840"
    },
    {
@@ -3613,10 +3275,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0841"
    },
    {
@@ -3627,10 +3288,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0842"
    }
   ]
@@ -3727,19 +3387,6 @@
   "attributeCount": 54,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707040",
-    "10901040",
-    "11001060"
-   ],
-   "depreciationGLCandidates": [
-    "61007040",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807040",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3750,7 +3397,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707040",
+    "10901040",
+    "11001060"
+   ],
+   "suggestedDepreciationGL": [
+    "61007040",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807040",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3769,8 +3429,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "IT_EQUIPMENT",
@@ -3795,30 +3454,10 @@
     "Print technology",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "IT-EUC-PER-004-ASM-001",
-    "IT-EUC-PER-004-ASM-002",
-    "IT-EUC-PER-004-ASM-003",
-    "IT-EUC-PER-004-ASM-004",
-    "IT-EUC-PER-004-ASM-005",
-    "IT-EUC-PER-004-ASM-006",
-    "IT-EUC-PER-004-ASM-007",
-    "IT-EUC-PER-004-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "server"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -3831,10 +3470,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0835"
    },
    {
@@ -3845,10 +3483,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0836"
    },
    {
@@ -3859,10 +3496,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0837"
    },
    {
@@ -3873,10 +3509,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0838"
    },
    {
@@ -3887,10 +3522,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0839"
    },
    {
@@ -3901,10 +3535,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0840"
    },
    {
@@ -3915,10 +3548,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0841"
    },
    {
@@ -3929,10 +3561,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "server",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0842"
    }
   ]

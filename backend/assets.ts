@@ -1,5 +1,5 @@
 import {libraryDictionary,classMaintenanceDefaults,classAssemblyMappings,classScopeBasis,type LibraryDictionary} from './libraryDictionary';
-import {candidateAssemblyDefaults} from './libraryCandidateCatalogue';
+import {candidateAssemblyDefaults} from './libraryStandardTypes';
 import {equipmentDefaultsPending} from './equipmentDefaultAssemblies';
 import {compareAssetTools} from './assetToolReconciliation.mjs';
 import {publishedToolCatalogueForReconciliation} from './maintenanceToolCatalogue';

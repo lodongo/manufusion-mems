@@ -51,7 +51,7 @@ interface Node {
     managerRoleTitle?: string;
     managerHolders?: string[];
     childCount?: number;
-    catalogueAssembly?: {mappingCode:string;reviewRequired:boolean;source?:string;assemblyCode?:string}|null;
+    catalogueAssembly?: {mappingCode:string;source?:string;assemblyCode?:string}|null;
     engineeringAsset?: {code:string;name:string}|null;
     defaultAssemblyPending?:boolean;
     defaultAssemblyImport?:{state?:string;manualMatches?:string[]}|null;
@@ -258,7 +258,7 @@ function NodeView({ id, canEdit, start }: { id: string; canEdit: boolean; start?
                     {node.level === 'work_center' && (
                         <Row label='Operational subcategory' value={node.attributes.costCenterSubcategory
                             ? costCenterSubcategoryLabel(String(data.ancestors.find((ancestor) => ancestor.id === node.parentId)?.attributes.costType ?? ''), String(node.attributes.costCenterSubcategory))
-                            : 'Not yet assigned (legacy equipment)'} />
+                            : 'Not yet assigned'} />
                     )}
                     {node.level === 'site' && <Row label='Job roles used here' value={node.roleCodes.length ? node.roleCodes.join(', ') : 'None yet'} />}
                     {fields.filter((f) => !(node.level === 'work_center' && f.type === 'asset') && !(node.level === 'cost_center' && ['costType', 'costSubcategory'].includes(f.key)) && !(node.level === 'work_center' && f.key === 'costCenterSubcategory')).map((f) => (node.attributes[f.key] !== undefined && node.attributes[f.key] !== '' ? <Row key={f.key} label={f.label} value={f.type === 'asset' || f.type === 'assetClass' ? `${String(node.attributes[f.key])} · ${String(node.attributes[`${f.key}Name`] ?? '')}` : String(node.attributes[f.key])} /> : null))}
@@ -484,7 +484,7 @@ function NodeView({ id, canEdit, start }: { id: string; canEdit: boolean; start?
                                         <p className='truncate text-sm font-medium text-ink'>{c.name}</p>
                                         <p className='truncate text-xs text-muted'>
                                             <span className='font-mono'>{c.code}</span> · {labelOf(c, names)}
-                                            {c.status === 'inactive' ? ' · inactive' : ''}{c.catalogueAssembly?.source==='ael'?(String(c.catalogueAssembly.assemblyCode||'').startsWith('ASM-T-')?' · generic library type':' · full library assembly'):''}
+                                            {c.status === 'inactive' ? ' · inactive' : ''}{c.catalogueAssembly?.source==='ael'?(String(c.catalogueAssembly.assemblyCode||'').startsWith('ASM-T-')?' · standard library type':' · full library assembly'):''}
                                         </p>
                                         <p className='mt-1 text-xs text-brand'>{c.childCount ?? 0} lower units configured · tap to configure</p>
                                     </div>
@@ -736,7 +736,7 @@ export function LegacyNodeView({ id, canEdit }: { id: string; canEdit: boolean }
                         )}
                         {node.level === 'work_center' && <Row label='Operational subcategory' value={node.attributes.costCenterSubcategory
                             ? costCenterSubcategoryLabel(String(data.ancestors.find((ancestor) => ancestor.id === node.parentId)?.attributes.costType ?? ''), String(node.attributes.costCenterSubcategory))
-                            : 'Not yet assigned (legacy equipment)'} />}
+                            : 'Not yet assigned'} />}
                         {fields.filter((f) => !(node.level === 'work_center' && f.type === 'asset') && !(node.level === 'cost_center' && ['costType', 'costSubcategory'].includes(f.key)) && !(node.level === 'work_center' && f.key === 'costCenterSubcategory')).map((f) => (node.attributes[f.key] !== undefined && node.attributes[f.key] !== '' ? <Row key={f.key} label={f.label} value={f.type === 'asset' || f.type === 'assetClass' ? `${String(node.attributes[f.key])} · ${String(node.attributes[`${f.key}Name`] ?? '')}` : String(node.attributes[f.key])} /> : null))}
                     </div>
                     {canEdit && (
@@ -798,7 +798,7 @@ export function LegacyNodeView({ id, canEdit }: { id: string; canEdit: boolean }
                                                 <p className='truncate text-sm text-white'>{c.name}</p>
                                                 <p className='text-xs text-slate-500'>
                                                     {labelOf(c, names)}
-                                                    {c.status === 'inactive' ? ' · inactive' : ''}{c.catalogueAssembly?.source==='ael'?(String(c.catalogueAssembly.assemblyCode||'').startsWith('ASM-T-')?' · generic library type':' · full library assembly'):''}
+                                                    {c.status === 'inactive' ? ' · inactive' : ''}{c.catalogueAssembly?.source==='ael'?(String(c.catalogueAssembly.assemblyCode||'').startsWith('ASM-T-')?' · standard library type':' · full library assembly'):''}
                                                 </p>
                                             </div>
                                             <ChevronRight className='h-4 w-4 shrink-0 text-slate-500' />

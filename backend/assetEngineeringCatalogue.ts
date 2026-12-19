@@ -16,12 +16,12 @@ import {activeEngineeringRelease,readReleaseAssembly,readReleaseHeader} from './
 import {alignedTaskDecision} from './assetPmMasterDefaults';
 import {MAINTENANCE_PROGRAM_V2} from '../src/shared/maintenanceProgramClassification';
 import {CANDIDATE_CODE} from './assetEngineeringExtension';
-import {candidateActivityIndex,candidateActivityDetail,candidateAssemblyDefaults,candidateEnergyDefaults} from './libraryCandidateCatalogue';
+import {candidateActivityIndex,candidateActivityDetail,candidateAssemblyDefaults,candidateEnergyDefaults} from './libraryStandardTypes';
 
 export const AEL_SOURCE='ael';
 export const isLibraryReference=(r:unknown):boolean=>isObj(r)&&r.source===AEL_SOURCE;
 const CODE=/^AEL-[A-Z0-9-]{2,40}$/;
-/** Authored assemblies (AEL-…) or candidate assemblies merged from the V3 catalogue (ASM-T-nnnn). */
+/** Fully written assemblies (AEL-…) or standard assembly types (ASM-T-nnnn). */
 export const isCandidateReference=(r:unknown)=>isObj(r)&&r.source===AEL_SOURCE&&CANDIDATE_CODE.test(str(r.assemblyCode));
 const arr=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const strs=(v:unknown):string[]=>Array.isArray(v)?v.map(x=>str(x)).filter(Boolean):[];
@@ -98,8 +98,8 @@ export function libraryActivityShape(asm:Obj,act:Obj,releaseId:string,libraryVer
     safetyReferences:{hazardCodes:[str(r.hazardCode)].filter(Boolean),injuryCodes:strs(r.injuryCodes),mitigationCodes:controls.map(c=>str(c.controlCode)),energySourceCodes:[str(r.energySourceCode)].filter(Boolean),impactCodes:[str(r.impactCode)].filter(Boolean)},
     controls:controls.map(c=>({sequence:c.sequence,code:str(c.controlCode),label:str(c.controlLabel),hierarchyCode:str(c.hierarchyCode),instruction:str(c.instruction),verification:str(c.verification),critical:c.critical===true,scoreAfterClosure:c.scoreAfterClosure}))});
    hazards.push({profileCode:str(r.code),code:str(r.hazardCode),name:str(r.hazardLabel),category:str(r.hazardCategory),energySourceCode:str(r.energySourceCode),energySourceLabel:str(r.energySourceLabel),
-    candidateInjuries:strs(r.injuryCodes).map((c,i)=>({injuryCode:c,code:c,name:strs(r.injuryLabels)[i]||c})),
-    candidateMitigations:controls.map(c=>({mitigationCode:str(c.controlCode),code:str(c.controlCode),name:str(c.controlLabel)+(str(c.instruction)?' — '+str(c.instruction):''),hierarchyCode:str(c.hierarchyCode)}))});
+    injuries:strs(r.injuryCodes).map((c,i)=>({injuryCode:c,code:c,name:strs(r.injuryLabels)[i]||c})),
+    mitigations:controls.map(c=>({mitigationCode:str(c.controlCode),code:str(c.controlCode),name:str(c.controlLabel)+(str(c.instruction)?' — '+str(c.instruction):''),hierarchyCode:str(c.hierarchyCode)}))});
   }
   return {code:str(t.code),sequence:Number(t.sequence)||0,name:str(t.name),scope:str(t.objective),instructions:stepsText(t),steps:arr(t.steps),completionEvidence:strs(t.acceptanceCriteria).join('; '),acceptanceCriteria:strs(t.acceptanceCriteria),expectedEndState:str(t.expectedEndState),
    machineState:str(t.machineState),estimatedDurationMinutes:Number(t.durationMinutes)||0,durationBasis:str(t.durationBasis),crew:Number(t.crew)||1,disciplineRequirements:disciplines(strs(t.disciplineCodes)),primaryDisciplineCode:strs(t.disciplineCodes)[0]||'',requiredSkills:[],competencies:strs(t.competencies),
@@ -129,7 +129,7 @@ async function libraryAssembly(reference:Obj){
 }
 const classificationLabels=new Map(MAINTENANCE_PROGRAM_V2.flatMap(g=>[[g.code,g.name],...g.subcategories.map(s=>[s.code,s.name])] as Array<[string,string]>));
 
-/** Compact activity index for the MNT, PM and SAF registers (same item shape as the earlier catalogue). */
+/** Compact activity index for the MNT, PM and SAF registers (one item shape for every catalogue source). */
 export async function libraryActivityIndex(refs:Array<{assemblyId:string;assemblyName:string;reference:Obj}>,includeTaskPreview=false){
  const out:Obj[]=[...await candidateActivityIndex(refs.filter(r=>isCandidateReference(r.reference)),includeTaskPreview)];
  for(const ref of refs.filter(r=>isLibraryReference(r.reference)&&!isCandidateReference(r.reference))){

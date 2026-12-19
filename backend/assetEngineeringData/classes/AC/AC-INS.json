@@ -108,16 +108,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -128,7 +118,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -151,8 +151,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -183,28 +182,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-PRS-001-ASM-001",
-    "AC-INS-PRS-001-ASM-002",
-    "AC-INS-PRS-001-ASM-003",
-    "AC-INS-PRS-001-ASM-004",
-    "AC-INS-PRS-001-ASM-005",
-    "AC-INS-PRS-001-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -217,10 +198,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -231,10 +211,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -245,10 +224,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -259,10 +237,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -273,10 +250,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -287,10 +263,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -404,16 +379,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -424,7 +389,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -447,8 +422,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -479,28 +453,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-PRS-002-ASM-001",
-    "AC-INS-PRS-002-ASM-002",
-    "AC-INS-PRS-002-ASM-003",
-    "AC-INS-PRS-002-ASM-004",
-    "AC-INS-PRS-002-ASM-005",
-    "AC-INS-PRS-002-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -513,10 +469,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -527,10 +482,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -541,10 +495,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -555,10 +508,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -569,10 +521,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -583,10 +534,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -700,16 +650,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -720,7 +660,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -743,8 +693,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -775,28 +724,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-PRS-003-ASM-001",
-    "AC-INS-PRS-003-ASM-002",
-    "AC-INS-PRS-003-ASM-003",
-    "AC-INS-PRS-003-ASM-004",
-    "AC-INS-PRS-003-ASM-005",
-    "AC-INS-PRS-003-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -809,10 +740,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -823,10 +753,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -837,10 +766,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -851,10 +779,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -865,10 +792,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -879,10 +805,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -996,16 +921,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1016,7 +931,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1039,8 +964,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -1071,28 +995,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-PRS-004-ASM-001",
-    "AC-INS-PRS-004-ASM-002",
-    "AC-INS-PRS-004-ASM-003",
-    "AC-INS-PRS-004-ASM-004",
-    "AC-INS-PRS-004-ASM-005",
-    "AC-INS-PRS-004-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -1105,10 +1011,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -1119,10 +1024,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -1133,10 +1037,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -1147,10 +1050,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -1161,10 +1063,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -1175,10 +1076,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -1292,16 +1192,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1312,7 +1202,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1335,8 +1235,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -1367,28 +1266,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-TMP-001-ASM-001",
-    "AC-INS-TMP-001-ASM-002",
-    "AC-INS-TMP-001-ASM-003",
-    "AC-INS-TMP-001-ASM-004",
-    "AC-INS-TMP-001-ASM-005",
-    "AC-INS-TMP-001-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -1401,10 +1282,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -1415,10 +1295,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -1429,10 +1308,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -1443,10 +1321,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -1457,10 +1334,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -1471,10 +1347,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -1588,16 +1463,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1608,7 +1473,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1631,8 +1506,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -1663,28 +1537,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-TMP-002-ASM-001",
-    "AC-INS-TMP-002-ASM-002",
-    "AC-INS-TMP-002-ASM-003",
-    "AC-INS-TMP-002-ASM-004",
-    "AC-INS-TMP-002-ASM-005",
-    "AC-INS-TMP-002-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -1697,10 +1553,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -1711,10 +1566,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -1725,10 +1579,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -1739,10 +1592,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -1753,10 +1605,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -1767,10 +1618,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -1884,16 +1734,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1904,7 +1744,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1927,8 +1777,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -1959,28 +1808,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-TMP-003-ASM-001",
-    "AC-INS-TMP-003-ASM-002",
-    "AC-INS-TMP-003-ASM-003",
-    "AC-INS-TMP-003-ASM-004",
-    "AC-INS-TMP-003-ASM-005",
-    "AC-INS-TMP-003-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -1993,10 +1824,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -2007,10 +1837,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -2021,10 +1850,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -2035,10 +1863,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -2049,10 +1876,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -2063,10 +1889,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -2180,16 +2005,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2200,7 +2015,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2223,8 +2048,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -2255,28 +2079,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-TMP-004-ASM-001",
-    "AC-INS-TMP-004-ASM-002",
-    "AC-INS-TMP-004-ASM-003",
-    "AC-INS-TMP-004-ASM-004",
-    "AC-INS-TMP-004-ASM-005",
-    "AC-INS-TMP-004-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -2289,10 +2095,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -2303,10 +2108,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -2317,10 +2121,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -2331,10 +2134,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -2345,10 +2147,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -2359,10 +2160,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -2478,16 +2278,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2498,7 +2288,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2521,8 +2321,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -2553,28 +2352,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-FLW-001-ASM-001",
-    "AC-INS-FLW-001-ASM-002",
-    "AC-INS-FLW-001-ASM-003",
-    "AC-INS-FLW-001-ASM-004",
-    "AC-INS-FLW-001-ASM-005",
-    "AC-INS-FLW-001-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -2587,10 +2368,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -2601,10 +2381,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -2615,10 +2394,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -2629,10 +2407,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -2643,10 +2420,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -2657,10 +2433,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -2774,16 +2549,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2794,7 +2559,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2817,8 +2592,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -2849,28 +2623,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-FLW-002-ASM-001",
-    "AC-INS-FLW-002-ASM-002",
-    "AC-INS-FLW-002-ASM-003",
-    "AC-INS-FLW-002-ASM-004",
-    "AC-INS-FLW-002-ASM-005",
-    "AC-INS-FLW-002-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -2883,10 +2639,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -2897,10 +2652,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -2911,10 +2665,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -2925,10 +2678,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -2939,10 +2691,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -2953,10 +2704,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -3070,16 +2820,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3090,7 +2830,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3113,8 +2863,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -3145,28 +2894,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-FLW-003-ASM-001",
-    "AC-INS-FLW-003-ASM-002",
-    "AC-INS-FLW-003-ASM-003",
-    "AC-INS-FLW-003-ASM-004",
-    "AC-INS-FLW-003-ASM-005",
-    "AC-INS-FLW-003-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -3179,10 +2910,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -3193,10 +2923,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -3207,10 +2936,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -3221,10 +2949,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -3235,10 +2962,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -3249,10 +2975,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -3366,16 +3091,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3386,7 +3101,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3409,8 +3134,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -3441,28 +3165,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-FLW-004-ASM-001",
-    "AC-INS-FLW-004-ASM-002",
-    "AC-INS-FLW-004-ASM-003",
-    "AC-INS-FLW-004-ASM-004",
-    "AC-INS-FLW-004-ASM-005",
-    "AC-INS-FLW-004-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -3475,10 +3181,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -3489,10 +3194,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -3503,10 +3207,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -3517,10 +3220,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -3531,10 +3233,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -3545,10 +3246,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -3662,16 +3362,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3682,7 +3372,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3705,8 +3405,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -3737,28 +3436,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-FLW-005-ASM-001",
-    "AC-INS-FLW-005-ASM-002",
-    "AC-INS-FLW-005-ASM-003",
-    "AC-INS-FLW-005-ASM-004",
-    "AC-INS-FLW-005-ASM-005",
-    "AC-INS-FLW-005-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -3771,10 +3452,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -3785,10 +3465,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -3799,10 +3478,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -3813,10 +3491,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -3827,10 +3504,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -3841,10 +3517,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -3958,16 +3633,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3978,7 +3643,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4001,8 +3676,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -4033,28 +3707,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-FLW-006-ASM-001",
-    "AC-INS-FLW-006-ASM-002",
-    "AC-INS-FLW-006-ASM-003",
-    "AC-INS-FLW-006-ASM-004",
-    "AC-INS-FLW-006-ASM-005",
-    "AC-INS-FLW-006-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -4067,10 +3723,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -4081,10 +3736,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -4095,10 +3749,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -4109,10 +3762,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -4123,10 +3775,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -4137,10 +3788,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -4254,16 +3904,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4274,7 +3914,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4297,8 +3947,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -4329,28 +3978,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-LVL-001-ASM-001",
-    "AC-INS-LVL-001-ASM-002",
-    "AC-INS-LVL-001-ASM-003",
-    "AC-INS-LVL-001-ASM-004",
-    "AC-INS-LVL-001-ASM-005",
-    "AC-INS-LVL-001-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -4363,10 +3994,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -4377,10 +4007,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -4391,10 +4020,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -4405,10 +4033,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -4419,10 +4046,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -4433,10 +4059,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -4550,16 +4175,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4570,7 +4185,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4593,8 +4218,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -4625,28 +4249,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-LVL-002-ASM-001",
-    "AC-INS-LVL-002-ASM-002",
-    "AC-INS-LVL-002-ASM-003",
-    "AC-INS-LVL-002-ASM-004",
-    "AC-INS-LVL-002-ASM-005",
-    "AC-INS-LVL-002-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -4659,10 +4265,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -4673,10 +4278,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -4687,10 +4291,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -4701,10 +4304,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -4715,10 +4317,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -4729,10 +4330,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -4846,16 +4446,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4866,7 +4456,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4889,8 +4489,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -4921,28 +4520,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-LVL-003-ASM-001",
-    "AC-INS-LVL-003-ASM-002",
-    "AC-INS-LVL-003-ASM-003",
-    "AC-INS-LVL-003-ASM-004",
-    "AC-INS-LVL-003-ASM-005",
-    "AC-INS-LVL-003-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -4955,10 +4536,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -4969,10 +4549,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -4983,10 +4562,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -4997,10 +4575,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -5011,10 +4588,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -5025,10 +4601,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -5142,16 +4717,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -5162,7 +4727,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -5185,8 +4760,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -5217,28 +4791,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-LVL-004-ASM-001",
-    "AC-INS-LVL-004-ASM-002",
-    "AC-INS-LVL-004-ASM-003",
-    "AC-INS-LVL-004-ASM-004",
-    "AC-INS-LVL-004-ASM-005",
-    "AC-INS-LVL-004-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -5251,10 +4807,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -5265,10 +4820,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -5279,10 +4833,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -5293,10 +4846,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -5307,10 +4859,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -5321,10 +4872,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -5438,16 +4988,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -5458,7 +4998,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -5481,8 +5031,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -5513,28 +5062,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-LVL-005-ASM-001",
-    "AC-INS-LVL-005-ASM-002",
-    "AC-INS-LVL-005-ASM-003",
-    "AC-INS-LVL-005-ASM-004",
-    "AC-INS-LVL-005-ASM-005",
-    "AC-INS-LVL-005-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -5547,10 +5078,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -5561,10 +5091,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -5575,10 +5104,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -5589,10 +5117,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -5603,10 +5130,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -5617,10 +5143,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -5736,16 +5261,6 @@
   "attributeCount": 65,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -5756,7 +5271,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -5779,8 +5304,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -5811,32 +5335,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-LVL-006-ASM-001",
-    "AC-INS-LVL-006-ASM-002",
-    "AC-INS-LVL-006-ASM-003",
-    "AC-INS-LVL-006-ASM-004",
-    "AC-INS-LVL-006-ASM-005",
-    "AC-INS-LVL-006-ASM-006",
-    "AC-INS-LVL-006-ASM-007",
-    "AC-INS-LVL-006-ASM-008",
-    "AC-INS-LVL-006-ASM-009",
-    "AC-INS-LVL-006-ASM-010"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "tank"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 10
   },
@@ -5849,10 +5351,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0049"
    },
    {
@@ -5863,10 +5364,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0050"
    },
    {
@@ -5877,10 +5377,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0051"
    },
    {
@@ -5891,10 +5390,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0052"
    },
    {
@@ -5905,10 +5403,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0053"
    },
    {
@@ -5919,10 +5416,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0054"
    },
    {
@@ -5933,10 +5429,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0055"
    },
    {
@@ -5947,10 +5442,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0056"
    },
    {
@@ -5961,10 +5455,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0057"
    },
    {
@@ -5975,10 +5468,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0058"
    }
   ]
@@ -6092,16 +5584,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -6112,7 +5594,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -6135,8 +5627,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -6167,28 +5658,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-ANL-001-ASM-001",
-    "AC-INS-ANL-001-ASM-002",
-    "AC-INS-ANL-001-ASM-003",
-    "AC-INS-ANL-001-ASM-004",
-    "AC-INS-ANL-001-ASM-005",
-    "AC-INS-ANL-001-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -6201,10 +5674,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -6215,10 +5687,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -6229,10 +5700,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -6243,10 +5713,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -6257,10 +5726,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -6271,10 +5739,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -6388,16 +5855,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -6408,7 +5865,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -6431,8 +5898,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -6463,28 +5929,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-ANL-002-ASM-001",
-    "AC-INS-ANL-002-ASM-002",
-    "AC-INS-ANL-002-ASM-003",
-    "AC-INS-ANL-002-ASM-004",
-    "AC-INS-ANL-002-ASM-005",
-    "AC-INS-ANL-002-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -6497,10 +5945,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -6511,10 +5958,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -6525,10 +5971,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -6539,10 +5984,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -6553,10 +5997,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -6567,10 +6010,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -6684,16 +6126,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -6704,7 +6136,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -6727,8 +6169,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -6759,28 +6200,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-ANL-003-ASM-001",
-    "AC-INS-ANL-003-ASM-002",
-    "AC-INS-ANL-003-ASM-003",
-    "AC-INS-ANL-003-ASM-004",
-    "AC-INS-ANL-003-ASM-005",
-    "AC-INS-ANL-003-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -6793,10 +6216,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -6807,10 +6229,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -6821,10 +6242,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -6835,10 +6255,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -6849,10 +6268,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -6863,10 +6281,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -6980,16 +6397,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -7000,7 +6407,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -7023,8 +6440,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -7055,28 +6471,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-ANL-004-ASM-001",
-    "AC-INS-ANL-004-ASM-002",
-    "AC-INS-ANL-004-ASM-003",
-    "AC-INS-ANL-004-ASM-004",
-    "AC-INS-ANL-004-ASM-005",
-    "AC-INS-ANL-004-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -7089,10 +6487,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -7103,10 +6500,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -7117,10 +6513,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -7131,10 +6526,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -7145,10 +6539,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -7159,10 +6552,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -7276,16 +6668,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -7296,7 +6678,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -7319,8 +6711,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -7351,28 +6742,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-ANL-005-ASM-001",
-    "AC-INS-ANL-005-ASM-002",
-    "AC-INS-ANL-005-ASM-003",
-    "AC-INS-ANL-005-ASM-004",
-    "AC-INS-ANL-005-ASM-005",
-    "AC-INS-ANL-005-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -7385,10 +6758,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -7399,10 +6771,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -7413,10 +6784,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -7427,10 +6797,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -7441,10 +6810,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -7455,10 +6823,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -7572,16 +6939,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -7592,7 +6949,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -7615,8 +6982,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -7647,28 +7013,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-ANL-006-ASM-001",
-    "AC-INS-ANL-006-ASM-002",
-    "AC-INS-ANL-006-ASM-003",
-    "AC-INS-ANL-006-ASM-004",
-    "AC-INS-ANL-006-ASM-005",
-    "AC-INS-ANL-006-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -7681,10 +7029,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -7695,10 +7042,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -7709,10 +7055,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -7723,10 +7068,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -7737,10 +7081,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -7751,10 +7094,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -7868,16 +7210,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -7888,7 +7220,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -7911,8 +7253,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -7943,28 +7284,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-ANL-007-ASM-001",
-    "AC-INS-ANL-007-ASM-002",
-    "AC-INS-ANL-007-ASM-003",
-    "AC-INS-ANL-007-ASM-004",
-    "AC-INS-ANL-007-ASM-005",
-    "AC-INS-ANL-007-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -7977,10 +7300,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -7991,10 +7313,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -8005,10 +7326,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -8019,10 +7339,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -8033,10 +7352,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -8047,10 +7365,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -8164,16 +7481,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -8184,7 +7491,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -8207,8 +7524,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -8239,29 +7555,11 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-ANL-008-ASM-001",
-    "AC-INS-ANL-008-ASM-002",
-    "AC-INS-ANL-008-ASM-003",
-    "AC-INS-ANL-008-ASM-004",
-    "AC-INS-ANL-008-ASM-005",
-    "AC-INS-ANL-008-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0112",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -8274,10 +7572,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -8288,10 +7585,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -8302,10 +7598,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -8316,10 +7611,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -8330,10 +7624,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -8344,10 +7637,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -8461,16 +7753,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704230",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004230"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804230"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -8481,7 +7763,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704230",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004230"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804230"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -8504,8 +7796,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "INSTRUMENT",
@@ -8536,29 +7827,11 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-INS-ANL-009-ASM-001",
-    "AC-INS-ANL-009-ASM-002",
-    "AC-INS-ANL-009-ASM-003",
-    "AC-INS-ANL-009-ASM-004",
-    "AC-INS-ANL-009-ASM-005",
-    "AC-INS-ANL-009-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0112",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -8571,10 +7844,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -8585,10 +7857,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -8599,10 +7870,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -8613,10 +7883,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -8627,10 +7896,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -8641,10 +7909,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]

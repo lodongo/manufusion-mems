@@ -2,9 +2,9 @@
 // activities, tasks and task safety.
 //  - Equipment (work centre) gets a library asset type; its library assemblies are loaded as assembly records.
 //  - An assembly record links to one library assembly; re-linking keeps the earlier link in history.
-//  - Equipment without an asset type loads the assemblies mapped to its asset class (library candidate assemblies).
-//  - Earlier V3 links were migrated automatically (libraryMigration.ts). Re-linking an assembly afterwards marks its
-//    earlier site activity configurations and PM preferences superseded; generated orders keep their definitions.
+//  - Equipment without an asset type loads the assemblies mapped to its asset class (standard assembly types).
+//  - Re-linking an assembly marks its earlier site activity configurations and PM preferences superseded; generated
+//    orders keep their definitions.
 // All writes use optimistic preconditions and are audited. Nothing here authorizes maintenance execution.
 import {commitChecked,fieldEq,getDoc,HttpError,isObj,nowIso,runQuery,str,writeDoc,type Doc,type Obj} from './core';
 import {hasPerm,orgRoute,type OrgContext} from './guards';
@@ -54,7 +54,7 @@ async function linkAssemblyDoc(ctx:OrgContext,d:Doc&{path:string},assetCode:stri
  const data={...d.data,catalogueAssembly:ref,catalogueAssemblyHistory:history(d.data,'catalogueAssemblyHistory',{at,by:ctx.uid,event,reason,previous:before}),updatedAt:at,updatedBy:ctx.uid};
  if(!await writeDoc(d.path,data,{updateTime:d.updateTime}))throw new HttpError(409,'The assembly changed while linking. Reload and retry.');
  const superseded=before?await supersedeEarlierConfiguration(ctx,d.id,assemblyCode,reason||event,at):0;
- await record(ctx,'org.structure.library_link',str(d.data.code)+' '+str(d.data.name),{assemblyId:d.id,assetCode,assemblyCode,previousSource:before?(isLibraryReference(before)?'ael':'v3'):'',previous:before?str(before.assemblyCode)||str(before.assemblyTypeCode):'',superseded,reason,event,executionAuthorized:false});
+ await record(ctx,'org.structure.library_link',str(d.data.code)+' '+str(d.data.name),{assemblyId:d.id,assetCode,assemblyCode,previousSource:before?(isLibraryReference(before)?'ael':'other'):'',previous:before?str(before.assemblyCode)||str(before.assemblyTypeCode):'',superseded,reason,event,executionAuthorized:false});
  return {changed:true,superseded};
 }
 
@@ -117,7 +117,7 @@ export async function loadLibraryAssemblies(ctx:OrgContext,equipmentId:string,re
   message:created||linked?'Library assemblies loaded: '+created+' created, '+linked+' existing relinked'+(plan.keep.length?', '+plan.keep.length+' others kept as they are.':'.'):'All library assemblies of this asset type are already linked.'};
 }
 
-/** Equipment without an asset type: load the candidate assemblies mapped to its asset class. Idempotent. */
+/** Equipment without an asset type: load the standard assembly types mapped to its asset class. Idempotent. */
 async function loadClassAssemblies(ctx:OrgContext,equipment:Doc):Promise<LoadOutcome>{
  const attrs=isObj(equipment.data.attributes)?equipment.data.attributes:{},classCode=str(attrs.equipmentClass);
  const none={available:false,created:0,linked:0,total:0,alreadyLoaded:0,manualMatches:[] as string[],message:'Choose the engineering library asset type for this equipment to load its assemblies.'};

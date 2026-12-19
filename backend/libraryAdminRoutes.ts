@@ -1,18 +1,17 @@
-// MEMS Admin views of the merged parts of the Asset Engineering Library: the asset dictionary (classes with their
-// attributes and mapped assemblies), the candidate assemblies with their activities and tasks, the hierarchy browser,
-// coverage and the status of the one-time migration. Reads the active verified release. The only changes made here are
-// class → asset type links and generic type acceptance, applied directly by a MEMS administrator with a reason and audited.
+// MEMS Admin views of the Asset Engineering Library: the asset dictionary (classes with their attributes and mapped
+// assemblies), the standard assembly types with their activities and tasks, the hierarchy browser and coverage. Reads
+// the active verified release. The only changes made here are class → asset type links and standard type acceptance,
+// applied directly by a MEMS administrator with a reason and audited.
 import {HttpError,getDoc,isObj,listDocs,nowIso,str,writeDoc,type Obj} from './core';
 import {staff,type StaffContext} from './guards';
 import {audit} from './audit';
 import {libraryDictionary,releaseDictionary,classAssemblyMappings,classMaintenanceMode,classScopeBasis} from './libraryDictionary';
 import {activeLibrary,libraryAssets} from './assetEngineeringCatalogue';
 import {CLASS_LINKS,CLASS_LINKS_VERSION,resetClassLinkMemo} from './classAssetLinkStore';
-import {CANDIDATE_REVIEWS,CANDIDATE_REVIEWS_VERSION,approvedCandidates,resetCandidateReviewMemo,reviewStatus} from './candidateReviewStore';
-import {candidateActivities} from './libraryCandidateCatalogue';
+import {CANDIDATE_REVIEWS,CANDIDATE_REVIEWS_VERSION,approvedCandidates,resetCandidateReviewMemo,reviewStatus} from './standardTypeAcceptance';
+import {candidateActivities} from './libraryStandardTypes';
 import {activeEngineeringRelease,readReleaseHeader,readReleasePart} from './assetEngineeringLibrary';
 import {CANDIDATE_CODE,CLASS_CODE,PART} from './assetEngineeringExtension';
-import {libraryMigrationHealth} from './libraryMigration';
 
 const rows=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const names=(list:Obj[])=>new Map(list.map(x=>[str(x.code),str(x.name)]));
@@ -40,16 +39,16 @@ function record(ctx:StaffContext,action:string,label:string,details:Obj){
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Generic (candidate) assembly types: accepted or revoked directly by a MEMS administrator, and coverage depth.
+// Standard assembly types: accepted or revoked directly by a MEMS administrator, and coverage depth.
 // ---------------------------------------------------------------------------------------------------------------
-const typeCodesOf=(v:unknown,max=300)=>{const a=Array.isArray(v)?[...new Set(v.map(str))]:[];if(!a.length)throw new HttpError(400,'Select at least one generic type.');if(a.length>max)throw new HttpError(400,'Select at most '+max+' types per batch.');if(a.some(c=>!CANDIDATE_CODE.test(c)))throw new HttpError(400,'Invalid generic type code.');return a;};
+const typeCodesOf=(v:unknown,max=300)=>{const a=Array.isArray(v)?[...new Set(v.map(str))]:[];if(!a.length)throw new HttpError(400,'Select at least one standard type.');if(a.length>max)throw new HttpError(400,'Select at most '+max+' types per batch.');if(a.some(c=>!CANDIDATE_CODE.test(c)))throw new HttpError(400,'Invalid generic type code.');return a;};
 async function bumpReviewVersion(){
  const v=await getDoc(CANDIDATE_REVIEWS_VERSION);
  const data={version:String((Number(v?.data.version)||0)+1),updatedAt:nowIso()};
- if(!(v?await writeDoc(CANDIDATE_REVIEWS_VERSION,data,{updateTime:v.updateTime}):await writeDoc(CANDIDATE_REVIEWS_VERSION,data,{exists:false})))throw new HttpError(409,'Generic type reviews changed at the same time. Retry.');
+ if(!(v?await writeDoc(CANDIDATE_REVIEWS_VERSION,data,{updateTime:v.updateTime}):await writeDoc(CANDIDATE_REVIEWS_VERSION,data,{exists:false})))throw new HttpError(409,'Standard type acceptance changed at the same time. Retry.');
  resetCandidateReviewMemo();
 }
-/** How deeply each class is covered: full asset type, generic approved, generic awaiting review, or a recorded scope. */
+/** How deeply each class is covered: full asset type, standard types accepted or not yet accepted, or a recorded scope. */
 async function classDepth(){
  const [d,reviews]=await Promise.all([libraryDictionary(),approvedCandidates()]);
  const depth=new Map<string,string>();
@@ -58,7 +57,7 @@ async function classDepth(){
   if(str(c.engineeringAssetCode))depth.set(code,'full');
   else if(mode==='assemblies'||mode==='whole_asset'){
    const maps=classAssemblyMappings(d,code);
-   depth.set(code,maps.every(m=>reviews.approved.has(str(m.assemblyCode)))?'generic_approved':'generic_review');
+   depth.set(code,maps.every(m=>reviews.approved.has(str(m.assemblyCode)))?'standard_accepted':'standard_pending');
   }else depth.set(code,mode);
  }
  return {d,reviews,depth};
@@ -90,9 +89,9 @@ export const libraryAdminRoutes={
    proposal:proposal?{assetCode:str(proposal.assetCode),assetName:lib.assets.find(a=>a.code===str(proposal.assetCode))?.name||'',confidence:str(proposal.confidence),reason:str(proposal.reason)}:null,
    assets:lib.assets.map(a=>({code:a.code,name:a.name,assetGroup:a.assetGroup}))};
  })],
- 'POST /api/admin/asset/engineering/candidate':[staff('admin.asset.engineering.candidate','read',async ctx=>{
+ 'POST /api/admin/asset/engineering/standard-type':[staff('admin.asset.engineering.standard_type','read',async ctx=>{
   const code=str(ctx.body.code);
-  if(!CANDIDATE_CODE.test(code))throw new HttpError(400,'Invalid candidate assembly code.');
+  if(!CANDIDATE_CODE.test(code))throw new HttpError(400,'Invalid standard assembly type code.');
   const releaseId=await activeEngineeringRelease();
   const {assembly,activities}=await candidateActivities(releaseId,code);
   return {releaseId,assembly,activities};
@@ -109,14 +108,13 @@ export const libraryAdminRoutes={
   const cats=names(d.categories);
   const out=codes.map(code=>{
    const c=d.classes.get(code)!,b=base.classes.get(code),p=props.get(code),x=byClass.get(code)||{};
-   const pending=isObj(x.pending)?x.pending:null,effective=isObj(x.effective)?x.effective:null,dismissed=isObj(x.dismissed)?x.dismissed:null;
+   const effective=isObj(x.effective)?x.effective:null,dismissed=isObj(x.dismissed)?x.dismissed:null;
    const current=str(c.engineeringAssetCode);
-   // A change left waiting by the earlier approval step is offered as the proposal to apply.
-   const state=effective?'approved':dismissed&&!pending?'dismissed':current&&!pending?'linked':'proposed';
-   const offered=pending?str(pending.assetCode):str(p?.assetCode);
+   const state=effective?'approved':dismissed?'dismissed':current?'linked':'proposed';
+   const offered=str(p?.assetCode);
    return {classCode:code,className:str(c.name),category:cats.get(str(c.categoryCode))||'',releaseAssetCode:str(b?.engineeringAssetCode),currentAssetCode:current,currentAssetName:assetName.get(current)||'',
     proposedAssetCode:offered,proposedAssetName:assetName.get(offered)||'',confidence:str(p?.confidence),proposalReason:str(p?.reason),state,
-    appliedBy:effective?str(effective.appliedBy||effective.approvedBy):'',appliedAt:effective?str(effective.appliedAt||effective.approvedAt):'',appliedReason:effective?str(effective.reason||effective.approvalReason):'',dismissedReason:dismissed?str(dismissed.reason):'',lastEvent:rows(x.log)[0]||null};
+    appliedBy:effective?str(effective.appliedBy):'',appliedAt:effective?str(effective.appliedAt):'',appliedReason:effective?str(effective.reason):'',dismissedReason:dismissed?str(dismissed.reason):'',lastEvent:rows(x.log)[0]||null};
   });
   const count=(st:string)=>out.filter(r=>r.state===st).length;
   return {releaseId:d.releaseId,libraryVersion:d.version,rows:out,assets,canWrite:ctx.role!=='mems_support',
@@ -139,7 +137,7 @@ export const libraryAdminRoutes={
     if(str(c.engineeringAssetCode)===i.assetCode)throw new HttpError(409,'already the current link');
     const doc=await getDoc(CLASS_LINKS+'/'+i.classCode);
     const x=doc?.data||{},p=props.get(i.classCode);
-    const data={...x,classCode:i.classCode,pending:null,dismissed:null,
+    const data={...x,classCode:i.classCode,dismissed:null,
      effective:{assetCode:i.assetCode,previousAssetCode:str(c.engineeringAssetCode),appliedBy:who(ctx),appliedByUid:ctx.uid,appliedAt:at,reason,fromProposal:!!p&&str(p.assetCode)===i.assetCode,confidence:p&&str(p.assetCode)===i.assetCode?str(p.confidence):''},
      log:logged(x,{at,by:who(ctx),event:i.assetCode?'applied':'removed',assetCode:i.assetCode,reason})};
     if(!(doc?await writeDoc(CLASS_LINKS+'/'+i.classCode,data,{updateTime:doc.updateTime}):await writeDoc(CLASS_LINKS+'/'+i.classCode,data,{exists:false})))throw new HttpError(409,'changed at the same time');
@@ -155,7 +153,7 @@ export const libraryAdminRoutes={
   const reason=reasonOf(ctx.body.reason),codes=codesOf(ctx.body.classCodes),at=nowIso();let dismissed=0;const failures:string[]=[];
   for(const code of codes){
    const doc=await getDoc(CLASS_LINKS+'/'+code),x=doc?.data||{};
-   const data={...x,classCode:code,pending:null,dismissed:{by:who(ctx),byUid:ctx.uid,at,reason},log:logged(x,{at,by:who(ctx),event:'dismissed',reason})};
+   const data={...x,classCode:code,dismissed:{by:who(ctx),byUid:ctx.uid,at,reason},log:logged(x,{at,by:who(ctx),event:'dismissed',reason})};
    if(doc?await writeDoc(CLASS_LINKS+'/'+code,data,{updateTime:doc.updateTime}):await writeDoc(CLASS_LINKS+'/'+code,data,{exists:false}))dismissed++;else failures.push(code+': changed at the same time');
   }
   await record(ctx,'asset.engineering.class_links.dismiss','Class asset type links',{dismissed,failures:failures.length,reason,classCodes:codes.slice(0,80)});
@@ -167,14 +165,14 @@ export const libraryAdminRoutes={
   const groups=names(d.groups);
   const byGroup=new Map<string,Record<string,number>>();
   for(const c of d.classes.values()){
-   const g=str(c.groupCode),row=byGroup.get(g)||{classes:0,full:0,generic_approved:0,generic_review:0,outside_engineering:0,specialist_plan:0,unassigned:0};
+   const g=str(c.groupCode),row=byGroup.get(g)||{classes:0,full:0,standard_accepted:0,standard_pending:0,outside_engineering:0,specialist_plan:0,unassigned:0};
    row.classes++;row[depth.get(str(c.code))||'unassigned']=(row[depth.get(str(c.code))||'unassigned']||0)+1;byGroup.set(g,row);
   }
   const rows=[...byGroup.entries()].map(([g,r])=>({groupCode:g,group:groups.get(g)||g,...r,fullPercent:Math.round(100*r.full/Math.max(1,r.classes))})).sort((a,b)=>a.groupCode.localeCompare(b.groupCode));
-  const total=rows.reduce((t,r)=>{for(const k of ['classes','full','generic_approved','generic_review','outside_engineering','specialist_plan','unassigned'])t[k]=(t[k]||0)+Number((r as Record<string,unknown>)[k]||0);return t;},{} as Record<string,number>);
+  const total=rows.reduce((t,r)=>{for(const k of ['classes','full','standard_accepted','standard_pending','outside_engineering','specialist_plan','unassigned'])t[k]=(t[k]||0)+Number((r as Record<string,unknown>)[k]||0);return t;},{} as Record<string,number>);
   return {libraryVersion:d.version,releaseId:d.releaseId,rows,total};
  })],
- 'POST /api/admin/asset/engineering/generic-types':[staff('admin.asset.engineering.generic_types','read',async ctx=>{
+ 'POST /api/admin/asset/engineering/standard-types':[staff('admin.asset.engineering.standard_types','read',async ctx=>{
   const releaseId=await activeEngineeringRelease();
   const [{d,reviews,depth},rel]=await Promise.all([classDepth(),readReleaseHeader(releaseId)]);
   const using=new Map<string,{classes:number;onFull:number}>();
@@ -191,8 +189,8 @@ export const libraryAdminRoutes={
   const count=(st:string)=>rowsOut.filter(r=>r.state===st).length;
   return {libraryVersion:d.version,rows:rowsOut,canWrite:ctx.role!=='mems_support',summary:{types:rowsOut.length,approved:count('approved'),reviewRequired:count('review_required'),inUse:rowsOut.filter(r=>r.classes>0).length}};
  })],
- // Accept generic types as the reference (or revoke an acceptance) directly; no approval step. Reason required, audited.
- 'POST /api/admin/asset/engineering/generic-types/set':[staff('admin.asset.engineering.generic_types.set','write',async ctx=>{
+ // Accept standard types as the reference (or revoke an acceptance) directly. Reason required, audited.
+ 'POST /api/admin/asset/engineering/standard-types/set':[staff('admin.asset.engineering.standard_types.set','write',async ctx=>{
   const reason=reasonOf(ctx.body.reason),codes=typeCodesOf(ctx.body.codes),action=str(ctx.body.action)==='revoke'?'revoke':'approve',at=nowIso();
   const releaseId=await activeEngineeringRelease();
   const known=new Set(rows((await readReleaseHeader(releaseId)).candidates).map(c=>str(c.code)));
@@ -202,13 +200,12 @@ export const libraryAdminRoutes={
    if(action==='approve'&&reviews.approved.has(code)){failures.push(code+': already accepted');continue;}
    if(action==='revoke'&&!reviews.approved.has(code)){failures.push(code+': not accepted');continue;}
    const doc=await getDoc(CANDIDATE_REVIEWS+'/'+code),x=doc?.data||{};
-   const data={...x,code,pending:null,effective:{approved:action==='approve',approvedBy:who(ctx),approvedByUid:ctx.uid,approvedAt:at,approvalReason:reason},
+   const data={...x,code,effective:{approved:action==='approve',approvedBy:who(ctx),approvedByUid:ctx.uid,approvedAt:at,approvalReason:reason},
     log:logged(x,{at,by:who(ctx),event:action==='approve'?'accepted':'revoked',reason})};
    if(doc?await writeDoc(CANDIDATE_REVIEWS+'/'+code,data,{updateTime:doc.updateTime}):await writeDoc(CANDIDATE_REVIEWS+'/'+code,data,{exists:false}))changed++;else failures.push(code+': changed at the same time');
   }
   if(changed)await bumpReviewVersion();
-  await record(ctx,action==='approve'?'asset.engineering.generic_types.accept':'asset.engineering.generic_types.revoke','Generic assembly types',{changed,failures:failures.length,reason,codes:codes.slice(0,80)});
+  await record(ctx,action==='approve'?'asset.engineering.standard_types.accept':'asset.engineering.standard_types.revoke','Standard assembly types',{changed,failures:failures.length,reason,codes:codes.slice(0,80)});
   return {ok:failures.length===0,changed,failures};
  })],
- 'POST /api/admin/asset/engineering/migration':[staff('admin.asset.engineering.migration','read',async()=>libraryMigrationHealth())],
 };

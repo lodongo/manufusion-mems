@@ -99,19 +99,6 @@
   "attributeCount": 57,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703240",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003240",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803240",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -122,7 +109,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003240",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803240",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -144,8 +144,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "ROBOT",
@@ -175,33 +174,11 @@
     "Performance level",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-ROB-ROB-001-ASM-001",
-    "AC-ROB-ROB-001-ASM-002",
-    "AC-ROB-ROB-001-ASM-003",
-    "AC-ROB-ROB-001-ASM-004",
-    "AC-ROB-ROB-001-ASM-005",
-    "AC-ROB-ROB-001-ASM-006",
-    "AC-ROB-ROB-001-ASM-007",
-    "AC-ROB-ROB-001-ASM-008",
-    "AC-ROB-ROB-001-ASM-009",
-    "AC-ROB-ROB-001-ASM-010"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "robot"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0094",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 10
   },
@@ -214,10 +191,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0423"
    },
    {
@@ -228,10 +204,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0424"
    },
    {
@@ -242,10 +217,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0425"
    },
    {
@@ -256,10 +230,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0426"
    },
    {
@@ -270,10 +243,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0427"
    },
    {
@@ -284,10 +256,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0428"
    },
    {
@@ -298,10 +269,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0429"
    },
    {
@@ -312,10 +282,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0430"
    },
    {
@@ -326,10 +295,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0431"
    },
    {
@@ -340,10 +308,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0432"
    }
   ]
@@ -448,19 +415,6 @@
   "attributeCount": 57,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703240",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003240",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803240",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -471,7 +425,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003240",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803240",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -493,8 +460,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "ROBOT",
@@ -524,33 +490,11 @@
     "Performance level",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-ROB-ROB-002-ASM-001",
-    "AC-ROB-ROB-002-ASM-002",
-    "AC-ROB-ROB-002-ASM-003",
-    "AC-ROB-ROB-002-ASM-004",
-    "AC-ROB-ROB-002-ASM-005",
-    "AC-ROB-ROB-002-ASM-006",
-    "AC-ROB-ROB-002-ASM-007",
-    "AC-ROB-ROB-002-ASM-008",
-    "AC-ROB-ROB-002-ASM-009",
-    "AC-ROB-ROB-002-ASM-010"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "robot"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0094",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 10
   },
@@ -563,10 +507,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0423"
    },
    {
@@ -577,10 +520,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0424"
    },
    {
@@ -591,10 +533,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0425"
    },
    {
@@ -605,10 +546,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0426"
    },
    {
@@ -619,10 +559,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0427"
    },
    {
@@ -633,10 +572,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0428"
    },
    {
@@ -647,10 +585,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0429"
    },
    {
@@ -661,10 +598,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0430"
    },
    {
@@ -675,10 +611,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0431"
    },
    {
@@ -689,10 +624,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0432"
    }
   ]
@@ -797,19 +731,6 @@
   "attributeCount": 57,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703240",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003240",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803240",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -820,7 +741,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003240",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803240",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -842,8 +776,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "ROBOT",
@@ -873,32 +806,10 @@
     "Performance level",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-ROB-ROB-003-ASM-001",
-    "AC-ROB-ROB-003-ASM-002",
-    "AC-ROB-ROB-003-ASM-003",
-    "AC-ROB-ROB-003-ASM-004",
-    "AC-ROB-ROB-003-ASM-005",
-    "AC-ROB-ROB-003-ASM-006",
-    "AC-ROB-ROB-003-ASM-007",
-    "AC-ROB-ROB-003-ASM-008",
-    "AC-ROB-ROB-003-ASM-009",
-    "AC-ROB-ROB-003-ASM-010"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "robot"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 10
   },
@@ -911,10 +822,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0423"
    },
    {
@@ -925,10 +835,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0424"
    },
    {
@@ -939,10 +848,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0425"
    },
    {
@@ -953,10 +861,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0426"
    },
    {
@@ -967,10 +874,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0427"
    },
    {
@@ -981,10 +887,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0428"
    },
    {
@@ -995,10 +900,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0429"
    },
    {
@@ -1009,10 +913,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0430"
    },
    {
@@ -1023,10 +926,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0431"
    },
    {
@@ -1037,10 +939,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0432"
    }
   ]
@@ -1145,19 +1046,6 @@
   "attributeCount": 57,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703240",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003240",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803240",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1168,7 +1056,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003240",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803240",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1190,8 +1091,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "ROBOT",
@@ -1221,33 +1121,11 @@
     "Performance level",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-ROB-ROB-004-ASM-001",
-    "AC-ROB-ROB-004-ASM-002",
-    "AC-ROB-ROB-004-ASM-003",
-    "AC-ROB-ROB-004-ASM-004",
-    "AC-ROB-ROB-004-ASM-005",
-    "AC-ROB-ROB-004-ASM-006",
-    "AC-ROB-ROB-004-ASM-007",
-    "AC-ROB-ROB-004-ASM-008",
-    "AC-ROB-ROB-004-ASM-009",
-    "AC-ROB-ROB-004-ASM-010"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "robot"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0094",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 10
   },
@@ -1260,10 +1138,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0423"
    },
    {
@@ -1274,10 +1151,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0424"
    },
    {
@@ -1288,10 +1164,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0425"
    },
    {
@@ -1302,10 +1177,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0426"
    },
    {
@@ -1316,10 +1190,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0427"
    },
    {
@@ -1330,10 +1203,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0428"
    },
    {
@@ -1344,10 +1216,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0429"
    },
    {
@@ -1358,10 +1229,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0430"
    },
    {
@@ -1372,10 +1242,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0431"
    },
    {
@@ -1386,10 +1255,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0432"
    }
   ]
@@ -1494,19 +1362,6 @@
   "attributeCount": 57,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703240",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003240",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803240",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1517,7 +1372,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003240",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803240",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1539,8 +1407,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "ROBOT",
@@ -1570,32 +1437,10 @@
     "Performance level",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-ROB-ROB-005-ASM-001",
-    "AC-ROB-ROB-005-ASM-002",
-    "AC-ROB-ROB-005-ASM-003",
-    "AC-ROB-ROB-005-ASM-004",
-    "AC-ROB-ROB-005-ASM-005",
-    "AC-ROB-ROB-005-ASM-006",
-    "AC-ROB-ROB-005-ASM-007",
-    "AC-ROB-ROB-005-ASM-008",
-    "AC-ROB-ROB-005-ASM-009",
-    "AC-ROB-ROB-005-ASM-010"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "robot"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 10
   },
@@ -1608,10 +1453,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0423"
    },
    {
@@ -1622,10 +1466,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0424"
    },
    {
@@ -1636,10 +1479,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0425"
    },
    {
@@ -1650,10 +1492,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0426"
    },
    {
@@ -1664,10 +1505,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0427"
    },
    {
@@ -1678,10 +1518,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0428"
    },
    {
@@ -1692,10 +1531,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0429"
    },
    {
@@ -1706,10 +1544,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0430"
    },
    {
@@ -1720,10 +1557,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0431"
    },
    {
@@ -1734,10 +1570,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0432"
    }
   ]
@@ -1839,19 +1674,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703240",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003240",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803240",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1862,7 +1684,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003240",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803240",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1882,8 +1717,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "AUTOMATION_DEVICE",
@@ -1911,32 +1745,10 @@
     "Lifecycle status",
     "Robot type",
     "Robot payload"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-ROB-MOT-001-ASM-001",
-    "AC-ROB-MOT-001-ASM-002",
-    "AC-ROB-MOT-001-ASM-003",
-    "AC-ROB-MOT-001-ASM-004",
-    "AC-ROB-MOT-001-ASM-005",
-    "AC-ROB-MOT-001-ASM-006",
-    "AC-ROB-MOT-001-ASM-007",
-    "AC-ROB-MOT-001-ASM-008",
-    "AC-ROB-MOT-001-ASM-009",
-    "AC-ROB-MOT-001-ASM-010"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "robot"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 10
   },
@@ -1949,10 +1761,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0423"
    },
    {
@@ -1963,10 +1774,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0424"
    },
    {
@@ -1977,10 +1787,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0425"
    },
    {
@@ -1991,10 +1800,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0426"
    },
    {
@@ -2005,10 +1813,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0427"
    },
    {
@@ -2019,10 +1826,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0428"
    },
    {
@@ -2033,10 +1839,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0429"
    },
    {
@@ -2047,10 +1852,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0430"
    },
    {
@@ -2061,10 +1865,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0431"
    },
    {
@@ -2075,10 +1878,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0432"
    }
   ]
@@ -2187,19 +1989,6 @@
   "attributeCount": 63,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703240",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003240",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803240",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2210,7 +1999,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003240",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803240",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2231,8 +2033,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "AUTOMATION_DEVICE",
@@ -2261,32 +2062,10 @@
     "Robot type",
     "Robot payload",
     "Drive rated output"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-ROB-MOT-002-ASM-001",
-    "AC-ROB-MOT-002-ASM-002",
-    "AC-ROB-MOT-002-ASM-003",
-    "AC-ROB-MOT-002-ASM-004",
-    "AC-ROB-MOT-002-ASM-005",
-    "AC-ROB-MOT-002-ASM-006",
-    "AC-ROB-MOT-002-ASM-007",
-    "AC-ROB-MOT-002-ASM-008",
-    "AC-ROB-MOT-002-ASM-009",
-    "AC-ROB-MOT-002-ASM-010"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "robot"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 10
   },
@@ -2299,10 +2078,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0423"
    },
    {
@@ -2313,10 +2091,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0424"
    },
    {
@@ -2327,10 +2104,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0425"
    },
    {
@@ -2341,10 +2117,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0426"
    },
    {
@@ -2355,10 +2130,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0427"
    },
    {
@@ -2369,10 +2143,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0428"
    },
    {
@@ -2383,10 +2156,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0429"
    },
    {
@@ -2397,10 +2169,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0430"
    },
    {
@@ -2411,10 +2182,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0431"
    },
    {
@@ -2425,10 +2195,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0432"
    }
   ]
@@ -2530,19 +2299,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703240",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003240",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803240",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2553,7 +2309,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003240",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803240",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2573,8 +2342,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "AUTOMATION_DEVICE",
@@ -2602,37 +2370,10 @@
     "Lifecycle status",
     "Robot type",
     "Robot payload"
-   ],
-   "release": "2026-10-28"
-  },
-  "candidateExtension": {
-   "basisClassCode": "AC-ROB-MOT-001",
-   "attributeProfileReviewRequired": true,
-   "financeReviewRequired": true,
-   "status": "DRAFT_CANDIDATE"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-ROB-MOT-003-ASM-001",
-    "AC-ROB-MOT-003-ASM-002",
-    "AC-ROB-MOT-003-ASM-003",
-    "AC-ROB-MOT-003-ASM-004",
-    "AC-ROB-MOT-003-ASM-005",
-    "AC-ROB-MOT-003-ASM-006",
-    "AC-ROB-MOT-003-ASM-007",
-    "AC-ROB-MOT-003-ASM-008",
-    "AC-ROB-MOT-003-ASM-009"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "control"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 9
   },
@@ -2645,10 +2386,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0395"
    },
    {
@@ -2659,10 +2399,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0396"
    },
    {
@@ -2673,10 +2412,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0397"
    },
    {
@@ -2687,10 +2425,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0398"
    },
    {
@@ -2701,10 +2438,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0399"
    },
    {
@@ -2715,10 +2451,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0400"
    },
    {
@@ -2729,10 +2464,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0401"
    },
    {
@@ -2743,10 +2477,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0402"
    },
    {
@@ -2757,13 +2490,13 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "control",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0403"
    }
-  ]
+  ],
+  "variantOf": "AC-ROB-MOT-001"
  },
  {
   "code": "AC-ROB-MOT-004",
@@ -2862,19 +2595,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703240",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003240",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803240",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2885,7 +2605,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003240",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803240",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2905,8 +2638,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "AUTOMATION_DEVICE",
@@ -2934,33 +2666,10 @@
     "Lifecycle status",
     "Robot type",
     "Robot payload"
-   ],
-   "release": "2026-10-28"
-  },
-  "candidateExtension": {
-   "basisClassCode": "AC-ROB-MOT-001",
-   "attributeProfileReviewRequired": true,
-   "financeReviewRequired": true,
-   "status": "DRAFT_CANDIDATE"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-ROB-MOT-004-ASM-001",
-    "AC-ROB-MOT-004-ASM-002",
-    "AC-ROB-MOT-004-ASM-003",
-    "AC-ROB-MOT-004-ASM-004",
-    "AC-ROB-MOT-004-ASM-005"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "servo"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 5
   },
@@ -2973,10 +2682,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "servo",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0636"
    },
    {
@@ -2987,10 +2695,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "servo",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0637"
    },
    {
@@ -3001,10 +2708,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "servo",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0638"
    },
    {
@@ -3015,10 +2721,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "servo",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0639"
    },
    {
@@ -3029,13 +2734,13 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "servo",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0640"
    }
-  ]
+  ],
+  "variantOf": "AC-ROB-MOT-001"
  },
  {
   "code": "AC-ROB-MOT-005",
@@ -3134,19 +2839,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703240",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003240",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803240",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3157,7 +2849,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703240",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003240",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803240",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3177,8 +2882,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "AUTOMATION_DEVICE",
@@ -3206,38 +2910,10 @@
     "Lifecycle status",
     "Robot type",
     "Robot payload"
-   ],
-   "release": "2026-10-28"
-  },
-  "candidateExtension": {
-   "basisClassCode": "AC-ROB-MOT-001",
-   "attributeProfileReviewRequired": true,
-   "financeReviewRequired": true,
-   "status": "DRAFT_CANDIDATE"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "AC-ROB-MOT-005-ASM-001",
-    "AC-ROB-MOT-005-ASM-002",
-    "AC-ROB-MOT-005-ASM-003",
-    "AC-ROB-MOT-005-ASM-004",
-    "AC-ROB-MOT-005-ASM-005",
-    "AC-ROB-MOT-005-ASM-006",
-    "AC-ROB-MOT-005-ASM-007",
-    "AC-ROB-MOT-005-ASM-008",
-    "AC-ROB-MOT-005-ASM-009",
-    "AC-ROB-MOT-005-ASM-010"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "robot"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 10
   },
@@ -3250,10 +2926,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0423"
    },
    {
@@ -3264,10 +2939,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0424"
    },
    {
@@ -3278,10 +2952,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0425"
    },
    {
@@ -3292,10 +2965,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0426"
    },
    {
@@ -3306,10 +2978,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0427"
    },
    {
@@ -3320,10 +2991,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0428"
    },
    {
@@ -3334,10 +3004,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0429"
    },
    {
@@ -3348,10 +3017,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0430"
    },
    {
@@ -3362,10 +3030,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0431"
    },
    {
@@ -3376,12 +3043,12 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "robot",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0432"
    }
-  ]
+  ],
+  "variantOf": "AC-ROB-MOT-001"
  }
 ]

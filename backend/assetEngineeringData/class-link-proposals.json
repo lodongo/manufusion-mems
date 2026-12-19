@@ -1,5 +1,5 @@
 {
- "note": "Proposed links from asset classes to engineering library asset types. Advisory: each link applies only after review and approval in MEMS Admin (PRC, Asset catalog, Class links). Confidence high means the same machine type; medium means the asset type assemblies largely apply and need checking.",
+ "note": "Suggested links from asset classes to engineering library asset types. A MEMS administrator applies or dismisses each in MEMS Admin (PRC, Asset catalog, Class links). Confidence high means the same machine type; medium means the asset type assemblies largely apply and need checking.",
  "proposals": [
   {
    "classCode": "AC-CTL-PLC-001",

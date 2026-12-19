@@ -1,20 +1,7 @@
 {
- "source": {
-  "name": "MEMS Universal Asset Master Dictionary",
-  "code": "MEMS-UAMD",
-  "version": "3.0.0-candidate.1",
-  "sourceSha256": "e993a32828d8f6fa83189537f3d335b9af384658dffaf17d06ce52c85ddba5df",
-  "generatedDate": "2026-12-11",
-  "supersedes": "2.4.0",
-  "mergedInto": "Asset Engineering Library 2.0"
- },
  "header": {
   "dictionaryName": "MEMS Universal Asset Master Dictionary",
   "dictionaryCode": "MEMS-UAMD",
-  "version": "3.0.0-candidate.1",
-  "generatedDate": "2026-12-11",
-  "supersedes": "2.4.0",
-  "status": "DRAFT_CANDIDATE_ASSET_ASSEMBLY_MAINTENANCE_EXTENSION_NOT_FOR_EXECUTION",
   "designPrinciples": {
    "hierarchy": [
     "group",
@@ -59,8 +46,6 @@
    "classAttributeAssignments": 138239,
    "averageAttributesPerClass": 66.9,
    "synonyms": 83,
-   "originalAssetClasses": 1940,
-   "newAssetClasses": 126,
    "assemblyTypes": 998,
    "physicalAssemblyTypes": 874,
    "classAssemblyAssignments": 21008,
@@ -71,190 +56,75 @@
    "safetyHazardProfiles": 29,
    "uniqueSAFHazardCodes": 29,
    "riskScenarioProfiles": 161,
-   "assetsWithAssemblyCandidates": 1838,
    "wholeAssetScopes": 124,
-   "nonPhysicalOrSpecialistReviewScopes": 104,
    "effectiveAssemblyActivityAssociations": 361441,
-   "effectiveWholeAssetActivityAssociations": 1612
+   "effectiveWholeAssetActivityAssociations": 1612,
+   "assetClassesWithAssemblies": 1838,
+   "nonPhysicalOrSpecialistScopes": 104
   },
-  "integrationRelease": {
-   "version": "integrated-2026.10",
-   "date": "2026-10-28",
-   "compatibility": "Additive extension; original codes retained",
-   "status": "MASTER_REFERENCE_REQUIRES_DOMAIN_APPROVAL",
-   "glCatalogVersion": "2.2.0",
-   "control": "Do not automatically post from candidate GL accounts"
-  },
-  "enrichmentRelease": {
-   "release": "2026-10-28",
-   "summary": "Type-specific attributes, mandatory flags, pick-lists, plain set-up guidance and usual supply / service route added to every entry (setupGuidance). Existing attributes and codes are unchanged; generic placeholder requirements are optional where a specific rule now defines what is mandatory.",
-   "types": 142,
-   "newAttributes": 4,
-   "upgradedAttributes": 1,
-   "mandatoryFlagsRelaxed": 0
-  },
-  "toolCatalogueReconciliation": {
-   "status": "PARTIAL_CANDIDATE_REVIEW_REQUIRED",
-   "baseVersion": "2.3.0",
-   "baseSha256": "fe62cbdc5ab22d42978de765fc57e01a3ce1232a883749bace476b531247ac9b",
-   "incomingCatalogueVersion": "2026-11-v1",
-   "incomingEntriesReported": 2796,
-   "firstPassScreening": {
-    "exactNameOrSynonym": 234,
-    "possibleVariant": 86,
-    "relatedClass": 367,
-    "noClearNameMatch": 2109
-   },
-   "newGenericToolClasses": 119,
-   "variantExamples": 780,
-   "existingClassLinkProposals": [
+  "codingScheme": {
+   "summary": "Intelligent, hierarchical, mnemonic codes. Each level inherits the code of the level above.",
+   "levels": [
     {
-     "incomingName": "Click torque wrench",
-     "assetClassCode": "TW-PWT-SPL-002",
-     "decision": "VARIANT"
+     "level": "Group",
+     "pattern": "GG",
+     "example": "PM",
+     "meaning": "2 letters, e.g. PM = Production & Process Machinery"
     },
     {
-     "incomingName": "Dial torque wrench",
-     "assetClassCode": "TW-PWT-SPL-002",
-     "decision": "VARIANT"
+     "level": "Category",
+     "pattern": "GG-CCC",
+     "example": "PM-BEV",
+     "meaning": "3-letter mnemonic within the group, e.g. BEV = Beverage"
     },
     {
-     "incomingName": "Hydraulic torque wrench",
-     "assetClassCode": "TW-PWT-SPL-001",
-     "decision": "VARIANT_OR_SET_REVIEW"
+     "level": "Subcategory",
+     "pattern": "GG-CCC-SSS",
+     "example": "PM-BEV-FIL",
+     "meaning": "3-letter mnemonic within the category, e.g. FIL = Filling & closing"
     },
     {
-     "incomingName": "Portable magnetic drill",
-     "assetClassCode": "TW-PWT-DRL-004",
-     "decision": "SAME_FUNCTION"
+     "level": "Asset class",
+     "pattern": "GG-CCC-SSS-NNN",
+     "example": "PM-BEV-FIL-001",
+     "meaning": "3-digit sequence within the subcategory, e.g. 001 = Rotary isobaric filler"
     },
     {
-     "incomingName": "Angle grinder",
-     "assetClassCode": "TW-PWT-CUT-001",
-     "decision": "SAME_FUNCTION"
+     "level": "Attribute",
+     "pattern": "ATT-DDD-NNN",
+     "example": "ATT-PKG-005",
+     "meaning": "Library code: 3-letter technical domain + sequence. Shared by every class that uses it."
     },
     {
-     "incomingName": "Bench grinder",
-     "assetClassCode": "TW-PWT-CUT-004",
-     "decision": "SAME_FUNCTION"
+     "level": "Profile",
+     "pattern": "PRF-NAME",
+     "example": "PRF-PUMP",
+     "meaning": "Named, reusable set of attributes."
     },
     {
-     "incomingName": "Digital multimeter",
-     "assetClassCode": "TW-TST-ELT-004",
-     "decision": "VARIANT_OR_SET_REVIEW"
-    },
-    {
-     "incomingName": "Clamp meter",
-     "assetClassCode": "TW-TST-ELT-004",
-     "decision": "VARIANT_OR_SET_REVIEW"
-    },
-    {
-     "incomingName": "Thermal imaging camera",
-     "assetClassCode": "TW-TST-MEC-002",
-     "decision": "SAME_FUNCTION"
-    },
-    {
-     "incomingName": "CNC turning center",
-     "assetClassCode": "PM-MTL-MCH-001",
-     "decision": "SAME_FUNCTION"
-    },
-    {
-     "incomingName": "Engine lathe",
-     "assetClassCode": "PM-MTL-MCH-002",
-     "decision": "SAME_FUNCTION"
-    },
-    {
-     "incomingName": "Combine harvester",
-     "assetClassCode": "AG-FLD-TRC-003",
-     "decision": "SAME_FUNCTION"
-    },
-    {
-     "incomingName": "Compact tractor",
-     "assetClassCode": "AG-FLD-TRC-001",
-     "decision": "VARIANT"
-    },
-    {
-     "incomingName": "Manual chain hoist",
-     "assetClassCode": "MH-LFT-HST-003",
-     "decision": "VARIANT"
-    },
-    {
-     "incomingName": "Two-post vehicle lift",
-     "assetClassCode": "TW-WSE-AUT-001",
-     "decision": "VARIANT"
-    },
-    {
-     "incomingName": "Four-post vehicle lift",
-     "assetClassCode": "TW-WSE-AUT-001",
-     "decision": "VARIANT"
-    },
-    {
-     "incomingName": "Hydraulic bearing puller",
-     "assetClassCode": "TW-PWT-SPL-004",
-     "decision": "VARIANT_OR_SET_REVIEW"
-    },
-    {
-     "incomingName": "Hydraulic crimping tool",
-     "assetClassCode": "TW-PWT-SPL-005",
-     "decision": "SAME_FUNCTION"
-    },
-    {
-     "incomingName": "Insulation resistance tester",
-     "assetClassCode": "TW-TST-ELT-001",
-     "decision": "SAME_FUNCTION"
-    },
-    {
-     "incomingName": "Earth resistance tester",
-     "assetClassCode": "TW-TST-ELT-002",
-     "decision": "SAME_FUNCTION"
-    },
-    {
-     "incomingName": "Oscilloscope",
-     "assetClassCode": "TW-TST-ELT-005",
-     "decision": "SAME_FUNCTION"
-    },
-    {
-     "incomingName": "Cable fault locator",
-     "assetClassCode": "TW-TST-ELT-007",
-     "decision": "SAME_FUNCTION"
-    },
-    {
-     "incomingName": "Ultrasonic thickness gauge",
-     "assetClassCode": "TW-TST-MEC-005",
-     "decision": "SAME_FUNCTION"
-    },
-    {
-     "incomingName": "Vibration analyzer",
-     "assetClassCode": "TW-TST-MEC-001",
-     "decision": "SAME_FUNCTION"
-    },
-    {
-     "incomingName": "Parts washer",
-     "assetClassCode": "TW-WSE-GEN-003",
-     "decision": "SAME_FUNCTION"
-    },
-    {
-     "incomingName": "Tyre changer",
-     "assetClassCode": "TW-WSE-AUT-002",
-     "decision": "SAME_FUNCTION"
-    },
-    {
-     "incomingName": "Ride-on floor scrubber",
-     "assetClassCode": "TW-WSE-CLN-001",
-     "decision": "SAME_FUNCTION"
+     "level": "Option",
+     "pattern": "UPPER_SNAKE",
+     "example": "ISOBARIC_COUNTER_PRESSURE",
+     "meaning": "Stable code for a dropdown value."
     }
    ],
-   "sameNameExamplesRequiringReview": [],
-   "notes": "The new generic tool classes are staged candidates, not 2,796 independently reconciled asset classes. Existing equipment may already cover additional incoming items. Complete technical crosswalk and database/assessment migration are separate activities. No new default GL postings or unverified useful life values have been assigned."
+   "inheritance": "A class receives the profiles of its group, category and subcategory (a lower level can add or remove profiles), plus its own specific attributes. An attribute is required if any source marks it required.",
+   "rules": [
+    "Codes are permanent. Retired items are deactivated, never deleted or reused.",
+    "New classes take the next free number in their subcategory; new subcategories and categories take an unused mnemonic.",
+    "Classify each separately recognised asset once, by its principal function, not by the industry of its owner or its accounting status.",
+    "Names are generic. Manufacturers, models and brands are instance values, never class names."
+   ],
+   "maintenanceExtension": {
+    "assemblyType": "ASM-T-NNNN; reusable controlled type; allocate append-only and never renumber after adoption.",
+    "classAssembly": "{assetClassCode}-ASM-NNN; stable candidate slot on a class. Instance asset assembly ID is separate.",
+    "activity": "{assemblyTypeCode}-{MTxx.xx}-NN; controlled activity code unique within assembly and subcategory.",
+    "task": "{activityCode}-TNN; sequence of draft task within activity.",
+    "riskProfile": "RISK-{mechanism}-{stage}; links to effective SAF hazard, injuries and mitigation master codes.",
+    "preserveExistingCodes": true
+   }
   },
-  "maintenanceIntegrationRelease": {
-   "version": "3.0.0-candidate.1",
-   "baseCatalogue": {
-    "file": "MEMS_Asset_Catalogue_2_4_0_tools_extension_REVIEW.json",
-    "version": "2.4.0",
-    "sha256": "50b2e79e382b44eca84bc3ef1425ccd27c3e0b416a73779c8b421ba336910a01"
-   },
-   "purpose": "Additive classification expansion and asset-class/assembly-specific candidate maintenance library; no publication or database reset.",
+  "maintenanceModel": {
    "architecture": [
     "Group",
     "Asset category",
@@ -270,16 +140,15 @@
    ],
    "normalization": "Asset classes link to class assembly slots; each slot references a reusable assembly type. The type has a category/subcategory activity tree of references; activity holds ordered tasks; tasks reference safety scenario records; SAF code mappings resolve to shared Safety metadata. Adopt per actual installed configuration; do not multiply activity records for each model or each repeated physical component.",
    "scopeRules": [
-    "Assembly assignment is a candidate, never a declaration of installed parts. Actual counts and optional/conditional components are determined from OEM documents, P&IDs, drawings and asset survey.",
-    "No dummy physical assemblies for land rights, intangible, biological or unclassified records. Whole-asset scopes for simple tools. Specialist/nonphysical care may be defined later.",
-    "Maintenance category/subcategory codes remain the central MNT classification master. Activities and tasks belong to the assembly or explicit whole-asset library, not global MNT metadata.",
-    "Assembly activities use classification triggers rather than forcing every subcategory onto every assembly. Additional site-specific tasks, hazards and activities can be added.",
-    "Existing source asset classes, attributes, profiles and GL candidate mappings are unchanged. Added asset classes inherit provisional technical/accounting attributes from a related same-subcategory class; engineering and Finance must reconcile applicability."
+    "An assembly mapped to a class is a typical configuration, never a declaration of installed parts. Actual counts and optional or conditional components come from OEM documents, P&IDs, drawings and the asset survey.",
+    "No physical assemblies for land rights, intangible, biological or unclassified records. Simple tools use a whole-asset scope; specialist and non-physical care is recorded per class.",
+    "Maintenance category and subcategory codes remain the central MNT classification master. Activities and tasks belong to the assembly or whole-asset library, not global MNT metadata.",
+    "Each assembly covers every maintenance subcategory or records why one does not apply. Site-specific tasks, hazards and activities can be added.",
+    "Classes inherit technical and accounting attributes from their group, category and subcategory profiles; engineering and finance confirm applicability per asset."
    ],
    "safetyPolicy": {
-    "source": "Develop repository source verified, not live tenant configuration.",
-    "adoption": "Resolve current active SAF hazard, mitigation hierarchy, injury codes and organization risk matrix; prohibit publication if disabled or unmatched.",
-    "initialAndResidual": "Ratings are draft scenario estimates. The conditional residual score is shown only if all applicable controls are validated; unverified residual equals initial. No assumption that listed controls exist. Reassess actual risk per task/asset/site.",
+    "adoption": "Resolve the active SAF hazards, mitigation hierarchy, injury codes and organization risk matrix; block publication where a code is disabled or unmatched.",
+    "initialAndResidual": "Ratings are scenario estimates. The residual score applies only when all applicable controls are verified; until then the residual equals the initial score. Reassess actual risk per task, asset and site.",
     "releaseGates": [
      "OEM or site-approved procedures and technical acceptance limits",
      "Verified assembly applicability and quantities",
@@ -292,21 +161,12 @@
     "executionAuthorized": false
    },
    "limitations": [
-    "This is an engineering candidate library, not a complete manufacturer-specific bill of materials, an executable procedure library, or a certified risk assessment.",
-    "Many classes use functional family or subcategory templates; broad assignments may include components not fitted and require detailed verification.",
-    "Task durations are estimates, not approved OEM times. Site-specific frequency, numerical limits and legal intervals are deliberately unset.",
-    "Safety hazard selection covers the included credible mechanisms, not all hazards in the SAF master or all site hazards. Review additional task hazards, energy and control applicability.",
-    "New classes are candidate generic configurations; check equivalence with existing variants before controlled publication.",
-    "Activities may share workflows and tasks across assembly types; the actual repair scope, parts, measurements, method and specialist requirements are specified at site level."
-   ],
-   "sourceRepositoryFiles": [
-    "backend/maintenanceTaskRisk.ts",
-    "backend/safRiskMatrix.ts",
-    "backend/safDefaults.ts",
-    "backend/safHazardControlLibrary.ts",
-    "src/shared/maintenanceProgramClassification.ts"
-   ],
-   "publishStatus": "NOT_IMPORTED_NOT_DEPLOYED"
+    "The library defines typical assemblies and maintenance content; it is not a manufacturer-specific bill of materials, an executable procedure or a certified risk assessment.",
+    "Many classes use functional family or subcategory templates; mapped assemblies may include components that are not fitted and are confirmed per asset.",
+    "Task durations are planning estimates, not OEM times. Site-specific frequency, numerical limits and legal intervals are set by the site.",
+    "Hazard selection covers the credible mechanisms included; review additional task hazards, energy and control applicability on site.",
+    "Activities may share workflows and tasks across assembly types; the repair scope, parts, measurements, method and specialist requirements are specified at site level."
+   ]
   },
   "safetyIntegration": {
    "riskMatrixDefault": {
@@ -370,75 +230,11 @@
     ],
     "tolerableMax": 50,
     "severityOverride": 5,
-    "source": "lodongo/manufusion-mems backend/maintenanceTaskRisk.ts and backend/safRiskMatrix.ts, develop inspected 2026-12-11",
     "organizationConfigurationPath": "organizations/{orgId}/saf/risk_matrix.configuration",
-    "ratingBasis": "Candidate analyst assumptions for generic task scenarios only; no site measurements, installed control verification or organization-specific matrix were supplied.",
-    "deploymentRule": "Recalculate with organization effective factors, formula, bands, thresholds and overrides. No draft score authorizes execution."
+    "ratingBasis": "Generic analyst ratings for standard task scenarios; recalculated with each organization's risk matrix and site conditions.",
+    "deploymentRule": "Recalculate with organization effective factors, formula, bands, thresholds and overrides. Library scores never authorize execution."
    },
-   "status": "DRAFT_REVIEW",
    "executionAuthorized": false
-  },
-  "codingScheme": {
-   "summary": "Intelligent, hierarchical, mnemonic codes. Each level inherits the code of the level above.",
-   "levels": [
-    {
-     "level": "Group",
-     "pattern": "GG",
-     "example": "PM",
-     "meaning": "2 letters, e.g. PM = Production & Process Machinery"
-    },
-    {
-     "level": "Category",
-     "pattern": "GG-CCC",
-     "example": "PM-BEV",
-     "meaning": "3-letter mnemonic within the group, e.g. BEV = Beverage"
-    },
-    {
-     "level": "Subcategory",
-     "pattern": "GG-CCC-SSS",
-     "example": "PM-BEV-FIL",
-     "meaning": "3-letter mnemonic within the category, e.g. FIL = Filling & closing"
-    },
-    {
-     "level": "Asset class",
-     "pattern": "GG-CCC-SSS-NNN",
-     "example": "PM-BEV-FIL-001",
-     "meaning": "3-digit sequence within the subcategory, e.g. 001 = Rotary isobaric filler"
-    },
-    {
-     "level": "Attribute",
-     "pattern": "ATT-DDD-NNN",
-     "example": "ATT-PKG-005",
-     "meaning": "Library code: 3-letter technical domain + sequence. Shared by every class that uses it."
-    },
-    {
-     "level": "Profile",
-     "pattern": "PRF-NAME",
-     "example": "PRF-PUMP",
-     "meaning": "Named, reusable set of attributes."
-    },
-    {
-     "level": "Option",
-     "pattern": "UPPER_SNAKE",
-     "example": "ISOBARIC_COUNTER_PRESSURE",
-     "meaning": "Stable code for a dropdown value."
-    }
-   ],
-   "inheritance": "A class receives the profiles of its group, category and subcategory (a lower level can add or remove profiles), plus its own specific attributes. An attribute is required if any source marks it required.",
-   "rules": [
-    "Codes are permanent. Retired items are deactivated, never deleted or reused.",
-    "New classes take the next free number in their subcategory; new subcategories and categories take an unused mnemonic.",
-    "Classify each separately recognised asset once, by its principal function, not by the industry of its owner or its accounting status.",
-    "Names are generic. Manufacturers, models and brands are instance values, never class names."
-   ],
-   "maintenanceExtension": {
-    "assemblyType": "ASM-T-NNNN; reusable controlled type; allocate append-only and never renumber after adoption.",
-    "classAssembly": "{assetClassCode}-ASM-NNN; stable candidate slot on a class. Instance asset assembly ID is separate.",
-    "activity": "{assemblyTypeCode}-{MTxx.xx}-NN; controlled activity code unique within assembly and subcategory.",
-    "task": "{activityCode}-TNN; sequence of draft task within activity.",
-    "riskProfile": "RISK-{mechanism}-{stage}; links to effective SAF hazard, injuries and mitigation master codes.",
-    "preserveExistingCodes": true
-   }
   }
  },
  "groups": [

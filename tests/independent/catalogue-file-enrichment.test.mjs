@@ -94,7 +94,7 @@ test('services: provider route and technical specifics are added; commercial man
 });
 
 // Asset classes are no longer generated as catalogue files: they live in the Asset Engineering Library
-// (backend/assetEngineeringData), validated by the library build (see backend/libraryMerge.test.ts).
+// (backend/assetEngineeringData), validated by the library build (see backend/libraryExtension.test.ts).
 
 test('guidance from the file is sanitised before it reaches the screen', () => {
     const g = catalogueGuidance({ setupGuidance: { id: 'MOTOR', label: 'Electric motor', guidance: 'x'.repeat(5000), supply: { usual: ['OEM', 'HACK'], usualLabels: ['OEM — maker'], note: 'n' } } });

@@ -118,16 +118,6 @@
   "attributeCount": 73,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704100",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004100"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804100"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -138,7 +128,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704100",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004100"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804100"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -158,8 +158,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "LV_BOARD",
@@ -187,34 +186,11 @@
     "Number of ways / outgoing circuits",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LVD-BRD-001-ASM-001",
-    "EL-LVD-BRD-001-ASM-002",
-    "EL-LVD-BRD-001-ASM-003",
-    "EL-LVD-BRD-001-ASM-004",
-    "EL-LVD-BRD-001-ASM-005",
-    "EL-LVD-BRD-001-ASM-006",
-    "EL-LVD-BRD-001-ASM-007",
-    "EL-LVD-BRD-001-ASM-008",
-    "EL-LVD-BRD-001-ASM-009",
-    "EL-LVD-BRD-001-ASM-010",
-    "EL-LVD-BRD-001-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "switchgear"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0100",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -227,10 +203,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0618"
    },
    {
@@ -241,10 +216,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0619"
    },
    {
@@ -255,10 +229,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0620"
    },
    {
@@ -269,10 +242,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0621"
    },
    {
@@ -283,10 +255,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0622"
    },
    {
@@ -297,10 +268,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0623"
    },
    {
@@ -311,10 +281,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0038"
    },
    {
@@ -325,10 +294,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0624"
    },
    {
@@ -339,10 +307,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0625"
    },
    {
@@ -353,10 +320,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0626"
    },
    {
@@ -367,10 +333,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0627"
    }
   ]
@@ -491,16 +456,6 @@
   "attributeCount": 73,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704100",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004100"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804100"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -511,7 +466,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704100",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004100"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804100"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -531,8 +496,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "LV_BOARD",
@@ -560,33 +524,10 @@
     "Number of ways / outgoing circuits",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LVD-BRD-002-ASM-001",
-    "EL-LVD-BRD-002-ASM-002",
-    "EL-LVD-BRD-002-ASM-003",
-    "EL-LVD-BRD-002-ASM-004",
-    "EL-LVD-BRD-002-ASM-005",
-    "EL-LVD-BRD-002-ASM-006",
-    "EL-LVD-BRD-002-ASM-007",
-    "EL-LVD-BRD-002-ASM-008",
-    "EL-LVD-BRD-002-ASM-009",
-    "EL-LVD-BRD-002-ASM-010",
-    "EL-LVD-BRD-002-ASM-011"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "switchgear"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 11
   },
@@ -599,10 +540,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0618"
    },
    {
@@ -613,10 +553,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0619"
    },
    {
@@ -627,10 +566,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0620"
    },
    {
@@ -641,10 +579,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0621"
    },
    {
@@ -655,10 +592,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0622"
    },
    {
@@ -669,10 +605,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0623"
    },
    {
@@ -683,10 +618,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0038"
    },
    {
@@ -697,10 +631,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0624"
    },
    {
@@ -711,10 +644,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0625"
    },
    {
@@ -725,10 +657,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0626"
    },
    {
@@ -739,10 +670,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0627"
    }
   ]
@@ -865,16 +795,6 @@
   "attributeCount": 73,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704100",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004100"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804100"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -885,7 +805,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704100",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004100"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804100"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -905,8 +835,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "LV_BOARD",
@@ -934,33 +863,10 @@
     "Number of ways / outgoing circuits",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LVD-BRD-003-ASM-001",
-    "EL-LVD-BRD-003-ASM-002",
-    "EL-LVD-BRD-003-ASM-003",
-    "EL-LVD-BRD-003-ASM-004",
-    "EL-LVD-BRD-003-ASM-005",
-    "EL-LVD-BRD-003-ASM-006",
-    "EL-LVD-BRD-003-ASM-007",
-    "EL-LVD-BRD-003-ASM-008",
-    "EL-LVD-BRD-003-ASM-009",
-    "EL-LVD-BRD-003-ASM-010",
-    "EL-LVD-BRD-003-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "switchgear"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -973,10 +879,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0618"
    },
    {
@@ -987,10 +892,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0619"
    },
    {
@@ -1001,10 +905,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0620"
    },
    {
@@ -1015,10 +918,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0621"
    },
    {
@@ -1029,10 +931,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0622"
    },
    {
@@ -1043,10 +944,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0623"
    },
    {
@@ -1057,10 +957,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0038"
    },
    {
@@ -1071,10 +970,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0624"
    },
    {
@@ -1085,10 +983,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0625"
    },
    {
@@ -1099,10 +996,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0626"
    },
    {
@@ -1113,10 +1009,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0627"
    }
   ]
@@ -1237,16 +1132,6 @@
   "attributeCount": 73,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704100",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004100"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804100"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1257,7 +1142,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704100",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004100"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804100"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1277,8 +1172,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "LV_BOARD",
@@ -1306,33 +1200,10 @@
     "Number of ways / outgoing circuits",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LVD-BRD-004-ASM-001",
-    "EL-LVD-BRD-004-ASM-002",
-    "EL-LVD-BRD-004-ASM-003",
-    "EL-LVD-BRD-004-ASM-004",
-    "EL-LVD-BRD-004-ASM-005",
-    "EL-LVD-BRD-004-ASM-006",
-    "EL-LVD-BRD-004-ASM-007",
-    "EL-LVD-BRD-004-ASM-008",
-    "EL-LVD-BRD-004-ASM-009",
-    "EL-LVD-BRD-004-ASM-010",
-    "EL-LVD-BRD-004-ASM-011"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "switchgear"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 11
   },
@@ -1345,10 +1216,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0618"
    },
    {
@@ -1359,10 +1229,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0619"
    },
    {
@@ -1373,10 +1242,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0620"
    },
    {
@@ -1387,10 +1255,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0621"
    },
    {
@@ -1401,10 +1268,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0622"
    },
    {
@@ -1415,10 +1281,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0623"
    },
    {
@@ -1429,10 +1294,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0038"
    },
    {
@@ -1443,10 +1307,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0624"
    },
    {
@@ -1457,10 +1320,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0625"
    },
    {
@@ -1471,10 +1333,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0626"
    },
    {
@@ -1485,10 +1346,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0627"
    }
   ]
@@ -1611,16 +1471,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704100",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004100"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804100"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1631,7 +1481,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704100",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004100"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804100"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1651,8 +1511,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "LV_BOARD",
@@ -1680,33 +1539,10 @@
     "Number of ways / outgoing circuits",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LVD-BRD-005-ASM-001",
-    "EL-LVD-BRD-005-ASM-002",
-    "EL-LVD-BRD-005-ASM-003",
-    "EL-LVD-BRD-005-ASM-004",
-    "EL-LVD-BRD-005-ASM-005",
-    "EL-LVD-BRD-005-ASM-006",
-    "EL-LVD-BRD-005-ASM-007",
-    "EL-LVD-BRD-005-ASM-008",
-    "EL-LVD-BRD-005-ASM-009",
-    "EL-LVD-BRD-005-ASM-010",
-    "EL-LVD-BRD-005-ASM-011"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "switchgear"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 11
   },
@@ -1719,10 +1555,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0618"
    },
    {
@@ -1733,10 +1568,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0619"
    },
    {
@@ -1747,10 +1581,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0620"
    },
    {
@@ -1761,10 +1594,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0621"
    },
    {
@@ -1775,10 +1607,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0622"
    },
    {
@@ -1789,10 +1620,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0623"
    },
    {
@@ -1803,10 +1633,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0038"
    },
    {
@@ -1817,10 +1646,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0624"
    },
    {
@@ -1831,10 +1659,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0625"
    },
    {
@@ -1845,10 +1672,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0626"
    },
    {
@@ -1859,10 +1685,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0627"
    }
   ]
@@ -1988,16 +1813,6 @@
   "attributeCount": 75,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704100",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004100"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804100"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2008,7 +1823,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704100",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004100"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804100"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2029,8 +1854,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "LV_BOARD",
@@ -2059,33 +1883,10 @@
     "Asset name",
     "Lifecycle status",
     "Reactive power rating"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LVD-BRD-006-ASM-001",
-    "EL-LVD-BRD-006-ASM-002",
-    "EL-LVD-BRD-006-ASM-003",
-    "EL-LVD-BRD-006-ASM-004",
-    "EL-LVD-BRD-006-ASM-005",
-    "EL-LVD-BRD-006-ASM-006",
-    "EL-LVD-BRD-006-ASM-007",
-    "EL-LVD-BRD-006-ASM-008",
-    "EL-LVD-BRD-006-ASM-009",
-    "EL-LVD-BRD-006-ASM-010",
-    "EL-LVD-BRD-006-ASM-011"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "switchgear"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 11
   },
@@ -2098,10 +1899,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0618"
    },
    {
@@ -2112,10 +1912,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0619"
    },
    {
@@ -2126,10 +1925,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0620"
    },
    {
@@ -2140,10 +1938,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0621"
    },
    {
@@ -2154,10 +1951,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0622"
    },
    {
@@ -2168,10 +1964,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0623"
    },
    {
@@ -2182,10 +1977,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0038"
    },
    {
@@ -2196,10 +1990,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0624"
    },
    {
@@ -2210,10 +2003,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0625"
    },
    {
@@ -2224,10 +2016,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0626"
    },
    {
@@ -2238,10 +2029,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0627"
    }
   ]
@@ -2363,16 +2153,6 @@
   "attributeCount": 73,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704100",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004100"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804100"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2383,7 +2163,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704100",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004100"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804100"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2403,8 +2193,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "LV_BOARD",
@@ -2432,28 +2221,10 @@
     "Number of ways / outgoing circuits",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LVD-BRD-007-ASM-001",
-    "EL-LVD-BRD-007-ASM-002",
-    "EL-LVD-BRD-007-ASM-003",
-    "EL-LVD-BRD-007-ASM-004",
-    "EL-LVD-BRD-007-ASM-005",
-    "EL-LVD-BRD-007-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "filter"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -2466,10 +2237,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "filter",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0081"
    },
    {
@@ -2480,10 +2250,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "filter",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0082"
    },
    {
@@ -2494,10 +2263,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "filter",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0083"
    },
    {
@@ -2508,10 +2276,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "filter",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0084"
    },
    {
@@ -2522,10 +2289,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "filter",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0085"
    },
    {
@@ -2536,10 +2302,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "filter",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0086"
    }
   ]
@@ -2664,16 +2429,6 @@
   "attributeCount": 77,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704100",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004100"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804100"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2684,7 +2439,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704100",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004100"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804100"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2703,8 +2468,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "BUSBAR_CABLE",
@@ -2731,28 +2495,10 @@
     "Number of cores",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LVD-BUS-001-ASM-001",
-    "EL-LVD-BUS-001-ASM-002",
-    "EL-LVD-BUS-001-ASM-003",
-    "EL-LVD-BUS-001-ASM-004",
-    "EL-LVD-BUS-001-ASM-005",
-    "EL-LVD-BUS-001-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "power_network"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -2765,10 +2511,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0035"
    },
    {
@@ -2779,10 +2524,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0036"
    },
    {
@@ -2793,10 +2537,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0037"
    },
    {
@@ -2807,10 +2550,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0038"
    },
    {
@@ -2821,10 +2563,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0039"
    },
    {
@@ -2835,10 +2576,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0040"
    }
   ]
@@ -2964,16 +2704,6 @@
   "attributeCount": 78,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704100",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004100"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804100"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2984,7 +2714,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704100",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004100"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804100"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3003,8 +2743,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "BUSBAR_CABLE",
@@ -3031,28 +2770,10 @@
     "Number of cores",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LVD-BUS-002-ASM-001",
-    "EL-LVD-BUS-002-ASM-002",
-    "EL-LVD-BUS-002-ASM-003",
-    "EL-LVD-BUS-002-ASM-004",
-    "EL-LVD-BUS-002-ASM-005",
-    "EL-LVD-BUS-002-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "power_network"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -3065,10 +2786,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0035"
    },
    {
@@ -3079,10 +2799,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0036"
    },
    {
@@ -3093,10 +2812,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0037"
    },
    {
@@ -3107,10 +2825,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0038"
    },
    {
@@ -3121,10 +2838,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0039"
    },
    {
@@ -3135,10 +2851,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0040"
    }
   ]
@@ -3262,16 +2977,6 @@
   "attributeCount": 77,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704100",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004100"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804100"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3282,7 +2987,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704100",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004100"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804100"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3301,8 +3016,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "BUSBAR_CABLE",
@@ -3329,28 +3043,10 @@
     "Number of cores",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LVD-BUS-003-ASM-001",
-    "EL-LVD-BUS-003-ASM-002",
-    "EL-LVD-BUS-003-ASM-003",
-    "EL-LVD-BUS-003-ASM-004",
-    "EL-LVD-BUS-003-ASM-005",
-    "EL-LVD-BUS-003-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "power_network"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -3363,10 +3059,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0035"
    },
    {
@@ -3377,10 +3072,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0036"
    },
    {
@@ -3391,10 +3085,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0037"
    },
    {
@@ -3405,10 +3098,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0038"
    },
    {
@@ -3419,10 +3111,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0039"
    },
    {
@@ -3433,10 +3124,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0040"
    }
   ]
@@ -3555,16 +3245,6 @@
   "attributeCount": 75,
   "requiredAttributeCount": 4,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704100",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004100"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804100"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3575,7 +3255,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704100",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004100"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804100"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3591,8 +3281,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EARTHING",
@@ -3616,28 +3305,10 @@
     "Certification / design standard",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LVD-EAR-001-ASM-001",
-    "EL-LVD-EAR-001-ASM-002",
-    "EL-LVD-EAR-001-ASM-003",
-    "EL-LVD-EAR-001-ASM-004",
-    "EL-LVD-EAR-001-ASM-005",
-    "EL-LVD-EAR-001-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "power_network"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -3650,10 +3321,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0035"
    },
    {
@@ -3664,10 +3334,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0036"
    },
    {
@@ -3678,10 +3347,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0037"
    },
    {
@@ -3692,10 +3360,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0038"
    },
    {
@@ -3706,10 +3373,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0039"
    },
    {
@@ -3720,10 +3386,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0040"
    }
   ]
@@ -3841,16 +3506,6 @@
   "attributeCount": 75,
   "requiredAttributeCount": 4,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704100",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004100"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804100"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3861,7 +3516,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704100",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004100"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804100"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3877,8 +3542,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EARTHING",
@@ -3902,28 +3566,10 @@
     "Certification / design standard",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LVD-EAR-002-ASM-001",
-    "EL-LVD-EAR-002-ASM-002",
-    "EL-LVD-EAR-002-ASM-003",
-    "EL-LVD-EAR-002-ASM-004",
-    "EL-LVD-EAR-002-ASM-005",
-    "EL-LVD-EAR-002-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "power_network"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -3936,10 +3582,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0035"
    },
    {
@@ -3950,10 +3595,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0036"
    },
    {
@@ -3964,10 +3608,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0037"
    },
    {
@@ -3978,10 +3621,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0038"
    },
    {
@@ -3992,10 +3634,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0039"
    },
    {
@@ -4006,10 +3647,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0040"
    }
   ]
@@ -4127,16 +3767,6 @@
   "attributeCount": 75,
   "requiredAttributeCount": 4,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704100",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004100"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804100"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4147,7 +3777,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704100",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004100"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804100"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4163,8 +3803,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EARTHING",
@@ -4188,28 +3827,10 @@
     "Certification / design standard",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LVD-EAR-003-ASM-001",
-    "EL-LVD-EAR-003-ASM-002",
-    "EL-LVD-EAR-003-ASM-003",
-    "EL-LVD-EAR-003-ASM-004",
-    "EL-LVD-EAR-003-ASM-005",
-    "EL-LVD-EAR-003-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "power_network"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -4222,10 +3843,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0035"
    },
    {
@@ -4236,10 +3856,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0036"
    },
    {
@@ -4250,10 +3869,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0037"
    },
    {
@@ -4264,10 +3882,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0038"
    },
    {
@@ -4278,10 +3895,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0039"
    },
    {
@@ -4292,10 +3908,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "power_network",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0040"
    }
   ]
@@ -4416,16 +4031,6 @@
   "attributeCount": 73,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704100",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004100"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804100"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4436,7 +4041,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704100",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004100"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804100"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4456,8 +4071,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "LV_BOARD",
@@ -4485,39 +4099,10 @@
     "Number of ways / outgoing circuits",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "candidateExtension": {
-   "basisClassCode": "EL-LVD-BRD-001",
-   "attributeProfileReviewRequired": true,
-   "financeReviewRequired": true,
-   "status": "DRAFT_CANDIDATE"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LVD-BRD-008-ASM-001",
-    "EL-LVD-BRD-008-ASM-002",
-    "EL-LVD-BRD-008-ASM-003",
-    "EL-LVD-BRD-008-ASM-004",
-    "EL-LVD-BRD-008-ASM-005",
-    "EL-LVD-BRD-008-ASM-006",
-    "EL-LVD-BRD-008-ASM-007",
-    "EL-LVD-BRD-008-ASM-008",
-    "EL-LVD-BRD-008-ASM-009",
-    "EL-LVD-BRD-008-ASM-010",
-    "EL-LVD-BRD-008-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "switchgear"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -4530,10 +4115,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0618"
    },
    {
@@ -4544,10 +4128,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0619"
    },
    {
@@ -4558,10 +4141,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0620"
    },
    {
@@ -4572,10 +4154,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0621"
    },
    {
@@ -4586,10 +4167,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0622"
    },
    {
@@ -4600,10 +4180,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0623"
    },
    {
@@ -4614,10 +4193,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0038"
    },
    {
@@ -4628,10 +4206,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0624"
    },
    {
@@ -4642,10 +4219,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0625"
    },
    {
@@ -4656,10 +4232,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0626"
    },
    {
@@ -4670,13 +4245,13 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0627"
    }
-  ]
+  ],
+  "variantOf": "EL-LVD-BRD-001"
  },
  {
   "code": "EL-LVD-BRD-009",
@@ -4794,16 +4369,6 @@
   "attributeCount": 73,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704100",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004100"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804100"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4814,7 +4379,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704100",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004100"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804100"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4834,8 +4409,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "LV_BOARD",
@@ -4863,39 +4437,10 @@
     "Number of ways / outgoing circuits",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "candidateExtension": {
-   "basisClassCode": "EL-LVD-BRD-001",
-   "attributeProfileReviewRequired": true,
-   "financeReviewRequired": true,
-   "status": "DRAFT_CANDIDATE"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LVD-BRD-009-ASM-001",
-    "EL-LVD-BRD-009-ASM-002",
-    "EL-LVD-BRD-009-ASM-003",
-    "EL-LVD-BRD-009-ASM-004",
-    "EL-LVD-BRD-009-ASM-005",
-    "EL-LVD-BRD-009-ASM-006",
-    "EL-LVD-BRD-009-ASM-007",
-    "EL-LVD-BRD-009-ASM-008",
-    "EL-LVD-BRD-009-ASM-009",
-    "EL-LVD-BRD-009-ASM-010",
-    "EL-LVD-BRD-009-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "switchgear"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -4908,10 +4453,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0618"
    },
    {
@@ -4922,10 +4466,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0619"
    },
    {
@@ -4936,10 +4479,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0620"
    },
    {
@@ -4950,10 +4492,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0621"
    },
    {
@@ -4964,10 +4505,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0622"
    },
    {
@@ -4978,10 +4518,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0623"
    },
    {
@@ -4992,10 +4531,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0038"
    },
    {
@@ -5006,10 +4544,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0624"
    },
    {
@@ -5020,10 +4557,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0625"
    },
    {
@@ -5034,10 +4570,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0626"
    },
    {
@@ -5048,13 +4583,13 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0627"
    }
-  ]
+  ],
+  "variantOf": "EL-LVD-BRD-001"
  },
  {
   "code": "EL-LVD-BRD-010",
@@ -5172,16 +4707,6 @@
   "attributeCount": 73,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704100",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004100"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804100"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -5192,7 +4717,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704100",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004100"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804100"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -5212,8 +4747,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "LV_BOARD",
@@ -5241,40 +4775,11 @@
     "Number of ways / outgoing circuits",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "candidateExtension": {
-   "basisClassCode": "EL-LVD-BRD-001",
-   "attributeProfileReviewRequired": true,
-   "financeReviewRequired": true,
-   "status": "DRAFT_CANDIDATE"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LVD-BRD-010-ASM-001",
-    "EL-LVD-BRD-010-ASM-002",
-    "EL-LVD-BRD-010-ASM-003",
-    "EL-LVD-BRD-010-ASM-004",
-    "EL-LVD-BRD-010-ASM-005",
-    "EL-LVD-BRD-010-ASM-006",
-    "EL-LVD-BRD-010-ASM-007",
-    "EL-LVD-BRD-010-ASM-008",
-    "EL-LVD-BRD-010-ASM-009",
-    "EL-LVD-BRD-010-ASM-010",
-    "EL-LVD-BRD-010-ASM-011"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "switchgear"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0140",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 11
   },
@@ -5287,10 +4792,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0618"
    },
    {
@@ -5301,10 +4805,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0619"
    },
    {
@@ -5315,10 +4818,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0620"
    },
    {
@@ -5329,10 +4831,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0621"
    },
    {
@@ -5343,10 +4844,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0622"
    },
    {
@@ -5357,10 +4857,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0623"
    },
    {
@@ -5371,10 +4870,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0038"
    },
    {
@@ -5385,10 +4883,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0624"
    },
    {
@@ -5399,10 +4896,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0625"
    },
    {
@@ -5413,10 +4909,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0626"
    },
    {
@@ -5427,12 +4922,12 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "switchgear",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0627"
    }
-  ]
+  ],
+  "variantOf": "EL-LVD-BRD-001"
  }
 ]

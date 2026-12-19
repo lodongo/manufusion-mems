@@ -50,7 +50,7 @@
  "status": "AUTHORED",
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
+  "version": "",
   "activityId": "da7df76f-5242-5075-b08e-38ff65cac0f6"
  },
  "tasks": [
@@ -821,7 +821,7 @@
    "activityCode": "AEL-HPU-01-A030",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
+    "version": "",
     "activityId": "da7df76f-5242-5075-b08e-38ff65cac0f6",
     "taskId": "fb57a03a-84d1-5e43-9449-97748882967d",
     "patternId": "8f903cc6-1240-5ec8-a9d3-00e897e01977"

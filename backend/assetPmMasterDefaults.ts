@@ -880,8 +880,8 @@ export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Ob
 }
 export function canonicalRiskReferences(hazard:Obj,risk:Obj){
  const h=resolveMasterCodes([str(hazard.hazardCode),str(hazard.code),str(hazard.profileCode),label(hazard),...codes(hazard.hazardCodes)],master('hazards'));
- const injury=resolveMasterCodes([...codes(risk.injuryCodes),...arr(hazard.candidateInjuries).filter(i=>codes(risk.injuryCodes).includes(str(i.injuryCode))).map(label)],master('injuryNatures'));
- const mitigation=resolveMasterCodes([...codes(risk.mitigationCodes),...arr(hazard.candidateMitigations).filter(i=>codes(risk.mitigationCodes).includes(str(i.mitigationCode))).map(label)],[...master('hazardMitigations'),...master('controlMeasures')]);
+ const injury=resolveMasterCodes([...codes(risk.injuryCodes),...arr(hazard.injuries).filter(i=>codes(risk.injuryCodes).includes(str(i.injuryCode))).map(label)],master('injuryNatures'));
+ const mitigation=resolveMasterCodes([...codes(risk.mitigationCodes),...arr(hazard.mitigations).filter(i=>codes(risk.mitigationCodes).includes(str(i.mitigationCode))).map(label)],[...master('hazardMitigations'),...master('controlMeasures')]);
  return {hazardCodes:h.codes,injuryCodes:injury.codes,mitigationCodes:mitigation.codes,unmappedReferences:unique([...h.unmapped,...injury.unmapped,...mitigation.unmapped]),referenceReviewRequired:true,executionAuthorized:false};
 }
 
@@ -962,5 +962,5 @@ export function reconcileLiveSkills(requested:string[],live:Obj[]){
 export function enrichAssetActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Obj{
  const enriched=enrichPmActivity(a,assembly,riskProfiles);
  const preventive=str(a.maintenanceCategoryCode)==='MT02';
- return {...enriched,frequency:preventive?enriched.frequency:null,frequencyReview:preventive?enriched.frequencyReview:null,frequencyApplicability:preventive?'scheduled':'not_applicable',reviewStatus:'catalogue_candidate',executionAuthorized:false};
+ return {...enriched,frequency:preventive?enriched.frequency:null,frequencyReview:preventive?enriched.frequencyReview:null,frequencyApplicability:preventive?'scheduled':'not_applicable',reviewStatus:'library_reference',executionAuthorized:false};
 }

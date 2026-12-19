@@ -44,5 +44,5 @@ test('the asset catalogue has no separate upload: classes come only from the eng
     const api=read('backend/assets.ts');
     for(const route of ['/api/admin/assets/catalog/chunk','/api/admin/assets/dictionary/upload','/api/admin/assets/dictionary/activate','/api/org/assets/dictionary/import'])assert.ok(!api.includes(route),route+' removed');
     assert.ok(api.includes('return libraryDictionary();'));
-    assert.ok(!api.includes('module_workspaces/AST/settings/dictionary'),'no V3 pointer');
+    assert.ok(!api.includes('module_workspaces/AST/settings/dictionary'),'no separate dictionary pointer');
 });

@@ -96,16 +96,6 @@
   "attributeCount": 55,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704080",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004080"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804080"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -116,7 +106,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704080",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004080"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804080"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -135,8 +135,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EFFLUENT_TREATMENT",
@@ -163,29 +162,10 @@
     "Design influent COD",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-WWT-PLT-001-ASM-001",
-    "EH-WWT-PLT-001-ASM-002",
-    "EH-WWT-PLT-001-ASM-003",
-    "EH-WWT-PLT-001-ASM-004",
-    "EH-WWT-PLT-001-ASM-005",
-    "EH-WWT-PLT-001-ASM-006",
-    "EH-WWT-PLT-001-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "water"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -198,10 +178,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0064"
    },
    {
@@ -212,10 +191,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0065"
    },
    {
@@ -226,10 +204,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0066"
    },
    {
@@ -240,10 +217,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0067"
    },
    {
@@ -254,10 +230,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0068"
    },
    {
@@ -268,10 +243,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0069"
    },
    {
@@ -282,10 +256,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0070"
    }
   ]
@@ -387,16 +360,6 @@
   "attributeCount": 55,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704080",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004080"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804080"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -407,7 +370,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704080",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004080"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804080"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -426,8 +399,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EFFLUENT_TREATMENT",
@@ -454,29 +426,10 @@
     "Design influent COD",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-WWT-PLT-002-ASM-001",
-    "EH-WWT-PLT-002-ASM-002",
-    "EH-WWT-PLT-002-ASM-003",
-    "EH-WWT-PLT-002-ASM-004",
-    "EH-WWT-PLT-002-ASM-005",
-    "EH-WWT-PLT-002-ASM-006",
-    "EH-WWT-PLT-002-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "water"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -489,10 +442,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0064"
    },
    {
@@ -503,10 +455,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0065"
    },
    {
@@ -517,10 +468,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0066"
    },
    {
@@ -531,10 +481,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0067"
    },
    {
@@ -545,10 +494,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0068"
    },
    {
@@ -559,10 +507,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0069"
    },
    {
@@ -573,10 +520,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0070"
    }
   ]
@@ -678,16 +624,6 @@
   "attributeCount": 56,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704080",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004080"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804080"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -698,7 +634,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704080",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004080"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804080"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -717,8 +663,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EFFLUENT_TREATMENT",
@@ -745,32 +690,10 @@
     "Design influent COD",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-WWT-PLT-003-ASM-001",
-    "EH-WWT-PLT-003-ASM-002",
-    "EH-WWT-PLT-003-ASM-003",
-    "EH-WWT-PLT-003-ASM-004",
-    "EH-WWT-PLT-003-ASM-005",
-    "EH-WWT-PLT-003-ASM-006",
-    "EH-WWT-PLT-003-ASM-007",
-    "EH-WWT-PLT-003-ASM-008",
-    "EH-WWT-PLT-003-ASM-009",
-    "EH-WWT-PLT-003-ASM-010"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "tank"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 10
   },
@@ -783,10 +706,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0049"
    },
    {
@@ -797,10 +719,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0050"
    },
    {
@@ -811,10 +732,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0051"
    },
    {
@@ -825,10 +745,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0052"
    },
    {
@@ -839,10 +758,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0053"
    },
    {
@@ -853,10 +771,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0054"
    },
    {
@@ -867,10 +784,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0055"
    },
    {
@@ -881,10 +797,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0056"
    },
    {
@@ -895,10 +810,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0057"
    },
    {
@@ -909,10 +823,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0058"
    }
   ]
@@ -1012,16 +925,6 @@
   "attributeCount": 55,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704080",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004080"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804080"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1032,7 +935,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704080",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004080"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804080"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1051,8 +964,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EFFLUENT_TREATMENT",
@@ -1079,30 +991,10 @@
     "Design influent COD",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-WWT-PLT-004-ASM-001",
-    "EH-WWT-PLT-004-ASM-002",
-    "EH-WWT-PLT-004-ASM-003",
-    "EH-WWT-PLT-004-ASM-004",
-    "EH-WWT-PLT-004-ASM-005",
-    "EH-WWT-PLT-004-ASM-006",
-    "EH-WWT-PLT-004-ASM-007",
-    "EH-WWT-PLT-004-ASM-008"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "membrane"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 8
   },
@@ -1115,10 +1007,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "membrane",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0610"
    },
    {
@@ -1129,10 +1020,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "membrane",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0611"
    },
    {
@@ -1143,10 +1033,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "membrane",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0612"
    },
    {
@@ -1157,10 +1046,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "membrane",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0613"
    },
    {
@@ -1171,10 +1059,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "membrane",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0614"
    },
    {
@@ -1185,10 +1072,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "membrane",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0615"
    },
    {
@@ -1199,10 +1085,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "membrane",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0616"
    },
    {
@@ -1213,10 +1098,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "membrane",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0617"
    }
   ]
@@ -1316,16 +1200,6 @@
   "attributeCount": 55,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704080",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004080"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804080"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1336,7 +1210,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704080",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004080"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804080"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1355,8 +1239,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EFFLUENT_TREATMENT",
@@ -1383,29 +1266,10 @@
     "Design influent COD",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-WWT-PLT-005-ASM-001",
-    "EH-WWT-PLT-005-ASM-002",
-    "EH-WWT-PLT-005-ASM-003",
-    "EH-WWT-PLT-005-ASM-004",
-    "EH-WWT-PLT-005-ASM-005",
-    "EH-WWT-PLT-005-ASM-006",
-    "EH-WWT-PLT-005-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "water"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -1418,10 +1282,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0064"
    },
    {
@@ -1432,10 +1295,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0065"
    },
    {
@@ -1446,10 +1308,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0066"
    },
    {
@@ -1460,10 +1321,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0067"
    },
    {
@@ -1474,10 +1334,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0068"
    },
    {
@@ -1488,10 +1347,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0069"
    },
    {
@@ -1502,10 +1360,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0070"
    }
   ]
@@ -1605,16 +1462,6 @@
   "attributeCount": 55,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704080",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004080"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804080"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1625,7 +1472,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704080",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004080"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804080"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1644,8 +1501,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EFFLUENT_TREATMENT",
@@ -1672,29 +1528,10 @@
     "Design influent COD",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-WWT-UNT-001-ASM-001",
-    "EH-WWT-UNT-001-ASM-002",
-    "EH-WWT-UNT-001-ASM-003",
-    "EH-WWT-UNT-001-ASM-004",
-    "EH-WWT-UNT-001-ASM-005",
-    "EH-WWT-UNT-001-ASM-006",
-    "EH-WWT-UNT-001-ASM-007"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "separation"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 7
   },
@@ -1707,10 +1544,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "separation",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0119"
    },
    {
@@ -1721,10 +1557,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "separation",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0120"
    },
    {
@@ -1735,10 +1570,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "separation",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0121"
    },
    {
@@ -1749,10 +1583,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "separation",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0122"
    },
    {
@@ -1763,10 +1596,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "separation",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0123"
    },
    {
@@ -1777,10 +1609,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "separation",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0124"
    },
    {
@@ -1791,10 +1622,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "separation",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0125"
    }
   ]
@@ -1910,16 +1740,6 @@
   "attributeCount": 69,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704080",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004080"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804080"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1930,7 +1750,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704080",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004080"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804080"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1950,8 +1780,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EFFLUENT_TREATMENT",
@@ -1979,32 +1808,10 @@
     "Asset name",
     "Lifecycle status",
     "Working volume"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-WWT-UNT-002-ASM-001",
-    "EH-WWT-UNT-002-ASM-002",
-    "EH-WWT-UNT-002-ASM-003",
-    "EH-WWT-UNT-002-ASM-004",
-    "EH-WWT-UNT-002-ASM-005",
-    "EH-WWT-UNT-002-ASM-006",
-    "EH-WWT-UNT-002-ASM-007",
-    "EH-WWT-UNT-002-ASM-008",
-    "EH-WWT-UNT-002-ASM-009",
-    "EH-WWT-UNT-002-ASM-010"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "mixer"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 10
   },
@@ -2017,10 +1824,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0093"
    },
    {
@@ -2031,10 +1837,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0094"
    },
    {
@@ -2045,10 +1850,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0095"
    },
    {
@@ -2059,10 +1863,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0096"
    },
    {
@@ -2073,10 +1876,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0097"
    },
    {
@@ -2087,10 +1889,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0098"
    },
    {
@@ -2101,10 +1902,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0099"
    },
    {
@@ -2115,10 +1915,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0100"
    },
    {
@@ -2129,10 +1928,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0101"
    },
    {
@@ -2143,10 +1941,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "mixer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0102"
    }
   ]
@@ -2246,16 +2043,6 @@
   "attributeCount": 55,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704080",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004080"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804080"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2266,7 +2053,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704080",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004080"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804080"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2285,8 +2082,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EFFLUENT_TREATMENT",
@@ -2313,29 +2109,10 @@
     "Design influent COD",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-WWT-UNT-003-ASM-001",
-    "EH-WWT-UNT-003-ASM-002",
-    "EH-WWT-UNT-003-ASM-003",
-    "EH-WWT-UNT-003-ASM-004",
-    "EH-WWT-UNT-003-ASM-005",
-    "EH-WWT-UNT-003-ASM-006",
-    "EH-WWT-UNT-003-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "water"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -2348,10 +2125,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0064"
    },
    {
@@ -2362,10 +2138,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0065"
    },
    {
@@ -2376,10 +2151,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0066"
    },
    {
@@ -2390,10 +2164,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0067"
    },
    {
@@ -2404,10 +2177,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0068"
    },
    {
@@ -2418,10 +2190,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0069"
    },
    {
@@ -2432,10 +2203,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0070"
    }
   ]
@@ -2537,16 +2307,6 @@
   "attributeCount": 55,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704080",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004080"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804080"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2557,7 +2317,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704080",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004080"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804080"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2576,8 +2346,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EFFLUENT_TREATMENT",
@@ -2604,29 +2373,10 @@
     "Design influent COD",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-WWT-UNT-004-ASM-001",
-    "EH-WWT-UNT-004-ASM-002",
-    "EH-WWT-UNT-004-ASM-003",
-    "EH-WWT-UNT-004-ASM-004",
-    "EH-WWT-UNT-004-ASM-005",
-    "EH-WWT-UNT-004-ASM-006",
-    "EH-WWT-UNT-004-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "water"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -2639,10 +2389,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0064"
    },
    {
@@ -2653,10 +2402,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0065"
    },
    {
@@ -2667,10 +2415,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0066"
    },
    {
@@ -2681,10 +2428,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0067"
    },
    {
@@ -2695,10 +2441,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0068"
    },
    {
@@ -2709,10 +2454,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0069"
    },
    {
@@ -2723,10 +2467,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0070"
    }
   ]
@@ -2826,16 +2569,6 @@
   "attributeCount": 55,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704080",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004080"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804080"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2846,7 +2579,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704080",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004080"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804080"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2865,8 +2608,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EFFLUENT_TREATMENT",
@@ -2893,29 +2635,10 @@
     "Design influent COD",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-WWT-UNT-005-ASM-001",
-    "EH-WWT-UNT-005-ASM-002",
-    "EH-WWT-UNT-005-ASM-003",
-    "EH-WWT-UNT-005-ASM-004",
-    "EH-WWT-UNT-005-ASM-005",
-    "EH-WWT-UNT-005-ASM-006",
-    "EH-WWT-UNT-005-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "water"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -2928,10 +2651,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0064"
    },
    {
@@ -2942,10 +2664,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0065"
    },
    {
@@ -2956,10 +2677,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0066"
    },
    {
@@ -2970,10 +2690,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0067"
    },
    {
@@ -2984,10 +2703,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0068"
    },
    {
@@ -2998,10 +2716,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0069"
    },
    {
@@ -3012,10 +2729,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0070"
    }
   ]
@@ -3123,16 +2839,6 @@
   "attributeCount": 60,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704080",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004080"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804080"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3143,7 +2849,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704080",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004080"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804080"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3164,8 +2880,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EFFLUENT_TREATMENT",
@@ -3194,28 +2909,11 @@
     "Lifecycle status",
     "Fan / blower type",
     "Air / gas flow"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-WWT-UNT-006-ASM-001",
-    "EH-WWT-UNT-006-ASM-002",
-    "EH-WWT-UNT-006-ASM-003",
-    "EH-WWT-UNT-006-ASM-004",
-    "EH-WWT-UNT-006-ASM-005"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "aeration"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0013",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 5
   },
@@ -3228,10 +2926,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "aeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0777"
    },
    {
@@ -3242,10 +2939,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "aeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0778"
    },
    {
@@ -3256,10 +2952,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "aeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0779"
    },
    {
@@ -3270,10 +2965,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "aeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0780"
    },
    {
@@ -3284,10 +2978,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "aeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0781"
    }
   ]
@@ -3397,16 +3090,6 @@
   "attributeCount": 63,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704080",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004080"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804080"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3417,7 +3100,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704080",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004080"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804080"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3437,8 +3130,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EFFLUENT_TREATMENT",
@@ -3466,29 +3158,10 @@
     "Asset name",
     "Lifecycle status",
     "Separation principle"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-WWT-UNT-007-ASM-001",
-    "EH-WWT-UNT-007-ASM-002",
-    "EH-WWT-UNT-007-ASM-003",
-    "EH-WWT-UNT-007-ASM-004",
-    "EH-WWT-UNT-007-ASM-005",
-    "EH-WWT-UNT-007-ASM-006",
-    "EH-WWT-UNT-007-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "water"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -3501,10 +3174,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0064"
    },
    {
@@ -3515,10 +3187,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0065"
    },
    {
@@ -3529,10 +3200,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0066"
    },
    {
@@ -3543,10 +3213,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0067"
    },
    {
@@ -3557,10 +3226,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0068"
    },
    {
@@ -3571,10 +3239,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0069"
    },
    {
@@ -3585,10 +3252,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0070"
    }
   ]
@@ -3698,16 +3364,6 @@
   "attributeCount": 63,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704080",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004080"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804080"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3718,7 +3374,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704080",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004080"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804080"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3738,8 +3404,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EFFLUENT_TREATMENT",
@@ -3767,28 +3432,10 @@
     "Asset name",
     "Lifecycle status",
     "Separation principle"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-WWT-UNT-008-ASM-001",
-    "EH-WWT-UNT-008-ASM-002",
-    "EH-WWT-UNT-008-ASM-003",
-    "EH-WWT-UNT-008-ASM-004",
-    "EH-WWT-UNT-008-ASM-005",
-    "EH-WWT-UNT-008-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "filter"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -3801,10 +3448,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "filter",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0081"
    },
    {
@@ -3815,10 +3461,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "filter",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0082"
    },
    {
@@ -3829,10 +3474,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "filter",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0083"
    },
    {
@@ -3843,10 +3487,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "filter",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0084"
    },
    {
@@ -3857,10 +3500,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "filter",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0085"
    },
    {
@@ -3871,10 +3513,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "filter",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0086"
    }
   ]
@@ -3993,16 +3634,6 @@
   "attributeCount": 70,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704080",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004080"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804080"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4013,7 +3644,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704080",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004080"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804080"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4034,8 +3675,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EFFLUENT_TREATMENT",
@@ -4064,29 +3704,10 @@
     "Lifecycle status",
     "Measured variable",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-WWT-UNT-009-ASM-001",
-    "EH-WWT-UNT-009-ASM-002",
-    "EH-WWT-UNT-009-ASM-003",
-    "EH-WWT-UNT-009-ASM-004",
-    "EH-WWT-UNT-009-ASM-005",
-    "EH-WWT-UNT-009-ASM-006",
-    "EH-WWT-UNT-009-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "water"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -4099,10 +3720,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0064"
    },
    {
@@ -4113,10 +3733,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0065"
    },
    {
@@ -4127,10 +3746,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0066"
    },
    {
@@ -4141,10 +3759,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0067"
    },
    {
@@ -4155,10 +3772,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0068"
    },
    {
@@ -4169,10 +3785,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0069"
    },
    {
@@ -4183,10 +3798,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "water",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0070"
    }
   ]

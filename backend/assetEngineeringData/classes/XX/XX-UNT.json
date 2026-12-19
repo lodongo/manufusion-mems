@@ -101,16 +101,6 @@
   "attributeCount": 66,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -121,7 +111,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -138,8 +138,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UNCLASSIFIED_TANGIBLE",
@@ -162,16 +161,7 @@
     "Serial or registration number",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
-   "assemblyCodes": [],
-   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
-   "reviewRequired": true,
-   "executionAuthorized": false,
-   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+   ]
   },
   "maintenanceScope": {
    "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
@@ -282,16 +272,6 @@
   "attributeCount": 66,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -302,7 +282,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -319,8 +309,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UNCLASSIFIED_TANGIBLE",
@@ -343,16 +332,7 @@
     "Serial or registration number",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
-   "assemblyCodes": [],
-   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
-   "reviewRequired": true,
-   "executionAuthorized": false,
-   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+   ]
   },
   "maintenanceScope": {
    "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
@@ -463,16 +443,6 @@
   "attributeCount": 66,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -483,7 +453,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -500,8 +480,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UNCLASSIFIED_TANGIBLE",
@@ -524,16 +503,7 @@
     "Serial or registration number",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
-   "assemblyCodes": [],
-   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
-   "reviewRequired": true,
-   "executionAuthorized": false,
-   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+   ]
   },
   "maintenanceScope": {
    "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
@@ -644,16 +614,6 @@
   "attributeCount": 66,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10708110",
-    "10901060"
-   ],
-   "depreciationGLCandidates": [
-    "61008110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10808110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -664,7 +624,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10708110",
+    "10901060"
+   ],
+   "suggestedDepreciationGL": [
+    "61008110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10808110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -681,8 +651,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UNCLASSIFIED_TANGIBLE",
@@ -705,16 +674,7 @@
     "Serial or registration number",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",
-   "assemblyCodes": [],
-   "mappingBasis": "NON_PHYSICAL_OR_SPECIALIST_SCOPE",
-   "reviewRequired": true,
-   "executionAuthorized": false,
-   "reason": "Do not invent mechanical assemblies for land, intangible, biological or exception classes; manage physical improvements/equipment separately or establish specialist non-mechanical care scope."
+   ]
   },
   "maintenanceScope": {
    "scope": "NON_PHYSICAL_OR_SPECIALIST_REVIEW",

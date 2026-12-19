@@ -102,16 +102,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10716060",
-    "10901100"
-   ],
-   "depreciationGLCandidates": [
-    "61016060"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10816060"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -122,7 +112,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10716060",
+    "10901100"
+   ],
+   "suggestedDepreciationGL": [
+    "61016060"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10816060"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -144,8 +144,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MEDICAL_DEVICE",
@@ -175,29 +174,10 @@
     "Asset name",
     "Lifecycle status",
     "Bed / table type"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MD-WRD-WRD-001-ASM-001",
-    "MD-WRD-WRD-001-ASM-002",
-    "MD-WRD-WRD-001-ASM-003",
-    "MD-WRD-WRD-001-ASM-004",
-    "MD-WRD-WRD-001-ASM-005",
-    "MD-WRD-WRD-001-ASM-006",
-    "MD-WRD-WRD-001-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "medical"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -210,10 +190,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0858"
    },
    {
@@ -224,10 +203,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0859"
    },
    {
@@ -238,10 +216,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0860"
    },
    {
@@ -252,10 +229,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0861"
    },
    {
@@ -266,10 +242,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0862"
    },
    {
@@ -280,10 +255,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0863"
    },
    {
@@ -294,10 +268,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0864"
    }
   ]
@@ -400,16 +373,6 @@
   "attributeCount": 56,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10716060",
-    "10901100"
-   ],
-   "depreciationGLCandidates": [
-    "61016060"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10816060"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -420,7 +383,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10716060",
+    "10901100"
+   ],
+   "suggestedDepreciationGL": [
+    "61016060"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10816060"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -441,8 +414,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MEDICAL_DEVICE",
@@ -471,29 +443,10 @@
     "Electrical safety class",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MD-WRD-WRD-002-ASM-001",
-    "MD-WRD-WRD-002-ASM-002",
-    "MD-WRD-WRD-002-ASM-003",
-    "MD-WRD-WRD-002-ASM-004",
-    "MD-WRD-WRD-002-ASM-005",
-    "MD-WRD-WRD-002-ASM-006",
-    "MD-WRD-WRD-002-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "medical"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -506,10 +459,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0858"
    },
    {
@@ -520,10 +472,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0859"
    },
    {
@@ -534,10 +485,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0860"
    },
    {
@@ -548,10 +498,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0861"
    },
    {
@@ -562,10 +511,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0862"
    },
    {
@@ -576,10 +524,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0863"
    },
    {
@@ -590,10 +537,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0864"
    }
   ]
@@ -696,16 +642,6 @@
   "attributeCount": 56,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10716060",
-    "10901100"
-   ],
-   "depreciationGLCandidates": [
-    "61016060"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10816060"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -716,7 +652,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10716060",
+    "10901100"
+   ],
+   "suggestedDepreciationGL": [
+    "61016060"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10816060"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -737,8 +683,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MEDICAL_DEVICE",
@@ -767,29 +712,10 @@
     "Electrical safety class",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MD-WRD-WRD-003-ASM-001",
-    "MD-WRD-WRD-003-ASM-002",
-    "MD-WRD-WRD-003-ASM-003",
-    "MD-WRD-WRD-003-ASM-004",
-    "MD-WRD-WRD-003-ASM-005",
-    "MD-WRD-WRD-003-ASM-006",
-    "MD-WRD-WRD-003-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "medical"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -802,10 +728,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0858"
    },
    {
@@ -816,10 +741,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0859"
    },
    {
@@ -830,10 +754,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0860"
    },
    {
@@ -844,10 +767,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0861"
    },
    {
@@ -858,10 +780,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0862"
    },
    {
@@ -872,10 +793,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0863"
    },
    {
@@ -886,10 +806,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0864"
    }
   ]
@@ -1006,16 +925,6 @@
   "attributeCount": 66,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10716060",
-    "10901100"
-   ],
-   "depreciationGLCandidates": [
-    "61016060"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10816060"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1026,7 +935,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10716060",
+    "10901100"
+   ],
+   "suggestedDepreciationGL": [
+    "61016060"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10816060"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1049,8 +968,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MEDICAL_DEVICE",
@@ -1081,29 +999,10 @@
     "Lifecycle status",
     "Safe working load",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MD-WRD-WRD-004-ASM-001",
-    "MD-WRD-WRD-004-ASM-002",
-    "MD-WRD-WRD-004-ASM-003",
-    "MD-WRD-WRD-004-ASM-004",
-    "MD-WRD-WRD-004-ASM-005",
-    "MD-WRD-WRD-004-ASM-006",
-    "MD-WRD-WRD-004-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "medical"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -1116,10 +1015,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0858"
    },
    {
@@ -1130,10 +1028,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0859"
    },
    {
@@ -1144,10 +1041,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0860"
    },
    {
@@ -1158,10 +1054,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0861"
    },
    {
@@ -1172,10 +1067,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0862"
    },
    {
@@ -1186,10 +1080,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0863"
    },
    {
@@ -1200,10 +1093,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0864"
    }
   ]
@@ -1306,16 +1198,6 @@
   "attributeCount": 56,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10716060",
-    "10901100"
-   ],
-   "depreciationGLCandidates": [
-    "61016060"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10816060"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1326,7 +1208,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10716060",
+    "10901100"
+   ],
+   "suggestedDepreciationGL": [
+    "61016060"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10816060"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1347,8 +1239,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MEDICAL_DEVICE",
@@ -1377,29 +1268,10 @@
     "Electrical safety class",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MD-WRD-WRD-005-ASM-001",
-    "MD-WRD-WRD-005-ASM-002",
-    "MD-WRD-WRD-005-ASM-003",
-    "MD-WRD-WRD-005-ASM-004",
-    "MD-WRD-WRD-005-ASM-005",
-    "MD-WRD-WRD-005-ASM-006",
-    "MD-WRD-WRD-005-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "medical"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -1412,10 +1284,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0858"
    },
    {
@@ -1426,10 +1297,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0859"
    },
    {
@@ -1440,10 +1310,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0860"
    },
    {
@@ -1454,10 +1323,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0861"
    },
    {
@@ -1468,10 +1336,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0862"
    },
    {
@@ -1482,10 +1349,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0863"
    },
    {
@@ -1496,10 +1362,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0864"
    }
   ]
@@ -1602,16 +1467,6 @@
   "attributeCount": 56,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10716060",
-    "10901100"
-   ],
-   "depreciationGLCandidates": [
-    "61016060"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10816060"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1622,7 +1477,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10716060",
+    "10901100"
+   ],
+   "suggestedDepreciationGL": [
+    "61016060"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10816060"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1643,8 +1508,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MEDICAL_DEVICE",
@@ -1673,29 +1537,10 @@
     "Electrical safety class",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MD-WRD-WRD-006-ASM-001",
-    "MD-WRD-WRD-006-ASM-002",
-    "MD-WRD-WRD-006-ASM-003",
-    "MD-WRD-WRD-006-ASM-004",
-    "MD-WRD-WRD-006-ASM-005",
-    "MD-WRD-WRD-006-ASM-006",
-    "MD-WRD-WRD-006-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "medical"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -1708,10 +1553,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0858"
    },
    {
@@ -1722,10 +1566,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0859"
    },
    {
@@ -1736,10 +1579,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0860"
    },
    {
@@ -1750,10 +1592,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0861"
    },
    {
@@ -1764,10 +1605,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0862"
    },
    {
@@ -1778,10 +1618,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0863"
    },
    {
@@ -1792,10 +1631,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "medical",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0864"
    }
   ]

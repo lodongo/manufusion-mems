@@ -25,7 +25,7 @@ import {staff} from './guards';
 import {audit} from './audit';
 import {loadMasters,normalizeAssembly,normalizeIndex,assemblySummary,AEL_SCHEMA_VERSION,AEL_METADATA_KEY,ACTIVITY_TYPES,MACHINE_STATES,MACHINE_STATE_LABELS,STEP_PHASES,MEASUREMENT_TYPES,FOLLOW_UP_TRIGGERS,FOLLOW_UP_ACTIONS,type Obj,type Masters} from './assetEngineeringModel';
 import {ENGINEERING_LIBRARY_SCHEMA} from './assetEngineeringSchema';
-import {readExtensionSource,normalizeExtension,PART,CANDIDATE_CODE} from './assetEngineeringExtension';
+import {readExtensionSource,normalizeExtension,PART,PART_LAYOUT,CANDIDATE_CODE} from './assetEngineeringExtension';
 
 const ROOT='module_workspaces/AST/engineering_library/pointer';
 const RELEASES='module_workspaces/AST/engineering_library/pointer/releases';
@@ -158,11 +158,11 @@ async function verifyParts(base:string,parts:Part[]){
 }
 async function publishRelease(source:'github'|'admin',p:Projection,meta:Obj){
  const id=releaseIdFor(source,p),base=relPath(id),existing=await getDoc(base);
- if(existing?.data.verified===true&&existing.data.checksum===p.checksum)return id;
+ if(existing?.data.verified===true&&existing.data.checksum===p.checksum&&existing.data.partLayout===PART_LAYOUT)return id;
  await writeParts(base,p.parts);
  await verifyParts(base,p.parts);
  const data={id,source,checksum:p.checksum,indexGz:pack(p.indexJson),indexSha:p.indexSha,libraryVersion:p.index.libraryVersion,schemaVersion:AEL_SCHEMA_VERSION,
-  assemblies:assemblyParts(p).map(x=>({...x.summary,sha256:x.sha256})),candidates:p.candidates,classCategories:p.classCategories,statistics:p.statistics,partCount:p.parts.length,verified:true,executionAuthorized:false,createdAt:nowIso(),...meta};
+  assemblies:assemblyParts(p).map(x=>({...x.summary,sha256:x.sha256})),candidates:p.candidates,classCategories:p.classCategories,statistics:p.statistics,partCount:p.parts.length,partLayout:PART_LAYOUT,verified:true,executionAuthorized:false,createdAt:nowIso(),...meta};
  if(Buffer.byteLength(JSON.stringify(data))>950000)throw Error('Engineering library release header too large');
  const ok=existing?await writeDoc(base,data,{updateTime:existing.updateTime}):await writeDoc(base,data,{exists:false});
  if(!ok)throw Error('Engineering library release changed concurrently; retry');
@@ -197,7 +197,7 @@ export async function engineeringLibraryHealth(){
  const ptr=await getDoc(ROOT),revision=process.env.MEMS_DEPLOY_SHA||'local';
  if(!ptr)return {verified:false,revision};
  const rel=await getDoc(relPath(String(ptr.data.githubReleaseId||'')));
- return {verified:ptr.data.githubRevision===revision&&rel?.data.verified===true,revision,githubReleaseId:ptr.data.githubReleaseId,activeReleaseId:ptr.data.activeReleaseId,activeSource:ptr.data.activeSource,githubPending:ptr.data.githubPending===true,statistics:rel?.data.statistics};
+ return {verified:ptr.data.githubRevision===revision&&rel?.data.verified===true&&rel?.data.partLayout===PART_LAYOUT,revision,githubReleaseId:ptr.data.githubReleaseId,activeReleaseId:ptr.data.activeReleaseId,activeSource:ptr.data.activeSource,githubPending:ptr.data.githubPending===true,statistics:rel?.data.statistics};
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -207,7 +207,8 @@ const cache=new Map<string,Obj>();
 async function releaseDoc(id:string){
  if(!ID.test(id))throw new HttpError(400,'Invalid release.');
  const d=await getDoc(relPath(id));
- if(!d||d.data.verified!==true)throw new HttpError(404,'Release not found or not verified.');
+ // Only verified releases built with the current part layout are served or activated.
+ if(!d||d.data.verified!==true||d.data.partLayout!==PART_LAYOUT)throw new HttpError(404,'Release not found or not verified.');
  return d;
 }
 function readIndex(d:{data:Obj}){
@@ -240,7 +241,7 @@ export async function readReleaseAssembly(releaseId:string,code:string):Promise<
 }
 
 const extCache=new Map<string,Obj>();
-/** A merged dictionary or candidate part of a verified release (taxonomy, class category, candidate assembly). */
+/** A dictionary or standard-type part of a verified release (taxonomy, class category, standard assembly type). */
 export async function readReleasePart(releaseId:string,code:string):Promise<Obj>{
  if(!/^[A-Z0-9][A-Z0-9._-]{1,80}$/.test(code))throw new HttpError(400,'Invalid library part.');
  const key=releaseId+'/'+code;if(extCache.has(key))return extCache.get(key)!;
@@ -253,7 +254,7 @@ export async function readReleasePart(releaseId:string,code:string):Promise<Obj>
  // Class categories and candidates are re-read often; keep a bounded set (the largest part is about 1.6 MB).
  if(extCache.size>300)extCache.clear();extCache.set(key,v);return v;
 }
-export const readReleaseCandidate=(releaseId:string,code:string)=>{if(!CANDIDATE_CODE.test(code))throw new HttpError(400,'Invalid candidate assembly code.');return readReleasePart(releaseId,PART.candidate(code));};
+export const readReleaseCandidate=(releaseId:string,code:string)=>{if(!CANDIDATE_CODE.test(code))throw new HttpError(400,'Invalid standard assembly type code.');return readReleasePart(releaseId,PART.candidate(code));};
 
 // ---------------------------------------------------------------------------------------------------------------
 // Drafts
@@ -315,7 +316,7 @@ async function releaseExtension(releaseId:string):Promise<Ext|null>{
   if(!x||sha(unpack(String(x.data.gz)))!==x.data.sha256)throw new HttpError(503,'Engineering library part integrity error: '+code);
   return {code,json:'',gz:String(x.data.gz),sha256:String(x.data.sha256),summary:{}};
  })));
- const statistics=Object.fromEntries(Object.entries(rel.data.statistics||{}).filter(([k])=>['groups','categories','subcategories','attributeDomains','attributes','profiles','classes','classAssemblyMappings','classesLinkedToEngineeringAssets','classesWithAssemblies','wholeAssetClasses','outsideEngineeringClasses','specialistPlanClasses','unassignedClasses','candidates','candidateActivities','candidateTasks','candidateNotApplicable','riskProfiles','hazardProfiles','technicalFamilies','previewActivities','classLinkProposals'].includes(k)));
+ const statistics=Object.fromEntries(Object.entries(rel.data.statistics||{}).filter(([k])=>['groups','categories','subcategories','attributeDomains','attributes','profiles','classes','classAssemblyMappings','classesLinkedToEngineeringAssets','classesWithAssemblies','wholeAssetClasses','outsideEngineeringClasses','specialistPlanClasses','unassignedClasses','standardTypes','standardActivities','standardTasks','standardNotApplicable','riskProfiles','hazardProfiles','technicalFamilies','referenceActivities','classLinkProposals'].includes(k)));
  return {parts,candidates:cands,classCategories:cats,statistics};
 }
 
@@ -329,7 +330,7 @@ const reqReason=(v:unknown)=>{const r=str(v,500);if(r.length<10)throw new HttpEr
 export const assetEngineeringRoutes={
  'POST /api/admin/asset/engineering/status':[staff('admin.asset.engineering.status','read',async()=>{
   const ptr=await getDoc(ROOT);
-  const releases=(await listDocs(RELEASES)).filter(d=>d.data.verified===true).map(d=>({id:d.id,source:d.data.source,libraryVersion:d.data.libraryVersion,createdAt:d.data.createdAt,createdBy:d.data.createdBy,approvedBy:d.data.publishedBy||d.data.approvedBy||'',githubRevision:d.data.githubRevision||'',statistics:d.data.statistics,basedOn:d.data.basedOn||''})).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+  const releases=(await listDocs(RELEASES)).filter(d=>d.data.verified===true&&d.data.partLayout===PART_LAYOUT).map(d=>({id:d.id,source:d.data.source,libraryVersion:d.data.libraryVersion,createdAt:d.data.createdAt,createdBy:d.data.createdBy,approvedBy:d.data.publishedBy||d.data.approvedBy||'',githubRevision:d.data.githubRevision||'',statistics:d.data.statistics,basedOn:d.data.basedOn||''})).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
   const drafts=(await listDocs(DRAFTS)).filter(d=>!['discarded','approved','published'].includes(String(d.data.status))).map(d=>({id:d.id,title:d.data.title,status:d.data.status,createdBy:d.data.createdBy,updatedAt:d.data.updatedAt,submittedBy:d.data.submittedBy||'',changed:(d.data.changed||[]).length,deleted:(d.data.deleted||[]).length,baseReleaseId:d.data.baseReleaseId||''}));
   return {activeReleaseId:ptr?.data.activeReleaseId||'',activeSource:ptr?.data.activeSource||'',githubReleaseId:ptr?.data.githubReleaseId||'',githubPending:ptr?.data.githubPending===true,githubRevision:ptr?.data.githubRevision||'',activatedAt:ptr?.data.activatedAt||'',activatedBy:ptr?.data.activatedBy||'',releases,drafts,schemaVersion:AEL_SCHEMA_VERSION};
  })],

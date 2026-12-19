@@ -9,7 +9,7 @@ import AssetMaintenanceDefaults from './AssetMaintenanceDefaults';
 import {appConfirm} from '../components/dialogs';
 import LoadDefaultAssemblies from './LoadDefaultAssemblies';
 
-type Node={id:string;parentId:string;code:string;name:string;level:string;status:string;inScope:boolean;catalogueAssembly?:{reviewRequired:boolean}|null};
+type Node={id:string;parentId:string;code:string;name:string;level:string;status:string;inScope:boolean;catalogueAssembly?:{source?:string;assemblyCode?:string}|null};
 type Equipment={id:string;code:string;name:string;classCode:string;className:string};
 type Hierarchy={pendingAssemblyIds:string[];node:Node|null;ancestors:Node[];children:Node[];canCreateEquipment:boolean;canCreateAsset:boolean;canAssignEquipment:boolean;canLoadAssemblies:boolean;attributes:Record<string,string|number|string[]>;equipmentClass:string;equipmentClassName:string;assetTag:string};
 type Asset={tag:string;name:string;nodeId:string;status:string;className:string};
@@ -48,7 +48,7 @@ export default function AssetHierarchy({assets,onRefresh,onOpen,onAddAsset}:{ass
  <Card className='space-y-2'>
  <h3 className='font-semibold'>Units inside this location</h3>
  {!children.length&&<p className='text-sm text-soft'>No further organizational units at this level.</p>}
- {children.map(c=><button key={c.id} type='button' onClick={()=>open(c.id)} className='flex w-full items-center gap-3 rounded-xl border border-line p-3 text-left'><Layers className='h-5 w-5 shrink-0 text-brand'/><span className='flex-1 min-w-0'><span className='block text-sm font-semibold break-words'>{c.name}</span><span className='block text-xs text-soft'>{c.code} · {labels[c.level]||c.level}{c.status==='inactive'?' · inactive':''}{c.catalogueAssembly?.reviewRequired?' · catalogue candidate':''}</span></span><ChevronRight className='h-4 w-4'/></button>)}
+ {children.map(c=><button key={c.id} type='button' onClick={()=>open(c.id)} className='flex w-full items-center gap-3 rounded-xl border border-line p-3 text-left'><Layers className='h-5 w-5 shrink-0 text-brand'/><span className='flex-1 min-w-0'><span className='block text-sm font-semibold break-words'>{c.name}</span><span className='block text-xs text-soft'>{c.code} · {labels[c.level]||c.level}{c.status==='inactive'?' · inactive':''}{c.catalogueAssembly?.source==='ael'?(String(c.catalogueAssembly.assemblyCode||'').startsWith('ASM-T-')?' · standard library type':' · full library assembly'):''}</span></span><ChevronRight className='h-4 w-4'/></button>)}
  </Card>
  {node&&<Card className='space-y-2'><h3 className='font-semibold'>Registered assets here</h3>{!here.length&&<p className='text-sm text-soft'>No registered assets at this exact location.</p>}{here.map(a=><button type='button' key={a.tag} onClick={()=>onOpen(a.tag)} className='flex w-full items-center gap-3 rounded-xl border border-line p-3 text-left'><Factory className='h-5 w-5 shrink-0 text-brand'/><span className='min-w-0 flex-1'><span className='block font-medium'>{a.name}</span><span className='block text-xs text-soft'>{a.tag} · {a.className} · {a.status.replace(/_/g,' ')}</span></span><ChevronRight className='h-4 w-4'/></button>)}</Card>}
  </div>;

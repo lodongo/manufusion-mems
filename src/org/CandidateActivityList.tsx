@@ -28,7 +28,7 @@ function CandidateAssessment({entry,load,onBack}:{entry:CandidateActivity;load:(
   const risk=d?.risks.find(r=>r.code===id);
   if(!risk)return [];
   const hazard=d?.hazards.find(h=>h.profileCode===risk.hazardProfileRef)||{};
-  return [{key:ti+'|'+ri,task,risk,hazard,injuries:rows(hazard.candidateInjuries).filter(i=>codes(risk.injuryCodes).includes(str(i.injuryCode))),controls:rows(hazard.candidateMitigations).filter(c=>codes(risk.mitigationCodes).includes(str(c.mitigationCode)))}];
+  return [{key:ti+'|'+ri,task,risk,hazard,injuries:rows(hazard.injuries).filter(i=>codes(risk.injuryCodes).includes(str(i.injuryCode))),controls:rows(hazard.mitigations).filter(c=>codes(risk.mitigationCodes).includes(str(c.mitigationCode)))}];
  }));
  const score=(r:RiskRow,key:string)=>{const n=obj(r.risk[key]).score;return typeof n==='number'?n:null;};
  const columns:Column<RiskRow>[]=[
