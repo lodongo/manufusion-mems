@@ -865,6 +865,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0100",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",

@@ -4150,6 +4150,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0092",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",

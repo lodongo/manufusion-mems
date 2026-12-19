@@ -2791,6 +2791,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0001",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
@@ -10848,6 +10849,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0001",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",

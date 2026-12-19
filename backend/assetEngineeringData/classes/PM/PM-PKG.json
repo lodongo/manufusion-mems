@@ -209,6 +209,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0190",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
@@ -685,6 +686,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0190",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -1184,6 +1186,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0190",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
@@ -1653,6 +1656,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0190",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
@@ -8913,6 +8917,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0189",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -9356,6 +9361,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0189",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -9799,6 +9805,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0189",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -11293,6 +11300,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0187",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -11775,6 +11783,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0187",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -12257,6 +12266,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0187",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -13221,6 +13231,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0187",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -15153,6 +15164,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0187",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -16169,6 +16181,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0074",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -17175,6 +17188,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0073",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -21211,6 +21225,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0072",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -21764,6 +21779,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0072",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -22317,6 +22333,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0072",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -22870,6 +22887,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0072",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -25515,6 +25533,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0073",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -26015,6 +26034,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0073",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -26515,6 +26535,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0073",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -27486,6 +27507,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0187",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -28942,6 +28964,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0074",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -29471,6 +29494,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0074",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -30528,6 +30552,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0074",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -31050,6 +31075,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0073",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -31546,6 +31572,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0073",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -32042,6 +32069,7 @@
     "Lifecycle status"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0073",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -34339,6 +34367,7 @@
     "Conveyor type"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0043",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -34829,6 +34858,7 @@
     "Conveyor type"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0043",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -35319,6 +35349,7 @@
     "Conveyor type"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0043",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",

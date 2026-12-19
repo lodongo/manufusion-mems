@@ -58,6 +58,8 @@ Each class has:
 
 When a class is linked, new equipment of that class loads the asset type's fully written assemblies, and the class's standard assemblies stay as reference. A mapped assembly is a typical configuration: the installed equipment decides which assemblies are fitted and in what quantity.
 
+Every class has a decided engineering basis. 346 classes are linked to an asset type; the others use their own standard assemblies. A class is linked only when the asset type is the same machine: its assemblies are all present on the equipment and nothing it needs is missing. A class keeps its standard assemblies when the asset type is a wider system, a different technology, a partial function, or would plan work that does not apply (for example pressure vessel inspections on an atmospheric tank). Each decision and its basis is listed in `docs/catalogues/class-asset-type-review.csv`.
+
 ### Standard assembly types
 
 - Every standard type is complete to the same depth as a fully written assembly:
@@ -82,7 +84,7 @@ When a class is linked, new equipment of that class loads the asset type's fully
 | `standard-types/catalogue.json` and `standard-types/<ASM-T-nnnn>.json` | standard assembly types with their technical families, templates, hazard and risk profiles |
 | `reference-activities.json` | reference maintenance activities |
 | `class-maintenance-scope.json` | the basis for each class without assemblies |
-| `class-link-proposals.json` | suggested class → asset type links |
+| `class-link-proposals.json` | suggested class → asset type links for review in MEMS Admin (none open) |
 
 - Folder and file names must equal the record codes. Edit in GitHub and open a pull request.
 - `tools/asset-engineering/` is the authoring kit:
@@ -118,7 +120,7 @@ When a class is linked, new equipment of that class loads the asset type's fully
 | Browse (default) | Card drill-down: asset group → category → subcategory → asset class → assembly → activity → task. Tabs appear only where a level holds more than one kind of content (see below). The action bar (back, tappable path, search, tabs) stays fixed; only the content scrolls, and long lists load as you scroll. |
 | Coverage | Per asset group: classes on a full asset type, standard types accepted or not yet accepted, outside engineering, specialist plan and unassigned. |
 | Asset classes | The class register (rich table). |
-| Class links | Suggested and applied class → asset type links. Actions: Apply, Change link, Dismiss. |
+| Class links | Every linked class, plus any suggested or changed link. Actions: Apply, Change link, Dismiss. |
 | Standard types | Standard assembly types. Actions: Accept, Revoke. |
 | Tools reconciliation | Matches the maintenance tools catalogue against asset classes. |
 

@@ -74,7 +74,7 @@ export default function BillingPage({ isSuper }: { isSuper: boolean }) {
                 <ol className='list-decimal space-y-1 pl-5 text-sm text-slate-300'>
                     <li>In your IntaSend dashboard, copy the publishable key and the secret API token.</li>
                     <li>Under Webhooks, add the URL below and choose a long random challenge.</li>
-                    <li>Add the three secrets below in AppDeploy (never in code), then switch the provider above.</li>
+                    <li>Add the three secrets below in Google Secret Manager and bind them to the MEMS Cloud Run service (never in code), then switch the provider above.</li>
                 </ol>
                 <ul className='space-y-1.5'>
                     {secrets.map(([name, ok]) => (

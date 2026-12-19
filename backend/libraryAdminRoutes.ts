@@ -104,7 +104,8 @@ export const libraryAdminRoutes={
   const assetName=new Map(assets.map(a=>[a.code,a.name]));
   const byClass=new Map(decisions.map(x=>[x.id,x.data]));
   const props=new Map(proposals.map(p=>[str(p.classCode),p]));
-  const codes=[...new Set([...props.keys(),...byClass.keys()])].filter(c=>d.classes.has(c)).sort();
+  const linkedCodes=[...d.classes.values()].filter(c=>str(c.engineeringAssetCode)).map(c=>str(c.code));
+  const codes=[...new Set([...props.keys(),...byClass.keys(),...linkedCodes])].filter(c=>d.classes.has(c)).sort();
   const cats=names(d.categories);
   const out=codes.map(code=>{
    const c=d.classes.get(code)!,b=base.classes.get(code),p=props.get(code),x=byClass.get(code)||{};

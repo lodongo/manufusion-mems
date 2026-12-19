@@ -2320,6 +2320,7 @@
     "Controller type"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0196",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",

@@ -198,6 +198,7 @@
     "Statutory inspection required"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0132",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -533,6 +534,7 @@
     "Statutory inspection required"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0132",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -874,6 +876,7 @@
     "Usable energy capacity"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0132",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
@@ -1209,6 +1212,7 @@
     "Statutory inspection required"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0132",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",

@@ -498,6 +498,7 @@
     "Rated power"
    ]
   },
+  "engineeringAssetCode": "AEL-AST-0186",
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
