@@ -93,16 +93,6 @@
   "attributeCount": 59,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707140",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007140"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807140"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -113,7 +103,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707140",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007140"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807140"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -130,8 +130,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "COMMERCIAL_EQUIPMENT",
@@ -154,26 +153,10 @@
     "Serial or registration number",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-EDU-EDU-001-ASM-001",
-    "CO-EDU-EDU-001-ASM-002",
-    "CO-EDU-EDU-001-ASM-003",
-    "CO-EDU-EDU-001-ASM-004"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "furniture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 4
   },
@@ -186,10 +169,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0001"
    },
    {
@@ -200,10 +182,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0002"
    },
    {
@@ -214,10 +195,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0003"
    },
    {
@@ -228,10 +208,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0004"
    }
   ]
@@ -330,16 +309,6 @@
   "attributeCount": 59,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707140",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007140"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807140"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -350,7 +319,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707140",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007140"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807140"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -367,8 +346,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "COMMERCIAL_EQUIPMENT",
@@ -391,26 +369,10 @@
     "Serial or registration number",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-EDU-EDU-002-ASM-001",
-    "CO-EDU-EDU-002-ASM-002",
-    "CO-EDU-EDU-002-ASM-003",
-    "CO-EDU-EDU-002-ASM-004"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "furniture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 4
   },
@@ -423,10 +385,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0001"
    },
    {
@@ -437,10 +398,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0002"
    },
    {
@@ -451,10 +411,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0003"
    },
    {
@@ -465,10 +424,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0004"
    }
   ]
@@ -572,16 +530,6 @@
   "attributeCount": 62,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707140",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007140"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807140"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -592,7 +540,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707140",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007140"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807140"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -610,8 +568,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "COMMERCIAL_EQUIPMENT",
@@ -635,26 +592,10 @@
     "Asset name",
     "Lifecycle status",
     "Quantity"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-EDU-EDU-003-ASM-001",
-    "CO-EDU-EDU-003-ASM-002",
-    "CO-EDU-EDU-003-ASM-003",
-    "CO-EDU-EDU-003-ASM-004"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "furniture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 4
   },
@@ -667,10 +608,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0001"
    },
    {
@@ -681,10 +621,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0002"
    },
    {
@@ -695,10 +634,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0003"
    },
    {
@@ -709,10 +647,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0004"
    }
   ]
@@ -816,16 +753,6 @@
   "attributeCount": 62,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707140",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007140"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807140"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -836,7 +763,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707140",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007140"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807140"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -854,8 +791,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "COMMERCIAL_EQUIPMENT",
@@ -879,26 +815,10 @@
     "Asset name",
     "Lifecycle status",
     "Quantity"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-EDU-EDU-004-ASM-001",
-    "CO-EDU-EDU-004-ASM-002",
-    "CO-EDU-EDU-004-ASM-003",
-    "CO-EDU-EDU-004-ASM-004"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "furniture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 4
   },
@@ -911,10 +831,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0001"
    },
    {
@@ -925,10 +844,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0002"
    },
    {
@@ -939,10 +857,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0003"
    },
    {
@@ -953,10 +870,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0004"
    }
   ]

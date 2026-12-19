@@ -1,5 +1,4 @@
-// Builds backend/assetEngineeringData from the authored content and the imported MEMS Universal Maintenance Program v2
-// catalogue. Run: node --import tsx tools/asset-engineering/build.ts
+// Builds backend/assetEngineeringData from the authored content and the imported MEMS Universal Maintenance Program. Run: node --import tsx tools/asset-engineering/build.ts
 // The output JSON is the GitHub source of truth that MEMS publishes to the database; every derived value is recomputed
 // again on publication, so a later hand edit in GitHub cannot carry a stale score or verdict.
 import {mkdirSync,readdirSync,rmSync,writeFileSync} from 'node:fs';
@@ -9,7 +8,7 @@ import {DISC,FREQ,type Asm,type Planned,type Task,type State} from './dsl';
 import {normalizeAssembly,normalizeIndex,defaultFollowUp,AEL_METADATA_KEY,AEL_SCHEMA_VERSION,type Obj} from '../../backend/assetEngineeringModel';
 import {ASSEMBLIES,PLANNED,SECTORS,ASSETS,LIBRARY_VERSION} from './content/index';
 import {root,masters,fmByLabel,errors,energyCodes,isolationPlan,isolationStep,inferActivityType,apportion,fill,naReasons,ISOLATE_ROLES} from './lib';
-import {importV2,V2_HEADER} from './import-v2';
+import {importProgramme,PROGRAMME_HEADER} from './programme';
 
 const outDir=join(root,'backend/assetEngineeringData');
 const STATE:Record<State,string>={R:'RUNNING',I:'STOPPED_ISOLATED',N:'STOPPED_NOT_ISOLATED',W:'REMOVED_TO_WORKSHOP',O:'OFFLINE_STANDBY',X:'NO_INTERVENTION'};
@@ -120,7 +119,7 @@ function buildPlanned(p:Planned){
 
 let failed=false;
 const summaries:Obj[]=[];
-const imported=importV2(ASSEMBLIES);
+const imported=importProgramme(ASSEMBLIES);
 rmSync(join(outDir,'assemblies'),{recursive:true,force:true});
 mkdirSync(join(outDir,'assemblies'),{recursive:true});
 const seen=new Set<string>();
@@ -136,7 +135,7 @@ for(const raw of [...ASSEMBLIES.map(a=>buildAssembly(a,imported.byAssembly.get(a
  summaries.push({code:raw.code,status:assembly.status,warnings:warnings.length,...assembly.statistics});
 }
 const library={metadataKey:AEL_METADATA_KEY,schemaVersion:AEL_SCHEMA_VERSION,libraryVersion:LIBRARY_VERSION,displayName:'Asset Engineering Library',
- description:'FMEA-led asset maintenance reference: sectors and assets, their assemblies, failure modes, maintenance activities by subcategory and activity type, ordered and timed tasks with measurements, hazardous energy, task-level risk assessment with the mitigation hierarchy and the SAF decision-tree verdict. Includes the MEMS Universal Maintenance Program v2 catalogue, mapped to assemblies and completed with risk scores, energy, verdicts and FMEA links. Reference data only: sites adopt, re-rate against their own matrix and approve before execution.',
+ description:'FMEA-led asset maintenance reference: sectors and assets, their assemblies, failure modes, maintenance activities by subcategory and activity type, ordered and timed tasks with measurements, hazardous energy, task-level risk assessment with the mitigation hierarchy and the SAF decision-tree verdict. Includes the MEMS Universal Maintenance Program, mapped to assemblies and completed with risk scores, energy, verdicts and FMEA links. Reference data only: sites adopt, re-rate against their own matrix and approve before execution.',
  limitations:[
   'Reference engineering content, not a certified procedure. Installed equipment manuals, OEM limits, site isolation procedures and legal requirements govern and must be checked at adoption.',
   'Risk ratings use the SAF default matrix and a published reference rule for mitigation effect; each site re-rates against its approved organization matrix.',
@@ -144,10 +143,10 @@ const library={metadataKey:AEL_METADATA_KEY,schemaVersion:AEL_SCHEMA_VERSION,lib
   'Frequencies are reference starting points; set them from OEM data, operating context, criticality and condition history.',
   'Step minutes are planning estimates for one accessible item, not an OEM time study; they exclude waiting, permits, cure times and laboratory lead times.',
   'Measurement limits are deliberately left to the installed equipment specification: no automatic pass without approved limits.',
-  'Tasks imported from the v2 catalogue keep its stable identifiers; their hazard ratings, energy sources, decision answers and FMEA links were derived here and need the same site review.',
+  'Tasks from the MEMS Universal Maintenance Program keep its stable identifiers; their hazard ratings, energy sources, decision answers and FMEA links were derived here and need the same site review.',
  ],
  references:['IEC 60812 Failure modes and effects analysis','ISO 14224 Collection and exchange of reliability and maintenance data','ISO 55000 Asset management','ISO 12100 Safety of machinery – risk assessment and risk reduction','ISO 45001 Occupational health and safety management (hierarchy of controls)','SAE JA1011 Evaluation criteria for RCM processes'],
- subcategoryWorkflow:V2_HEADER.subcategoryWorkflow,technicalReferences:V2_HEADER.technicalReferences,
+ subcategoryWorkflow:PROGRAMME_HEADER.subcategoryWorkflow,technicalReferences:PROGRAMME_HEADER.technicalReferences,
  sectors:SECTORS,assets:ASSETS};
 const {index,errors:idxErrors}=normalizeIndex(library,seen);
 if(idxErrors.length){failed=true;console.error('✗ library index\n  '+idxErrors.slice(0,40).join('\n  '));}
@@ -156,7 +155,7 @@ const total=(k:string)=>summaries.reduce((n,s)=>n+(Number(s[k])||0),0);
 console.log(JSON.stringify({sectors:index.sectors.length,assets:index.assets.length,assemblies:summaries.length,authored:summaries.filter(s=>s.status==='AUTHORED').length,
  failureModes:total('failureModes'),activities:total('activities'),tasks:total('tasks'),importedTasks:total('importedTasks'),steps:total('steps'),measurements:total('measurements'),
  risks:total('risks'),mitigations:total('mitigations'),intolerableResidual:total('intolerableResidual'),warnings:total('warnings')},null,0));
-console.log('v2 import: '+JSON.stringify(imported.report));
+console.log('programme import: '+JSON.stringify(imported.report));
 // Coverage gate: every assembly written in full, and every subcategory covered by an activity or a justified N/A.
 const planned=summaries.filter(s=>s.status!=='AUTHORED').map(s=>s.code);
 const gaps=summaries.filter(s=>s.status==='AUTHORED'&&!(s.coverage as Obj).complete).map(s=>s.code+' ['+(s.coverage as Obj).missing.join(' ')+']');
@@ -168,10 +167,10 @@ if(planned.length||gaps.length){
 if(readdirSync(join(outDir,'assemblies')).length!==summaries.length)failed=true;
 if(errors.length){failed=true;console.error([...new Set(errors)].join('\n'));}
 if(failed){console.error('Build failed.');process.exit(1);}
-// Whole-library gate: the merged dictionary (taxonomy, classes) and candidate assemblies validate against the
-// authored assemblies and asset types; every candidate covers all 19 subcategories.
+// Whole-library gate: the dictionary (taxonomy, classes) and standard assembly types validate against the fully
+// written assemblies and asset types; every standard type covers all 19 subcategories.
 const {engineeringSource}=await import('../../backend/assetEngineeringLibrary');
 const full=engineeringSource();
 const st=full.statistics as Obj;
-console.log('merged: '+st.classes+' classes, '+st.attributes+' attributes, '+st.classAssemblyMappings+' class-assembly mappings, '+st.candidates+' candidate assemblies ('+st.candidateActivities+' activities, '+st.candidateTasks+' tasks, '+st.candidateNotApplicable+' justified not-applicable), '+st.classesLinkedToEngineeringAssets+' classes linked to asset types');
-if(full.errors.length){console.error('Merged library errors ('+full.errors.length+'):\n'+full.errors.slice(0,40).join('\n'));process.exit(1);}
+console.log('dictionary: '+st.classes+' classes, '+st.attributes+' attributes, '+st.classAssemblyMappings+' class-assembly mappings, '+st.standardTypes+' standard assembly types ('+st.standardActivities+' activities, '+st.standardTasks+' tasks, '+st.standardNotApplicable+' justified not-applicable), '+st.classesLinkedToEngineeringAssets+' classes linked to asset types');
+if(full.errors.length){console.error('Library errors ('+full.errors.length+'):\n'+full.errors.slice(0,40).join('\n'));process.exit(1);}

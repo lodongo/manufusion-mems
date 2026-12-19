@@ -4,9 +4,9 @@ import {readFileSync} from 'node:fs';
 import {MAINTENANCE_DURATION_UNITS,durationFromMinutes,durationText,minutesFromQuantity,unitMinutes,validDuration} from '../src/shared/maintenanceDuration';
 import {ENERGY_FAMILIES,energyFamilies,energyFamiliesOfCode,energyQuestionRequirements} from './energyFamilies';
 import {assetEnergyDefaults,alignedTaskDecision,determineDurations,enrichAssetActivity,enrichPmActivity,riskEnergyCodes,statutoryActivitiesForAssembly} from './assetPmMasterDefaults';
-import {alignActivityReferences,taskEnergyAligned,type LiveReferences} from './libraryCandidateCatalogue';
-// The V4 engineering preview rows are kept in the library as a reference part.
-const V4_CANDIDATE_ACTIVITIES=(JSON.parse(readFileSync(new URL('./assetEngineeringData/previews/v4.json',import.meta.url),'utf8')) as {activities:Array<{code:string;asset:string;assembly:string;technology:string;tasks:Array<Record<string,unknown>>}&Record<string,unknown>>}).activities;
+import {alignActivityReferences,taskEnergyAligned,type LiveReferences} from './libraryStandardTypes';
+// The reference activities are kept in the library as a reference part.
+const REFERENCE_ACTIVITIES=(JSON.parse(readFileSync(new URL('./assetEngineeringData/reference-activities.json',import.meta.url),'utf8')) as {activities:Array<{code:string;asset:string;assembly:string;technology:string;tasks:Array<Record<string,unknown>>}&Record<string,unknown>>}).activities;
 import {DEFAULT_MODULE_METADATA} from './moduleDefaults';
 import {SAF_DEFAULT_LISTS} from './safDefaults';
 import {HR_SKILL_DEFAULTS} from './hrSkillsDefaults';
@@ -17,7 +17,7 @@ import {isObj,type Obj} from './core';
 const saf=(key:string)=>(SAF_DEFAULT_LISTS.find(l=>l.key===key)?.items||[]) as unknown as Obj[];
 const mnt=(key:string)=>(DEFAULT_MODULE_METADATA.MNT.find(l=>l.key===key)?.items||[]) as unknown as Obj[];
 const draft=(t:Obj)=>(t.decisionTree as Obj).draftReview as Obj;
-const v4Assembly=(a:Obj)=>({name:String(a.assembly),description:[a.asset,a.technology].join(' '),technology:String(a.technology)});
+const referenceAssembly=(a:Obj)=>({name:String(a.assembly),description:[a.asset,a.technology].join(' '),technology:String(a.technology)});
 
 test('duration units follow the GitHub MNT maintenanceDurations list and are synchronized to the database',()=>{
  const live=mnt('maintenanceDurations');
@@ -112,10 +112,10 @@ test('stopped physical work answers the energy questions from the asset energy f
  assert.equal(unknown.energyAlignment.aligned,false);assert.match(unknown.energyAlignment.basis,/not determined/);
 });
 
-test('every bundled V4 activity has duration unit and quantity, skills, asset energy and energy-aligned SAF answers',()=>{
+test('every reference activity has duration unit and quantity, skills, asset energy and energy-aligned SAF answers',()=>{
  let tasks=0;
- for(const source of V4_CANDIDATE_ACTIVITIES){
-  const a=enrichAssetActivity(source as unknown as Obj,v4Assembly(source as unknown as Obj));
+ for(const source of REFERENCE_ACTIVITIES){
+  const a=enrichAssetActivity(source as unknown as Obj,referenceAssembly(source as unknown as Obj));
   assert.ok(validDuration(a.durationDetermination),source.code);
   assert.equal(a.durationUnitCode,(a.durationDetermination as Obj).unitCode);
   assert.ok(Array.isArray(a.requiredSkills)&&a.requiredSkills.length>0,source.code);
@@ -139,7 +139,7 @@ test('every bundled V4 activity has duration unit and quantity, skills, asset en
   }
   assert.equal(total,(a.durationDetermination as Obj).minutes,source.code);
  }
- assert.equal(tasks,V4_CANDIDATE_ACTIVITIES.reduce((n,a)=>n+a.tasks.length,0));
+ assert.equal(tasks,REFERENCE_ACTIVITIES.reduce((n,a)=>n+a.tasks.length,0));
 });
 
 test('statutory activities carry the same complete determination',()=>{

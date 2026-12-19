@@ -116,16 +116,6 @@
   "attributeCount": 71,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704120",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -136,7 +126,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704120",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -157,8 +157,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "BATTERY_STORAGE",
@@ -187,30 +186,10 @@
     "Rated cycle life",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-ESS-BAT-001-ASM-001",
-    "EL-ESS-BAT-001-ASM-002",
-    "EL-ESS-BAT-001-ASM-003",
-    "EL-ESS-BAT-001-ASM-004",
-    "EL-ESS-BAT-001-ASM-005",
-    "EL-ESS-BAT-001-ASM-006",
-    "EL-ESS-BAT-001-ASM-007",
-    "EL-ESS-BAT-001-ASM-008"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "battery"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 8
   },
@@ -223,10 +202,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0471"
    },
    {
@@ -237,10 +215,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0472"
    },
    {
@@ -251,10 +228,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0473"
    },
    {
@@ -265,10 +241,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0474"
    },
    {
@@ -279,10 +254,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0475"
    },
    {
@@ -293,10 +267,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0476"
    },
    {
@@ -307,10 +280,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0477"
    },
    {
@@ -321,10 +293,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0478"
    }
   ]
@@ -444,16 +415,6 @@
   "attributeCount": 71,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704120",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -464,7 +425,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704120",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -485,8 +456,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "BATTERY_STORAGE",
@@ -515,30 +485,10 @@
     "Rated cycle life",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-ESS-BAT-002-ASM-001",
-    "EL-ESS-BAT-002-ASM-002",
-    "EL-ESS-BAT-002-ASM-003",
-    "EL-ESS-BAT-002-ASM-004",
-    "EL-ESS-BAT-002-ASM-005",
-    "EL-ESS-BAT-002-ASM-006",
-    "EL-ESS-BAT-002-ASM-007",
-    "EL-ESS-BAT-002-ASM-008"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "solar"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 8
   },
@@ -551,10 +501,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "solar",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0495"
    },
    {
@@ -565,10 +514,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "solar",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0496"
    },
    {
@@ -579,10 +527,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "solar",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0497"
    },
    {
@@ -593,10 +540,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "solar",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0498"
    },
    {
@@ -607,10 +553,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "solar",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0499"
    },
    {
@@ -621,10 +566,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "solar",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0038"
    },
    {
@@ -635,10 +579,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "solar",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0500"
    },
    {
@@ -649,10 +592,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "solar",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0501"
    }
   ]
@@ -772,16 +714,6 @@
   "attributeCount": 71,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704120",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -792,7 +724,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704120",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -813,8 +755,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "BATTERY_STORAGE",
@@ -843,30 +784,10 @@
     "Rated cycle life",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-ESS-BAT-003-ASM-001",
-    "EL-ESS-BAT-003-ASM-002",
-    "EL-ESS-BAT-003-ASM-003",
-    "EL-ESS-BAT-003-ASM-004",
-    "EL-ESS-BAT-003-ASM-005",
-    "EL-ESS-BAT-003-ASM-006",
-    "EL-ESS-BAT-003-ASM-007",
-    "EL-ESS-BAT-003-ASM-008"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "battery"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 8
   },
@@ -879,10 +800,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0471"
    },
    {
@@ -893,10 +813,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0472"
    },
    {
@@ -907,10 +826,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0473"
    },
    {
@@ -921,10 +839,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0474"
    },
    {
@@ -935,10 +852,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0475"
    },
    {
@@ -949,10 +865,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0476"
    },
    {
@@ -963,10 +878,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0477"
    },
    {
@@ -977,10 +891,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0478"
    }
   ]
@@ -1099,16 +1012,6 @@
   "attributeCount": 70,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704120",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1119,7 +1022,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704120",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1140,8 +1053,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "BATTERY_STORAGE",
@@ -1170,30 +1082,10 @@
     "Rated cycle life",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-ESS-BAT-004-ASM-001",
-    "EL-ESS-BAT-004-ASM-002",
-    "EL-ESS-BAT-004-ASM-003",
-    "EL-ESS-BAT-004-ASM-004",
-    "EL-ESS-BAT-004-ASM-005",
-    "EL-ESS-BAT-004-ASM-006",
-    "EL-ESS-BAT-004-ASM-007",
-    "EL-ESS-BAT-004-ASM-008"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "battery"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 8
   },
@@ -1206,10 +1098,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0471"
    },
    {
@@ -1220,10 +1111,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0472"
    },
    {
@@ -1234,10 +1124,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0473"
    },
    {
@@ -1248,10 +1137,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0474"
    },
    {
@@ -1262,10 +1150,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0475"
    },
    {
@@ -1276,10 +1163,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0476"
    },
    {
@@ -1290,10 +1176,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0477"
    },
    {
@@ -1304,10 +1189,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0478"
    }
   ]
@@ -1425,16 +1309,6 @@
   "attributeCount": 69,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704120",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1445,7 +1319,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704120",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1466,8 +1350,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UPS",
@@ -1496,29 +1379,10 @@
     "Battery chemistry",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-ESS-UPS-001-ASM-001",
-    "EL-ESS-UPS-001-ASM-002",
-    "EL-ESS-UPS-001-ASM-003",
-    "EL-ESS-UPS-001-ASM-004",
-    "EL-ESS-UPS-001-ASM-005",
-    "EL-ESS-UPS-001-ASM-006",
-    "EL-ESS-UPS-001-ASM-007"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "data_ups"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 7
   },
@@ -1531,10 +1395,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0656"
    },
    {
@@ -1545,10 +1408,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0657"
    },
    {
@@ -1559,10 +1421,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0658"
    },
    {
@@ -1573,10 +1434,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0659"
    },
    {
@@ -1587,10 +1447,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0660"
    },
    {
@@ -1601,10 +1460,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0661"
    },
    {
@@ -1615,10 +1473,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0662"
    }
   ]
@@ -1736,16 +1593,6 @@
   "attributeCount": 69,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704120",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1756,7 +1603,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704120",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1777,8 +1634,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UPS",
@@ -1807,29 +1663,10 @@
     "Battery chemistry",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-ESS-UPS-002-ASM-001",
-    "EL-ESS-UPS-002-ASM-002",
-    "EL-ESS-UPS-002-ASM-003",
-    "EL-ESS-UPS-002-ASM-004",
-    "EL-ESS-UPS-002-ASM-005",
-    "EL-ESS-UPS-002-ASM-006",
-    "EL-ESS-UPS-002-ASM-007"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "data_ups"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 7
   },
@@ -1842,10 +1679,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0656"
    },
    {
@@ -1856,10 +1692,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0657"
    },
    {
@@ -1870,10 +1705,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0658"
    },
    {
@@ -1884,10 +1718,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0659"
    },
    {
@@ -1898,10 +1731,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0660"
    },
    {
@@ -1912,10 +1744,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0661"
    },
    {
@@ -1926,10 +1757,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0662"
    }
   ]
@@ -2047,16 +1877,6 @@
   "attributeCount": 69,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704120",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2067,7 +1887,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704120",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2088,8 +1918,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UPS",
@@ -2118,29 +1947,10 @@
     "Battery chemistry",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-ESS-UPS-003-ASM-001",
-    "EL-ESS-UPS-003-ASM-002",
-    "EL-ESS-UPS-003-ASM-003",
-    "EL-ESS-UPS-003-ASM-004",
-    "EL-ESS-UPS-003-ASM-005",
-    "EL-ESS-UPS-003-ASM-006",
-    "EL-ESS-UPS-003-ASM-007"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "data_ups"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 7
   },
@@ -2153,10 +1963,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0656"
    },
    {
@@ -2167,10 +1976,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0657"
    },
    {
@@ -2181,10 +1989,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0658"
    },
    {
@@ -2195,10 +2002,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0659"
    },
    {
@@ -2209,10 +2015,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0660"
    },
    {
@@ -2223,10 +2028,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0661"
    },
    {
@@ -2237,10 +2041,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0662"
    }
   ]
@@ -2351,16 +2154,6 @@
   "attributeCount": 66,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704120",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2371,7 +2164,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704120",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2390,8 +2193,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_QUALITY",
@@ -2418,30 +2220,10 @@
     "Rated apparent power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-ESS-PQL-001-ASM-001",
-    "EL-ESS-PQL-001-ASM-002",
-    "EL-ESS-PQL-001-ASM-003",
-    "EL-ESS-PQL-001-ASM-004",
-    "EL-ESS-PQL-001-ASM-005",
-    "EL-ESS-PQL-001-ASM-006",
-    "EL-ESS-PQL-001-ASM-007",
-    "EL-ESS-PQL-001-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "battery"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -2454,10 +2236,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0471"
    },
    {
@@ -2468,10 +2249,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0472"
    },
    {
@@ -2482,10 +2262,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0473"
    },
    {
@@ -2496,10 +2275,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0474"
    },
    {
@@ -2510,10 +2288,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0475"
    },
    {
@@ -2524,10 +2301,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0476"
    },
    {
@@ -2538,10 +2314,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0477"
    },
    {
@@ -2552,10 +2327,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0478"
    }
   ]
@@ -2666,16 +2440,6 @@
   "attributeCount": 66,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704120",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2686,7 +2450,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704120",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2705,8 +2479,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_QUALITY",
@@ -2733,30 +2506,10 @@
     "Reactive power rating",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-ESS-PQL-002-ASM-001",
-    "EL-ESS-PQL-002-ASM-002",
-    "EL-ESS-PQL-002-ASM-003",
-    "EL-ESS-PQL-002-ASM-004",
-    "EL-ESS-PQL-002-ASM-005",
-    "EL-ESS-PQL-002-ASM-006",
-    "EL-ESS-PQL-002-ASM-007",
-    "EL-ESS-PQL-002-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "battery"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -2769,10 +2522,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0471"
    },
    {
@@ -2783,10 +2535,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0472"
    },
    {
@@ -2797,10 +2548,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0473"
    },
    {
@@ -2811,10 +2561,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0474"
    },
    {
@@ -2825,10 +2574,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0475"
    },
    {
@@ -2839,10 +2587,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0476"
    },
    {
@@ -2853,10 +2600,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0477"
    },
    {
@@ -2867,10 +2613,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0478"
    }
   ]
@@ -2981,16 +2726,6 @@
   "attributeCount": 66,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704120",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3001,7 +2736,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704120",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3020,8 +2765,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_QUALITY",
@@ -3048,30 +2792,10 @@
     "Hydrogen production",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-ESS-PQL-003-ASM-001",
-    "EL-ESS-PQL-003-ASM-002",
-    "EL-ESS-PQL-003-ASM-003",
-    "EL-ESS-PQL-003-ASM-004",
-    "EL-ESS-PQL-003-ASM-005",
-    "EL-ESS-PQL-003-ASM-006",
-    "EL-ESS-PQL-003-ASM-007",
-    "EL-ESS-PQL-003-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "battery"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -3084,10 +2808,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0471"
    },
    {
@@ -3098,10 +2821,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0472"
    },
    {
@@ -3112,10 +2834,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0473"
    },
    {
@@ -3126,10 +2847,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0474"
    },
    {
@@ -3140,10 +2860,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0475"
    },
    {
@@ -3154,10 +2873,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0476"
    },
    {
@@ -3168,10 +2886,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0477"
    },
    {
@@ -3182,10 +2899,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0478"
    }
   ]
@@ -3304,16 +3020,6 @@
   "attributeCount": 73,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704120",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3324,7 +3030,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704120",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3344,8 +3060,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "POWER_QUALITY",
@@ -3373,30 +3088,10 @@
     "Lifecycle status",
     "Fuel / energy source",
     "Rated electrical output"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-ESS-PQL-004-ASM-001",
-    "EL-ESS-PQL-004-ASM-002",
-    "EL-ESS-PQL-004-ASM-003",
-    "EL-ESS-PQL-004-ASM-004",
-    "EL-ESS-PQL-004-ASM-005",
-    "EL-ESS-PQL-004-ASM-006",
-    "EL-ESS-PQL-004-ASM-007",
-    "EL-ESS-PQL-004-ASM-008"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "battery"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 8
   },
@@ -3409,10 +3104,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0471"
    },
    {
@@ -3423,10 +3117,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0472"
    },
    {
@@ -3437,10 +3130,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0473"
    },
    {
@@ -3451,10 +3143,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0474"
    },
    {
@@ -3465,10 +3156,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0475"
    },
    {
@@ -3479,10 +3169,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0476"
    },
    {
@@ -3493,10 +3182,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0477"
    },
    {
@@ -3507,10 +3195,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0478"
    }
   ]
@@ -3628,16 +3315,6 @@
   "attributeCount": 69,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704120",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3648,7 +3325,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704120",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3669,8 +3356,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UPS",
@@ -3699,35 +3385,10 @@
     "Battery chemistry",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "candidateExtension": {
-   "basisClassCode": "EL-ESS-UPS-001",
-   "attributeProfileReviewRequired": true,
-   "financeReviewRequired": true,
-   "status": "DRAFT_CANDIDATE"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-ESS-UPS-004-ASM-001",
-    "EL-ESS-UPS-004-ASM-002",
-    "EL-ESS-UPS-004-ASM-003",
-    "EL-ESS-UPS-004-ASM-004",
-    "EL-ESS-UPS-004-ASM-005",
-    "EL-ESS-UPS-004-ASM-006",
-    "EL-ESS-UPS-004-ASM-007"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "data_ups"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 7
   },
@@ -3740,10 +3401,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0656"
    },
    {
@@ -3754,10 +3414,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0657"
    },
    {
@@ -3768,10 +3427,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0658"
    },
    {
@@ -3782,10 +3440,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0659"
    },
    {
@@ -3796,10 +3453,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0660"
    },
    {
@@ -3810,10 +3466,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0661"
    },
    {
@@ -3824,13 +3479,13 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0662"
    }
-  ]
+  ],
+  "variantOf": "EL-ESS-UPS-001"
  },
  {
   "code": "EL-ESS-UPS-005",
@@ -3945,16 +3600,6 @@
   "attributeCount": 69,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704120",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004120"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804120"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3965,7 +3610,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704120",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004120"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804120"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3986,8 +3641,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UPS",
@@ -4016,35 +3670,10 @@
     "Battery chemistry",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "candidateExtension": {
-   "basisClassCode": "EL-ESS-UPS-001",
-   "attributeProfileReviewRequired": true,
-   "financeReviewRequired": true,
-   "status": "DRAFT_CANDIDATE"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-ESS-UPS-005-ASM-001",
-    "EL-ESS-UPS-005-ASM-002",
-    "EL-ESS-UPS-005-ASM-003",
-    "EL-ESS-UPS-005-ASM-004",
-    "EL-ESS-UPS-005-ASM-005",
-    "EL-ESS-UPS-005-ASM-006",
-    "EL-ESS-UPS-005-ASM-007"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "data_ups"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 7
   },
@@ -4057,10 +3686,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0656"
    },
    {
@@ -4071,10 +3699,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0657"
    },
    {
@@ -4085,10 +3712,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0658"
    },
    {
@@ -4099,10 +3725,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0659"
    },
    {
@@ -4113,10 +3738,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0660"
    },
    {
@@ -4127,10 +3751,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0661"
    },
    {
@@ -4141,12 +3764,12 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "data_ups",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0662"
    }
-  ]
+  ],
+  "variantOf": "EL-ESS-UPS-001"
  }
 ]

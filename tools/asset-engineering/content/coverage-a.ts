@@ -1,4 +1,4 @@
-// Full subcategory coverage for the assemblies grown from the v2 catalogue (part A): each missing subcategory gets a
+// Full subcategory coverage for the assemblies grown from the programme catalogue (part A): each missing subcategory gets a
 // specific activity where it genuinely applies, or a recorded engineering reason why it does not (na).
 import type {Act} from '../dsl';
 export type Coverage={acts:Act[];na:Record<string,string>};

@@ -159,24 +159,24 @@ test('Admin browser: mobile drill-down to every level with rich tables, verifica
  assert.match(read('src/admin/ModulesPage.tsx'),/<AssetEngineeringLibraryBrowser canWrite=\{canWrite\} isSuper=\{isSuper\}\/>/);
 });
 
-// ---------------------------------------------------------------- v2 catalogue import and schema 1.1
+// ---------------------------------------------------------------- maintenance programme import and schema 1.1
 import {gunzipSync} from 'node:zlib';
 import {statSync} from 'node:fs';
-const v2=JSON.parse(gunzipSync(readFileSync(new URL('../../tools/asset-engineering/sources/ump-v2.json.gz',import.meta.url))).toString('utf8'));
+const programme=JSON.parse(gunzipSync(readFileSync(new URL('../../tools/asset-engineering/sources/maintenance-programme.json.gz',import.meta.url))).toString('utf8'));
 const allTasks=authored.flatMap(a=>a.activities.flatMap(act=>act.tasks.map(t=>({a,act,t}))));
 
-test('every v2 catalogue task is imported exactly once with its stable identifiers, steps, minutes and measurements',()=>{
- assert.equal(v2.tasks.length,1019);
+test('every maintenance programme task is imported exactly once with its stable identifiers, steps, minutes and measurements',()=>{
+ assert.equal(programme.tasks.length,1019);
  const byId=new Map();
  for(const x of allTasks)if(x.t.source){assert.ok(!byId.has(x.t.source.taskId),'duplicate import '+x.t.source.taskId);byId.set(x.t.source.taskId,x);}
- assert.equal(byId.size,v2.tasks.length,'every v2 task imported');
+ assert.equal(byId.size,programme.tasks.length,'every programme task imported');
  let meas=0;
- for(const s of v2.tasks){
+ for(const s of programme.tasks){
   const {act,t}=byId.get(s.id);
   assert.equal(t.source.activityId,s.activityId);assert.equal(act.source.activityId,s.activityId);
-  assert.equal(act.subcategoryCode,s.sub);assert.equal(act.activityTypeName,s.activityType,t.code+' keeps the v2 activity type');
-  assert.equal(t.steps.length,s.steps.length,t.code+' keeps every v2 step');
-  assert.equal(t.durationMinutes,s.steps.reduce((n,x)=>n+x.minutes,0),t.code+' duration is the sum of the v2 step minutes');
+  assert.equal(act.subcategoryCode,s.sub);assert.equal(act.activityTypeName,s.activityType,t.code+' keeps the programme activity type');
+  assert.equal(t.steps.length,s.steps.length,t.code+' keeps every programme step');
+  assert.equal(t.durationMinutes,s.steps.reduce((n,x)=>n+x.minutes,0),t.code+' duration is the sum of the programme step minutes');
   assert.equal(t.durationBasis,'SUM_OF_STEP_MINUTES');
   assert.deepEqual(t.measurements.map(m=>m.name),s.measurements.map(m=>m.name));meas+=s.measurements.length;
   assert.ok(t.followUp.length>=3&&t.followUp.every(f=>f.requiresHumanReview));

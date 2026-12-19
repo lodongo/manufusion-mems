@@ -1,0 +1,2069 @@
+{
+ "code": "ASM-T-0824",
+ "name": "Propeller and rotor assemblies",
+ "technicalFamilyCode": "ROT",
+ "function": "Transmit or deliver controlled rotary motion — Propeller and rotor assemblies",
+ "failureIndicators": [
+  "abnormal vibration",
+  "noise",
+  "play",
+  "wear",
+  "loss of rotation"
+ ],
+ "inspectionMethod": "Compare vibration, play, temperature and motion with reference baseline",
+ "acceptanceBasis": "Motion stable; condition within OEM limits",
+ "sourceTemplateCodes": [
+  "drone"
+ ],
+ "applicability": "Standard assembly definition; apply where the installed equipment matches, confirmed from model documentation or a site survey.",
+ "maintenanceActivityCodes": [
+  "ASM-T-0824-MT01.01-01",
+  "ASM-T-0824-MT01.02-01",
+  "ASM-T-0824-MT01.03-01",
+  "ASM-T-0824-MT02.01-01",
+  "ASM-T-0824-MT02.01-02",
+  "ASM-T-0824-MT02.02-01",
+  "ASM-T-0824-MT02.03-01",
+  "ASM-T-0824-MT02.04-01",
+  "ASM-T-0824-MT02.06-01",
+  "ASM-T-0824-MT02.08-01",
+  "ASM-T-0824-MT03.01-01",
+  "ASM-T-0824-MT03.02-01",
+  "ASM-T-0824-MT03.03-01",
+  "ASM-T-0824-MT03.04-01",
+  "ASM-T-0824-MT03.05-01",
+  "ASM-T-0824-MT03.06-01",
+  "ASM-T-0824-MT03.07-01",
+  "ASM-T-0824-MT03.08-01",
+  "ASM-T-0824-MT02.03-02",
+  "ASM-T-0824-MT03.07-02"
+ ],
+ "status": "STANDARD",
+ "statutoryActivitiesGenerated": false,
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.05",
+   "reason": "No statutory examination or test regime names Propeller and rotor assemblies; statutory inspections are planned on the parent equipment where a regulation applies."
+  },
+  {
+   "subcategoryCode": "MT02.07",
+   "reason": "Propeller and rotor assemblies provides no protective or standby function whose failure stays hidden in normal operation, so there is nothing to proof-test."
+  }
+ ],
+ "activities": [
+  {
+   "code": "ASM-T-0824-MT01.01-01",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT01",
+   "maintenanceSubcategoryCode": "MT01.01",
+   "name": "Diagnose and restore total functional loss — Propeller and rotor assemblies",
+   "activityKey": "RESTORE_TOTAL",
+   "description": "Restore the required function of Propeller and rotor assemblies following a confirmed complete functional failure.",
+   "trigger": "Required assembly function unavailable",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Only after documented total loss of the defined required function; specialist route where required.",
+   "estimatedDurationMinutes": 80,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT01.01-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Propeller and rotor assemblies; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT01.01-01-T02",
+     "sequence": 2,
+     "name": "Analyze fault evidence",
+     "scope": "Review event logs, prior findings and measured conditions for Propeller and rotor assemblies. Identify the credible failure mode and whether repair scope needs escalation.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Evidence-supported diagnosis, fault location and proposed method.",
+     "riskProfileRefs": [
+      "RISK-ROT-REVIEW",
+      "RISK-CRU-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT01.01-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair or replace the defective rotating element under an approved maintenance method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 40,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ROT-INTERVENE",
+      "RISK-CRU-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT01.01-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm runout, free motion, vibration and load response. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ROT-TEST",
+      "RISK-CRU-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-REVIEW",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST",
+    "RISK-ROT-INTERVENE",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-REVIEW",
+    "RISK-ROT-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT01.02-01",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT01",
+   "maintenanceSubcategoryCode": "MT01.02",
+   "name": "Diagnose and restore impaired function — Propeller and rotor assemblies",
+   "activityKey": "RESTORE_PARTIAL",
+   "description": "Identify the cause of degraded required function and restore Propeller and rotor assemblies to accepted duty.",
+   "trigger": "Functional failure with partial duty remaining",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Only when measured performance fails a required functional standard; not merely a potential defect.",
+   "estimatedDurationMinutes": 100,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT01.02-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Propeller and rotor assemblies; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT01.02-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Compare motion, noise, runout, temperature and vibration. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ROT-OBSERVE",
+      "RISK-CRU-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT01.02-01-T03",
+     "sequence": 3,
+     "name": "Analyze fault evidence",
+     "scope": "Review event logs, prior findings and measured conditions for Propeller and rotor assemblies. Identify the credible failure mode and whether repair scope needs escalation.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Evidence-supported diagnosis, fault location and proposed method.",
+     "riskProfileRefs": [
+      "RISK-ROT-REVIEW",
+      "RISK-CRU-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT01.02-01-T04",
+     "sequence": 4,
+     "name": "Implement approved rectification",
+     "scope": "Repair or replace the defective rotating element under an approved maintenance method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 40,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ROT-INTERVENE",
+      "RISK-CRU-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT01.02-01-T05",
+     "sequence": 5,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm runout, free motion, vibration and load response. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ROT-TEST",
+      "RISK-CRU-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-OBSERVE",
+    "RISK-CRU-REVIEW",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST",
+    "RISK-ROT-INTERVENE",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-OBSERVE",
+    "RISK-ROT-REVIEW",
+    "RISK-ROT-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT01.03-01",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT01",
+   "maintenanceSubcategoryCode": "MT01.03",
+   "name": "Resolve intermittent functional failure — Propeller and rotor assemblies",
+   "activityKey": "RESTORE_INTERMITTENT",
+   "description": "Correlate recurrence and operating context for Propeller and rotor assemblies; repair the evidenced fault and verify stable function.",
+   "trigger": "Repeated transient loss of required function",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 100,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT01.03-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Propeller and rotor assemblies; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT01.03-01-T02",
+     "sequence": 2,
+     "name": "Correlate intermittent events",
+     "scope": "Compare timestamps, operating state, alarm history and repeat conditions. Do not recreate unsafe faults.",
+     "estimatedDurationMinutes": 25,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Evidence of recurrence and credible cause.",
+     "riskProfileRefs": [
+      "RISK-ROT-REVIEW",
+      "RISK-CRU-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT01.03-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair or replace the defective rotating element under an approved maintenance method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 40,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ROT-INTERVENE",
+      "RISK-CRU-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT01.03-01-T04",
+     "sequence": 4,
+     "name": "Verify stability under approved representative conditions",
+     "scope": "Review repeatability of runout, free motion, vibration and load response under approved operating conditions; no unauthorized fault reproduction.",
+     "estimatedDurationMinutes": 25,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Stable function evidence and monitoring plan.",
+     "riskProfileRefs": [
+      "RISK-ROT-TEST",
+      "RISK-CRU-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-REVIEW",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST",
+    "RISK-ROT-INTERVENE",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-REVIEW",
+    "RISK-ROT-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT02.01-01",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.01",
+   "name": "Routine condition inspection — Propeller and rotor assemblies",
+   "activityKey": "ROUTINE_INSPECTION",
+   "description": "Inspect Propeller and rotor assemblies for deterioration before functional failure.",
+   "trigger": "Approved calendar or usage interval",
+   "nature": "CHECK",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 35,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT02.01-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Propeller and rotor assemblies; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.01-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Compare motion, noise, runout, temperature and vibration. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ROT-OBSERVE",
+      "RISK-CRU-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.01-01-T03",
+     "sequence": 3,
+     "name": "Record inspection and raise findings",
+     "scope": "Record measured deviations, evidence and the appropriate finding classification. Do not accept defects outside approved criteria.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Inspection result and linked finding if necessary.",
+     "riskProfileRefs": [
+      "RISK-ROT-REVIEW",
+      "RISK-CRU-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-OBSERVE",
+    "RISK-CRU-REVIEW",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-REVIEW",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-OBSERVE",
+    "RISK-ROT-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT02.01-02",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.01",
+   "name": "Routine service — Propeller and rotor assemblies",
+   "activityKey": "ROUTINE_SERVICE",
+   "description": "Perform applicable planned service on Propeller and rotor assemblies.",
+   "trigger": "Approved interval and OEM service requirement",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 65,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT02.01-02-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Propeller and rotor assemblies; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.01-02-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Compare motion, noise, runout, temperature and vibration. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ROT-OBSERVE",
+      "RISK-CRU-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.01-02-T03",
+     "sequence": 3,
+     "name": "Perform approved routine servicing",
+     "scope": "Perform the site-approved routine servicing actions relevant to Propeller and rotor assemblies and its condition. Use the specified consumables, settings and access controls; no repair beyond authorization.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Service completed; findings, materials and deviations recorded.",
+     "riskProfileRefs": [
+      "RISK-ROT-INTERVENE",
+      "RISK-CRU-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.01-02-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm runout, free motion, vibration and load response. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ROT-TEST",
+      "RISK-CRU-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-OBSERVE",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-TEST",
+    "RISK-ROT-INTERVENE",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-OBSERVE",
+    "RISK-ROT-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT02.02-01",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.02",
+   "name": "Operator basic condition check — Propeller and rotor assemblies",
+   "activityKey": "OPERATOR_CARE",
+   "description": "Operator observes accessible condition of Propeller and rotor assemblies without invasive maintenance.",
+   "trigger": "Authorized autonomous maintenance cycle",
+   "nature": "CHECK",
+   "applicability": "Only within trained operator scope, with no hazardous access or specialist work.",
+   "estimatedDurationMinutes": 20,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT02.02-01-T01",
+     "sequence": 1,
+     "name": "Confirm authorized observation boundary",
+     "scope": "Use approved operator inspection points only; no reaching into equipment, removing guards or electrical access.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Safe observation position confirmed.",
+     "riskProfileRefs": [
+      "RISK-ROT-OBSERVE",
+      "RISK-CRU-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.02-01-T02",
+     "sequence": 2,
+     "name": "Observe accessible condition",
+     "scope": "Observe external indicators relevant to Propeller and rotor assemblies; report abnormal condition. No invasive test or adjustment.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Operator check record.",
+     "riskProfileRefs": [
+      "RISK-ROT-OBSERVE",
+      "RISK-CRU-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.02-01-T03",
+     "sequence": 3,
+     "name": "Report abnormality",
+     "scope": "Record finding and escalate to qualified maintenance as required.",
+     "estimatedDurationMinutes": 5,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Finding or all-well result.",
+     "riskProfileRefs": [
+      "RISK-ROT-REVIEW",
+      "RISK-CRU-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-OBSERVE",
+    "RISK-CRU-REVIEW",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-REVIEW",
+    "RISK-ROT-OBSERVE",
+    "RISK-ROT-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT02.03-01",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.03",
+   "name": "Condition-based evaluation — Propeller and rotor assemblies",
+   "activityKey": "CONDITION_CHECK",
+   "description": "Assess measured condition of Propeller and rotor assemblies and determine need for intervention.",
+   "trigger": "Condition indication or threshold excursion before failure",
+   "nature": "CHECK",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 40,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT02.03-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Propeller and rotor assemblies; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.03-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Compare motion, noise, runout, temperature and vibration. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ROT-OBSERVE",
+      "RISK-CRU-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.03-01-T03",
+     "sequence": 3,
+     "name": "Evaluate condition against limits",
+     "scope": "Compare as-found measurements to documented OEM or site limits and condition history; identify threshold excursion.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Condition disposition and recommended action.",
+     "riskProfileRefs": [
+      "RISK-ROT-REVIEW",
+      "RISK-CRU-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-OBSERVE",
+    "RISK-CRU-REVIEW",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-REVIEW",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-OBSERVE",
+    "RISK-ROT-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT02.03-02",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.03",
+   "name": "Rotating-element runout and vibration survey — Propeller and rotor assemblies",
+   "activityKey": "TECHNICAL_ROTATING_ELEMENT_RUNOUT_AND_VIBRATION_SURVEY",
+   "description": "Compare vibration spectra, runout and speed at the same duty point using approved measurement positions.",
+   "trigger": "Approved preventive interval or condition trigger, as appropriate for this subcategory",
+   "nature": "CHECK",
+   "applicability": "Only where the specific component/function and trigger apply; verify actual equipment configuration.",
+   "estimatedDurationMinutes": 45,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Recorded runout and vibration spectra with OEM or baseline comparison.",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT02.03-02-T01",
+     "sequence": 1,
+     "name": "Review scope and prerequisites",
+     "scope": "Confirm installed Propeller and rotor assemblies, approved procedure, applicable competency, isolation and hazard controls. Confirm OEM limits and acceptance criteria.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Unverified planning estimate per installed assembly; validate site/OEM standard and work conditions.",
+     "completionEvidence": "Scope, authorized safe boundary and method reference.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Actual hazard applicability, verified controls, permits and competence required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.03-02-T02",
+     "sequence": 2,
+     "name": "Rotating-element runout and vibration survey",
+     "scope": "Compare vibration spectra, runout and speed at the same duty point using approved measurement positions.",
+     "estimatedDurationMinutes": 25,
+     "durationBasis": "Unverified planning estimate per installed assembly; validate site/OEM standard and work conditions.",
+     "completionEvidence": "Recorded runout and vibration spectra with OEM or baseline comparison.",
+     "riskProfileRefs": [
+      "RISK-ROT-OBSERVE",
+      "RISK-CRU-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Actual hazard applicability, verified controls, permits and competence required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.03-02-T03",
+     "sequence": 3,
+     "name": "Confirm result and disposition",
+     "scope": "Record findings for Propeller and rotor assemblies, compare with authorized acceptance criteria and escalate any failed criteria. For interventions, verify restoration and obtain applicable release.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Unverified planning estimate per installed assembly; validate site/OEM standard and work conditions.",
+     "completionEvidence": "Signed result, findings and release/restriction disposition.",
+     "riskProfileRefs": [
+      "RISK-ROT-REVIEW",
+      "RISK-CRU-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Actual hazard applicability, verified controls, permits and competence required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-OBSERVE",
+    "RISK-CRU-REVIEW",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-REVIEW",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-OBSERVE",
+    "RISK-ROT-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT02.04-01",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.04",
+   "name": "Predictive trend assessment — Propeller and rotor assemblies",
+   "activityKey": "TREND",
+   "description": "Assess deterioration trend for Propeller and rotor assemblies; do not invent a remaining-life prediction.",
+   "trigger": "Approved predictive monitoring plan and sufficient historical measurements",
+   "nature": "CHECK",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 45,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT02.04-01-T01",
+     "sequence": 1,
+     "name": "Review measurement validity",
+     "scope": "Check sensor health, data completeness and comparability of operating states.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Valid trend data and uncertainty.",
+     "riskProfileRefs": [
+      "RISK-ROT-REVIEW",
+      "RISK-CRU-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.04-01-T02",
+     "sequence": 2,
+     "name": "Collect or review condition evidence",
+     "scope": "Compare motion, noise, runout, temperature and vibration. Use approved monitoring access and record load/operating context.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Condition trend inputs.",
+     "riskProfileRefs": [
+      "RISK-ROT-OBSERVE",
+      "RISK-CRU-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.04-01-T03",
+     "sequence": 3,
+     "name": "Forecast and recommend",
+     "scope": "Where data and validated method permit, estimate trend and intervention window; otherwise escalate for additional data.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Forecast basis, confidence and recommended inspection/intervention date.",
+     "riskProfileRefs": [
+      "RISK-ROT-REVIEW",
+      "RISK-CRU-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-OBSERVE",
+    "RISK-CRU-REVIEW",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-REVIEW",
+    "RISK-ROT-OBSERVE",
+    "RISK-ROT-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT02.06-01",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.06",
+   "name": "Planned preventive overhaul — Propeller and rotor assemblies",
+   "activityKey": "PREVENTIVE_OVERHAUL",
+   "description": "Renew life-limited or wear components of Propeller and rotor assemblies in an approved overhaul scope.",
+   "trigger": "Approved life, usage or condition renewal threshold before functional failure",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 150,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT02.06-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Propeller and rotor assemblies; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.06-01-T02",
+     "sequence": 2,
+     "name": "Review overhaul scope and parts",
+     "scope": "Confirm manufacturer scope, approved parts, lifting requirements and acceptance plan.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved overhaul specification.",
+     "riskProfileRefs": [
+      "RISK-ROT-REVIEW",
+      "RISK-CRU-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.06-01-T03",
+     "sequence": 3,
+     "name": "Perform authorized overhaul",
+     "scope": "Repair or replace the defective rotating element under an approved maintenance method. Renew only components within the approved overhaul scope and record measurements.",
+     "estimatedDurationMinutes": 105,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Overhaul records and traceability.",
+     "riskProfileRefs": [
+      "RISK-ROT-INTERVENE",
+      "RISK-CRU-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.06-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm runout, free motion, vibration and load response. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ROT-TEST",
+      "RISK-CRU-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-REVIEW",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST",
+    "RISK-ROT-INTERVENE",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-REVIEW",
+    "RISK-ROT-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT02.08-01",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT02",
+   "maintenanceSubcategoryCode": "MT02.08",
+   "name": "Lay-up and preservation — Propeller and rotor assemblies",
+   "activityKey": "PRESERVE",
+   "description": "Protect Propeller and rotor assemblies against deterioration while not in normal service.",
+   "trigger": "Planned non-use, storage or standby",
+   "nature": "DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 45,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT02.08-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Propeller and rotor assemblies; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.08-01-T02",
+     "sequence": 2,
+     "name": "Apply approved preservation measures",
+     "scope": "Use manufacturer- and site-approved lay-up controls for Propeller and rotor assemblies; protect susceptible surfaces, media, storage environment and interfaces as applicable.",
+     "estimatedDurationMinutes": 25,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Preservation actions and next review date recorded.",
+     "riskProfileRefs": [
+      "RISK-ROT-PRESERVE",
+      "RISK-CRU-PRESERVE",
+      "RISK-ERG-PRESERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "preserve",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT02.08-01-T03",
+     "sequence": 3,
+     "name": "Confirm preservation and review date",
+     "scope": "Record storage conditions, protective measures, periodic inspection need and recommissioning prerequisites.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Preservation status and review date.",
+     "riskProfileRefs": [
+      "RISK-ROT-REVIEW",
+      "RISK-CRU-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-PRESERVE",
+    "RISK-CRU-REVIEW",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-PRESERVE",
+    "RISK-ERG-REVIEW",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-PRESERVE",
+    "RISK-ROT-REVIEW"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT03.01-01",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.01",
+   "name": "Eliminate observed defect — Propeller and rotor assemblies",
+   "activityKey": "DEFECT",
+   "description": "Correct specific observed defect on Propeller and rotor assemblies.",
+   "trigger": "Defect identified before active functional failure",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 85,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT03.01-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Propeller and rotor assemblies; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.01-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Compare motion, noise, runout, temperature and vibration. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ROT-OBSERVE",
+      "RISK-CRU-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.01-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair or replace the defective rotating element under an approved maintenance method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 40,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ROT-INTERVENE",
+      "RISK-CRU-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.01-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm runout, free motion, vibration and load response. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ROT-TEST",
+      "RISK-CRU-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-OBSERVE",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-TEST",
+    "RISK-ROT-INTERVENE",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-OBSERVE",
+    "RISK-ROT-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT03.02-01",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.02",
+   "name": "Permanent rectification — Propeller and rotor assemblies",
+   "activityKey": "PERMANENT",
+   "description": "Replace temporary correction with approved enduring solution for Propeller and rotor assemblies.",
+   "trigger": "Temporary repair or known non-durable correction",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 90,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT03.02-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Propeller and rotor assemblies; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.02-01-T02",
+     "sequence": 2,
+     "name": "Review temporary repair and permanent design",
+     "scope": "Review temporary repair evidence, approved design/specification and required engineering approval.",
+     "estimatedDurationMinutes": 25,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Permanent solution approved.",
+     "riskProfileRefs": [
+      "RISK-ROT-REVIEW",
+      "RISK-CRU-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.02-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair or replace the defective rotating element under an approved maintenance method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 40,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ROT-INTERVENE",
+      "RISK-CRU-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.02-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm runout, free motion, vibration and load response. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ROT-TEST",
+      "RISK-CRU-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-REVIEW",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST",
+    "RISK-ROT-INTERVENE",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-REVIEW",
+    "RISK-ROT-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT03.03-01",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.03",
+   "name": "Implement verified root cause action — Propeller and rotor assemblies",
+   "activityKey": "RCA_ACTION",
+   "description": "Implement the approved root-cause elimination measure on Propeller and rotor assemblies.",
+   "trigger": "Approved RCA identifies an assembly-related cause",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 100,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT03.03-01-T01",
+     "sequence": 1,
+     "name": "Confirm causal evidence and approved action",
+     "scope": "Link approved RCA, causal evidence and action owner. Confirm action addresses cause rather than symptom.",
+     "estimatedDurationMinutes": 25,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "RCA and action reference.",
+     "riskProfileRefs": [
+      "RISK-ROT-REVIEW",
+      "RISK-CRU-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.03-01-T02",
+     "sequence": 2,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Propeller and rotor assemblies; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.03-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair or replace the defective rotating element under an approved maintenance method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 40,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ROT-INTERVENE",
+      "RISK-CRU-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.03-01-T04",
+     "sequence": 4,
+     "name": "Verify effectiveness",
+     "scope": "Confirm runout, free motion, vibration and load response and establish monitoring to verify recurrence reduction over the approved period.",
+     "estimatedDurationMinutes": 25,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Immediate acceptance and follow-up effectiveness measure.",
+     "riskProfileRefs": [
+      "RISK-ROT-TEST",
+      "RISK-CRU-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-REVIEW",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST",
+    "RISK-ROT-INTERVENE",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-REVIEW",
+    "RISK-ROT-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT03.04-01",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.04",
+   "name": "Improve reliability or maintainability — Propeller and rotor assemblies",
+   "activityKey": "RELIABILITY",
+   "description": "Implement approved reliability improvement for Propeller and rotor assemblies.",
+   "trigger": "Evidence of reliability weakness or recurring defect",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 95,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT03.04-01-T01",
+     "sequence": 1,
+     "name": "Establish reliability baseline and design scope",
+     "scope": "Compare failure history, maintainability and condition data; require approved change scope.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Baseline, target and change approval.",
+     "riskProfileRefs": [
+      "RISK-ROT-REVIEW",
+      "RISK-CRU-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.04-01-T02",
+     "sequence": 2,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Propeller and rotor assemblies; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.04-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair or replace the defective rotating element under an approved maintenance method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 40,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ROT-INTERVENE",
+      "RISK-CRU-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.04-01-T04",
+     "sequence": 4,
+     "name": "Verify change and monitor benefit",
+     "scope": "Confirm approved technical criteria and define post-change reliability monitoring.",
+     "estimatedDurationMinutes": 25,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Change validation, updated documentation and benefit measure.",
+     "riskProfileRefs": [
+      "RISK-ROT-TEST",
+      "RISK-CRU-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-REVIEW",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST",
+    "RISK-ROT-INTERVENE",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-REVIEW",
+    "RISK-ROT-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT03.05-01",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.05",
+   "name": "Rectify identified safety deficiency — Propeller and rotor assemblies",
+   "activityKey": "SAFETY_DEFECT",
+   "description": "Restore accepted safety condition for Propeller and rotor assemblies; no release with unresolved critical defect.",
+   "trigger": "Asset-associated safety defect or failed safety requirement",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 90,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT03.05-01-T01",
+     "sequence": 1,
+     "name": "Assess deficiency and establish restriction",
+     "scope": "Identify safety defect and actual hazard; document immediate isolation or restrictions under site safety governance.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Safety disposition and approved rectification.",
+     "riskProfileRefs": [
+      "RISK-ROT-REVIEW",
+      "RISK-CRU-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.05-01-T02",
+     "sequence": 2,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Propeller and rotor assemblies; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.05-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair or replace the defective rotating element under an approved maintenance method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 40,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ROT-INTERVENE",
+      "RISK-CRU-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.05-01-T04",
+     "sequence": 4,
+     "name": "Independently verify safety acceptance",
+     "scope": "Qualified personnel validate affected safety measures and restore access/operation only under approved release.",
+     "estimatedDurationMinutes": 25,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Verified safety acceptance or retained restriction.",
+     "riskProfileRefs": [
+      "RISK-ROT-TEST",
+      "RISK-CRU-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-REVIEW",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST",
+    "RISK-ROT-INTERVENE",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-REVIEW",
+    "RISK-ROT-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT03.06-01",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.06",
+   "name": "Rectify quality-related assembly deficiency — Propeller and rotor assemblies",
+   "activityKey": "QUALITY",
+   "description": "Remove the technical cause of a quality deviation involving Propeller and rotor assemblies.",
+   "trigger": "Documented equipment-related quality nonconformity",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 85,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT03.06-01-T01",
+     "sequence": 1,
+     "name": "Review quality defect evidence and containment",
+     "scope": "Link quality nonconformity, affected product/process and QA containment where applicable.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Quality evidence and release criteria.",
+     "riskProfileRefs": [
+      "RISK-ROT-REVIEW",
+      "RISK-CRU-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.06-01-T02",
+     "sequence": 2,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Propeller and rotor assemblies; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.06-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair or replace the defective rotating element under an approved maintenance method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 40,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ROT-INTERVENE",
+      "RISK-CRU-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.06-01-T04",
+     "sequence": 4,
+     "name": "Verify technical and quality acceptance",
+     "scope": "Confirm runout, free motion, vibration and load response; request independent quality release where required.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Conforming samples/test results and QA disposition.",
+     "riskProfileRefs": [
+      "RISK-ROT-TEST",
+      "RISK-CRU-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-REVIEW",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST",
+    "RISK-ROT-INTERVENE",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-REVIEW",
+    "RISK-ROT-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT03.07-01",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.07",
+   "name": "Restore intended performance — Propeller and rotor assemblies",
+   "activityKey": "PERFORMANCE",
+   "description": "Restore performance of Propeller and rotor assemblies to accepted condition without treating active functional failure as corrective work.",
+   "trigger": "Identified performance deterioration while required function remains available",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 85,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT03.07-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Propeller and rotor assemblies; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.07-01-T02",
+     "sequence": 2,
+     "name": "Inspect and record as-found condition",
+     "scope": "Compare motion, noise, runout, temperature and vibration. Record the actual findings, measurement points and applicable limit source.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-found findings and baseline/limit reference.",
+     "riskProfileRefs": [
+      "RISK-ROT-OBSERVE",
+      "RISK-CRU-OBSERVE",
+      "RISK-ERG-OBSERVE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "observe",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.07-01-T03",
+     "sequence": 3,
+     "name": "Implement approved rectification",
+     "scope": "Repair or replace the defective rotating element under an approved maintenance method. No unapproved changes to safety functions, rated components or protected settings.",
+     "estimatedDurationMinutes": 40,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Repair records, replacement part traceability and applicable approvals.",
+     "riskProfileRefs": [
+      "RISK-ROT-INTERVENE",
+      "RISK-CRU-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.07-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm runout, free motion, vibration and load response. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ROT-TEST",
+      "RISK-CRU-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-OBSERVE",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-OBSERVE",
+    "RISK-ERG-TEST",
+    "RISK-ROT-INTERVENE",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-OBSERVE",
+    "RISK-ROT-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT03.07-02",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.07",
+   "name": "Correct rotating-element alignment — Propeller and rotor assemblies",
+   "activityKey": "TECHNICAL_CORRECT_ROTATING_ELEMENT_ALIGNMENT",
+   "description": "Confirm alignment error and approved correction scope; qualified personnel correct alignment and verify at accepted duty.",
+   "trigger": "Documented defect, performance, quality, safety or RCA evidence consistent with subcategory",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Only where the specific component/function and trigger apply; verify actual equipment configuration.",
+   "estimatedDurationMinutes": 50,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "As-left alignment, vibration and function results.",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT03.07-02-T01",
+     "sequence": 1,
+     "name": "Review scope and prerequisites",
+     "scope": "Confirm installed Propeller and rotor assemblies, approved procedure, applicable competency, isolation and hazard controls. Confirm OEM limits and acceptance criteria.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Unverified planning estimate per installed assembly; validate site/OEM standard and work conditions.",
+     "completionEvidence": "Scope, authorized safe boundary and method reference.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Actual hazard applicability, verified controls, permits and competence required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.07-02-T02",
+     "sequence": 2,
+     "name": "Correct rotating-element alignment",
+     "scope": "Confirm alignment error and approved correction scope; qualified personnel correct alignment and verify at accepted duty.",
+     "estimatedDurationMinutes": 30,
+     "durationBasis": "Unverified planning estimate per installed assembly; validate site/OEM standard and work conditions.",
+     "completionEvidence": "As-left alignment, vibration and function results.",
+     "riskProfileRefs": [
+      "RISK-ROT-INTERVENE",
+      "RISK-CRU-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Actual hazard applicability, verified controls, permits and competence required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.07-02-T03",
+     "sequence": 3,
+     "name": "Confirm result and disposition",
+     "scope": "Record findings for Propeller and rotor assemblies, compare with authorized acceptance criteria and escalate any failed criteria. For interventions, verify restoration and obtain applicable release.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Unverified planning estimate per installed assembly; validate site/OEM standard and work conditions.",
+     "completionEvidence": "Signed result, findings and release/restriction disposition.",
+     "riskProfileRefs": [
+      "RISK-ROT-TEST",
+      "RISK-CRU-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Actual hazard applicability, verified controls, permits and competence required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-TEST",
+    "RISK-ROT-INTERVENE",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  },
+  {
+   "code": "ASM-T-0824-MT03.08-01",
+   "assemblyTypeCode": "ASM-T-0824",
+   "maintenanceCategoryCode": "MT03",
+   "maintenanceSubcategoryCode": "MT03.08",
+   "name": "Defect-driven overhaul — Propeller and rotor assemblies",
+   "activityKey": "CORRECTIVE_OVERHAUL",
+   "description": "Perform defect-driven major restoration of Propeller and rotor assemblies.",
+   "trigger": "Documented defects justify major approved restoration",
+   "nature": "CHECK_AND_DO",
+   "applicability": "Where the assembly exists and the stated trigger applies.",
+   "estimatedDurationMinutes": 165,
+   "durationBasis": "Sum of the task estimates for one assembly; adjust for site conditions.",
+   "expectedEndState": "Motion stable; condition within OEM limits",
+   "tasks": [
+    {
+     "code": "ASM-T-0824-MT03.08-01-T01",
+     "sequence": 1,
+     "name": "Confirm scope and safe work boundary",
+     "scope": "Confirm asset/assembly identity, applicable approved method, competence, isolation/permit needs and actual hazards for Propeller and rotor assemblies; stop if any critical prerequisite is missing.",
+     "estimatedDurationMinutes": 10,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved job-specific scope and verified safe boundary.",
+     "riskProfileRefs": [
+      "RISK-ROT-ISOLATE",
+      "RISK-CRU-ISOLATE",
+      "RISK-ERG-ISOLATE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "isolate",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.08-01-T02",
+     "sequence": 2,
+     "name": "Confirm defect-driven overhaul scope",
+     "scope": "Review condition evidence, approved overhaul criteria, parts scope, specialist and handling requirements.",
+     "estimatedDurationMinutes": 20,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Approved overhaul scope and acceptance criteria.",
+     "riskProfileRefs": [
+      "RISK-ROT-REVIEW",
+      "RISK-CRU-REVIEW",
+      "RISK-ERG-REVIEW"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "review",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.08-01-T03",
+     "sequence": 3,
+     "name": "Perform approved major restoration",
+     "scope": "Repair or replace the defective rotating element under an approved maintenance method. Record findings, replaced items and deviations under approved overhaul method.",
+     "estimatedDurationMinutes": 120,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "Overhaul measurement and parts records.",
+     "riskProfileRefs": [
+      "RISK-ROT-INTERVENE",
+      "RISK-CRU-INTERVENE",
+      "RISK-ERG-INTERVENE"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "intervene",
+     "executionAuthorized": false
+    },
+    {
+     "code": "ASM-T-0824-MT03.08-01-T04",
+     "sequence": 4,
+     "name": "Verify acceptance and document as-left state",
+     "scope": "Under an authorized functional-test method, confirm runout, free motion, vibration and load response. Reinstate required safeguards, record results, and obtain release as applicable.",
+     "estimatedDurationMinutes": 15,
+     "durationBasis": "Engineering planning estimate per single assembly; excludes permits, access delays, cooling/venting, spares and specialist lead time; validate OEM and site conditions.",
+     "completionEvidence": "As-left evidence and required engineering/operations release; stop and escalate failed criteria.",
+     "riskProfileRefs": [
+      "RISK-ROT-TEST",
+      "RISK-CRU-TEST",
+      "RISK-ERG-TEST"
+     ],
+     "safetyApplicability": "Confirm credible hazards before work. Actual site controls, isolation, permit and competency checks are mandatory where required.",
+     "stage": "test",
+     "executionAuthorized": false
+    }
+   ],
+   "riskProfileRefs": [
+    "RISK-CRU-INTERVENE",
+    "RISK-CRU-ISOLATE",
+    "RISK-CRU-REVIEW",
+    "RISK-CRU-TEST",
+    "RISK-ERG-INTERVENE",
+    "RISK-ERG-ISOLATE",
+    "RISK-ERG-REVIEW",
+    "RISK-ERG-TEST",
+    "RISK-ROT-INTERVENE",
+    "RISK-ROT-ISOLATE",
+    "RISK-ROT-REVIEW",
+    "RISK-ROT-TEST"
+   ],
+   "hazardProfileRefs": [
+    "ROT",
+    "CRU",
+    "ERG"
+   ],
+   "siteRiskAssessmentRequired": true,
+   "status": "STANDARD",
+   "executionAuthorized": false
+  }
+ ]
+}

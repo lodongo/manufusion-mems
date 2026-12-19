@@ -97,16 +97,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712010",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -117,7 +107,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712010",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -134,8 +134,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -158,28 +157,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-ROD-001-ASM-001",
-    "CI-TRN-ROD-001-ASM-002",
-    "CI-TRN-ROD-001-ASM-003",
-    "CI-TRN-ROD-001-ASM-004",
-    "CI-TRN-ROD-001-ASM-005",
-    "CI-TRN-ROD-001-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -192,10 +173,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -206,10 +186,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -220,10 +199,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -234,10 +212,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -248,10 +225,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -262,10 +238,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -366,16 +341,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712010",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -386,7 +351,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712010",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -403,8 +378,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -427,28 +401,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-ROD-002-ASM-001",
-    "CI-TRN-ROD-002-ASM-002",
-    "CI-TRN-ROD-002-ASM-003",
-    "CI-TRN-ROD-002-ASM-004",
-    "CI-TRN-ROD-002-ASM-005",
-    "CI-TRN-ROD-002-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -461,10 +417,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -475,10 +430,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -489,10 +443,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -503,10 +456,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -517,10 +469,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -531,10 +482,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -636,16 +586,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712010",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -656,7 +596,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712010",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -673,8 +623,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -697,28 +646,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-ROD-003-ASM-001",
-    "CI-TRN-ROD-003-ASM-002",
-    "CI-TRN-ROD-003-ASM-003",
-    "CI-TRN-ROD-003-ASM-004",
-    "CI-TRN-ROD-003-ASM-005",
-    "CI-TRN-ROD-003-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -731,10 +662,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -745,10 +675,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -759,10 +688,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -773,10 +701,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -787,10 +714,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -801,10 +727,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -905,16 +830,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712010",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -925,7 +840,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712010",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -942,8 +867,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -966,28 +890,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-ROD-004-ASM-001",
-    "CI-TRN-ROD-004-ASM-002",
-    "CI-TRN-ROD-004-ASM-003",
-    "CI-TRN-ROD-004-ASM-004",
-    "CI-TRN-ROD-004-ASM-005",
-    "CI-TRN-ROD-004-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -1000,10 +906,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -1014,10 +919,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -1028,10 +932,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -1042,10 +945,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -1056,10 +958,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -1070,10 +971,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -1174,16 +1074,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712010",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1194,7 +1084,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712010",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1211,8 +1111,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -1235,28 +1134,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-ROD-005-ASM-001",
-    "CI-TRN-ROD-005-ASM-002",
-    "CI-TRN-ROD-005-ASM-003",
-    "CI-TRN-ROD-005-ASM-004",
-    "CI-TRN-ROD-005-ASM-005",
-    "CI-TRN-ROD-005-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -1269,10 +1150,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -1283,10 +1163,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -1297,10 +1176,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -1311,10 +1189,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -1325,10 +1202,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -1339,10 +1215,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -1443,16 +1318,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712010",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1463,7 +1328,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712010",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1480,8 +1355,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -1504,28 +1378,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-ROD-006-ASM-001",
-    "CI-TRN-ROD-006-ASM-002",
-    "CI-TRN-ROD-006-ASM-003",
-    "CI-TRN-ROD-006-ASM-004",
-    "CI-TRN-ROD-006-ASM-005",
-    "CI-TRN-ROD-006-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -1538,10 +1394,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -1552,10 +1407,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -1566,10 +1420,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -1580,10 +1433,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -1594,10 +1446,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -1608,10 +1459,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -1725,16 +1575,6 @@
   "attributeCount": 67,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712020",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012020"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812020"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1745,7 +1585,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712020",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012020"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812020"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1763,8 +1613,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -1788,28 +1637,10 @@
     "Asset name",
     "Lifecycle status",
     "Track gauge"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-RLY-001-ASM-001",
-    "CI-TRN-RLY-001-ASM-002",
-    "CI-TRN-RLY-001-ASM-003",
-    "CI-TRN-RLY-001-ASM-004",
-    "CI-TRN-RLY-001-ASM-005",
-    "CI-TRN-RLY-001-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -1822,10 +1653,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -1836,10 +1666,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -1850,10 +1679,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -1864,10 +1692,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -1878,10 +1705,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -1892,10 +1718,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -2000,16 +1825,6 @@
   "attributeCount": 60,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712020",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012020"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812020"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2020,7 +1835,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712020",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012020"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812020"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2037,8 +1862,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -2061,28 +1885,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-RLY-002-ASM-001",
-    "CI-TRN-RLY-002-ASM-002",
-    "CI-TRN-RLY-002-ASM-003",
-    "CI-TRN-RLY-002-ASM-004",
-    "CI-TRN-RLY-002-ASM-005",
-    "CI-TRN-RLY-002-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -2095,10 +1901,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -2109,10 +1914,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -2123,10 +1927,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -2137,10 +1940,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -2151,10 +1953,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -2165,10 +1966,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -2270,16 +2070,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712020",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012020"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812020"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2290,7 +2080,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712020",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012020"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812020"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2307,8 +2107,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -2331,28 +2130,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-RLY-003-ASM-001",
-    "CI-TRN-RLY-003-ASM-002",
-    "CI-TRN-RLY-003-ASM-003",
-    "CI-TRN-RLY-003-ASM-004",
-    "CI-TRN-RLY-003-ASM-005",
-    "CI-TRN-RLY-003-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -2365,10 +2146,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -2379,10 +2159,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -2393,10 +2172,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -2407,10 +2185,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -2421,10 +2198,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -2435,10 +2211,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -2539,16 +2314,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712020",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012020"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812020"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2559,7 +2324,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712020",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012020"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812020"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2576,8 +2351,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -2600,28 +2374,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-RLY-004-ASM-001",
-    "CI-TRN-RLY-004-ASM-002",
-    "CI-TRN-RLY-004-ASM-003",
-    "CI-TRN-RLY-004-ASM-004",
-    "CI-TRN-RLY-004-ASM-005",
-    "CI-TRN-RLY-004-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -2634,10 +2390,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -2648,10 +2403,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -2662,10 +2416,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -2676,10 +2429,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -2690,10 +2442,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -2704,10 +2455,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -2808,16 +2558,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712020",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012020"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812020"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2828,7 +2568,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712020",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012020"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812020"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2845,8 +2595,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -2869,28 +2618,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-RLY-005-ASM-001",
-    "CI-TRN-RLY-005-ASM-002",
-    "CI-TRN-RLY-005-ASM-003",
-    "CI-TRN-RLY-005-ASM-004",
-    "CI-TRN-RLY-005-ASM-005",
-    "CI-TRN-RLY-005-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -2903,10 +2634,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -2917,10 +2647,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -2931,10 +2660,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -2945,10 +2673,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -2959,10 +2686,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -2973,10 +2699,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -3077,16 +2802,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712020",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012020"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812020"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3097,7 +2812,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712020",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012020"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812020"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3114,8 +2839,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -3138,28 +2862,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-RLY-006-ASM-001",
-    "CI-TRN-RLY-006-ASM-002",
-    "CI-TRN-RLY-006-ASM-003",
-    "CI-TRN-RLY-006-ASM-004",
-    "CI-TRN-RLY-006-ASM-005",
-    "CI-TRN-RLY-006-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -3172,10 +2878,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -3186,10 +2891,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -3200,10 +2904,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -3214,10 +2917,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -3228,10 +2930,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -3242,10 +2943,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -3347,16 +3047,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712030",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3367,7 +3057,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712030",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3384,8 +3084,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -3408,28 +3107,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-AVI-001-ASM-001",
-    "CI-TRN-AVI-001-ASM-002",
-    "CI-TRN-AVI-001-ASM-003",
-    "CI-TRN-AVI-001-ASM-004",
-    "CI-TRN-AVI-001-ASM-005",
-    "CI-TRN-AVI-001-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -3442,10 +3123,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -3456,10 +3136,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -3470,10 +3149,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -3484,10 +3162,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -3498,10 +3175,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -3512,10 +3188,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -3616,16 +3291,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712030",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3636,7 +3301,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712030",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3653,8 +3328,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -3677,28 +3351,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-AVI-002-ASM-001",
-    "CI-TRN-AVI-002-ASM-002",
-    "CI-TRN-AVI-002-ASM-003",
-    "CI-TRN-AVI-002-ASM-004",
-    "CI-TRN-AVI-002-ASM-005",
-    "CI-TRN-AVI-002-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -3711,10 +3367,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -3725,10 +3380,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -3739,10 +3393,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -3753,10 +3406,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -3767,10 +3419,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -3781,10 +3432,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -3885,16 +3535,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712030",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3905,7 +3545,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712030",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3922,8 +3572,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -3946,28 +3595,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-AVI-003-ASM-001",
-    "CI-TRN-AVI-003-ASM-002",
-    "CI-TRN-AVI-003-ASM-003",
-    "CI-TRN-AVI-003-ASM-004",
-    "CI-TRN-AVI-003-ASM-005",
-    "CI-TRN-AVI-003-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -3980,10 +3611,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -3994,10 +3624,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -4008,10 +3637,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -4022,10 +3650,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -4036,10 +3663,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -4050,10 +3676,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -4154,16 +3779,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712030",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4174,7 +3789,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712030",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4191,8 +3816,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -4215,28 +3839,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-AVI-004-ASM-001",
-    "CI-TRN-AVI-004-ASM-002",
-    "CI-TRN-AVI-004-ASM-003",
-    "CI-TRN-AVI-004-ASM-004",
-    "CI-TRN-AVI-004-ASM-005",
-    "CI-TRN-AVI-004-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -4249,10 +3855,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -4263,10 +3868,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -4277,10 +3881,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -4291,10 +3894,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -4305,10 +3907,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -4319,10 +3920,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -4425,16 +4025,6 @@
   "attributeCount": 59,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712040",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012040"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812040"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4445,7 +4035,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712040",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012040"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812040"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4462,8 +4062,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -4486,28 +4085,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-POR-001-ASM-001",
-    "CI-TRN-POR-001-ASM-002",
-    "CI-TRN-POR-001-ASM-003",
-    "CI-TRN-POR-001-ASM-004",
-    "CI-TRN-POR-001-ASM-005",
-    "CI-TRN-POR-001-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -4520,10 +4101,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -4534,10 +4114,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -4548,10 +4127,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -4562,10 +4140,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -4576,10 +4153,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -4590,10 +4166,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -4696,16 +4271,6 @@
   "attributeCount": 59,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712040",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012040"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812040"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4716,7 +4281,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712040",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012040"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812040"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4733,8 +4308,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -4757,28 +4331,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-POR-002-ASM-001",
-    "CI-TRN-POR-002-ASM-002",
-    "CI-TRN-POR-002-ASM-003",
-    "CI-TRN-POR-002-ASM-004",
-    "CI-TRN-POR-002-ASM-005",
-    "CI-TRN-POR-002-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -4791,10 +4347,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -4805,10 +4360,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -4819,10 +4373,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -4833,10 +4386,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -4847,10 +4399,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -4861,10 +4412,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -4965,16 +4515,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712040",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012040"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812040"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4985,7 +4525,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712040",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012040"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812040"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -5002,8 +4552,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -5026,28 +4575,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-POR-003-ASM-001",
-    "CI-TRN-POR-003-ASM-002",
-    "CI-TRN-POR-003-ASM-003",
-    "CI-TRN-POR-003-ASM-004",
-    "CI-TRN-POR-003-ASM-005",
-    "CI-TRN-POR-003-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -5060,10 +4591,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -5074,10 +4604,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -5088,10 +4617,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -5102,10 +4630,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -5116,10 +4643,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -5130,10 +4656,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -5234,16 +4759,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712040",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012040"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812040"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -5254,7 +4769,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712040",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012040"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812040"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -5271,8 +4796,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -5295,28 +4819,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-POR-004-ASM-001",
-    "CI-TRN-POR-004-ASM-002",
-    "CI-TRN-POR-004-ASM-003",
-    "CI-TRN-POR-004-ASM-004",
-    "CI-TRN-POR-004-ASM-005",
-    "CI-TRN-POR-004-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -5329,10 +4835,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -5343,10 +4848,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -5357,10 +4861,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -5371,10 +4874,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -5385,10 +4887,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -5399,10 +4900,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -5503,16 +5003,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712040",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012040"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812040"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -5523,7 +5013,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712040",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012040"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812040"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -5540,8 +5040,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -5564,28 +5063,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-POR-005-ASM-001",
-    "CI-TRN-POR-005-ASM-002",
-    "CI-TRN-POR-005-ASM-003",
-    "CI-TRN-POR-005-ASM-004",
-    "CI-TRN-POR-005-ASM-005",
-    "CI-TRN-POR-005-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -5598,10 +5079,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -5612,10 +5092,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -5626,10 +5105,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -5640,10 +5118,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -5654,10 +5131,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -5668,10 +5144,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]
@@ -5772,16 +5247,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 5,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10712040",
-    "10901070"
-   ],
-   "depreciationGLCandidates": [
-    "61012040"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10812040"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -5792,7 +5257,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10712040",
+    "10901070"
+   ],
+   "suggestedDepreciationGL": [
+    "61012040"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10812040"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -5809,8 +5284,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CIVIL_STRUCTURE",
@@ -5833,28 +5307,10 @@
     "Design load",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CI-TRN-POR-006-ASM-001",
-    "CI-TRN-POR-006-ASM-002",
-    "CI-TRN-POR-006-ASM-003",
-    "CI-TRN-POR-006-ASM-004",
-    "CI-TRN-POR-006-ASM-005",
-    "CI-TRN-POR-006-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "road"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -5867,10 +5323,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0005"
    },
    {
@@ -5881,10 +5336,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0006"
    },
    {
@@ -5895,10 +5349,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0007"
    },
    {
@@ -5909,10 +5362,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0008"
    },
    {
@@ -5923,10 +5375,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0009"
    },
    {
@@ -5937,10 +5388,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "road",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0010"
    }
   ]

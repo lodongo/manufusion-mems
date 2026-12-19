@@ -9,10 +9,10 @@ import SelectionSheet from '../components/SelectionSheet';
 
 // MEMS Admin, PRC · Asset catalog · Browse. Drill down the engineering library one level at a time with cards:
 // group → category → subcategory → asset class → assembly → activity → task. Where a level holds more than one kind of
-// content (a class has generic assemblies, its asset type's assemblies, attributes and its link; an assembly has
+// content (a class has standard assemblies, its asset type's assemblies, attributes and its link; an assembly has
 // activities and failure modes or not-applicable subcategories; a task has steps and risks), tabs separate them.
 // The action bar (back, path, search, tabs, actions) stays on top; only the content area scrolls, and long lists load
-// as you scroll. Admin changes (asset type link, generic type acceptance) apply directly with a reason and are audited.
+// as you scroll. Admin changes (asset type link, standard type acceptance) apply directly with a reason and are audited.
 
 type Row=Record<string,any>;
 type Frame={kind:'groups'|'categories'|'subcategories'|'classes'|'class'|'generic'|'authored'|'activity'|'task';code:string;label:string;data?:Row};
@@ -145,7 +145,7 @@ function ClassLevel({code,tab,setTab,canWrite,onChanged,openGeneric,openAuthored
  if(d.loading&&!d.data)return <Spinner/>;
  if(d.error||!d.data)return <Alert tone='error'>{d.error||'Class unavailable.'}</Alert>;
  const x=d.data,c=x.assetClass,asm:Row[]=x.assemblies||[],attrs:Row[]=x.attributes||[],type:Row|null=x.assetType;
- const tabs=[...(type?[{key:'type',label:'Asset type',count:(type.assemblies||[]).length}]:[]),...(asm.length?[{key:'generic',label:'Generic assemblies',count:asm.length}]:[]),
+ const tabs=[...(type?[{key:'type',label:'Asset type',count:(type.assemblies||[]).length}]:[]),...(asm.length?[{key:'standard',label:'Standard assemblies',count:asm.length}]:[]),
   ...(attrs.length?[{key:'attributes',label:'Attributes',count:attrs.length}]:[]),...(x.scopeBasis?[{key:'scope',label:'Scope'}]:[]),{key:'link',label:'Asset type link'}];
  const cur=tabs.some(t=>t.key===tab)?tab:tabs[0].key;
  const mode=MODE[x.maintenanceMode]||{label:x.maintenanceMode,tone:'muted' as const};
@@ -154,13 +154,13 @@ function ClassLevel({code,tab,setTab,canWrite,onChanged,openGeneric,openAuthored
   <Header title={c.name} code={c.code} lines={[c.description,life(c.usefulLifeYears)]} badges={<><Badge tone={mode.tone}>{mode.label}</Badge>{type?<Badge tone='brand'>{type.name}</Badge>:null}</>}/>
   {msg&&<div className='mb-3'><Alert tone='info'>{msg}</Alert></div>}
   {cur==='type'&&type&&<Lazy items={type.assemblies as Row[]} empty='No assemblies.' render={a=><NodeCard icon={<Cog className='h-5 w-5'/>} title={a.name||a.assemblyCode} code={a.assemblyCode} detail={[a.role,a.quantity?'Qty '+a.quantity:''].filter(Boolean).join(' · ')} badges={<Badge tone='brand'>Fully written</Badge>} onOpen={()=>openAuthored(a.assemblyCode,a.name||a.assemblyCode)}/>}/>}
-  {cur==='generic'&&<>{type&&<p className='mb-2 text-xs text-soft'>Equipment of this class uses the asset type's fully written assemblies; the generic assemblies stay as reference.</p>}
+  {cur==='standard'&&<>{type&&<p className='mb-2 text-xs text-soft'>Equipment of this class uses the asset type's fully written assemblies; the standard assemblies stay as reference.</p>}
    <Lazy items={asm} empty='No assemblies.' render={a=><NodeCard icon={<Boxes className='h-5 w-5'/>} title={a.name} code={a.assemblyCode} detail={a.mappingBasis} onOpen={()=>openGeneric(a.assemblyCode,a.name)}
-    badges={<><Badge tone={a.reviewStatus==='approved'?'brand':'warn'}>{a.reviewStatus==='approved'?'Accepted':'Review required'}</Badge>{a.required?<Badge tone='muted'>Required</Badge>:null}{a.wholeAsset?<Badge tone='muted'>Whole asset</Badge>:null}</>}/>}/></>}
+    badges={<><Badge tone={a.reviewStatus==='approved'?'brand':'warn'}>{a.reviewStatus==='approved'?'Accepted':'Not yet accepted'}</Badge>{a.required?<Badge tone='muted'>Required</Badge>:null}{a.wholeAsset?<Badge tone='muted'>Whole asset</Badge>:null}</>}/>}/></>}
   {cur==='attributes'&&<Lazy items={attrs} empty='No attributes.' render={a=><NodeCard icon={<ListChecks className='h-5 w-5'/>} title={a.name||a.code} code={a.code} detail={[a.dataType,a.unit].filter(Boolean).join(' · ')} badges={a.required?<Badge tone='warn'>Required</Badge>:undefined}/>}/>}
   {cur==='scope'&&x.scopeBasis&&<NodeCard icon={<ShieldAlert className='h-5 w-5'/>} title={x.scopeBasis.basisName} detail={<>{x.scopeBasis.reason}<br/>Managed by {x.scopeBasis.managedBy}.</>}/>}
   {cur==='link'&&<div className='space-y-2'>
-   <NodeCard icon={<Link2 className='h-5 w-5'/>} title={type?type.name:'No asset type linked'} code={type?.code} detail={type?'Equipment of this class loads this asset type\'s fully written assemblies.':'Equipment of this class loads its generic assemblies.'}/>
+   <NodeCard icon={<Link2 className='h-5 w-5'/>} title={type?type.name:'No asset type linked'} code={type?.code} detail={type?'Equipment of this class loads this asset type\'s fully written assemblies.':'Equipment of this class loads its standard assemblies.'}/>
    {x.proposal&&x.proposal.assetCode!==c.engineeringAssetCode&&<NodeCard icon={<BadgeCheck className='h-5 w-5'/>} title={'Proposed: '+x.proposal.assetName} code={x.proposal.assetCode} detail={x.proposal.reason} badges={<Badge tone={x.proposal.confidence==='high'?'brand':'warn'}>{x.proposal.confidence==='high'?'High confidence':'Medium confidence'}</Badge>}/>}
    {canWrite&&<div className='flex flex-wrap gap-2'>
     {x.proposal&&x.proposal.assetCode!==c.engineeringAssetCode&&<Button type='button' onClick={()=>setTarget(x.proposal.assetCode)}><BadgeCheck className='h-4 w-4'/>Apply proposal</Button>}
@@ -169,13 +169,13 @@ function ClassLevel({code,tab,setTab,canWrite,onChanged,openGeneric,openAuthored
   </div>}
   {picking&&<SelectionSheet title='Asset type for this class' options={(x.assets as Row[]).map(a=>({value:a.code,label:a.name+' · '+a.code,group:a.assetGroup,disabled:a.code===c.engineeringAssetCode}))} selected={c.engineeringAssetCode||''} onCancel={()=>setPicking(false)} onConfirm={v=>{setPicking(false);setTarget(v);}}/>}
   {target!==null&&<ReasonSheet title={target?'Link asset type':'Remove asset type link'} verb={target?'Apply link':'Remove link'} onClose={()=>setTarget(null)}
-   summary={<p className='text-sm text-soft'>{c.name} → {target?((x.assets as Row[]).find(a=>a.code===target)?.name||target):'no asset type (generic assemblies)'}. Existing equipment switches from its page in Organization design.</p>}
+   summary={<p className='text-sm text-soft'>{c.name} → {target?((x.assets as Row[]).find(a=>a.code===target)?.name||target):'no asset type (standard assemblies)'}. Existing equipment switches from its page in Organization design.</p>}
    onRun={async reason=>{const r=await call<{applied:number;failures:string[]}>('class-links/apply',{items:[{classCode:c.code,assetCode:target}],reason});if(r.failures.length)throw new Error(r.failures.join('; '));setMsg(target?'Link applied.':'Link removed.');d.reload();onChanged();}}/>}
  </>;
 }
 
 function GenericLevel({code,tab,setTab,canWrite,openActivity}:{code:string;tab:string;setTab:(t:string)=>void;canWrite:boolean;openActivity:(a:Row)=>void}){
- const d=useLoad(()=>call<{assembly:Row;activities:Row[]}>('candidate',{code}),[code]);
+ const d=useLoad(()=>call<{assembly:Row;activities:Row[]}>('standard-type',{code}),[code]);
  const [action,setAction]=useState<'approve'|'revoke'|null>(null),[msg,setMsg]=useState('');
  if(d.loading&&!d.data)return <Spinner/>;
  if(d.error||!d.data)return <Alert tone='error'>{d.error||'Assembly unavailable.'}</Alert>;
@@ -184,16 +184,16 @@ function GenericLevel({code,tab,setTab,canWrite,openActivity}:{code:string;tab:s
  const cur=tabs.some(t=>t.key===tab)?tab:'activities';
  return <>
   <Tabs tabs={tabs} tab={tab} setTab={setTab}/>
-  <Header title={a.name} code={a.code} lines={[a.function||a.description,accepted?'Accepted by '+a.reviewStatus.approvedBy:'']} badges={<><Badge tone='muted'>Generic type</Badge><Badge tone={accepted?'brand':'warn'}>{accepted?'Accepted':'Review required'}</Badge></>}/>
+  <Header title={a.name} code={a.code} lines={[a.function||a.description,accepted?'Accepted by '+a.reviewStatus.approvedBy:'']} badges={<><Badge tone='muted'>Standard type</Badge><Badge tone={accepted?'brand':'warn'}>{accepted?'Accepted':'Not yet accepted'}</Badge></>}/>
   {canWrite&&<div className='mb-3 flex flex-wrap gap-2'>{accepted?<Button type='button' variant='secondary' onClick={()=>setAction('revoke')}><Undo2 className='h-4 w-4'/>Revoke acceptance</Button>:<Button type='button' onClick={()=>setAction('approve')}><BadgeCheck className='h-4 w-4'/>Accept</Button>}</div>}
   {msg&&<div className='mb-3'><Alert tone='info'>{msg}</Alert></div>}
   {cur==='activities'&&<Lazy items={acts} empty='No activities.' render={x=><NodeCard icon={<Wrench className='h-5 w-5'/>} title={x.name} code={x.code} onOpen={()=>openActivity(x)}
    detail={[x.maintenanceSubcategoryCode,x.frequency?('Every '+(x.frequency.cycleLength>1?x.frequency.cycleLength+' ':'')+x.frequency.unit+(x.frequency.cycleLength>1?'s':'')):'On condition',minutes(x)?minutes(x)+' min':''].filter(Boolean).join(' · ')}
    badges={<><Badge tone='muted'>{plural((x.tasks||[]).length,'task')}</Badge>{x.riskLevelCode?<Badge tone='warn'>{x.riskLevelCode}</Badge>:null}</>}/>}/>}
   {cur==='na'&&<Lazy items={na} empty='None.' render={x=><NodeCard icon={<X className='h-5 w-5'/>} title={x.subcategoryCode} detail={x.reason}/>}/>}
-  {action&&<ReasonSheet title={action==='approve'?'Accept generic type':'Revoke acceptance'} verb={action==='approve'?'Accept':'Revoke'} onClose={()=>setAction(null)}
+  {action&&<ReasonSheet title={action==='approve'?'Accept standard type':'Revoke acceptance'} verb={action==='approve'?'Accept':'Revoke'} onClose={()=>setAction(null)}
    summary={<p className='text-sm text-soft'>{a.name} · {plural(acts.length,'activity','activities')}. Acceptance never authorizes execution; sites still adopt activities under their own review.</p>}
-   onRun={async reason=>{const r=await call<{changed:number;failures:string[]}>('generic-types/set',{codes:[a.code],action,reason});if(r.failures.length)throw new Error(r.failures.join('; '));setMsg(action==='approve'?'Accepted.':'Acceptance revoked.');d.reload();}}/>}
+   onRun={async reason=>{const r=await call<{changed:number;failures:string[]}>('standard-types/set',{codes:[a.code],action,reason});if(r.failures.length)throw new Error(r.failures.join('; '));setMsg(action==='approve'?'Accepted.':'Acceptance revoked.');d.reload();}}/>}
  </>;
 }
 
@@ -220,14 +220,14 @@ function ActivityLevel({a,openTask}:{a:Row;openTask:(t:Row)=>void}){
  const tasks:Row[]=[...(a.tasks||[])].sort((x,y)=>Number(x.sequence||0)-Number(y.sequence||0));
  return <>
   <Header title={a.name} code={a.code} lines={[a.objective||a.description||a.expectedEndState,[a.subcategoryName||a.maintenanceSubcategoryCode,a.frequencyLabel,minutes(a)?minutes(a)+' min':'',a.trigger].filter(Boolean).join(' · ')]}
-   badges={<>{a.generic?<Badge tone='muted'>Generic</Badge>:<Badge tone='brand'>Fully written</Badge>}{(a.permits||[]).map((p:string)=><Badge key={p} tone='warn'>{p}</Badge>)}</>}/>
+   badges={<>{a.generic?<Badge tone='muted'>Standard</Badge>:<Badge tone='brand'>Fully written</Badge>}{(a.permits||[]).map((p:string)=><Badge key={p} tone='warn'>{p}</Badge>)}</>}/>
   <Lazy items={tasks} empty='No tasks.' render={t=><NodeCard icon={<ListChecks className='h-5 w-5'/>} title={(t.sequence?t.sequence+'. ':'')+t.name} code={t.code} onOpen={()=>openTask(t)}
    detail={[t.stage,minutes(t)?minutes(t)+' min':'',(t.requiredSkills||t.competencies||[]).slice(0,3).join(', ')].filter(Boolean).join(' · ')}
    badges={<>{Array.isArray(t.steps)?<Badge tone='muted'>{plural(t.steps.length,'step')}</Badge>:null}{Array.isArray(t.risks)?<Badge tone='muted'>{plural(t.risks.length,'risk')}</Badge>:Array.isArray(t.riskProfileRefs)?<Badge tone='muted'>{plural(t.riskProfileRefs.length,'risk scenario')}</Badge>:null}</>}/>}/>
  </>;
 }
 
-/** Lowest level: a task. Fully written tasks have steps and assessed risks (tabs); generic tasks show their scope. */
+/** Lowest level: a task. Fully written tasks have steps and assessed risks (tabs); standard tasks show their scope. */
 function TaskLevel({t,tab,setTab}:{t:Row;tab:string;setTab:(t:string)=>void}){
  const steps:Row[]=Array.isArray(t.steps)?t.steps:[],risks:Row[]=Array.isArray(t.risks)?t.risks:[];
  const tabs=[{key:'details',label:'Details'},...(steps.length?[{key:'steps',label:'Steps',count:steps.length}]:[]),...(risks.length?[{key:'risks',label:'Risks',count:risks.length}]:[])];
@@ -236,7 +236,7 @@ function TaskLevel({t,tab,setTab}:{t:Row;tab:string;setTab:(t:string)=>void}){
   ['Tools',Array.isArray(t.tools)?t.tools.map((x:Row)=>x.name||x).join(', '):''],['PPE',(t.ppeCodes||[]).join(', ')],['Risk scenarios',(t.riskProfileRefs||[]).join(', ')],['Scope',t.scope],['Acceptance criteria',Array.isArray(t.acceptanceCriteria)?t.acceptanceCriteria.join('; '):t.acceptanceCriteria],['Expected end state',t.expectedEndState],['Completion evidence',t.completionEvidence],['Safety',t.safetyApplicability]];
  return <>
   <Tabs tabs={tabs} tab={tab} setTab={setTab}/>
-  <Header title={t.name} code={t.code} lines={[t.objective]} badges={t.generic?<Badge tone='muted'>Generic</Badge>:<Badge tone='brand'>Fully written</Badge>}/>
+  <Header title={t.name} code={t.code} lines={[t.objective]} badges={t.generic?<Badge tone='muted'>Standard</Badge>:<Badge tone='brand'>Fully written</Badge>}/>
   {cur==='details'&&<dl className='space-y-2 text-sm'>{facts.filter(([,v])=>v!==undefined&&v!==null&&String(v).trim()).map(([k,v])=><div key={k} className='rounded-xl border border-line p-3'><dt className='text-xs text-muted'>{k}</dt><dd className='break-words text-ink'>{typeof v==='object'?JSON.stringify(v):String(v)}</dd></div>)}</dl>}
   {cur==='steps'&&<Lazy items={steps} empty='No steps.' render={s=><NodeCard icon={<span className='flex h-5 w-5 items-center justify-center rounded-full border border-line text-[11px] font-semibold'>{s.step}</span>} title={s.title||s.instruction} detail={[s.title?s.instruction:'',s.expectedResult?'Expect: '+s.expectedResult:'',[s.phase,s.minutes?s.minutes+' min':''].filter(Boolean).join(' · ')].filter(Boolean).join(' — ')}
    badges={<>{s.critical?<Badge tone='danger'>Critical</Badge>:null}{s.holdPoint?<Badge tone='warn'>Hold point</Badge>:null}{s.record?<Badge tone='muted'>Record</Badge>:null}</>}/>}/>}

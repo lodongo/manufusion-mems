@@ -112,16 +112,6 @@
   "attributeCount": 70,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704130",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004130"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804130"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -132,7 +122,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704130",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004130"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804130"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -152,8 +152,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "LIGHTING",
@@ -179,28 +178,10 @@
     "Ingress protection rating",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LGT-INT-001-ASM-001",
-    "EL-LGT-INT-001-ASM-002",
-    "EL-LGT-INT-001-ASM-003",
-    "EL-LGT-INT-001-ASM-004",
-    "EL-LGT-INT-001-ASM-005",
-    "EL-LGT-INT-001-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "light"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -213,10 +194,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0017"
    },
    {
@@ -227,10 +207,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0018"
    },
    {
@@ -241,10 +220,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0019"
    },
    {
@@ -255,10 +233,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0020"
    },
    {
@@ -269,10 +246,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0021"
    },
    {
@@ -283,10 +259,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0022"
    }
   ]
@@ -404,16 +379,6 @@
   "attributeCount": 70,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704130",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004130"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804130"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -424,7 +389,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704130",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004130"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804130"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -444,8 +419,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "LIGHTING",
@@ -471,28 +445,10 @@
     "Ingress protection rating",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LGT-INT-002-ASM-001",
-    "EL-LGT-INT-002-ASM-002",
-    "EL-LGT-INT-002-ASM-003",
-    "EL-LGT-INT-002-ASM-004",
-    "EL-LGT-INT-002-ASM-005",
-    "EL-LGT-INT-002-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "light"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -505,10 +461,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0017"
    },
    {
@@ -519,10 +474,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0018"
    },
    {
@@ -533,10 +487,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0019"
    },
    {
@@ -547,10 +500,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0020"
    },
    {
@@ -561,10 +513,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0021"
    },
    {
@@ -575,10 +526,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0022"
    }
   ]
@@ -696,16 +646,6 @@
   "attributeCount": 70,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704130",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004130"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804130"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -716,7 +656,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704130",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004130"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804130"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -736,8 +686,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "LIGHTING",
@@ -763,28 +712,10 @@
     "Ingress protection rating",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LGT-INT-003-ASM-001",
-    "EL-LGT-INT-003-ASM-002",
-    "EL-LGT-INT-003-ASM-003",
-    "EL-LGT-INT-003-ASM-004",
-    "EL-LGT-INT-003-ASM-005",
-    "EL-LGT-INT-003-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "light"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -797,10 +728,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0017"
    },
    {
@@ -811,10 +741,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0018"
    },
    {
@@ -825,10 +754,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0019"
    },
    {
@@ -839,10 +767,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0020"
    },
    {
@@ -853,10 +780,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0021"
    },
    {
@@ -867,10 +793,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0022"
    }
   ]
@@ -990,16 +915,6 @@
   "attributeCount": 70,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704130",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004130"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804130"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1010,7 +925,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704130",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004130"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804130"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1031,8 +956,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "LIGHTING",
@@ -1059,28 +983,10 @@
     "Asset name",
     "Lifecycle status",
     "Ex certification"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LGT-INT-004-ASM-001",
-    "EL-LGT-INT-004-ASM-002",
-    "EL-LGT-INT-004-ASM-003",
-    "EL-LGT-INT-004-ASM-004",
-    "EL-LGT-INT-004-ASM-005",
-    "EL-LGT-INT-004-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "light"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -1093,10 +999,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0017"
    },
    {
@@ -1107,10 +1012,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0018"
    },
    {
@@ -1121,10 +1025,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0019"
    },
    {
@@ -1135,10 +1038,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0020"
    },
    {
@@ -1149,10 +1051,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0021"
    },
    {
@@ -1163,10 +1064,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0022"
    }
   ]
@@ -1288,16 +1188,6 @@
   "attributeCount": 73,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704130",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004130"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804130"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1308,7 +1198,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704130",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004130"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804130"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1328,8 +1228,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EMERGENCY_LIGHTING",
@@ -1355,28 +1254,10 @@
     "Asset name",
     "Lifecycle status",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LGT-EMG-001-ASM-001",
-    "EL-LGT-EMG-001-ASM-002",
-    "EL-LGT-EMG-001-ASM-003",
-    "EL-LGT-EMG-001-ASM-004",
-    "EL-LGT-EMG-001-ASM-005",
-    "EL-LGT-EMG-001-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "light"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -1389,10 +1270,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0017"
    },
    {
@@ -1403,10 +1283,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0018"
    },
    {
@@ -1417,10 +1296,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0019"
    },
    {
@@ -1431,10 +1309,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0020"
    },
    {
@@ -1445,10 +1322,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0021"
    },
    {
@@ -1459,10 +1335,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0022"
    }
   ]
@@ -1579,16 +1454,6 @@
   "attributeCount": 70,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704130",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004130"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804130"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1599,7 +1464,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704130",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004130"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804130"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1618,8 +1493,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EMERGENCY_LIGHTING",
@@ -1644,28 +1518,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LGT-EMG-002-ASM-001",
-    "EL-LGT-EMG-002-ASM-002",
-    "EL-LGT-EMG-002-ASM-003",
-    "EL-LGT-EMG-002-ASM-004",
-    "EL-LGT-EMG-002-ASM-005",
-    "EL-LGT-EMG-002-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "light"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -1678,10 +1534,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0017"
    },
    {
@@ -1692,10 +1547,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0018"
    },
    {
@@ -1706,10 +1560,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0019"
    },
    {
@@ -1720,10 +1573,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0020"
    },
    {
@@ -1734,10 +1586,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0021"
    },
    {
@@ -1748,10 +1599,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0022"
    }
   ]
@@ -1877,16 +1727,6 @@
   "attributeCount": 77,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704130",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004130"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804130"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1897,7 +1737,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704130",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004130"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804130"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1917,8 +1767,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "EMERGENCY_LIGHTING",
@@ -1944,28 +1793,10 @@
     "Asset name",
     "Lifecycle status",
     "PV peak power"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EL-LGT-EMG-003-ASM-001",
-    "EL-LGT-EMG-003-ASM-002",
-    "EL-LGT-EMG-003-ASM-003",
-    "EL-LGT-EMG-003-ASM-004",
-    "EL-LGT-EMG-003-ASM-005",
-    "EL-LGT-EMG-003-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "light"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -1978,10 +1809,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0017"
    },
    {
@@ -1992,10 +1822,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0018"
    },
    {
@@ -2006,10 +1835,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0019"
    },
    {
@@ -2020,10 +1848,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0020"
    },
    {
@@ -2034,10 +1861,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0021"
    },
    {
@@ -2048,10 +1874,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "light",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0022"
    }
   ]

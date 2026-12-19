@@ -104,16 +104,6 @@
   "attributeCount": 63,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704200",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004200"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804200"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -124,7 +114,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704200",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004200"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804200"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -144,8 +144,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FIRE_SYSTEM",
@@ -171,29 +170,11 @@
     "Asset name",
     "Lifecycle status",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-FIR-DET-001-ASM-001",
-    "EH-FIR-DET-001-ASM-002",
-    "EH-FIR-DET-001-ASM-003",
-    "EH-FIR-DET-001-ASM-004",
-    "EH-FIR-DET-001-ASM-005",
-    "EH-FIR-DET-001-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "fire"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0142",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -206,10 +187,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0782"
    },
    {
@@ -220,10 +200,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0783"
    },
    {
@@ -234,10 +213,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0784"
    },
    {
@@ -248,10 +226,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0785"
    },
    {
@@ -262,10 +239,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0786"
    },
    {
@@ -276,10 +252,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0787"
    }
   ]
@@ -389,16 +364,6 @@
   "attributeCount": 63,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704200",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004200"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804200"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -409,7 +374,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704200",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004200"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804200"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -429,8 +404,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FIRE_SYSTEM",
@@ -456,29 +430,11 @@
     "Asset name",
     "Lifecycle status",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-FIR-DET-002-ASM-001",
-    "EH-FIR-DET-002-ASM-002",
-    "EH-FIR-DET-002-ASM-003",
-    "EH-FIR-DET-002-ASM-004",
-    "EH-FIR-DET-002-ASM-005",
-    "EH-FIR-DET-002-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "fire"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0142",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -491,10 +447,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0782"
    },
    {
@@ -505,10 +460,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0783"
    },
    {
@@ -519,10 +473,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0784"
    },
    {
@@ -533,10 +486,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0785"
    },
    {
@@ -547,10 +499,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0786"
    },
    {
@@ -561,10 +512,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0787"
    }
   ]
@@ -674,16 +624,6 @@
   "attributeCount": 63,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704200",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004200"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804200"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -694,7 +634,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704200",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004200"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804200"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -714,8 +664,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FIRE_SYSTEM",
@@ -741,28 +690,10 @@
     "Asset name",
     "Lifecycle status",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-FIR-DET-003-ASM-001",
-    "EH-FIR-DET-003-ASM-002",
-    "EH-FIR-DET-003-ASM-003",
-    "EH-FIR-DET-003-ASM-004",
-    "EH-FIR-DET-003-ASM-005",
-    "EH-FIR-DET-003-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "fire"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -775,10 +706,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0782"
    },
    {
@@ -789,10 +719,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0783"
    },
    {
@@ -803,10 +732,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0784"
    },
    {
@@ -817,10 +745,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0785"
    },
    {
@@ -831,10 +758,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0786"
    },
    {
@@ -845,10 +771,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0787"
    }
   ]
@@ -958,16 +883,6 @@
   "attributeCount": 63,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704200",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004200"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804200"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -978,7 +893,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704200",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004200"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804200"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -998,8 +923,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FIRE_SYSTEM",
@@ -1025,29 +949,11 @@
     "Asset name",
     "Lifecycle status",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-FIR-DET-004-ASM-001",
-    "EH-FIR-DET-004-ASM-002",
-    "EH-FIR-DET-004-ASM-003",
-    "EH-FIR-DET-004-ASM-004",
-    "EH-FIR-DET-004-ASM-005",
-    "EH-FIR-DET-004-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "fire"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0142",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -1060,10 +966,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0782"
    },
    {
@@ -1074,10 +979,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0783"
    },
    {
@@ -1088,10 +992,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0784"
    },
    {
@@ -1102,10 +1005,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0785"
    },
    {
@@ -1116,10 +1018,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0786"
    },
    {
@@ -1130,10 +1031,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0787"
    }
   ]
@@ -1243,16 +1143,6 @@
   "attributeCount": 63,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704200",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004200"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804200"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1263,7 +1153,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704200",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004200"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804200"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1283,8 +1183,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FIRE_SYSTEM",
@@ -1310,28 +1209,10 @@
     "Asset name",
     "Lifecycle status",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-FIR-DET-005-ASM-001",
-    "EH-FIR-DET-005-ASM-002",
-    "EH-FIR-DET-005-ASM-003",
-    "EH-FIR-DET-005-ASM-004",
-    "EH-FIR-DET-005-ASM-005",
-    "EH-FIR-DET-005-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "fire"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -1344,10 +1225,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0782"
    },
    {
@@ -1358,10 +1238,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0783"
    },
    {
@@ -1372,10 +1251,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0784"
    },
    {
@@ -1386,10 +1264,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0785"
    },
    {
@@ -1400,10 +1277,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0786"
    },
    {
@@ -1414,10 +1290,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0787"
    }
   ]
@@ -1527,16 +1402,6 @@
   "attributeCount": 63,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704200",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004200"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804200"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1547,7 +1412,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704200",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004200"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804200"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1567,8 +1442,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FIRE_SYSTEM",
@@ -1594,28 +1468,10 @@
     "Asset name",
     "Lifecycle status",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-FIR-SUP-001-ASM-001",
-    "EH-FIR-SUP-001-ASM-002",
-    "EH-FIR-SUP-001-ASM-003",
-    "EH-FIR-SUP-001-ASM-004",
-    "EH-FIR-SUP-001-ASM-005",
-    "EH-FIR-SUP-001-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "fire"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -1628,10 +1484,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0782"
    },
    {
@@ -1642,10 +1497,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0783"
    },
    {
@@ -1656,10 +1510,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0784"
    },
    {
@@ -1670,10 +1523,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0785"
    },
    {
@@ -1684,10 +1536,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0786"
    },
    {
@@ -1698,10 +1549,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0787"
    }
   ]
@@ -1811,16 +1661,6 @@
   "attributeCount": 63,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704200",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004200"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804200"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1831,7 +1671,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704200",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004200"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804200"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1851,8 +1701,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FIRE_SYSTEM",
@@ -1878,28 +1727,10 @@
     "Asset name",
     "Lifecycle status",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-FIR-SUP-002-ASM-001",
-    "EH-FIR-SUP-002-ASM-002",
-    "EH-FIR-SUP-002-ASM-003",
-    "EH-FIR-SUP-002-ASM-004",
-    "EH-FIR-SUP-002-ASM-005",
-    "EH-FIR-SUP-002-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "fire"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -1912,10 +1743,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0782"
    },
    {
@@ -1926,10 +1756,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0783"
    },
    {
@@ -1940,10 +1769,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0784"
    },
    {
@@ -1954,10 +1782,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0785"
    },
    {
@@ -1968,10 +1795,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0786"
    },
    {
@@ -1982,10 +1808,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0787"
    }
   ]
@@ -2095,16 +1920,6 @@
   "attributeCount": 63,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704200",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004200"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804200"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2115,7 +1930,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704200",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004200"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804200"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2135,8 +1960,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FIRE_SYSTEM",
@@ -2162,28 +1986,10 @@
     "Asset name",
     "Lifecycle status",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-FIR-SUP-003-ASM-001",
-    "EH-FIR-SUP-003-ASM-002",
-    "EH-FIR-SUP-003-ASM-003",
-    "EH-FIR-SUP-003-ASM-004",
-    "EH-FIR-SUP-003-ASM-005",
-    "EH-FIR-SUP-003-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "fire"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -2196,10 +2002,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0782"
    },
    {
@@ -2210,10 +2015,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0783"
    },
    {
@@ -2224,10 +2028,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0784"
    },
    {
@@ -2238,10 +2041,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0785"
    },
    {
@@ -2252,10 +2054,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0786"
    },
    {
@@ -2266,10 +2067,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0787"
    }
   ]
@@ -2379,16 +2179,6 @@
   "attributeCount": 63,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704200",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004200"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804200"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2399,7 +2189,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704200",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004200"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804200"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2419,8 +2219,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FIRE_SYSTEM",
@@ -2446,28 +2245,10 @@
     "Asset name",
     "Lifecycle status",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-FIR-SUP-004-ASM-001",
-    "EH-FIR-SUP-004-ASM-002",
-    "EH-FIR-SUP-004-ASM-003",
-    "EH-FIR-SUP-004-ASM-004",
-    "EH-FIR-SUP-004-ASM-005",
-    "EH-FIR-SUP-004-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "fire"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -2480,10 +2261,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0782"
    },
    {
@@ -2494,10 +2274,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0783"
    },
    {
@@ -2508,10 +2287,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0784"
    },
    {
@@ -2522,10 +2300,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0785"
    },
    {
@@ -2536,10 +2313,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0786"
    },
    {
@@ -2550,10 +2326,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0787"
    }
   ]
@@ -2663,16 +2438,6 @@
   "attributeCount": 63,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704200",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004200"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804200"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2683,7 +2448,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704200",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004200"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804200"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2703,8 +2478,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FIRE_SYSTEM",
@@ -2730,28 +2504,10 @@
     "Asset name",
     "Lifecycle status",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-FIR-SUP-005-ASM-001",
-    "EH-FIR-SUP-005-ASM-002",
-    "EH-FIR-SUP-005-ASM-003",
-    "EH-FIR-SUP-005-ASM-004",
-    "EH-FIR-SUP-005-ASM-005",
-    "EH-FIR-SUP-005-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "fire"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -2764,10 +2520,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0782"
    },
    {
@@ -2778,10 +2533,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0783"
    },
    {
@@ -2792,10 +2546,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0784"
    },
    {
@@ -2806,10 +2559,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0785"
    },
    {
@@ -2820,10 +2572,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0786"
    },
    {
@@ -2834,10 +2585,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0787"
    }
   ]
@@ -2947,16 +2697,6 @@
   "attributeCount": 63,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704200",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004200"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804200"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2967,7 +2707,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704200",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004200"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804200"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2987,8 +2737,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FIRE_SYSTEM",
@@ -3014,28 +2763,10 @@
     "Asset name",
     "Lifecycle status",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-FIR-SUP-006-ASM-001",
-    "EH-FIR-SUP-006-ASM-002",
-    "EH-FIR-SUP-006-ASM-003",
-    "EH-FIR-SUP-006-ASM-004",
-    "EH-FIR-SUP-006-ASM-005",
-    "EH-FIR-SUP-006-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "fire"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -3048,10 +2779,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0782"
    },
    {
@@ -3062,10 +2792,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0783"
    },
    {
@@ -3076,10 +2805,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0784"
    },
    {
@@ -3090,10 +2818,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0785"
    },
    {
@@ -3104,10 +2831,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0786"
    },
    {
@@ -3118,10 +2844,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0787"
    }
   ]
@@ -3232,16 +2957,6 @@
   "attributeCount": 63,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704200",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004200"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804200"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3252,7 +2967,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704200",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004200"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804200"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3273,8 +2998,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FIRE_EXTINGUISHING",
@@ -3301,29 +3025,11 @@
     "Lifecycle status",
     "Protection / detection type",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-FIR-MAN-001-ASM-001",
-    "EH-FIR-MAN-001-ASM-002",
-    "EH-FIR-MAN-001-ASM-003",
-    "EH-FIR-MAN-001-ASM-004",
-    "EH-FIR-MAN-001-ASM-005",
-    "EH-FIR-MAN-001-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "fire"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0183",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -3336,10 +3042,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0782"
    },
    {
@@ -3350,10 +3055,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0783"
    },
    {
@@ -3364,10 +3068,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0784"
    },
    {
@@ -3378,10 +3081,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0785"
    },
    {
@@ -3392,10 +3094,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0786"
    },
    {
@@ -3406,10 +3107,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0787"
    }
   ]
@@ -3525,16 +3225,6 @@
   "attributeCount": 66,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704200",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004200"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804200"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3545,7 +3235,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704200",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004200"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804200"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3567,8 +3267,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FIRE_EXTINGUISHING",
@@ -3596,27 +3295,10 @@
     "Protection / detection type",
     "Statutory inspection required",
     "Quantity"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-FIR-MAN-002-ASM-001",
-    "EH-FIR-MAN-002-ASM-002",
-    "EH-FIR-MAN-002-ASM-003",
-    "EH-FIR-MAN-002-ASM-004",
-    "EH-FIR-MAN-002-ASM-005"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "fire_ext"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 5
   },
@@ -3629,10 +3311,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "fire_ext",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0788"
    },
    {
@@ -3643,10 +3324,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "fire_ext",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0789"
    },
    {
@@ -3657,10 +3337,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "fire_ext",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0790"
    },
    {
@@ -3671,10 +3350,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "fire_ext",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0791"
    },
    {
@@ -3685,10 +3363,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "fire_ext",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0792"
    }
   ]
@@ -3799,16 +3476,6 @@
   "attributeCount": 63,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704200",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004200"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804200"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3819,7 +3486,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704200",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004200"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804200"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3840,8 +3517,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FIRE_EXTINGUISHING",
@@ -3868,28 +3544,10 @@
     "Lifecycle status",
     "Protection / detection type",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-FIR-MAN-003-ASM-001",
-    "EH-FIR-MAN-003-ASM-002",
-    "EH-FIR-MAN-003-ASM-003",
-    "EH-FIR-MAN-003-ASM-004",
-    "EH-FIR-MAN-003-ASM-005",
-    "EH-FIR-MAN-003-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "fire"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -3902,10 +3560,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0782"
    },
    {
@@ -3916,10 +3573,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0783"
    },
    {
@@ -3930,10 +3586,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0784"
    },
    {
@@ -3944,10 +3599,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0785"
    },
    {
@@ -3958,10 +3612,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0786"
    },
    {
@@ -3972,10 +3625,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0787"
    }
   ]
@@ -4101,16 +3753,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 12,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704200",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004200"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804200"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4121,7 +3763,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704200",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004200"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804200"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4145,8 +3797,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "FIRE_EXTINGUISHING",
@@ -4176,29 +3827,11 @@
     "Pump principle",
     "Rated flow",
     "Rated head"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "EH-FIR-MAN-004-ASM-001",
-    "EH-FIR-MAN-004-ASM-002",
-    "EH-FIR-MAN-004-ASM-003",
-    "EH-FIR-MAN-004-ASM-004",
-    "EH-FIR-MAN-004-ASM-005",
-    "EH-FIR-MAN-004-ASM-006"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "fire"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0141",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 6
   },
@@ -4211,10 +3844,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0782"
    },
    {
@@ -4225,10 +3857,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0783"
    },
    {
@@ -4239,10 +3870,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0784"
    },
    {
@@ -4253,10 +3883,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0785"
    },
    {
@@ -4267,10 +3896,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0786"
    },
    {
@@ -4281,10 +3909,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "fire",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0787"
    }
   ]

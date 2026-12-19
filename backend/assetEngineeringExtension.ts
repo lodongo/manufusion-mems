@@ -1,19 +1,18 @@
-// Asset Engineering Library 2.0: the merged asset dictionary and candidate maintenance content.
+// Asset Engineering Library: the asset dictionary and the standard maintenance content.
 //
-// Besides the authored assemblies (assemblies/<CODE>/...), the library holds:
+// Besides the fully written assemblies (assemblies/<CODE>/...), the library holds:
 //   taxonomy.json                         groups, categories, subcategories, attribute domains, attributes, profiles
 //   classes/<GROUP>/<CATEGORY>.json       asset classes: attributes, profiles, mapped assemblies, maintenance scope and
-//                                         the engineering asset type where curated
-//   candidates/catalogue.json             technical families, templates, hazard profiles, risk scenario profiles
-//   candidates/<ASM-T-nnnn>.json          candidate assembly types: activities and tasks from the V3 catalogue, with
-//                                         every one of the 19 subcategories covered or justified not applicable
-//   previews/v4.json                      V4 engineering preview rows (reference only)
+//                                         the engineering asset type where linked
+//   standard-types/catalogue.json         technical families, templates, hazard profiles, risk scenario profiles
+//   standard-types/<ASM-T-nnnn>.json      standard assembly types: activities and tasks, with every one of the 19
+//                                         maintenance subcategories covered or recorded as not applicable with a reason
+//   reference-activities.json             reference maintenance activities (planning reference; not mapped)
 //   class-maintenance-scope.json          how each class without assemblies is maintained (outside engineering
-//                                         maintenance with a basis, or a specialist plan per item); merged into classes
-//   class-link-proposals.json             proposed class → engineering asset type links (advisory; each applies only
-//                                         after review and approval in MEMS Admin)
-// These are validated here and published as release parts beside the authored assemblies. Nothing here authorizes
-// execution: candidate content requires site and safety review before use, exactly as before the merge.
+//                                         maintenance with a basis, or a specialist plan per item)
+//   class-link-proposals.json             suggested class → engineering asset type links, applied in MEMS Admin
+// These are validated here and published as release parts beside the fully written assemblies. Library content never
+// authorizes execution: sites adopt activities under their own review and safety assessment.
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
@@ -31,7 +30,9 @@ const SUBS:string[]=MAINTENANCE_PROGRAM_V2.flatMap(g=>g.subcategories.map(x=>x.c
 const SUBSET=new Set<string>(SUBS);
 export const CANDIDATE_CODE=/^ASM-T-\d{4}$/;
 export const CLASS_CODE=/^[A-Z]{2}-[A-Z0-9]{2,4}-[A-Z0-9]{2,4}-\d{3}$/;
-export const PART={taxonomy:'TAXONOMY',catalogue:'CANDIDATES-CATALOGUE',preview:'PREVIEW-V4',proposals:'CLASS-LINK-PROPOSALS',classes:(cat:string)=>'CLASSES-'+cat,candidate:(code:string)=>'CANDIDATE-'+code};
+export const PART={taxonomy:'TAXONOMY',catalogue:'STANDARD-CATALOGUE',preview:'REFERENCE-ACTIVITIES',proposals:'CLASS-LINK-PROPOSALS',classes:(cat:string)=>'CLASSES-'+cat,candidate:(code:string)=>'STANDARD-'+code};
+/** Part layout of a release; a release is activatable only when it was built with this layout. */
+export const PART_LAYOUT='standard-reference-1';
 const MAX_PART_PACKED=800000;
 
 export type ExtensionRaw={taxonomy:Obj;classFiles:Array<{category:string;classes:Obj[]}>;catalogue:Obj;candidates:Obj[];preview:Obj|null;proposals?:Obj|null;scope?:Obj|null};
@@ -52,11 +53,11 @@ export function readExtensionSource(dir:URL):ExtensionRaw|null{
    classFiles.push({category,classes:read(new URL(g+'/'+f,classesDir))});
   }
  }
- const candDir=new URL('candidates/',dir);
+ const candDir=new URL('standard-types/',dir);
  const candidates=readdirSync(candDir).filter(f=>f.endsWith('.json')&&f!=='catalogue.json').sort().map(f=>{
-  const c=read(new URL(f,candDir));if(c.code+'.json'!==f)throw Error('Candidate file name must match its code: '+f);return c;
+  const c=read(new URL(f,candDir));if(c.code+'.json'!==f)throw Error('Standard type file name must match its code: '+f);return c;
  });
- const pv=new URL('previews/v4.json',dir),pp=new URL('class-link-proposals.json',dir),ps=new URL('class-maintenance-scope.json',dir);
+ const pv=new URL('reference-activities.json',dir),pp=new URL('class-link-proposals.json',dir),ps=new URL('class-maintenance-scope.json',dir);
  return {taxonomy:read(tax),classFiles,catalogue:read(new URL('catalogue.json',candDir)),candidates,preview:existsSync(pv)?read(pv):null,proposals:existsSync(pp)?read(pp):null,scope:existsSync(ps)?read(ps):null};
 }
 
@@ -72,7 +73,7 @@ export function normalizeExtension(raw:ExtensionRaw,authoredCodes:Set<string>,as
  for(const x of subcats.values())if(!categories.has(s(x.categoryCode)))err('Subcategory '+x.code+': unknown category '+x.categoryCode);
  for(const a of attributes.values())if(!domains.has(s(a.domain)))err('Attribute '+a.code+': unknown domain '+a.domain);
  for(const p of profiles.values())for(const a of arr(p.attributes))if(!attributes.has(s(a.code)))err('Profile '+p.code+': unknown attribute '+a.code);
- // Candidate catalogue
+ // Standard type catalogue
  const cat=raw.catalogue;
  const families=new Map(arr(cat.families).map(f=>[s(f.code),f])),hazards=new Map(arr(cat.hazardProfiles).map(h=>[s(h.profileCode),h])),risks=new Map(arr(cat.riskProfiles).map(r=>[s(r.code),r]));
  for(const r of risks.values()){
@@ -80,17 +81,17 @@ export function normalizeExtension(raw:ExtensionRaw,authoredCodes:Set<string>,as
   for(const k of ['initialRisk','residualRiskIfControlsVerified'])for(const f of ['P','S','E','A'])if(!Number.isInteger(r[k]?.ratings?.[f]))err('Risk profile '+r.code+': '+k+' rating '+f+' missing');
   if(r.executionAuthorized!==false)err('Risk profile '+r.code+' must not authorize execution');
  }
- // Candidate assembly types
+ // Standard assembly types
  const candidateCodes=new Set<string>(),candidateSummaries:Obj[]=[],parts:ExtPart[]=[];
  let cActs=0,cTasks=0,cNa=0;
  for(const c of raw.candidates){
   const code=s(c.code);
-  if(!CANDIDATE_CODE.test(code)){err('Candidate '+code+': invalid code');continue;}
-  if(candidateCodes.has(code)||authoredCodes.has(code)){err('Candidate '+code+': duplicate');continue;}
+  if(!CANDIDATE_CODE.test(code)){err('Standard type '+code+': invalid code');continue;}
+  if(candidateCodes.has(code)||authoredCodes.has(code)){err('Standard type '+code+': duplicate');continue;}
   candidateCodes.add(code);
   if(s(c.name).length<3)err(code+': name required');
   if(!families.has(s(c.technicalFamilyCode)))err(code+': unknown technical family '+c.technicalFamilyCode);
-  if(c.status!=='CANDIDATE')err(code+': status must be CANDIDATE');
+  if(c.status!=='STANDARD')err(code+': status must be STANDARD');
   const acts=arr(c.activities),seen=new Set<string>(),covered=new Set<string>();
   for(const a of acts){
    const ac=s(a.code);
@@ -125,7 +126,7 @@ export function normalizeExtension(raw:ExtensionRaw,authoredCodes:Set<string>,as
   cNa+=na.size;
   const json=canon(c);
   parts.push({code:PART.candidate(code),json,sha256:sha(json),summary:{}});
-  candidateSummaries.push({code,name:s(c.name),family:s(c.technicalFamilyCode),status:'CANDIDATE',statistics:{activities:acts.length,tasks:acts.reduce((n,a)=>n+arr(a.tasks).length,0),coverage:{covered:covered.size,notApplicable:na.size,missing,complete:!missing.length}}});
+  candidateSummaries.push({code,name:s(c.name),family:s(c.technicalFamilyCode),status:'STANDARD',statistics:{activities:acts.length,tasks:acts.reduce((n,a)=>n+arr(a.tasks).length,0),coverage:{covered:covered.size,notApplicable:na.size,missing,complete:!missing.length}}});
  }
  // Classes
  const classCodes=new Set<string>(),mappingCodes=new Set<string>();let mappings=0,linkedClasses=0,classesWithAssemblies=0,wholeAssetClasses=0,outsideEngineeringClasses=0,specialistPlanClasses=0,unassignedClasses=0;
@@ -210,6 +211,6 @@ export function normalizeExtension(raw:ExtensionRaw,authoredCodes:Set<string>,as
  parts.sort((a,b)=>a.code.localeCompare(b.code));
  candidateSummaries.sort((a,b)=>a.code.localeCompare(b.code));
  const statistics={groups:groups.size,categories:categories.size,subcategories:subcats.size,attributeDomains:domains.size,attributes:attributes.size,profiles:profiles.size,classes:classCodes.size,classAssemblyMappings:mappings,classesLinkedToEngineeringAssets:linkedClasses,classesWithAssemblies,wholeAssetClasses,outsideEngineeringClasses,specialistPlanClasses,unassignedClasses,
-  candidates:candidateCodes.size,candidateActivities:cActs,candidateTasks:cTasks,candidateNotApplicable:cNa,riskProfiles:risks.size,hazardProfiles:hazards.size,technicalFamilies:families.size,previewActivities:arr(raw.preview?.activities).length,classLinkProposals:proposals};
+  standardTypes:candidateCodes.size,standardActivities:cActs,standardTasks:cTasks,standardNotApplicable:cNa,riskProfiles:risks.size,hazardProfiles:hazards.size,technicalFamilies:families.size,referenceActivities:arr(raw.preview?.activities).length,classLinkProposals:proposals};
  return {parts,candidates:candidateSummaries,classCategories:raw.classFiles.map(f=>f.category).sort(),statistics,errors,warnings};
 }

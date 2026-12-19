@@ -114,19 +114,6 @@
   "attributeCount": 70,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703200",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003200",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803200",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -137,7 +124,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003200",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803200",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -158,8 +158,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "HEAT_EXCHANGER",
@@ -188,30 +187,11 @@
     "Heating / cooling medium",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "ME-HEX-PHE-001-ASM-001",
-    "ME-HEX-PHE-001-ASM-002",
-    "ME-HEX-PHE-001-ASM-003",
-    "ME-HEX-PHE-001-ASM-004",
-    "ME-HEX-PHE-001-ASM-005",
-    "ME-HEX-PHE-001-ASM-006",
-    "ME-HEX-PHE-001-ASM-007"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "exchanger"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0062",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 7
   },
@@ -224,10 +204,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0103"
    },
    {
@@ -238,10 +217,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0104"
    },
    {
@@ -252,10 +230,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0105"
    },
    {
@@ -266,10 +243,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0106"
    },
    {
@@ -280,10 +256,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0107"
    },
    {
@@ -294,10 +269,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0108"
    },
    {
@@ -308,10 +282,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0109"
    }
   ]
@@ -426,19 +399,6 @@
   "attributeCount": 66,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703200",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003200",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803200",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -449,7 +409,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003200",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803200",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -470,8 +443,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "HEAT_EXCHANGER",
@@ -500,30 +472,11 @@
     "Heating / cooling medium",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "ME-HEX-PHE-002-ASM-001",
-    "ME-HEX-PHE-002-ASM-002",
-    "ME-HEX-PHE-002-ASM-003",
-    "ME-HEX-PHE-002-ASM-004",
-    "ME-HEX-PHE-002-ASM-005",
-    "ME-HEX-PHE-002-ASM-006",
-    "ME-HEX-PHE-002-ASM-007"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "exchanger"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0062",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 7
   },
@@ -536,10 +489,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0103"
    },
    {
@@ -550,10 +502,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0104"
    },
    {
@@ -564,10 +515,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0105"
    },
    {
@@ -578,10 +528,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0106"
    },
    {
@@ -592,10 +541,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0107"
    },
    {
@@ -606,10 +554,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0108"
    },
    {
@@ -620,10 +567,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0109"
    }
   ]
@@ -738,19 +684,6 @@
   "attributeCount": 66,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703200",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003200",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803200",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -761,7 +694,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003200",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803200",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -782,8 +728,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "HEAT_EXCHANGER",
@@ -812,30 +757,11 @@
     "Heating / cooling medium",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "ME-HEX-PHE-003-ASM-001",
-    "ME-HEX-PHE-003-ASM-002",
-    "ME-HEX-PHE-003-ASM-003",
-    "ME-HEX-PHE-003-ASM-004",
-    "ME-HEX-PHE-003-ASM-005",
-    "ME-HEX-PHE-003-ASM-006",
-    "ME-HEX-PHE-003-ASM-007"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "exchanger"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0062",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 7
   },
@@ -848,10 +774,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0103"
    },
    {
@@ -862,10 +787,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0104"
    },
    {
@@ -876,10 +800,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0105"
    },
    {
@@ -890,10 +813,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0106"
    },
    {
@@ -904,10 +826,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0107"
    },
    {
@@ -918,10 +839,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0108"
    },
    {
@@ -932,10 +852,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0109"
    }
   ]
@@ -1055,19 +974,6 @@
   "attributeCount": 70,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703200",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003200",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803200",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1078,7 +984,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003200",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803200",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1099,8 +1018,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "HEAT_EXCHANGER",
@@ -1129,29 +1047,10 @@
     "Heating / cooling medium",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "ME-HEX-TUB-001-ASM-001",
-    "ME-HEX-TUB-001-ASM-002",
-    "ME-HEX-TUB-001-ASM-003",
-    "ME-HEX-TUB-001-ASM-004",
-    "ME-HEX-TUB-001-ASM-005",
-    "ME-HEX-TUB-001-ASM-006",
-    "ME-HEX-TUB-001-ASM-007"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "exchanger"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 7
   },
@@ -1164,10 +1063,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0103"
    },
    {
@@ -1178,10 +1076,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0104"
    },
    {
@@ -1192,10 +1089,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0105"
    },
    {
@@ -1206,10 +1102,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0106"
    },
    {
@@ -1220,10 +1115,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0107"
    },
    {
@@ -1234,10 +1128,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0108"
    },
    {
@@ -1248,10 +1141,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0109"
    }
   ]
@@ -1371,19 +1263,6 @@
   "attributeCount": 70,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703200",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003200",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803200",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1394,7 +1273,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003200",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803200",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1415,8 +1307,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "HEAT_EXCHANGER",
@@ -1445,29 +1336,10 @@
     "Heating / cooling medium",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "ME-HEX-TUB-002-ASM-001",
-    "ME-HEX-TUB-002-ASM-002",
-    "ME-HEX-TUB-002-ASM-003",
-    "ME-HEX-TUB-002-ASM-004",
-    "ME-HEX-TUB-002-ASM-005",
-    "ME-HEX-TUB-002-ASM-006",
-    "ME-HEX-TUB-002-ASM-007"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "exchanger"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 7
   },
@@ -1480,10 +1352,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0103"
    },
    {
@@ -1494,10 +1365,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0104"
    },
    {
@@ -1508,10 +1378,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0105"
    },
    {
@@ -1522,10 +1391,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0106"
    },
    {
@@ -1536,10 +1404,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0107"
    },
    {
@@ -1550,10 +1417,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0108"
    },
    {
@@ -1564,10 +1430,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0109"
    }
   ]
@@ -1687,19 +1552,6 @@
   "attributeCount": 70,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703200",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003200",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803200",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1710,7 +1562,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003200",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803200",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1731,8 +1596,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "HEAT_EXCHANGER",
@@ -1761,29 +1625,10 @@
     "Heating / cooling medium",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "ME-HEX-TUB-003-ASM-001",
-    "ME-HEX-TUB-003-ASM-002",
-    "ME-HEX-TUB-003-ASM-003",
-    "ME-HEX-TUB-003-ASM-004",
-    "ME-HEX-TUB-003-ASM-005",
-    "ME-HEX-TUB-003-ASM-006",
-    "ME-HEX-TUB-003-ASM-007"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "exchanger"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 7
   },
@@ -1796,10 +1641,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0103"
    },
    {
@@ -1810,10 +1654,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0104"
    },
    {
@@ -1824,10 +1667,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0105"
    },
    {
@@ -1838,10 +1680,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0106"
    },
    {
@@ -1852,10 +1693,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0107"
    },
    {
@@ -1866,10 +1706,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0108"
    },
    {
@@ -1880,10 +1719,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0109"
    }
   ]
@@ -1998,19 +1836,6 @@
   "attributeCount": 66,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703200",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003200",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803200",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2021,7 +1846,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003200",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803200",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2042,8 +1880,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "HEAT_EXCHANGER",
@@ -2072,29 +1909,10 @@
     "Heating / cooling medium",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "ME-HEX-TUB-004-ASM-001",
-    "ME-HEX-TUB-004-ASM-002",
-    "ME-HEX-TUB-004-ASM-003",
-    "ME-HEX-TUB-004-ASM-004",
-    "ME-HEX-TUB-004-ASM-005",
-    "ME-HEX-TUB-004-ASM-006",
-    "ME-HEX-TUB-004-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "exchanger"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -2107,10 +1925,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0103"
    },
    {
@@ -2121,10 +1938,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0104"
    },
    {
@@ -2135,10 +1951,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0105"
    },
    {
@@ -2149,10 +1964,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0106"
    },
    {
@@ -2163,10 +1977,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0107"
    },
    {
@@ -2177,10 +1990,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0108"
    },
    {
@@ -2191,10 +2003,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0109"
    }
   ]
@@ -2309,19 +2120,6 @@
   "attributeCount": 66,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703200",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003200",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803200",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2332,7 +2130,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003200",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803200",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2353,8 +2164,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "HEAT_EXCHANGER",
@@ -2383,29 +2193,10 @@
     "Heating / cooling medium",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "ME-HEX-TUB-005-ASM-001",
-    "ME-HEX-TUB-005-ASM-002",
-    "ME-HEX-TUB-005-ASM-003",
-    "ME-HEX-TUB-005-ASM-004",
-    "ME-HEX-TUB-005-ASM-005",
-    "ME-HEX-TUB-005-ASM-006",
-    "ME-HEX-TUB-005-ASM-007"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "exchanger"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 7
   },
@@ -2418,10 +2209,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0103"
    },
    {
@@ -2432,10 +2222,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0104"
    },
    {
@@ -2446,10 +2235,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0105"
    },
    {
@@ -2460,10 +2248,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0106"
    },
    {
@@ -2474,10 +2261,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0107"
    },
    {
@@ -2488,10 +2274,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0108"
    },
    {
@@ -2502,10 +2287,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0109"
    }
   ]
@@ -2635,19 +2419,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 12,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703200",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003200",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803200",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2658,7 +2429,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003200",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803200",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2682,8 +2466,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "HEAT_EXCHANGER",
@@ -2715,30 +2498,11 @@
     "Fan / blower type",
     "Air / gas flow",
     "Cooling tower type"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "ME-HEX-AIR-001-ASM-001",
-    "ME-HEX-AIR-001-ASM-002",
-    "ME-HEX-AIR-001-ASM-003",
-    "ME-HEX-AIR-001-ASM-004",
-    "ME-HEX-AIR-001-ASM-005",
-    "ME-HEX-AIR-001-ASM-006",
-    "ME-HEX-AIR-001-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "exchanger"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0023",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -2751,10 +2515,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0103"
    },
    {
@@ -2765,10 +2528,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0104"
    },
    {
@@ -2779,10 +2541,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0105"
    },
    {
@@ -2793,10 +2554,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0106"
    },
    {
@@ -2807,10 +2567,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0107"
    },
    {
@@ -2821,10 +2580,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0108"
    },
    {
@@ -2835,10 +2593,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0109"
    }
   ]
@@ -2963,19 +2720,6 @@
   "attributeCount": 72,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703200",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003200",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803200",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2986,7 +2730,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003200",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803200",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3009,8 +2766,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "HEAT_EXCHANGER",
@@ -3041,29 +2797,10 @@
     "Lifecycle status",
     "Fan / blower type",
     "Air / gas flow"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "ME-HEX-AIR-002-ASM-001",
-    "ME-HEX-AIR-002-ASM-002",
-    "ME-HEX-AIR-002-ASM-003",
-    "ME-HEX-AIR-002-ASM-004",
-    "ME-HEX-AIR-002-ASM-005",
-    "ME-HEX-AIR-002-ASM-006",
-    "ME-HEX-AIR-002-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "exchanger"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -3076,10 +2813,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0103"
    },
    {
@@ -3090,10 +2826,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0104"
    },
    {
@@ -3104,10 +2839,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0105"
    },
    {
@@ -3118,10 +2852,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0106"
    },
    {
@@ -3132,10 +2865,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0107"
    },
    {
@@ -3146,10 +2878,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0108"
    },
    {
@@ -3160,10 +2891,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0109"
    }
   ]
@@ -3288,19 +3018,6 @@
   "attributeCount": 72,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703200",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003200",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803200",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3311,7 +3028,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003200",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803200",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3334,8 +3064,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "HEAT_EXCHANGER",
@@ -3366,29 +3095,10 @@
     "Lifecycle status",
     "Fan / blower type",
     "Air / gas flow"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "ME-HEX-AIR-003-ASM-001",
-    "ME-HEX-AIR-003-ASM-002",
-    "ME-HEX-AIR-003-ASM-003",
-    "ME-HEX-AIR-003-ASM-004",
-    "ME-HEX-AIR-003-ASM-005",
-    "ME-HEX-AIR-003-ASM-006",
-    "ME-HEX-AIR-003-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "exchanger"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -3401,10 +3111,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0103"
    },
    {
@@ -3415,10 +3124,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0104"
    },
    {
@@ -3429,10 +3137,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0105"
    },
    {
@@ -3443,10 +3150,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0106"
    },
    {
@@ -3457,10 +3163,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0107"
    },
    {
@@ -3471,10 +3176,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0108"
    },
    {
@@ -3485,10 +3189,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0109"
    }
   ]
@@ -3603,19 +3306,6 @@
   "attributeCount": 66,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703200",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003200",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803200",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3626,7 +3316,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703200",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003200",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803200",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3647,8 +3350,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "HEAT_EXCHANGER",
@@ -3677,29 +3379,10 @@
     "Heating / cooling medium",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "ME-HEX-AIR-004-ASM-001",
-    "ME-HEX-AIR-004-ASM-002",
-    "ME-HEX-AIR-004-ASM-003",
-    "ME-HEX-AIR-004-ASM-004",
-    "ME-HEX-AIR-004-ASM-005",
-    "ME-HEX-AIR-004-ASM-006",
-    "ME-HEX-AIR-004-ASM-007"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "exchanger"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 7
   },
@@ -3712,10 +3395,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0103"
    },
    {
@@ -3726,10 +3408,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0104"
    },
    {
@@ -3740,10 +3421,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0105"
    },
    {
@@ -3754,10 +3434,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0106"
    },
    {
@@ -3768,10 +3447,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0107"
    },
    {
@@ -3782,10 +3460,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0108"
    },
    {
@@ -3796,10 +3473,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0109"
    }
   ]

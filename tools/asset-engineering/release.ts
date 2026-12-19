@@ -1,6 +1,6 @@
 // Pre-builds the engineering library release during the container build:
 //   node --import tsx tools/asset-engineering/release.ts
-// Validates the whole GitHub source (authored assemblies, merged dictionary and candidate content) and writes
+// Validates the whole GitHub source (fully written assemblies, dictionary and standard assembly types) and writes
 // backend/assetEngineeringData/release.json with compressed, checksummed parts. The server publishes it on start-up
 // without re-projecting the library in memory. Any validation error fails the build.
 import {writeFileSync} from 'node:fs';

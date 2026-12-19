@@ -127,19 +127,6 @@
   "attributeCount": 77,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703070",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003070",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803070",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -150,7 +137,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703070",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003070",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803070",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -173,8 +173,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "BOILER",
@@ -203,39 +202,11 @@
     "Statutory inspection required",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-BLR-001-ASM-001",
-    "UT-STM-BLR-001-ASM-002",
-    "UT-STM-BLR-001-ASM-003",
-    "UT-STM-BLR-001-ASM-004",
-    "UT-STM-BLR-001-ASM-005",
-    "UT-STM-BLR-001-ASM-006",
-    "UT-STM-BLR-001-ASM-007",
-    "UT-STM-BLR-001-ASM-008",
-    "UT-STM-BLR-001-ASM-009",
-    "UT-STM-BLR-001-ASM-010",
-    "UT-STM-BLR-001-ASM-011",
-    "UT-STM-BLR-001-ASM-012",
-    "UT-STM-BLR-001-ASM-013",
-    "UT-STM-BLR-001-ASM-014",
-    "UT-STM-BLR-001-ASM-015",
-    "UT-STM-BLR-001-ASM-016"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "boiler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0030",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 16
   },
@@ -248,10 +219,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0356"
    },
    {
@@ -262,10 +232,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0357"
    },
    {
@@ -276,10 +245,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0358"
    },
    {
@@ -290,10 +258,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0359"
    },
    {
@@ -304,10 +271,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0360"
    },
    {
@@ -318,10 +284,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0361"
    },
    {
@@ -332,10 +297,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0362"
    },
    {
@@ -346,10 +310,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0363"
    },
    {
@@ -360,10 +323,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0364"
    },
    {
@@ -374,10 +336,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0365"
    },
    {
@@ -388,10 +349,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0366"
    },
    {
@@ -402,10 +362,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0367"
    },
    {
@@ -416,10 +375,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0368"
    },
    {
@@ -430,10 +388,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0369"
    },
    {
@@ -444,10 +401,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0370"
    },
    {
@@ -458,10 +414,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0371"
    }
   ]
@@ -591,19 +546,6 @@
   "attributeCount": 77,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703070",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003070",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803070",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -614,7 +556,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703070",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003070",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803070",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -637,8 +592,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "BOILER",
@@ -667,38 +621,10 @@
     "Statutory inspection required",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-BLR-002-ASM-001",
-    "UT-STM-BLR-002-ASM-002",
-    "UT-STM-BLR-002-ASM-003",
-    "UT-STM-BLR-002-ASM-004",
-    "UT-STM-BLR-002-ASM-005",
-    "UT-STM-BLR-002-ASM-006",
-    "UT-STM-BLR-002-ASM-007",
-    "UT-STM-BLR-002-ASM-008",
-    "UT-STM-BLR-002-ASM-009",
-    "UT-STM-BLR-002-ASM-010",
-    "UT-STM-BLR-002-ASM-011",
-    "UT-STM-BLR-002-ASM-012",
-    "UT-STM-BLR-002-ASM-013",
-    "UT-STM-BLR-002-ASM-014",
-    "UT-STM-BLR-002-ASM-015",
-    "UT-STM-BLR-002-ASM-016"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "boiler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 16
   },
@@ -711,10 +637,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0356"
    },
    {
@@ -725,10 +650,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0357"
    },
    {
@@ -739,10 +663,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0358"
    },
    {
@@ -753,10 +676,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0359"
    },
    {
@@ -767,10 +689,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0360"
    },
    {
@@ -781,10 +702,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0361"
    },
    {
@@ -795,10 +715,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0362"
    },
    {
@@ -809,10 +728,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0363"
    },
    {
@@ -823,10 +741,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0364"
    },
    {
@@ -837,10 +754,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0365"
    },
    {
@@ -851,10 +767,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0366"
    },
    {
@@ -865,10 +780,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0367"
    },
    {
@@ -879,10 +793,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0368"
    },
    {
@@ -893,10 +806,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0369"
    },
    {
@@ -907,10 +819,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0370"
    },
    {
@@ -921,10 +832,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0371"
    }
   ]
@@ -1054,19 +964,6 @@
   "attributeCount": 77,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703070",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003070",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803070",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1077,7 +974,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703070",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003070",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803070",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1100,8 +1010,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "BOILER",
@@ -1130,38 +1039,10 @@
     "Statutory inspection required",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-BLR-003-ASM-001",
-    "UT-STM-BLR-003-ASM-002",
-    "UT-STM-BLR-003-ASM-003",
-    "UT-STM-BLR-003-ASM-004",
-    "UT-STM-BLR-003-ASM-005",
-    "UT-STM-BLR-003-ASM-006",
-    "UT-STM-BLR-003-ASM-007",
-    "UT-STM-BLR-003-ASM-008",
-    "UT-STM-BLR-003-ASM-009",
-    "UT-STM-BLR-003-ASM-010",
-    "UT-STM-BLR-003-ASM-011",
-    "UT-STM-BLR-003-ASM-012",
-    "UT-STM-BLR-003-ASM-013",
-    "UT-STM-BLR-003-ASM-014",
-    "UT-STM-BLR-003-ASM-015",
-    "UT-STM-BLR-003-ASM-016"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "boiler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 16
   },
@@ -1174,10 +1055,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0356"
    },
    {
@@ -1188,10 +1068,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0357"
    },
    {
@@ -1202,10 +1081,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0358"
    },
    {
@@ -1216,10 +1094,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0359"
    },
    {
@@ -1230,10 +1107,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0360"
    },
    {
@@ -1244,10 +1120,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0361"
    },
    {
@@ -1258,10 +1133,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0362"
    },
    {
@@ -1272,10 +1146,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0363"
    },
    {
@@ -1286,10 +1159,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0364"
    },
    {
@@ -1300,10 +1172,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0365"
    },
    {
@@ -1314,10 +1185,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0366"
    },
    {
@@ -1328,10 +1198,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0367"
    },
    {
@@ -1342,10 +1211,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0368"
    },
    {
@@ -1356,10 +1224,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0369"
    },
    {
@@ -1370,10 +1237,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0370"
    },
    {
@@ -1384,10 +1250,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0371"
    }
   ]
@@ -1517,19 +1382,6 @@
   "attributeCount": 77,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703070",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003070",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803070",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1540,7 +1392,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703070",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003070",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803070",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1563,8 +1428,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "BOILER",
@@ -1593,38 +1457,10 @@
     "Statutory inspection required",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-BLR-004-ASM-001",
-    "UT-STM-BLR-004-ASM-002",
-    "UT-STM-BLR-004-ASM-003",
-    "UT-STM-BLR-004-ASM-004",
-    "UT-STM-BLR-004-ASM-005",
-    "UT-STM-BLR-004-ASM-006",
-    "UT-STM-BLR-004-ASM-007",
-    "UT-STM-BLR-004-ASM-008",
-    "UT-STM-BLR-004-ASM-009",
-    "UT-STM-BLR-004-ASM-010",
-    "UT-STM-BLR-004-ASM-011",
-    "UT-STM-BLR-004-ASM-012",
-    "UT-STM-BLR-004-ASM-013",
-    "UT-STM-BLR-004-ASM-014",
-    "UT-STM-BLR-004-ASM-015",
-    "UT-STM-BLR-004-ASM-016"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "boiler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 16
   },
@@ -1637,10 +1473,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0356"
    },
    {
@@ -1651,10 +1486,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0357"
    },
    {
@@ -1665,10 +1499,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0358"
    },
    {
@@ -1679,10 +1512,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0359"
    },
    {
@@ -1693,10 +1525,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0360"
    },
    {
@@ -1707,10 +1538,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0361"
    },
    {
@@ -1721,10 +1551,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0362"
    },
    {
@@ -1735,10 +1564,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0363"
    },
    {
@@ -1749,10 +1577,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0364"
    },
    {
@@ -1763,10 +1590,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0365"
    },
    {
@@ -1777,10 +1603,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0366"
    },
    {
@@ -1791,10 +1616,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0367"
    },
    {
@@ -1805,10 +1629,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0368"
    },
    {
@@ -1819,10 +1642,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0369"
    },
    {
@@ -1833,10 +1655,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0370"
    },
    {
@@ -1847,10 +1668,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0371"
    }
   ]
@@ -1980,19 +1800,6 @@
   "attributeCount": 77,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703070",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003070",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803070",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2003,7 +1810,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703070",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003070",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803070",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2026,8 +1846,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "BOILER",
@@ -2056,38 +1875,10 @@
     "Statutory inspection required",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-BLR-005-ASM-001",
-    "UT-STM-BLR-005-ASM-002",
-    "UT-STM-BLR-005-ASM-003",
-    "UT-STM-BLR-005-ASM-004",
-    "UT-STM-BLR-005-ASM-005",
-    "UT-STM-BLR-005-ASM-006",
-    "UT-STM-BLR-005-ASM-007",
-    "UT-STM-BLR-005-ASM-008",
-    "UT-STM-BLR-005-ASM-009",
-    "UT-STM-BLR-005-ASM-010",
-    "UT-STM-BLR-005-ASM-011",
-    "UT-STM-BLR-005-ASM-012",
-    "UT-STM-BLR-005-ASM-013",
-    "UT-STM-BLR-005-ASM-014",
-    "UT-STM-BLR-005-ASM-015",
-    "UT-STM-BLR-005-ASM-016"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "boiler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 16
   },
@@ -2100,10 +1891,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0356"
    },
    {
@@ -2114,10 +1904,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0357"
    },
    {
@@ -2128,10 +1917,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0358"
    },
    {
@@ -2142,10 +1930,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0359"
    },
    {
@@ -2156,10 +1943,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0360"
    },
    {
@@ -2170,10 +1956,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0361"
    },
    {
@@ -2184,10 +1969,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0362"
    },
    {
@@ -2198,10 +1982,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0363"
    },
    {
@@ -2212,10 +1995,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0364"
    },
    {
@@ -2226,10 +2008,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0365"
    },
    {
@@ -2240,10 +2021,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0366"
    },
    {
@@ -2254,10 +2034,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0367"
    },
    {
@@ -2268,10 +2047,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0368"
    },
    {
@@ -2282,10 +2060,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0369"
    },
    {
@@ -2296,10 +2073,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0370"
    },
    {
@@ -2310,10 +2086,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0371"
    }
   ]
@@ -2443,19 +2218,6 @@
   "attributeCount": 77,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703070",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003070",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803070",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2466,7 +2228,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703070",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003070",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803070",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2489,8 +2264,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "BOILER",
@@ -2519,38 +2293,10 @@
     "Statutory inspection required",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-BLR-006-ASM-001",
-    "UT-STM-BLR-006-ASM-002",
-    "UT-STM-BLR-006-ASM-003",
-    "UT-STM-BLR-006-ASM-004",
-    "UT-STM-BLR-006-ASM-005",
-    "UT-STM-BLR-006-ASM-006",
-    "UT-STM-BLR-006-ASM-007",
-    "UT-STM-BLR-006-ASM-008",
-    "UT-STM-BLR-006-ASM-009",
-    "UT-STM-BLR-006-ASM-010",
-    "UT-STM-BLR-006-ASM-011",
-    "UT-STM-BLR-006-ASM-012",
-    "UT-STM-BLR-006-ASM-013",
-    "UT-STM-BLR-006-ASM-014",
-    "UT-STM-BLR-006-ASM-015",
-    "UT-STM-BLR-006-ASM-016"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "boiler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 16
   },
@@ -2563,10 +2309,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0356"
    },
    {
@@ -2577,10 +2322,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0357"
    },
    {
@@ -2591,10 +2335,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0358"
    },
    {
@@ -2605,10 +2348,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0359"
    },
    {
@@ -2619,10 +2361,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0360"
    },
    {
@@ -2633,10 +2374,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0361"
    },
    {
@@ -2647,10 +2387,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0362"
    },
    {
@@ -2661,10 +2400,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0363"
    },
    {
@@ -2675,10 +2413,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0364"
    },
    {
@@ -2689,10 +2426,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0365"
    },
    {
@@ -2703,10 +2439,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0366"
    },
    {
@@ -2717,10 +2452,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0367"
    },
    {
@@ -2731,10 +2465,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0368"
    },
    {
@@ -2745,10 +2478,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0369"
    },
    {
@@ -2759,10 +2491,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0370"
    },
    {
@@ -2773,10 +2504,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0371"
    }
   ]
@@ -2906,19 +2636,6 @@
   "attributeCount": 77,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703070",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003070",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803070",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2929,7 +2646,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703070",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003070",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803070",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2952,8 +2682,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "BOILER",
@@ -2982,38 +2711,10 @@
     "Statutory inspection required",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-BLR-007-ASM-001",
-    "UT-STM-BLR-007-ASM-002",
-    "UT-STM-BLR-007-ASM-003",
-    "UT-STM-BLR-007-ASM-004",
-    "UT-STM-BLR-007-ASM-005",
-    "UT-STM-BLR-007-ASM-006",
-    "UT-STM-BLR-007-ASM-007",
-    "UT-STM-BLR-007-ASM-008",
-    "UT-STM-BLR-007-ASM-009",
-    "UT-STM-BLR-007-ASM-010",
-    "UT-STM-BLR-007-ASM-011",
-    "UT-STM-BLR-007-ASM-012",
-    "UT-STM-BLR-007-ASM-013",
-    "UT-STM-BLR-007-ASM-014",
-    "UT-STM-BLR-007-ASM-015",
-    "UT-STM-BLR-007-ASM-016"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "boiler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 16
   },
@@ -3026,10 +2727,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0356"
    },
    {
@@ -3040,10 +2740,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0357"
    },
    {
@@ -3054,10 +2753,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0358"
    },
    {
@@ -3068,10 +2766,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0359"
    },
    {
@@ -3082,10 +2779,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0360"
    },
    {
@@ -3096,10 +2792,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0361"
    },
    {
@@ -3110,10 +2805,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0362"
    },
    {
@@ -3124,10 +2818,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0363"
    },
    {
@@ -3138,10 +2831,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0364"
    },
    {
@@ -3152,10 +2844,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0365"
    },
    {
@@ -3166,10 +2857,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0366"
    },
    {
@@ -3180,10 +2870,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0367"
    },
    {
@@ -3194,10 +2883,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0368"
    },
    {
@@ -3208,10 +2896,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0369"
    },
    {
@@ -3222,10 +2909,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0370"
    },
    {
@@ -3236,10 +2922,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0371"
    }
   ]
@@ -3369,19 +3054,6 @@
   "attributeCount": 77,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703070",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003070",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803070",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3392,7 +3064,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703070",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003070",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803070",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3415,8 +3100,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "BOILER",
@@ -3445,38 +3129,10 @@
     "Statutory inspection required",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-BLR-008-ASM-001",
-    "UT-STM-BLR-008-ASM-002",
-    "UT-STM-BLR-008-ASM-003",
-    "UT-STM-BLR-008-ASM-004",
-    "UT-STM-BLR-008-ASM-005",
-    "UT-STM-BLR-008-ASM-006",
-    "UT-STM-BLR-008-ASM-007",
-    "UT-STM-BLR-008-ASM-008",
-    "UT-STM-BLR-008-ASM-009",
-    "UT-STM-BLR-008-ASM-010",
-    "UT-STM-BLR-008-ASM-011",
-    "UT-STM-BLR-008-ASM-012",
-    "UT-STM-BLR-008-ASM-013",
-    "UT-STM-BLR-008-ASM-014",
-    "UT-STM-BLR-008-ASM-015",
-    "UT-STM-BLR-008-ASM-016"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "boiler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 16
   },
@@ -3489,10 +3145,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0356"
    },
    {
@@ -3503,10 +3158,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0357"
    },
    {
@@ -3517,10 +3171,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0358"
    },
    {
@@ -3531,10 +3184,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0359"
    },
    {
@@ -3545,10 +3197,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0360"
    },
    {
@@ -3559,10 +3210,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0361"
    },
    {
@@ -3573,10 +3223,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0362"
    },
    {
@@ -3587,10 +3236,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0363"
    },
    {
@@ -3601,10 +3249,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0364"
    },
    {
@@ -3615,10 +3262,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0365"
    },
    {
@@ -3629,10 +3275,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0366"
    },
    {
@@ -3643,10 +3288,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0367"
    },
    {
@@ -3657,10 +3301,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0368"
    },
    {
@@ -3671,10 +3314,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0369"
    },
    {
@@ -3685,10 +3327,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0370"
    },
    {
@@ -3699,10 +3340,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0371"
    }
   ]
@@ -3829,16 +3469,6 @@
   "attributeCount": 81,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704160",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004160"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804160"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3849,7 +3479,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704160",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004160"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804160"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3869,8 +3509,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UTILITY_EQUIPMENT",
@@ -3898,38 +3537,10 @@
     "Statutory inspection required",
     "Storage capacity",
     "Capacity unit"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-AUX-001-ASM-001",
-    "UT-STM-AUX-001-ASM-002",
-    "UT-STM-AUX-001-ASM-003",
-    "UT-STM-AUX-001-ASM-004",
-    "UT-STM-AUX-001-ASM-005",
-    "UT-STM-AUX-001-ASM-006",
-    "UT-STM-AUX-001-ASM-007",
-    "UT-STM-AUX-001-ASM-008",
-    "UT-STM-AUX-001-ASM-009",
-    "UT-STM-AUX-001-ASM-010",
-    "UT-STM-AUX-001-ASM-011",
-    "UT-STM-AUX-001-ASM-012",
-    "UT-STM-AUX-001-ASM-013",
-    "UT-STM-AUX-001-ASM-014",
-    "UT-STM-AUX-001-ASM-015",
-    "UT-STM-AUX-001-ASM-016"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "boiler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 16
   },
@@ -3942,10 +3553,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0356"
    },
    {
@@ -3956,10 +3566,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0357"
    },
    {
@@ -3970,10 +3579,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0358"
    },
    {
@@ -3984,10 +3592,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0359"
    },
    {
@@ -3998,10 +3605,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0360"
    },
    {
@@ -4012,10 +3618,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0361"
    },
    {
@@ -4026,10 +3631,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0362"
    },
    {
@@ -4040,10 +3644,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0363"
    },
    {
@@ -4054,10 +3657,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0364"
    },
    {
@@ -4068,10 +3670,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0365"
    },
    {
@@ -4082,10 +3683,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0366"
    },
    {
@@ -4096,10 +3696,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0367"
    },
    {
@@ -4110,10 +3709,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0368"
    },
    {
@@ -4124,10 +3722,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0369"
    },
    {
@@ -4138,10 +3735,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0370"
    },
    {
@@ -4152,10 +3748,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0371"
    }
   ]
@@ -4276,16 +3871,6 @@
   "attributeCount": 76,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704160",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004160"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804160"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4296,7 +3881,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704160",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004160"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804160"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4315,8 +3910,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UTILITY_EQUIPMENT",
@@ -4343,38 +3937,10 @@
     "Lifecycle status",
     "Statutory inspection required",
     "Treatment capacity"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-AUX-002-ASM-001",
-    "UT-STM-AUX-002-ASM-002",
-    "UT-STM-AUX-002-ASM-003",
-    "UT-STM-AUX-002-ASM-004",
-    "UT-STM-AUX-002-ASM-005",
-    "UT-STM-AUX-002-ASM-006",
-    "UT-STM-AUX-002-ASM-007",
-    "UT-STM-AUX-002-ASM-008",
-    "UT-STM-AUX-002-ASM-009",
-    "UT-STM-AUX-002-ASM-010",
-    "UT-STM-AUX-002-ASM-011",
-    "UT-STM-AUX-002-ASM-012",
-    "UT-STM-AUX-002-ASM-013",
-    "UT-STM-AUX-002-ASM-014",
-    "UT-STM-AUX-002-ASM-015",
-    "UT-STM-AUX-002-ASM-016"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "boiler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 16
   },
@@ -4387,10 +3953,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0356"
    },
    {
@@ -4401,10 +3966,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0357"
    },
    {
@@ -4415,10 +3979,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0358"
    },
    {
@@ -4429,10 +3992,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0359"
    },
    {
@@ -4443,10 +4005,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0360"
    },
    {
@@ -4457,10 +4018,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0361"
    },
    {
@@ -4471,10 +4031,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0362"
    },
    {
@@ -4485,10 +4044,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0363"
    },
    {
@@ -4499,10 +4057,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0364"
    },
    {
@@ -4513,10 +4070,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0365"
    },
    {
@@ -4527,10 +4083,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0366"
    },
    {
@@ -4541,10 +4096,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0367"
    },
    {
@@ -4555,10 +4109,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0368"
    },
    {
@@ -4569,10 +4122,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0369"
    },
    {
@@ -4583,10 +4135,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0370"
    },
    {
@@ -4597,10 +4148,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0371"
    }
   ]
@@ -4713,16 +4263,6 @@
   "attributeCount": 70,
   "requiredAttributeCount": 6,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704160",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004160"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804160"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4733,7 +4273,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704160",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004160"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804160"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4751,8 +4301,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UTILITY_EQUIPMENT",
@@ -4778,38 +4327,10 @@
     "Asset name",
     "Lifecycle status",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-AUX-003-ASM-001",
-    "UT-STM-AUX-003-ASM-002",
-    "UT-STM-AUX-003-ASM-003",
-    "UT-STM-AUX-003-ASM-004",
-    "UT-STM-AUX-003-ASM-005",
-    "UT-STM-AUX-003-ASM-006",
-    "UT-STM-AUX-003-ASM-007",
-    "UT-STM-AUX-003-ASM-008",
-    "UT-STM-AUX-003-ASM-009",
-    "UT-STM-AUX-003-ASM-010",
-    "UT-STM-AUX-003-ASM-011",
-    "UT-STM-AUX-003-ASM-012",
-    "UT-STM-AUX-003-ASM-013",
-    "UT-STM-AUX-003-ASM-014",
-    "UT-STM-AUX-003-ASM-015",
-    "UT-STM-AUX-003-ASM-016"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "boiler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 16
   },
@@ -4822,10 +4343,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0356"
    },
    {
@@ -4836,10 +4356,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0357"
    },
    {
@@ -4850,10 +4369,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0358"
    },
    {
@@ -4864,10 +4382,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0359"
    },
    {
@@ -4878,10 +4395,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0360"
    },
    {
@@ -4892,10 +4408,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0361"
    },
    {
@@ -4906,10 +4421,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0362"
    },
    {
@@ -4920,10 +4434,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0363"
    },
    {
@@ -4934,10 +4447,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0364"
    },
    {
@@ -4948,10 +4460,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0365"
    },
    {
@@ -4962,10 +4473,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0366"
    },
    {
@@ -4976,10 +4486,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0367"
    },
    {
@@ -4990,10 +4499,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0368"
    },
    {
@@ -5004,10 +4512,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0369"
    },
    {
@@ -5018,10 +4525,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0370"
    },
    {
@@ -5032,10 +4538,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0371"
    }
   ]
@@ -5162,16 +4667,6 @@
   "attributeCount": 81,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704160",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004160"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804160"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -5182,7 +4677,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704160",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004160"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804160"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -5202,8 +4707,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UTILITY_EQUIPMENT",
@@ -5231,32 +4735,10 @@
     "Statutory inspection required",
     "Storage capacity",
     "Capacity unit"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-AUX-004-ASM-001",
-    "UT-STM-AUX-004-ASM-002",
-    "UT-STM-AUX-004-ASM-003",
-    "UT-STM-AUX-004-ASM-004",
-    "UT-STM-AUX-004-ASM-005",
-    "UT-STM-AUX-004-ASM-006",
-    "UT-STM-AUX-004-ASM-007",
-    "UT-STM-AUX-004-ASM-008",
-    "UT-STM-AUX-004-ASM-009",
-    "UT-STM-AUX-004-ASM-010"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "tank"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 10
   },
@@ -5269,10 +4751,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0049"
    },
    {
@@ -5283,10 +4764,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0050"
    },
    {
@@ -5297,10 +4777,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0051"
    },
    {
@@ -5311,10 +4790,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0052"
    },
    {
@@ -5325,10 +4803,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0053"
    },
    {
@@ -5339,10 +4816,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0054"
    },
    {
@@ -5353,10 +4829,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0055"
    },
    {
@@ -5367,10 +4842,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0056"
    },
    {
@@ -5381,10 +4855,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0057"
    },
    {
@@ -5395,10 +4868,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0058"
    }
   ]
@@ -5521,16 +4993,6 @@
   "attributeCount": 78,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704160",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004160"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804160"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -5541,7 +5003,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704160",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004160"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804160"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -5560,8 +5032,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UTILITY_EQUIPMENT",
@@ -5588,38 +5059,10 @@
     "Lifecycle status",
     "Statutory inspection required",
     "Conveyor type"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-AUX-005-ASM-001",
-    "UT-STM-AUX-005-ASM-002",
-    "UT-STM-AUX-005-ASM-003",
-    "UT-STM-AUX-005-ASM-004",
-    "UT-STM-AUX-005-ASM-005",
-    "UT-STM-AUX-005-ASM-006",
-    "UT-STM-AUX-005-ASM-007",
-    "UT-STM-AUX-005-ASM-008",
-    "UT-STM-AUX-005-ASM-009",
-    "UT-STM-AUX-005-ASM-010",
-    "UT-STM-AUX-005-ASM-011",
-    "UT-STM-AUX-005-ASM-012",
-    "UT-STM-AUX-005-ASM-013",
-    "UT-STM-AUX-005-ASM-014",
-    "UT-STM-AUX-005-ASM-015",
-    "UT-STM-AUX-005-ASM-016"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "boiler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 16
   },
@@ -5632,10 +5075,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0356"
    },
    {
@@ -5646,10 +5088,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0357"
    },
    {
@@ -5660,10 +5101,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0358"
    },
    {
@@ -5674,10 +5114,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0359"
    },
    {
@@ -5688,10 +5127,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0360"
    },
    {
@@ -5702,10 +5140,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0361"
    },
    {
@@ -5716,10 +5153,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0362"
    },
    {
@@ -5730,10 +5166,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0363"
    },
    {
@@ -5744,10 +5179,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0364"
    },
    {
@@ -5758,10 +5192,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0365"
    },
    {
@@ -5772,10 +5205,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0366"
    },
    {
@@ -5786,10 +5218,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0367"
    },
    {
@@ -5800,10 +5231,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0368"
    },
    {
@@ -5814,10 +5244,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0369"
    },
    {
@@ -5828,10 +5257,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0370"
    },
    {
@@ -5842,10 +5270,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0371"
    }
   ]
@@ -5971,16 +5398,6 @@
   "attributeCount": 77,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704160",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004160"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804160"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -5991,7 +5408,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704160",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004160"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804160"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -6012,8 +5439,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UTILITY_EQUIPMENT",
@@ -6042,38 +5468,10 @@
     "Boiler type",
     "Fuel / energy source",
     "Statutory inspection required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-AUX-006-ASM-001",
-    "UT-STM-AUX-006-ASM-002",
-    "UT-STM-AUX-006-ASM-003",
-    "UT-STM-AUX-006-ASM-004",
-    "UT-STM-AUX-006-ASM-005",
-    "UT-STM-AUX-006-ASM-006",
-    "UT-STM-AUX-006-ASM-007",
-    "UT-STM-AUX-006-ASM-008",
-    "UT-STM-AUX-006-ASM-009",
-    "UT-STM-AUX-006-ASM-010",
-    "UT-STM-AUX-006-ASM-011",
-    "UT-STM-AUX-006-ASM-012",
-    "UT-STM-AUX-006-ASM-013",
-    "UT-STM-AUX-006-ASM-014",
-    "UT-STM-AUX-006-ASM-015",
-    "UT-STM-AUX-006-ASM-016"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "boiler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 16
   },
@@ -6086,10 +5484,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0356"
    },
    {
@@ -6100,10 +5497,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0357"
    },
    {
@@ -6114,10 +5510,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0358"
    },
    {
@@ -6128,10 +5523,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0359"
    },
    {
@@ -6142,10 +5536,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0360"
    },
    {
@@ -6156,10 +5549,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0361"
    },
    {
@@ -6170,10 +5562,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0362"
    },
    {
@@ -6184,10 +5575,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0363"
    },
    {
@@ -6198,10 +5588,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0364"
    },
    {
@@ -6212,10 +5601,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0365"
    },
    {
@@ -6226,10 +5614,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0366"
    },
    {
@@ -6240,10 +5627,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0367"
    },
    {
@@ -6254,10 +5640,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0368"
    },
    {
@@ -6268,10 +5653,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0369"
    },
    {
@@ -6282,10 +5666,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0370"
    },
    {
@@ -6296,10 +5679,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0371"
    }
   ]
@@ -6426,16 +5808,6 @@
   "attributeCount": 81,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704160",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004160"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804160"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -6446,7 +5818,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704160",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004160"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804160"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -6466,8 +5848,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UTILITY_EQUIPMENT",
@@ -6495,44 +5876,10 @@
     "Statutory inspection required",
     "Storage capacity",
     "Capacity unit"
-   ],
-   "release": "2026-10-28"
-  },
-  "candidateExtension": {
-   "basisClassCode": "UT-STM-AUX-001",
-   "attributeProfileReviewRequired": true,
-   "financeReviewRequired": true,
-   "status": "DRAFT_CANDIDATE"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-AUX-007-ASM-001",
-    "UT-STM-AUX-007-ASM-002",
-    "UT-STM-AUX-007-ASM-003",
-    "UT-STM-AUX-007-ASM-004",
-    "UT-STM-AUX-007-ASM-005",
-    "UT-STM-AUX-007-ASM-006",
-    "UT-STM-AUX-007-ASM-007",
-    "UT-STM-AUX-007-ASM-008",
-    "UT-STM-AUX-007-ASM-009",
-    "UT-STM-AUX-007-ASM-010",
-    "UT-STM-AUX-007-ASM-011",
-    "UT-STM-AUX-007-ASM-012",
-    "UT-STM-AUX-007-ASM-013",
-    "UT-STM-AUX-007-ASM-014",
-    "UT-STM-AUX-007-ASM-015",
-    "UT-STM-AUX-007-ASM-016"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "boiler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 16
   },
@@ -6545,10 +5892,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0356"
    },
    {
@@ -6559,10 +5905,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0357"
    },
    {
@@ -6573,10 +5918,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0358"
    },
    {
@@ -6587,10 +5931,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0359"
    },
    {
@@ -6601,10 +5944,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0360"
    },
    {
@@ -6615,10 +5957,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0361"
    },
    {
@@ -6629,10 +5970,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0362"
    },
    {
@@ -6643,10 +5983,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0363"
    },
    {
@@ -6657,10 +5996,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0364"
    },
    {
@@ -6671,10 +6009,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0365"
    },
    {
@@ -6685,10 +6022,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0366"
    },
    {
@@ -6699,10 +6035,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0367"
    },
    {
@@ -6713,10 +6048,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0368"
    },
    {
@@ -6727,10 +6061,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0369"
    },
    {
@@ -6741,10 +6074,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0370"
    },
    {
@@ -6755,13 +6087,13 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0371"
    }
-  ]
+  ],
+  "variantOf": "UT-STM-AUX-001"
  },
  {
   "code": "UT-STM-AUX-008",
@@ -6885,16 +6217,6 @@
   "attributeCount": 81,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704160",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004160"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804160"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -6905,7 +6227,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704160",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004160"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804160"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -6925,8 +6257,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UTILITY_EQUIPMENT",
@@ -6954,44 +6285,10 @@
     "Statutory inspection required",
     "Storage capacity",
     "Capacity unit"
-   ],
-   "release": "2026-10-28"
-  },
-  "candidateExtension": {
-   "basisClassCode": "UT-STM-AUX-001",
-   "attributeProfileReviewRequired": true,
-   "financeReviewRequired": true,
-   "status": "DRAFT_CANDIDATE"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-AUX-008-ASM-001",
-    "UT-STM-AUX-008-ASM-002",
-    "UT-STM-AUX-008-ASM-003",
-    "UT-STM-AUX-008-ASM-004",
-    "UT-STM-AUX-008-ASM-005",
-    "UT-STM-AUX-008-ASM-006",
-    "UT-STM-AUX-008-ASM-007",
-    "UT-STM-AUX-008-ASM-008",
-    "UT-STM-AUX-008-ASM-009",
-    "UT-STM-AUX-008-ASM-010",
-    "UT-STM-AUX-008-ASM-011",
-    "UT-STM-AUX-008-ASM-012",
-    "UT-STM-AUX-008-ASM-013",
-    "UT-STM-AUX-008-ASM-014",
-    "UT-STM-AUX-008-ASM-015",
-    "UT-STM-AUX-008-ASM-016"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "boiler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 16
   },
@@ -7004,10 +6301,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0356"
    },
    {
@@ -7018,10 +6314,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0357"
    },
    {
@@ -7032,10 +6327,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0358"
    },
    {
@@ -7046,10 +6340,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0359"
    },
    {
@@ -7060,10 +6353,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0360"
    },
    {
@@ -7074,10 +6366,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0361"
    },
    {
@@ -7088,10 +6379,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0362"
    },
    {
@@ -7102,10 +6392,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0363"
    },
    {
@@ -7116,10 +6405,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0364"
    },
    {
@@ -7130,10 +6418,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0365"
    },
    {
@@ -7144,10 +6431,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0366"
    },
    {
@@ -7158,10 +6444,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0367"
    },
    {
@@ -7172,10 +6457,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0368"
    },
    {
@@ -7186,10 +6470,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0369"
    },
    {
@@ -7200,10 +6483,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0370"
    },
    {
@@ -7214,13 +6496,13 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0371"
    }
-  ]
+  ],
+  "variantOf": "UT-STM-AUX-001"
  },
  {
   "code": "UT-STM-AUX-009",
@@ -7344,16 +6626,6 @@
   "attributeCount": 81,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704160",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004160"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804160"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -7364,7 +6636,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704160",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004160"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804160"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -7384,8 +6666,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UTILITY_EQUIPMENT",
@@ -7413,35 +6694,10 @@
     "Statutory inspection required",
     "Storage capacity",
     "Capacity unit"
-   ],
-   "release": "2026-10-28"
-  },
-  "candidateExtension": {
-   "basisClassCode": "UT-STM-AUX-001",
-   "attributeProfileReviewRequired": true,
-   "financeReviewRequired": true,
-   "status": "DRAFT_CANDIDATE"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-AUX-009-ASM-001",
-    "UT-STM-AUX-009-ASM-002",
-    "UT-STM-AUX-009-ASM-003",
-    "UT-STM-AUX-009-ASM-004",
-    "UT-STM-AUX-009-ASM-005",
-    "UT-STM-AUX-009-ASM-006",
-    "UT-STM-AUX-009-ASM-007"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "exchanger"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 7
   },
@@ -7454,10 +6710,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0103"
    },
    {
@@ -7468,10 +6723,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0104"
    },
    {
@@ -7482,10 +6736,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0105"
    },
    {
@@ -7496,10 +6749,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0106"
    },
    {
@@ -7510,10 +6762,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0107"
    },
    {
@@ -7524,10 +6775,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0108"
    },
    {
@@ -7538,13 +6788,13 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "exchanger",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0109"
    }
-  ]
+  ],
+  "variantOf": "UT-STM-AUX-001"
  },
  {
   "code": "UT-STM-AUX-010",
@@ -7668,16 +6918,6 @@
   "attributeCount": 81,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10704160",
-    "10901020"
-   ],
-   "depreciationGLCandidates": [
-    "61004160"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10804160"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -7688,7 +6928,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10704160",
+    "10901020"
+   ],
+   "suggestedDepreciationGL": [
+    "61004160"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10804160"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -7708,8 +6958,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "UTILITY_EQUIPMENT",
@@ -7737,44 +6986,10 @@
     "Statutory inspection required",
     "Storage capacity",
     "Capacity unit"
-   ],
-   "release": "2026-10-28"
-  },
-  "candidateExtension": {
-   "basisClassCode": "UT-STM-AUX-001",
-   "attributeProfileReviewRequired": true,
-   "financeReviewRequired": true,
-   "status": "DRAFT_CANDIDATE"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "UT-STM-AUX-010-ASM-001",
-    "UT-STM-AUX-010-ASM-002",
-    "UT-STM-AUX-010-ASM-003",
-    "UT-STM-AUX-010-ASM-004",
-    "UT-STM-AUX-010-ASM-005",
-    "UT-STM-AUX-010-ASM-006",
-    "UT-STM-AUX-010-ASM-007",
-    "UT-STM-AUX-010-ASM-008",
-    "UT-STM-AUX-010-ASM-009",
-    "UT-STM-AUX-010-ASM-010",
-    "UT-STM-AUX-010-ASM-011",
-    "UT-STM-AUX-010-ASM-012",
-    "UT-STM-AUX-010-ASM-013",
-    "UT-STM-AUX-010-ASM-014",
-    "UT-STM-AUX-010-ASM-015",
-    "UT-STM-AUX-010-ASM-016"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "boiler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 16
   },
@@ -7787,10 +7002,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0356"
    },
    {
@@ -7801,10 +7015,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0357"
    },
    {
@@ -7815,10 +7028,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0358"
    },
    {
@@ -7829,10 +7041,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0359"
    },
    {
@@ -7843,10 +7054,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0360"
    },
    {
@@ -7857,10 +7067,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0361"
    },
    {
@@ -7871,10 +7080,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0362"
    },
    {
@@ -7885,10 +7093,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0363"
    },
    {
@@ -7899,10 +7106,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0364"
    },
    {
@@ -7913,10 +7119,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0365"
    },
    {
@@ -7927,10 +7132,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0366"
    },
    {
@@ -7941,10 +7145,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0367"
    },
    {
@@ -7955,10 +7158,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0368"
    },
    {
@@ -7969,10 +7171,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0369"
    },
    {
@@ -7983,10 +7184,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0370"
    },
    {
@@ -7997,12 +7197,12 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "boiler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0371"
    }
-  ]
+  ],
+  "variantOf": "UT-STM-AUX-001"
  }
 ]

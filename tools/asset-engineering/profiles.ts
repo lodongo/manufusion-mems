@@ -2,7 +2,7 @@
 //
 // A task names the profiles that describe how the work exposes people (an isolated intrusive job, a live electrical
 // measurement, a lift, a pressure boundary opening...). Each profile resolves, for the assembly at hand, to one SAF hazard,
-// its hazardous energy source, candidate injuries, an initial rating on the SAF matrix factors (P, S, E, A) and the
+// its hazardous energy source, potential injuries, an initial rating on the SAF matrix factors (P, S, E, A) and the
 // controls from the matching SAF control pack in hierarchy order, each with an instruction specific to the task context.
 // Profiles also carry the facts the SAF task decision tree asks about, so the verdict is derived, not typed.
 //

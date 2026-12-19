@@ -1,9 +1,9 @@
 {
  "metadataKey": "assetEngineeringLibrary",
  "schemaVersion": "2.0.0",
- "libraryVersion": "2026.12.18-one-library",
+ "libraryVersion": "2026.12.19",
  "displayName": "Asset Engineering Library",
- "description": "FMEA-led asset maintenance reference: sectors and assets, their assemblies, failure modes, maintenance activities by subcategory and activity type, ordered and timed tasks with measurements, hazardous energy, task-level risk assessment with the mitigation hierarchy and the SAF decision-tree verdict. Includes the MEMS Universal Maintenance Program v2 catalogue, mapped to assemblies and completed with risk scores, energy, verdicts and FMEA links. Reference data only: sites adopt, re-rate against their own matrix and approve before execution.",
+ "description": "FMEA-led asset maintenance reference: sectors and assets, their assemblies, failure modes, maintenance activities by subcategory and activity type, ordered and timed tasks with measurements, hazardous energy, task-level risk assessment with the mitigation hierarchy and the SAF decision-tree verdict. Includes the MEMS Universal Maintenance Program, mapped to assemblies and completed with risk scores, energy, verdicts and FMEA links. Reference data only: sites adopt, re-rate against their own matrix and approve before execution.",
  "limitations": [
   "Reference engineering content, not a certified procedure. Installed equipment manuals, OEM limits, site isolation procedures and legal requirements govern and must be checked at adoption.",
   "Risk ratings use the SAF default matrix and a published reference rule for mitigation effect; each site re-rates against its approved organization matrix.",
@@ -11,7 +11,7 @@
   "Frequencies are reference starting points; set them from OEM data, operating context, criticality and condition history.",
   "Step minutes are planning estimates for one accessible item, not an OEM time study; they exclude waiting, permits, cure times and laboratory lead times.",
   "Measurement limits are deliberately left to the installed equipment specification: no automatic pass without approved limits.",
-  "Tasks imported from the v2 catalogue keep its stable identifiers; their hazard ratings, energy sources, decision answers and FMEA links were derived here and need the same site review."
+  "Tasks from the MEMS Universal Maintenance Program keep its stable identifiers; their hazard ratings, energy sources, decision answers and FMEA links were derived here and need the same site review."
  ],
  "references": [
   "IEC 60812 Failure modes and effects analysis",

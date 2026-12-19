@@ -77,9 +77,6 @@
   "attributeCount": 42,
   "requiredAttributeCount": 4,
   "accountingIntegration": {
-   "assetGLCandidates": [],
-   "depreciationGLCandidates": [],
-   "accumulatedDepreciationCandidates": [],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -91,7 +88,10 @@
    ],
    "requiresFinanceApproval": true,
    "classificationDoesNotDetermineRecognition": true,
-   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED",
+   "suggestedAssetGL": [],
+   "suggestedDepreciationGL": [],
+   "suggestedAccumulatedDepreciationGL": []
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -107,8 +107,7 @@
     "serial_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy."
   },
   "setupGuidance": {
    "id": "REUSABLE_SERVICE_TOOL",
@@ -130,8 +129,7 @@
     "Lifecycle status",
     "Tool construction / variant",
     "Refrigerant compatibility"
-   ],
-   "release": "2026-11-16"
+   ]
   },
   "maintenanceUse": {
    "eligible": true,
@@ -145,16 +143,7 @@
     "ATT-TLG-018",
     "ATT-TLG-028",
     "ATT-INS-006"
-   ],
-   "reviewStatus": "PROPOSED_EXTENSION"
-  },
-  "maintenanceExtension": {
-   "scope": "WHOLE_ASSET",
-   "assemblyCodes": [],
-   "wholeAssetMaintenanceTypeCode": "ASM-T-0940",
-   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
    "scope": "WHOLE_ASSET",
@@ -240,9 +229,6 @@
   "attributeCount": 41,
   "requiredAttributeCount": 4,
   "accountingIntegration": {
-   "assetGLCandidates": [],
-   "depreciationGLCandidates": [],
-   "accumulatedDepreciationCandidates": [],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -254,7 +240,10 @@
    ],
    "requiresFinanceApproval": true,
    "classificationDoesNotDetermineRecognition": true,
-   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED",
+   "suggestedAssetGL": [],
+   "suggestedDepreciationGL": [],
+   "suggestedAccumulatedDepreciationGL": []
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -269,8 +258,7 @@
     "serial_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy."
   },
   "setupGuidance": {
    "id": "REUSABLE_SERVICE_TOOL",
@@ -292,8 +280,7 @@
     "Lifecycle status",
     "Tool construction / variant",
     "Refrigerant compatibility"
-   ],
-   "release": "2026-11-16"
+   ]
   },
   "maintenanceUse": {
    "eligible": true,
@@ -309,16 +296,7 @@
     "ATT-TLG-027",
     "ATT-TLG-018",
     "ATT-TLG-028"
-   ],
-   "reviewStatus": "PROPOSED_EXTENSION"
-  },
-  "maintenanceExtension": {
-   "scope": "WHOLE_ASSET",
-   "assemblyCodes": [],
-   "wholeAssetMaintenanceTypeCode": "ASM-T-0941",
-   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
    "scope": "WHOLE_ASSET",
@@ -404,9 +382,6 @@
   "attributeCount": 41,
   "requiredAttributeCount": 4,
   "accountingIntegration": {
-   "assetGLCandidates": [],
-   "depreciationGLCandidates": [],
-   "accumulatedDepreciationCandidates": [],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -418,7 +393,10 @@
    ],
    "requiresFinanceApproval": true,
    "classificationDoesNotDetermineRecognition": true,
-   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED",
+   "suggestedAssetGL": [],
+   "suggestedDepreciationGL": [],
+   "suggestedAccumulatedDepreciationGL": []
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -433,8 +411,7 @@
     "serial_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy."
   },
   "setupGuidance": {
    "id": "REUSABLE_SERVICE_TOOL",
@@ -456,8 +433,7 @@
     "Lifecycle status",
     "Tool construction / variant",
     "Refrigerant compatibility"
-   ],
-   "release": "2026-11-16"
+   ]
   },
   "maintenanceUse": {
    "eligible": true,
@@ -472,16 +448,7 @@
     "ATT-TLG-027",
     "ATT-TLG-018",
     "ATT-TLG-028"
-   ],
-   "reviewStatus": "PROPOSED_EXTENSION"
-  },
-  "maintenanceExtension": {
-   "scope": "WHOLE_ASSET",
-   "assemblyCodes": [],
-   "wholeAssetMaintenanceTypeCode": "ASM-T-0942",
-   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
    "scope": "WHOLE_ASSET",
@@ -567,9 +534,6 @@
   "attributeCount": 41,
   "requiredAttributeCount": 4,
   "accountingIntegration": {
-   "assetGLCandidates": [],
-   "depreciationGLCandidates": [],
-   "accumulatedDepreciationCandidates": [],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -581,7 +545,10 @@
    ],
    "requiresFinanceApproval": true,
    "classificationDoesNotDetermineRecognition": true,
-   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED",
+   "suggestedAssetGL": [],
+   "suggestedDepreciationGL": [],
+   "suggestedAccumulatedDepreciationGL": []
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -596,8 +563,7 @@
     "serial_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy."
   },
   "setupGuidance": {
    "id": "REUSABLE_SERVICE_TOOL",
@@ -619,8 +585,7 @@
     "Lifecycle status",
     "Tool construction / variant",
     "Working size or size range"
-   ],
-   "release": "2026-11-16"
+   ]
   },
   "maintenanceUse": {
    "eligible": true,
@@ -634,16 +599,7 @@
     "ATT-TLG-012",
     "ATT-TLG-002",
     "ATT-PHY-006"
-   ],
-   "reviewStatus": "PROPOSED_EXTENSION"
-  },
-  "maintenanceExtension": {
-   "scope": "WHOLE_ASSET",
-   "assemblyCodes": [],
-   "wholeAssetMaintenanceTypeCode": "ASM-T-0943",
-   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
    "scope": "WHOLE_ASSET",
@@ -729,9 +685,6 @@
   "attributeCount": 41,
   "requiredAttributeCount": 4,
   "accountingIntegration": {
-   "assetGLCandidates": [],
-   "depreciationGLCandidates": [],
-   "accumulatedDepreciationCandidates": [],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -743,7 +696,10 @@
    ],
    "requiresFinanceApproval": true,
    "classificationDoesNotDetermineRecognition": true,
-   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED",
+   "suggestedAssetGL": [],
+   "suggestedDepreciationGL": [],
+   "suggestedAccumulatedDepreciationGL": []
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -758,8 +714,7 @@
     "serial_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy."
   },
   "setupGuidance": {
    "id": "REUSABLE_SERVICE_TOOL",
@@ -781,8 +736,7 @@
     "Lifecycle status",
     "Tool construction / variant",
     "Rated working capacity (with unit)"
-   ],
-   "release": "2026-11-16"
+   ]
   },
   "maintenanceUse": {
    "eligible": true,
@@ -802,16 +756,7 @@
     "ATT-TLG-014",
     "ATT-PHY-006",
     "ATT-TLG-012"
-   ],
-   "reviewStatus": "PROPOSED_EXTENSION"
-  },
-  "maintenanceExtension": {
-   "scope": "WHOLE_ASSET",
-   "assemblyCodes": [],
-   "wholeAssetMaintenanceTypeCode": "ASM-T-0944",
-   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
    "scope": "WHOLE_ASSET",
@@ -897,9 +842,6 @@
   "attributeCount": 41,
   "requiredAttributeCount": 4,
   "accountingIntegration": {
-   "assetGLCandidates": [],
-   "depreciationGLCandidates": [],
-   "accumulatedDepreciationCandidates": [],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -911,7 +853,10 @@
    ],
    "requiresFinanceApproval": true,
    "classificationDoesNotDetermineRecognition": true,
-   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED",
+   "suggestedAssetGL": [],
+   "suggestedDepreciationGL": [],
+   "suggestedAccumulatedDepreciationGL": []
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -926,8 +871,7 @@
     "serial_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy."
   },
   "setupGuidance": {
    "id": "REUSABLE_SERVICE_TOOL",
@@ -949,8 +893,7 @@
     "Lifecycle status",
     "Tool construction / variant",
     "Working size or size range"
-   ],
-   "release": "2026-11-16"
+   ]
   },
   "maintenanceUse": {
    "eligible": true,
@@ -963,16 +906,7 @@
     "ATT-TLG-012",
     "ATT-PHY-006",
     "ATT-TLG-002"
-   ],
-   "reviewStatus": "PROPOSED_EXTENSION"
-  },
-  "maintenanceExtension": {
-   "scope": "WHOLE_ASSET",
-   "assemblyCodes": [],
-   "wholeAssetMaintenanceTypeCode": "ASM-T-0945",
-   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
    "scope": "WHOLE_ASSET",
@@ -1058,9 +992,6 @@
   "attributeCount": 41,
   "requiredAttributeCount": 4,
   "accountingIntegration": {
-   "assetGLCandidates": [],
-   "depreciationGLCandidates": [],
-   "accumulatedDepreciationCandidates": [],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1072,7 +1003,10 @@
    ],
    "requiresFinanceApproval": true,
    "classificationDoesNotDetermineRecognition": true,
-   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED"
+   "mappingStatus": "UNMAPPED_REVIEW_REQUIRED",
+   "suggestedAssetGL": [],
+   "suggestedDepreciationGL": [],
+   "suggestedAccumulatedDepreciationGL": []
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1087,8 +1021,7 @@
     "serial_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Track individual or pooled reusable tools according to the organization’s control policy."
   },
   "setupGuidance": {
    "id": "REUSABLE_SERVICE_TOOL",
@@ -1110,8 +1043,7 @@
     "Lifecycle status",
     "Tool construction / variant",
     "Compatible gas or gas mixture"
-   ],
-   "release": "2026-11-16"
+   ]
   },
   "maintenanceUse": {
    "eligible": true,
@@ -1123,16 +1055,7 @@
     "ATT-TLG-029",
     "ATT-TLG-018",
     "ATT-TLG-028"
-   ],
-   "reviewStatus": "PROPOSED_EXTENSION"
-  },
-  "maintenanceExtension": {
-   "scope": "WHOLE_ASSET",
-   "assemblyCodes": [],
-   "wholeAssetMaintenanceTypeCode": "ASM-T-0946",
-   "mappingBasis": "Simple or non-dismantlable asset; inspect whole tool; actual OEM restrictions apply",
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
    "scope": "WHOLE_ASSET",

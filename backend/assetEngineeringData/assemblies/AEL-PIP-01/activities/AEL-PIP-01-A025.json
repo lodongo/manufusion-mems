@@ -45,7 +45,7 @@
  "status": "AUTHORED",
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
+  "version": "",
   "activityId": "6089cb36-77b4-5465-aae0-5f0baca52ad0"
  },
  "tasks": [
@@ -939,7 +939,7 @@
    "activityCode": "AEL-PIP-01-A025",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
+    "version": "",
     "activityId": "6089cb36-77b4-5465-aae0-5f0baca52ad0",
     "taskId": "fae28366-06b0-581d-a3a6-3124b014944a",
     "patternId": "777631a6-8b56-53ed-85b8-f427e5c397fa"

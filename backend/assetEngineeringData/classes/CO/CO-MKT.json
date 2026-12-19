@@ -107,16 +107,6 @@
   "attributeCount": 61,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707130",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007130"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807130"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -127,7 +117,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707130",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007130"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807130"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -149,8 +149,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MERCHANDISING_COOLER",
@@ -180,34 +179,10 @@
     "Placement agreement",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-MKT-COL-001-ASM-001",
-    "CO-MKT-COL-001-ASM-002",
-    "CO-MKT-COL-001-ASM-003",
-    "CO-MKT-COL-001-ASM-004",
-    "CO-MKT-COL-001-ASM-005",
-    "CO-MKT-COL-001-ASM-006",
-    "CO-MKT-COL-001-ASM-007",
-    "CO-MKT-COL-001-ASM-008",
-    "CO-MKT-COL-001-ASM-009",
-    "CO-MKT-COL-001-ASM-010",
-    "CO-MKT-COL-001-ASM-011",
-    "CO-MKT-COL-001-ASM-012"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "refrigeration"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 12
   },
@@ -220,10 +195,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0331"
    },
    {
@@ -234,10 +208,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0332"
    },
    {
@@ -248,10 +221,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0333"
    },
    {
@@ -262,10 +234,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0334"
    },
    {
@@ -276,10 +247,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0335"
    },
    {
@@ -290,10 +260,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0336"
    },
    {
@@ -304,10 +273,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0337"
    },
    {
@@ -318,10 +286,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0338"
    },
    {
@@ -332,10 +299,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0339"
    },
    {
@@ -346,10 +312,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0340"
    },
    {
@@ -360,10 +325,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0341"
    },
    {
@@ -374,10 +338,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0342"
    }
   ]
@@ -487,16 +450,6 @@
   "attributeCount": 61,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707130",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007130"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807130"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -507,7 +460,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707130",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007130"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807130"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -529,8 +492,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MERCHANDISING_COOLER",
@@ -560,34 +522,10 @@
     "Placement agreement",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-MKT-COL-002-ASM-001",
-    "CO-MKT-COL-002-ASM-002",
-    "CO-MKT-COL-002-ASM-003",
-    "CO-MKT-COL-002-ASM-004",
-    "CO-MKT-COL-002-ASM-005",
-    "CO-MKT-COL-002-ASM-006",
-    "CO-MKT-COL-002-ASM-007",
-    "CO-MKT-COL-002-ASM-008",
-    "CO-MKT-COL-002-ASM-009",
-    "CO-MKT-COL-002-ASM-010",
-    "CO-MKT-COL-002-ASM-011",
-    "CO-MKT-COL-002-ASM-012"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "refrigeration"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 12
   },
@@ -600,10 +538,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0331"
    },
    {
@@ -614,10 +551,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0332"
    },
    {
@@ -628,10 +564,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0333"
    },
    {
@@ -642,10 +577,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0334"
    },
    {
@@ -656,10 +590,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0335"
    },
    {
@@ -670,10 +603,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0336"
    },
    {
@@ -684,10 +616,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0337"
    },
    {
@@ -698,10 +629,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0338"
    },
    {
@@ -712,10 +642,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0339"
    },
    {
@@ -726,10 +655,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0340"
    },
    {
@@ -740,10 +668,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0341"
    },
    {
@@ -754,10 +681,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0342"
    }
   ]
@@ -867,16 +793,6 @@
   "attributeCount": 61,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707130",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007130"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807130"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -887,7 +803,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707130",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007130"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807130"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -909,8 +835,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MERCHANDISING_COOLER",
@@ -940,34 +865,10 @@
     "Placement agreement",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-MKT-COL-003-ASM-001",
-    "CO-MKT-COL-003-ASM-002",
-    "CO-MKT-COL-003-ASM-003",
-    "CO-MKT-COL-003-ASM-004",
-    "CO-MKT-COL-003-ASM-005",
-    "CO-MKT-COL-003-ASM-006",
-    "CO-MKT-COL-003-ASM-007",
-    "CO-MKT-COL-003-ASM-008",
-    "CO-MKT-COL-003-ASM-009",
-    "CO-MKT-COL-003-ASM-010",
-    "CO-MKT-COL-003-ASM-011",
-    "CO-MKT-COL-003-ASM-012"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "refrigeration"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 12
   },
@@ -980,10 +881,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0331"
    },
    {
@@ -994,10 +894,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0332"
    },
    {
@@ -1008,10 +907,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0333"
    },
    {
@@ -1022,10 +920,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0334"
    },
    {
@@ -1036,10 +933,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0335"
    },
    {
@@ -1050,10 +946,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0336"
    },
    {
@@ -1064,10 +959,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0337"
    },
    {
@@ -1078,10 +972,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0338"
    },
    {
@@ -1092,10 +985,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0339"
    },
    {
@@ -1106,10 +998,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0340"
    },
    {
@@ -1120,10 +1011,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0341"
    },
    {
@@ -1134,10 +1024,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0342"
    }
   ]
@@ -1247,16 +1136,6 @@
   "attributeCount": 61,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707130",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007130"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807130"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1267,7 +1146,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707130",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007130"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807130"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1289,8 +1178,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MERCHANDISING_COOLER",
@@ -1320,34 +1208,10 @@
     "Placement agreement",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-MKT-COL-004-ASM-001",
-    "CO-MKT-COL-004-ASM-002",
-    "CO-MKT-COL-004-ASM-003",
-    "CO-MKT-COL-004-ASM-004",
-    "CO-MKT-COL-004-ASM-005",
-    "CO-MKT-COL-004-ASM-006",
-    "CO-MKT-COL-004-ASM-007",
-    "CO-MKT-COL-004-ASM-008",
-    "CO-MKT-COL-004-ASM-009",
-    "CO-MKT-COL-004-ASM-010",
-    "CO-MKT-COL-004-ASM-011",
-    "CO-MKT-COL-004-ASM-012"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "refrigeration"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 12
   },
@@ -1360,10 +1224,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0331"
    },
    {
@@ -1374,10 +1237,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0332"
    },
    {
@@ -1388,10 +1250,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0333"
    },
    {
@@ -1402,10 +1263,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0334"
    },
    {
@@ -1416,10 +1276,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0335"
    },
    {
@@ -1430,10 +1289,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0336"
    },
    {
@@ -1444,10 +1302,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0337"
    },
    {
@@ -1458,10 +1315,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0338"
    },
    {
@@ -1472,10 +1328,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0339"
    },
    {
@@ -1486,10 +1341,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0340"
    },
    {
@@ -1500,10 +1354,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0341"
    },
    {
@@ -1514,10 +1367,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0342"
    }
   ]
@@ -1636,16 +1488,6 @@
   "attributeCount": 68,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707130",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007130"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807130"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1656,7 +1498,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707130",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007130"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807130"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1679,8 +1531,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MERCHANDISING_COOLER",
@@ -1711,34 +1562,10 @@
     "Asset name",
     "Lifecycle status",
     "PV peak power"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-MKT-COL-005-ASM-001",
-    "CO-MKT-COL-005-ASM-002",
-    "CO-MKT-COL-005-ASM-003",
-    "CO-MKT-COL-005-ASM-004",
-    "CO-MKT-COL-005-ASM-005",
-    "CO-MKT-COL-005-ASM-006",
-    "CO-MKT-COL-005-ASM-007",
-    "CO-MKT-COL-005-ASM-008",
-    "CO-MKT-COL-005-ASM-009",
-    "CO-MKT-COL-005-ASM-010",
-    "CO-MKT-COL-005-ASM-011",
-    "CO-MKT-COL-005-ASM-012"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "refrigeration"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 12
   },
@@ -1751,10 +1578,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0331"
    },
    {
@@ -1765,10 +1591,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0332"
    },
    {
@@ -1779,10 +1604,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0333"
    },
    {
@@ -1793,10 +1617,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0334"
    },
    {
@@ -1807,10 +1630,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0335"
    },
    {
@@ -1821,10 +1643,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0336"
    },
    {
@@ -1835,10 +1656,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0337"
    },
    {
@@ -1849,10 +1669,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0338"
    },
    {
@@ -1863,10 +1682,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0339"
    },
    {
@@ -1877,10 +1695,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0340"
    },
    {
@@ -1891,10 +1708,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0341"
    },
    {
@@ -1905,10 +1721,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0342"
    }
   ]
@@ -2018,16 +1833,6 @@
   "attributeCount": 61,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707130",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007130"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807130"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2038,7 +1843,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707130",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007130"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807130"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2060,8 +1875,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MERCHANDISING_COOLER",
@@ -2091,34 +1905,10 @@
     "Placement agreement",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-MKT-COL-006-ASM-001",
-    "CO-MKT-COL-006-ASM-002",
-    "CO-MKT-COL-006-ASM-003",
-    "CO-MKT-COL-006-ASM-004",
-    "CO-MKT-COL-006-ASM-005",
-    "CO-MKT-COL-006-ASM-006",
-    "CO-MKT-COL-006-ASM-007",
-    "CO-MKT-COL-006-ASM-008",
-    "CO-MKT-COL-006-ASM-009",
-    "CO-MKT-COL-006-ASM-010",
-    "CO-MKT-COL-006-ASM-011",
-    "CO-MKT-COL-006-ASM-012"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "refrigeration"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 12
   },
@@ -2131,10 +1921,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0331"
    },
    {
@@ -2145,10 +1934,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0332"
    },
    {
@@ -2159,10 +1947,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0333"
    },
    {
@@ -2173,10 +1960,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0334"
    },
    {
@@ -2187,10 +1973,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0335"
    },
    {
@@ -2201,10 +1986,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0336"
    },
    {
@@ -2215,10 +1999,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0337"
    },
    {
@@ -2229,10 +2012,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0338"
    },
    {
@@ -2243,10 +2025,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0339"
    },
    {
@@ -2257,10 +2038,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0340"
    },
    {
@@ -2271,10 +2051,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0341"
    },
    {
@@ -2285,10 +2064,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "refrigeration",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0342"
    }
   ]
@@ -2393,16 +2171,6 @@
   "attributeCount": 57,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707130",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007130"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807130"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2413,7 +2181,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707130",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007130"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807130"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2433,8 +2211,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "OUTLET_ASSET",
@@ -2460,32 +2237,10 @@
     "Asset name",
     "Lifecycle status",
     "Dispense type"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-MKT-DSP-001-ASM-001",
-    "CO-MKT-DSP-001-ASM-002",
-    "CO-MKT-DSP-001-ASM-003",
-    "CO-MKT-DSP-001-ASM-004",
-    "CO-MKT-DSP-001-ASM-005",
-    "CO-MKT-DSP-001-ASM-006",
-    "CO-MKT-DSP-001-ASM-007",
-    "CO-MKT-DSP-001-ASM-008",
-    "CO-MKT-DSP-001-ASM-009",
-    "CO-MKT-DSP-001-ASM-010"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "linear_filler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 10
   },
@@ -2498,10 +2253,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0231"
    },
    {
@@ -2512,10 +2266,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0232"
    },
    {
@@ -2526,10 +2279,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0233"
    },
    {
@@ -2540,10 +2292,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0234"
    },
    {
@@ -2554,10 +2305,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0235"
    },
    {
@@ -2568,10 +2318,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0236"
    },
    {
@@ -2582,10 +2331,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0237"
    },
    {
@@ -2596,10 +2344,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0238"
    },
    {
@@ -2610,10 +2357,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0239"
    },
    {
@@ -2624,10 +2370,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0240"
    }
   ]
@@ -2731,16 +2476,6 @@
   "attributeCount": 57,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707130",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007130"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807130"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2751,7 +2486,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707130",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007130"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807130"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2770,8 +2515,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "OUTLET_ASSET",
@@ -2796,32 +2540,10 @@
     "Branding",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-MKT-DSP-002-ASM-001",
-    "CO-MKT-DSP-002-ASM-002",
-    "CO-MKT-DSP-002-ASM-003",
-    "CO-MKT-DSP-002-ASM-004",
-    "CO-MKT-DSP-002-ASM-005",
-    "CO-MKT-DSP-002-ASM-006",
-    "CO-MKT-DSP-002-ASM-007",
-    "CO-MKT-DSP-002-ASM-008",
-    "CO-MKT-DSP-002-ASM-009",
-    "CO-MKT-DSP-002-ASM-010"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "linear_filler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 10
   },
@@ -2834,10 +2556,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0231"
    },
    {
@@ -2848,10 +2569,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0232"
    },
    {
@@ -2862,10 +2582,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0233"
    },
    {
@@ -2876,10 +2595,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0234"
    },
    {
@@ -2890,10 +2608,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0235"
    },
    {
@@ -2904,10 +2621,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0236"
    },
    {
@@ -2918,10 +2634,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0237"
    },
    {
@@ -2932,10 +2647,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0238"
    },
    {
@@ -2946,10 +2660,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0239"
    },
    {
@@ -2960,10 +2673,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0240"
    }
   ]
@@ -3065,16 +2777,6 @@
   "attributeCount": 56,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707130",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007130"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807130"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3085,7 +2787,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707130",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007130"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807130"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3104,8 +2816,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "OUTLET_ASSET",
@@ -3130,32 +2841,10 @@
     "Branding",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-MKT-DSP-003-ASM-001",
-    "CO-MKT-DSP-003-ASM-002",
-    "CO-MKT-DSP-003-ASM-003",
-    "CO-MKT-DSP-003-ASM-004",
-    "CO-MKT-DSP-003-ASM-005",
-    "CO-MKT-DSP-003-ASM-006",
-    "CO-MKT-DSP-003-ASM-007",
-    "CO-MKT-DSP-003-ASM-008",
-    "CO-MKT-DSP-003-ASM-009",
-    "CO-MKT-DSP-003-ASM-010"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "linear_filler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 10
   },
@@ -3168,10 +2857,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0231"
    },
    {
@@ -3182,10 +2870,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0232"
    },
    {
@@ -3196,10 +2883,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0233"
    },
    {
@@ -3210,10 +2896,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0234"
    },
    {
@@ -3224,10 +2909,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0235"
    },
    {
@@ -3238,10 +2922,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0236"
    },
    {
@@ -3252,10 +2935,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0237"
    },
    {
@@ -3266,10 +2948,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0238"
    },
    {
@@ -3280,10 +2961,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0239"
    },
    {
@@ -3294,10 +2974,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0240"
    }
   ]
@@ -3399,16 +3078,6 @@
   "attributeCount": 56,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707130",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007130"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807130"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3419,7 +3088,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707130",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007130"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807130"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3438,8 +3117,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "OUTLET_ASSET",
@@ -3464,32 +3142,10 @@
     "Branding",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-MKT-DSP-004-ASM-001",
-    "CO-MKT-DSP-004-ASM-002",
-    "CO-MKT-DSP-004-ASM-003",
-    "CO-MKT-DSP-004-ASM-004",
-    "CO-MKT-DSP-004-ASM-005",
-    "CO-MKT-DSP-004-ASM-006",
-    "CO-MKT-DSP-004-ASM-007",
-    "CO-MKT-DSP-004-ASM-008",
-    "CO-MKT-DSP-004-ASM-009",
-    "CO-MKT-DSP-004-ASM-010"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "linear_filler"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 10
   },
@@ -3502,10 +3158,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0231"
    },
    {
@@ -3516,10 +3171,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0232"
    },
    {
@@ -3530,10 +3184,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0233"
    },
    {
@@ -3544,10 +3197,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0234"
    },
    {
@@ -3558,10 +3210,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0235"
    },
    {
@@ -3572,10 +3223,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0236"
    },
    {
@@ -3586,10 +3236,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0237"
    },
    {
@@ -3600,10 +3249,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0238"
    },
    {
@@ -3614,10 +3262,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0239"
    },
    {
@@ -3628,10 +3275,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "linear_filler",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0240"
    }
   ]
@@ -3731,16 +3377,6 @@
   "attributeCount": 55,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707110",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3751,7 +3387,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707110",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3770,8 +3416,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "OUTLET_ASSET",
@@ -3796,26 +3441,10 @@
     "Branding",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-MKT-DIS-001-ASM-001",
-    "CO-MKT-DIS-001-ASM-002",
-    "CO-MKT-DIS-001-ASM-003",
-    "CO-MKT-DIS-001-ASM-004"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "furniture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 4
   },
@@ -3828,10 +3457,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0001"
    },
    {
@@ -3842,10 +3470,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0002"
    },
    {
@@ -3856,10 +3483,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0003"
    },
    {
@@ -3870,10 +3496,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0004"
    }
   ]
@@ -3975,16 +3600,6 @@
   "attributeCount": 56,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707110",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3995,7 +3610,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707110",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4014,8 +3639,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "OUTLET_ASSET",
@@ -4040,26 +3664,10 @@
     "Branding",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-MKT-DIS-002-ASM-001",
-    "CO-MKT-DIS-002-ASM-002",
-    "CO-MKT-DIS-002-ASM-003",
-    "CO-MKT-DIS-002-ASM-004"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "furniture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 4
   },
@@ -4072,10 +3680,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0001"
    },
    {
@@ -4086,10 +3693,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0002"
    },
    {
@@ -4100,10 +3706,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0003"
    },
    {
@@ -4114,10 +3719,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0004"
    }
   ]
@@ -4219,16 +3823,6 @@
   "attributeCount": 56,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707110",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4239,7 +3833,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707110",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4258,8 +3862,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "OUTLET_ASSET",
@@ -4284,26 +3887,10 @@
     "Branding",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-MKT-DIS-003-ASM-001",
-    "CO-MKT-DIS-003-ASM-002",
-    "CO-MKT-DIS-003-ASM-003",
-    "CO-MKT-DIS-003-ASM-004"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "furniture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 4
   },
@@ -4316,10 +3903,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0001"
    },
    {
@@ -4330,10 +3916,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0002"
    },
    {
@@ -4344,10 +3929,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0003"
    },
    {
@@ -4358,10 +3942,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0004"
    }
   ]
@@ -4468,16 +4051,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707110",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4488,7 +4061,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707110",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4508,8 +4091,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "OUTLET_ASSET",
@@ -4535,26 +4117,10 @@
     "Asset name",
     "Lifecycle status",
     "Signage type"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-MKT-DIS-004-ASM-001",
-    "CO-MKT-DIS-004-ASM-002",
-    "CO-MKT-DIS-004-ASM-003",
-    "CO-MKT-DIS-004-ASM-004"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "furniture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 4
   },
@@ -4567,10 +4133,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0001"
    },
    {
@@ -4581,10 +4146,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0002"
    },
    {
@@ -4595,10 +4159,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0003"
    },
    {
@@ -4609,10 +4172,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0004"
    }
   ]
@@ -4718,16 +4280,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707110",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4738,7 +4290,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707110",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4757,8 +4319,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "OUTLET_ASSET",
@@ -4783,26 +4344,10 @@
     "Branding",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-MKT-DIS-005-ASM-001",
-    "CO-MKT-DIS-005-ASM-002",
-    "CO-MKT-DIS-005-ASM-003",
-    "CO-MKT-DIS-005-ASM-004"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "furniture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 4
   },
@@ -4815,10 +4360,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0001"
    },
    {
@@ -4829,10 +4373,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0002"
    },
    {
@@ -4843,10 +4386,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0003"
    },
    {
@@ -4857,10 +4399,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0004"
    }
   ]
@@ -4965,16 +4506,6 @@
   "attributeCount": 58,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10707110",
-    "10901040"
-   ],
-   "depreciationGLCandidates": [
-    "61007110"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10807110"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4985,7 +4516,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10707110",
+    "10901040"
+   ],
+   "suggestedDepreciationGL": [
+    "61007110"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10807110"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -5005,8 +4546,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "OUTLET_ASSET",
@@ -5032,26 +4572,10 @@
     "Asset name",
     "Lifecycle status",
     "Quantity"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "CO-MKT-DIS-006-ASM-001",
-    "CO-MKT-DIS-006-ASM-002",
-    "CO-MKT-DIS-006-ASM-003",
-    "CO-MKT-DIS-006-ASM-004"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "furniture"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 4
   },
@@ -5064,10 +4588,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0001"
    },
    {
@@ -5078,10 +4601,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0002"
    },
    {
@@ -5092,10 +4614,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0003"
    },
    {
@@ -5106,10 +4627,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "furniture",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0004"
    }
   ]

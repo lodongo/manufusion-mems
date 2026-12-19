@@ -1,5 +1,5 @@
 // The asset dictionary (taxonomy, attributes, profiles and asset classes) read from the active verified release of
-// the Asset Engineering Library. This replaced the separately uploaded V3 catalogue: there is one reference only.
+// the Asset Engineering Library, the single reference for the asset catalogue.
 // Releases are immutable, so the loaded dictionary is cached per release id; a new release is picked up on next read.
 import {isObj,str,type Obj} from './core';
 import {activeEngineeringRelease,readReleaseHeader,readReleasePart} from './assetEngineeringLibrary';
@@ -89,7 +89,7 @@ export async function releaseDictionary(): Promise<LibraryDictionary> {
     return release(await activeEngineeringRelease());
 }
 
-/** Class-level maintenance defaults marker stored on assets: library-linked, review required, never executable. */
+/** Class-level maintenance defaults marker stored on assets: library-linked, confirmed per asset, never executable. */
 export function classMaintenanceDefaults(d: LibraryDictionary, classCode: string): Obj {
     const c = d.classes.get(classCode);
     if (!c) return {};
@@ -101,7 +101,7 @@ export function classMaintenanceDefaults(d: LibraryDictionary, classCode: string
         engineeringAssetCode: str(c.engineeringAssetCode),
         assemblyCount: classAssemblyMappings(d, classCode).length,
         maintenanceMode: classMaintenanceMode(c),
-        mode: 'library_candidate',
+        mode: 'library',
         executionAuthorized: false,
         reviewRequired: true,
     };
@@ -149,7 +149,6 @@ export function wholeAssetMapping(c: Obj): Obj | null {
         applicability: 'Maintained as one unit: activities and tasks apply to the whole asset.',
         mappingBasis: str(scope.mappingBasis) || 'WHOLE_ASSET',
         wholeAsset: true,
-        reviewRequired: true,
     };
 }
 

@@ -39,7 +39,7 @@
  "status": "AUTHORED",
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
+  "version": "",
   "activityId": "e93a5f63-410a-5a9d-b476-d4101096cf38"
  },
  "tasks": [
@@ -544,7 +544,7 @@
    "activityCode": "AEL-HEX-01-A018",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
+    "version": "",
     "activityId": "e93a5f63-410a-5a9d-b476-d4101096cf38",
     "taskId": "bf6019d8-537b-5ce1-903b-2b21b1214a70",
     "patternId": "38d1f1eb-69c2-5561-9ed1-6065ea1ec1e1"

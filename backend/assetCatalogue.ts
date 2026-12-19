@@ -1,12 +1,12 @@
 // Single entry point for maintenance catalogue reads by structure assemblies.
-// The Asset Engineering Library is the only catalogue: authored assemblies (AEL-…) and candidate assemblies merged
-// from the earlier V3 catalogue (generic types, ASM-T-nnnn) are read from the active verified release. An assembly that is not linked to the
+// The Asset Engineering Library is the only catalogue: fully written assemblies (AEL-…) and standard assembly types
+// (ASM-T-nnnn) are read from the active verified release. An assembly that is not linked to the
 // library has no catalogue activities until it is linked.
 import {HttpError,isObj,str,type Obj} from './core';
 import {isLibraryReference,libraryActivityIndex,libraryActivityDetail,libraryAssemblyDefaults,libraryEnergyDefaults} from './assetEngineeringCatalogue';
 
 type Ref={assemblyId:string;assemblyName:string;reference:Obj};
-import type {candidateActivityIndex} from './libraryCandidateCatalogue';
+import type {candidateActivityIndex} from './libraryStandardTypes';
 // Authored and candidate index items share this shape (assetEngineeringCatalogue builds authored items to match).
 export type CatalogueCandidate=Awaited<ReturnType<typeof candidateActivityIndex>>[number];
 

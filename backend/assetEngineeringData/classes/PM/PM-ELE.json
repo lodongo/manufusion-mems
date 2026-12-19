@@ -118,19 +118,6 @@
   "attributeCount": 76,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703170",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003170",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803170",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -141,7 +128,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703170",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003170",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803170",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -161,8 +161,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "PRODUCTION_MACHINE",
@@ -190,39 +189,10 @@
     "Soldering / placement technology",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "PM-ELE-SMT-001-ASM-001",
-    "PM-ELE-SMT-001-ASM-002",
-    "PM-ELE-SMT-001-ASM-003",
-    "PM-ELE-SMT-001-ASM-004",
-    "PM-ELE-SMT-001-ASM-005",
-    "PM-ELE-SMT-001-ASM-006",
-    "PM-ELE-SMT-001-ASM-007",
-    "PM-ELE-SMT-001-ASM-008",
-    "PM-ELE-SMT-001-ASM-009",
-    "PM-ELE-SMT-001-ASM-010",
-    "PM-ELE-SMT-001-ASM-011",
-    "PM-ELE-SMT-001-ASM-012",
-    "PM-ELE-SMT-001-ASM-013",
-    "PM-ELE-SMT-001-ASM-014",
-    "PM-ELE-SMT-001-ASM-015",
-    "PM-ELE-SMT-001-ASM-016"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "generic_process",
-    "machine"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 16
   },
@@ -235,10 +205,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0343"
    },
    {
@@ -249,10 +218,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0344"
    },
    {
@@ -263,10 +231,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0345"
    },
    {
@@ -277,10 +244,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0346"
    },
    {
@@ -291,10 +257,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0347"
    },
    {
@@ -305,10 +270,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0348"
    },
    {
@@ -319,10 +283,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0071"
    },
    {
@@ -333,10 +296,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0072"
    },
    {
@@ -347,10 +309,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0073"
    },
    {
@@ -361,10 +322,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0074"
    },
    {
@@ -375,10 +335,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0075"
    },
    {
@@ -389,10 +348,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0076"
    },
    {
@@ -403,10 +361,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0077"
    },
    {
@@ -417,10 +374,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0078"
    },
    {
@@ -431,10 +387,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0079"
    },
    {
@@ -445,10 +400,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0080"
    }
   ]
@@ -575,19 +529,6 @@
   "attributeCount": 77,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703170",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003170",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803170",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -598,7 +539,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703170",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003170",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803170",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -619,8 +573,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "PRODUCTION_MACHINE",
@@ -649,39 +602,10 @@
     "Soldering / placement technology",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "PM-ELE-SMT-002-ASM-001",
-    "PM-ELE-SMT-002-ASM-002",
-    "PM-ELE-SMT-002-ASM-003",
-    "PM-ELE-SMT-002-ASM-004",
-    "PM-ELE-SMT-002-ASM-005",
-    "PM-ELE-SMT-002-ASM-006",
-    "PM-ELE-SMT-002-ASM-007",
-    "PM-ELE-SMT-002-ASM-008",
-    "PM-ELE-SMT-002-ASM-009",
-    "PM-ELE-SMT-002-ASM-010",
-    "PM-ELE-SMT-002-ASM-011",
-    "PM-ELE-SMT-002-ASM-012",
-    "PM-ELE-SMT-002-ASM-013",
-    "PM-ELE-SMT-002-ASM-014",
-    "PM-ELE-SMT-002-ASM-015",
-    "PM-ELE-SMT-002-ASM-016"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "generic_process",
-    "machine"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 16
   },
@@ -694,10 +618,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0343"
    },
    {
@@ -708,10 +631,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0344"
    },
    {
@@ -722,10 +644,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0345"
    },
    {
@@ -736,10 +657,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0346"
    },
    {
@@ -750,10 +670,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0347"
    },
    {
@@ -764,10 +683,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0348"
    },
    {
@@ -778,10 +696,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0071"
    },
    {
@@ -792,10 +709,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0072"
    },
    {
@@ -806,10 +722,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0073"
    },
    {
@@ -820,10 +735,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0074"
    },
    {
@@ -834,10 +748,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0075"
    },
    {
@@ -848,10 +761,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0076"
    },
    {
@@ -862,10 +774,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0077"
    },
    {
@@ -876,10 +787,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0078"
    },
    {
@@ -890,10 +800,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0079"
    },
    {
@@ -904,10 +813,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0080"
    }
   ]
@@ -1031,19 +939,6 @@
   "attributeCount": 76,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703170",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003170",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803170",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1054,7 +949,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703170",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003170",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803170",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1074,8 +982,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "PRODUCTION_MACHINE",
@@ -1103,41 +1010,10 @@
     "Soldering / placement technology",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "PM-ELE-SMT-003-ASM-001",
-    "PM-ELE-SMT-003-ASM-002",
-    "PM-ELE-SMT-003-ASM-003",
-    "PM-ELE-SMT-003-ASM-004",
-    "PM-ELE-SMT-003-ASM-005",
-    "PM-ELE-SMT-003-ASM-006",
-    "PM-ELE-SMT-003-ASM-007",
-    "PM-ELE-SMT-003-ASM-008",
-    "PM-ELE-SMT-003-ASM-009",
-    "PM-ELE-SMT-003-ASM-010",
-    "PM-ELE-SMT-003-ASM-011",
-    "PM-ELE-SMT-003-ASM-012",
-    "PM-ELE-SMT-003-ASM-013",
-    "PM-ELE-SMT-003-ASM-014",
-    "PM-ELE-SMT-003-ASM-015",
-    "PM-ELE-SMT-003-ASM-016",
-    "PM-ELE-SMT-003-ASM-017",
-    "PM-ELE-SMT-003-ASM-018"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "oven",
-    "machine"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 18
   },
@@ -1150,10 +1026,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0289"
    },
    {
@@ -1164,10 +1039,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0290"
    },
    {
@@ -1178,10 +1052,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0291"
    },
    {
@@ -1192,10 +1065,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0292"
    },
    {
@@ -1206,10 +1078,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0293"
    },
    {
@@ -1220,10 +1091,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0294"
    },
    {
@@ -1234,10 +1104,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0295"
    },
    {
@@ -1248,10 +1117,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "oven",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0296"
    },
    {
@@ -1262,10 +1130,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0071"
    },
    {
@@ -1276,10 +1143,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0072"
    },
    {
@@ -1290,10 +1156,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0073"
    },
    {
@@ -1304,10 +1169,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0074"
    },
    {
@@ -1318,10 +1182,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0075"
    },
    {
@@ -1332,10 +1195,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0076"
    },
    {
@@ -1346,10 +1208,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0077"
    },
    {
@@ -1360,10 +1221,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0078"
    },
    {
@@ -1374,10 +1234,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0079"
    },
    {
@@ -1388,10 +1247,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0080"
    }
   ]
@@ -1515,19 +1373,6 @@
   "attributeCount": 76,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703170",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003170",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803170",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1538,7 +1383,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703170",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003170",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803170",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1558,8 +1416,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "PRODUCTION_MACHINE",
@@ -1587,39 +1444,10 @@
     "Soldering / placement technology",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "PM-ELE-SMT-004-ASM-001",
-    "PM-ELE-SMT-004-ASM-002",
-    "PM-ELE-SMT-004-ASM-003",
-    "PM-ELE-SMT-004-ASM-004",
-    "PM-ELE-SMT-004-ASM-005",
-    "PM-ELE-SMT-004-ASM-006",
-    "PM-ELE-SMT-004-ASM-007",
-    "PM-ELE-SMT-004-ASM-008",
-    "PM-ELE-SMT-004-ASM-009",
-    "PM-ELE-SMT-004-ASM-010",
-    "PM-ELE-SMT-004-ASM-011",
-    "PM-ELE-SMT-004-ASM-012",
-    "PM-ELE-SMT-004-ASM-013",
-    "PM-ELE-SMT-004-ASM-014",
-    "PM-ELE-SMT-004-ASM-015",
-    "PM-ELE-SMT-004-ASM-016"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "generic_process",
-    "machine"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 16
   },
@@ -1632,10 +1460,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0343"
    },
    {
@@ -1646,10 +1473,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0344"
    },
    {
@@ -1660,10 +1486,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0345"
    },
    {
@@ -1674,10 +1499,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0346"
    },
    {
@@ -1688,10 +1512,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0347"
    },
    {
@@ -1702,10 +1525,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0348"
    },
    {
@@ -1716,10 +1538,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0071"
    },
    {
@@ -1730,10 +1551,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0072"
    },
    {
@@ -1744,10 +1564,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0073"
    },
    {
@@ -1758,10 +1577,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0074"
    },
    {
@@ -1772,10 +1590,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0075"
    },
    {
@@ -1786,10 +1603,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0076"
    },
    {
@@ -1800,10 +1616,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0077"
    },
    {
@@ -1814,10 +1629,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0078"
    },
    {
@@ -1828,10 +1642,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0079"
    },
    {
@@ -1842,10 +1655,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0080"
    }
   ]
@@ -1977,19 +1789,6 @@
   "attributeCount": 83,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703170",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003170",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803170",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2000,7 +1799,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703170",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003170",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803170",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2020,8 +1832,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "PRODUCTION_MACHINE",
@@ -2049,39 +1860,10 @@
     "Asset name",
     "Lifecycle status",
     "Inspection type"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "PM-ELE-SMT-005-ASM-001",
-    "PM-ELE-SMT-005-ASM-002",
-    "PM-ELE-SMT-005-ASM-003",
-    "PM-ELE-SMT-005-ASM-004",
-    "PM-ELE-SMT-005-ASM-005",
-    "PM-ELE-SMT-005-ASM-006",
-    "PM-ELE-SMT-005-ASM-007",
-    "PM-ELE-SMT-005-ASM-008",
-    "PM-ELE-SMT-005-ASM-009",
-    "PM-ELE-SMT-005-ASM-010",
-    "PM-ELE-SMT-005-ASM-011",
-    "PM-ELE-SMT-005-ASM-012",
-    "PM-ELE-SMT-005-ASM-013",
-    "PM-ELE-SMT-005-ASM-014",
-    "PM-ELE-SMT-005-ASM-015",
-    "PM-ELE-SMT-005-ASM-016"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "generic_process",
-    "machine"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 16
   },
@@ -2094,10 +1876,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0343"
    },
    {
@@ -2108,10 +1889,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0344"
    },
    {
@@ -2122,10 +1902,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0345"
    },
    {
@@ -2136,10 +1915,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0346"
    },
    {
@@ -2150,10 +1928,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0347"
    },
    {
@@ -2164,10 +1941,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0348"
    },
    {
@@ -2178,10 +1954,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0071"
    },
    {
@@ -2192,10 +1967,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0072"
    },
    {
@@ -2206,10 +1980,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0073"
    },
    {
@@ -2220,10 +1993,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0074"
    },
    {
@@ -2234,10 +2006,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0075"
    },
    {
@@ -2248,10 +2019,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0076"
    },
    {
@@ -2262,10 +2032,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0077"
    },
    {
@@ -2276,10 +2045,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0078"
    },
    {
@@ -2290,10 +2058,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0079"
    },
    {
@@ -2304,10 +2071,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0080"
    }
   ]
@@ -2434,19 +2200,6 @@
   "attributeCount": 79,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703170",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003170",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803170",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2457,7 +2210,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703170",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003170",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803170",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2477,8 +2243,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "PRODUCTION_MACHINE",
@@ -2506,39 +2271,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "PM-ELE-SMT-006-ASM-001",
-    "PM-ELE-SMT-006-ASM-002",
-    "PM-ELE-SMT-006-ASM-003",
-    "PM-ELE-SMT-006-ASM-004",
-    "PM-ELE-SMT-006-ASM-005",
-    "PM-ELE-SMT-006-ASM-006",
-    "PM-ELE-SMT-006-ASM-007",
-    "PM-ELE-SMT-006-ASM-008",
-    "PM-ELE-SMT-006-ASM-009",
-    "PM-ELE-SMT-006-ASM-010",
-    "PM-ELE-SMT-006-ASM-011",
-    "PM-ELE-SMT-006-ASM-012",
-    "PM-ELE-SMT-006-ASM-013",
-    "PM-ELE-SMT-006-ASM-014",
-    "PM-ELE-SMT-006-ASM-015",
-    "PM-ELE-SMT-006-ASM-016"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "generic_process",
-    "machine"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 16
   },
@@ -2551,10 +2287,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0343"
    },
    {
@@ -2565,10 +2300,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0344"
    },
    {
@@ -2579,10 +2313,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0345"
    },
    {
@@ -2593,10 +2326,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0346"
    },
    {
@@ -2607,10 +2339,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0347"
    },
    {
@@ -2621,10 +2352,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0348"
    },
    {
@@ -2635,10 +2365,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0071"
    },
    {
@@ -2649,10 +2378,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0072"
    },
    {
@@ -2663,10 +2391,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0073"
    },
    {
@@ -2677,10 +2404,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0074"
    },
    {
@@ -2691,10 +2417,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0075"
    },
    {
@@ -2705,10 +2430,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0076"
    },
    {
@@ -2719,10 +2443,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0077"
    },
    {
@@ -2733,10 +2456,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0078"
    },
    {
@@ -2747,10 +2469,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0079"
    },
    {
@@ -2761,10 +2482,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0080"
    }
   ]
@@ -2888,19 +2608,6 @@
   "attributeCount": 76,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703170",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003170",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803170",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2911,7 +2618,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703170",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003170",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803170",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2931,8 +2651,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "PRODUCTION_MACHINE",
@@ -2960,39 +2679,10 @@
     "Line speed",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "PM-ELE-CBL-001-ASM-001",
-    "PM-ELE-CBL-001-ASM-002",
-    "PM-ELE-CBL-001-ASM-003",
-    "PM-ELE-CBL-001-ASM-004",
-    "PM-ELE-CBL-001-ASM-005",
-    "PM-ELE-CBL-001-ASM-006",
-    "PM-ELE-CBL-001-ASM-007",
-    "PM-ELE-CBL-001-ASM-008",
-    "PM-ELE-CBL-001-ASM-009",
-    "PM-ELE-CBL-001-ASM-010",
-    "PM-ELE-CBL-001-ASM-011",
-    "PM-ELE-CBL-001-ASM-012",
-    "PM-ELE-CBL-001-ASM-013",
-    "PM-ELE-CBL-001-ASM-014",
-    "PM-ELE-CBL-001-ASM-015",
-    "PM-ELE-CBL-001-ASM-016"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "generic_process",
-    "machine"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 16
   },
@@ -3005,10 +2695,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0343"
    },
    {
@@ -3019,10 +2708,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0344"
    },
    {
@@ -3033,10 +2721,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0345"
    },
    {
@@ -3047,10 +2734,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0346"
    },
    {
@@ -3061,10 +2747,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0347"
    },
    {
@@ -3075,10 +2760,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0348"
    },
    {
@@ -3089,10 +2773,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0071"
    },
    {
@@ -3103,10 +2786,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0072"
    },
    {
@@ -3117,10 +2799,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0073"
    },
    {
@@ -3131,10 +2812,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0074"
    },
    {
@@ -3145,10 +2825,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0075"
    },
    {
@@ -3159,10 +2838,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0076"
    },
    {
@@ -3173,10 +2851,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0077"
    },
    {
@@ -3187,10 +2864,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0078"
    },
    {
@@ -3201,10 +2877,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0079"
    },
    {
@@ -3215,10 +2890,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0080"
    }
   ]
@@ -3342,19 +3016,6 @@
   "attributeCount": 76,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703170",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003170",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803170",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3365,7 +3026,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703170",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003170",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803170",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3385,8 +3059,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "PRODUCTION_MACHINE",
@@ -3414,39 +3087,10 @@
     "Conductor size range",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "PM-ELE-CBL-002-ASM-001",
-    "PM-ELE-CBL-002-ASM-002",
-    "PM-ELE-CBL-002-ASM-003",
-    "PM-ELE-CBL-002-ASM-004",
-    "PM-ELE-CBL-002-ASM-005",
-    "PM-ELE-CBL-002-ASM-006",
-    "PM-ELE-CBL-002-ASM-007",
-    "PM-ELE-CBL-002-ASM-008",
-    "PM-ELE-CBL-002-ASM-009",
-    "PM-ELE-CBL-002-ASM-010",
-    "PM-ELE-CBL-002-ASM-011",
-    "PM-ELE-CBL-002-ASM-012",
-    "PM-ELE-CBL-002-ASM-013",
-    "PM-ELE-CBL-002-ASM-014",
-    "PM-ELE-CBL-002-ASM-015",
-    "PM-ELE-CBL-002-ASM-016"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "generic_process",
-    "machine"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 16
   },
@@ -3459,10 +3103,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0343"
    },
    {
@@ -3473,10 +3116,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0344"
    },
    {
@@ -3487,10 +3129,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0345"
    },
    {
@@ -3501,10 +3142,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0346"
    },
    {
@@ -3515,10 +3155,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0347"
    },
    {
@@ -3529,10 +3168,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0348"
    },
    {
@@ -3543,10 +3181,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0071"
    },
    {
@@ -3557,10 +3194,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0072"
    },
    {
@@ -3571,10 +3207,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0073"
    },
    {
@@ -3585,10 +3220,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0074"
    },
    {
@@ -3599,10 +3233,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0075"
    },
    {
@@ -3613,10 +3246,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0076"
    },
    {
@@ -3627,10 +3259,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0077"
    },
    {
@@ -3641,10 +3272,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0078"
    },
    {
@@ -3655,10 +3285,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0079"
    },
    {
@@ -3669,10 +3298,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0080"
    }
   ]
@@ -3799,19 +3427,6 @@
   "attributeCount": 77,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703170",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003170",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803170",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3822,7 +3437,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703170",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003170",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803170",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3843,8 +3471,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "PRODUCTION_MACHINE",
@@ -3873,43 +3500,11 @@
     "Conductor size range",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "PM-ELE-CBL-003-ASM-001",
-    "PM-ELE-CBL-003-ASM-002",
-    "PM-ELE-CBL-003-ASM-003",
-    "PM-ELE-CBL-003-ASM-004",
-    "PM-ELE-CBL-003-ASM-005",
-    "PM-ELE-CBL-003-ASM-006",
-    "PM-ELE-CBL-003-ASM-007",
-    "PM-ELE-CBL-003-ASM-008",
-    "PM-ELE-CBL-003-ASM-009",
-    "PM-ELE-CBL-003-ASM-010",
-    "PM-ELE-CBL-003-ASM-011",
-    "PM-ELE-CBL-003-ASM-012",
-    "PM-ELE-CBL-003-ASM-013",
-    "PM-ELE-CBL-003-ASM-014",
-    "PM-ELE-CBL-003-ASM-015",
-    "PM-ELE-CBL-003-ASM-016",
-    "PM-ELE-CBL-003-ASM-017",
-    "PM-ELE-CBL-003-ASM-018",
-    "PM-ELE-CBL-003-ASM-019"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "extrusion",
-    "machine"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0091",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 19
   },
@@ -3922,10 +3517,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "extrusion",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0322"
    },
    {
@@ -3936,10 +3530,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "extrusion",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0323"
    },
    {
@@ -3950,10 +3543,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "extrusion",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0324"
    },
    {
@@ -3964,10 +3556,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "extrusion",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0325"
    },
    {
@@ -3978,10 +3569,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "extrusion",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0326"
    },
    {
@@ -3992,10 +3582,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "extrusion",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0327"
    },
    {
@@ -4006,10 +3595,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "extrusion",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0328"
    },
    {
@@ -4020,10 +3608,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "extrusion",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0329"
    },
    {
@@ -4034,10 +3621,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "extrusion",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0330"
    },
    {
@@ -4048,10 +3634,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0071"
    },
    {
@@ -4062,10 +3647,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0072"
    },
    {
@@ -4076,10 +3660,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0073"
    },
    {
@@ -4090,10 +3673,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0074"
    },
    {
@@ -4104,10 +3686,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0075"
    },
    {
@@ -4118,10 +3699,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0076"
    },
    {
@@ -4132,10 +3712,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0077"
    },
    {
@@ -4146,10 +3725,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0078"
    },
    {
@@ -4160,10 +3738,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0079"
    },
    {
@@ -4174,10 +3751,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0080"
    }
   ]
@@ -4298,19 +3874,6 @@
   "attributeCount": 75,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703170",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003170",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803170",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4321,7 +3884,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703170",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003170",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803170",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4340,8 +3916,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "PRODUCTION_MACHINE",
@@ -4368,39 +3943,10 @@
     "Throughput unit",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "PM-ELE-CBL-004-ASM-001",
-    "PM-ELE-CBL-004-ASM-002",
-    "PM-ELE-CBL-004-ASM-003",
-    "PM-ELE-CBL-004-ASM-004",
-    "PM-ELE-CBL-004-ASM-005",
-    "PM-ELE-CBL-004-ASM-006",
-    "PM-ELE-CBL-004-ASM-007",
-    "PM-ELE-CBL-004-ASM-008",
-    "PM-ELE-CBL-004-ASM-009",
-    "PM-ELE-CBL-004-ASM-010",
-    "PM-ELE-CBL-004-ASM-011",
-    "PM-ELE-CBL-004-ASM-012",
-    "PM-ELE-CBL-004-ASM-013",
-    "PM-ELE-CBL-004-ASM-014",
-    "PM-ELE-CBL-004-ASM-015",
-    "PM-ELE-CBL-004-ASM-016"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "generic_process",
-    "machine"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 16
   },
@@ -4413,10 +3959,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0343"
    },
    {
@@ -4427,10 +3972,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0344"
    },
    {
@@ -4441,10 +3985,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0345"
    },
    {
@@ -4455,10 +3998,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0346"
    },
    {
@@ -4469,10 +4011,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0347"
    },
    {
@@ -4483,10 +4024,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0348"
    },
    {
@@ -4497,10 +4037,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0071"
    },
    {
@@ -4511,10 +4050,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0072"
    },
    {
@@ -4525,10 +4063,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0073"
    },
    {
@@ -4539,10 +4076,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0074"
    },
    {
@@ -4553,10 +4089,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0075"
    },
    {
@@ -4567,10 +4102,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0076"
    },
    {
@@ -4581,10 +4115,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0077"
    },
    {
@@ -4595,10 +4128,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0078"
    },
    {
@@ -4609,10 +4141,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0079"
    },
    {
@@ -4623,10 +4154,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0080"
    }
   ]
@@ -4750,19 +4280,6 @@
   "attributeCount": 76,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703170",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003170",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803170",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4773,7 +4290,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703170",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003170",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803170",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4793,8 +4323,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "PRODUCTION_MACHINE",
@@ -4822,39 +4351,10 @@
     "Conductor size range",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "PM-ELE-CBL-005-ASM-001",
-    "PM-ELE-CBL-005-ASM-002",
-    "PM-ELE-CBL-005-ASM-003",
-    "PM-ELE-CBL-005-ASM-004",
-    "PM-ELE-CBL-005-ASM-005",
-    "PM-ELE-CBL-005-ASM-006",
-    "PM-ELE-CBL-005-ASM-007",
-    "PM-ELE-CBL-005-ASM-008",
-    "PM-ELE-CBL-005-ASM-009",
-    "PM-ELE-CBL-005-ASM-010",
-    "PM-ELE-CBL-005-ASM-011",
-    "PM-ELE-CBL-005-ASM-012",
-    "PM-ELE-CBL-005-ASM-013",
-    "PM-ELE-CBL-005-ASM-014",
-    "PM-ELE-CBL-005-ASM-015",
-    "PM-ELE-CBL-005-ASM-016"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "generic_process",
-    "machine"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 16
   },
@@ -4867,10 +4367,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0343"
    },
    {
@@ -4881,10 +4380,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0344"
    },
    {
@@ -4895,10 +4393,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0345"
    },
    {
@@ -4909,10 +4406,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0346"
    },
    {
@@ -4923,10 +4419,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0347"
    },
    {
@@ -4937,10 +4432,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "generic_process",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0348"
    },
    {
@@ -4951,10 +4445,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0071"
    },
    {
@@ -4965,10 +4458,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0072"
    },
    {
@@ -4979,10 +4471,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0073"
    },
    {
@@ -4993,10 +4484,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0074"
    },
    {
@@ -5007,10 +4497,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0075"
    },
    {
@@ -5021,10 +4510,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0076"
    },
    {
@@ -5035,10 +4523,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0077"
    },
    {
@@ -5049,10 +4536,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0078"
    },
    {
@@ -5063,10 +4549,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0079"
    },
    {
@@ -5077,10 +4562,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0080"
    }
   ]
@@ -5211,19 +4695,6 @@
   "attributeCount": 83,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703170",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003170",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803170",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -5234,7 +4705,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703170",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003170",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803170",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -5254,8 +4738,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "PRODUCTION_MACHINE",
@@ -5283,44 +4766,10 @@
     "Asset name",
     "Lifecycle status",
     "Conveyor type"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "PM-ELE-ASM-001-ASM-001",
-    "PM-ELE-ASM-001-ASM-002",
-    "PM-ELE-ASM-001-ASM-003",
-    "PM-ELE-ASM-001-ASM-004",
-    "PM-ELE-ASM-001-ASM-005",
-    "PM-ELE-ASM-001-ASM-006",
-    "PM-ELE-ASM-001-ASM-007",
-    "PM-ELE-ASM-001-ASM-008",
-    "PM-ELE-ASM-001-ASM-009",
-    "PM-ELE-ASM-001-ASM-010",
-    "PM-ELE-ASM-001-ASM-011",
-    "PM-ELE-ASM-001-ASM-012",
-    "PM-ELE-ASM-001-ASM-013",
-    "PM-ELE-ASM-001-ASM-014",
-    "PM-ELE-ASM-001-ASM-015",
-    "PM-ELE-ASM-001-ASM-016",
-    "PM-ELE-ASM-001-ASM-017",
-    "PM-ELE-ASM-001-ASM-018",
-    "PM-ELE-ASM-001-ASM-019",
-    "PM-ELE-ASM-001-ASM-020",
-    "PM-ELE-ASM-001-ASM-021"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor",
-    "machine"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 21
   },
@@ -5333,10 +4782,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -5347,10 +4795,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -5361,10 +4808,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -5375,10 +4821,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -5389,10 +4834,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -5403,10 +4847,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -5417,10 +4860,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -5431,10 +4873,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -5445,10 +4886,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -5459,10 +4899,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -5473,10 +4912,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    },
    {
@@ -5487,10 +4925,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0071"
    },
    {
@@ -5501,10 +4938,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0072"
    },
    {
@@ -5515,10 +4951,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0073"
    },
    {
@@ -5529,10 +4964,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0074"
    },
    {
@@ -5543,10 +4977,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0075"
    },
    {
@@ -5557,10 +4990,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0076"
    },
    {
@@ -5571,10 +5003,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0077"
    },
    {
@@ -5585,10 +5016,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0078"
    },
    {
@@ -5599,10 +5029,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0079"
    },
    {
@@ -5613,10 +5042,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0080"
    }
   ]
@@ -5737,19 +5165,6 @@
   "attributeCount": 75,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703170",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003170",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803170",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -5760,7 +5175,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703170",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003170",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803170",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -5779,8 +5207,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "PRODUCTION_MACHINE",
@@ -5807,41 +5234,10 @@
     "Throughput unit",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "PM-ELE-ASM-002-ASM-001",
-    "PM-ELE-ASM-002-ASM-002",
-    "PM-ELE-ASM-002-ASM-003",
-    "PM-ELE-ASM-002-ASM-004",
-    "PM-ELE-ASM-002-ASM-005",
-    "PM-ELE-ASM-002-ASM-006",
-    "PM-ELE-ASM-002-ASM-007",
-    "PM-ELE-ASM-002-ASM-008",
-    "PM-ELE-ASM-002-ASM-009",
-    "PM-ELE-ASM-002-ASM-010",
-    "PM-ELE-ASM-002-ASM-011",
-    "PM-ELE-ASM-002-ASM-012",
-    "PM-ELE-ASM-002-ASM-013",
-    "PM-ELE-ASM-002-ASM-014",
-    "PM-ELE-ASM-002-ASM-015",
-    "PM-ELE-ASM-002-ASM-016",
-    "PM-ELE-ASM-002-ASM-017",
-    "PM-ELE-ASM-002-ASM-018"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "battery",
-    "machine"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 18
   },
@@ -5854,10 +5250,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0471"
    },
    {
@@ -5868,10 +5263,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0472"
    },
    {
@@ -5882,10 +5276,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0473"
    },
    {
@@ -5896,10 +5289,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0474"
    },
    {
@@ -5910,10 +5302,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0475"
    },
    {
@@ -5924,10 +5315,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0476"
    },
    {
@@ -5938,10 +5328,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0477"
    },
    {
@@ -5952,10 +5341,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "battery",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0478"
    },
    {
@@ -5966,10 +5354,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0071"
    },
    {
@@ -5980,10 +5367,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0072"
    },
    {
@@ -5994,10 +5380,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0073"
    },
    {
@@ -6008,10 +5393,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0074"
    },
    {
@@ -6022,10 +5406,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0075"
    },
    {
@@ -6036,10 +5419,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0076"
    },
    {
@@ -6050,10 +5432,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0077"
    },
    {
@@ -6064,10 +5445,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0078"
    },
    {
@@ -6078,10 +5458,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0079"
    },
    {
@@ -6092,10 +5471,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0080"
    }
   ]
@@ -6216,19 +5594,6 @@
   "attributeCount": 75,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703170",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003170",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803170",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -6239,7 +5604,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703170",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003170",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803170",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -6258,8 +5636,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "PRODUCTION_MACHINE",
@@ -6286,43 +5663,10 @@
     "Throughput unit",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "PM-ELE-ASM-003-ASM-001",
-    "PM-ELE-ASM-003-ASM-002",
-    "PM-ELE-ASM-003-ASM-003",
-    "PM-ELE-ASM-003-ASM-004",
-    "PM-ELE-ASM-003-ASM-005",
-    "PM-ELE-ASM-003-ASM-006",
-    "PM-ELE-ASM-003-ASM-007",
-    "PM-ELE-ASM-003-ASM-008",
-    "PM-ELE-ASM-003-ASM-009",
-    "PM-ELE-ASM-003-ASM-010",
-    "PM-ELE-ASM-003-ASM-011",
-    "PM-ELE-ASM-003-ASM-012",
-    "PM-ELE-ASM-003-ASM-013",
-    "PM-ELE-ASM-003-ASM-014",
-    "PM-ELE-ASM-003-ASM-015",
-    "PM-ELE-ASM-003-ASM-016",
-    "PM-ELE-ASM-003-ASM-017",
-    "PM-ELE-ASM-003-ASM-018",
-    "PM-ELE-ASM-003-ASM-019",
-    "PM-ELE-ASM-003-ASM-020"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "transformer",
-    "machine"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 20
   },
@@ -6335,10 +5679,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "transformer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0479"
    },
    {
@@ -6349,10 +5692,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "transformer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0480"
    },
    {
@@ -6363,10 +5705,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "transformer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0481"
    },
    {
@@ -6377,10 +5718,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "transformer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0482"
    },
    {
@@ -6391,10 +5731,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "transformer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0483"
    },
    {
@@ -6405,10 +5744,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "transformer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0484"
    },
    {
@@ -6419,10 +5757,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "transformer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0485"
    },
    {
@@ -6433,10 +5770,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "transformer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0486"
    },
    {
@@ -6447,10 +5783,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "transformer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0487"
    },
    {
@@ -6461,10 +5796,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "transformer",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0488"
    },
    {
@@ -6475,10 +5809,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0071"
    },
    {
@@ -6489,10 +5822,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0072"
    },
    {
@@ -6503,10 +5835,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0073"
    },
    {
@@ -6517,10 +5848,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0074"
    },
    {
@@ -6531,10 +5861,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0075"
    },
    {
@@ -6545,10 +5874,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0076"
    },
    {
@@ -6559,10 +5887,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0077"
    },
    {
@@ -6573,10 +5900,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0078"
    },
    {
@@ -6587,10 +5913,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0079"
    },
    {
@@ -6601,10 +5926,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0080"
    }
   ]
@@ -6731,19 +6055,6 @@
   "attributeCount": 79,
   "requiredAttributeCount": 8,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703170",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003170",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803170",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -6754,7 +6065,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703170",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003170",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803170",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -6774,8 +6098,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "PRODUCTION_MACHINE",
@@ -6803,28 +6126,10 @@
     "Asset name",
     "Lifecycle status",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "PM-ELE-ASM-004-ASM-001",
-    "PM-ELE-ASM-004-ASM-002",
-    "PM-ELE-ASM-004-ASM-003",
-    "PM-ELE-ASM-004-ASM-004",
-    "PM-ELE-ASM-004-ASM-005",
-    "PM-ELE-ASM-004-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "instrument"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -6837,10 +6142,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0489"
    },
    {
@@ -6851,10 +6155,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0490"
    },
    {
@@ -6865,10 +6168,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0491"
    },
    {
@@ -6879,10 +6181,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0492"
    },
    {
@@ -6893,10 +6194,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0493"
    },
    {
@@ -6907,10 +6207,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "instrument",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0494"
    }
   ]
@@ -7031,19 +6330,6 @@
   "attributeCount": 75,
   "requiredAttributeCount": 7,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703170",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003170",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803170",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -7054,7 +6340,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703170",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003170",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803170",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -7073,8 +6372,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "PRODUCTION_MACHINE",
@@ -7101,41 +6399,10 @@
     "Throughput unit",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "PM-ELE-ASM-005-ASM-001",
-    "PM-ELE-ASM-005-ASM-002",
-    "PM-ELE-ASM-005-ASM-003",
-    "PM-ELE-ASM-005-ASM-004",
-    "PM-ELE-ASM-005-ASM-005",
-    "PM-ELE-ASM-005-ASM-006",
-    "PM-ELE-ASM-005-ASM-007",
-    "PM-ELE-ASM-005-ASM-008",
-    "PM-ELE-ASM-005-ASM-009",
-    "PM-ELE-ASM-005-ASM-010",
-    "PM-ELE-ASM-005-ASM-011",
-    "PM-ELE-ASM-005-ASM-012",
-    "PM-ELE-ASM-005-ASM-013",
-    "PM-ELE-ASM-005-ASM-014",
-    "PM-ELE-ASM-005-ASM-015",
-    "PM-ELE-ASM-005-ASM-016",
-    "PM-ELE-ASM-005-ASM-017",
-    "PM-ELE-ASM-005-ASM-018"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "solar",
-    "machine"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 18
   },
@@ -7148,10 +6415,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "solar",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0495"
    },
    {
@@ -7162,10 +6428,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "solar",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0496"
    },
    {
@@ -7176,10 +6441,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "solar",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0497"
    },
    {
@@ -7190,10 +6454,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "solar",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0498"
    },
    {
@@ -7204,10 +6467,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "solar",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0499"
    },
    {
@@ -7218,10 +6480,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "solar",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0038"
    },
    {
@@ -7232,10 +6493,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "solar",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0500"
    },
    {
@@ -7246,10 +6506,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "solar",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0501"
    },
    {
@@ -7260,10 +6519,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0071"
    },
    {
@@ -7274,10 +6532,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0072"
    },
    {
@@ -7288,10 +6545,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0073"
    },
    {
@@ -7302,10 +6558,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0074"
    },
    {
@@ -7316,10 +6571,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0075"
    },
    {
@@ -7330,10 +6584,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0076"
    },
    {
@@ -7344,10 +6597,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0077"
    },
    {
@@ -7358,10 +6610,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0078"
    },
    {
@@ -7372,10 +6623,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0079"
    },
    {
@@ -7386,10 +6636,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "machine",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0080"
    }
   ]

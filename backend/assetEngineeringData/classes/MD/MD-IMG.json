@@ -109,16 +109,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10716010",
-    "10901100"
-   ],
-   "depreciationGLCandidates": [
-    "61016010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10816010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -129,7 +119,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10716010",
+    "10901100"
+   ],
+   "suggestedDepreciationGL": [
+    "61016010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10816010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -152,8 +152,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MEDICAL_IMAGING",
@@ -184,28 +183,10 @@
     "Lifecycle status",
     "Clinical application",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MD-IMG-RAD-001-ASM-001",
-    "MD-IMG-RAD-001-ASM-002",
-    "MD-IMG-RAD-001-ASM-003",
-    "MD-IMG-RAD-001-ASM-004",
-    "MD-IMG-RAD-001-ASM-005",
-    "MD-IMG-RAD-001-ASM-006"
-   ],
-   "mappingBasis": "SPECIALIST_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "radiology"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SPECIALIST_TEMPLATE",
    "assemblyCount": 6
   },
@@ -218,10 +199,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0847"
    },
    {
@@ -232,10 +212,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0848"
    },
    {
@@ -246,10 +225,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0849"
    },
    {
@@ -260,10 +238,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0850"
    },
    {
@@ -274,10 +251,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0851"
    },
    {
@@ -288,10 +264,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0852"
    }
   ]
@@ -406,16 +381,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10716010",
-    "10901100"
-   ],
-   "depreciationGLCandidates": [
-    "61016010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10816010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -426,7 +391,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10716010",
+    "10901100"
+   ],
+   "suggestedDepreciationGL": [
+    "61016010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10816010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -449,8 +424,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MEDICAL_IMAGING",
@@ -481,28 +455,10 @@
     "Lifecycle status",
     "Clinical application",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MD-IMG-RAD-002-ASM-001",
-    "MD-IMG-RAD-002-ASM-002",
-    "MD-IMG-RAD-002-ASM-003",
-    "MD-IMG-RAD-002-ASM-004",
-    "MD-IMG-RAD-002-ASM-005",
-    "MD-IMG-RAD-002-ASM-006"
-   ],
-   "mappingBasis": "SPECIALIST_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "radiology"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SPECIALIST_TEMPLATE",
    "assemblyCount": 6
   },
@@ -515,10 +471,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0847"
    },
    {
@@ -529,10 +484,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0848"
    },
    {
@@ -543,10 +497,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0849"
    },
    {
@@ -557,10 +510,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0850"
    },
    {
@@ -571,10 +523,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0851"
    },
    {
@@ -585,10 +536,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0852"
    }
   ]
@@ -704,16 +654,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10716010",
-    "10901100"
-   ],
-   "depreciationGLCandidates": [
-    "61016010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10816010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -724,7 +664,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10716010",
+    "10901100"
+   ],
+   "suggestedDepreciationGL": [
+    "61016010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10816010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -747,8 +697,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MEDICAL_IMAGING",
@@ -779,28 +728,10 @@
     "Lifecycle status",
     "Clinical application",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MD-IMG-RAD-003-ASM-001",
-    "MD-IMG-RAD-003-ASM-002",
-    "MD-IMG-RAD-003-ASM-003",
-    "MD-IMG-RAD-003-ASM-004",
-    "MD-IMG-RAD-003-ASM-005",
-    "MD-IMG-RAD-003-ASM-006"
-   ],
-   "mappingBasis": "SPECIALIST_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "radiology"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SPECIALIST_TEMPLATE",
    "assemblyCount": 6
   },
@@ -813,10 +744,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0847"
    },
    {
@@ -827,10 +757,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0848"
    },
    {
@@ -841,10 +770,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0849"
    },
    {
@@ -855,10 +783,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0850"
    },
    {
@@ -869,10 +796,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0851"
    },
    {
@@ -883,10 +809,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0852"
    }
   ]
@@ -1001,16 +926,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10716010",
-    "10901100"
-   ],
-   "depreciationGLCandidates": [
-    "61016010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10816010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1021,7 +936,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10716010",
+    "10901100"
+   ],
+   "suggestedDepreciationGL": [
+    "61016010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10816010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1044,8 +969,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MEDICAL_IMAGING",
@@ -1076,28 +1000,10 @@
     "Lifecycle status",
     "Clinical application",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MD-IMG-RAD-004-ASM-001",
-    "MD-IMG-RAD-004-ASM-002",
-    "MD-IMG-RAD-004-ASM-003",
-    "MD-IMG-RAD-004-ASM-004",
-    "MD-IMG-RAD-004-ASM-005",
-    "MD-IMG-RAD-004-ASM-006"
-   ],
-   "mappingBasis": "SPECIALIST_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "radiology"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SPECIALIST_TEMPLATE",
    "assemblyCount": 6
   },
@@ -1110,10 +1016,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0847"
    },
    {
@@ -1124,10 +1029,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0848"
    },
    {
@@ -1138,10 +1042,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0849"
    },
    {
@@ -1152,10 +1055,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0850"
    },
    {
@@ -1166,10 +1068,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0851"
    },
    {
@@ -1180,10 +1081,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0852"
    }
   ]
@@ -1298,16 +1198,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10716010",
-    "10901100"
-   ],
-   "depreciationGLCandidates": [
-    "61016010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10816010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1318,7 +1208,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10716010",
+    "10901100"
+   ],
+   "suggestedDepreciationGL": [
+    "61016010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10816010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1341,8 +1241,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MEDICAL_IMAGING",
@@ -1373,28 +1272,10 @@
     "Lifecycle status",
     "Clinical application",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MD-IMG-RAD-005-ASM-001",
-    "MD-IMG-RAD-005-ASM-002",
-    "MD-IMG-RAD-005-ASM-003",
-    "MD-IMG-RAD-005-ASM-004",
-    "MD-IMG-RAD-005-ASM-005",
-    "MD-IMG-RAD-005-ASM-006"
-   ],
-   "mappingBasis": "SPECIALIST_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "radiology"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SPECIALIST_TEMPLATE",
    "assemblyCount": 6
   },
@@ -1407,10 +1288,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0847"
    },
    {
@@ -1421,10 +1301,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0848"
    },
    {
@@ -1435,10 +1314,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0849"
    },
    {
@@ -1449,10 +1327,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0850"
    },
    {
@@ -1463,10 +1340,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0851"
    },
    {
@@ -1477,10 +1353,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0852"
    }
   ]
@@ -1595,16 +1470,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10716010",
-    "10901100"
-   ],
-   "depreciationGLCandidates": [
-    "61016010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10816010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1615,7 +1480,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10716010",
+    "10901100"
+   ],
+   "suggestedDepreciationGL": [
+    "61016010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10816010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1638,8 +1513,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MEDICAL_IMAGING",
@@ -1670,28 +1544,10 @@
     "Lifecycle status",
     "Clinical application",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MD-IMG-RAD-006-ASM-001",
-    "MD-IMG-RAD-006-ASM-002",
-    "MD-IMG-RAD-006-ASM-003",
-    "MD-IMG-RAD-006-ASM-004",
-    "MD-IMG-RAD-006-ASM-005",
-    "MD-IMG-RAD-006-ASM-006"
-   ],
-   "mappingBasis": "SPECIALIST_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "radiology"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SPECIALIST_TEMPLATE",
    "assemblyCount": 6
   },
@@ -1704,10 +1560,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0847"
    },
    {
@@ -1718,10 +1573,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0848"
    },
    {
@@ -1732,10 +1586,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0849"
    },
    {
@@ -1746,10 +1599,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0850"
    },
    {
@@ -1760,10 +1612,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0851"
    },
    {
@@ -1774,10 +1625,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "radiology",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0852"
    }
   ]
@@ -1893,16 +1743,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10716010",
-    "10901100"
-   ],
-   "depreciationGLCandidates": [
-    "61016010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10816010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1913,7 +1753,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10716010",
+    "10901100"
+   ],
+   "suggestedDepreciationGL": [
+    "61016010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10816010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1936,8 +1786,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MEDICAL_IMAGING",
@@ -1968,28 +1817,10 @@
     "Lifecycle status",
     "Clinical application",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MD-IMG-OTH-001-ASM-001",
-    "MD-IMG-OTH-001-ASM-002",
-    "MD-IMG-OTH-001-ASM-003",
-    "MD-IMG-OTH-001-ASM-004",
-    "MD-IMG-OTH-001-ASM-005",
-    "MD-IMG-OTH-001-ASM-006"
-   ],
-   "mappingBasis": "SPECIALIST_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "clinical_imaging"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SPECIALIST_TEMPLATE",
    "assemblyCount": 6
   },
@@ -2002,10 +1833,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0853"
    },
    {
@@ -2016,10 +1846,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0850"
    },
    {
@@ -2030,10 +1859,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0854"
    },
    {
@@ -2044,10 +1872,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0855"
    },
    {
@@ -2058,10 +1885,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0856"
    },
    {
@@ -2072,10 +1898,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0857"
    }
   ]
@@ -2190,16 +2015,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10716010",
-    "10901100"
-   ],
-   "depreciationGLCandidates": [
-    "61016010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10816010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2210,7 +2025,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10716010",
+    "10901100"
+   ],
+   "suggestedDepreciationGL": [
+    "61016010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10816010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2233,8 +2058,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MEDICAL_IMAGING",
@@ -2265,28 +2089,10 @@
     "Lifecycle status",
     "Clinical application",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MD-IMG-OTH-002-ASM-001",
-    "MD-IMG-OTH-002-ASM-002",
-    "MD-IMG-OTH-002-ASM-003",
-    "MD-IMG-OTH-002-ASM-004",
-    "MD-IMG-OTH-002-ASM-005",
-    "MD-IMG-OTH-002-ASM-006"
-   ],
-   "mappingBasis": "SPECIALIST_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "clinical_imaging"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SPECIALIST_TEMPLATE",
    "assemblyCount": 6
   },
@@ -2299,10 +2105,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0853"
    },
    {
@@ -2313,10 +2118,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0850"
    },
    {
@@ -2327,10 +2131,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0854"
    },
    {
@@ -2341,10 +2144,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0855"
    },
    {
@@ -2355,10 +2157,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0856"
    },
    {
@@ -2369,10 +2170,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0857"
    }
   ]
@@ -2487,16 +2287,6 @@
   "attributeCount": 64,
   "requiredAttributeCount": 11,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10716010",
-    "10901100"
-   ],
-   "depreciationGLCandidates": [
-    "61016010"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10816010"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2507,7 +2297,17 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10716010",
+    "10901100"
+   ],
+   "suggestedDepreciationGL": [
+    "61016010"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10816010"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2530,8 +2330,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "MEDICAL_IMAGING",
@@ -2562,28 +2361,10 @@
     "Lifecycle status",
     "Clinical application",
     "Calibration required"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MD-IMG-OTH-003-ASM-001",
-    "MD-IMG-OTH-003-ASM-002",
-    "MD-IMG-OTH-003-ASM-003",
-    "MD-IMG-OTH-003-ASM-004",
-    "MD-IMG-OTH-003-ASM-005",
-    "MD-IMG-OTH-003-ASM-006"
-   ],
-   "mappingBasis": "SPECIALIST_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "clinical_imaging"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SPECIALIST_TEMPLATE",
    "assemblyCount": 6
   },
@@ -2596,10 +2377,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0853"
    },
    {
@@ -2610,10 +2390,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0850"
    },
    {
@@ -2624,10 +2403,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0854"
    },
    {
@@ -2638,10 +2416,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0855"
    },
    {
@@ -2652,10 +2429,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0856"
    },
    {
@@ -2666,10 +2442,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SPECIALIST_TEMPLATE",
     "sourceTemplateCode": "clinical_imaging",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0857"
    }
   ]

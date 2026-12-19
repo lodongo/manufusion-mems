@@ -117,19 +117,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -140,7 +127,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -161,8 +161,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -191,34 +190,11 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-UNT-001-ASM-001",
-    "MH-CNV-UNT-001-ASM-002",
-    "MH-CNV-UNT-001-ASM-003",
-    "MH-CNV-UNT-001-ASM-004",
-    "MH-CNV-UNT-001-ASM-005",
-    "MH-CNV-UNT-001-ASM-006",
-    "MH-CNV-UNT-001-ASM-007",
-    "MH-CNV-UNT-001-ASM-008",
-    "MH-CNV-UNT-001-ASM-009",
-    "MH-CNV-UNT-001-ASM-010",
-    "MH-CNV-UNT-001-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0040",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -231,10 +207,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -245,10 +220,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -259,10 +233,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -273,10 +246,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -287,10 +259,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -301,10 +272,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -315,10 +285,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -329,10 +298,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -343,10 +311,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -357,10 +324,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -371,10 +337,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
   ]
@@ -502,19 +467,6 @@
   "attributeCount": 78,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -525,7 +477,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -546,8 +511,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -576,34 +540,11 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-UNT-002-ASM-001",
-    "MH-CNV-UNT-002-ASM-002",
-    "MH-CNV-UNT-002-ASM-003",
-    "MH-CNV-UNT-002-ASM-004",
-    "MH-CNV-UNT-002-ASM-005",
-    "MH-CNV-UNT-002-ASM-006",
-    "MH-CNV-UNT-002-ASM-007",
-    "MH-CNV-UNT-002-ASM-008",
-    "MH-CNV-UNT-002-ASM-009",
-    "MH-CNV-UNT-002-ASM-010",
-    "MH-CNV-UNT-002-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0040",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -616,10 +557,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -630,10 +570,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -644,10 +583,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -658,10 +596,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -672,10 +609,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -686,10 +622,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -700,10 +635,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -714,10 +648,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -728,10 +661,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -742,10 +674,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -756,10 +687,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
   ]
@@ -882,19 +812,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -905,7 +822,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -926,8 +856,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -956,33 +885,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-UNT-003-ASM-001",
-    "MH-CNV-UNT-003-ASM-002",
-    "MH-CNV-UNT-003-ASM-003",
-    "MH-CNV-UNT-003-ASM-004",
-    "MH-CNV-UNT-003-ASM-005",
-    "MH-CNV-UNT-003-ASM-006",
-    "MH-CNV-UNT-003-ASM-007",
-    "MH-CNV-UNT-003-ASM-008",
-    "MH-CNV-UNT-003-ASM-009",
-    "MH-CNV-UNT-003-ASM-010",
-    "MH-CNV-UNT-003-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -995,10 +901,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -1009,10 +914,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -1023,10 +927,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -1037,10 +940,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -1051,10 +953,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -1065,10 +966,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -1079,10 +979,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -1093,10 +992,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -1107,10 +1005,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -1121,10 +1018,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -1135,10 +1031,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
   ]
@@ -1261,19 +1156,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1284,7 +1166,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1305,8 +1200,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -1335,34 +1229,11 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-UNT-004-ASM-001",
-    "MH-CNV-UNT-004-ASM-002",
-    "MH-CNV-UNT-004-ASM-003",
-    "MH-CNV-UNT-004-ASM-004",
-    "MH-CNV-UNT-004-ASM-005",
-    "MH-CNV-UNT-004-ASM-006",
-    "MH-CNV-UNT-004-ASM-007",
-    "MH-CNV-UNT-004-ASM-008",
-    "MH-CNV-UNT-004-ASM-009",
-    "MH-CNV-UNT-004-ASM-010",
-    "MH-CNV-UNT-004-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0044",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -1375,10 +1246,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -1389,10 +1259,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -1403,10 +1272,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -1417,10 +1285,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -1431,10 +1298,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -1445,10 +1311,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -1459,10 +1324,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -1473,10 +1337,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -1487,10 +1350,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -1501,10 +1363,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -1515,10 +1376,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
   ]
@@ -1641,19 +1501,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -1664,7 +1511,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -1685,8 +1545,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -1715,34 +1574,11 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-UNT-005-ASM-001",
-    "MH-CNV-UNT-005-ASM-002",
-    "MH-CNV-UNT-005-ASM-003",
-    "MH-CNV-UNT-005-ASM-004",
-    "MH-CNV-UNT-005-ASM-005",
-    "MH-CNV-UNT-005-ASM-006",
-    "MH-CNV-UNT-005-ASM-007",
-    "MH-CNV-UNT-005-ASM-008",
-    "MH-CNV-UNT-005-ASM-009",
-    "MH-CNV-UNT-005-ASM-010",
-    "MH-CNV-UNT-005-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0044",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -1755,10 +1591,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -1769,10 +1604,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -1783,10 +1617,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -1797,10 +1630,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -1811,10 +1643,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -1825,10 +1656,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -1839,10 +1669,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -1853,10 +1682,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -1867,10 +1695,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -1881,10 +1708,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -1895,10 +1721,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
   ]
@@ -2021,19 +1846,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2044,7 +1856,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2065,8 +1890,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -2095,34 +1919,11 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-UNT-006-ASM-001",
-    "MH-CNV-UNT-006-ASM-002",
-    "MH-CNV-UNT-006-ASM-003",
-    "MH-CNV-UNT-006-ASM-004",
-    "MH-CNV-UNT-006-ASM-005",
-    "MH-CNV-UNT-006-ASM-006",
-    "MH-CNV-UNT-006-ASM-007",
-    "MH-CNV-UNT-006-ASM-008",
-    "MH-CNV-UNT-006-ASM-009",
-    "MH-CNV-UNT-006-ASM-010",
-    "MH-CNV-UNT-006-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0044",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -2135,10 +1936,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -2149,10 +1949,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -2163,10 +1962,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -2177,10 +1975,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -2191,10 +1988,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -2205,10 +2001,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -2219,10 +2014,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -2233,10 +2027,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -2247,10 +2040,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -2261,10 +2053,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -2275,10 +2066,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
   ]
@@ -2401,19 +2191,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2424,7 +2201,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2445,8 +2235,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -2475,33 +2264,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-UNT-007-ASM-001",
-    "MH-CNV-UNT-007-ASM-002",
-    "MH-CNV-UNT-007-ASM-003",
-    "MH-CNV-UNT-007-ASM-004",
-    "MH-CNV-UNT-007-ASM-005",
-    "MH-CNV-UNT-007-ASM-006",
-    "MH-CNV-UNT-007-ASM-007",
-    "MH-CNV-UNT-007-ASM-008",
-    "MH-CNV-UNT-007-ASM-009",
-    "MH-CNV-UNT-007-ASM-010",
-    "MH-CNV-UNT-007-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -2514,10 +2280,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -2528,10 +2293,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -2542,10 +2306,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -2556,10 +2319,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -2570,10 +2332,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -2584,10 +2345,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -2598,10 +2358,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -2612,10 +2371,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -2626,10 +2384,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -2640,10 +2397,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -2654,10 +2410,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
   ]
@@ -2780,19 +2535,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -2803,7 +2545,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -2824,8 +2579,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -2854,33 +2608,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-UNT-008-ASM-001",
-    "MH-CNV-UNT-008-ASM-002",
-    "MH-CNV-UNT-008-ASM-003",
-    "MH-CNV-UNT-008-ASM-004",
-    "MH-CNV-UNT-008-ASM-005",
-    "MH-CNV-UNT-008-ASM-006",
-    "MH-CNV-UNT-008-ASM-007",
-    "MH-CNV-UNT-008-ASM-008",
-    "MH-CNV-UNT-008-ASM-009",
-    "MH-CNV-UNT-008-ASM-010",
-    "MH-CNV-UNT-008-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -2893,10 +2624,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -2907,10 +2637,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -2921,10 +2650,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -2935,10 +2663,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -2949,10 +2676,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -2963,10 +2689,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -2977,10 +2702,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -2991,10 +2715,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -3005,10 +2728,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -3019,10 +2741,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -3033,10 +2754,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
   ]
@@ -3159,19 +2879,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3182,7 +2889,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3203,8 +2923,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -3233,33 +2952,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-UNT-009-ASM-001",
-    "MH-CNV-UNT-009-ASM-002",
-    "MH-CNV-UNT-009-ASM-003",
-    "MH-CNV-UNT-009-ASM-004",
-    "MH-CNV-UNT-009-ASM-005",
-    "MH-CNV-UNT-009-ASM-006",
-    "MH-CNV-UNT-009-ASM-007",
-    "MH-CNV-UNT-009-ASM-008",
-    "MH-CNV-UNT-009-ASM-009",
-    "MH-CNV-UNT-009-ASM-010",
-    "MH-CNV-UNT-009-ASM-011"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 11
   },
@@ -3272,10 +2968,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -3286,10 +2981,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -3300,10 +2994,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -3314,10 +3007,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -3328,10 +3020,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -3342,10 +3033,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -3356,10 +3046,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -3370,10 +3059,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -3384,10 +3072,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -3398,10 +3085,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -3412,10 +3098,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
   ]
@@ -3538,19 +3223,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3561,7 +3233,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3582,8 +3267,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -3612,34 +3296,11 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-UNT-010-ASM-001",
-    "MH-CNV-UNT-010-ASM-002",
-    "MH-CNV-UNT-010-ASM-003",
-    "MH-CNV-UNT-010-ASM-004",
-    "MH-CNV-UNT-010-ASM-005",
-    "MH-CNV-UNT-010-ASM-006",
-    "MH-CNV-UNT-010-ASM-007",
-    "MH-CNV-UNT-010-ASM-008",
-    "MH-CNV-UNT-010-ASM-009",
-    "MH-CNV-UNT-010-ASM-010",
-    "MH-CNV-UNT-010-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0040",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -3652,10 +3313,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -3666,10 +3326,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -3680,10 +3339,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -3694,10 +3352,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -3708,10 +3365,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -3722,10 +3378,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -3736,10 +3391,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -3750,10 +3404,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -3764,10 +3417,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -3778,10 +3430,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -3792,10 +3443,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
   ]
@@ -3918,19 +3568,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -3941,7 +3578,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -3962,8 +3612,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -3992,30 +3641,11 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-BLK-001-ASM-001",
-    "MH-CNV-BLK-001-ASM-002",
-    "MH-CNV-BLK-001-ASM-003",
-    "MH-CNV-BLK-001-ASM-004",
-    "MH-CNV-BLK-001-ASM-005",
-    "MH-CNV-BLK-001-ASM-006",
-    "MH-CNV-BLK-001-ASM-007"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "screw"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0041",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 7
   },
@@ -4028,10 +3658,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "screw",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0708"
    },
    {
@@ -4042,10 +3671,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "screw",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0709"
    },
    {
@@ -4056,10 +3684,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "screw",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0710"
    },
    {
@@ -4070,10 +3697,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "screw",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0711"
    },
    {
@@ -4084,10 +3710,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "screw",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0712"
    },
    {
@@ -4098,10 +3723,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "screw",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0713"
    },
    {
@@ -4112,10 +3736,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "screw",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0714"
    }
   ]
@@ -4238,19 +3861,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4261,7 +3871,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4282,8 +3905,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -4312,32 +3934,11 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-BLK-002-ASM-001",
-    "MH-CNV-BLK-002-ASM-002",
-    "MH-CNV-BLK-002-ASM-003",
-    "MH-CNV-BLK-002-ASM-004",
-    "MH-CNV-BLK-002-ASM-005",
-    "MH-CNV-BLK-002-ASM-006",
-    "MH-CNV-BLK-002-ASM-007",
-    "MH-CNV-BLK-002-ASM-008",
-    "MH-CNV-BLK-002-ASM-009"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "lifting"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0042",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 9
   },
@@ -4350,10 +3951,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "lifting",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0687"
    },
    {
@@ -4364,10 +3964,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "lifting",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0688"
    },
    {
@@ -4378,10 +3977,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "lifting",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0689"
    },
    {
@@ -4392,10 +3990,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "lifting",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0690"
    },
    {
@@ -4406,10 +4003,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "lifting",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0691"
    },
    {
@@ -4420,10 +4016,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "lifting",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0692"
    },
    {
@@ -4434,10 +4029,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "lifting",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0693"
    },
    {
@@ -4448,10 +4042,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "lifting",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0694"
    },
    {
@@ -4462,10 +4055,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "lifting",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0695"
    }
   ]
@@ -4588,19 +4180,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4611,7 +4190,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -4632,8 +4224,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -4662,33 +4253,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-BLK-003-ASM-001",
-    "MH-CNV-BLK-003-ASM-002",
-    "MH-CNV-BLK-003-ASM-003",
-    "MH-CNV-BLK-003-ASM-004",
-    "MH-CNV-BLK-003-ASM-005",
-    "MH-CNV-BLK-003-ASM-006",
-    "MH-CNV-BLK-003-ASM-007",
-    "MH-CNV-BLK-003-ASM-008",
-    "MH-CNV-BLK-003-ASM-009",
-    "MH-CNV-BLK-003-ASM-010",
-    "MH-CNV-BLK-003-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -4701,10 +4269,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -4715,10 +4282,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -4729,10 +4295,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -4743,10 +4308,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -4757,10 +4321,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -4771,10 +4334,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -4785,10 +4347,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -4799,10 +4360,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -4813,10 +4373,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -4827,10 +4386,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -4841,10 +4399,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
   ]
@@ -4967,19 +4524,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -4990,7 +4534,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -5011,8 +4568,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -5041,34 +4597,11 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-BLK-004-ASM-001",
-    "MH-CNV-BLK-004-ASM-002",
-    "MH-CNV-BLK-004-ASM-003",
-    "MH-CNV-BLK-004-ASM-004",
-    "MH-CNV-BLK-004-ASM-005",
-    "MH-CNV-BLK-004-ASM-006",
-    "MH-CNV-BLK-004-ASM-007",
-    "MH-CNV-BLK-004-ASM-008",
-    "MH-CNV-BLK-004-ASM-009",
-    "MH-CNV-BLK-004-ASM-010",
-    "MH-CNV-BLK-004-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0040",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -5081,10 +4614,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -5095,10 +4627,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -5109,10 +4640,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -5123,10 +4653,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -5137,10 +4666,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -5151,10 +4679,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -5165,10 +4692,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -5179,10 +4705,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -5193,10 +4718,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -5207,10 +4731,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -5221,10 +4744,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
   ]
@@ -5347,19 +4869,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -5370,7 +4879,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -5391,8 +4913,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -5421,33 +4942,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-BLK-005-ASM-001",
-    "MH-CNV-BLK-005-ASM-002",
-    "MH-CNV-BLK-005-ASM-003",
-    "MH-CNV-BLK-005-ASM-004",
-    "MH-CNV-BLK-005-ASM-005",
-    "MH-CNV-BLK-005-ASM-006",
-    "MH-CNV-BLK-005-ASM-007",
-    "MH-CNV-BLK-005-ASM-008",
-    "MH-CNV-BLK-005-ASM-009",
-    "MH-CNV-BLK-005-ASM-010",
-    "MH-CNV-BLK-005-ASM-011"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 11
   },
@@ -5460,10 +4958,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -5474,10 +4971,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -5488,10 +4984,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -5502,10 +4997,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -5516,10 +5010,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -5530,10 +5023,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -5544,10 +5036,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -5558,10 +5049,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -5572,10 +5062,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -5586,10 +5075,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -5600,10 +5088,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
   ]
@@ -5726,19 +5213,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -5749,7 +5223,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -5770,8 +5257,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -5800,33 +5286,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-BLK-006-ASM-001",
-    "MH-CNV-BLK-006-ASM-002",
-    "MH-CNV-BLK-006-ASM-003",
-    "MH-CNV-BLK-006-ASM-004",
-    "MH-CNV-BLK-006-ASM-005",
-    "MH-CNV-BLK-006-ASM-006",
-    "MH-CNV-BLK-006-ASM-007",
-    "MH-CNV-BLK-006-ASM-008",
-    "MH-CNV-BLK-006-ASM-009",
-    "MH-CNV-BLK-006-ASM-010",
-    "MH-CNV-BLK-006-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -5839,10 +5302,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -5853,10 +5315,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -5867,10 +5328,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -5881,10 +5341,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -5895,10 +5354,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -5909,10 +5367,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -5923,10 +5380,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -5937,10 +5393,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -5951,10 +5406,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -5965,10 +5419,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -5979,10 +5432,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
   ]
@@ -6105,19 +5557,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -6128,7 +5567,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -6149,8 +5601,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -6179,28 +5630,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-BLK-007-ASM-001",
-    "MH-CNV-BLK-007-ASM-002",
-    "MH-CNV-BLK-007-ASM-003",
-    "MH-CNV-BLK-007-ASM-004",
-    "MH-CNV-BLK-007-ASM-005",
-    "MH-CNV-BLK-007-ASM-006"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "valve"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 6
   },
@@ -6213,10 +5646,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "valve",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0433"
    },
    {
@@ -6227,10 +5659,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "valve",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0434"
    },
    {
@@ -6241,10 +5672,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "valve",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0435"
    },
    {
@@ -6255,10 +5685,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "valve",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0436"
    },
    {
@@ -6269,10 +5698,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "valve",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0437"
    },
    {
@@ -6283,10 +5711,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "valve",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0438"
    }
   ]
@@ -6417,19 +5844,6 @@
   "attributeCount": 80,
   "requiredAttributeCount": 10,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -6440,7 +5854,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -6462,8 +5889,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -6493,33 +5919,10 @@
     "Asset name",
     "Lifecycle status",
     "Weighing capacity"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-BLK-008-ASM-001",
-    "MH-CNV-BLK-008-ASM-002",
-    "MH-CNV-BLK-008-ASM-003",
-    "MH-CNV-BLK-008-ASM-004",
-    "MH-CNV-BLK-008-ASM-005",
-    "MH-CNV-BLK-008-ASM-006",
-    "MH-CNV-BLK-008-ASM-007",
-    "MH-CNV-BLK-008-ASM-008",
-    "MH-CNV-BLK-008-ASM-009",
-    "MH-CNV-BLK-008-ASM-010",
-    "MH-CNV-BLK-008-ASM-011"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 11
   },
@@ -6532,10 +5935,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -6546,10 +5948,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -6560,10 +5961,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -6574,10 +5974,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -6588,10 +5987,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -6602,10 +6000,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -6616,10 +6013,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -6630,10 +6026,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -6644,10 +6039,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -6658,10 +6052,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -6672,10 +6065,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
   ]
@@ -6798,19 +6190,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -6821,7 +6200,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -6842,8 +6234,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -6872,32 +6263,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-BLK-009-ASM-001",
-    "MH-CNV-BLK-009-ASM-002",
-    "MH-CNV-BLK-009-ASM-003",
-    "MH-CNV-BLK-009-ASM-004",
-    "MH-CNV-BLK-009-ASM-005",
-    "MH-CNV-BLK-009-ASM-006",
-    "MH-CNV-BLK-009-ASM-007",
-    "MH-CNV-BLK-009-ASM-008",
-    "MH-CNV-BLK-009-ASM-009",
-    "MH-CNV-BLK-009-ASM-010"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "tank"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 10
   },
@@ -6910,10 +6279,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0049"
    },
    {
@@ -6924,10 +6292,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0050"
    },
    {
@@ -6938,10 +6305,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0051"
    },
    {
@@ -6952,10 +6318,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0052"
    },
    {
@@ -6966,10 +6331,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0053"
    },
    {
@@ -6980,10 +6344,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0054"
    },
    {
@@ -6994,10 +6357,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0055"
    },
    {
@@ -7008,10 +6370,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0056"
    },
    {
@@ -7022,10 +6383,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0057"
    },
    {
@@ -7036,10 +6396,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "tank",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0058"
    }
   ]
@@ -7162,19 +6521,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -7185,7 +6531,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -7206,8 +6565,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -7236,33 +6594,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-BLK-010-ASM-001",
-    "MH-CNV-BLK-010-ASM-002",
-    "MH-CNV-BLK-010-ASM-003",
-    "MH-CNV-BLK-010-ASM-004",
-    "MH-CNV-BLK-010-ASM-005",
-    "MH-CNV-BLK-010-ASM-006",
-    "MH-CNV-BLK-010-ASM-007",
-    "MH-CNV-BLK-010-ASM-008",
-    "MH-CNV-BLK-010-ASM-009",
-    "MH-CNV-BLK-010-ASM-010",
-    "MH-CNV-BLK-010-ASM-011"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 11
   },
@@ -7275,10 +6610,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -7289,10 +6623,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -7303,10 +6636,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -7317,10 +6649,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -7331,10 +6662,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -7345,10 +6675,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -7359,10 +6688,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -7373,10 +6701,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -7387,10 +6714,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -7401,10 +6727,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -7415,10 +6740,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
   ]
@@ -7541,19 +6865,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -7564,7 +6875,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -7585,8 +6909,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -7615,33 +6938,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-BLK-011-ASM-001",
-    "MH-CNV-BLK-011-ASM-002",
-    "MH-CNV-BLK-011-ASM-003",
-    "MH-CNV-BLK-011-ASM-004",
-    "MH-CNV-BLK-011-ASM-005",
-    "MH-CNV-BLK-011-ASM-006",
-    "MH-CNV-BLK-011-ASM-007",
-    "MH-CNV-BLK-011-ASM-008",
-    "MH-CNV-BLK-011-ASM-009",
-    "MH-CNV-BLK-011-ASM-010",
-    "MH-CNV-BLK-011-ASM-011"
-   ],
-   "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
    "assemblyCount": 11
   },
@@ -7654,10 +6954,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -7668,10 +6967,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -7682,10 +6980,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -7696,10 +6993,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -7710,10 +7006,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -7724,10 +7019,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -7738,10 +7032,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -7752,10 +7045,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -7766,10 +7058,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -7780,10 +7071,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -7794,10 +7084,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "SUBCATEGORY_OR_CATEGORY_TEMPLATE",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
   ]
@@ -7920,19 +7209,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -7943,7 +7219,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -7964,8 +7253,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -7994,39 +7282,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "candidateExtension": {
-   "basisClassCode": "MH-CNV-UNT-001",
-   "attributeProfileReviewRequired": true,
-   "financeReviewRequired": true,
-   "status": "DRAFT_CANDIDATE"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-UNT-011-ASM-001",
-    "MH-CNV-UNT-011-ASM-002",
-    "MH-CNV-UNT-011-ASM-003",
-    "MH-CNV-UNT-011-ASM-004",
-    "MH-CNV-UNT-011-ASM-005",
-    "MH-CNV-UNT-011-ASM-006",
-    "MH-CNV-UNT-011-ASM-007",
-    "MH-CNV-UNT-011-ASM-008",
-    "MH-CNV-UNT-011-ASM-009",
-    "MH-CNV-UNT-011-ASM-010",
-    "MH-CNV-UNT-011-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -8039,10 +7298,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -8053,10 +7311,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -8067,10 +7324,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -8081,10 +7337,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -8095,10 +7350,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -8109,10 +7363,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -8123,10 +7376,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -8137,10 +7389,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -8151,10 +7402,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -8165,10 +7415,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -8179,13 +7428,13 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
-  ]
+  ],
+  "variantOf": "MH-CNV-UNT-001"
  },
  {
   "code": "MH-CNV-UNT-012",
@@ -8305,19 +7554,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -8328,7 +7564,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -8349,8 +7598,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -8379,40 +7627,11 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "candidateExtension": {
-   "basisClassCode": "MH-CNV-UNT-001",
-   "attributeProfileReviewRequired": true,
-   "financeReviewRequired": true,
-   "status": "DRAFT_CANDIDATE"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-UNT-012-ASM-001",
-    "MH-CNV-UNT-012-ASM-002",
-    "MH-CNV-UNT-012-ASM-003",
-    "MH-CNV-UNT-012-ASM-004",
-    "MH-CNV-UNT-012-ASM-005",
-    "MH-CNV-UNT-012-ASM-006",
-    "MH-CNV-UNT-012-ASM-007",
-    "MH-CNV-UNT-012-ASM-008",
-    "MH-CNV-UNT-012-ASM-009",
-    "MH-CNV-UNT-012-ASM-010",
-    "MH-CNV-UNT-012-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0040",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -8425,10 +7644,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -8439,10 +7657,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -8453,10 +7670,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -8467,10 +7683,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -8481,10 +7696,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -8495,10 +7709,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -8509,10 +7722,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -8523,10 +7735,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -8537,10 +7748,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -8551,10 +7761,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -8565,13 +7774,13 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
-  ]
+  ],
+  "variantOf": "MH-CNV-UNT-001"
  },
  {
   "code": "MH-CNV-UNT-013",
@@ -8691,19 +7900,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -8714,7 +7910,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -8735,8 +7944,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -8765,39 +7973,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "candidateExtension": {
-   "basisClassCode": "MH-CNV-UNT-001",
-   "attributeProfileReviewRequired": true,
-   "financeReviewRequired": true,
-   "status": "DRAFT_CANDIDATE"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-UNT-013-ASM-001",
-    "MH-CNV-UNT-013-ASM-002",
-    "MH-CNV-UNT-013-ASM-003",
-    "MH-CNV-UNT-013-ASM-004",
-    "MH-CNV-UNT-013-ASM-005",
-    "MH-CNV-UNT-013-ASM-006",
-    "MH-CNV-UNT-013-ASM-007",
-    "MH-CNV-UNT-013-ASM-008",
-    "MH-CNV-UNT-013-ASM-009",
-    "MH-CNV-UNT-013-ASM-010",
-    "MH-CNV-UNT-013-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -8810,10 +7989,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -8824,10 +8002,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -8838,10 +8015,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -8852,10 +8028,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -8866,10 +8041,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -8880,10 +8054,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -8894,10 +8067,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -8908,10 +8080,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -8922,10 +8093,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -8936,10 +8106,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -8950,13 +8119,13 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
-  ]
+  ],
+  "variantOf": "MH-CNV-UNT-001"
  },
  {
   "code": "MH-CNV-UNT-014",
@@ -9076,19 +8245,6 @@
   "attributeCount": 74,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -9099,7 +8255,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -9120,8 +8289,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -9150,39 +8318,10 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "candidateExtension": {
-   "basisClassCode": "MH-CNV-UNT-004",
-   "attributeProfileReviewRequired": true,
-   "financeReviewRequired": true,
-   "status": "DRAFT_CANDIDATE"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-UNT-014-ASM-001",
-    "MH-CNV-UNT-014-ASM-002",
-    "MH-CNV-UNT-014-ASM-003",
-    "MH-CNV-UNT-014-ASM-004",
-    "MH-CNV-UNT-014-ASM-005",
-    "MH-CNV-UNT-014-ASM-006",
-    "MH-CNV-UNT-014-ASM-007",
-    "MH-CNV-UNT-014-ASM-008",
-    "MH-CNV-UNT-014-ASM-009",
-    "MH-CNV-UNT-014-ASM-010",
-    "MH-CNV-UNT-014-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -9195,10 +8334,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -9209,10 +8347,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -9223,10 +8360,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -9237,10 +8373,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -9251,10 +8386,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -9265,10 +8399,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -9279,10 +8412,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -9293,10 +8425,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -9307,10 +8438,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -9321,10 +8451,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -9335,13 +8464,13 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
-  ]
+  ],
+  "variantOf": "MH-CNV-UNT-004"
  },
  {
   "code": "MH-CNV-UNT-015",
@@ -9466,19 +8595,6 @@
   "attributeCount": 78,
   "requiredAttributeCount": 9,
   "accountingIntegration": {
-   "assetGLCandidates": [
-    "10703220",
-    "10901020",
-    "11001050"
-   ],
-   "depreciationGLCandidates": [
-    "61003220",
-    "61009030"
-   ],
-   "accumulatedDepreciationCandidates": [
-    "10803220",
-    "11002030"
-   ],
    "postingRuleKey": [
     "legalEntity",
     "ledger",
@@ -9489,7 +8605,20 @@
     "effectiveDate"
    ],
    "requiresFinanceApproval": true,
-   "classificationDoesNotDetermineRecognition": true
+   "classificationDoesNotDetermineRecognition": true,
+   "suggestedAssetGL": [
+    "10703220",
+    "10901020",
+    "11001050"
+   ],
+   "suggestedDepreciationGL": [
+    "61003220",
+    "61009030"
+   ],
+   "suggestedAccumulatedDepreciationGL": [
+    "10803220",
+    "11002030"
+   ]
   },
   "identitySpecification": {
    "classSpecificationAttributes": [
@@ -9510,8 +8639,7 @@
     "registration_number",
     "asset_tag"
    ],
-   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope.",
-   "reviewStatus": "technical and finance policy validation required"
+   "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
    "id": "CONVEYOR",
@@ -9540,40 +8668,11 @@
     "Rated power",
     "Asset name",
     "Lifecycle status"
-   ],
-   "release": "2026-10-28"
-  },
-  "candidateExtension": {
-   "basisClassCode": "MH-CNV-UNT-002",
-   "attributeProfileReviewRequired": true,
-   "financeReviewRequired": true,
-   "status": "DRAFT_CANDIDATE"
-  },
-  "maintenanceExtension": {
-   "scope": "ASSEMBLY_CANDIDATES",
-   "assemblyCodes": [
-    "MH-CNV-UNT-015-ASM-001",
-    "MH-CNV-UNT-015-ASM-002",
-    "MH-CNV-UNT-015-ASM-003",
-    "MH-CNV-UNT-015-ASM-004",
-    "MH-CNV-UNT-015-ASM-005",
-    "MH-CNV-UNT-015-ASM-006",
-    "MH-CNV-UNT-015-ASM-007",
-    "MH-CNV-UNT-015-ASM-008",
-    "MH-CNV-UNT-015-ASM-009",
-    "MH-CNV-UNT-015-ASM-010",
-    "MH-CNV-UNT-015-ASM-011"
-   ],
-   "mappingBasis": "CLASS_NAME",
-   "assemblyTemplateCodes": [
-    "conveyor"
-   ],
-   "reviewRequired": true,
-   "executionAuthorized": false
+   ]
   },
   "engineeringAssetCode": "AEL-AST-0040",
   "maintenanceScope": {
-   "scope": "ASSEMBLY_CANDIDATES",
+   "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
    "assemblyCount": 11
   },
@@ -9586,10 +8685,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0297"
    },
    {
@@ -9600,10 +8698,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0298"
    },
    {
@@ -9614,10 +8711,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0299"
    },
    {
@@ -9628,10 +8724,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0300"
    },
    {
@@ -9642,10 +8737,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0301"
    },
    {
@@ -9656,10 +8750,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0302"
    },
    {
@@ -9670,10 +8763,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0303"
    },
    {
@@ -9684,10 +8776,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0304"
    },
    {
@@ -9698,10 +8789,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0305"
    },
    {
@@ -9712,10 +8802,9 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0306"
    },
    {
@@ -9726,12 +8815,12 @@
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Candidate, conditional on verified installed configuration. No default quantity is inferred.",
+    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
     "mappingBasis": "CLASS_NAME",
     "sourceTemplateCode": "conveyor",
-    "reviewRequired": true,
     "assemblyCode": "ASM-T-0307"
    }
-  ]
+  ],
+  "variantOf": "MH-CNV-UNT-002"
  }
 ]

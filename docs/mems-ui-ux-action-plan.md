@@ -345,7 +345,7 @@ Scope: work orders other than PM schedules (breakdown, corrective, requested wor
 
 ## 28. Maintenance activity metadata: duration unit and quantity, skills, asset energy and energy-aligned SAF decisions — 2026-12-12
 
-- Every inherited catalogue activity and task (V3 database activities, statutory candidates, the V4 GitHub preview and the site catalogue) now carries a determined duration:
+- Every catalogue activity and task (library activities, statutory activities, reference activities and the site catalogue) now carries a determined duration:
   - unit code from the GitHub MNT `maintenanceDurations` list (DUR-001 Minutes, DUR-002 Hours, DUR-003 Days), now included in the GitHub → database synchronization;
   - a quantity that converts back to the exact minutes;
   - a basis: catalogue, sum of tasks, split across tasks by working method, or a standard estimate flagged for confirmation.
@@ -440,22 +440,22 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 ## 35. Maintenance depends on the engineering library — 2026-12-16
 
 - Organization design: equipment shows an **Engineering library asset type** card (suggestion, SelectionSheet search and confirm, save and load assemblies). Assemblies show an **Engineering library assembly** card; re-linking needs a verified reason. Both reuse Card, Badge, Alert, TextArea and SelectionSheet, and are mobile-first.
-- Organization root, super administrator only: **Engineering library migration** with Equipment and Assemblies RichTables (selection, search, Excel export, templates), per-row target change, a verified reason and batch apply.
 - Maintenance assessment: adopted library activities are pre-filled. **+ Add activity** offers to copy another library activity of the assembly, with search and a contained, lazily scrolled list.
 - Checked at 360, 390 and 768 px, in Daylight and Dark, with no page errors and no horizontal overflow.
 
 
-## One library: V3 merged, migrated and removed (2026-12-18)
+## Asset catalogue screens (engineering library)
 
-- MEMS Admin, PRC · **Asset catalog** now shows the merged engineering library read-only: **Asset classes**, **Candidate assemblies** (activities, then tasks), **Tools reconciliation** and **Migration** status. Every table is a RichTable (search, column filters, sort, move/show columns, Excel export, saved templates) sized to the screen with its own scroll; the back button stays on top.
-- The V3 upload screen (`AssetDictionaryAdmin`), the V4 preview screen and the organization **Engineering library migration** screen are removed: migration runs automatically once on deploy.
-- Organization AST · Asset catalog shows the library version and counts; there is no import step.
-- Checked at 360, 390 and 768 px, in Daylight and Dark, with no page errors and no horizontal overflow.
-- 2026-12-18: Asset classes tab adds coverage chips and a "Maintained by" column (Assemblies, Whole asset, Specialist review). The chip row scrolls sideways on phones. Organization design shows the load action for equipment whose class defines its assemblies. Checked at 360, 390 and 768 px in Daylight and Dark.
-- 2026-12-18: Added a **Class links** tab to PRC · Asset catalog. It is a selectable RichTable with views (To review, Waiting approval, All) and an action bar that stays on top (Submit, Change link, Dismiss, Approve, Return, Withdraw). Each action opens a sheet showing the affected classes and a reason field (10–500 characters).
-- 2026-12-18: In Organization design, equipment shows its class's asset type with "Use …" and a "What happens" preview (relink, add, keep) before the switch is saved.
-- Both checked at 360, 390 and 768 px in Daylight and Dark: no page errors, no horizontal overflow, and the reason is enforced.
-- 2026-12-18: Asset classes coverage chips and a Scope basis column; the class detail and the asset register maintenance reference show the basis and reason for classes without assemblies. Checked at 360, 390 and 768 px in Daylight and Dark.
-- 2026-12-18: Added Coverage (per-group depth) and Generic types (selectable RichTable with Submit for approval, Approve, Return, Withdraw and Request revocation, each with a reason sheet) to PRC · Asset catalog. The defaults panel shows the generic type's review state. Checked at 360, 390 and 768 px in Daylight and Dark.
-- 2026-12-18 final cleanup: Organization design labels each assembly as a full library assembly or a generic library type; the inherited-catalogue warning and the version-pinned wording on the asset defaults panel are removed. No layout change.
-- 2026-12-18: PRC · Asset catalog gains **Browse**, the default tab. It drills down with cards from asset group to task, with tabs only where a level diverges. The action bar (back, path, search, tabs) is fixed; content scrolls and loads lazily. Class links and Generic types apply directly (Apply, Change link, Dismiss; Accept, Revoke) with a reason sheet, and their approval views are removed. The library release browser shows Publish instead of Submit, Approve, Return and Withdraw, and Activate is open to writers. Security documentation shows Publish with a reason. Checked at 360, 390 and 768 px in Daylight and Dark: no page errors, no horizontal overflow, the page itself does not scroll, and reasons are enforced. Recorded deviation: the constitution discourages full-screen menu cards, but these cards are the records being browsed, at the user's request.
+- **MEMS Admin, PRC · Asset catalog:**
+  - **Browse** (default): card drill-down from asset group to task, with tabs only where a level diverges. The action bar (back, path, search, tabs) is fixed; only the content scrolls, and it loads lazily.
+  - **Coverage**, **Asset classes**, **Class links** (Apply, Change link, Dismiss), **Standard types** (Accept, Revoke) and **Tools reconciliation**.
+  - Every table is a RichTable (search, column filters, sort, move/show columns, Excel export, saved templates), sized to the screen with its own scroll.
+  - Every change opens a sheet with the affected records and a verified reason (10–500 characters).
+- **AST · Engineering library:** drafts are validated and then published (Publish); verified releases can be activated.
+- **Organization AST · Asset catalog:** shows the library version and counts.
+- **Organization design:**
+  - equipment shows its class's asset type, with "Use …" and a "What happens" preview (relink, add, keep) before a switch is saved;
+  - each assembly is labelled a full library assembly or a standard library type.
+- **Asset defaults panel:** shows the maintenance basis and, for standard types, whether they are accepted.
+- **Checks:** at 360, 390 and 768 px in Daylight and Dark, with no page errors, no horizontal overflow, the page itself not scrolling, and reasons enforced.
+- **Recorded deviation:** the constitution discourages full-screen menu cards; the Browse cards are the records being browsed, at the user's request.
