@@ -69,7 +69,7 @@ Every class has a decided engineering basis. 346 classes are linked to an asset 
   - **Safety decision:** the SAF decision tree is answered for every task and gives its safety class.
 - The depth is produced by `backend/standardTypeDepth.ts` from the type's own content and the controlled masters. It is the same every time, so it is not stored twice. Hand-written failure modes, steps, risks or decisions in a type's file are kept as written.
 - `standard-depth.json` records the totals. The build and the release both fail if any type is incomplete or the totals differ.
-- A MEMS administrator can accept a type as the engineering reference for classes that have no full asset type. Acceptance never authorizes execution.
+- Standard types are the library reference for every class without a full asset type,. Nothing in them authorizes execution: sites adopt activities under their own review.
 
 ## Source of truth: GitHub
 
@@ -118,10 +118,10 @@ Every class has a decided engineering basis. 346 classes are linked to an asset 
 | Tab | Purpose |
 | --- | --- |
 | Browse (default) | Card drill-down: asset group → category → subcategory → asset class → assembly → activity → task. Tabs appear only where a level holds more than one kind of content (see below). The action bar (back, tappable path, search, tabs) stays fixed; only the content scrolls, and long lists load as you scroll. |
-| Coverage | Per asset group: classes on a full asset type, standard types accepted or not yet accepted, outside engineering, specialist plan and unassigned. |
+| Coverage | Per asset group: classes on a full asset type, on standard assemblies, outside engineering, specialist plan and unassigned. |
 | Asset classes | The class register (rich table). |
 | Class links | Every linked class, plus any suggested or changed link. Actions: Apply, Change link, Dismiss. |
-| Standard types | Standard assembly types. Actions: Accept, Revoke. |
+| Standard types | Standard assembly types and where they are used (read-only). |
 | Tools reconciliation | Matches the maintenance tools catalogue against asset classes. |
 
 Where tabs appear in Browse:
@@ -131,7 +131,7 @@ Where tabs appear in Browse:
 - a standard type has Activities, Failure modes and Not applicable; its tasks show details (with safety class and permits), steps and risks;
 - a task has Details, Steps and Risks.
 
-Link and acceptance changes apply directly. Each requires a reason of 10–500 characters and is audited (`asset.engineering.class_links.apply`, `…dismiss`, `asset.engineering.standard_types.accept`, `…revoke`).
+Class link changes apply directly. Each requires a reason of 10–500 characters and is audited (`asset.engineering.class_links.apply`, `…dismiss`).
 
 **AST · Engineering library** handles fully written content:
 

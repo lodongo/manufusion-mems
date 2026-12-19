@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {ArrowLeft,BarChart3,Boxes,Database,FolderTree,Link2,ShieldCheck,Undo2,Wrench,X} from 'lucide-react';
+import {ArrowLeft,BarChart3,Boxes,Database,FolderTree,Link2,Wrench,X} from 'lucide-react';
 import {callBackend} from '../lib/backend';
 import {Card,Badge,Button,Spinner,useLoad} from './kit';
 import {Alert,TextArea} from '../components/ui';
@@ -83,7 +83,7 @@ function CandidateDetail({code,onBack}:{code:string;onBack:()=>void}){
   <div className='sticky top-0 z-10 bg-page py-1'><Button variant='secondary' type='button' onClick={()=>act?setAct(null):onBack()}><ArrowLeft className='h-4 w-4'/>{act?'Activities':'Standard types'}</Button></div>
   {d.loading&&!d.data&&<Spinner/>}{d.error&&<Alert tone='error'>{d.error}</Alert>}
   {a&&!act&&<><Card className='space-y-1'><p className='font-mono text-xs text-soft'>{a.code}</p><h3 className='font-semibold text-ink'>{a.name}</h3>{a.description&&<p className='text-sm text-soft'>{a.description}</p>}
-   <p className='text-xs text-muted'>Standard type · {a.reviewStatus?.state==='approved'?'accepted by '+a.reviewStatus.approvedBy:'not yet accepted'} · {(a.subcategoryExclusions||[]).length} subcategories declared not applicable</p></Card>
+   <p className='text-xs text-muted'>Standard library type · {(a.subcategoryExclusions||[]).length} subcategories declared not applicable</p></Card>
    <RichTable id='admin.ael.candidate.activities' title='Activities' columns={actCols} rows={d.data?.activities||[]} rowKey={r=>r.code} onRowClick={setAct} fileName={'ael-standard-activities-'+code} height='h-[calc(100dvh-16rem)]' mobileRecordFields={['name','sub','freq','tasks']}/>
    {(a.subcategoryExclusions||[]).length>0&&<RichTable id='admin.ael.candidate.na' title='Not applicable subcategories' columns={[{key:'sub',label:'Subcategory',value:(r:Row)=>r.subcategoryCode},{key:'reason',label:'Engineering reason',value:(r:Row)=>r.reason}]} rows={a.subcategoryExclusions} rowKey={r=>r.subcategoryCode} fileName={'ael-standard-na-'+code} height='h-[20rem]'/>}</>}
   {act&&<><Card className='space-y-1'><p className='font-mono text-xs text-soft'>{act.code}</p><h3 className='font-semibold text-ink'>{act.name}</h3>{act.expectedEndState&&<p className='text-sm text-soft'>{act.expectedEndState}</p>}</Card>
@@ -155,75 +155,36 @@ function ClassLinks(){
  </div>;
 }
 
-type CovRow={groupCode:string;group:string;classes:number;full:number;standard_accepted:number;standard_pending:number;outside_engineering:number;specialist_plan:number;unassigned:number;fullPercent:number};
-/** Coverage depth per asset group: full asset types, standard types accepted or not yet accepted, recorded scopes. */
+type CovRow={groupCode:string;group:string;classes:number;full:number;standard:number;outside_engineering:number;specialist_plan:number;unassigned:number;fullPercent:number};
+/** Coverage per asset group: full asset types, standard assemblies and recorded scopes. */
 function Coverage(){
  const d=useLoad(()=>call<{libraryVersion:string;rows:CovRow[];total:Record<string,number>}>('coverage'),[]);
  if(d.loading&&!d.data)return <Spinner/>;
  if(d.error||!d.data)return <Alert tone='error'>{d.error||'Coverage is unavailable.'}</Alert>;
  const t=d.data.total,pct=(n:number)=>Math.round(100*n/Math.max(1,t.classes));
  const cols:Column<CovRow>[]=[{key:'group',label:'Asset group',value:r=>r.group},{key:'classes',label:'Classes',type:'number',value:r=>r.classes},{key:'full',label:'Full asset type',type:'number',value:r=>r.full},{key:'pct',label:'Full %',type:'number',value:r=>r.fullPercent},
-  {key:'ga',label:'Standard, accepted',type:'number',value:r=>r.standard_accepted},{key:'gr',label:'Standard, not yet accepted',type:'number',value:r=>r.standard_pending},{key:'out',label:'Outside engineering',type:'number',value:r=>r.outside_engineering},{key:'sp',label:'Specialist plan',type:'number',value:r=>r.specialist_plan},{key:'un',label:'Unassigned',type:'number',value:r=>r.unassigned}];
+  {key:'gs',label:'Standard assemblies',type:'number',value:r=>r.standard},{key:'out',label:'Outside engineering',type:'number',value:r=>r.outside_engineering},{key:'sp',label:'Specialist plan',type:'number',value:r=>r.specialist_plan},{key:'un',label:'Unassigned',type:'number',value:r=>r.unassigned}];
  return <div className='flex min-h-0 flex-col gap-2'>
-  <div className='flex gap-2 overflow-x-auto text-xs' aria-label='Coverage totals'>{([['Full asset type',t.full,'brand'],['Standard, accepted',t.standard_accepted,'brand'],['Standard, not yet accepted',t.standard_pending,'warn'],['Outside engineering',t.outside_engineering,'muted'],['Specialist plan',t.specialist_plan,'muted'],['Unassigned',t.unassigned,t.unassigned?'danger':'brand']] as Array<[string,number,'brand'|'warn'|'muted'|'danger']>).map(([k,v,tone])=><span key={k} className='shrink-0 whitespace-nowrap'><Badge tone={tone}>{k} {v} · {pct(v)}%</Badge></span>)}</div>
-  <details className='text-xs text-soft'><summary className='cursor-pointer py-1'>What the columns mean</summary><p className='pb-1'>Full asset type: the class uses fully written assemblies (FMEA, step-by-step tasks, risk assessments). Standard: the class uses standard assembly types; accepted means engineering reviewed and accepted them. Outside engineering and specialist plan: recorded scopes for classes without assemblies.</p></details>
-  <RichTable id='admin.ael.coverage_groups' title={'Coverage by asset group · '+d.data.libraryVersion} columns={cols} rows={d.data.rows} rowKey={r=>r.groupCode} fileName='ael-coverage-by-group' height='h-[calc(100dvh-18rem)]' mobileRecordFields={['group','classes','full','gr']}/>
+  <div className='flex gap-2 overflow-x-auto text-xs' aria-label='Coverage totals'>{([['Full asset type',t.full,'brand'],['Standard assemblies',t.standard,'brand'],['Outside engineering',t.outside_engineering,'muted'],['Specialist plan',t.specialist_plan,'muted'],['Unassigned',t.unassigned,t.unassigned?'danger':'brand']] as Array<[string,number,'brand'|'warn'|'muted'|'danger']>).map(([k,v,tone])=><span key={k} className='shrink-0 whitespace-nowrap'><Badge tone={tone}>{k} {v} · {pct(v)}%</Badge></span>)}</div>
+  <details className='text-xs text-soft'><summary className='cursor-pointer py-1'>What the columns mean</summary><p className='pb-1'>Full asset type: the class uses its asset type's fully written assemblies. Standard assemblies: the class uses the standard library assembly types, each complete with failure modes, timed steps, task risk assessments and safety class. Outside engineering and specialist plan: the class is maintained under a recorded scope.</p></details>
+  <RichTable id='admin.ael.coverage_groups' title={'Coverage by asset group · '+d.data.libraryVersion} columns={cols} rows={d.data.rows} rowKey={r=>r.groupCode} fileName='ael-coverage-by-group' height='h-[calc(100dvh-18rem)]' mobileRecordFields={['group','classes','full','gs']}/>
  </div>;
 }
 
-type GenRow={code:string;name:string;family:string;activities:number;tasks:number;coverageComplete:boolean;classes:number;classesOnFullType:number;state:string;approvedBy:string;approvedAt:string};
-type GenData={libraryVersion:string;rows:GenRow[];canWrite:boolean;summary:Record<string,number>};
-type GenAction={kind:'approve'|'revoke';rows:GenRow[]};
-const GEN_STATE:Record<string,{label:string;tone:'brand'|'warn'|'muted'}>={approved:{label:'Accepted',tone:'brand'},review_required:{label:'Not yet accepted',tone:'muted'}};
-const GEN_ACTION:Record<GenAction['kind'],{title:string;verb:string}>={approve:{title:'Accept standard types',verb:'Accept'},revoke:{title:'Revoke acceptance',verb:'Revoke'}};
+type GenRow={code:string;name:string;family:string;activities:number;tasks:number;coverageComplete:boolean;classes:number;classesOnFullType:number};
+type GenData={libraryVersion:string;rows:GenRow[];summary:Record<string,number>};
 
-/** Standard assembly types: browse, and accept or revoke directly with a reason. */
+/** Standard assembly types: the library reference for every class without a full asset type. Read-only. */
 function StandardTypes({open}:{open:(c:string)=>void}){
  const d=useLoad(()=>call<GenData>('standard-types'),[]);
- const [view,setView]=useState<'review'|'approved'|'all'>('review');
- const [selected,setSelected]=useState<string[]>([]);
- const [action,setAction]=useState<GenAction|null>(null);
- const [reason,setReason]=useState(''),[busy,setBusy]=useState(false),[msg,setMsg]=useState<{tone:'info'|'error';text:string}|null>(null);
  if(d.loading&&!d.data)return <Spinner/>;
  if(d.error||!d.data)return <Alert tone='error'>{d.error||'Standard types are unavailable.'}</Alert>;
  const x=d.data,s=x.summary;
- const rows=x.rows.filter(r=>view==='all'||(view==='review'?r.state==='review_required':r.state===view));
- const chosen=rows.filter(r=>selected.includes(r.code));
- const can={accept:x.canWrite&&chosen.length>0&&chosen.every(r=>r.state==='review_required'),revoke:x.canWrite&&chosen.length>0&&chosen.every(r=>r.state==='approved')};
- const pick=(kind:GenAction['kind'])=>{setMsg(null);setReason('');setAction({kind,rows:chosen});};
- const reasonOk=reason.trim().length>=10&&reason.trim().length<=500;
- const run=async()=>{
-  if(!action||busy||!reasonOk)return;setBusy(true);setMsg(null);
-  try{
-   const out=await call<{changed:number;failures:string[]}>('standard-types/set',{codes:action.rows.map(r=>r.code),action:action.kind,reason:reason.trim()});
-   setMsg({tone:out.failures.length?'error':'info',text:GEN_ACTION[action.kind].verb+': '+out.changed+' type'+(out.changed===1?'':'s')+(out.failures.length?'. Not done: '+out.failures.slice(0,6).join('; '):'.')});
-   setAction(null);setReason('');setSelected([]);d.reload();
-  }catch(e){setMsg({tone:'error',text:e instanceof Error?e.message:'The action failed.'});}finally{setBusy(false);}
- };
  const cols:Column<GenRow>[]=[{key:'code',label:'Code',value:r=>r.code,render:r=>codeCell(r.code)},{key:'name',label:'Standard type',value:r=>r.name},{key:'family',label:'Family',value:r=>r.family},
-  {key:'state',label:'Status',value:r=>GEN_STATE[r.state]?.label||r.state,render:r=><Badge tone={GEN_STATE[r.state]?.tone||'muted'}>{GEN_STATE[r.state]?.label||r.state}</Badge>},
   {key:'classes',label:'Classes using it',type:'number',value:r=>r.classes},{key:'full',label:'Of which on full type',type:'number',value:r=>r.classesOnFullType},
-  {key:'act',label:'Activities',type:'number',value:r=>r.activities},{key:'tasks',label:'Tasks',type:'number',value:r=>r.tasks},
-  {key:'by',label:'Accepted by',value:r=>r.approvedBy}];
+  {key:'act',label:'Activities',type:'number',value:r=>r.activities},{key:'tasks',label:'Tasks',type:'number',value:r=>r.tasks}];
  return <div className='flex min-h-0 flex-col gap-2'>
-  <div className='flex gap-2 overflow-x-auto text-xs' aria-label='Standard type summary'>{([['Types',s.types],['In use',s.inUse],['Accepted',s.approved],['Not yet accepted',s.reviewRequired]] as Array<[string,number]>).map(([k,v])=><span key={k} className='shrink-0 whitespace-nowrap'><Badge tone='muted'>{k} {v}</Badge></span>)}</div>
-  <div className='sticky top-0 z-10 space-y-2 bg-page py-1'>
-   <div className='flex gap-2 overflow-x-auto' role='tablist' aria-label='Standard type view'>{([['review','Not yet accepted'],['approved','Accepted'],['all','All']] as const).map(([k,l])=><button key={k} role='tab' aria-selected={view===k} type='button' onClick={()=>{setView(k);setSelected([]);}} className={'min-h-11 shrink-0 rounded-xl px-4 text-sm font-semibold '+(view===k?'bg-brand text-onbrand':'border border-line text-soft')}>{l}</button>)}</div>
-   <div className='flex gap-2 overflow-x-auto' aria-label='Actions for selected standard types'>
-    {x.canWrite&&<Button className='shrink-0 whitespace-nowrap' type='button' disabled={!can.accept} onClick={()=>pick('approve')}><ShieldCheck className='h-4 w-4'/>Accept ({chosen.length})</Button>}
-    {x.canWrite&&<Button className='shrink-0 whitespace-nowrap' variant='secondary' type='button' disabled={!can.revoke} onClick={()=>pick('revoke')}><Undo2 className='h-4 w-4'/>Revoke</Button>}
-    <Button className='shrink-0 whitespace-nowrap' variant='secondary' type='button' disabled={chosen.length!==1} onClick={()=>chosen[0]&&open(chosen[0].code)}><Boxes className='h-4 w-4'/>Open</Button>
-   </div>
-  </div>
-  {msg&&<Alert tone={msg.tone}>{msg.text}</Alert>}
-  <details className='text-xs text-soft'><summary className='cursor-pointer py-1'>What acceptance means</summary><p className='pb-1'>Acceptance records that engineering reviewed the standard activities and tasks and accepts them as the reference for classes without a full asset type. It applies immediately and is audited. It does not authorize execution: sites still adopt activities under their own review.</p></details>
-  <RichTable id='admin.ael.generic_types' title={'Standard types · '+x.libraryVersion} columns={cols} rows={rows} rowKey={r=>r.code} fileName='ael-standard-types' height='h-[calc(100dvh-22rem)]' mobileRecordFields={['code','name','state','classes']}
-   selection={{keys:selected,onChange:setSelected,canSelect:()=>true}}/>
-  {action&&<Sheet title={GEN_ACTION[action.kind].title} onClose={()=>setAction(null)} footer={<><Button type='button' variant='secondary' onClick={()=>setAction(null)}>Cancel</Button><Button type='button' busy={busy} disabled={busy||!reasonOk} onClick={()=>void run()}>{GEN_ACTION[action.kind].verb} {action.rows.length}</Button></>}>
-   <div className='space-y-3'>
-    <ul className='max-h-56 space-y-1 overflow-y-auto overscroll-contain text-sm'>{action.rows.map(r=><li key={r.code} className='rounded-lg border border-line p-2'><span className='font-mono text-xs text-soft'>{r.code}</span> {r.name}<span className='block text-xs text-soft'>{r.activities} activities · {r.tasks} tasks · used by {r.classes} classes</span></li>)}</ul>
-    <TextArea label='Reason *' value={reason} maxLength={500} onChange={e=>setReason(e.target.value)} error={reason.trim().length>0&&reason.trim().length<10?'Enter at least 10 characters.':undefined} hint='Applies immediately. Recorded in the audit trail and the review history.'/>
-   </div>
-  </Sheet>}
+  <div className='flex gap-2 overflow-x-auto text-xs' aria-label='Standard type summary'>{([['Types',s.types],['In use',s.inUse]] as Array<[string,number]>).map(([k,v])=><span key={k} className='shrink-0 whitespace-nowrap'><Badge tone='muted'>{k} {v}</Badge></span>)}</div>
+  <RichTable id='admin.ael.generic_types' title={'Standard types · '+x.libraryVersion} columns={cols} rows={x.rows} rowKey={r=>r.code} onRowClick={r=>open(r.code)} fileName='ael-standard-types' height='h-[calc(100dvh-18rem)]' mobileRecordFields={['code','name','classes','act']}/>
  </div>;
 }

@@ -1,26 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {reviewStatus} from './standardTypeAcceptance';
 import {engineeringSource} from './assetEngineeringLibrary';
-
-test('standard types show not yet accepted until acceptance is recorded',()=>{
- const approved=new Map([['ASM-T-0001',{approvedBy:'A. Checker',approvedAt:'2026-12-18T10:00:00Z',reason:'Reviewed against OEM manuals'}]]);
- assert.equal(reviewStatus('ASM-T-0001',approved).state,'approved');
- assert.equal(reviewStatus('ASM-T-0001',approved).approvedBy,'A. Checker');
- assert.equal(reviewStatus('ASM-T-0002',approved).state,'review_required');
-});
-
-test('standard types are accepted or revoked directly with a reason and audit',()=>{
- const s=readFileSync(new URL('./libraryAdminRoutes.ts',import.meta.url),'utf8');
- assert.match(s,/standard-types\/set':\[staff\('admin\.asset\.engineering\.standard_types\.set','write'/);
- assert.doesNotMatch(s,/(generic-types|standard-types)\/(submit|decide|withdraw)'/);
- assert.match(s,/if\(changed\)await bumpReviewVersion\(\)/);
- for(const a of ['standard_types.accept','standard_types.revoke'])assert.ok(s.includes("'asset.engineering."+a+"'"),a);
- const c=readFileSync(new URL('./libraryStandardTypes.ts',import.meta.url),'utf8');
- assert.match(c,/reviewStatus:reviewStatus\(code,reviews\.approved\)/);
- assert.match(c,/executionAuthorized:false/,'acceptance never authorizes execution');
-});
 
 test('batch 4 adds fully written assemblies and asset types with complete coverage',()=>{
  const p=engineeringSource();
@@ -37,4 +18,11 @@ test('batch 4 adds fully written assemblies and asset types with complete covera
   const a=index.assets.find(x=>x.code===code);assert.ok(a,code);
   assert.ok(a!.assemblies.every(x=>authored.has(x.assemblyCode)),code+' is built only from fully written assemblies');
  }
+});
+
+test('standard types are the accepted reference by default: no acceptance step or state remains',()=>{
+ const admin=readFileSync(new URL('./libraryAdminRoutes.ts',import.meta.url),'utf8');
+ const read=readFileSync(new URL('./libraryStandardTypes.ts',import.meta.url),'utf8');
+ assert.doesNotMatch(admin,/standard-types\/set|standard_pending|standard_accepted|review_required/);
+ assert.doesNotMatch(read,/reviewStatus|approvedCandidates/);
 });

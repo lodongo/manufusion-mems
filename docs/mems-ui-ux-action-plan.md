@@ -448,7 +448,7 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 
 - **MEMS Admin, PRC · Asset catalog:**
   - **Browse** (default): card drill-down from asset group to task, with tabs only where a level diverges. The action bar (back, path, search, tabs) is fixed; only the content scrolls, and it loads lazily.
-  - **Coverage**, **Asset classes**, **Class links** (Apply, Change link, Dismiss), **Standard types** (Accept, Revoke) and **Tools reconciliation**.
+  - **Coverage**, **Asset classes**, **Class links** (Apply, Change link, Dismiss), **Standard types** (read-only) and **Tools reconciliation**.
   - Every table is a RichTable (search, column filters, sort, move/show columns, Excel export, saved templates), sized to the screen with its own scroll.
   - Every change opens a sheet with the affected records and a verified reason (10–500 characters).
 - **AST · Engineering library:** drafts are validated and then published (Publish); verified releases can be activated.
@@ -456,7 +456,7 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - **Organization design:**
   - equipment shows its class's asset type, with "Use …" and a "What happens" preview (relink, add, keep) before a switch is saved;
   - each assembly is labelled a full library assembly or a standard library type.
-- **Asset defaults panel:** shows the maintenance basis and, for standard types, whether they are accepted, their failure modes, each task's steps and SAF class.
+- **Asset defaults panel:** shows the maintenance basis and, for standard types, their failure modes, each task's steps and SAF class.
 - **Standard type depth:** Browse shows a Failure modes tab for each standard type, and its tasks open on Details (safety class, permits), Steps and Risks. Checked at 360, 390 and 768 px in Daylight and Dark with no page-level overflow.
 - **Checks:** at 360, 390 and 768 px in Daylight and Dark, with no page errors, no horizontal overflow, the page itself not scrolling, and reasons enforced.
 - **Recorded deviation:** the constitution discourages full-screen menu cards; the Browse cards are the records being browsed, at the user's request.

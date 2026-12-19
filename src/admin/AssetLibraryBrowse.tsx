@@ -12,7 +12,7 @@ import SelectionSheet from '../components/SelectionSheet';
 // content (a class has standard assemblies, its asset type's assemblies, attributes and its link; an assembly has
 // activities and failure modes or not-applicable subcategories; a task has steps and risks), tabs separate them.
 // The action bar (back, path, search, tabs, actions) stays on top; only the content area scrolls, and long lists load
-// as you scroll. Admin changes (asset type link, standard type acceptance) apply directly with a reason and are audited.
+// as you scroll. Asset type link changes apply directly with a reason and are audited.
 
 type Row=Record<string,any>;
 type Frame={kind:'groups'|'categories'|'subcategories'|'classes'|'class'|'generic'|'authored'|'activity'|'task';code:string;label:string;data?:Row};
@@ -52,7 +52,7 @@ export default function AssetLibraryBrowse({canWrite}:{canWrite:boolean}){
     badges={<><Badge tone={MODE[r.maintenanceMode]?.tone||'muted'}>{MODE[r.maintenanceMode]?.label||r.maintenanceMode}</Badge>{r.engineeringAssetCode?<Badge tone='brand'>Full asset type</Badge>:null}<Badge tone='muted'>{plural(r.assemblies,'assembly','assemblies')}</Badge></>}/>}/>;
   if(top.kind==='class')return <ClassLevel key={top.code} code={top.code} tab={tab} setTab={setTab} canWrite={canWrite} onChanged={()=>classes.reload()}
    openGeneric={(code,label)=>go({kind:'generic',code,label})} openAuthored={(code,label)=>go({kind:'authored',code,label})}/>;
-  if(top.kind==='generic')return <GenericLevel key={top.code} code={top.code} tab={tab} setTab={setTab} canWrite={canWrite} openActivity={a=>go({kind:'activity',code:a.code,label:a.name,data:{...a,generic:true}})}/>;
+  if(top.kind==='generic')return <GenericLevel key={top.code} code={top.code} tab={tab} setTab={setTab} openActivity={a=>go({kind:'activity',code:a.code,label:a.name,data:{...a,generic:true}})}/>;
   if(top.kind==='authored')return <AuthoredLevel code={top.code} tab={tab} setTab={setTab} openActivity={a=>go({kind:'activity',code:a.code,label:a.name,data:a})}/>;
   if(top.kind==='activity')return <ActivityLevel a={top.data||{}} openTask={t=>go({kind:'task',code:t.code,label:t.name,data:{...t,generic:top.data?.generic===true}})}/>;
   return <TaskLevel t={top.data||{}} tab={tab} setTab={setTab}/>;
@@ -155,8 +155,8 @@ function ClassLevel({code,tab,setTab,canWrite,onChanged,openGeneric,openAuthored
   {msg&&<div className='mb-3'><Alert tone='info'>{msg}</Alert></div>}
   {cur==='type'&&type&&<Lazy items={type.assemblies as Row[]} empty='No assemblies.' render={a=><NodeCard icon={<Cog className='h-5 w-5'/>} title={a.name||a.assemblyCode} code={a.assemblyCode} detail={[a.role,a.quantity?'Qty '+a.quantity:''].filter(Boolean).join(' · ')} badges={<Badge tone='brand'>Fully written</Badge>} onOpen={()=>openAuthored(a.assemblyCode,a.name||a.assemblyCode)}/>}/>}
   {cur==='standard'&&<>{type&&<p className='mb-2 text-xs text-soft'>Equipment of this class uses the asset type's fully written assemblies; the standard assemblies stay as reference.</p>}
-   <Lazy items={asm} empty='No assemblies.' render={a=><NodeCard icon={<Boxes className='h-5 w-5'/>} title={a.name} code={a.assemblyCode} detail={a.mappingBasis} onOpen={()=>openGeneric(a.assemblyCode,a.name)}
-    badges={<><Badge tone={a.reviewStatus==='approved'?'brand':'warn'}>{a.reviewStatus==='approved'?'Accepted':'Not yet accepted'}</Badge>{a.required?<Badge tone='muted'>Required</Badge>:null}{a.wholeAsset?<Badge tone='muted'>Whole asset</Badge>:null}</>}/>}/></>}
+   <Lazy items={asm} empty='No assemblies.' render={a=><NodeCard icon={<Boxes className='h-5 w-5'/>} title={a.name} code={a.assemblyCode} onOpen={()=>openGeneric(a.assemblyCode,a.name)}
+    badges={<><Badge tone='brand'>Standard library</Badge>{a.required?<Badge tone='muted'>Required</Badge>:null}{a.wholeAsset?<Badge tone='muted'>Whole asset</Badge>:null}</>}/>}/></>}
   {cur==='attributes'&&<Lazy items={attrs} empty='No attributes.' render={a=><NodeCard icon={<ListChecks className='h-5 w-5'/>} title={a.name||a.code} code={a.code} detail={[a.dataType,a.unit].filter(Boolean).join(' · ')} badges={a.required?<Badge tone='warn'>Required</Badge>:undefined}/>}/>}
   {cur==='scope'&&x.scopeBasis&&<NodeCard icon={<ShieldAlert className='h-5 w-5'/>} title={x.scopeBasis.basisName} detail={<>{x.scopeBasis.reason}<br/>Managed by {x.scopeBasis.managedBy}.</>}/>}
   {cur==='link'&&<div className='space-y-2'>
@@ -174,27 +174,21 @@ function ClassLevel({code,tab,setTab,canWrite,onChanged,openGeneric,openAuthored
  </>;
 }
 
-function GenericLevel({code,tab,setTab,canWrite,openActivity}:{code:string;tab:string;setTab:(t:string)=>void;canWrite:boolean;openActivity:(a:Row)=>void}){
+function GenericLevel({code,tab,setTab,openActivity}:{code:string;tab:string;setTab:(t:string)=>void;openActivity:(a:Row)=>void}){
  const d=useLoad(()=>call<{assembly:Row;activities:Row[]}>('standard-type',{code}),[code]);
- const [action,setAction]=useState<'approve'|'revoke'|null>(null),[msg,setMsg]=useState('');
  if(d.loading&&!d.data)return <Spinner/>;
  if(d.error||!d.data)return <Alert tone='error'>{d.error||'Assembly unavailable.'}</Alert>;
- const a=d.data.assembly,acts=d.data.activities||[],na:Row[]=a.subcategoryExclusions||[],fms:Row[]=a.failureModes||[],accepted=a.reviewStatus?.state==='approved';
+ const a=d.data.assembly,acts=d.data.activities||[],na:Row[]=a.subcategoryExclusions||[],fms:Row[]=a.failureModes||[];
  const tabs=[{key:'activities',label:'Activities',count:acts.length},...(fms.length?[{key:'fmea',label:'Failure modes',count:fms.length}]:[]),...(na.length?[{key:'na',label:'Not applicable',count:na.length}]:[])];
  const cur=tabs.some(t=>t.key===tab)?tab:'activities';
  return <>
   <Tabs tabs={tabs} tab={tab} setTab={setTab}/>
-  <Header title={a.name} code={a.code} lines={[a.function||a.description,accepted?'Accepted by '+a.reviewStatus.approvedBy:'']} badges={<><Badge tone='muted'>Standard type</Badge><Badge tone={accepted?'brand':'warn'}>{accepted?'Accepted':'Not yet accepted'}</Badge></>}/>
-  {canWrite&&<div className='mb-3 flex flex-wrap gap-2'>{accepted?<Button type='button' variant='secondary' onClick={()=>setAction('revoke')}><Undo2 className='h-4 w-4'/>Revoke acceptance</Button>:<Button type='button' onClick={()=>setAction('approve')}><BadgeCheck className='h-4 w-4'/>Accept</Button>}</div>}
-  {msg&&<div className='mb-3'><Alert tone='info'>{msg}</Alert></div>}
+  <Header title={a.name} code={a.code} lines={[a.function||a.description]} badges={<Badge tone='brand'>Standard library</Badge>}/>
   {cur==='activities'&&<Lazy items={acts} empty='No activities.' render={x=><NodeCard icon={<Wrench className='h-5 w-5'/>} title={x.name} code={x.code} onOpen={()=>openActivity(x)}
    detail={[x.maintenanceSubcategoryCode,x.frequency?('Every '+(x.frequency.cycleLength>1?x.frequency.cycleLength+' ':'')+x.frequency.unit+(x.frequency.cycleLength>1?'s':'')):'On condition',minutes(x)?minutes(x)+' min':''].filter(Boolean).join(' · ')}
    badges={<><Badge tone='muted'>{plural((x.tasks||[]).length,'task')}</Badge>{x.riskLevelCode?<Badge tone='warn'>{x.riskLevelCode}</Badge>:null}</>}/>}/>}
   {cur==='fmea'&&<Lazy items={fms} empty='None.' render={x=><NodeCard icon={<ShieldAlert className='h-5 w-5'/>} title={x.failureMode} code={x.code} detail={[x.mechanism,x.endEffect,x.failureMasterLabel].filter(Boolean).join(' · ')} badges={<><Badge tone='warn'>RPN {x.rpn}</Badge><Badge tone={x.criticality==='High'?'danger':'muted'}>{x.criticality}</Badge></>}/>}/>}
   {cur==='na'&&<Lazy items={na} empty='None.' render={x=><NodeCard icon={<X className='h-5 w-5'/>} title={x.subcategoryCode} detail={x.reason}/>}/>}
-  {action&&<ReasonSheet title={action==='approve'?'Accept standard type':'Revoke acceptance'} verb={action==='approve'?'Accept':'Revoke'} onClose={()=>setAction(null)}
-   summary={<p className='text-sm text-soft'>{a.name} · {plural(acts.length,'activity','activities')}. Acceptance never authorizes execution; sites still adopt activities under their own review.</p>}
-   onRun={async reason=>{const r=await call<{changed:number;failures:string[]}>('standard-types/set',{codes:[a.code],action,reason});if(r.failures.length)throw new Error(r.failures.join('; '));setMsg(action==='approve'?'Accepted.':'Acceptance revoked.');d.reload();}}/>}
  </>;
 }
 
