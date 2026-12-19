@@ -1,0 +1,11 @@
+{
+ "revision": "1",
+ "types": 998,
+ "failureModes": 4147,
+ "failureModesAddressed": 4147,
+ "tasks": 62782,
+ "steps": 366517,
+ "risks": 149073,
+ "mitigations": 900867,
+ "intolerableResidual": 0
+}

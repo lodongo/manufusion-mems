@@ -15214,5 +15214,1168 @@
    "controlVerification": "Select only measures relevant to actual hazard, site and task; record engineering evidence, isolation/test verification and exposure basis before changing ratings.",
    "ratingAssumptions": "Before assumes credible uncontrolled exposure in the stated scenario. Residual is a hypothetical target after verified engineering and administrative controls; severity and people affected are not reduced. No PPE-only risk reduction is assumed."
   }
- ]
+ ],
+ "failureClasses": {
+  "wear": {
+   "characteristicCode": "FC-I-9970C03F3414",
+   "mechanism": "Progressive abrasive or adhesive wear removes material from the contact surfaces",
+   "causes": [
+    "Service hours beyond the renewal interval",
+    "Abrasive contamination",
+    "Inadequate lubrication",
+    "Misalignment or overload"
+   ],
+   "localEffect": "Increased clearance, play or worn contact faces",
+   "endEffect": "Loss of precision and capacity, ending in functional failure if not renewed",
+   "severity": 6,
+   "occurrence": 6
+  },
+  "surface": {
+   "characteristicCode": "FC-I-9DC34D6E080E",
+   "mechanism": "Contact fatigue, fretting or impact damages the working surface",
+   "causes": [
+    "Micro-movement under vibration",
+    "Overload or impact",
+    "Poor surface finish or fit",
+    "Lubrication breakdown"
+   ],
+   "localEffect": "Pitting, scoring, fretting or surface damage",
+   "endEffect": "Accelerated wear, noise and eventual loss of function",
+   "severity": 5,
+   "occurrence": 5
+  },
+  "corrosion": {
+   "characteristicCode": "FC-I-D87CA58A41E9",
+   "mechanism": "Electrochemical or erosive attack removes metal and reduces section",
+   "causes": [
+    "Moisture or washdown exposure",
+    "Aggressive process or cleaning chemicals",
+    "Coating or lining breakdown",
+    "Galvanic contact or erosion by flow"
+   ],
+   "localEffect": "Rust, pitting or wall thickness loss",
+   "endEffect": "Loss of strength or containment and possible release or collapse",
+   "severity": 7,
+   "occurrence": 5
+  },
+  "coating": {
+   "characteristicCode": "FC-I-EAA4B1D17EFE",
+   "mechanism": "Protective coating loses adhesion and exposes the substrate",
+   "causes": [
+    "Coating age and UV exposure",
+    "Mechanical damage",
+    "Poor surface preparation",
+    "Thermal cycling"
+   ],
+   "localEffect": "Blistering, flaking or bare metal",
+   "endEffect": "Corrosion of the exposed base material",
+   "severity": 4,
+   "occurrence": 5
+  },
+  "crack": {
+   "characteristicCode": "FC-I-AFCDF3F75CC8",
+   "mechanism": "Fatigue or overload initiates and propagates a crack through the material",
+   "causes": [
+    "Cyclic loading and vibration",
+    "Overload or impact",
+    "Corrosion or stress concentration",
+    "Material or weld defect"
+   ],
+   "localEffect": "Visible crack, fracture or chipped body",
+   "endEffect": "Sudden fracture, release or loss of function",
+   "severity": 8,
+   "occurrence": 3
+  },
+  "deformation": {
+   "characteristicCode": "FC-I-112B51EF2698",
+   "mechanism": "Overload, impact or heat permanently distorts the member",
+   "causes": [
+    "Overload beyond design",
+    "Impact by vehicles or handling",
+    "Overheating",
+    "Loss of support"
+   ],
+   "localEffect": "Bent, distorted or swollen part",
+   "endEffect": "Misalignment, binding or loss of containment",
+   "severity": 6,
+   "occurrence": 3
+  },
+  "support": {
+   "characteristicCode": "FC-I-35DA733FFED8",
+   "mechanism": "Supports lose stiffness or anchorage and allow excessive movement",
+   "causes": [
+    "Loose or corroded anchors",
+    "Foundation degradation",
+    "Added loads",
+    "Vibration"
+   ],
+   "localEffect": "Sagging, movement or damaged supports",
+   "endEffect": "Overstress of connected items, leaks or collapse",
+   "severity": 7,
+   "occurrence": 3
+  },
+  "loose": {
+   "characteristicCode": "FC-I-D3E724A94A82",
+   "mechanism": "Fasteners and fixings lose preload under vibration or thermal cycling",
+   "causes": [
+    "Vibration",
+    "Thermal cycling",
+    "Wrong torque at last fitting",
+    "Missing locking devices"
+   ],
+   "localEffect": "Loose fixings, play or displaced parts",
+   "endEffect": "Misalignment, noise and parts dropping or failing",
+   "severity": 5,
+   "occurrence": 5
+  },
+  "termination": {
+   "characteristicCode": "FC-I-9E757641C7EA",
+   "mechanism": "Electrical connection resistance rises from loosening, oxidation or damage",
+   "causes": [
+    "Thermal cycling and vibration",
+    "Wrong torque",
+    "Oxidation or corrosion of terminals",
+    "Cable strain or damage"
+   ],
+   "localEffect": "Hot, discoloured or loose terminations",
+   "endEffect": "Arcing, overheating, trips or loss of supply",
+   "severity": 7,
+   "occurrence": 4
+  },
+  "insulation": {
+   "characteristicCode": "FC-I-99B0CD63A49F",
+   "mechanism": "Insulation degrades through heat, moisture, contamination or age",
+   "causes": [
+    "Overheating",
+    "Moisture and contamination",
+    "Ageing",
+    "Mechanical damage"
+   ],
+   "localEffect": "Low insulation resistance or visible damage",
+   "endEffect": "Earth fault, trip, shock or fire risk",
+   "severity": 8,
+   "occurrence": 4
+  },
+  "vibration": {
+   "characteristicCode": "FC-I-941939EAF6AF",
+   "mechanism": "Imbalance, looseness or wear excites abnormal vibration",
+   "causes": [
+    "Imbalance from deposits or wear",
+    "Looseness",
+    "Misalignment",
+    "Bearing or gear deterioration"
+   ],
+   "localEffect": "High vibration or abnormal noise",
+   "endEffect": "Accelerated wear, fatigue and unplanned failure",
+   "severity": 6,
+   "occurrence": 5
+  },
+  "misalignment": {
+   "characteristicCode": "FC-I-C0D0C4860BD7",
+   "mechanism": "Shafts, guides or sensors move out of their set alignment",
+   "causes": [
+    "Foundation movement",
+    "Thermal growth",
+    "Incorrect assembly",
+    "Wear of locating parts"
+   ],
+   "localEffect": "Misalignment, tracking error or alignment drift",
+   "endEffect": "Bearing and coupling load, wear and product handling faults",
+   "severity": 6,
+   "occurrence": 5
+  },
+  "tracking": {
+   "characteristicCode": "FC-I-EEFD2622FE2F",
+   "mechanism": "Belt or carrier drifts from its tracking line",
+   "causes": [
+    "Idler or pulley misalignment",
+    "Uneven loading",
+    "Material build-up",
+    "Worn or damaged belt"
+   ],
+   "localEffect": "Tracking error and edge wear",
+   "endEffect": "Spillage, belt damage and stoppage",
+   "severity": 5,
+   "occurrence": 5
+  },
+  "gear": {
+   "characteristicCode": "FC-I-91D60BA50B6C",
+   "mechanism": "Gear mesh deteriorates through wear, pitting or lubrication failure",
+   "causes": [
+    "Lubricant degradation",
+    "Overload",
+    "Misalignment",
+    "Wear and backlash growth"
+   ],
+   "localEffect": "Gear noise, backlash or rough running",
+   "endEffect": "Gear failure and loss of drive",
+   "severity": 6,
+   "occurrence": 4
+  },
+  "bearing": {
+   "characteristicCode": "FC-I-F9BE236C8A31",
+   "mechanism": "Rolling element or plain bearing deteriorates and seizes",
+   "causes": [
+    "Lubrication failure",
+    "Contamination",
+    "Overload or misalignment",
+    "Electrical erosion"
+   ],
+   "localEffect": "Heat, noise or seized rotation",
+   "endEffect": "Loss of rotation and secondary damage",
+   "severity": 7,
+   "occurrence": 4
+  },
+  "heat": {
+   "characteristicCode": "FC-I-C797570E2BF3",
+   "mechanism": "Heat is not removed and the temperature rises above the normal range",
+   "causes": [
+    "Overload",
+    "Fouled or blocked cooling",
+    "Lubrication or friction problem",
+    "Ambient or ventilation problem"
+   ],
+   "localEffect": "Abnormal temperature or discolouration",
+   "endEffect": "Accelerated degradation, trips or fire risk",
+   "severity": 7,
+   "occurrence": 4
+  },
+  "lubricant": {
+   "characteristicCode": "FC-I-0A8F869EC1F6",
+   "mechanism": "Lubricant becomes contaminated or degraded and stops protecting surfaces",
+   "causes": [
+    "Ingress of water or dirt",
+    "Overheating",
+    "Extended interval",
+    "Wrong lubricant"
+   ],
+   "localEffect": "Contaminated oil or grease, wear debris",
+   "endEffect": "Accelerated wear and bearing or gear failure",
+   "severity": 6,
+   "occurrence": 5
+  },
+  "lubeloss": {
+   "characteristicCode": "FC-I-81417AB254A6",
+   "mechanism": "Lubricant escapes or is consumed faster than it is replaced",
+   "causes": [
+    "Seal or breather failure",
+    "Overfilling or overheating",
+    "Leaking fittings",
+    "Missed top-up"
+   ],
+   "localEffect": "Low level or leaking lubricant",
+   "endEffect": "Lubrication starvation and seizure",
+   "severity": 6,
+   "occurrence": 5
+  },
+  "lubeflow": {
+   "characteristicCode": "FC-I-8A2C276A405E",
+   "mechanism": "Lubricant does not reach the delivery points",
+   "causes": [
+    "Blocked lines or nozzles",
+    "Pump or reservoir fault",
+    "Air in the system",
+    "Damaged lines"
+   ],
+   "localEffect": "Dry points, blocked lubrication lines",
+   "endEffect": "Wear and seizure at starved points",
+   "severity": 6,
+   "occurrence": 4
+  },
+  "leak": {
+   "characteristicCode": "FC-I-E793FED2B25E",
+   "mechanism": "Seals, gaskets or joints fail to contain the fluid",
+   "causes": [
+    "Seal or gasket ageing",
+    "Loose joint or flange",
+    "Vibration and thermal cycling",
+    "Incompatible seal material"
+   ],
+   "localEffect": "Visible fluid escape at a joint, seal or seat",
+   "endEffect": "Loss of fluid, contamination, slip or exposure hazard and reduced function",
+   "severity": 6,
+   "occurrence": 5
+  },
+  "gasleak": {
+   "characteristicCode": "FC-I-A9FB596855AD",
+   "mechanism": "Seals or joints fail to contain gas or compressed air",
+   "causes": [
+    "Seal ageing",
+    "Loose fittings",
+    "Damaged hoses or tubing",
+    "Vibration"
+   ],
+   "localEffect": "Audible or detected gas leak",
+   "endEffect": "Energy loss, pressure loss, asphyxiation or fire risk",
+   "severity": 6,
+   "occurrence": 5
+  },
+  "internal": {
+   "characteristicCode": "FC-I-7B9458815EB9",
+   "mechanism": "Internal seals or seats fail to isolate one side from the other",
+   "causes": [
+    "Seat or seal wear",
+    "Debris on the seat",
+    "Thermal distortion",
+    "Wrong setting"
+   ],
+   "localEffect": "Passing seat or cross-contamination",
+   "endEffect": "Product contamination or loss of isolation",
+   "severity": 7,
+   "occurrence": 4
+  },
+  "flow": {
+   "characteristicCode": "FC-I-74DB7551A58D",
+   "mechanism": "Flow falls below demand because of restriction, wear or loss of prime",
+   "causes": [
+    "Blockage or fouling",
+    "Impeller or element wear",
+    "Air ingress or loss of prime",
+    "Valve or control fault"
+   ],
+   "localEffect": "Low, inconsistent or no flow",
+   "endEffect": "Process starvation and loss of output",
+   "severity": 6,
+   "occurrence": 5
+  },
+  "filter": {
+   "characteristicCode": "FC-I-A5641577C0D7",
+   "mechanism": "Filter media load up and restrict flow",
+   "causes": [
+    "Normal dirt loading",
+    "Upstream contamination",
+    "Extended change interval",
+    "Wrong media"
+   ],
+   "localEffect": "High differential pressure or blocked filter",
+   "endEffect": "Reduced flow, bypass or breakthrough",
+   "severity": 5,
+   "occurrence": 6
+  },
+  "quality": {
+   "characteristicCode": "FC-I-5E9FC7AB0923",
+   "mechanism": "Treatment or filtration fails to hold the required quality",
+   "causes": [
+    "Exhausted or damaged media",
+    "Bypass",
+    "Upstream change",
+    "Control setting drift"
+   ],
+   "localEffect": "Breakthrough or quality outside limits",
+   "endEffect": "Product or process quality failure",
+   "severity": 6,
+   "occurrence": 4
+  },
+  "drainage": {
+   "characteristicCode": "FC-I-EA384DD1E459",
+   "mechanism": "Drainage paths block and water does not clear",
+   "causes": [
+    "Debris build-up",
+    "Damaged gutters or traps",
+    "Falls blocked by settlement",
+    "Missed cleaning"
+   ],
+   "localEffect": "Ponding, blocked drains or poor drainage",
+   "endEffect": "Water damage, slip hazard and deterioration",
+   "severity": 5,
+   "occurrence": 5
+  },
+  "ingress": {
+   "characteristicCode": "FC-I-72C039BF93FC",
+   "mechanism": "The envelope or enclosure lets water or dust in",
+   "causes": [
+    "Failed seals or flashings",
+    "Damaged cover",
+    "Condensation",
+    "Missing gland or plug"
+   ],
+   "localEffect": "Water ingress, dampness or dust accumulation",
+   "endEffect": "Corrosion, electrical faults and deterioration",
+   "severity": 6,
+   "occurrence": 4
+  },
+  "settlement": {
+   "characteristicCode": "FC-I-A2510CC1206E",
+   "mechanism": "The foundation or base loses support",
+   "causes": [
+    "Soil movement",
+    "Water erosion",
+    "Overloading",
+    "Material degradation"
+   ],
+   "localEffect": "Settlement or cracking",
+   "endEffect": "Misalignment, structural damage or collapse",
+   "severity": 8,
+   "occurrence": 2
+  },
+  "pressurelow": {
+   "characteristicCode": "FC-I-DD2E484375C8",
+   "mechanism": "Pressure cannot be built or held",
+   "causes": [
+    "Leaks",
+    "Pump or compressor wear",
+    "Regulator fault",
+    "Relief passing"
+   ],
+   "localEffect": "Pressure loss or low pressure",
+   "endEffect": "Loss of function of the served equipment",
+   "severity": 6,
+   "occurrence": 4
+  },
+  "pressurehigh": {
+   "characteristicCode": "FC-I-72A3DF3112EB",
+   "mechanism": "Pressure control fails and pressure rises or fluctuates beyond limits",
+   "causes": [
+    "Regulator or relief fault",
+    "Blocked outlet",
+    "Control instability",
+    "Water hammer"
+   ],
+   "localEffect": "Abnormal or unstable pressure",
+   "endEffect": "Overpressure, leaks or rupture",
+   "severity": 8,
+   "occurrence": 3
+  },
+  "vacuum": {
+   "characteristicCode": "FC-I-D7006018CF74",
+   "mechanism": "Vacuum cannot be generated or held",
+   "causes": [
+    "Leaks",
+    "Pump wear",
+    "Blocked lines",
+    "Seal failure"
+   ],
+   "localEffect": "Vacuum loss",
+   "endEffect": "Loss of process function",
+   "severity": 5,
+   "occurrence": 4
+  },
+  "relief": {
+   "characteristicCode": "FC-I-F35FFD2887AC",
+   "mechanism": "The protective device does not operate correctly on demand",
+   "causes": [
+    "Seat damage or sticking",
+    "Wrong setting",
+    "Blocked inlet or outlet",
+    "Corrosion"
+   ],
+   "localEffect": "Relief or protective device malfunction",
+   "endEffect": "Overpressure or unprotected hazardous condition",
+   "severity": 10,
+   "occurrence": 2
+  },
+  "drift": {
+   "characteristicCode": "FC-I-EF28BBECCED1",
+   "mechanism": "The measurement drifts away from the true value",
+   "causes": [
+    "Sensor ageing",
+    "Temperature effects",
+    "Contamination of the sensing element",
+    "Mechanical shock"
+   ],
+   "localEffect": "Drift, bias or calibration deviation",
+   "endEffect": "Wrong control action, quality failure or unsafe decisions",
+   "severity": 6,
+   "occurrence": 5
+  },
+  "signal": {
+   "characteristicCode": "FC-I-1F4C81253455",
+   "mechanism": "The signal becomes noisy, intermittent or unstable",
+   "causes": [
+    "Loose or damaged connections",
+    "Electrical interference",
+    "Sensor fault",
+    "Moisture ingress"
+   ],
+   "localEffect": "Unstable or poor signal",
+   "endEffect": "Spurious trips, wrong control action or loss of measurement",
+   "severity": 6,
+   "occurrence": 4
+  },
+  "response": {
+   "characteristicCode": "FC-I-71833AABCEC1",
+   "mechanism": "The sensor or system responds too slowly or not at all",
+   "causes": [
+    "Blocked sensing line or element",
+    "Fouling",
+    "Ageing",
+    "Configuration fault"
+   ],
+   "localEffect": "Response delay or blocked sensing",
+   "endEffect": "Late or missed control and protection actions",
+   "severity": 6,
+   "occurrence": 4
+  },
+  "detect": {
+   "characteristicCode": "FC-I-F4C394EB3FFB",
+   "mechanism": "The detector fails to see its target",
+   "causes": [
+    "Lens or window contamination",
+    "Misalignment",
+    "Sensor failure",
+    "Wiring fault"
+   ],
+   "localEffect": "Missed detection or sensor failure",
+   "endEffect": "Rejects missed, product handling faults or protection not acting",
+   "severity": 6,
+   "occurrence": 4
+  },
+  "analyzer": {
+   "characteristicCode": "FC-I-E73E98CE7EDB",
+   "mechanism": "The analytical measurement drifts or becomes invalid",
+   "causes": [
+    "Sensor ageing",
+    "Reagent or reference problem",
+    "Contamination",
+    "Calibration overdue"
+   ],
+   "localEffect": "Concentration drift or invalid result",
+   "endEffect": "Process or quality control failure",
+   "severity": 6,
+   "occurrence": 4
+  },
+  "comms": {
+   "characteristicCode": "FC-I-E4878F4693D3",
+   "mechanism": "The communication path fails to carry messages",
+   "causes": [
+    "Cable or connector fault",
+    "Network device failure",
+    "Configuration change",
+    "Power loss"
+   ],
+   "localEffect": "Loss of communication or connectivity",
+   "endEffect": "Loss of control, monitoring or data",
+   "severity": 6,
+   "occurrence": 4
+  },
+  "intermittent": {
+   "characteristicCode": "FC-I-00FC70DE57A6",
+   "mechanism": "Communication or I/O becomes intermittent",
+   "causes": [
+    "Loose connections",
+    "Interference",
+    "Failing module",
+    "Overloaded network"
+   ],
+   "localEffect": "Intermittent I/O or slow response",
+   "endEffect": "Erratic operation and nuisance stops",
+   "severity": 5,
+   "occurrence": 5
+  },
+  "config": {
+   "characteristicCode": "FC-I-39074F22DFBF",
+   "mechanism": "Configuration, firmware or software differs from the approved version",
+   "causes": [
+    "Uncontrolled change",
+    "Failed update",
+    "Corruption",
+    "Backup out of date"
+   ],
+   "localEffect": "Version, firmware or checksum discrepancy",
+   "endEffect": "Unexpected behaviour or unrecoverable fault",
+   "severity": 7,
+   "occurrence": 3
+  },
+  "storage": {
+   "characteristicCode": "FC-I-8ED08C85CD8C",
+   "mechanism": "Storage media fail to retain data",
+   "causes": [
+    "Disk ageing",
+    "Power interruption",
+    "Overheating",
+    "Capacity exhausted"
+   ],
+   "localEffect": "Disk alarm or data error",
+   "endEffect": "Data loss and loss of service",
+   "severity": 6,
+   "occurrence": 3
+  },
+  "diagnostic": {
+   "characteristicCode": "FC-I-9531063481DF",
+   "mechanism": "The equipment reports an internal fault",
+   "causes": [
+    "Component failure",
+    "Out-of-range condition",
+    "Configuration fault",
+    "Ageing electronics"
+   ],
+   "localEffect": "Diagnostic alarm or fault code",
+   "endEffect": "Degraded or lost function until diagnosed",
+   "severity": 5,
+   "occurrence": 5
+  },
+  "interlock": {
+   "characteristicCode": "FC-I-D7DBDE6EAA62",
+   "mechanism": "The interlock or safety device fails to recognise the safe state",
+   "causes": [
+    "Misaligned or damaged actuator",
+    "Wiring fault",
+    "Deliberate defeat",
+    "Switch wear"
+   ],
+   "localEffect": "Failed interlock or bypass",
+   "endEffect": "Exposure to hazardous motion or energy",
+   "severity": 10,
+   "occurrence": 3
+  },
+  "guard": {
+   "characteristicCode": "FC-I-4F36EE23FAB4",
+   "mechanism": "The guard or cover no longer prevents access to the hazard",
+   "causes": [
+    "Impact damage",
+    "Removed and not refitted",
+    "Loose fixings",
+    "Corrosion"
+   ],
+   "localEffect": "Damaged or missing guard or cover",
+   "endEffect": "Access to moving parts or live equipment",
+   "severity": 9,
+   "occurrence": 4
+  },
+  "prooftest": {
+   "characteristicCode": "FC-I-F35FFD2887AC",
+   "mechanism": "The safety function fails its proof test",
+   "causes": [
+    "Hidden failure since the last test",
+    "Component degradation",
+    "Wrong setting",
+    "Wiring fault"
+   ],
+   "localEffect": "Failed proof or function test",
+   "endEffect": "Safety function unavailable on demand",
+   "severity": 10,
+   "occurrence": 3
+  },
+  "safetrip": {
+   "characteristicCode": "FC-I-AC0CC6603C61",
+   "mechanism": "A safety input demands a stop without a real hazard",
+   "causes": [
+    "Sensor or wiring fault",
+    "Misadjustment",
+    "Interference",
+    "Component wear"
+   ],
+   "localEffect": "Unexpected safety trips",
+   "endEffect": "Nuisance stops and pressure to bypass",
+   "severity": 5,
+   "occurrence": 4
+  },
+  "firedetect": {
+   "characteristicCode": "FC-I-3F5DF03AD2B5",
+   "mechanism": "Fire or gas detection fails or alarms falsely",
+   "causes": [
+    "Detector contamination",
+    "Sensor ageing",
+    "Wiring fault",
+    "Calibration overdue"
+   ],
+   "localEffect": "Detector or alarm fault",
+   "endEffect": "Hazard not detected or false alarms",
+   "severity": 9,
+   "occurrence": 3
+  },
+  "rotation": {
+   "characteristicCode": "FC-I-47ADF824BDED",
+   "mechanism": "The drive fails to develop rotation when demanded",
+   "causes": [
+    "Motor or drive fault",
+    "Mechanical seizure",
+    "Coupling failure",
+    "Supply fault"
+   ],
+   "localEffect": "Loss of rotation",
+   "endEffect": "Stoppage of the driven process",
+   "severity": 6,
+   "occurrence": 4
+  },
+  "actuation": {
+   "characteristicCode": "FC-I-6F1CE335465E",
+   "mechanism": "Movement is slow, sticking or incomplete",
+   "causes": [
+    "Friction or contamination",
+    "Low supply pressure",
+    "Worn seals",
+    "Control fault"
+   ],
+   "localEffect": "Sticking or slow actuation",
+   "endEffect": "Cycle loss, product faults or unsafe positions",
+   "severity": 6,
+   "occurrence": 5
+  },
+  "seizure": {
+   "characteristicCode": "FC-I-F9BE236C8A31",
+   "mechanism": "Moving parts bind and seize",
+   "causes": [
+    "Lubrication failure",
+    "Contamination",
+    "Thermal growth",
+    "Wear debris"
+   ],
+   "localEffect": "Seized or binding moving parts",
+   "endEffect": "Sudden stoppage and secondary damage",
+   "severity": 7,
+   "occurrence": 3
+  },
+  "jam": {
+   "characteristicCode": "FC-I-4A25DF4C2078",
+   "mechanism": "Product or material jams the transport path",
+   "causes": [
+    "Worn or loose guides",
+    "Wrong format settings",
+    "Damaged product",
+    "Debris"
+   ],
+   "localEffect": "Product jams or stalls",
+   "endEffect": "Stoppages and product loss",
+   "severity": 5,
+   "occurrence": 6
+  },
+  "slip": {
+   "characteristicCode": "FC-I-1F90C7818A4A",
+   "mechanism": "The belt, chain or friction drive slips",
+   "causes": [
+    "Wear or elongation",
+    "Low tension",
+    "Contamination",
+    "Overload"
+   ],
+   "localEffect": "Slip, elongation or worn links",
+   "endEffect": "Loss of speed or drive, overheating",
+   "severity": 5,
+   "occurrence": 5
+  },
+  "brake": {
+   "characteristicCode": "FC-I-BD45071AA1C0",
+   "mechanism": "Braking force falls below the required level",
+   "causes": [
+    "Lining wear",
+    "Contamination",
+    "Adjustment drift",
+    "Actuator fault"
+   ],
+   "localEffect": "Brake slip or poor braking",
+   "endEffect": "Uncontrolled movement or overrun",
+   "severity": 9,
+   "occurrence": 3
+  },
+  "hoist": {
+   "characteristicCode": "FC-I-6BFA79A0D367",
+   "mechanism": "Load handling components degrade",
+   "causes": [
+    "Rope wear or damage",
+    "Sheave wear",
+    "Overload",
+    "Corrosion"
+   ],
+   "localEffect": "Rope damage or limit switch failure",
+   "endEffect": "Load drop or uncontrolled movement",
+   "severity": 10,
+   "occurrence": 2
+  },
+  "trip": {
+   "characteristicCode": "FC-I-4FB4DD5530D2",
+   "mechanism": "Protection operates without a valid demand or the circuit is overloaded",
+   "causes": [
+    "Overload",
+    "Insulation fault",
+    "Device ageing",
+    "Wrong setting"
+   ],
+   "localEffect": "Protective device trips on load or start",
+   "endEffect": "Loss of supply and stoppage",
+   "severity": 6,
+   "occurrence": 5
+  },
+  "overload": {
+   "characteristicCode": "FC-I-563B5567398B",
+   "mechanism": "The load draws more current or force than designed",
+   "causes": [
+    "Mechanical binding",
+    "Process overload",
+    "Supply problem",
+    "Wear"
+   ],
+   "localEffect": "High motor current, load or force above normal",
+   "endEffect": "Overheating and protective trips",
+   "severity": 6,
+   "occurrence": 4
+  },
+  "start": {
+   "characteristicCode": "FC-I-D192B5798E63",
+   "mechanism": "The item does not start or deliver its function on demand",
+   "causes": [
+    "Supply or control fault",
+    "Mechanical seizure",
+    "Component failure",
+    "Interlock active"
+   ],
+   "localEffect": "Failure to start or loss of function",
+   "endEffect": "Equipment unavailable when needed",
+   "severity": 6,
+   "occurrence": 4
+  },
+  "output": {
+   "characteristicCode": "FC-I-1127E18D9E35",
+   "mechanism": "The item produces less output than required",
+   "causes": [
+    "Wear",
+    "Fouling",
+    "Control drift",
+    "Component degradation"
+   ],
+   "localEffect": "Loss of output or reduced capacity",
+   "endEffect": "Process throughput or service loss",
+   "severity": 6,
+   "occurrence": 4
+  },
+  "degraded": {
+   "characteristicCode": "FC-I-0B02384E416E",
+   "mechanism": "Performance degrades while the item still operates",
+   "causes": [
+    "Fouling",
+    "Wear",
+    "Control drift",
+    "Ageing"
+   ],
+   "localEffect": "Reduced duty, capacity loss or fouling",
+   "endEffect": "Lower efficiency and eventual functional failure",
+   "severity": 5,
+   "occurrence": 5
+  },
+  "intermittentfn": {
+   "characteristicCode": "FC-I-2028145325BF",
+   "mechanism": "The function stops and recovers intermittently",
+   "causes": [
+    "Loose connections",
+    "Overheating",
+    "Component degradation",
+    "Control fault"
+   ],
+   "localEffect": "Malfunction or intermittent operation",
+   "endEffect": "Unreliable operation and unplanned stops",
+   "severity": 5,
+   "occurrence": 5
+  },
+  "ripple": {
+   "characteristicCode": "FC-I-F3B3C95B8D16",
+   "mechanism": "Power conversion no longer holds the waveform quality",
+   "causes": [
+    "Capacitor ageing",
+    "Component failure",
+    "Overload",
+    "Cooling problem"
+   ],
+   "localEffect": "Excessive ripple or unstable output",
+   "endEffect": "Malfunction of supplied equipment",
+   "severity": 6,
+   "occurrence": 4
+  },
+  "ignition": {
+   "characteristicCode": "FC-I-F60CC08D4936",
+   "mechanism": "Combustion fails to establish or stay stable",
+   "causes": [
+    "Igniter or flame sensor fault",
+    "Fuel supply problem",
+    "Air-fuel ratio drift",
+    "Control fault"
+   ],
+   "localEffect": "Ignition fault",
+   "endEffect": "Burner lockout or unsafe combustion",
+   "severity": 8,
+   "occurrence": 3
+  },
+  "cooling": {
+   "characteristicCode": "FC-I-0269861C1C51",
+   "mechanism": "The refrigeration circuit no longer delivers its cooling capacity",
+   "causes": [
+    "Refrigerant loss",
+    "Fouled coils",
+    "Icing",
+    "Compressor wear"
+   ],
+   "localEffect": "Icing, refrigerant leak or reduced capacity",
+   "endEffect": "Temperature excursions and product loss",
+   "severity": 6,
+   "occurrence": 4
+  },
+  "airflow": {
+   "characteristicCode": "FC-I-B2361A50385E",
+   "mechanism": "The fan or ventilation path does not deliver the required airflow",
+   "causes": [
+    "Blocked filters or grilles",
+    "Fan wear or belt slip",
+    "Damper fault",
+    "Duct leakage"
+   ],
+   "localEffect": "Poor airflow or airflow alarm",
+   "endEffect": "Overheating, poor air quality or process faults",
+   "severity": 6,
+   "occurrence": 5
+  },
+  "contamination": {
+   "characteristicCode": "FC-I-6AF98E7BA75E",
+   "mechanism": "Product contact surfaces or the product become contaminated",
+   "causes": [
+    "Incomplete cleaning",
+    "Dead legs and poor drainability",
+    "Damaged seals",
+    "Residue build-up"
+   ],
+   "localEffect": "Contamination, residue or failed hygiene result",
+   "endEffect": "Product safety and quality failure",
+   "severity": 8,
+   "occurrence": 4
+  },
+  "fill": {
+   "characteristicCode": "FC-I-91F262FB3C6C",
+   "mechanism": "Dosing or filling deviates from the required quantity",
+   "causes": [
+    "Valve wear or seal damage",
+    "Setting drift",
+    "Product drips",
+    "Sensor error"
+   ],
+   "localEffect": "Product drips or fill deviation",
+   "endEffect": "Quality and give-away losses",
+   "severity": 6,
+   "occurrence": 5
+  },
+  "cut": {
+   "characteristicCode": "FC-I-FBECE5DB172A",
+   "mechanism": "The cutting edge loses its geometry",
+   "causes": [
+    "Normal edge wear",
+    "Impact damage",
+    "Wrong material",
+    "Poor sharpening"
+   ],
+   "localEffect": "Dullness, chipped edge or poor cut",
+   "endEffect": "Product quality loss and higher forces",
+   "severity": 5,
+   "occurrence": 6
+  },
+  "steamtrap": {
+   "characteristicCode": "FC-I-0B02384E416E",
+   "mechanism": "The steam trap or condensate return no longer performs its duty",
+   "causes": [
+    "Trap wear or blockage",
+    "Wrong trap type",
+    "Water hammer",
+    "Corrosion"
+   ],
+   "localEffect": "Trap failure or water hammer",
+   "endEffect": "Energy loss, water hammer damage and poor heating",
+   "severity": 6,
+   "occurrence": 5
+  },
+  "dust": {
+   "characteristicCode": "FC-I-692FCDC6F907",
+   "mechanism": "Dust accumulates where it should be extracted",
+   "causes": [
+    "Extraction failure",
+    "Seal damage",
+    "Missed cleaning",
+    "Process change"
+   ],
+   "localEffect": "Dust accumulation",
+   "endEffect": "Fire or explosion risk, wear and health exposure",
+   "severity": 7,
+   "occurrence": 4
+  },
+  "battery": {
+   "characteristicCode": "FC-I-6425CBD15F76",
+   "mechanism": "The battery or DC source no longer holds charge",
+   "causes": [
+    "Ageing",
+    "High temperature",
+    "Terminal corrosion",
+    "Charging fault"
+   ],
+   "localEffect": "Swelling, terminal corrosion or capacity loss",
+   "endEffect": "Backup unavailable when needed",
+   "severity": 7,
+   "occurrence": 4
+  },
+  "undetermined": {
+   "characteristicCode": "FC-I-9531063481DF",
+   "mechanism": "A deviation is found whose failure mode is still to be diagnosed",
+   "causes": [
+    "Multiple possible causes",
+    "Hidden degradation",
+    "Operating outside the design envelope",
+    "Unrecorded changes"
+   ],
+   "localEffect": "Abnormal condition",
+   "endEffect": "Functional failure if not diagnosed",
+   "severity": 5,
+   "occurrence": 4
+  }
+ },
+ "failureIndicators": {
+  "wear": "wear",
+  "cracked body": "crack",
+  "worn contact face": "surface",
+  "loose handle": "loose",
+  "loss of function": "start",
+  "corrosion": "corrosion",
+  "leakage": "leak",
+  "abnormal temperature": "heat",
+  "abnormal vibration": "vibration",
+  "loose guides": "loose",
+  "misalignment": "misalignment",
+  "product jams": "jam",
+  "play": "loose",
+  "discoloration": "heat",
+  "insulation deterioration": "insulation",
+  "trips": "trip",
+  "loose termination": "termination",
+  "drift": "drift",
+  "noise": "vibration",
+  "loss of rotation": "rotation",
+  "distortion": "deformation",
+  "unstable signal": "signal",
+  "blocked sensing": "response",
+  "loss of output": "output",
+  "sticking": "actuation",
+  "leak": "leak",
+  "loose fixings": "loose",
+  "fretting": "surface",
+  "failed interlock": "interlock",
+  "damaged guard": "guard",
+  "failed proof test": "prooftest",
+  "bypass": "interlock",
+  "seat leakage": "internal",
+  "vibration": "vibration",
+  "diagnostic alarm": "diagnostic",
+  "loss of communication": "comms",
+  "intermittent I/O": "intermittent",
+  "version discrepancy": "config",
+  "fouling": "degraded",
+  "temperature drift": "drift",
+  "reduced duty": "degraded",
+  "pressure loss": "pressurelow",
+  "zero drift": "drift",
+  "calibration deviation": "drift",
+  "unstable reading": "signal",
+  "damaged support": "support",
+  "blockage": "flow",
+  "air leak": "gasleak",
+  "slow actuation": "actuation",
+  "elongation": "slip",
+  "tracking error": "tracking",
+  "worn links": "slip",
+  "slip": "slip",
+  "damaged splice": "jam",
+  "poor airflow": "airflow",
+  "filter blockage": "filter",
+  "overload": "overload",
+  "failure to start": "start",
+  "deformation": "deformation",
+  "abnormal pressure": "pressurehigh",
+  "relief malfunction": "relief",
+  "contamination": "contamination",
+  "disk alarm": "storage",
+  "checksum error": "config",
+  "loss of connectivity": "comms",
+  "firmware discrepancy": "config",
+  "seal damage": "leak",
+  "response delay": "response",
+  "dead leg contamination": "contamination",
+  "damaged seal": "leak",
+  "inadequate drainage": "drainage",
+  "product drips": "fill",
+  "blocked passages": "flow",
+  "seal wear": "leak",
+  "inconsistent flow": "flow",
+  "alarm": "diagnostic",
+  "capacity loss": "degraded",
+  "high differential pressure": "filter",
+  "breakthrough": "quality",
+  "damaged media": "quality",
+  "reduced flow": "flow",
+  "backlash": "gear",
+  "oil leakage": "lubeloss",
+  "gear noise": "gear",
+  "abnormal wear debris": "lubricant",
+  "abnormal heating": "heat",
+  "temperature rise": "heat",
+  "grease contamination": "lubricant",
+  "excessive clearance": "wear",
+  "cracks": "crack",
+  "blocked lines": "lubeflow",
+  "low level": "lubeloss",
+  "lubricant leakage": "lubeloss",
+  "blocked drain": "drainage",
+  "ponding": "drainage",
+  "leaking joint": "leak",
+  "damaged cover": "guard",
+  "excessive ripple": "ripple",
+  "rope damage": "hoist",
+  "brake slip": "brake",
+  "limit switch failure": "hoist",
+  "loose anchorage": "support",
+  "settlement": "settlement",
+  "cracking": "crack",
+  "erosion": "corrosion",
+  "water ingress": "ingress",
+  "reduced capacity": "output",
+  "refrigerant leak": "cooling",
+  "icing": "cooling",
+  "alarm fault": "diagnostic",
+  "obstruction": "flow",
+  "test failure": "prooftest",
+  "poor braking": "brake",
+  "diagnostic fault": "diagnostic",
+  "worn track": "wear",
+  "follower play": "wear",
+  "timing drift": "misalignment",
+  "seizure": "seizure",
+  "pressure drift": "pressurehigh",
+  "ignition fault": "ignition",
+  "accuracy deviation": "drift",
+  "physical damage": "deformation",
+  "malfunction": "intermittentfn",
+  "interlock fault": "interlock",
+  "fluid leakage": "leak",
+  "pressure instability": "pressurehigh",
+  "contaminated oil": "lubricant",
+  "coating damage": "coating",
+  "dullness": "cut",
+  "chipped edge": "cut",
+  "poor cut": "cut",
+  "loss of retention": "loose",
+  "detector alarm": "firedetect",
+  "swelling": "battery",
+  "terminal corrosion": "battery",
+  "heating": "heat",
+  "lens contamination": "detect",
+  "alignment drift": "misalignment",
+  "poor signal": "signal",
+  "residue": "contamination",
+  "damaged surface": "surface",
+  "seal defect": "leak",
+  "unacceptable hygiene result": "contamination",
+  "water hammer": "steamtrap",
+  "trap failure": "steamtrap",
+  "poor heat duty": "degraded",
+  "vacuum loss": "vacuum",
+  "excessive noise": "vibration",
+  "loss of prime": "flow",
+  "damaged lead": "termination",
+  "insulation defect": "insulation",
+  "failed test": "prooftest",
+  "concentration drift": "analyzer",
+  "regulator instability": "pressurehigh",
+  "dust accumulation": "dust",
+  "filter breakthrough": "quality",
+  "loss of suction": "flow",
+  "output drift": "drift",
+  "shielding damage": "insulation",
+  "loss of containment": "leak",
+  "damaged seals": "leak",
+  "airflow alarm": "airflow",
+  "cracked surfaces": "crack",
+  "chipping": "cut",
+  "broken containers": "jam"
+ }
 }

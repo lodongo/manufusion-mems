@@ -179,8 +179,8 @@ function GenericLevel({code,tab,setTab,canWrite,openActivity}:{code:string;tab:s
  const [action,setAction]=useState<'approve'|'revoke'|null>(null),[msg,setMsg]=useState('');
  if(d.loading&&!d.data)return <Spinner/>;
  if(d.error||!d.data)return <Alert tone='error'>{d.error||'Assembly unavailable.'}</Alert>;
- const a=d.data.assembly,acts=d.data.activities||[],na:Row[]=a.subcategoryExclusions||[],accepted=a.reviewStatus?.state==='approved';
- const tabs=[{key:'activities',label:'Activities',count:acts.length},...(na.length?[{key:'na',label:'Not applicable',count:na.length}]:[])];
+ const a=d.data.assembly,acts=d.data.activities||[],na:Row[]=a.subcategoryExclusions||[],fms:Row[]=a.failureModes||[],accepted=a.reviewStatus?.state==='approved';
+ const tabs=[{key:'activities',label:'Activities',count:acts.length},...(fms.length?[{key:'fmea',label:'Failure modes',count:fms.length}]:[]),...(na.length?[{key:'na',label:'Not applicable',count:na.length}]:[])];
  const cur=tabs.some(t=>t.key===tab)?tab:'activities';
  return <>
   <Tabs tabs={tabs} tab={tab} setTab={setTab}/>
@@ -190,6 +190,7 @@ function GenericLevel({code,tab,setTab,canWrite,openActivity}:{code:string;tab:s
   {cur==='activities'&&<Lazy items={acts} empty='No activities.' render={x=><NodeCard icon={<Wrench className='h-5 w-5'/>} title={x.name} code={x.code} onOpen={()=>openActivity(x)}
    detail={[x.maintenanceSubcategoryCode,x.frequency?('Every '+(x.frequency.cycleLength>1?x.frequency.cycleLength+' ':'')+x.frequency.unit+(x.frequency.cycleLength>1?'s':'')):'On condition',minutes(x)?minutes(x)+' min':''].filter(Boolean).join(' · ')}
    badges={<><Badge tone='muted'>{plural((x.tasks||[]).length,'task')}</Badge>{x.riskLevelCode?<Badge tone='warn'>{x.riskLevelCode}</Badge>:null}</>}/>}/>}
+  {cur==='fmea'&&<Lazy items={fms} empty='None.' render={x=><NodeCard icon={<ShieldAlert className='h-5 w-5'/>} title={x.failureMode} code={x.code} detail={[x.mechanism,x.endEffect,x.failureMasterLabel].filter(Boolean).join(' · ')} badges={<><Badge tone='warn'>RPN {x.rpn}</Badge><Badge tone={x.criticality==='High'?'danger':'muted'}>{x.criticality}</Badge></>}/>}/>}
   {cur==='na'&&<Lazy items={na} empty='None.' render={x=><NodeCard icon={<X className='h-5 w-5'/>} title={x.subcategoryCode} detail={x.reason}/>}/>}
   {action&&<ReasonSheet title={action==='approve'?'Accept standard type':'Revoke acceptance'} verb={action==='approve'?'Accept':'Revoke'} onClose={()=>setAction(null)}
    summary={<p className='text-sm text-soft'>{a.name} · {plural(acts.length,'activity','activities')}. Acceptance never authorizes execution; sites still adopt activities under their own review.</p>}
@@ -232,7 +233,7 @@ function TaskLevel({t,tab,setTab}:{t:Row;tab:string;setTab:(t:string)=>void}){
  const steps:Row[]=Array.isArray(t.steps)?t.steps:[],risks:Row[]=Array.isArray(t.risks)?t.risks:[];
  const tabs=[{key:'details',label:'Details'},...(steps.length?[{key:'steps',label:'Steps',count:steps.length}]:[]),...(risks.length?[{key:'risks',label:'Risks',count:risks.length}]:[])];
  const cur=tabs.some(x=>x.key===tab)?tab:'details';
- const facts:Array<[string,unknown]>=[['Stage',t.stage],['Machine state',t.machineState],['Duration',minutes(t)?minutes(t)+' minutes':''],['Duration basis',t.durationBasis],['Skills',(t.requiredSkills||t.competencies||[]).join(', ')],['Crew',Array.isArray(t.crew)?t.crew.map((c:Row)=>c.role||c.name||c).join(', '):t.crew],
+ const facts:Array<[string,unknown]>=[['Stage',t.stage],['Machine state',t.machineState],['Safety class',t.decision?.verdict?[t.decision.verdict.code,t.decision.verdict.label].filter(Boolean).join(' · ')+(t.decision.verdict.reason?' — '+t.decision.verdict.reason:''):''],['Permits',(t.permitCodes||[]).join(', ')],['Duration',minutes(t)?minutes(t)+' minutes':''],['Duration basis',t.durationBasis],['Skills',(t.requiredSkills||t.competencies||[]).join(', ')],['Crew',Array.isArray(t.crew)?t.crew.map((c:Row)=>c.role||c.name||c).join(', '):t.crew],
   ['Tools',Array.isArray(t.tools)?t.tools.map((x:Row)=>x.name||x).join(', '):''],['PPE',(t.ppeCodes||[]).join(', ')],['Risk scenarios',(t.riskProfileRefs||[]).join(', ')],['Scope',t.scope],['Acceptance criteria',Array.isArray(t.acceptanceCriteria)?t.acceptanceCriteria.join('; '):t.acceptanceCriteria],['Expected end state',t.expectedEndState],['Completion evidence',t.completionEvidence],['Safety',t.safetyApplicability]];
  return <>
   <Tabs tabs={tabs} tab={tab} setTab={setTab}/>

@@ -456,6 +456,7 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - **Organization design:**
   - equipment shows its class's asset type, with "Use …" and a "What happens" preview (relink, add, keep) before a switch is saved;
   - each assembly is labelled a full library assembly or a standard library type.
-- **Asset defaults panel:** shows the maintenance basis and, for standard types, whether they are accepted.
+- **Asset defaults panel:** shows the maintenance basis and, for standard types, whether they are accepted, their failure modes, each task's steps and SAF class.
+- **Standard type depth:** Browse shows a Failure modes tab for each standard type, and its tasks open on Details (safety class, permits), Steps and Risks. Checked at 360, 390 and 768 px in Daylight and Dark with no page-level overflow.
 - **Checks:** at 360, 390 and 768 px in Daylight and Dark, with no page errors, no horizontal overflow, the page itself not scrolling, and reasons enforced.
 - **Recorded deviation:** the constitution discourages full-screen menu cards; the Browse cards are the records being browsed, at the user's request.

@@ -174,3 +174,9 @@ const full=engineeringSource();
 const st=full.statistics as Obj;
 console.log('dictionary: '+st.classes+' classes, '+st.attributes+' attributes, '+st.classAssemblyMappings+' class-assembly mappings, '+st.standardTypes+' standard assembly types ('+st.standardActivities+' activities, '+st.standardTasks+' tasks, '+st.standardNotApplicable+' justified not-applicable), '+st.classesLinkedToEngineeringAssets+' classes linked to asset types');
 if(full.errors.length){console.error('Library errors ('+full.errors.length+'):\n'+full.errors.slice(0,40).join('\n'));process.exit(1);}
+// Standard assembly types: every type is completed to full depth (FMEA, steps, risk assessments, decisions) and checked.
+const {standardDepthGate}=await import('../../backend/standardTypeDepthGate');
+const gate=standardDepthGate(full.parts,full.candidates.map(c=>String((c as Obj).code)));
+if(gate.errors.length){console.error('Standard type depth errors ('+gate.errors.length+'):\n'+gate.errors.slice(0,40).join('\n'));process.exit(1);}
+writeFileSync(join(outDir,'standard-depth.json'),JSON.stringify(gate.totals,null,1)+'\n');
+console.log('standard depth: '+JSON.stringify(gate.totals));

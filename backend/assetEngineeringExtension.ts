@@ -11,6 +11,8 @@
 //   class-maintenance-scope.json          how each class without assemblies is maintained (outside engineering
 //                                         maintenance with a basis, or a specialist plan per item)
 //   class-link-proposals.json             suggested class → engineering asset type links, applied in MEMS Admin
+//   standard-depth.json                   totals of the full depth generated for the standard types (standardTypeDepth),
+//                                         written by the library build and checked by the release build
 // These are validated here and published as release parts beside the fully written assemblies. Library content never
 // authorizes execution: sites adopt activities under their own review and safety assessment.
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
@@ -35,7 +37,7 @@ export const PART={taxonomy:'TAXONOMY',catalogue:'STANDARD-CATALOGUE',preview:'R
 export const PART_LAYOUT='standard-reference-1';
 const MAX_PART_PACKED=800000;
 
-export type ExtensionRaw={taxonomy:Obj;classFiles:Array<{category:string;classes:Obj[]}>;catalogue:Obj;candidates:Obj[];preview:Obj|null;proposals?:Obj|null;scope?:Obj|null};
+export type ExtensionRaw={taxonomy:Obj;classFiles:Array<{category:string;classes:Obj[]}>;catalogue:Obj;candidates:Obj[];preview:Obj|null;proposals?:Obj|null;scope?:Obj|null;depth?:Obj|null};
 export const SCOPE_MODES=['OUTSIDE_ENGINEERING','SPECIALIST_PLAN'] as const;
 export const LINK_CONFIDENCE=['high','medium'] as const;
 
@@ -57,8 +59,8 @@ export function readExtensionSource(dir:URL):ExtensionRaw|null{
  const candidates=readdirSync(candDir).filter(f=>f.endsWith('.json')&&f!=='catalogue.json').sort().map(f=>{
   const c=read(new URL(f,candDir));if(c.code+'.json'!==f)throw Error('Standard type file name must match its code: '+f);return c;
  });
- const pv=new URL('reference-activities.json',dir),pp=new URL('class-link-proposals.json',dir),ps=new URL('class-maintenance-scope.json',dir);
- return {taxonomy:read(tax),classFiles,catalogue:read(new URL('catalogue.json',candDir)),candidates,preview:existsSync(pv)?read(pv):null,proposals:existsSync(pp)?read(pp):null,scope:existsSync(ps)?read(ps):null};
+ const pv=new URL('reference-activities.json',dir),pp=new URL('class-link-proposals.json',dir),ps=new URL('class-maintenance-scope.json',dir),pd=new URL('standard-depth.json',dir);
+ return {taxonomy:read(tax),classFiles,catalogue:read(new URL('catalogue.json',candDir)),candidates,preview:existsSync(pv)?read(pv):null,proposals:existsSync(pp)?read(pp):null,scope:existsSync(ps)?read(ps):null,depth:existsSync(pd)?read(pd):null};
 }
 
 /** Validates the extension against the authored assemblies and engineering assets; returns release parts. */
@@ -211,6 +213,7 @@ export function normalizeExtension(raw:ExtensionRaw,authoredCodes:Set<string>,as
  parts.sort((a,b)=>a.code.localeCompare(b.code));
  candidateSummaries.sort((a,b)=>a.code.localeCompare(b.code));
  const statistics={groups:groups.size,categories:categories.size,subcategories:subcats.size,attributeDomains:domains.size,attributes:attributes.size,profiles:profiles.size,classes:classCodes.size,classAssemblyMappings:mappings,classesLinkedToEngineeringAssets:linkedClasses,classesWithAssemblies,wholeAssetClasses,outsideEngineeringClasses,specialistPlanClasses,unassignedClasses,
-  standardTypes:candidateCodes.size,standardActivities:cActs,standardTasks:cTasks,standardNotApplicable:cNa,riskProfiles:risks.size,hazardProfiles:hazards.size,technicalFamilies:families.size,referenceActivities:arr(raw.preview?.activities).length,classLinkProposals:proposals};
+  standardTypes:candidateCodes.size,standardActivities:cActs,standardTasks:cTasks,standardNotApplicable:cNa,riskProfiles:risks.size,hazardProfiles:hazards.size,technicalFamilies:families.size,referenceActivities:arr(raw.preview?.activities).length,classLinkProposals:proposals,
+  ...(raw.depth?{standardDepthRevision:s(raw.depth.revision),standardFailureModes:Number(raw.depth.failureModes)||0,standardSteps:Number(raw.depth.steps)||0,standardRisks:Number(raw.depth.risks)||0,standardMitigations:Number(raw.depth.mitigations)||0,standardIntolerableResidual:Number(raw.depth.intolerableResidual)||0}:{})};
  return {parts,candidates:candidateSummaries,classCategories:raw.classFiles.map(f=>f.category).sort(),statistics,errors,warnings};
 }
