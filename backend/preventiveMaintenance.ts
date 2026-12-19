@@ -1,6 +1,7 @@
 import {normalizeDisciplineRequirements,primaryDiscipline,legacyDisciplineIdentity,resolveLegacyDisciplineRequirements} from '../src/shared/disciplineRequirements';
 import {reconcileLiveSkills,ASSET_PM_SCHEMA_VERSION,frequency as catalogueFrequency} from './assetPmMasterDefaults';
 import {readSiteCatalogueActivity,validCatalogueActivityIdentity} from './siteCatalogueActivity';
+import {pmSafetyRequirements} from './catalogueSafety';
 import {taskDecisionPath} from './safTaskDecision';
 import {readCandidateActivityIndex,readCandidateActivityDetail} from './assetCatalogue';
 import {activeEngineeringRelease} from './assetEngineeringLibrary';
@@ -507,7 +508,8 @@ export const preventiveMaintenanceRoutes={
  const pending=refs.filter(r=>{const d=snapshots.get(r.assemblyId);return !d||d.data.referenceKey!==refKey(r.reference)||d.data.sourceVersion!==ASSET_PM_SCHEMA_VERSION||!Array.isArray(d.data.items)||(refresh&&canAt(ctx,'MNT.admin',allowed.get(r.assemblyId)!.hierarchy.map(n=>n.id),s));});
  // The initial local-only response never blocks on the central catalogue. The client requests only missing assemblies in bounded batches.
  const missing=b.localOnly===true&&!saving?[]:pending;
- const missingIds=new Set(missing.map(r=>r.assemblyId));
+ // Never surface stale safety data while a local-only request awaits the new release.
+ const missingIds=new Set(pending.map(r=>r.assemblyId));
  const isPm=(a:Candidate)=>/^preventive(?: maintenance)?(?:\s*\(pm\))?$/i.test(a.category.trim())||a.category.trim().toUpperCase()==='PM'||['PM','MT02'].includes(a.categoryCode.toUpperCase());
  const imported=missing.length?(await readCandidateActivityIndex(missing)).filter(isPm):[];
  const byAssembly=new Map<string,Candidate[]>();for(const a of imported){const items=byAssembly.get(a.assemblyId)||[];items.push(a);byAssembly.set(a.assemblyId,items);}
@@ -601,7 +603,10 @@ export const preventiveMaintenanceRoutes={
     screening=first.path;safetyAnswersSource='catalogue_proposal';
    }
    if(machineState==='run'&&(screening.decision.code!=='AC01'||screening.decision.exception))throw new HttpError(400,'Running state conflicts with the selected safety classification.');
-   const snapshot={pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,activityModeCode:modeCode,disciplineRequirements,suggestedEnergySourceCodes:'energySourceCodes' in source&&Array.isArray(source.energySourceCodes)?source.energySourceCodes.map(str):[],name:site.name,description:site.description,expectedEndState:endState,expectedOutcomes:[endState],skillCodes:skills,subtasks:tasks.map(t=>({name:str(t.name)+(str(t.instructions)?' — '+str(t.instructions):''),estimatedMinutes:Number(t.duration),skillCodes:Array.isArray(t.requiredSkills)?t.requiredSkills.map(str):[],disciplineRequirements:normalizeDisciplineRequirements(t.disciplineRequirements)})),durationMinutes:tasks.reduce((sum,t)=>sum+Number(t.duration),0),answers:screening.answers,safetyAnswersSource,taskClassification:{recommendedPrimaryClassCode:screening.decision.code,authorizationGranted:false},executor:'Multi-disciplinary team',additionalClasses:[],classCodes:[screening.decision.code],permitCodes:[],assetTaskRisks:tasks.map(t=>({id:str(t.id),disciplineRequirements:normalizeDisciplineRequirements(t.disciplineRequirements),risks:t.risks,decisionTree:t.decisionTree??null})),sourceActivity:detail?.activity||null,siteRevision:site.revision,siteId:loc.siteId,equipmentId:loc.equipmentId,assemblyId:target,activityCode,categoryCode:source.categoryCode,subcategoryCode:activity,subcategoryLabel:source.subcategory,familyCode:activity,version:1,executionAuthorized:false,siteRiskReviewRequired:true};
+   const {issue,...requirements}=detail?pmSafetyRequirements(detail.activity,screening.decision.code,tasks):
+    {issue:'',additionalClasses:[],classCodes:[screening.decision.code],permitCodes:[]};
+   if(issue)throw new HttpError(400,issue);
+   const snapshot={pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,activityModeCode:modeCode,disciplineRequirements,suggestedEnergySourceCodes:'energySourceCodes' in source&&Array.isArray(source.energySourceCodes)?source.energySourceCodes.map(str):[],name:site.name,description:site.description,expectedEndState:endState,expectedOutcomes:[endState],skillCodes:skills,subtasks:tasks.map(t=>({name:str(t.name)+(str(t.instructions)?' — '+str(t.instructions):''),estimatedMinutes:Number(t.duration),skillCodes:Array.isArray(t.requiredSkills)?t.requiredSkills.map(str):[],disciplineRequirements:normalizeDisciplineRequirements(t.disciplineRequirements)})),durationMinutes:tasks.reduce((sum,t)=>sum+Number(t.duration),0),answers:screening.answers,safetyAnswersSource,taskClassification:{recommendedPrimaryClassCode:screening.decision.code,authorizationGranted:false},executor:'Multi-disciplinary team',...requirements,assetTaskRisks:tasks.map(t=>({id:str(t.id),permitCodes:Array.isArray(t.permitCodes)?t.permitCodes.map(str):[],disciplineRequirements:normalizeDisciplineRequirements(t.disciplineRequirements),risks:t.risks,decisionTree:t.decisionTree??null})),sourceActivity:detail?.activity||null,siteRevision:site.revision,siteId:loc.siteId,equipmentId:loc.equipmentId,assemblyId:target,activityCode,categoryCode:source.categoryCode,subcategoryCode:activity,subcategoryLabel:source.subcategory,familyCode:activity,version:1,executionAuthorized:false,siteRiskReviewRequired:true};
    const code='ASSET-PM-'+createHash('sha256').update(JSON.stringify(snapshot)).digest('hex'),releaseId='asset-pm-v1',tp=root(ctx)+'/maintenance_pm_asset_tasks/'+code;
    const savedTask=await getDoc(tp);
    if(!savedTask)writes.push({path:tp,data:{...snapshot,code,releaseId},precondition:{exists:false}});

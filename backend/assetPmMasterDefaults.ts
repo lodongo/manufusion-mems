@@ -8,7 +8,7 @@ import {ACTIVITY_CLASSES} from './safActivityClasses';
 import {authoredScope,componentCompetencies} from './assetTaskEngineeringContent';
 import {energyFamilies,energyFamiliesOfCode,energyFamilyLabel,energyQuestionRequirements,hazardousEnergyCodes} from './energyFamilies';
 import {durationFromMinutes,minutesFromQuantity,validDuration,type DurationDetermination} from '../src/shared/maintenanceDuration';
-export const ASSET_PM_SCHEMA_VERSION='2026.12.12.15';
+export const ASSET_PM_SCHEMA_VERSION='2026.12.19.1';
 const arr=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const unique=(v:string[])=>[...new Set(v.filter(Boolean))];
 const codes=(v:unknown):string[]=>Array.isArray(v)?v.flatMap(x=>typeof x==='string'?[x]:isObj(x)?[str(x.code)||str(x.skillCode)]:[]):[];
@@ -718,6 +718,14 @@ export function draftDecisionReview(row:Obj){
   if(['minorProtected','infeasible','partial'].includes(key)&&supplied==='yes')continue;
   if(supplied==='yes'||inferred==='yes')answers[key]='yes';else if(scenario[key])answers[key]=scenario[key];else if(supplied||inferred)answers[key]=supplied||inferred;
  }
+ // A bounded observation can still have linked hazards. Route the proposal to assessment
+ // without claiming contact, isolation or an exception. Keep any recorded site answers separate.
+ const linkedRisk=codes(row.riskProfileRefs).length>0||arr(row.risks).length>0;
+ const assessRisk=linkedRisk&&taskDecisionPath(answers).decision.code==='AC01';
+ if(assessRisk){
+  answers.nonEnergy='yes';
+  why.nonEnergy='Linked task risks require assessment. Confirm the exposure, controls and applicable permits on site.';
+ }
  const draft=taskDecisionPath(answers);
  const proposedClassCode=draft.decision.code&&(!draft.decision.exception||method==='source'||method==='controlled_motion'||conservative&&liveSpecialist)?draft.decision.code:'';
  const routingClassCode=conservative&&liveSpecialist?(specialistClasses.includes('AC21')?'AC21':'AC08'):proposedClassCode||(specialistClasses.includes('AC21')?'AC21':specialistClasses.includes('AC08')?'AC08':specialistClasses[0])||'AC20';
@@ -729,7 +737,7 @@ export function draftDecisionReview(row:Obj){
  const passive=row.screeningPassiveStructure===true&&!families.length;
  const energyAligned=(isolates?(families.length?(!required.moving||draft.answers.moving==='yes')&&(!required.otherExposure||draft.answers.otherExposure==='yes')&&isolationEnergySourceCodes.length>0:passive):method==='specialist'?draft.answers.nonEnergy==='yes'||!!proposedClassCode:true);
  const energyAlignment={families,energySourceCodes:screeningEnergy,requiresMoving:required.moving,requiresOtherExposure:required.otherExposure,aligned:energyAligned,basis:isolates&&passive?'Passive structure: no hazardous energy source to isolate; apply access, permit and fall controls.':isolates&&!families.length?'Asset hazardous energy is not determined; register the asset energy sources before physical work.':!energyAligned?'Decision answers do not reflect the asset energy ('+allText+').':isolates?'Isolate and verify zero energy for '+allText+' ('+isolationEnergySourceCodes.length+' source(s)).':families.length?'Method excludes exposure; asset energy ('+allText+') stays guarded and contained.':'Method excludes exposure; no hazardous energy interaction.'};
- return {routingClassCode,scopeGate,method,methodBasis:conservative?'conservative_default':'task_evidence',energyFamilies:families,isolationEnergySourceCodes,energyAlignment,additionalClassCodes:specialistClasses.filter(code=>code!==routingClassCode),proposedAnswers:draft.answers,proposedClassCode,proposedConclusion:proposedClassCode?draft.decision.reason:'Hold for equipment-specific method definition; do not authorize execution.',conclusionStatus:proposedClassCode?'proposed':'review_required',scenario:scenarioLabel,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,proposedAnswer:proposedClassCode&&!reachable.has(key)?null:answers[key]||null,status:proposedClassCode&&!reachable.has(key)?'not_applicable_to_branch':source[key]&&answers[key]===source[key]?'source':suggestions[key]&&answers[key]===suggestions[key].answer?'evidence_suggestion':answers[key]?'scenario_assumption':'review_required',basis:proposedClassCode&&!reachable.has(key)?'Question not reached after the terminal SAF outcome.':source[key]&&answers[key]===source[key]?'Source answer':suggestions[key]&&answers[key]===suggestions[key].answer?suggestions[key].basis:answers[key]?why[key]||'Proposed working method':'The task method does not establish this answer.'})),reviewRequired:true,executionAuthorized:false};
+ return {routingClassCode,scopeGate,method,methodBasis:conservative?'conservative_default':'task_evidence',energyFamilies:families,isolationEnergySourceCodes,energyAlignment,additionalClassCodes:specialistClasses.filter(code=>code!==routingClassCode),proposedAnswers:draft.answers,proposedClassCode,proposedConclusion:proposedClassCode?draft.decision.reason:'Hold for equipment-specific method definition; do not authorize execution.',conclusionStatus:proposedClassCode?'proposed':'review_required',scenario:assessRisk?scenarioLabel+' '+why.nonEnergy:scenarioLabel,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,proposedAnswer:proposedClassCode&&!reachable.has(key)?null:answers[key]||null,status:proposedClassCode&&!reachable.has(key)?'not_applicable_to_branch':source[key]&&answers[key]===source[key]?'source':suggestions[key]&&answers[key]===suggestions[key].answer?'evidence_suggestion':answers[key]?'scenario_assumption':'review_required',basis:proposedClassCode&&!reachable.has(key)?'Question not reached after the terminal SAF outcome.':source[key]&&answers[key]===source[key]?'Source answer':suggestions[key]&&answers[key]===suggestions[key].answer?suggestions[key].basis:answers[key]?why[key]||'Proposed working method':'The task method does not establish this answer.'})),reviewRequired:true,executionAuthorized:false};
 }
 export function alignedTaskDecision(row:Obj){
  const source=sourceDecisionAnswers(row),screening=taskDecisionPath(source),suggestions=taskScreeningSuggestions(row),draftReview=draftDecisionReview(row);

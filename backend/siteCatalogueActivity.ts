@@ -1,5 +1,6 @@
 import {normalizeDisciplineRequirements} from '../src/shared/disciplineRequirements';
 import {HttpError,getDoc,isObj,str,writeDoc,nowIso,type Obj} from './core';
+import {catalogueSafetySummary,withCatalogueTaskSafety} from './catalogueSafety';
 import {SAF_DEFAULT_LISTS} from './safDefaults';
 import {resolveMasterCodes,alignedTaskDecision,taskDisciplines,relevantTaskSkills,reconcileLiveSkills} from './assetPmMasterDefaults';
 import {readCandidateActivityDetail} from './assetCatalogue';
@@ -72,7 +73,9 @@ export async function readSiteCatalogueActivity(ctx:OrgContext,assemblyId:string
  const disciplineOptions=array(disciplineDoc?.data.items).filter(x=>x.active!==false&&x.selectable!==false&&x.code!=='DIS-066').map(x=>({code:str(x.code),label:label(x)}));
  const liveSkills=array(skillDoc?.data.items).filter(x=>x.active!==false&&x.selectable!==false);
  const skillOptions=liveSkills.map(x=>({code:str(x.code),label:label(x),category:str(x.category),subcategory:str(x.subcategory)}));
- const sourceTasks=d?array(a.tasks).map((t,ti)=>({id:'T'+(ti+1),name:label(t)||str(t.action)||str(t.taskName)||'Task '+(ti+1),sequence:ti+1,duration:Number(t.estimatedDurationMinutes)||0,instructions:str(t.instructions)||str(t.description)||str(t.method)||str(t.taskDescription)||str(t.action)||str(t.procedure),disciplineRequirements:normalizeDisciplineRequirements(t.disciplineRequirements),requiredSkills:codes(t.requiredSkills),decisionTree:isObj(t.decisionTree)?t.decisionTree:alignedTaskDecision({...t,screeningAssemblyContext:label(a)}),executionAuthorized:false,
+ const sourceTasks=d?array(a.tasks).map((t,ti)=>({id:'T'+(ti+1),sourceTaskCode:str(t.code),
+ machineState:str(t.machineState),energySourceCodes:codes(t.energySourceCodes),isolationEnergySourceCodes:codes(t.isolationEnergySourceCodes),
+ isolationReviewRequired:t.isolationReviewRequired===true,permitCodes:codes(t.permitCodes),name:label(t)||str(t.action)||str(t.taskName)||'Task '+(ti+1),sequence:ti+1,duration:Number(t.estimatedDurationMinutes)||0,instructions:str(t.instructions)||str(t.description)||str(t.method)||str(t.taskDescription)||str(t.action)||str(t.procedure),disciplineRequirements:normalizeDisciplineRequirements(t.disciplineRequirements),requiredSkills:codes(t.requiredSkills),decisionTree:isObj(t.decisionTree)?t.decisionTree:alignedTaskDecision({...t,screeningAssemblyContext:label(a)}),executionAuthorized:false,
  risks:codes(t.riskProfileRefs).map((id,ri)=>{
  const r=d.risks.find(x=>x.code===id)||{},h=d.hazards.find(x=>x.profileCode===r.hazardProfileRef)||{};
  const initial=isObj(r.initialRisk)?r.initialRisk:{},residual=isObj(r.residualRiskIfControlsVerified)?r.residualRiskIfControlsVerified:{};
@@ -83,7 +86,8 @@ export async function readSiteCatalogueActivity(ctx:OrgContext,assemblyId:string
  const stored=Array.isArray(old?.data.tasks)?array(old.data.tasks):null;
  const tasks=stored?stored.map(t=>({...t,risks:array(t.risks).map(r=>({...r,initial:score(r.initialRatings,matrix),residual:score(r.residualRatings,matrix),effective:score(r.initialRatings,matrix),controlsVerified:false}))})):sourceTasks;
  const alignedTasks=array(tasks).map(t=>({...t,requiredSkills:(()=>{const existing=reconcileLiveSkills(codes(t.requiredSkills),liveSkills).codes;return stored&&existing.length?existing:reconcileLiveSkills([...existing,...relevantTaskSkills(t,a)],liveSkills).codes;})(),disciplineRequirements:normalizeDisciplineRequirements(Array.isArray(t.disciplineRequirements)&&t.disciplineRequirements.length?t.disciplineRequirements:taskDisciplines(t,a)).filter(r=>disciplineOptions.some(x=>x.code===r.code)),decisionTree:!stored&&isObj(t.decisionTree)?t.decisionTree:alignedTaskDecision({...t,screeningAssemblyContext:label(a),screeningHazardContext:array(t.risks).map(r=>[str(r.hazard),str(r.exposure)].join(' ')).join(' ')}),risks:array(t.risks).map(r=>{const resolve=(key:string,field:string,options:Obj[])=>resolveMasterCodes(codes(r[key]).length?codes(r[key]):[str(r[field])],options).codes;const hazardCodes=resolve('hazardCodes','hazard',referenceOptions.hazards),injuryCodes=resolve('injuryCodes','injury',referenceOptions.injuries),mitigationCodes=resolve('mitigationCodes','mitigation',referenceOptions.mitigations);return {...r,hazardCodes,injuryCodes,mitigationCodes,referenceReviewRequired:!hazardCodes.length||!injuryCodes.length||!mitigationCodes.length};})}));
- return {matrixVersion:Number(matrix?.version)||0,referenceOptions,disciplineOptions,skillOptions,activityCode,assemblyId,name:str(old?.data.name)||label(a),description:old?str(old.data.description):str(a.description),expectedEndState:old?str(old.data.expectedEndState):str(a.expectedEndState),tasks:alignedTasks,matrix,revision:Number(old?.data.revision)||0,canTasks,canRisk,adopted:true,executionAuthorized:false};
+ const inherited=stored&&d?alignedTasks.map(t=>withCatalogueTaskSafety(t,array(sourceTasks))):alignedTasks;
+ return {...catalogueSafetySummary(a),matrixVersion:Number(matrix?.version)||0,referenceOptions,disciplineOptions,skillOptions,activityCode,assemblyId,name:str(old?.data.name)||label(a),description:old?str(old.data.description):str(a.description),expectedEndState:old?str(old.data.expectedEndState):str(a.expectedEndState),tasks:inherited,matrix,revision:Number(old?.data.revision)||0,canTasks,canRisk,adopted:true,executionAuthorized:false};
 }
 export async function saveSiteCatalogueActivity(ctx:OrgContext,assemblyId:string,reference:Obj|null,activityCode:string){
  const current=await readSiteCatalogueActivity(ctx,assemblyId,reference,activityCode);

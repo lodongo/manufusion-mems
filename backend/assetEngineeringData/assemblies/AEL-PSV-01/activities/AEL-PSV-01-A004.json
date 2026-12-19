@@ -26,9 +26,9 @@
   "Hot surface"
  ],
  "durationMinutes": 15,
- "governingClass": "AC01",
+ "governingClass": "AC20",
  "taskClasses": [
-  "AC01"
+  "AC20"
  ],
  "permits": [],
  "maxInitialScore": 12,
@@ -156,12 +156,12 @@
      "moving": "no",
      "otherExposure": "no",
      "inching": "no",
-     "nonEnergy": "no"
+     "nonEnergy": "yes"
     },
     "verdict": {
-     "code": "AC01",
-     "label": "No Risk",
-     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
+     "code": "AC20",
+     "label": "Other Hazardous / Nonroutine Work",
+     "reason": "Other hazards or permit-triggering conditions are present. Assess all applicable additional classes.",
      "exception": false,
      "complete": true
     },
@@ -199,7 +199,7 @@
      {
       "key": "nonEnergy",
       "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
-      "answer": "no"
+      "answer": "yes"
      }
     ],
     "additionalClasses": [],

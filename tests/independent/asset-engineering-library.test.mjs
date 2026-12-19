@@ -43,6 +43,7 @@ test('every task has a complete SAF decision-tree verdict, permits from its clas
   for(const p of required)assert.ok(t.decision.permits.includes(p),t.code+' carries the class permit '+p);
   if(t.machineState==='STOPPED_ISOLATED'){assert.ok(t.decision.verdict.code==='AC03'||(t.decision.verdict.exception&&['AC05','AC06'].includes(t.decision.verdict.code)),t.code+' isolated work is Full LOTO unless energy is deliberately kept live for testing');assert.ok(t.energySourceCodes.length,t.code+' lists the energy to isolate');}
   if(t.decision.verdict.code!=='AC01')assert.ok(t.risks.length,t.code+' risk-bearing task has a risk assessment');
+  else assert.equal(t.risks.length,0,t.code+' no-risk task carries no assessed hazard');
   assert.ok(t.steps.length>=3&&t.steps.every(s=>s.instruction.length>=6));
  }
 });
@@ -282,4 +283,12 @@ test('coverage is enforced by the model for GitHub, upload and Admin edits; the 
  assert.ok(!normalizeAssembly(masters,planned).errors.some(e=>/must cover all 19/.test(e)),'drafts in planning may be incomplete');
  const sx=ENGINEERING_LIBRARY_SCHEMA.$defs?.assembly?.properties?.subcategoryExclusions||JSON.stringify(ENGINEERING_LIBRARY_SCHEMA).includes('subcategoryExclusions');
  assert.ok(sx);
+});
+
+test('publication rejects a No Risk path contradicted by linked hazard assessments',()=>{
+ const a=structuredClone(asm('AEL-NET-01'));
+ const t=a.activities.flatMap(x=>x.tasks).find(t=>t.decision.verdict.code==='AC20'&&t.risks.length);
+ assert.ok(t);
+ t.decision.answers.nonEnergy='no';
+ assert.ok(normalizeAssembly(masters,a).errors.some(e=>e.includes('No Risk contradicts')));
 });

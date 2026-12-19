@@ -13,6 +13,7 @@
 //  - Nothing here authorizes execution (executionAuthorized:false everywhere).
 import {HttpError,isObj,str,type Obj} from './core';
 import {activeEngineeringRelease,readReleaseAssembly,readReleaseHeader} from './assetEngineeringLibrary';
+import {catalogueSafetySummary,holdIsolation,isolationIssue} from './catalogueSafety';
 import {alignedTaskDecision} from './assetPmMasterDefaults';
 import {MAINTENANCE_PROGRAM_V2} from '../src/shared/maintenanceProgramClassification';
 import {CANDIDATE_CODE} from './assetEngineeringExtension';
@@ -82,14 +83,19 @@ function taskTree(t:Obj,assemblyName:string){
  const d=isObj(t.decision)?t.decision:{},answers=isObj(d.answers)?d.answers as Record<string,string>:{},verdict=isObj(d.verdict)?d.verdict:{};
  const base=alignedTaskDecision({name:str(t.name),decisionTree:{answers},energySourceCodes:strs(t.energySourceCodes),screeningAssemblyContext:assemblyName}) as Obj;
  const draft=isObj(base.draftReview)?base.draftReview:{};
- return {...base,source:'engineering_library',verdict,draftReview:{...draft,method:'engineering_library',methodBasis:'authored_library_answers',proposedAnswers:answers,proposedClassCode:str(verdict.code),routingClassCode:str(verdict.code),proposedConclusion:str(verdict.reason),conclusionStatus:verdict.complete===true?'proposed':'review_required',additionalClassCodes:strs(t.additionalClassCodes)}};
+ return {...base,source:'engineering_library',verdict,draftReview:{...draft,method:'engineering_library',methodBasis:'authored_library_answers',proposedAnswers:answers,proposedClassCode:str(verdict.code),routingClassCode:str(verdict.code),proposedConclusion:str(verdict.reason),conclusionStatus:verdict.complete===true?'proposed':'review_required',additionalClassCodes:uniq([...strs(d.additionalClasses),...strs(t.additionalClassCodes)])}};
 }
 export function libraryActivityShape(asm:Obj,act:Obj,releaseId:string,libraryVersion:string){
  const tasks=arr(act.tasks).sort((a,b)=>Number(a.sequence)-Number(b.sequence));
  const states=uniq(tasks.map(t=>str(t.machineState)));
  const freq=frequencyOf(str(act.frequencyCode),str(act.frequencyLabel));
  const risks:Obj[]=[],hazards:Obj[]=[];
+ const metadataIssues:string[]=[];
  const outTasks=tasks.map(t=>{
+  const tree=taskTree(t,str(asm.name));
+  const isolation=str(t.machineState)==='STOPPED_ISOLATED'?strs(t.energySourceCodes):[];
+  const issue=isolationIssue(str(t.machineState),str(tree.verdict.code),isolation);
+  if(issue)metadataIssues.push(str(t.code)+' '+issue);
   const rows=arr(t.risks);
   for(const r of rows){
    const controls=arr(r.mitigations);
@@ -103,8 +109,8 @@ export function libraryActivityShape(asm:Obj,act:Obj,releaseId:string,libraryVer
   }
   return {code:str(t.code),sequence:Number(t.sequence)||0,name:str(t.name),scope:str(t.objective),instructions:stepsText(t),steps:arr(t.steps),completionEvidence:strs(t.acceptanceCriteria).join('; '),acceptanceCriteria:strs(t.acceptanceCriteria),expectedEndState:str(t.expectedEndState),
    machineState:str(t.machineState),estimatedDurationMinutes:Number(t.durationMinutes)||0,durationBasis:str(t.durationBasis),crew:Number(t.crew)||1,disciplineRequirements:disciplines(strs(t.disciplineCodes)),primaryDisciplineCode:strs(t.disciplineCodes)[0]||'',requiredSkills:[],competencies:strs(t.competencies),
-   energySourceCodes:strs(t.energySourceCodes),isolationEnergySourceCodes:str(t.machineState)==='STOPPED_ISOLATED'?strs(t.energySourceCodes):[],ppeCodes:strs(t.ppeCodes),permitCodes:strs(isObj(t.decision)?(t.decision as Obj).permits:[]),tools:strs(t.tools),spares:arr(t.spares),measurements:arr(t.measurements),followUp:arr(t.followUp),
-   decisionTree:taskTree(t,str(asm.name)),riskProfileRefs:rows.map(r=>str(r.code)),maxInitialScore:Number(t.maxInitialScore)||0,maxResidualScore:Number(t.maxResidualScore)||0,executionAuthorized:false};
+   energySourceCodes:strs(t.energySourceCodes),isolationEnergySourceCodes:isolation,isolationReviewRequired:!!issue,ppeCodes:strs(t.ppeCodes),permitCodes:strs(isObj(t.decision)?(t.decision as Obj).permits:[]),tools:strs(t.tools),spares:arr(t.spares),measurements:arr(t.measurements),followUp:arr(t.followUp),
+   decisionTree:holdIsolation(tree,issue),riskProfileRefs:rows.map(r=>str(r.code)),maxInitialScore:Number(t.maxInitialScore)||0,maxResidualScore:Number(t.maxResidualScore)||0,executionAuthorized:false};
  });
  const maxInitial=Number(act.maxInitialScore)||0;
  const activity={code:str(act.code),name:str(act.name),description:str(act.objective),objective:str(act.objective),nature:str(act.nature),trigger:str(act.trigger),
@@ -112,10 +118,10 @@ export function libraryActivityShape(asm:Obj,act:Obj,releaseId:string,libraryVer
   frequency:freq,frequencyCode:str(act.frequencyCode),frequencyLabel:str(act.frequencyLabel),machineState:states.length&&states.every(s=>RUN_STATES.has(s))?'run':'non_run',libraryMachineStates:states,
   pmActivityMode:str(act.nature)==='CHECK'?'check':'execute',activityModeCode:MODE[str(act.nature)]||'do',expectedEndState:str(outTasks.at(-1)?.expectedEndState)||str(act.objective),
   riskLevelCode:riskLevelOf(maxInitial),riskLevelBasis:'Highest initial task risk score '+maxInitial+' (engineering library)',maxInitialScore:maxInitial,maxResidualScore:Number(act.maxResidualScore)||0,
-  governingClass:isObj(act.governingClass)?act.governingClass:null,permits:arr(act.permits),addressesFailureModes:strs(act.addressesFailureModes),
+  governingClass:str(act.governingClass),taskClasses:strs(act.taskClasses),permits:uniq([...strs(act.permits),...outTasks.flatMap(t=>t.permitCodes)]),addressesFailureModes:strs(act.addressesFailureModes),
   disciplineRequirements:disciplines(strs(act.disciplineCodes)),primaryDisciplineCode:strs(act.disciplineCodes)[0]||'',requiredSkills:[],energySourceCodes:strs(act.energySourceCodes),energySourceLabels:strs(act.energySourceLabels),energyFamilies:[],
   estimatedDurationMinutes:Number(act.durationMinutes)||outTasks.reduce((n,t)=>n+t.estimatedDurationMinutes,0),statutoryInspectionCode:str(act.subcategoryCode)==='MT02.05'?str(act.code):'',
-  tasks:outTasks,determination:{complete:true,source:'engineering_library'},metadataIssues:[] as string[],defaultsReviewRequired:false,
+  tasks:outTasks,isolationReviewRequired:metadataIssues.length>0,determination:{complete:!metadataIssues.length,source:'engineering_library'},metadataIssues,defaultsReviewRequired:metadataIssues.length>0,
   library:{releaseId,libraryVersion,assemblyCode:str(asm.code),activityCode:str(act.code)},executionAuthorized:false as const};
  return {activity,risks,hazards};
 }
@@ -139,8 +145,8 @@ export async function libraryActivityIndex(refs:Array<{assemblyId:string;assembl
    out.push({id:ref.assemblyId+'|'+a.code,assemblyId:ref.assemblyId,assemblyName:ref.assemblyName,activityCode:a.code,name:a.name,categoryCode:a.maintenanceCategoryCode,subcategoryCode:a.maintenanceSubcategoryCode,
     category:classificationLabels.get(a.maintenanceCategoryCode)||a.categoryName,subcategory:classificationLabels.get(a.maintenanceSubcategoryCode)||a.subcategoryName,disciplineCode:a.primaryDisciplineCode,disciplineRequirements:a.disciplineRequirements,skillCodes:[],
     frequency:a.frequency,frequencyReview:null,machineState:a.machineState,pmActivityMode:a.pmActivityMode,expectedEndState:a.expectedEndState,riskLevelCode:a.riskLevelCode,riskLevelBasis:a.riskLevelBasis,decisionTree:null,activityModeCode:a.activityModeCode,
-    energySourceCodes:a.energySourceCodes,statutoryInspectionCode:a.statutoryInspectionCode,legalReference:'',defaultsReviewRequired:false,pmSchemaVersion:'',metadataIssues:[],nature:a.nature,duration:a.estimatedDurationMinutes,durationUnitCode:'DUR-001',durationQuantity:a.estimatedDurationMinutes,
-    durationText:a.estimatedDurationMinutes+' min',durationBasis:'engineering library',energyFamilies:[],determinationComplete:true,taskCount:a.tasks.length,
+    energySourceCodes:a.energySourceCodes,statutoryInspectionCode:a.statutoryInspectionCode,legalReference:'',defaultsReviewRequired:a.defaultsReviewRequired,pmSchemaVersion:'',...catalogueSafetySummary(a),nature:a.nature,duration:a.estimatedDurationMinutes,durationUnitCode:'DUR-001',durationQuantity:a.estimatedDurationMinutes,
+    durationText:a.estimatedDurationMinutes+' min',durationBasis:'engineering library',energyFamilies:[],determinationComplete:a.determination.complete,taskCount:a.tasks.length,
     ...(includeTaskPreview?{taskPreview:a.tasks.map((t,i)=>({sequence:i+1,name:t.name,durationMinutes:t.estimatedDurationMinutes}))}:{}),
     riskCount:risks.length,objective:a.objective,activityTypeName:a.activityTypeName,frequencyLabel:a.frequencyLabel,maxInitialScore:a.maxInitialScore,maxResidualScore:a.maxResidualScore,source:AEL_SOURCE,libraryReleaseId:lib.releaseId,executionAuthorized:false as const});
   }
