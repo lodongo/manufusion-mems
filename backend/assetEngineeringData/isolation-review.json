@@ -1,0 +1,342 @@
+{
+ "recordTemplates": {
+  "MT01.03-01-T02": {
+   "name": "Correlate intermittent events",
+   "scope": "Compare timestamps, operating state, alarm history and repeat conditions. Do not recreate unsafe faults.",
+   "completionEvidence": "Evidence of recurrence and credible cause.",
+   "families": [
+    "CIVIL",
+    "DRAIN",
+    "STRUCT"
+   ]
+  },
+  "MT02.05-01-T01": {
+   "name": "Confirm legal applicability and competent person",
+   "scope": "Determine governing jurisdiction, asset certification, inspection scope and authorized examiner. No generic statutory interval is assigned.",
+   "completionEvidence": "Applicable requirement and examiner confirmed.",
+   "families": [
+    "CIVIL",
+    "STRUCT"
+   ]
+  },
+  "MT03.02-01-T02": {
+   "name": "Review temporary repair and permanent design",
+   "scope": "Review temporary repair evidence, approved design/specification and required engineering approval.",
+   "completionEvidence": "Permanent solution approved.",
+   "families": [
+    "CIVIL",
+    "DRAIN",
+    "STRUCT",
+    "SURFACE"
+   ]
+  },
+  "MT03.04-01-T01": {
+   "name": "Establish reliability baseline and design scope",
+   "scope": "Compare failure history, maintainability and condition data; require approved change scope.",
+   "completionEvidence": "Baseline, target and change approval.",
+   "families": [
+    "CIVIL",
+    "DRAIN",
+    "STRUCT",
+    "SURFACE"
+   ]
+  },
+  "MT02.08-01-T03": {
+   "name": "Confirm preservation and review date",
+   "scope": "Record storage conditions, protective measures, periodic inspection need and recommissioning prerequisites.",
+   "completionEvidence": "Preservation status and review date.",
+   "families": [
+    "SURFACE"
+   ]
+  }
+ },
+ "reviewRisks": {
+  "CIVIL": [
+   "RISK-STRUCT-REVIEW",
+   "RISK-FALL-REVIEW",
+   "RISK-SLIP-REVIEW"
+  ],
+  "STRUCT": [
+   "RISK-STRUCT-REVIEW",
+   "RISK-ERG-REVIEW"
+  ],
+  "DRAIN": [
+   "RISK-SLIP-REVIEW",
+   "RISK-BIO-REVIEW",
+   "RISK-ERG-REVIEW"
+  ],
+  "SURFACE": [
+   "RISK-ERG-REVIEW",
+   "RISK-SLIP-REVIEW"
+  ]
+ },
+ "standardAssemblies": {
+  "ASM-T-0002": {
+   "name": "Contact surfaces and finishes",
+   "family": "SURFACE",
+   "evidence": "Contact material, residues, host equipment movement and cleaning interfaces"
+  },
+  "ASM-T-0005": {
+   "name": "Formation and pavement layers",
+   "family": "CIVIL",
+   "evidence": "Buried services survey, plant routes, traffic boundary and ground stability assessment"
+  },
+  "ASM-T-0006": {
+   "name": "Surface course and joints",
+   "family": "CIVIL",
+   "evidence": "Traffic closure boundary, joint movement, plant interfaces and adjacent services survey"
+  },
+  "ASM-T-0007": {
+   "name": "Shoulders and verges",
+   "family": "CIVIL",
+   "evidence": "Live traffic interface, edge stability, roadside services and mobile plant exclusion plan"
+  },
+  "ASM-T-0008": {
+   "name": "Drainage channels and culverts",
+   "family": "DRAIN",
+   "evidence": "Upstream water and weather conditions, culvert access, traffic interface and entry assessment"
+  },
+  "ASM-T-0014": {
+   "name": "Inspection chambers and access covers",
+   "family": "CIVIL",
+   "evidence": "Cover lifting method, connected services, chamber entry classification and potential inflows"
+  },
+  "ASM-T-0016": {
+   "name": "Drain or discharge points",
+   "family": "DRAIN",
+   "evidence": "Discharge origin, residual contents, backflow routes and upstream equipment boundary"
+  },
+  "ASM-T-0023": {
+   "name": "Foundation and substructure",
+   "family": "CIVIL",
+   "evidence": "Foundation load path, engineering support design, ground stability and buried services"
+  },
+  "ASM-T-0025": {
+   "name": "Roof covering and drainage",
+   "family": "CIVIL",
+   "evidence": "Roof access limits, fall exposure, roof loading, connected equipment and rainwater paths"
+  },
+  "ASM-T-0026": {
+   "name": "External walls and cladding",
+   "family": "SURFACE",
+   "evidence": "Panel stability, fixings, wind exposure, access method and services behind the cladding"
+  },
+  "ASM-T-0027": {
+   "name": "Floors and movement joints",
+   "family": "CIVIL",
+   "evidence": "Slab load and joint movement assessment, embedded services and pedestrian or vehicle exclusion"
+  },
+  "ASM-T-0034": {
+   "name": "External drainage",
+   "family": "DRAIN",
+   "evidence": "Catchment inflows, connected services, flood exposure and excavation or access limits"
+  },
+  "ASM-T-0040": {
+   "name": "Route and access structures",
+   "family": "CIVIL",
+   "evidence": "Route closure, structural loading, overhead services and adjacent vehicle or plant movements"
+  },
+  "ASM-T-0070": {
+   "name": "Sludge or waste drainage",
+   "family": "DRAIN",
+   "evidence": "Waste identity, sludge inflow and retention, driven plant connections and exposure assessment"
+  },
+  "ASM-T-0137": {
+   "name": "Sludge removal and drains",
+   "family": "DRAIN",
+   "evidence": "Sludge removal equipment, automatic cycles, upstream inflows and retained material"
+  },
+  "ASM-T-0170": {
+   "name": "Drip tray and drainage",
+   "family": "DRAIN",
+   "evidence": "Host machine movement, tray access, liquid identity, supply and drain connections"
+  },
+  "ASM-T-0211": {
+   "name": "Drain collection and screens",
+   "family": "DRAIN",
+   "evidence": "Screen drives, automatic cycling, upstream flow, blockage loading and waste exposure"
+  },
+  "ASM-T-0238": {
+   "name": "Drip collection tray",
+   "family": "DRAIN",
+   "evidence": "Host equipment boundary, tray contents, replenishment paths and access restrictions"
+  },
+  "ASM-T-0670": {
+   "name": "Insulated wall and door panels",
+   "family": "SURFACE",
+   "evidence": "Moving doors, panel support, concealed services, temperature exposure and access boundary"
+  },
+  "ASM-T-0687": {
+   "name": "Support structure and rails",
+   "family": "STRUCT",
+   "evidence": "Supported equipment, moving rail interfaces, restraint loads and temporary support design"
+  },
+  "ASM-T-0741": {
+   "name": "Upright frames and baseplates",
+   "family": "STRUCT",
+   "evidence": "Rack bay loading, stability of adjoining bays, anchors and temporary support plan"
+  },
+  "ASM-T-0742": {
+   "name": "Load beams and connectors",
+   "family": "STRUCT",
+   "evidence": "Supported stock, adjoining beam loads, connector condition and approved support arrangement"
+  },
+  "ASM-T-0743": {
+   "name": "Bracing and ties",
+   "family": "STRUCT",
+   "evidence": "Frame stability assessment, connected bays, bracing loads and engineered temporary restraint"
+  },
+  "ASM-T-0747": {
+   "name": "Body and load surfaces",
+   "family": "SURFACE",
+   "evidence": "Vehicle movement, body or load stability, residual cargo and connected handling equipment"
+  },
+  "ASM-T-0775": {
+   "name": "Waste collection",
+   "family": "DRAIN",
+   "evidence": "Waste characteristics, collection equipment movement, incoming streams and handling method"
+  },
+  "ASM-T-0781": {
+   "name": "Basin and access structure",
+   "family": "CIVIL",
+   "evidence": "Basin inflows, connected plant, liquid levels, access restrictions and entry assessment"
+  },
+  "ASM-T-0798": {
+   "name": "Carbody and underframe",
+   "family": "STRUCT",
+   "evidence": "Vehicle movement protection, body support, suspended loads and connected onboard services"
+  },
+  "ASM-T-0806": {
+   "name": "Hull and watertight compartments",
+   "family": "STRUCT",
+   "evidence": "Compartment boundary, vessel stability, flooding paths, entry assessment and onboard services"
+  }
+ },
+ "authoredTasks": {
+  "AEL-CLR-01-A006-T01": {
+   "name": "Check plug, current and refrigerant",
+   "verdict": "AC05",
+   "evidence": "Separate disconnected inspection from current measurements and assess refrigerant containment"
+  },
+  "AEL-FLT-01-A001-T01": {
+   "name": "Make safe and diagnose",
+   "verdict": "AC06",
+   "evidence": "Separate fault observation from access and identify the energy retained during diagnosis"
+  },
+  "AEL-FLT-01-A003-T01": {
+   "name": "Service brakes, chains, hydraulics and safety devices",
+   "verdict": "AC06",
+   "evidence": "Mast and chain support, brake release, hydraulic retention and separate safety tests"
+  },
+  "AEL-FLT-01-A013-T01": {
+   "name": "Replace capacity plate, mirrors and belts",
+   "verdict": "AC06",
+   "evidence": "Truck immobilization, load and attachment state, and justification for any retained energy during fitting"
+  },
+  "AEL-FLT-01-A014-T01": {
+   "name": "Correct battery and hydraulic performance",
+   "verdict": "AC06",
+   "evidence": "Battery and hydraulic boundaries, residual charge and pressure, and any powered checks"
+  },
+  "AEL-FLT-01-A015-T01": {
+   "name": "Repair the drive unit",
+   "verdict": "AC06",
+   "evidence": "Drive configuration, motive power, stored pressure and supported vehicle boundary"
+  },
+  "AEL-FPS-01-A003-T01": {
+   "name": "Change oil and filters; check fuel and cooling",
+   "verdict": "AC06",
+   "evidence": "Automatic start, fuel, hot fluids, pressure and authorization for fire protection impairment"
+  },
+  "AEL-FPS-01-A010-T01": {
+   "name": "Replace batteries and test",
+   "verdict": "AC06",
+   "evidence": "Separate battery replacement and starting tests with fire protection impairment controls"
+  },
+  "AEL-GEN-01-A002-T01": {
+   "name": "Diagnose a failed start and restore the generator",
+   "verdict": "AC06",
+   "evidence": "Separate fault diagnosis, repair and starting trials with automatic transfer and backfeed assessment"
+  },
+  "AEL-MCC-01-A001-T01": {
+   "name": "Identify the faulted circuit and test it dead",
+   "verdict": "AC05",
+   "evidence": "Separate fault indication review and absence-of-voltage verification from dead inspection"
+  },
+  "AEL-MCC-01-A001-T02": {
+   "name": "Repair and re-energize",
+   "verdict": "AC05",
+   "evidence": "Define separate repair and authorized re-energization phases with handover criteria"
+  },
+  "AEL-MCC-01-A008-T01": {
+   "name": "Inspect and test the switchboard",
+   "verdict": "AC05",
+   "evidence": "Distinguish dead inspection from tests requiring an applied supply or energized measurements"
+  },
+  "AEL-MCC-01-A010-T01": {
+   "name": "Secondary injection test",
+   "verdict": "AC05",
+   "evidence": "Test supply and secondary circuit boundary, trip outputs and test authorization"
+  },
+  "AEL-MOT-01-A022-T01": {
+   "name": "Secondary-inject the overload relay and test the thermistor trip",
+   "verdict": "AC05",
+   "evidence": "Injection source, relay trip circuit and protection against unintended motor starting"
+  },
+  "AEL-MOT-01-A023-T01": {
+   "name": "Measure heater current and check thermostat operation",
+   "verdict": "AC05",
+   "evidence": "Separate current measurement and thermostat checks from dead access and document auxiliary feeds"
+  },
+  "AEL-SPV-01-A002-T01": {
+   "name": "Find and repair the string fault",
+   "verdict": "AC06",
+   "evidence": "Separate string diagnosis and repair with irradiance, backfeed and parallel string assessment"
+  },
+  "AEL-SPV-01-A007-T01": {
+   "name": "Inspect and test the installation",
+   "verdict": "AC06",
+   "evidence": "Distinguish non-contact inspection from measurements and identify live DC sections"
+  },
+  "AEL-SPV-01-A010-T01": {
+   "name": "Swap the module",
+   "verdict": "AC06",
+   "evidence": "Module and string boundary, daylight generation, adjacent conductors and access method"
+  },
+  "AEL-SPV-01-A015-T01": {
+   "name": "Make safe and rebuild damaged sections",
+   "verdict": "AC06",
+   "evidence": "Damaged array boundary, illuminated conductors, stored charge and roof access"
+  },
+  "AEL-SWG-01-A002-T01": {
+   "name": "Rack out and exchange the breaker",
+   "verdict": "AC05",
+   "evidence": "Breaker position, adjacent live sections, stored mechanism energy and switching authority"
+  },
+  "AEL-SWG-01-A006-T01": {
+   "name": "Secondary injection of protection relays",
+   "verdict": "AC05",
+   "evidence": "Relay test source, secondary circuits, trip path and limits of the injection test"
+  },
+  "AEL-SWG-01-A007-T01": {
+   "name": "Outage clean, torque and insulation test",
+   "verdict": "AC05",
+   "evidence": "Separate outage work from insulation testing and document test energy and residual charge"
+  },
+  "AEL-SWG-01-A009-T01": {
+   "name": "Clean and torque the joint",
+   "verdict": "AC05",
+   "evidence": "Joint location, adjacent energized equipment, backfeeds and documented dead-work boundary"
+  },
+  "AEL-SWG-01-A014-T01": {
+   "name": "Rebuild the panel with the maker",
+   "verdict": "AC05",
+   "evidence": "Manufacturer outage scope, all supplies, adjacent live parts and separate commissioning stages"
+  },
+  "AEL-UPS-01-A005-T01": {
+   "name": "Replace a battery string and test autonomy",
+   "verdict": "AC06",
+   "evidence": "Battery string, bypass and backfeed boundaries, residual DC energy and separate autonomy test"
+  }
+ }
+}

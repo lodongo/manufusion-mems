@@ -36,3 +36,15 @@ test('a multi-stage activity keeps both its live test and its separate isolated 
  assert.deepEqual(pm.classCodes,['AC05','AC03']);
  assert.deepEqual(pm.permitCodes,['SAF_08_01_006','SAF_08_01_003']);
 });
+
+test('saved site work with different instructions cannot inherit the records-only boundary',()=>{
+ const source={id:'T2',sourceTaskCode:'P-T02',name:'Review records',machineState:'NO_INTERVENTION',
+  instructions:'Desktop only',decisionTree:{draftReview:{methodBasis:'reviewed_records'}}};
+ const site={id:'T2',name:source.name,instructions:'Inspect at the equipment',decisionTree:{answers:{body:'yes'}}};
+ const updated=withCatalogueTaskSafety(site,[source]) as Record<string,any>;
+ assert.equal(updated.instructions,site.instructions);
+ assert.equal(updated.decisionTree.answers.body,'yes');
+ assert.equal(updated.decisionTree.draftReview.scopeGate.answer,'no');
+ assert.notEqual(updated.machineState,'NO_INTERVENTION');
+ assert.match(pmSafetyRequirements({tasks:[source]},'AC03',[updated]).issue,/P-T02.*saved site method/);
+});

@@ -123,3 +123,63 @@ test('planning time follows the finished steps when the estimate is shorter than
  t.estimatedDurationMinutes=t.sourceEstimatedDurationMinutes;
  assert.ok(depthIssues('ASM-T-0001',d).some(i=>i.includes('duration differs')));
 });
+
+test('only reviewed record scopes change method, while related field work retains the hold and permits',()=>{
+ const profiles=JSON.parse(readFileSync(new URL('./assetEngineeringData/isolation-review.json',import.meta.url),'utf8'));
+ const counts=new Map<string,number>();
+ let unresolved=0;
+ for(const code of Object.keys(profiles.standardAssemblies)){
+  const d=deep(code);
+  assert.deepEqual(depthIssues(code,d),[]);
+  for(const a of d.activities)for(const t of a.tasks as Obj[]){
+   const draft=t.decisionTree.draftReview;
+   if(t.isolationReviewRequired){
+    unresolved++;
+    assert.equal(t.isolationReview.kind,'sources_missing');
+    assert.ok(t.isolationReview.evidence.includes(profiles.standardAssemblies[code].evidence+'.'));
+    assert.equal(t.isolationReview.executionAuthorized,false);
+    assert.equal(t.steps[0].holdPoint,true);
+    assert.doesNotMatch(t.instructions,/attempt a start/i);
+    assert.match(pmSafetyRequirements(a,'AC03',[]).issue,/Site energy survey/);
+   }
+   if(draft.methodBasis!=='reviewed_records')continue;
+   counts.set(t.name,(counts.get(t.name)||0)+1);
+   assert.equal(t.stage,'review');
+   assert.equal(t.machineState,'NO_INTERVENTION');
+   assert.equal(t.isolationReviewRequired,false);
+   assert.equal(t.executionAuthorized,false);
+   assert.equal(t.decision.verdict.code,'AC20');
+   assert.equal(draft.reviewRequired,true);
+   assert.deepEqual(t.decisionTree.answers,{});
+   assert.ok(t.risks.length>0);
+   assert.ok(t.steps.every((s:Obj)=>s.phase!=='ISOLATE'));
+   assert.match(t.instructions,/Use existing records only/);
+   assert.equal(a.isolationReviewRequired,true);
+   assert.equal(a.determination.complete,false);
+   assert.ok(a.permits.includes('SAF_08_01_003'));
+   if(profiles.standardAssemblies[code].family==='CIVIL')assert.ok(a.permits.includes('SAF_08_03_002'));
+  }
+ }
+ assert.equal(unresolved,521);
+ assert.deepEqual(Object.fromEntries(counts),{
+  'Correlate intermittent events':24,'Confirm legal applicability and competent person':15,
+  'Review temporary repair and permanent design':28,'Establish reliability baseline and design scope':28,
+  'Confirm preservation and review date':4
+ });
+});
+
+test('a different parent, additional instruction, answer, risk or method cannot claim a reviewed record scope',()=>{
+ const {activities,...a}=part(PART.candidate('ASM-T-0005'));
+ const act=activities.find((x:Obj)=>x.maintenanceSubcategoryCode==='MT03.02');
+ const task=act.tasks[1];
+ function proposal(changes:Obj,parent:Obj=a){
+  return enrichAssetActivity({...act,tasks:[{...task,...changes}]},parent,cat.riskProfiles).tasks[0].decisionTree.draftReview;
+ }
+ assert.equal(proposal({}).methodBasis,'reviewed_records');
+ for(const changes of [{scope:task.scope+' Remove the guard.'},{stage:'intervene'},{machineState:'STOPPED_ISOLATED'},
+  {instructions:'Open the guard.'},{steps:[{phase:'EXECUTE'}]},{answers:{body:'yes'}},{energySourceCodes:['MISSING']},
+  {riskProfileRefs:[...task.riskProfileRefs,'RISK-STRUCT-INTERVENE']},{completionEvidence:'Contact test evidence'}]){
+  assert.notEqual(proposal(changes).methodBasis,'reviewed_records');
+ }
+ assert.notEqual(proposal({},{...a,code:'ASM-T-0006'}).methodBasis,'reviewed_records');
+});

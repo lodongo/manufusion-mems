@@ -1,7 +1,7 @@
 import {normalizeDisciplineRequirements,primaryDiscipline,legacyDisciplineIdentity,resolveLegacyDisciplineRequirements} from '../src/shared/disciplineRequirements';
 import {reconcileLiveSkills,ASSET_PM_SCHEMA_VERSION,frequency as catalogueFrequency} from './assetPmMasterDefaults';
 import {readSiteCatalogueActivity,validCatalogueActivityIdentity} from './siteCatalogueActivity';
-import {pmSafetyRequirements} from './catalogueSafety';
+import {catalogueIsolationBlock,pmSafetyRequirements} from './catalogueSafety';
 import {taskDecisionPath} from './safTaskDecision';
 import {readCandidateActivityIndex,readCandidateActivityDetail} from './assetCatalogue';
 import {activeEngineeringRelease} from './assetEngineeringLibrary';
@@ -589,7 +589,10 @@ export const preventiveMaintenanceRoutes={
    if(!source.localActivity&&!reference)throw new HttpError(409,'Assembly catalogue reference is unavailable.');
    const site=await readSiteCatalogueActivity(ctx,target,reference,activityCode);
    const detail=reference?await readCandidateActivityDetail(reference,activityCode):null;
-   const taskRows:Obj[]=site.tasks.filter(isObj);const tasks=taskRows.filter(t=>str(t.name)&&Number.isFinite(Number(t.duration))&&Number(t.duration)>0);
+   const taskRows:Obj[]=site.tasks.filter(isObj);
+   const isolationBlock=detail&&catalogueIsolationBlock(detail.activity,taskRows);
+   if(isolationBlock)throw new HttpError(400,isolationBlock);
+   const tasks=taskRows.filter(t=>str(t.name)&&Number.isFinite(Number(t.duration))&&Number(t.duration)>0);
    if(!tasks.length||tasks.length!==site.tasks.length)throw new HttpError(400,'Configure positive durations for every activity task before enabling.');
    const requiredByTasks=normalizeDisciplineRequirements(tasks.flatMap(t=>Array.isArray(t.disciplineRequirements)?t.disciplineRequirements:[]));
    if(requiredByTasks.some(r=>r.requirement==='M'&&!disciplineRequirements.some(d=>d.code===r.code&&d.requirement==='M')))throw new HttpError(400,'Include all mandatory disciplines from the activity tasks.');

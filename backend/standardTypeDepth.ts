@@ -14,11 +14,12 @@
 // written. Generated values are recomputed on every read and never authorize execution.
 import {durationFromMinutes,validDuration} from '../src/shared/maintenanceDuration';
 import {readFileSync} from 'node:fs';
+import {isolationReview,RECORD_BOUNDARY} from './catalogueIsolationReview';
 import {holdIsolation,isolationIssue} from './catalogueSafety';
 import {taskDecisionPath} from './safTaskDecision';
 import {ACTIVITY_TYPES,governingClassOf,Issues,applyMitigations,fmeaRpn,loadMasters,scoreRatings,taskDecision,defaultFollowUp,type Obj} from './assetEngineeringModel';
 
-export const DEPTH_REVISION='3';
+export const DEPTH_REVISION='4';
 type Masters=ReturnType<typeof loadMasters>;
 type Ratings={P:number;S:number;E:number;A:number};
 const s=(v:unknown)=>typeof v==='string'?v:'';
@@ -159,26 +160,32 @@ function machineState(stage:string,method:string){
  if(STATE[method])return STATE[method];
  return stage==='observe'?'RUNNING':'NO_INTERVENTION';
 }
-function stepsFor(type:Obj,t:Obj,state:string,energyLabels:string[],hazardCodes:string[],indicators:string[]):Step[]{
+function stepsFor(type:Obj,t:Obj,state:string,energyLabels:string[],hazardCodes:string[],indicators:string[],issue:string):Step[]{
  const a=lower(s(type.name)),stage=s(t.stage),rows:Array<Omit<Step,'step'|'minutes'|'crew'>>=[];
  const add=(phase:string,instruction:string,extra:Partial<Step>={})=>rows.push({title:'',phase,instruction,critical:false,holdPoint:false,expectedResult:'',record:'',hazardCodes:[],...extra});
- if(stage==='preserve')add('PREPARE','Confirm the '+a+' is in its standby or lay-up state and isolated as the preservation plan requires.');
+ const missing=state==='STOPPED_ISOLATED'&&!energyLabels.length;
+ if(issue)add('PREPARE','Planning hold. '+issue,{critical:true,holdPoint:true,expectedResult:'Approved scope and evidence recorded'});
+ else if(stage==='preserve')add('PREPARE','Confirm the '+a+' is in its standby or lay-up state and isolated as the preservation plan requires.');
  else if(state==='STOPPED_ISOLATED')add('PREPARE','Confirm the '+a+' identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.');
  else if(state==='RUNNING')add('PREPARE','Confirm the '+a+' identity and that every guard and cover is fitted before approaching the running equipment; stay outside the danger zone.');
  else add('PREPARE','Collect the work order, history, condition records, drawings and approved procedure for the '+a+'; agree the scope with the people involved.');
- if(state==='STOPPED_ISOLATED'){
-  if(!energyLabels.length)add('ISOLATE','Hold for review. Isolation sources are missing for the '+a+'. Confirm the working method and approved isolation plan before proceeding.',{critical:true,holdPoint:true,expectedResult:'Applicable energy sources verified and recorded',hazardCodes});
-  else add('ISOLATE','Isolate and lock out '+energyLabels.join(', ')+'; apply personal locks and tags under the isolation procedure.',{critical:true,hazardCodes});
+ if(missing){
+  add('ISOLATE','Hold for review. Isolation sources are missing for the '+a+'. Confirm the working method and approved isolation plan before proceeding.',{critical:true,holdPoint:true,expectedResult:'Applicable energy sources verified and recorded',hazardCodes});
+  add('ISOLATE','Keep work on hold until the site verifies the work boundary, applicable controls and approved verification method.',{critical:true,holdPoint:true,expectedResult:'Site review and evidence recorded',hazardCodes});
+ }else if(state==='STOPPED_ISOLATED'){
+  add('ISOLATE','Isolate and lock out '+energyLabels.join(', ')+'; apply personal locks and tags under the isolation procedure.',{critical:true,hazardCodes});
   add('ISOLATE','Prove zero energy before any contact: attempt a start, confirm gauges read zero, and bleed, vent or block any stored energy.',{critical:true,holdPoint:true,expectedResult:'Zero energy proven and recorded',hazardCodes});
  }
  const phase=stage==='test'?'TEST':'EXECUTE';
+ if(t.decisionTree?.draftReview?.methodBasis==='reviewed_records')add('PREPARE',RECORD_BOUNDARY,{critical:true,holdPoint:true,expectedResult:'Records-only scope confirmed'});
  for(const x of sentences(s(t.scope)))add(phase,x,{hazardCodes:state==='NO_INTERVENTION'?[]:hazardCodes});
  if(stage==='observe'&&indicators.length)add('EXECUTE','Look and listen for '+indicators.slice(0,5).join(', ')+' on the '+a+'; compare with the last recorded condition.',{expectedResult:'Condition recorded against the previous result'});
  if(stage==='intervene'||stage==='test'){
   const basis=s(type.acceptanceBasis);
   add('TEST',(stage==='test'?'Prove the function under controlled conditions and compare the result with the acceptance basis':'Check the completed work against the acceptance basis')+(basis?': '+lower(basis).replace(/\.$/,'')+'.':'.'),{holdPoint:stage==='test',expectedResult:basis||s(t.completionEvidence),hazardCodes:state==='STOPPED_ISOLATED'?hazardCodes:[]});
  }
- if(state==='STOPPED_ISOLATED')add('CLOSE','Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.',{critical:true});
+ if(missing)add('CLOSE','Record the review decision, restrictions and outstanding actions. This template cannot release equipment for service.',{critical:true,holdPoint:true});
+ else if(state==='STOPPED_ISOLATED')add('CLOSE','Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.',{critical:true});
  add('CLOSE','Record '+lower(s(t.completionEvidence)||'the result').replace(/\.$/,'')+' in the work order; raise a defect notification for anything out of limit.',{record:'Work order',expectedResult:s(t.completionEvidence)});
  const total=Math.max(rows.length,Math.round(Number(t.estimatedDurationMinutes)||rows.length*5));
  const minutes=apportion(total,rows.map(r=>r.phase));
@@ -279,9 +286,10 @@ export function deepenStandardType(type:Obj,activities:Obj[],catalogue:DepthCata
    const mechs=uniq(risks.map(r=>s(hazards.get(s(profiles.get(s(r.profileRef))?.hazardProfileRef))?.mechanism)).filter(Boolean));
    const hazardCodes=uniq(risks.map(r=>s(r.hazardCode)).filter(Boolean));
    const isolation=state==='STOPPED_ISOLATED'?energyCodes:[];
-   const steps=arr(t.steps).length?arr(t.steps):stepsFor(type,t,state,isolation.map(c=>s(m.energy.get(c)?.label)).filter(Boolean),hazardCodes,indicators);
    const decision=decisionFor(m,t,mechs,state);
-   const issue=isolationIssue(state,s(decision.verdict?.code),isolation);
+   const review=isolationReview(type,t,state,s(decision.verdict?.code),isolation);
+   const issue=review?.reason||'';
+   const steps=arr(t.steps).length?arr(t.steps):stepsFor(type,t,state,isolation.map(c=>s(m.energy.get(c)?.label)).filter(Boolean),hazardCodes,indicators,issue);
    if(issue)isolationIssues.push(s(t.code)+' '+issue);
    const tree=t.decisionTree||{};
    const draft=tree.draftReview||{};
@@ -291,7 +299,7 @@ export function deepenStandardType(type:Obj,activities:Obj[],catalogue:DepthCata
    const duration=(steps as Obj[]).reduce((n:number,x:Obj)=>n+(Number(x.minutes)||0),0);
    const instructions=steps.map((x,i)=>(i+1)+'. '+s(x.instruction)+(x.holdPoint?' [HOLD POINT]':'')+(s(x.expectedResult)?' → '+s(x.expectedResult):'')).join('\n');
    return {...t,machineState:state,steps,instructions,risks,decision,decisionTree,isolationReviewRequired:!!issue,executionAuthorized:false,
-    ...(issue?{energyAlignment:{...t.energyAlignment,aligned:false,basis:issue}}:{}),
+    ...(review?{isolationReview:review,energyAlignment:{...t.energyAlignment,aligned:false,basis:issue}}:{}),
     permitCodes:uniq([...strs(t.permitCodes),...strs(decision.permits)]),ppeCodes:strs(t.ppeCodes).length?strs(t.ppeCodes):ppeFor(m,mechs,state),
     isolationEnergySourceCodes:isolation,...plannedDuration(t,duration,true),acceptanceCriteria:strs(t.acceptanceCriteria).length?strs(t.acceptanceCriteria):[s(t.completionEvidence)].filter(Boolean),
     followUp:arr(t.followUp).length?arr(t.followUp):defaultFollowUp(s(act.maintenanceSubcategoryCode)),maxInitialScore:maxInitial,maxResidualScore:maxResidual,depthRevision:DEPTH_REVISION};
