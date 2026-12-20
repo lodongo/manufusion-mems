@@ -8,7 +8,7 @@ import {serviceRequirementLibrary,addServiceRequirement} from './maintenanceServ
 import {verifyCatalogueReferences,resolveGenericTaskScope,genericTaskForSite,taskCatalogueRoutes} from './maintenanceTaskCatalogue';
 import {maintenanceToolCatalogueRoutes} from './maintenanceToolCatalogue';
 import {assessmentSparePrice} from './maintenanceSparePrice';
-import {assessmentExecutionRoles,assessmentSkills} from './maintenanceAssessmentResources';
+import {assessmentEquipmentOptions,assessmentExecutionRoles,assessmentSkills} from './maintenanceAssessmentResources';
 import {validatePmTaskScope} from './preventiveMaintenanceCallCore';
 import {expectedDates,newExpectedDates,protectExpectedDates,expectedDatesLocked,editExpectedDates,expectedDateCompletionPatch,protectAssessmentSchedule} from './maintenanceExpectedDates';
 import {maintenanceAnalyticsRoutes} from './maintenanceAnalytics';
@@ -1570,8 +1570,8 @@ export const maintenanceRoutes = {
             const safetyOptions=(records:Obj[])=>records.map(v=>({code:str(v.code),label:str(v.label),category:str(v.category),subcategory:str(v.subcategory),description:str(v.description)})).filter(v=>v.code&&v.label);
             const code=str(ctx.body.code);
             const record=WO_RE.test(code)?await getWo(ctx,code):WR_RE.test(code)?await getWr(ctx,code):null;
-            const equipmentOptions=[];
-            if(record){need(ctx,'MNT.view',pathOf(record),await scopeOf(ctx));const nodes=await listDocs(col(ctx.orgId));for(const n of nodes){if(n.id===str(record.data.unitId)||(str(n.data.level)==='assembly'&&(await nodePath(ctx.orgId,n.id)).includes(str(record.data.unitId))))equipmentOptions.push({id:n.id,name:str(n.data.name),code:str(n.data.code)});}}
+            if(record)need(ctx,'MNT.view',pathOf(record),await scopeOf(ctx));
+            const equipmentOptions=record?assessmentEquipmentOptions(await listDocs(col(ctx.orgId)),str(record.data.unitId)):[];
             const [skills,execution]=await Promise.all([assessmentSkills(),record?assessmentExecutionRoles(ctx,record):Promise.resolve({configured:false,roles:[]})]);
             const photos:Record<string,string>={};
             if(record)for(const path of [...new Set([...assessmentFiles(record.data.assessmentTasks),...assessmentFiles(object(record.data.assessmentDraft).tasks)])].slice(0,200)){

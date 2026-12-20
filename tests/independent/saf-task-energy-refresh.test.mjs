@@ -106,3 +106,66 @@ test('current LOTO requirements never clear independent risk or device gaps',()=
  const short={...task,classCodes:['AC02'],assessmentOutstanding:['Short Intervention safeguards required']};
  assert.deepEqual(currentTaskSafetyReview(short,{energy:[],versions:{},lotoGaps:[empty]},0).assessmentOutstanding,short.assessmentOutstanding);
 });
+
+test('work-order decision links name only missing physical points and never choose an action',async()=>{
+ const {pendingEnergyDecisions,energyDecisionPrompt,energyPlanConflict}=await import('../../backend/safTaskDecision.ts');
+ const first={pointId:'a',tag:'Main Supply',label:'AC mains'},second={pointId:'b',tag:'Auxiliary',label:'Air'};
+ const points=[first,second],saved=[{...first,state:'isolate',reason:''}];
+ const before=JSON.stringify({points,saved});
+ assert.deepEqual(pendingEnergyDecisions('AC22',points,saved),[second]);
+ assert.match(energyDecisionPrompt([first]),/Review Main Supply.*save/);
+ assert.match(energyDecisionPrompt(points),/Main Supply and 1 more energy point/);
+ assert.deepEqual(pendingEnergyDecisions('AC05',[{...first,tag:'Replaced'}],saved),[{...first,tag:'Replaced'}]);
+ assert.deepEqual(pendingEnergyDecisions('AC03',points,[]),[]);
+ assert.deepEqual(pendingEnergyDecisions('AC02',points,[]),[]);
+ assert.equal(JSON.stringify({points,saved}),before);
+ assert.match(energyPlanConflict('AC22',saved),/Ask Safety/);
+ assert.match(energyPlanConflict('AC05',[{state:'not_applicable'}]),/AC05/);
+ assert.match(energyPlanConflict('AC06',saved),/AC06/);
+ assert.equal(energyPlanConflict('AC06',[...saved,{state:'retained'}]),'');
+ assert.equal(energyPlanConflict('AC03',saved),'');
+});
+
+test('assessment options only include the recorded equipment and its own assembly descendants',async()=>{
+ const {assessmentEquipmentOptions}=await import('../../backend/maintenanceAssessmentResources.ts');
+ const n=(id,level,parentId)=>({id,data:{name:id,code:id,level,parentId}});
+ const nodes=[n('A','work_center','root'),n('B','work_center','root'),n('sub','section','A'),
+  n('ok','assembly','sub'),n('other','assembly','B'),n('broken','assembly','missing'),n('cycle','assembly','cycle')];
+ assert.deepEqual(assessmentEquipmentOptions(nodes,'A').map(x=>x.id),['A','ok']);
+ assert.deepEqual(assessmentEquipmentOptions(nodes,'missing'),[]);
+ assert.deepEqual(assessmentEquipmentOptions(nodes,''),[]);
+});
+
+test('a documented point with one task decision still due clears only after a valid save and re-read',async()=>{
+ const id='REVIEW',path=root+'/equipment_task_register/'+id+'/tasks/'+taskId;
+ const rating={matrixVersion:1,ratings:{fixture:1}};
+ const baseline={code:'AC22',version:1,status:'recorded',rows:[{hazard:'Fixture',before:rating,after:rating,controls:[]}]};
+ seed(root,{status:'active',modules:{SAF:true}});
+ seed('users/tester',{role:'org_super_admin',orgId,status:'active'});
+ seed(root+'/saf/risk_matrix',{configuration:{version:1}});
+ seed(root+'/saf/loto_policy',{mode,version:1});
+ seed(root+'/structure/'+id,{level:'work_center',name:id,status:'active'});
+ seed(root+'/equipment_activity_class_risks/'+id+'_AC22',baseline);
+ seed(root+'/equipment_energy_sources/'+id,{version:2,items:[point]});
+ seed(path,{...task,workCenterId:id,version:5,noAdditionalRisks:true,rows:[],classBaseline:[baseline]});
+ const data=await read(id);
+ assert.equal(data.tasks[0].assessmentOutstanding.length,1);
+ assert.match(data.tasks[0].assessmentOutstanding[0],/Review Main Supply/);
+ const save=decision=>safEquipmentRoutes['POST /api/org/saf/equipment-tasks/save'][0](context({
+  workCenterId:id,taskId,version:5,source:'work_assessment',controlProgramVersions:data.controlPrograms.versions,
+  answers:{routine:'no',body:'no',door:'no',moving:'yes',otherExposure:'no',inching:'yes'},
+  permitCodes:['SAF_08_01_007'],rows:[],noAdditionalRisks:true,devicesReviewed:true,deviceVersion:0,
+  energyPlan:[{pointId:point.pointId,...decision}]
+ }));
+ await assert.rejects(save({state:'retained',reason:'short'}),e=>e.status===400);
+ await assert.rejects(save({state:'not_applicable',reason:'Synthetic conflict'}),e=>e.status===400&&/AC22/.test(e.message));
+ assert.equal(snapshot(path).data.version,5);
+ await save({state:'retained',reason:'Synthetic assessment fixture'});
+ const saved=(await read(id)).tasks[0];
+ assert.equal(saved.version,6);
+ assert.deepEqual(saved.assessmentOutstanding,[]);
+ assert.ok(saved.assessmentCompletedAt);
+ const result=await equipmentTaskSafetySnapshot(context({}),id,{registryTaskId:taskId,registryVersion:6,title:name});
+ assert.equal(result.verificationStatus,'pending_verification');
+ assert.equal(result.executionAuthorized,false);
+});

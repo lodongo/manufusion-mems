@@ -1,3 +1,14 @@
+// Never infer the equipment from a display name, a task, or the assembly.
+// Both identifiers are server readings of the same work order's unitId.
+export function assessmentEquipment(orderUnit:string|undefined,options:{loading:boolean;error:string;data:{equipmentId:string}|null},code:string){
+ const unit=orderUnit?.trim()||'',confirmed=options.data?.equipmentId?.trim()||'';
+ if(unit&&confirmed&&unit!==confirmed)return {id:'',error:'Equipment changed on '+code+'. Save your draft and reopen the work order to check the equipment.'};
+ if(unit||confirmed)return {id:unit||confirmed,error:''};
+ if(options.loading)return {id:'',error:''};
+ if(options.error)return {id:'',error:'Could not load equipment for '+code+'. '+options.error};
+ return {id:'',error:'No equipment is linked to '+code+'. Ask Maintenance to check the equipment on the work order, then retry.'};
+}
+
 /** Adopt the latest linked revision in an editable assessment only.
  * Never alter a submitted historical snapshot. Adoption is not safety completion;
  * the caller still checks current risks, safeguards and permissions.

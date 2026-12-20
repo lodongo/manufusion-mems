@@ -19,7 +19,7 @@ import {statutoryProfile,mergeUtilityEnergy,utilityDefinition,candidateInspectio
 import {utilityLinkIssue} from './astUtilities';
 import {energyColor} from './safEnergyColors';
 import {profileAdoption} from './safHazardControlLibrary';
-import {currentEnergyPlan,taskUsesEnergyPlan,taskDecisionPath,taskClassificationVerdict,adoptedTaskAnswers,TASK_ADDITIONAL_CLASSES,EXECUTOR_TYPES,TASK_PLAN_STATES,taskRiskAssessmentPending,taskSafetyOutstanding,safeguardReviewGap} from './safTaskDecision';
+import {currentEnergyPlan,pendingEnergyDecisions,energyDecisionPrompt,energyPlanConflict,taskUsesEnergyPlan,taskDecisionPath,taskClassificationVerdict,adoptedTaskAnswers,TASK_ADDITIONAL_CLASSES,EXECUTOR_TYPES,TASK_PLAN_STATES,taskRiskAssessmentPending,taskSafetyOutstanding,safeguardReviewGap} from './safTaskDecision';
 import {injuryCodes,combinedControlCodes} from './safInjurySelection';
 import {requireWorkOrderAssessor} from './maintenanceAccess';
 import {loadWorkGroupPolicy} from './maintenanceWorkGroupPolicy';
@@ -121,7 +121,7 @@ export function currentTaskSafetyReview(task:Obj,program:EnergyReviewProgram,dev
  const programGaps=[...program.lotoGaps];
  if(!programGaps.length){
   if(code!=='AC03'&&matched.length!==program.energy.length){
-   programGaps.push('Choose “Complete safety assessment” to review and save the disposition of each energy point.');
+   programGaps.push(energyDecisionPrompt(pendingEnergyDecisions(code,program.energy,saved)));
   }else if(changed||matched.length!==program.energy.length||saved.length!==matched.length||task.status==='energy_register_incomplete'){
    programGaps.push('Review the current equipment energy plan and save the task safety assessment.');
   }
@@ -373,9 +373,9 @@ export const safEquipmentRoutes={
    if(plan.length!==energy.length||plan.some(p=>(p.state==='retained'||p.state==='not_applicable')&&p.reason.length<10))throw new HttpError(400,'Classify every equipment energy point and justify retained or non-applicable energy.');
    if(decision.code==='AC03'&&energy.length&&!plan.some(p=>p.state==='isolate'))throw new HttpError(400,'Identify at least one isolation point, or correct the classification and energy register.');
    if(decision.code==='AC03'&&plan.some(p=>p.state==='retained'))throw new HttpError(400,'Full LOTO cannot retain hazardous energy.');
-   if(decision.code==='AC06'&&(!plan.some(p=>p.state==='isolate')||!plan.some(p=>p.state==='retained')))throw new HttpError(400,'Partial LOTO needs isolation and retained-energy points.');
+   const conflict=energyPlanConflict(decision.code,plan);
+   if(conflict)throw new HttpError(400,conflict);
    if(['AC05','AC22'].includes(decision.code)&&plan.some(p=>p.state==='isolate')&&!permitCodes.includes('SAF_08_01_003'))throw new HttpError(400,'LOTO permit is required for isolated energy points.');
-   if(['AC05','AC22'].includes(decision.code)&&energy.length&&!plan.some(p=>p.state==='retained'))throw new HttpError(400,'Identify the technically necessary retained energy.');
   }
   const baseline=await Promise.all(classCodes.map(c=>taskClassBaseline(ctx,id,c)));
   const noAdditionalRisks=ctx.body.noAdditionalRisks===true;
