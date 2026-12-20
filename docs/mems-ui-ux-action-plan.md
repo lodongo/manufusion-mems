@@ -466,3 +466,8 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - PM cards and schedule setup show the source event or cycle count. The shared information alert explains when a site can set a separate interval. The original trigger remains visible after an override.
 - Keep the existing schedule IDs, access checks, saved site settings and confirmation on interval changes. Use the current theme and field components.
 - A component fixture passed at 360, 390, 768, 1280 and 1440 px in Emerald night, Daylight and Ocean. View and edit controls showed the intended state, the source notices stayed within the viewport and neither trigger preselected a calendar interval. This check used no site records.
+
+## 2026-12-20 | Work order safety and the energy register
+
+- The Safety step shows the equipment, current register revision, registered and documented point counts, and the saved task decisions separately. A single point also shows its label and tag. A change to the register prompts review without changing task history or verification.
+- The AC22 test fixture covered an empty register followed by a documented point, save and refresh, a revised register, and a different work centre. The assessment screen was checked at 360, 390, 768, 1280 and 1440 px in Emerald night, Daylight and Ocean, including the outstanding item. Read failures and a read-only editor were checked on mobile.
