@@ -28,7 +28,7 @@ function applicationCode(topic:string){
 export function interventionSkillCodes(task:Obj,activity:Obj,assembly:Obj):string[]{
  if(task.stage!=='intervene')return [];
  const id=str(assembly.code),key=str(activity.activityKey);
- if(!Object.hasOwn(review.assemblies,id)||!Object.hasOwn(review.methods,key))return [];
+ if(!Object.prototype.hasOwnProperty.call(review.assemblies,id)||!Object.prototype.hasOwnProperty.call(review.methods,key))return [];
  const row=review.assemblies[id],method=review.methods[key];
  if(assembly.name!==row.name||assembly.technicalFamilyCode!==row.family||method.family&&method.family!==row.family)return [];
  const templates=assembly.sourceTemplateCodes;
