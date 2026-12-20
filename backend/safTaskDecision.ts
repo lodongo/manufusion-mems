@@ -79,6 +79,21 @@ export const TASK_ADDITIONAL_CLASSES=['AC04','AC07','AC08','AC09','AC10','AC11',
 export const EXECUTOR_TYPES=['Operator','Technical operator','Mechanical technician','Electrical / automation technician','Shift specialist','Engineer','Maintenance supervisor','Authorized specialist','External service provider','Multi-disciplinary team'];
 export const TASK_PLAN_STATES=['isolate','retained','not_applicable'];
 
+export const taskUsesEnergyPlan=(code:string)=>['AC03','AC05','AC06','AC22'].includes(code);
+
+// A disposition belongs to a physical point. A replacement or retagged point
+// must not inherit the former decision, even if the register size is unchanged.
+export function currentEnergyPlan<T extends {pointId?:unknown;tag?:unknown;state?:unknown}>(
+ points:ReadonlyArray<{pointId:string;tag:string}>,saved:readonly T[]
+):T[]{
+ const available=new Map(points.map(p=>[p.pointId,p.tag]));
+ return saved.filter(row=>{
+  const id=typeof row.pointId==='string'?row.pointId:'';
+  if(!id||!row.tag||available.get(id)!==row.tag||typeof row.state!=='string'||!TASK_PLAN_STATES.includes(row.state))return false;
+  return available.delete(id);
+ });
+}
+
 // Optional class-level risk records never block task configuration. A risk-bearing
 // task without risk coverage remains pending and is not an authorization to execute.
 export function taskRiskAssessmentPending(code:string,ownRows:number,hasGlobalRisks:boolean,noAdditionalRisks:boolean):boolean{

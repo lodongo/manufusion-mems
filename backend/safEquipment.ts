@@ -19,7 +19,7 @@ import {statutoryProfile,mergeUtilityEnergy,utilityDefinition,candidateInspectio
 import {utilityLinkIssue} from './astUtilities';
 import {energyColor} from './safEnergyColors';
 import {profileAdoption} from './safHazardControlLibrary';
-import {taskDecisionPath,taskClassificationVerdict,adoptedTaskAnswers,TASK_ADDITIONAL_CLASSES,EXECUTOR_TYPES,TASK_PLAN_STATES,taskRiskAssessmentPending,taskSafetyOutstanding,safeguardReviewGap} from './safTaskDecision';
+import {currentEnergyPlan,taskUsesEnergyPlan,taskDecisionPath,taskClassificationVerdict,adoptedTaskAnswers,TASK_ADDITIONAL_CLASSES,EXECUTOR_TYPES,TASK_PLAN_STATES,taskRiskAssessmentPending,taskSafetyOutstanding,safeguardReviewGap} from './safTaskDecision';
 import {injuryCodes,combinedControlCodes} from './safInjurySelection';
 import {requireWorkOrderAssessor} from './maintenanceAccess';
 import {loadWorkGroupPolicy} from './maintenanceWorkGroupPolicy';
@@ -104,6 +104,35 @@ async function equipmentControlPrograms(ctx:OrgContext,id:string){
  const lotoGaps=lotoProgramDiagnostics(policy.mode,energy),lotoReady=lotoGaps.length===0;
  return {energy:energy.map(e=>({...e,exposureNotice:lotoExposureNotice(e)})),shortDevices,versions,lotoMode:policy.mode,lotoReady,lotoGaps,minimumShortMethods:policy.minimumShortMethods,countRepeatedMethods:policy.countRepeatedMethods};
 }
+// The task stores the outstanding items from its last save. The equipment
+// register can change independently. Project current requirements on read
+// without rewriting the task, its approvals or its saved plan.
+type EnergyReviewProgram=Pick<Awaited<ReturnType<typeof equipmentControlPrograms>>,'energy'|'versions'|'lotoGaps'>;
+export function currentTaskSafetyReview(task:Obj,program:EnergyReviewProgram,deviceVersion:number){
+ const code=stringList(task.classCodes)[0]||'';
+ const reviewGap=safeguardReviewGap(task.devicesReviewed===true,Number(task.deviceVersion)||0,deviceVersion,stringList(task.safetyDeviceIds).length);
+ if(!taskUsesEnergyPlan(code)){
+  const other=stringList(task.assessmentOutstanding).filter(g=>!g.startsWith('Under Safety equipment and safeguards')&&!g.startsWith('Safety equipment and safeguards:')&&!g.startsWith('Safety device register changed from revision'));
+  return {assessmentOutstanding:[...other,...(reviewGap?[reviewGap]:[])],safeguardReviewGap:reviewGap};
+ }
+ const saved=array(task.energyPlan),matched=currentEnergyPlan(program.energy,saved);
+ const versions=isObj(task.controlProgramVersions)?task.controlProgramVersions:{};
+ const changed=Object.entries(program.versions).some(([k,v])=>versions[k]!==v);
+ const programGaps=[...program.lotoGaps];
+ if(!programGaps.length){
+  if(code!=='AC03'&&matched.length!==program.energy.length){
+   programGaps.push('Choose “Complete safety assessment” to review and save the disposition of each energy point.');
+  }else if(changed||matched.length!==program.energy.length||saved.length!==matched.length||task.status==='energy_register_incomplete'){
+   programGaps.push('Review the current equipment energy plan and save the task safety assessment.');
+  }
+ }
+ const assessmentOutstanding=taskSafetyOutstanding({
+  code,ownRows:array(task.rows).length,hasGlobalRisks:array(task.classBaseline).some(b=>array(b.rows).length>0),
+  noAdditionalRisks:task.noAdditionalRisks===true,devicesReviewed:!reviewGap,safeguardGap:reviewGap,
+  intolerable:task.status==='intolerable',programGaps
+ });
+ return {assessmentOutstanding,safeguardReviewGap:reviewGap};
+}
 function shortProgramReady(program:Awaited<ReturnType<typeof equipmentControlPrograms>>,ids:string[]){
  const chosen=program.shortDevices.filter(d=>ids.includes(d.deviceId)&&d.eligible);
  return (program.countRepeatedMethods?chosen.length:new Set(chosen.map(d=>d.code)).size)>=program.minimumShortMethods;
@@ -171,7 +200,14 @@ export async function equipmentTaskSafetySnapshot(ctx:OrgContext,equipmentId:str
  if(!missing&&Number(d.version)!==Number(task.registryVersion))throw new HttpError(409,'Equipment task revision changed. Re-select the current saved task.');
  const incomplete=!(str(d.assessmentCompletedAt)||str(d.assessmentVerifiedAt))||d.status!=='review_required';
  // Test-mode safety bypass only (super admin): incomplete equipment safety is recorded on the snapshot, never hidden.
- if(incomplete&&!relax())throw new HttpError(409,stringList(d.assessmentOutstanding).join('; ')||'Equipment safety data is incomplete. Open the task safety editor to see outstanding requirements.');
+ if(incomplete&&!relax()){
+  let gaps=stringList(d.assessmentOutstanding);
+  if(taskUsesEnergyPlan(stringList(d.classCodes)[0])){
+   const current=await equipmentControlPrograms(ctx,equipmentId);
+   gaps=currentTaskSafetyReview(d,current,current.versions.deviceVersion).assessmentOutstanding;
+  }
+  throw new HttpError(409,gaps.join('; ')||'Equipment safety data is incomplete. Open the task safety editor to see outstanding requirements.');
+ }
  if(!missing&&str(d.name).trim().toLowerCase()!==str(task.title).trim().toLowerCase())throw new HttpError(409,'Align the task name and catalogue identity with the equipment definition.');
  const source=isObj(d.catalogueSource)?d.catalogueSource:null,reference=isObj(task.catalogueReference)?task.catalogueReference:null;
  if(!missing&&((reference&&str(reference.taskCode)&&!source)||(source&&(!reference||source.code!==reference.taskCode||source.releaseId!==reference.releaseId||Number(source.version)!==Number(reference.version)))))throw new HttpError(409,'Catalogue task revision changed. Align the equipment definition.');
@@ -181,12 +217,12 @@ export async function equipmentTaskSafetySnapshot(ctx:OrgContext,equipmentId:str
  if((!classificationVerdict.complete||!primary||decision.code!==primary)&&!relax())throw new HttpError(409,'Task classification requires independent Safety review.');
  const [baselines,activeClasses,program,deviceDoc,matrixDoc,permits,hazards,controls]=await Promise.all([Promise.all(classes.map(c=>taskClassBaseline(ctx,equipmentId,c))),effectiveSafetyItems(ctx.orgId,'activityClasses'),equipmentControlPrograms(ctx,equipmentId),getDoc(devicePath(ctx,equipmentId)),getDoc(root(ctx)+'/saf/risk_matrix'),effectiveSafetyItems(ctx.orgId,'permitTypes'),effectiveSafetyItems(ctx.orgId,'hazards'),effectiveSafetyItems(ctx.orgId,'controlMeasures')]);
  if((classes.some(c=>!activeClasses.some(x=>x.code===c))||baselines.some(b=>b.status==='intolerable'||!array(d.classBaseline).some(x=>x.code===b.code&&Number(x.version)===b.version)))&&!relax())throw new HttpError(409,'Task class assessments changed. Re-verify the equipment task.');
- const energy=program.energy,plan=array(d.energyPlan),energyRequired=['AC03','AC05','AC06','AC22'].includes(primary);
+ const energy=program.energy,plan=array(d.energyPlan),energyRequired=taskUsesEnergyPlan(primary);
  const savedVersions=isObj(d.controlProgramVersions)?d.controlProgramVersions:{};
  if(energyRequired&&!program.lotoReady&&!relax())throw new HttpError(409,'Equipment LOTO Program: '+program.lotoGaps.join('; '));
  if(energyRequired&&Object.entries(program.versions).some(([k,v])=>savedVersions[k]!==v)&&!relax())throw new HttpError(409,'Equipment safety program revision changed. Refresh and save the assessment to adopt the latest program.');
  if(primary==='AC03'&&JSON.stringify(plan.map(p=>[p.pointId,p.state]))!==JSON.stringify(fullLotoPlan(energy).map(p=>[p.pointId,p.state]))&&!relax())throw new HttpError(409,'Adopt the current equipment Full LOTO Program.');
- if(['AC03','AC05','AC06','AC22'].includes(primary)&&(energy.length!==plan.length||energy.some(e=>!e.tag||!plan.some(p=>p.pointId===e.pointId&&p.tag===e.tag)))&&!relax())throw new HttpError(409,'Equipment isolation register changed. Re-verify the equipment task.');
+ if(energyRequired&&(energy.length!==plan.length||energy.some(e=>!e.tag||!plan.some(p=>p.pointId===e.pointId&&p.tag===e.tag)))&&!relax())throw new HttpError(409,'Equipment isolation register changed. Re-verify the equipment task.');
  const reviewGap=safeguardReviewGap(d.devicesReviewed===true,Number(d.deviceVersion)||0,Number(deviceDoc?.data.version)||0,stringList(d.safetyDeviceIds).length);
  if(reviewGap&&!relax())throw new HttpError(409,reviewGap);
  const deviceIds=stringList(d.safetyDeviceIds),selectedDevices=array(deviceDoc?.data.items).filter(x=>deviceIds.includes(str(x.deviceId)));
@@ -282,7 +318,8 @@ export const safEquipmentRoutes={
   const hazards=hazardCatalogue.active,permits=permitCatalogue.active,reportCatalogue=otherReport?[hazardCatalogue,...otherReport,permitCatalogue]:null;
   const reportReferences=reportCatalogue?{hazards:reportCatalogue[0].items.map(ref),injuries:[...reportCatalogue[1].items,...reportCatalogue[2].items].map(ref),controls:[...reportCatalogue[3].items,...reportCatalogue[4].items].map(x=>({...ref(x),hierarchyCode:str(x.hierarchyCode)})),hierarchy:reportCatalogue[5].items.map(x=>({...ref(x),rank:Number(x.rank)||0})),permits:reportCatalogue[6].items.map(ref)}:null;
   const deviceVersion=Number(deviceDoc?.data.version)||0,deviceItems=array(deviceDoc?.data.items);
-  const tasks=docs.map(d=>{const reviewGap=safeguardReviewGap(d.data.devicesReviewed===true,Number(d.data.deviceVersion)||0,deviceVersion,stringList(d.data.safetyDeviceIds).length);const other=stringList(d.data.assessmentOutstanding).filter(g=>!g.startsWith('Under Safety equipment and safeguards')&&!g.startsWith('Safety equipment and safeguards:')&&!g.startsWith('Safety device register changed from revision'));return {...d.data,taskId:d.id,assessmentOutstanding:[...other,...(reviewGap?[reviewGap]:[])],safeguardReviewGap:reviewGap};}).sort((a,b)=>String(b.taskId).localeCompare(String(a.taskId)));
+  const tasks=docs.map(d=>({...d.data,taskId:d.id,...currentTaskSafetyReview(d.data,program,deviceVersion)}))
+   .sort((a,b)=>String(b.taskId).localeCompare(String(a.taskId)));
   return {reportReferences,equipmentName:str(node.data.name),tasks,classes:await Promise.all(ACTIVITY_CLASSES.filter(c=>classes.some(x=>x.code===c.code)).map(async c=>({...c,permitAlternatives:CLASS_PERMIT_ALTERNATIVES[c.code]||[],baseline:await taskClassBaseline(ctx,id,c.code)}))),hazards:hazards.map(ref),permits:permits.map(ref),skills,matrix:matrix?.data.configuration||null,energy:program.energy,controlPrograms:program,canEdit:await allowedAt(ctx,PERMS.riskAssess,id,'write'),canVerify:await allowedAt(ctx,PERMS.riskVerify,id,'write'),viewerUid:ctx.uid,canCreate:await equipmentTaskCreationAllowed(ctx,id)&&await allowedAt(ctx,PERMS.riskAssess,id,'write'),devices:deviceItems.map(r=>({deviceId:str(r.deviceId),tag:str(r.tag),label:str(r.label)||str(r.code),shortSelected:r.shortSelected===true})),deviceVersion};
  })],
  'POST /api/org/saf/equipment-tasks/risk-references':[orgRoute('org.saf.equipment_tasks.risk_references','SAF.view',async ctx=>{
@@ -323,7 +360,11 @@ export const safEquipmentRoutes={
   if(!safetyOnly&&skillCodes.some(c=>!skills.some(s=>s.code===c)))throw new HttpError(400,'Select active HR master skills.');
   if(classCodes.some(c=>!classes.some(s=>s.code===c)))throw new HttpError(400,'Adopt the applicable task class in Safety.');
   if(permitCodes.some(c=>!permits.some(s=>s.code===c))||classCodes.some(c=>!meetsClassPermitMinimum(c,permitCodes)))throw new HttpError(400,'Select the adopted required and applicable permits.');
-  const energy=program.energy,energyRequired=['AC03','AC05','AC06','AC22'].includes(decision.code);
+  const energy=program.energy,energyRequired=taskUsesEnergyPlan(decision.code);
+  const reviewed=ctx.body.controlProgramVersions;
+  if(energyRequired&&isObj(reviewed)&&(reviewed.energyVersion!==program.versions.energyVersion||reviewed.utilityVersion!==program.versions.utilityVersion)){
+   throw new HttpError(409,'The equipment energy register changed during this assessment. Reopen the task to review the current points before saving.');
+  }
   const plan=decision.code==='AC03'?fullLotoPlan(energy):energyRequired?array(ctx.body.energyPlan).filter(x=>str(x.state)).map(x=>({pointId:str(x.pointId),state:str(x.state),reason:str(x.reason).trim().slice(0,1000)})):[];
   const planIncomplete=energyRequired&&(!program.lotoReady||plan.length!==energy.length);
   if(plan.some(p=>p.state==='retained'&&p.reason.length<10))throw new HttpError(400,'Document why the selected energy must remain for this task.');
