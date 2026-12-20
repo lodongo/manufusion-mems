@@ -1,7 +1,7 @@
 {
  "metadataKey": "assetEngineeringLibrary",
  "schemaVersion": "2.0.0",
- "libraryVersion": "2026.12.19",
+ "libraryVersion": "2026.12.20",
  "displayName": "Asset Engineering Library",
  "description": "FMEA-led asset maintenance reference: sectors and assets, their assemblies, failure modes, maintenance activities by subcategory and activity type, ordered and timed tasks with measurements, hazardous energy, task-level risk assessment with the mitigation hierarchy and the SAF decision-tree verdict. Includes the MEMS Universal Maintenance Program, mapped to assemblies and completed with risk scores, energy, verdicts and FMEA links. Reference data only: sites adopt, re-rate against their own matrix and approve before execution.",
  "limitations": [
