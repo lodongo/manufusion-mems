@@ -83,8 +83,8 @@ test('assessment footer keeps Back, icon-only Delete and Next on a single center
  const remove=footer.indexOf("aria-label='Delete task'");
  const next=footer.indexOf('>Next</Button>');
  assert.ok(back>=0&&back<remove&&remove<next);
- assert.match(footer,/disabled=\{step===0\} onClick=\{\(\)=>setStep\(i=>Math.max\(0,i-1\)\)\}/);
- assert.match(footer,/disabled=\{step===sections.length-1\}/);
+ assert.match(footer,/disabled=\{step===0\} onClick=\{\(\)=>setStep\(i=>assessmentSectionStep\(sections,i,-1,reuseSafety\)\)\}/);
+ assert.match(footer,/disabled=\{step===sections.length-1\} onClick=\{\(\)=>setStep\(i=>assessmentSectionStep\(sections,i,1,reuseSafety\)\)\}/);
  assert.match(footer,/<Trash2 className='h-5 w-5' aria-hidden='true'\/><\/Button>/);
  assert.match(footer,/setDirty\(true\);setTasks\(old=>old.filter\(\(_,i\)=>i!==current\)\);setCurrent\(null\)/);
  assert.doesNotMatch(footer,/Previous section|Next section|>Remove task</);

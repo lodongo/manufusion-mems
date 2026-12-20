@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {assessmentEquipment,adoptLatestSafetyRevision} from '../../src/org/mntSafetyRevision.ts';
+import {assessmentEquipment,adoptLatestSafetyRevision,assessmentSectionStep} from '../../src/org/mntSafetyRevision.ts';
 const old={registryTaskId:'A',registryVersion:7,registrySafety:{version:7},title:'Repair',risk:[{registryInherited:true,hazard:'old inherited'},{hazard:'work-specific'}]};
 const latest={taskId:'A',version:8,name:'Repair',status:'task_assessment_pending'};
 const same=(t,r)=>t.title===r.name;
@@ -46,4 +46,25 @@ test('a slow options request cannot strand an order that already has an equipmen
  const conflict=assessmentEquipment('A',confirmed,'WO1');
  assert.equal(conflict.id,'');
  assert.match(conflict.error,/Equipment changed/);
+});
+
+test('reuse skips repeated safety screens in both directions without removing manual access',()=>{
+ for(const extras of [[],['Tools'],['Tools','Equipment']]){
+  const sections=['Internal Task','Resources',...extras,'Safety','Safety Review','Review'];
+  const before=sections.indexOf('Safety')-1,last=sections.length-1;
+  assert.equal(assessmentSectionStep(sections,before,1,true),last);
+  assert.equal(assessmentSectionStep(sections,before+1,1,true),last);
+  assert.equal(assessmentSectionStep(sections,last,-1,true),before);
+  assert.equal(assessmentSectionStep(sections,0,1,true),1);
+  assert.equal(assessmentSectionStep(sections,before,1,false),before+1);
+  assert.equal(assessmentSectionStep(sections,before+1,1,false),before+2);
+  assert.equal(assessmentSectionStep(sections,last,1,true),last);
+  assert.equal(assessmentSectionStep(sections,0,-1,true),0);
+ }
+ const ui=readFileSync('src/org/MntTaskAssessment.tsx','utf8');
+ assert.match(ui,/safetyBypass.applies\|\|registry.error\|\|!registry.data\|\|!registryReady\(t\)/);
+ assert.match(ui,/!pendingEnergyDecisions\(linked.classCodes\[0\],registry.data.energy,linked.energyPlan\).length/);
+ assert.match(ui,/tasks.every\(canReuseSafety\)/);
+ assert.match(ui,/View or edit safety/);
+ assert.match(ui,/Confirm and commit assessment/);
 });

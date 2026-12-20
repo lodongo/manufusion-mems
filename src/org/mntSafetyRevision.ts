@@ -27,3 +27,14 @@ export function adoptLatestSafetyRevision<
  });
  return changed?next:tasks;
 }
+
+// Keep the menu stable so an assessor can still inspect or change a saved
+// decision. Only sequential navigation skips the already completed sections.
+export function assessmentSectionStep(sections:readonly string[],step:number,direction:1|-1,reuseSafety:boolean){
+ const within=(i:number)=>i>=0&&i<sections.length;
+ let next=step+direction;
+ if(reuseSafety){
+  while(within(next)&&(sections[next]==='Safety'||sections[next]==='Safety Review'))next+=direction;
+ }
+ return within(next)?next:step;
+}
