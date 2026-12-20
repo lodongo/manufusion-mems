@@ -2,13 +2,14 @@ import {normalizeDisciplineRequirements,primaryDiscipline,type DisciplineRequire
 import {isObj,str,type Obj} from './core';
 import {SAF_DEFAULT_LISTS} from './safDefaults';
 import {HR_SKILL_DEFAULTS} from './hrSkillsDefaults';
-import {HR_SKILL_EXPANDED} from './hrSkillsExpanded';
+import {CATALOGUE_SKILL_PAIRS,HR_SKILL_EXPANDED} from './hrSkillsExpanded';
 import {TASK_QUESTIONS,TASK_DECISION_REVISION,taskDecisionPath} from './safTaskDecision';
 import {ACTIVITY_CLASSES} from './safActivityClasses';
+import {assemblySkillTopic} from './assetAssemblySkills';
 import {authoredScope,componentCompetencies} from './assetTaskEngineeringContent';
 import {energyFamilies,energyFamiliesOfCode,energyFamilyLabel,energyQuestionRequirements,hazardousEnergyCodes} from './energyFamilies';
 import {durationFromMinutes,minutesFromQuantity,validDuration,type DurationDetermination} from '../src/shared/maintenanceDuration';
-export const ASSET_PM_SCHEMA_VERSION='2026.12.19.1';
+export const ASSET_PM_SCHEMA_VERSION='2026.12.20.1';
 const arr=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const unique=(v:string[])=>[...new Set(v.filter(Boolean))];
 const codes=(v:unknown):string[]=>Array.isArray(v)?v.flatMap(x=>typeof x==='string'?[x]:isObj(x)?[str(x.code)||str(x.skillCode)]:[]):[];
@@ -549,6 +550,38 @@ export function taskSkillCoverage(task:Obj,activity:Obj={},assembly:Obj={}){
  const baseline=exactTopicSkills(['Job safety analysis','Standard work'],own);
  return {codes:unique([...technical,...discipline,...method,...baseline]),technicalCodes:unique([...technical,...discipline]),methodCodes:unique([...method,...baseline]),specificMethodCodes:method,componentFocus:component.focus,componentBasis:component.basis};
 }
+// Authored assemblies retain the competency notes and the task-specific work method.
+// Avoid matching generic preparation and close-out boilerplate to unrelated trades.
+export function authoredTaskSkills(t:Obj,activity:Obj,assembly:Obj,live:Obj[]){
+ const competencies=codes(t.competencies);
+ const state=str(t.machineState),disciplines=codes(t.disciplineCodes);
+ const title=norm([label(t),str(t.objective)].join(' '));
+ const focus=norm([title,...competencies,str(activity.name)].join(' '));
+ const stage=t.nature==='CHECK'?'check':t.nature==='DO'?'repair':'check repair';
+ const topics=skillTopics.filter(([rx,,d])=>rx.test(title)||(disciplines.includes(d)&&rx.test(focus))).flatMap(([,names])=>names);
+ const family=assemblySkillTopic(str(assembly.code));
+ const technicalTopics=unique([...topics,
+  ...(!topics.length||state!=='NO_INTERVENTION'?[family]:[]),
+  ...(/\b(diagnos\w*|troubleshoot\w*)\b/.test(title)&&disciplines.includes('DIS-002')?['Failure diagnosis']:[]),
+  ...(/\b(test|measure|diagnos\w*)\b/.test(title)&&disciplines.includes('DIS-003')?['Electrical testing']:[]),
+  ...(/\b(sensor|photoeye|detector)\b/.test(title)?['Sensor inspection and testing']:[]),
+  ...(/\b(filler bowl|filling bowl|product bowl)\b/.test(focus)?['Filling bowl maintenance']:[]),
+  ...(disciplines.includes('DIS-032')?['Instrumentation calibration']:[]),
+  ...(disciplines.includes('DIS-030')?['Lubrication']:[]),
+ ]);
+ const methodTopics=unique(['Job safety analysis',...methodSkillTopics.filter(([rx])=>rx.test(title)).flatMap(([,names])=>names),
+  ...(state==='STOPPED_ISOLATED'||competencies.some(c=>/hazardous energy isolation/i.test(c))?['Lockout tagout','Isolation procedure verification']:[]),
+  ...(state==='NO_INTERVENTION'?['Work order management']:[]),
+  ...(str(activity.subcategoryCode)==='MT02.05'?['Permit applicability assessment','Technical authorization records']:[]),
+ ]);
+ const technical=reconcileLiveSkills([...codes(t.requiredSkills),...competencies.filter(c=>/^HR_[A-Z]+_\d+_\d+$/.test(c)),...exactTopicSkills(technicalTopics,stage)],live);
+ const methods=reconcileLiveSkills(exactTopicSkills(methodTopics,stage),live);
+ const requiredSkills=unique([...technical.codes,...methods.codes]);
+ return {requiredSkills,technicalSkillCodes:technical.codes,methodSkillCodes:methods.codes,
+  skillRequirements:skillRequirementsOf(requiredSkills,technical.codes),
+  unmappedSkillReferences:unique([...technical.unmapped,...methods.unmapped]),
+  technicalSkillReviewRequired:!technical.codes.length&&state!=='NO_INTERVENTION'};
+}
 export function relevantTaskSkills(task:Obj,activity:Obj={},assembly:Obj={}){return taskSkillCoverage(task,activity,assembly).codes;}
 const ownText=(a:Obj)=>norm([label(a),str(a.instructions),str(a.description),str(a.method),str(a.expectedEndState),str(a.taskDescription),str(a.action),str(a.procedure),str(a.workMethod),str(a.instruction),str(a.step),str(a.task)].join(' '));
 export function taskDisciplines(task:Obj,activity:Obj={},assembly:Obj={}):DisciplineRequirement[]{
@@ -559,6 +592,16 @@ export function taskDisciplines(task:Obj,activity:Obj={},assembly:Obj={}):Discip
  const fallback=normalizeDisciplineRequirements([str(activity.primaryDisciplineCode)||str(activity.disciplineCode),...related]);
  const mandatory=exact.some(r=>r.requirement==='M')?exact:direct.length?direct.map(code=>({code,requirement:'M'})):fallback.length?[{code:fallback[0].code,requirement:'M'}]:[];
  return normalizeDisciplineRequirements([...mandatory,...exact,...related.map(code=>({code,requirement:'D'}))]);
+}
+const eventFrequency:Record<string,string>={'FRQ-012':'condition','FRQ-013':'demand','FRQ-014':'batch','FRQ-015':'changeover'};
+type NonPeriodicRecurrence =
+ | {kind:'event';event:string;referenceCode:string;reviewRequired:true}
+ | {kind:'cycle';cycleCount:number;referenceCode:string;reviewRequired:true};
+export function nonPeriodicRecurrence(code:string):NonPeriodicRecurrence|null{
+ const event=eventFrequency[code];
+ if(typeof event==='string')return {kind:'event' as const,event,referenceCode:code,reviewRequired:true};
+ if(code==='FRQ-021'||code==='FRQ-022')return {kind:'cycle' as const,cycleCount:code==='FRQ-021'?5000:10000,referenceCode:code,reviewRequired:true};
+ return null;
 }
 type FrequencyProposal={unit:string;cycleLength:number;basis:string;referenceCode?:string;reviewRequired:boolean;planningOnly?:boolean};
 function supportedFrequency(unit:string,count:number){
@@ -578,6 +621,8 @@ export function frequency(a:Obj,subject=ownText(a),statutory=str(a.maintenanceSu
  const replacement=/\b(replace|replacement|renew|change)\b/.test(own);
  const replacementScope=replacement&&/\b(bearings?|bearing unit|bushings?)\b/.test(own);
  const code=str(f.referenceCode)||str(f.code)||str(a.frequencyCode)||str(a.activityFrequency)||str(a.frequency)||str(a.recommendedFrequency);
+ // Event and cycle triggers never fall through to the generic calendar estimator.
+ if(nonPeriodicRecurrence(code))return null;
  const explicit=supportedFrequency(unit,cycleLength)||freqCodes[code];
  if(replacementScope&&(['shift','hour','day'].includes(unit)||['FRQ-001','FRQ-002'].includes(code)))return {...freqCodes['FRQ-006'],referenceCode:'FRQ-006',basis:'Quarterly condition / replacement planning review; not an automatic replacement interval. Use OEM life and duty.',reviewRequired:true,planningOnly:true};
  // A legal examination interval cannot be inferred from a generic equipment catalogue.
@@ -932,11 +977,11 @@ export function statutoryActivitiesForAssembly(assembly:Obj):Obj[]{
  const entries=master('statutoryInspections');
  return [...matched].flatMap(([code,r])=>{
   const entry=entries.find(e=>str(e.code)===code);if(!entry)return [];
-  const name=label(entry);
-  return [enrichPmActivity({code:'AST-'+assemblyCode+'-'+code,assemblyTypeCode:assemblyCode,maintenanceCategoryCode:'MT02',maintenanceSubcategoryCode:'MT02.05',name,description:str(entry.description),primaryDisciplineCode:r.discipline,requiredSkills:r.skills,statutoryInspectionCode:code,legalReference:str(entry.reference),legalApplicabilityRequired:true,intervalBasis:'Applicable jurisdiction, legal examination scheme or permit; no assumed recurrence',frequency:null,nature:'Check',pmActivityMode:'check',expectedEndState:'Applicable requirement verified; authorized report and next due date recorded; defects formally escalated.',estimatedDurationMinutes:90,tasks:[
-   {code:'T1',name:'Confirm legal applicability, scope, examiner competence and due date',estimatedDurationMinutes:20,instructions:'Review current legal register, equipment registration, permit or examination scheme; arrange competent independent examiner where required.',riskProfileRefs:[],executionAuthorized:false},
-   {code:'T2',name:'Coordinate the authorized inspection or test',estimatedDurationMinutes:45,instructions:'Use the examiner-approved method, site risk assessment and verified equipment controls. This catalogue entry is not a test method or permission to perform regulated work.',riskProfileRefs:[],executionAuthorized:false},
-   {code:'T3',name:'Record the report, defects and next due date',estimatedDurationMinutes:25,instructions:'Attach signed report or certificate, record required submissions, escalate defects, and verify the next due date from the applicable requirement.',riskProfileRefs:[],executionAuthorized:false}
+  const name=label(entry),activityCode='AST-'+assemblyCode+'-'+code;
+  return [enrichPmActivity({code:activityCode,assemblyTypeCode:assemblyCode,maintenanceCategoryCode:'MT02',maintenanceSubcategoryCode:'MT02.05',name,description:str(entry.description),primaryDisciplineCode:r.discipline,requiredSkills:r.skills,statutoryInspectionCode:code,legalReference:str(entry.reference),legalApplicabilityRequired:true,intervalBasis:'Applicable jurisdiction, legal examination scheme or permit; no assumed recurrence',frequency:null,nature:'Check',pmActivityMode:'check',expectedEndState:'Applicable requirement verified; authorized report and next due date recorded; defects formally escalated.',estimatedDurationMinutes:90,tasks:[
+   {code:activityCode+'-T01',legacyTaskCode:'T1',completionEvidence:'Applicability, inspection scope, examiner credentials and due date evidence recorded against the site register.',acceptanceCriteria:['Applicability, inspection scope, examiner credentials and due date evidence recorded against the site register.'],name:'Confirm legal applicability, scope, examiner competence and due date',estimatedDurationMinutes:20,instructions:'Review current legal register, equipment registration, permit or examination scheme; arrange competent independent examiner where required.',riskProfileRefs:[],executionAuthorized:false},
+   {code:activityCode+'-T02',legacyTaskCode:'T2',completionEvidence:'Signed inspection report or test record attached with equipment identity, findings and restrictions.',acceptanceCriteria:['Signed inspection report or test record attached with equipment identity, findings and restrictions.'],name:'Coordinate the authorized inspection or test',estimatedDurationMinutes:45,instructions:'Use the examiner-approved method, site risk assessment and verified equipment controls. This catalogue entry is not a test method or permission to perform regulated work.',riskProfileRefs:[],executionAuthorized:false},
+   {code:activityCode+'-T03',legacyTaskCode:'T3',completionEvidence:'Report filed, defect actions assigned and next due date linked to the applicable requirement.',acceptanceCriteria:['Report filed, defect actions assigned and next due date linked to the applicable requirement.'],name:'Record the report, defects and next due date',estimatedDurationMinutes:25,instructions:'Attach signed report or certificate, record required submissions, escalate defects, and verify the next due date from the applicable requirement.',riskProfileRefs:[],executionAuthorized:false}
   ],executionAuthorized:false},assembly)];
  });
 }
@@ -958,6 +1003,18 @@ export function reconcileLiveSkills(requested:string[],live:Obj[]){
  const index=liveSkillIndex(live),out:string[]=[],unmapped:string[]=[];
  for(const key of unique(requested)){
   if(index.byCode.has(key)){out.push(key);continue;}
+  // Only a reviewed pair in the correct domain can replace a legacy skill. Never
+  // redirect to a same-named custom skill or silently drop a retired stage.
+  const pair=CATALOGUE_SKILL_PAIRS.get(key);
+  if(pair){
+   const valid=pair.every(code=>{
+    const expected=sourceSkillByCode.get(code),current=index.byCode.get(code);
+    return current&&expected&&current.category===expected.category&&current.subcategory===expected.subcategory&&norm(label(current))===norm(label(expected));
+   });
+   if(valid)out.push(...pair);else unmapped.push(key);
+   continue;
+  }
+  if(sourceSkillByCode.has(key)&&!key.startsWith('HR_SK_')){unmapped.push(key);continue;}
   const legacy=sourceSkillByCode.get(key),topic=norm(legacy?label(legacy):key),exact=index.byLabel.get(topic)||[];
   if(exact.length===1){out.push(str(exact[0].code));continue;}
   const staged=index.byTopic.get(topic)||[];

@@ -12,12 +12,13 @@
 //    hierarchy order with the score after each is closed, and the residual score once all are closed.
 // Content written by hand in the GitHub source (failureModes on the type, steps or risks on a task) is kept as
 // written. Generated values are recomputed on every read and never authorize execution.
+import {durationFromMinutes,validDuration} from '../src/shared/maintenanceDuration';
 import {readFileSync} from 'node:fs';
 import {holdIsolation,isolationIssue} from './catalogueSafety';
 import {taskDecisionPath} from './safTaskDecision';
 import {ACTIVITY_TYPES,governingClassOf,Issues,applyMitigations,fmeaRpn,loadMasters,scoreRatings,taskDecision,defaultFollowUp,type Obj} from './assetEngineeringModel';
 
-export const DEPTH_REVISION='2';
+export const DEPTH_REVISION='3';
 type Masters=ReturnType<typeof loadMasters>;
 type Ratings={P:number;S:number;E:number;A:number};
 const s=(v:unknown)=>typeof v==='string'?v:'';
@@ -246,6 +247,16 @@ function ppeFor(m:Masters,mechs:string[],state:string){
 // Whole type
 // ---------------------------------------------------------------------------------------------------------------
 export type DepthCatalogue={families?:Obj[];hazardProfiles?:Obj[];riskProfiles?:Obj[];failureClasses?:Obj;failureIndicators?:Obj};
+// Final timed steps are the planning source. Keep the pre-allocation estimate for traceability.
+function plannedDuration(row:Obj,minutes:number,task:boolean){
+ const previous=row.durationDetermination;
+ const adjusted=Number(row.estimatedDurationMinutes)!==minutes;
+ const d=validDuration(previous)&&previous.minutes===minutes?previous:durationFromMinutes(minutes,task?'apportioned':'task_sum');
+ const durationDetermination=previous?.unitCode===d.unitCode&&s(previous?.unit)?{...d,unit:s(previous.unit)}:d;
+ return {estimatedDurationMinutes:minutes,durationMinutes:minutes,durationDetermination,durationUnitCode:d.unitCode,
+  durationQuantity:d.quantity,durationUnit:durationDetermination.unit,
+  ...(adjusted?{sourceEstimatedDurationMinutes:Number(row.estimatedDurationMinutes)||0,durationBasis:task?'Sum of timed steps':'Sum of final task minutes'}:{})};
+}
 /** Completes a standard type and its (enriched) activities. Pure and deterministic for a given library release. */
 export function deepenStandardType(type:Obj,activities:Obj[],catalogue:DepthCatalogue):{type:Obj;activities:Obj[]}{
  const {m}=masters();
@@ -282,16 +293,19 @@ export function deepenStandardType(type:Obj,activities:Obj[],catalogue:DepthCata
    return {...t,machineState:state,steps,instructions,risks,decision,decisionTree,isolationReviewRequired:!!issue,executionAuthorized:false,
     ...(issue?{energyAlignment:{...t.energyAlignment,aligned:false,basis:issue}}:{}),
     permitCodes:uniq([...strs(t.permitCodes),...strs(decision.permits)]),ppeCodes:strs(t.ppeCodes).length?strs(t.ppeCodes):ppeFor(m,mechs,state),
-    isolationEnergySourceCodes:isolation,durationMinutes:duration,durationBasis:s(t.durationBasis),acceptanceCriteria:strs(t.acceptanceCriteria).length?strs(t.acceptanceCriteria):[s(t.completionEvidence)].filter(Boolean),
+    isolationEnergySourceCodes:isolation,...plannedDuration(t,duration,true),acceptanceCriteria:strs(t.acceptanceCriteria).length?strs(t.acceptanceCriteria):[s(t.completionEvidence)].filter(Boolean),
     followUp:arr(t.followUp).length?arr(t.followUp):defaultFollowUp(s(act.maintenanceSubcategoryCode)),maxInitialScore:maxInitial,maxResidualScore:maxResidual,depthRevision:DEPTH_REVISION};
   });
   const code=s(act.activityTypeCode)||activityType(s(act.activityKey));
   const taskClasses=uniq(tasks.map(t=>s(t.decision.verdict?.code)).filter(Boolean));
   const aligned=tasks.filter(t=>t.energyAlignment?.aligned===true).length;
   const held=isolationIssues.length>0;
-  const det=act.determination||{};
+  const duration=plannedDuration(act,tasks.reduce((total,t)=>total+t.durationMinutes,0),false);
+  const det={...act.determination,duration:duration.durationDetermination,
+   durationEstimated:act.determination?.durationEstimated===true||tasks.some(t=>t.durationDetermination.reviewRequired)};
+
   const issues=uniq([...strs(act.determinationIssues),...isolationIssues]);
-  return {...act,tasks,taskClasses,governingClass:governingClassOf(taskClasses),isolationReviewRequired:held,executionAuthorized:false,
+  return {...act,...duration,determination:det,tasks,taskClasses,governingClass:governingClassOf(taskClasses),isolationReviewRequired:held,executionAuthorized:false,
    ...(held?{metadataIssues:uniq([...strs(act.metadataIssues),...issues]),determinationIssues:issues,defaultsReviewRequired:true,referenceReviewRequired:true,
     determination:{...det,complete:false,issues,tasksEnergyAligned:aligned,decision:{...det.decision,aligned},energy:{...det.energy,determined:false}},
     decisionTree:holdIsolation(act.decisionTree||{},isolationIssues[0])}:{}),
@@ -316,8 +330,19 @@ export function depthIssues(code:string,deep:ReturnType<typeof deepenStandardTyp
  const d=deep.type.depth as Obj;
  if(!d.failureModes)out.push(code+': no failure modes');
  if(d.failureModesAddressed!==d.failureModes)out.push(code+': '+(d.failureModes-d.failureModesAddressed)+' failure mode(s) not addressed by an activity');
+ const taskIds=new Set<string>();
+ for(const a of deep.activities){
+  const total=arr(a.tasks).reduce((n,t)=>n+Number(t.durationMinutes),0);
+  if(!validDuration(a.durationDetermination)||a.durationDetermination.minutes!==total||a.estimatedDurationMinutes!==total||a.determination?.duration?.minutes!==total)out.push(s(a.code)+': duration differs from task total');
+ }
  for(const a of deep.activities)for(const t of arr(a.tasks)){
+  const id=s(t.code);
+  if(!id||taskIds.has(id))out.push(s(a.code)+': missing or repeated task code '+id);
+  taskIds.add(id);
+  if(a.statutoryInspectionCode&&(!id.startsWith(s(a.code)+'-T')||!strs(t.acceptanceCriteria).length||!s(t.completionEvidence)))out.push(id+': statutory identity or completion evidence missing');
   const steps=arr(t.steps);
+  const total=steps.reduce((n,r)=>n+Number(r.minutes),0);
+  if(!validDuration(t.durationDetermination)||t.durationDetermination.minutes!==total||t.estimatedDurationMinutes!==total||t.durationMinutes!==total)out.push(id+': duration differs from timed steps');
   if(steps.length<3)out.push(s(t.code)+': fewer than three steps');
   if(steps.some(x=>s(x.instruction).length<20||!(Number(x.minutes)>0)))out.push(s(t.code)+': a step is too short or untimed');
   if(arr(t.risks).length!==strs(t.riskProfileRefs).length)out.push(s(t.code)+': a risk scenario did not resolve');

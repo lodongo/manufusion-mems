@@ -14,10 +14,11 @@
 import {HttpError,isObj,str,type Obj} from './core';
 import {activeEngineeringRelease,readReleaseAssembly,readReleaseHeader} from './assetEngineeringLibrary';
 import {catalogueSafetySummary,holdIsolation,isolationIssue} from './catalogueSafety';
-import {alignedTaskDecision} from './assetPmMasterDefaults';
+import {alignedTaskDecision,authoredTaskSkills,nonPeriodicRecurrence,mergeSkillRequirements,ASSET_PM_SCHEMA_VERSION} from './assetPmMasterDefaults';
+import {HR_SKILL_EXPANDED} from './hrSkillsExpanded';
 import {MAINTENANCE_PROGRAM_V2} from '../src/shared/maintenanceProgramClassification';
 import {CANDIDATE_CODE} from './assetEngineeringExtension';
-import {candidateActivityIndex,candidateActivityDetail,candidateAssemblyDefaults,candidateEnergyDefaults} from './libraryStandardTypes';
+import {liveCatalogueSkills,candidateActivityIndex,candidateActivityDetail,candidateAssemblyDefaults,candidateEnergyDefaults} from './libraryStandardTypes';
 
 export const AEL_SOURCE='ael';
 export const isLibraryReference=(r:unknown):boolean=>isObj(r)&&r.source===AEL_SOURCE;
@@ -85,13 +86,19 @@ function taskTree(t:Obj,assemblyName:string){
  const draft=isObj(base.draftReview)?base.draftReview:{};
  return {...base,source:'engineering_library',verdict,draftReview:{...draft,method:'engineering_library',methodBasis:'authored_library_answers',proposedAnswers:answers,proposedClassCode:str(verdict.code),routingClassCode:str(verdict.code),proposedConclusion:str(verdict.reason),conclusionStatus:verdict.complete===true?'proposed':'review_required',additionalClassCodes:uniq([...strs(d.additionalClasses),...strs(t.additionalClassCodes)])}};
 }
-export function libraryActivityShape(asm:Obj,act:Obj,releaseId:string,libraryVersion:string){
+export function libraryActivityShape(asm:Obj,act:Obj,releaseId:string,libraryVersion:string,liveSkills:Obj[]=HR_SKILL_EXPANDED as unknown as Obj[]){
  const tasks=arr(act.tasks).sort((a,b)=>Number(a.sequence)-Number(b.sequence));
  const states=uniq(tasks.map(t=>str(t.machineState)));
- const freq=frequencyOf(str(act.frequencyCode),str(act.frequencyLabel));
+ const pm=str(act.categoryCode)==='MT02',statutory=str(act.subcategoryCode)==='MT02.05';
+ const frequencyCode=str(act.frequencyCode),frequencyLabel=str(act.frequencyLabel);
+ const interval=pm?frequencyOf(frequencyCode,frequencyLabel):null;
+ const freq=interval&&statutory?{...interval,planningOnly:true,basis:'Reference interval only. Verify applicability and the site register before activation.'}:interval;
+ const recurrence=pm?nonPeriodicRecurrence(frequencyCode)||(freq?{kind:freq.unit==='operating_hour'?'operating_hour':'calendar',referenceCode:frequencyCode,reviewRequired:statutory}:{kind:'review',referenceCode:frequencyCode,reviewRequired:true}):null;
  const risks:Obj[]=[],hazards:Obj[]=[];
  const metadataIssues:string[]=[];
  const outTasks=tasks.map(t=>{
+  const skills=authoredTaskSkills(t,act,asm,liveSkills);
+  if(!skills.requiredSkills.length||skills.unmappedSkillReferences.length)metadataIssues.push(str(t.code)+' has missing or inactive HR skill references.');
   const tree=taskTree(t,str(asm.name));
   const isolation=str(t.machineState)==='STOPPED_ISOLATED'?strs(t.energySourceCodes):[];
   const issue=isolationIssue(str(t.machineState),str(tree.verdict.code),isolation);
@@ -108,20 +115,22 @@ export function libraryActivityShape(asm:Obj,act:Obj,releaseId:string,libraryVer
     mitigations:controls.map(c=>({mitigationCode:str(c.controlCode),code:str(c.controlCode),name:str(c.controlLabel)+(str(c.instruction)?' — '+str(c.instruction):''),hierarchyCode:str(c.hierarchyCode)}))});
   }
   return {code:str(t.code),sequence:Number(t.sequence)||0,name:str(t.name),scope:str(t.objective),instructions:stepsText(t),steps:arr(t.steps),completionEvidence:strs(t.acceptanceCriteria).join('; '),acceptanceCriteria:strs(t.acceptanceCriteria),expectedEndState:str(t.expectedEndState),
-   machineState:str(t.machineState),estimatedDurationMinutes:Number(t.durationMinutes)||0,durationBasis:str(t.durationBasis),crew:Number(t.crew)||1,disciplineRequirements:disciplines(strs(t.disciplineCodes)),primaryDisciplineCode:strs(t.disciplineCodes)[0]||'',requiredSkills:[],competencies:strs(t.competencies),
+   machineState:str(t.machineState),estimatedDurationMinutes:Number(t.durationMinutes)||0,durationBasis:str(t.durationBasis),crew:Number(t.crew)||1,disciplineRequirements:disciplines(strs(t.disciplineCodes)),primaryDisciplineCode:strs(t.disciplineCodes)[0]||'',...skills,competencies:strs(t.competencies),
    energySourceCodes:strs(t.energySourceCodes),isolationEnergySourceCodes:isolation,isolationReviewRequired:!!issue,ppeCodes:strs(t.ppeCodes),permitCodes:strs(isObj(t.decision)?(t.decision as Obj).permits:[]),tools:strs(t.tools),spares:arr(t.spares),measurements:arr(t.measurements),followUp:arr(t.followUp),
    decisionTree:holdIsolation(tree,issue),riskProfileRefs:rows.map(r=>str(r.code)),maxInitialScore:Number(t.maxInitialScore)||0,maxResidualScore:Number(t.maxResidualScore)||0,executionAuthorized:false};
  });
+ const skillRequirements=mergeSkillRequirements(outTasks.flatMap(t=>t.skillRequirements));
  const maxInitial=Number(act.maxInitialScore)||0;
  const activity={code:str(act.code),name:str(act.name),description:str(act.objective),objective:str(act.objective),nature:str(act.nature),trigger:str(act.trigger),
   maintenanceCategoryCode:str(act.categoryCode),maintenanceSubcategoryCode:str(act.subcategoryCode),categoryName:str(act.categoryName),subcategoryName:str(act.subcategoryName),activityTypeCode:str(act.activityTypeCode),activityTypeName:str(act.activityTypeName),
-  frequency:freq,frequencyCode:str(act.frequencyCode),frequencyLabel:str(act.frequencyLabel),machineState:states.length&&states.every(s=>RUN_STATES.has(s))?'run':'non_run',libraryMachineStates:states,
+  frequency:freq,frequencyCode,frequencyLabel,recurrence,machineState:states.length&&states.every(s=>RUN_STATES.has(s))?'run':'non_run',libraryMachineStates:states,
   pmActivityMode:str(act.nature)==='CHECK'?'check':'execute',activityModeCode:MODE[str(act.nature)]||'do',expectedEndState:str(outTasks.at(-1)?.expectedEndState)||str(act.objective),
   riskLevelCode:riskLevelOf(maxInitial),riskLevelBasis:'Highest initial task risk score '+maxInitial+' (engineering library)',maxInitialScore:maxInitial,maxResidualScore:Number(act.maxResidualScore)||0,
   governingClass:str(act.governingClass),taskClasses:strs(act.taskClasses),permits:uniq([...strs(act.permits),...outTasks.flatMap(t=>t.permitCodes)]),addressesFailureModes:strs(act.addressesFailureModes),
-  disciplineRequirements:disciplines(strs(act.disciplineCodes)),primaryDisciplineCode:strs(act.disciplineCodes)[0]||'',requiredSkills:[],energySourceCodes:strs(act.energySourceCodes),energySourceLabels:strs(act.energySourceLabels),energyFamilies:[],
+  disciplineRequirements:disciplines(strs(act.disciplineCodes)),primaryDisciplineCode:strs(act.disciplineCodes)[0]||'',requiredSkills:skillRequirements.map(r=>r.code),skillRequirements,
+  unmappedSkillReferences:uniq(outTasks.flatMap(t=>t.unmappedSkillReferences)),energySourceCodes:strs(act.energySourceCodes),energySourceLabels:strs(act.energySourceLabels),energyFamilies:[],
   estimatedDurationMinutes:Number(act.durationMinutes)||outTasks.reduce((n,t)=>n+t.estimatedDurationMinutes,0),statutoryInspectionCode:str(act.subcategoryCode)==='MT02.05'?str(act.code):'',
-  tasks:outTasks,isolationReviewRequired:metadataIssues.length>0,determination:{complete:!metadataIssues.length,source:'engineering_library'},metadataIssues,defaultsReviewRequired:metadataIssues.length>0,
+  tasks:outTasks,isolationReviewRequired:outTasks.some(t=>t.isolationReviewRequired),determination:{complete:!metadataIssues.length,source:'engineering_library',skills:{activity:skillRequirements.length,tasksWithSkills:outTasks.filter(t=>t.requiredSkills.length).length,tasks:outTasks.length}},metadataIssues,defaultsReviewRequired:metadataIssues.length>0,
   library:{releaseId,libraryVersion,assemblyCode:str(asm.code),activityCode:str(act.code)},executionAuthorized:false as const};
  return {activity,risks,hazards};
 }
@@ -139,13 +148,13 @@ const classificationLabels=new Map(MAINTENANCE_PROGRAM_V2.flatMap(g=>[[g.code,g.
 export async function libraryActivityIndex(refs:Array<{assemblyId:string;assemblyName:string;reference:Obj}>,includeTaskPreview=false){
  const out:Obj[]=[...await candidateActivityIndex(refs.filter(r=>isCandidateReference(r.reference)),includeTaskPreview)];
  for(const ref of refs.filter(r=>isLibraryReference(r.reference)&&!isCandidateReference(r.reference))){
-  const {lib,asm}=await libraryAssembly(ref.reference);
+  const [{lib,asm},skills]=await Promise.all([libraryAssembly(ref.reference),liveCatalogueSkills()]);
   for(const act of arr(asm.activities)){
-   const {activity:a,risks}=libraryActivityShape(asm,act,lib.releaseId,lib.libraryVersion);
+   const {activity:a,risks}=libraryActivityShape(asm,act,lib.releaseId,lib.libraryVersion,skills);
    out.push({id:ref.assemblyId+'|'+a.code,assemblyId:ref.assemblyId,assemblyName:ref.assemblyName,activityCode:a.code,name:a.name,categoryCode:a.maintenanceCategoryCode,subcategoryCode:a.maintenanceSubcategoryCode,
-    category:classificationLabels.get(a.maintenanceCategoryCode)||a.categoryName,subcategory:classificationLabels.get(a.maintenanceSubcategoryCode)||a.subcategoryName,disciplineCode:a.primaryDisciplineCode,disciplineRequirements:a.disciplineRequirements,skillCodes:[],
-    frequency:a.frequency,frequencyReview:null,machineState:a.machineState,pmActivityMode:a.pmActivityMode,expectedEndState:a.expectedEndState,riskLevelCode:a.riskLevelCode,riskLevelBasis:a.riskLevelBasis,decisionTree:null,activityModeCode:a.activityModeCode,
-    energySourceCodes:a.energySourceCodes,statutoryInspectionCode:a.statutoryInspectionCode,legalReference:'',defaultsReviewRequired:a.defaultsReviewRequired,pmSchemaVersion:'',...catalogueSafetySummary(a),nature:a.nature,duration:a.estimatedDurationMinutes,durationUnitCode:'DUR-001',durationQuantity:a.estimatedDurationMinutes,
+    category:classificationLabels.get(a.maintenanceCategoryCode)||a.categoryName,subcategory:classificationLabels.get(a.maintenanceSubcategoryCode)||a.subcategoryName,disciplineCode:a.primaryDisciplineCode,disciplineRequirements:a.disciplineRequirements,skillCodes:a.requiredSkills,unmappedSkillReferences:a.unmappedSkillReferences,
+    frequency:a.frequency,frequencyReview:null,recurrence:a.recurrence,frequencyCode:a.frequencyCode,trigger:a.trigger,machineState:a.machineState,pmActivityMode:a.pmActivityMode,expectedEndState:a.expectedEndState,riskLevelCode:a.riskLevelCode,riskLevelBasis:a.riskLevelBasis,decisionTree:null,activityModeCode:a.activityModeCode,
+    energySourceCodes:a.energySourceCodes,statutoryInspectionCode:a.statutoryInspectionCode,legalReference:'',defaultsReviewRequired:a.defaultsReviewRequired,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,...catalogueSafetySummary(a),nature:a.nature,duration:a.estimatedDurationMinutes,durationUnitCode:'DUR-001',durationQuantity:a.estimatedDurationMinutes,
     durationText:a.estimatedDurationMinutes+' min',durationBasis:'engineering library',energyFamilies:[],determinationComplete:a.determination.complete,taskCount:a.tasks.length,
     ...(includeTaskPreview?{taskPreview:a.tasks.map((t,i)=>({sequence:i+1,name:t.name,durationMinutes:t.estimatedDurationMinutes}))}:{}),
     riskCount:risks.length,objective:a.objective,activityTypeName:a.activityTypeName,frequencyLabel:a.frequencyLabel,maxInitialScore:a.maxInitialScore,maxResidualScore:a.maxResidualScore,source:AEL_SOURCE,libraryReleaseId:lib.releaseId,executionAuthorized:false as const});
@@ -155,18 +164,18 @@ export async function libraryActivityIndex(refs:Array<{assemblyId:string;assembl
 }
 export async function libraryActivityDetail(reference:Obj,activityCode:string):Promise<Obj&{activity:Obj;risks:Obj[];hazards:Obj[];version:string;executionAuthorized:false}>{
  if(isCandidateReference(reference))return candidateActivityDetail(reference,activityCode);
- const {lib,asm}=await libraryAssembly(reference);
+ const [{lib,asm},skills]=await Promise.all([libraryAssembly(reference),liveCatalogueSkills()]);
  const act=arr(asm.activities).find(a=>str(a.code)===activityCode);
  if(!act)throw new HttpError(404,'Activity is not defined for this library assembly.');
- const shaped=libraryActivityShape(asm,act,lib.releaseId,lib.libraryVersion);
+ const shaped=libraryActivityShape(asm,act,lib.releaseId,lib.libraryVersion,skills);
  // version is the verified release id: it is a path-safe identity and pins the adopted source for later verification.
  return {...shaped,version:lib.releaseId,libraryVersion:lib.libraryVersion,releaseId:lib.releaseId,assemblyCode:str(asm.code),executionAuthorized:false as const};
 }
 /** Inherited-defaults panel: the linked assembly with all activities, tasks, risks and hazards. */
 export async function libraryAssemblyDefaults(reference:Obj):Promise<Obj>{
  if(isCandidateReference(reference))return candidateAssemblyDefaults(reference);
- const {lib,asm}=await libraryAssembly(reference);
- const shaped=arr(asm.activities).map(a=>libraryActivityShape(asm,a,lib.releaseId,lib.libraryVersion));
+ const [{lib,asm},skills]=await Promise.all([libraryAssembly(reference),liveCatalogueSkills()]);
+ const shaped=arr(asm.activities).map(a=>libraryActivityShape(asm,a,lib.releaseId,lib.libraryVersion,skills));
  const mappingCode=str(reference.mappingCode)||str(asm.code);
  const {activities:_a,failureModes,...header}=asm;
  return {available:true,source:AEL_SOURCE,version:'Engineering library '+lib.libraryVersion,libraryVersion:lib.libraryVersion,releaseId:lib.releaseId,pinned:false,selectedMappingCode:mappingCode,

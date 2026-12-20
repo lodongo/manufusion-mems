@@ -39,6 +39,10 @@ test('standard types are completed to full depth: FMEA, timed steps, risk assess
   }
   for(const a of d.activities)for(const t of a.tasks as Obj[]){
    assert.ok(a.governingClass);
+   assert.equal(a.estimatedDurationMinutes,a.tasks.reduce((n:number,x:Obj)=>n+x.durationMinutes,0));
+   assert.equal(a.determination.duration.minutes,a.estimatedDurationMinutes);
+   assert.equal(t.durationDetermination.minutes,t.durationMinutes);
+   assert.equal(t.estimatedDurationMinutes,t.durationMinutes);
    assert.ok(t.permitCodes.every((c:string)=>a.permits.includes(c)));
    if(t.risks.length)assert.notEqual(t.decision.verdict.code,'AC01');
    const draft=t.decisionTree.draftReview;
@@ -106,4 +110,16 @@ test('a bounded observation with risks goes to assessment without inventing ener
  assert.match(pmSafetyRequirements(a,'AC01',[]).issue,/No Risk/);
  t.decision.verdict.code='AC01';
  assert.ok(depthIssues('ASM-T-0001',d).some(i=>i.includes('No Risk')));
+});
+
+test('planning time follows the finished steps when the estimate is shorter than the minimum step count',()=>{
+ const d=deep('ASM-T-0001');
+ const a=d.activities.find(a=>a.tasks.some((t:Obj)=>t.sourceEstimatedDurationMinutes<t.durationMinutes));
+ assert.ok(a);
+ const t=a.tasks.find((t:Obj)=>t.sourceEstimatedDurationMinutes<t.durationMinutes);
+ assert.equal(a.durationMinutes,a.durationDetermination.minutes);
+ assert.equal(t.estimatedDurationMinutes,t.durationDetermination.minutes);
+ assert.ok(t.steps.every((s:Obj)=>s.minutes>=1));
+ t.estimatedDurationMinutes=t.sourceEstimatedDurationMinutes;
+ assert.ok(depthIssues('ASM-T-0001',d).some(i=>i.includes('duration differs')));
 });

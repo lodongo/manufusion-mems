@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readdirSync,readFileSync} from 'node:fs';
+import {HR_SKILL_EXPANDED} from './hrSkillsExpanded';
 import {engineeringSource} from './assetEngineeringLibrary';
 import {libraryActivityShape,frequencyOf,riskLevelOf,rankMatches,matchScore,isLibraryReference,libraryReference} from './assetEngineeringCatalogue';
 import {pmSafetyRequirements,catalogueSafetySummary} from './catalogueSafety';
@@ -18,10 +19,19 @@ const codes=(list:string,key:string)=>new Set(((list==='SAF'?SAF_DEFAULT_LISTS:D
 
 test('every library activity converts to the maintenance consumer shape with complete tasks and safety',()=>{
  const units=codes('MNT','pmFrequencyUnits'),modes=codes('MNT','pmActivityModes'),levels=codes('MNT','riskLevels'),machine=codes('SAF','pmMachineStates'),permits=codes('SAF','permitTypes'),energy=codes('SAF','hazardousEnergy');
+ const activeSkills=new Set(HR_SKILL_EXPANDED.map(s=>s.code));
  let activities=0,tasks=0,risks=0;
  for(const asm of assemblies)for(const act of asm.activities){
   const {activity:a,risks:r,hazards:h}=libraryActivityShape(asm,act,'gh-test-release','test');
   activities++;
+  assert.deepEqual(a.unmappedSkillReferences,[],a.code);
+  assert.deepEqual(new Set(a.requiredSkills),new Set(a.tasks.flatMap(t=>t.requiredSkills)));
+  assert.equal(a.estimatedDurationMinutes,a.tasks.reduce((n,t)=>n+t.estimatedDurationMinutes,0));
+  if(act.categoryCode==='MT02'){
+   assert.ok(a.recurrence&&a.recurrence.kind!=='review',a.code);
+   if(!a.frequency)assert.ok(['event','cycle'].includes(a.recurrence.kind));
+   if(act.subcategoryCode==='MT02.05'&&a.frequency)assert.equal(a.frequency.planningOnly,true);
+  }
   assert.ok(a.governingClass,a.code);
   assert.equal(a.governingClass,act.governingClass);
   assert.deepEqual(a.permits,act.permits);
@@ -39,6 +49,10 @@ test('every library activity converts to the maintenance consumer shape with com
   assert.ok(a.tasks.length>0,a.code+' has tasks');
   for(const t of a.tasks){
    tasks++;
+   assert.ok(t.requiredSkills.length&&t.methodSkillCodes.length,t.code);
+   assert.ok(t.requiredSkills.every(c=>activeSkills.has(c)),t.code);
+   assert.deepEqual(t.skillRequirements.map(r=>r.code),t.requiredSkills);
+   assert.ok(!t.technicalSkillReviewRequired,t.code+' has technical coverage for physical work');
    assert.ok(t.name.length>=3&&t.instructions.length>0&&t.estimatedDurationMinutes>0,t.code+' name, steps and duration');
    assert.ok(t.disciplineRequirements.some(d=>d.requirement==='M'),t.code+' mandatory discipline');
    for(const c of t.energySourceCodes)assert.ok(energy.has(c),t.code+' energy '+c);
@@ -101,4 +115,19 @@ test('every maintenance consumer reads the catalogue through the single library-
  for(const s of ["reasonOf(ctx.body.reason)","precondition:{exists:false}","{updateTime:d.updateTime}","catalogueAssemblyHistory","catalogueSuperseded","org.structure.library_link","org.structure.library_asset","load_class_assemblies","executionAuthorized:false"])assert.ok(links.includes(s),s);
  // The library is the only catalogue: no other catalogue module or admin screen exists.
  assert.deepEqual(readdirSync(new URL('.',import.meta.url)).filter(f=>/^assetCatalogue.+\.ts$/.test(f)&&!f.endsWith('.test.ts')),[]);
+});
+
+test('technical recommendations use assembly and task scope and retain competency evidence',()=>{
+ const asm=assemblies.find(a=>a.code==='AEL-AGT-01');
+ const act=asm.activities.find((a:any)=>a.tasks.some((t:any)=>t.name==='Change the cartridge seal'));
+ const {activity}=libraryActivityShape(asm,act,'test','test');
+ const task=activity.tasks.find(t=>t.name==='Change the cartridge seal')!;
+ const topics=task.technicalSkillCodes.map(c=>HR_SKILL_EXPANDED.find(s=>s.code===c)?.label||'');
+ assert.ok(topics.some(x=>x.startsWith('Mechanical seals')));
+ assert.ok(!topics.some(x=>/Plumbing|Piping design/.test(x)));
+ assert.deepEqual(task.competencies,act.tasks.find((t:any)=>t.code===task.code).competencies);
+ const inactive=libraryActivityShape(asm,act,'test','test',[]).activity;
+ assert.equal(inactive.requiredSkills.length,0);
+ assert.ok(inactive.unmappedSkillReferences.length&&inactive.defaultsReviewRequired);
+ assert.equal(inactive.isolationReviewRequired,activity.isolationReviewRequired);
 });
