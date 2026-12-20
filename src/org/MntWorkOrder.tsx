@@ -907,7 +907,9 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
             )}
             {wo.conversionClassification&&<div className="shrink-0 rounded-xl border border-line p-3 text-sm text-ink"><strong>{wo.solutionDurability==='temporary'?'Temporary':'Permanent'} solution</strong> · {wo.solutionScope}<p className="text-xs text-soft">Technical classification confirmed on {wo.wrCode}. Assess this order independently.</p></div>}{wo.executionMode==='confirmed_request'&&!wo.conversionClassification&&<p className="shrink-0 text-center text-sm font-semibold text-ink">{classificationSaved(wo)&&(assessmentSection==='tasks'||classificationAdvance)?'Step 2 of 2 · Tasks & requirements':'Step 1 of 2 · Technical Classification'}</p>}
             {wo.executionMode==='confirmed_request'&&!wo.conversionClassification&&(!classificationSaved(wo)||assessmentSection==='classification'&&!classificationAdvance)?<OrderAssessmentHeader key={wo.code+':'+(wo.assessedAt||'new')} wo={wo} options={data.assemblyOptions||[]} cycle={data.maintenanceCycle} can={!!can.assess} testOverride={!!data.testModeOverride} onDone={reload} onContinue={()=>{setClassificationAdvance(true);setAssessmentSection('tasks');}} onBack={()=>void leaveAssessment()}/>:<div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{wo.executionMode==='confirmed_request'&&!wo.conversionClassification&&<Button variant="secondary" onClick={async()=>{if(assessmentDirty&&!(await appConfirm('Leave unsaved task changes? Save draft first if needed.')))return;setAssessmentDirty(false);setClassificationAdvance(false);setAssessmentSection('classification');}}><ArrowLeft size={16}/> Back to Technical Classification</Button>} <MntTaskAssessment
-                code={code}
+                key={wo.code}
+                code={wo.code}
+                workOrderUnitId={wo.unitId}
                 context={{ asset: assetText(placeOf(wo)), assembly: assemblyText(placeOf(wo)), equipment: equipmentText(placeOf(wo)) }}
                 recordType="wo"
                 breakIn={!!wo.breakIn}

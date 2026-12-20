@@ -471,3 +471,9 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 
 - The Safety step shows the equipment, current register revision, registered and documented point counts, and the saved task decisions separately. A single point also shows its label and tag. A change to the register prompts review without changing task history or verification.
 - The AC22 test fixture covered an empty register followed by a documented point, save and refresh, a revised register, and a different work centre. The assessment screen was checked at 360, 390, 768, 1280 and 1440 px in Emerald night, Daylight and Ocean, including the outstanding item. Read failures and a read-only editor were checked on mobile.
+
+## 2026-12-20 | Actionable work order safety decisions
+
+- Use the work order equipment ID during assessment setup. Show a retry for failed reads and identify unlinked equipment explicitly. Never select a different unit from a label or an assembly.
+- Show the first undecided energy point before the assembly reference. Open the existing safety editor at that point, with no default decision. Keep the current permit, class, reason, risk, device, revision and verification rules. Hide saved work order messages and navigation while editing the safety record.
+- Synthetic AC22 tests covered a single missing decision on revision 5, rejected incomplete or inconsistent inputs, a valid revision 6 and readback with independent verification still pending. Browser checks covered 360, 390, 768, 1280 and 1440 px in Emerald night, Daylight and Ocean, including delayed or unavailable options, equipment mismatch, retry, read-only access, multiple points, save and reopen. No tenant records were used.

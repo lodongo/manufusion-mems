@@ -14,6 +14,22 @@ export async function assessmentExecutionRoles(ctx:OrgContext,record:Doc,standar
  const roles=positions.filter(p=>codes.has(p.id)).map(p=>({code:p.id,label:str(p.data.title)||str(p.data.name)||p.id,groupTitle:codes.get(p.id)!})).sort((a,b)=>a.label.localeCompare(b.label));
  return {configured:true,roles};
 }
+// The assessment options route already has the structure. Match nodePath's
+// inclusive 14-node limit without reading every assembly's ancestry again.
+export function assessmentEquipmentOptions(nodes:Pick<Doc,'id'|'data'>[],unitId:string){
+ const byId=new Map(nodes.map(n=>[n.id,n]));
+ if(!unitId||!byId.has(unitId))return [];
+ return nodes.filter(n=>{
+  if(n.id===unitId)return true;
+  if(str(n.data.level)!=='assembly')return false;
+  let id=n.id;
+  for(let i=0;i<14&&id&&id!=='root';i++){
+   if(id===unitId)return true;
+   id=str(byId.get(id)?.data.parentId);
+  }
+  return false;
+ }).map(n=>({id:n.id,name:str(n.data.name),code:str(n.data.code)}));
+}
 export async function assessmentSkills(){return readWorkSkillMaster();}
 
 /** PM labour demand is configured separately from named personnel eligibility. */

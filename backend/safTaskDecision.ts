@@ -94,6 +94,32 @@ export function currentEnergyPlan<T extends {pointId?:unknown;tag?:unknown;state
  });
 }
 
+// The work-order prompt and the editor must point to the same physical
+// point. Full LOTO uses the inherited plan, never an individual selection.
+export function pendingEnergyDecisions<T extends {pointId:string;tag:string;label:string}>(
+ code:string,points:readonly T[],saved:ReadonlyArray<{pointId?:unknown;tag?:unknown;state?:unknown}>
+){
+ if(!taskUsesEnergyPlan(code)||code==='AC03')return [];
+ const decided=new Set(currentEnergyPlan(points,saved).map(p=>p.pointId));
+ return points.filter(p=>!decided.has(p.pointId));
+}
+export function energyDecisionPrompt(points:ReadonlyArray<{tag:string;label:string}>){
+ const first=points[0];
+ if(!first)return '';
+ const name=first.tag||first.label;
+ return 'Review '+name+(points.length>1?' and '+(points.length-1)+' more energy '+(points.length===2?'point':'points'):'')+
+  '. Record the task decision under Energy disposition and save the safety assessment.';
+}
+
+export function energyPlanConflict(code:string,plan:ReadonlyArray<{state:string}>){
+ const retained=plan.some(p=>p.state==='retained'),isolated=plan.some(p=>p.state==='isolate');
+ if(code==='AC06'&&(!retained||!isolated))
+  return 'The recorded AC06 classification requires both isolated and retained points. Ask Safety to review the classification and energy plan.';
+ if((code==='AC05'||code==='AC22')&&plan.length&&!retained)
+  return 'The recorded '+code+' classification assumes some energy is needed, but the plan records none retained. Ask Safety to review the classification and energy plan.';
+ return '';
+}
+
 // Optional class-level risk records never block task configuration. A risk-bearing
 // task without risk coverage remains pending and is not an authorization to execute.
 export function taskRiskAssessmentPending(code:string,ownRows:number,hasGlobalRisks:boolean,noAdditionalRisks:boolean):boolean{

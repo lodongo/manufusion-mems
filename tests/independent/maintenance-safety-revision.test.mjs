@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {adoptLatestSafetyRevision} from '../../src/org/mntSafetyRevision.ts';
+import {assessmentEquipment,adoptLatestSafetyRevision} from '../../src/org/mntSafetyRevision.ts';
 const old={registryTaskId:'A',registryVersion:7,registrySafety:{version:7},title:'Repair',risk:[{registryInherited:true,hazard:'old inherited'},{hazard:'work-specific'}]};
 const latest={taskId:'A',version:8,name:'Repair',status:'task_assessment_pending'};
 const same=(t,r)=>t.title===r.name;
@@ -30,4 +30,20 @@ test('automatic adoption invalidates commitment and never removes authoritative 
  assert.match(api,/safeguardReviewGap/);
  assert.match(ops,/equipmentTaskSafetySnapshot\(ctx,str\(wo.data.unitId\),task\)/);
  assert.match(ops,/Completed task history is immutable/);
+});
+
+test('a slow options request cannot strand an order that already has an equipment ID',()=>{
+ const loading={data:null,error:'',loading:true};
+ const failed={...loading,loading:false,error:'Connection interrupted'};
+ const missing={...loading,loading:false,data:{equipmentId:''}};
+ const confirmed={...missing,data:{equipmentId:'B'}};
+ assert.deepEqual(assessmentEquipment('A',loading,'WO1'),{id:'A',error:''});
+ assert.deepEqual(assessmentEquipment('A',failed,'WO1'),{id:'A',error:''});
+ assert.deepEqual(assessmentEquipment(undefined,confirmed,'WO1'),{id:'B',error:''});
+ assert.deepEqual(assessmentEquipment(undefined,loading,'WO1'),{id:'',error:''});
+ assert.match(assessmentEquipment(undefined,failed,'WO1').error,/Connection interrupted/);
+ assert.match(assessmentEquipment(undefined,missing,'WO1').error,/No equipment is linked to WO1/);
+ const conflict=assessmentEquipment('A',confirmed,'WO1');
+ assert.equal(conflict.id,'');
+ assert.match(conflict.error,/Equipment changed/);
 });
