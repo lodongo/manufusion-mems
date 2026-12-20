@@ -295,3 +295,35 @@ test('every task has actual HR work-method skills while technical coverage is no
  assert.ok(taskSkillCoverage({name:'Inspect bearing unit'}).technicalCodes.length>0);
  assert.equal(taskSkillCoverage({name:'Unknown task'}).technicalCodes.length,0);
 });
+
+test('PM event and cycle triggers are explicit and cannot become generic calendar estimates',async()=>{
+ const {nonPeriodicRecurrence}=await import('./assetPmMasterDefaults');
+ for(const [code,event] of [['FRQ-012','condition'],['FRQ-013','demand'],['FRQ-014','batch'],['FRQ-015','changeover']]){
+  const r=nonPeriodicRecurrence(code);
+  assert.ok(r?.kind==='event'&&r.event===event&&r.reviewRequired);
+  assert.equal(frequency({frequencyCode:code,name:'Routine weekly check'}),null);
+ }
+ for(const code of ['FRQ-021','FRQ-022']){
+  const r=nonPeriodicRecurrence(code);
+  assert.ok(r?.kind==='cycle'&&r.cycleCount===(code==='FRQ-021'?5000:10000));
+  assert.equal(frequency({frequencyCode:code,name:'Condition review'}),null);
+ }
+ assert.equal(frequency({frequencyCode:'FRQ-020'})?.unit,'operating_hour');
+});
+
+test('statutory tasks have stable parent-specific codes, resolve old local IDs and retain completion evidence',()=>{
+ const source={code:'ASM-T-0001',name:'Boiler shell'};
+ const activities=statutoryActivitiesForAssembly(source);
+ assert.ok(activities.length>=2);
+ const ids=new Set<string>();
+ for(const a of activities){
+  for(const [i,t] of (a.tasks as Obj[]).entries()){
+   assert.equal(t.code,a.code+'-T0'+(i+1));
+   assert.equal(t.legacyTaskCode,'T'+(i+1));
+   assert.ok(t.completionEvidence&&Array.isArray(t.acceptanceCriteria)&&t.acceptanceCriteria.length);
+   assert.ok(!ids.has(String(t.code)));ids.add(String(t.code));
+  }
+  assert.equal(a.frequency,null);
+  assert.equal(a.legalApplicabilityRequired,true);
+ }
+});

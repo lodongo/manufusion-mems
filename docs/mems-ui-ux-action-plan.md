@@ -460,3 +460,9 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - **Standard type depth:** Browse shows a Failure modes tab for each standard type, and its tasks open on Details (safety class, permits), Steps and Risks. Checked at 360, 390 and 768 px in Daylight and Dark with no page-level overflow.
 - **Checks:** at 360, 390 and 768 px in Daylight and Dark, with no page errors, no horizontal overflow, the page itself not scrolling, and reasons enforced.
 - **Recorded deviation:** the constitution discourages full-screen menu cards; the Browse cards are the records being browsed, at the user's request.
+
+## 2026-12-20 | Maintenance catalogue triggers
+
+- PM cards and schedule setup show the source event or cycle count. The shared information alert explains when a site can set a separate interval. The original trigger remains visible after an override.
+- Keep the existing schedule IDs, access checks, saved site settings and confirmation on interval changes. Use the current theme and field components.
+- A component fixture passed at 360, 390, 768, 1280 and 1440 px in Emerald night, Daylight and Ocean. View and edit controls showed the intended state, the source notices stayed within the viewport and neither trigger preselected a calendar interval. This check used no site records.
