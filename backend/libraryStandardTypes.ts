@@ -97,12 +97,22 @@ export function taskEnergyAligned(t:Obj){return isObj(t.energyAlignment)&&t.ener
 const labels=new Map<string,string>(MAINTENANCE_PROGRAM_V2.flatMap(g=>[[g.code,g.name] as [string,string],...g.subcategories.map(s=>[s.code,s.name] as [string,string])]));
 
 /** Risk and hazard profiles of a release (shared by all standard assembly types). */
-async function catalogueOf(releaseId:string){
- const c=await readReleasePart(releaseId,PART.catalogue);
+function prepareCatalogue(c:Obj){
  const hazards=Array.isArray(c.hazardProfiles)?c.hazardProfiles.filter(isObj):[];
  const byProfile=new Map(hazards.map(h=>[str(h.profileCode),h]));
  const risks=withSafetyReferences(Array.isArray(c.riskProfiles)?c.riskProfiles.filter(isObj):[],byProfile);
  return {hazards,byProfile,risks,raw:c};
+}
+// Reuse only the invariant references of the same checksum-verified catalogue object.
+// Live skills, site overrides and task decisions are resolved separately.
+const preparedCatalogues=new WeakMap<Obj,ReturnType<typeof prepareCatalogue>>();
+async function catalogueOf(releaseId:string){
+ const raw=await readReleasePart(releaseId,PART.catalogue);
+ const hit=preparedCatalogues.get(raw);
+ if(hit)return hit;
+ const catalogue=prepareCatalogue(raw);
+ preparedCatalogues.set(raw,catalogue);
+ return catalogue;
 }
 let liveCache:{at:number;value:Promise<LiveReferences>}|null=null;
 export async function liveCatalogueSkills(){return (await live()).skills;}
