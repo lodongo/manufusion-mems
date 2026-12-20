@@ -68,7 +68,15 @@ test('every library activity converts to the maintenance consumer shape with com
    if(t.machineState==='STOPPED_ISOLATED'){
     assert.deepEqual(t.isolationEnergySourceCodes,t.energySourceCodes);
     assert.equal(t.isolationReviewRequired,path.decision.code!=='AC03');
-    if(t.isolationReviewRequired)assert.equal(t.decisionTree.draftReview.conclusionStatus,'review_required');
+    if(t.isolationReviewRequired){
+     assert.equal(t.decisionTree.draftReview.conclusionStatus,'review_required');
+     assert.equal(t.isolationReview.kind,path.decision.code==='AC05'?'live_conflict':'partial_conflict');
+     assert.equal(t.isolationReview.evidence.length,2);
+     assert.equal(t.isolationReview.executionAuthorized,false);
+     assert.match(t.instructions,/Planning hold/);
+     assert.doesNotMatch(t.instructions,/attempt a start/i);
+     assert.ok(a.metadataIssues.some(i=>i.includes(t.isolationReview.evidence[0])));
+    }
    }
    for(const ref of t.riskProfileRefs){
     risks++;

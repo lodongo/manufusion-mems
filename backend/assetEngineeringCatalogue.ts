@@ -13,7 +13,8 @@
 //  - Nothing here authorizes execution (executionAuthorized:false everywhere).
 import {HttpError,isObj,str,type Obj} from './core';
 import {activeEngineeringRelease,readReleaseAssembly,readReleaseHeader} from './assetEngineeringLibrary';
-import {catalogueSafetySummary,holdIsolation,isolationIssue} from './catalogueSafety';
+import {isolationReview} from './catalogueIsolationReview';
+import {catalogueSafetySummary,holdIsolation} from './catalogueSafety';
 import {alignedTaskDecision,authoredTaskSkills,nonPeriodicRecurrence,mergeSkillRequirements,ASSET_PM_SCHEMA_VERSION} from './assetPmMasterDefaults';
 import {HR_SKILL_EXPANDED} from './hrSkillsExpanded';
 import {MAINTENANCE_PROGRAM_V2} from '../src/shared/maintenanceProgramClassification';
@@ -101,7 +102,12 @@ export function libraryActivityShape(asm:Obj,act:Obj,releaseId:string,libraryVer
   if(!skills.requiredSkills.length||skills.unmappedSkillReferences.length)metadataIssues.push(str(t.code)+' has missing or inactive HR skill references.');
   const tree=taskTree(t,str(asm.name));
   const isolation=str(t.machineState)==='STOPPED_ISOLATED'?strs(t.energySourceCodes):[];
-  const issue=isolationIssue(str(t.machineState),str(tree.verdict.code),isolation);
+  const review=isolationReview(asm,t,str(t.machineState),str(tree.verdict.code),isolation);
+  const issue=review?.reason||'';
+  // The authored source remains intact. Replace conflicting generic isolation instructions
+  // in the maintenance view with a planning hold and preserve all phase durations.
+  const steps=arr(t.steps).map(step=>review&&step.phase==='ISOLATE'?{...step,critical:true,holdPoint:true,
+   instruction:'Planning hold. '+review.reason,expectedResult:'Independent method review recorded. No authorization to execute.'}:step);
   if(issue)metadataIssues.push(str(t.code)+' '+issue);
   const rows=arr(t.risks);
   for(const r of rows){
@@ -114,7 +120,7 @@ export function libraryActivityShape(asm:Obj,act:Obj,releaseId:string,libraryVer
     injuries:strs(r.injuryCodes).map((c,i)=>({injuryCode:c,code:c,name:strs(r.injuryLabels)[i]||c})),
     mitigations:controls.map(c=>({mitigationCode:str(c.controlCode),code:str(c.controlCode),name:str(c.controlLabel)+(str(c.instruction)?' — '+str(c.instruction):''),hierarchyCode:str(c.hierarchyCode)}))});
   }
-  return {code:str(t.code),sequence:Number(t.sequence)||0,name:str(t.name),scope:str(t.objective),instructions:stepsText(t),steps:arr(t.steps),completionEvidence:strs(t.acceptanceCriteria).join('; '),acceptanceCriteria:strs(t.acceptanceCriteria),expectedEndState:str(t.expectedEndState),
+  return {code:str(t.code),sequence:Number(t.sequence)||0,name:str(t.name),scope:str(t.objective),instructions:stepsText({steps}),steps,...(review?{isolationReview:review}:{}),completionEvidence:strs(t.acceptanceCriteria).join('; '),acceptanceCriteria:strs(t.acceptanceCriteria),expectedEndState:str(t.expectedEndState),
    machineState:str(t.machineState),estimatedDurationMinutes:Number(t.durationMinutes)||0,durationBasis:str(t.durationBasis),crew:Number(t.crew)||1,disciplineRequirements:disciplines(strs(t.disciplineCodes)),primaryDisciplineCode:strs(t.disciplineCodes)[0]||'',...skills,competencies:strs(t.competencies),
    energySourceCodes:strs(t.energySourceCodes),isolationEnergySourceCodes:isolation,isolationReviewRequired:!!issue,ppeCodes:strs(t.ppeCodes),permitCodes:strs(isObj(t.decision)?(t.decision as Obj).permits:[]),tools:strs(t.tools),spares:arr(t.spares),measurements:arr(t.measurements),followUp:arr(t.followUp),
    decisionTree:holdIsolation(tree,issue),riskProfileRefs:rows.map(r=>str(r.code)),maxInitialScore:Number(t.maxInitialScore)||0,maxResidualScore:Number(t.maxResidualScore)||0,executionAuthorized:false};
