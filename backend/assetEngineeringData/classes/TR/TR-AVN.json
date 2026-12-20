@@ -1206,25 +1206,17 @@
    "PRF-CORE",
    "PRF-TANGIBLE",
    "PRF-FINANCE",
-   "PRF-MAINT",
-   "PRF-AIRCRAFT",
-   "PRF-T-AIRCRAFT"
+   "PRF-MAINT"
   ],
   "specificAttributes": [
    "ATT-IDN-028",
-   "ATT-AVN-001",
-   "ATT-AVN-002",
-   "ATT-AVN-005"
+   "ATT-IDN-018",
+   "ATT-AVN-004"
   ],
   "attributes": [
    "ATT-IDN-003",
    "ATT-IDN-004",
    "ATT-IDN-005",
-   "ATT-AVN-001",
-   "ATT-AVN-002",
-   "ATT-AVN-005",
-   "ATT-AVN-008",
-   "ATT-AVN-006",
    "ATT-IDN-001",
    "ATT-IDN-002",
    "ATT-IDN-014",
@@ -1271,21 +1263,12 @@
    "ATT-MNT-014",
    "ATT-MNT-015",
    "ATT-MNT-011",
-   "ATT-AVN-003",
-   "ATT-AVN-004",
-   "ATT-AVN-007",
-   "ATT-AVN-009",
-   "ATT-AVN-010"
+   "ATT-AVN-004"
   ],
   "requiredAttributes": [
    "ATT-IDN-003",
    "ATT-IDN-004",
    "ATT-IDN-005",
-   "ATT-AVN-001",
-   "ATT-AVN-002",
-   "ATT-AVN-005",
-   "ATT-AVN-008",
-   "ATT-AVN-006",
    "ATT-IDN-001",
    "ATT-IDN-014"
   ],
@@ -1295,8 +1278,8 @@
    "depreciable": true
   },
   "synonyms": [],
-  "attributeCount": 59,
-  "requiredAttributeCount": 10,
+  "attributeCount": 50,
+  "requiredAttributeCount": 5,
   "accountingIntegration": {
    "postingRuleKey": [
     "legalEntity",
@@ -1325,11 +1308,6 @@
     "ATT-IDN-003",
     "ATT-IDN-004",
     "ATT-IDN-005",
-    "ATT-AVN-001",
-    "ATT-AVN-002",
-    "ATT-AVN-005",
-    "ATT-AVN-008",
-    "ATT-AVN-006",
     "ATT-IDN-001",
     "ATT-IDN-014"
    ],
@@ -1337,15 +1315,14 @@
     "manufacturer",
     "model",
     "serial_number",
-    "registration_number",
     "asset_tag"
    ],
    "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
-   "id": "AIRCRAFT",
-   "label": "Aircraft",
-   "guidance": "From the certificate of registration and certificate of airworthiness; serial is the manufacturer serial number (MSN).",
+   "id": "AIRCRAFT_ENGINE",
+   "label": "Separately tracked aircraft engine",
+   "guidance": "Use the engine data plate and engine records. Track hours, cycles and overhaul status under the specialist programme. Link the installed airframe by parent asset tag when applicable.",
    "providers": {
     "usual": [
      "OEM_AUTH",
@@ -1355,145 +1332,22 @@
      "OEM-authorised service partner",
      "Independent specialist"
     ],
-    "note": "Only an approved maintenance organisation (KCAA / EASA Part-145) may maintain and release the aircraft."
+    "note": "Use the specialist provider specified in the applicable engine programme. Keep engine history with the engine serial number across installations."
    },
    "mandatory": [
     "Manufacturer",
     "Model or product identifier",
     "Serial or registration number",
-    "Aircraft registration",
-    "Maximum take-off weight",
-    "Airworthiness category",
-    "Certificate of airworthiness expiry",
-    "Total flight hours",
     "Asset name",
     "Lifecycle status"
    ]
   },
   "maintenanceScope": {
-   "scope": "ASSEMBLIES",
+   "scope": "SPECIALIST_PLAN",
    "mappingBasis": "SPECIALIST_TEMPLATE",
-   "assemblyCount": 9
+   "assemblyCount": 0
   },
-  "assemblies": [
-   {
-    "code": "TR-AVN-ACF-005-ASM-001",
-    "name": "Fuselage and load-bearing structure",
-    "technicalFamilyCode": "STRUCT",
-    "sequence": 1,
-    "quantity": null,
-    "repeatable": true,
-    "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
-    "mappingBasis": "SPECIALIST_TEMPLATE",
-    "sourceTemplateCode": "aircraft",
-    "assemblyCode": "ASM-T-0815"
-   },
-   {
-    "code": "TR-AVN-ACF-005-ASM-002",
-    "name": "Wing or rotor assembly",
-    "technicalFamilyCode": "STRUCT",
-    "sequence": 2,
-    "quantity": null,
-    "repeatable": true,
-    "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
-    "mappingBasis": "SPECIALIST_TEMPLATE",
-    "sourceTemplateCode": "aircraft",
-    "assemblyCode": "ASM-T-0816"
-   },
-   {
-    "code": "TR-AVN-ACF-005-ASM-003",
-    "name": "Flight control linkages and actuators",
-    "technicalFamilyCode": "SAFE",
-    "sequence": 3,
-    "quantity": null,
-    "repeatable": true,
-    "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
-    "mappingBasis": "SPECIALIST_TEMPLATE",
-    "sourceTemplateCode": "aircraft",
-    "assemblyCode": "ASM-T-0817"
-   },
-   {
-    "code": "TR-AVN-ACF-005-ASM-004",
-    "name": "Engine or propulsion system",
-    "technicalFamilyCode": "DRIVE",
-    "sequence": 4,
-    "quantity": null,
-    "repeatable": true,
-    "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
-    "mappingBasis": "SPECIALIST_TEMPLATE",
-    "sourceTemplateCode": "aircraft",
-    "assemblyCode": "ASM-T-0818"
-   },
-   {
-    "code": "TR-AVN-ACF-005-ASM-005",
-    "name": "Fuel system",
-    "technicalFamilyCode": "FUEL",
-    "sequence": 5,
-    "quantity": null,
-    "repeatable": true,
-    "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
-    "mappingBasis": "SPECIALIST_TEMPLATE",
-    "sourceTemplateCode": "aircraft",
-    "assemblyCode": "ASM-T-0819"
-   },
-   {
-    "code": "TR-AVN-ACF-005-ASM-006",
-    "name": "Landing gear and brake system",
-    "technicalFamilyCode": "VEH",
-    "sequence": 6,
-    "quantity": null,
-    "repeatable": true,
-    "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
-    "mappingBasis": "SPECIALIST_TEMPLATE",
-    "sourceTemplateCode": "aircraft",
-    "assemblyCode": "ASM-T-0820"
-   },
-   {
-    "code": "TR-AVN-ACF-005-ASM-007",
-    "name": "Avionics and communication systems",
-    "technicalFamilyCode": "CTRL",
-    "sequence": 7,
-    "quantity": null,
-    "repeatable": true,
-    "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
-    "mappingBasis": "SPECIALIST_TEMPLATE",
-    "sourceTemplateCode": "aircraft",
-    "assemblyCode": "ASM-T-0821"
-   },
-   {
-    "code": "TR-AVN-ACF-005-ASM-008",
-    "name": "Electrical and emergency power",
-    "technicalFamilyCode": "POWER",
-    "sequence": 8,
-    "quantity": null,
-    "repeatable": true,
-    "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
-    "mappingBasis": "SPECIALIST_TEMPLATE",
-    "sourceTemplateCode": "aircraft",
-    "assemblyCode": "ASM-T-0811"
-   },
-   {
-    "code": "TR-AVN-ACF-005-ASM-009",
-    "name": "Cabin and emergency systems",
-    "technicalFamilyCode": "SAFE",
-    "sequence": 9,
-    "quantity": null,
-    "repeatable": true,
-    "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
-    "mappingBasis": "SPECIALIST_TEMPLATE",
-    "sourceTemplateCode": "aircraft",
-    "assemblyCode": "ASM-T-0822"
-   }
-  ]
+  "assemblies": []
  },
  {
   "code": "TR-AVN-UAV-001",

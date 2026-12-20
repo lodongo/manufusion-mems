@@ -921,19 +921,16 @@
    "PRF-FINANCE",
    "PRF-MAINT",
    "PRF-DIMENSIONS",
-   "PRF-DRIVETRAIN",
-   "PRF-T-GEARBOX"
+   "PRF-DRIVETRAIN"
   ],
   "specificAttributes": [
    "ATT-MEC-003",
-   "ATT-MEC-006",
    "ATT-MEC-004"
   ],
   "attributes": [
    "ATT-IDN-003",
    "ATT-IDN-004",
    "ATT-IDN-005",
-   "ATT-MEC-006",
    "ATT-MEC-003",
    "ATT-MEC-004",
    "ATT-MEC-005",
@@ -1002,7 +999,6 @@
    "ATT-IDN-003",
    "ATT-IDN-004",
    "ATT-IDN-005",
-   "ATT-MEC-006",
    "ATT-MEC-003",
    "ATT-MEC-004",
    "ATT-MEC-005",
@@ -1015,8 +1011,8 @@
    "depreciable": true
   },
   "synonyms": [],
-  "attributeCount": 67,
-  "requiredAttributeCount": 9,
+  "attributeCount": 66,
+  "requiredAttributeCount": 8,
   "accountingIntegration": {
    "postingRuleKey": [
     "legalEntity",
@@ -1048,7 +1044,6 @@
     "ATT-IDN-003",
     "ATT-IDN-004",
     "ATT-IDN-005",
-    "ATT-MEC-006",
     "ATT-MEC-003",
     "ATT-MEC-004",
     "ATT-MEC-005",
@@ -1065,9 +1060,9 @@
    "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
-   "id": "GEARBOX",
-   "label": "Gearbox / gear motor",
-   "guidance": "Copy maker, model and serial from the nameplate — together they identify this exact machine for spares, warranty and service history. Ratio, torque and oil are on the gearbox nameplate.",
+   "id": "GIRTH_GEAR_DRIVE",
+   "label": "Open girth gear drive",
+   "guidance": "Use the gear drawing and pinion data. Record the ratio, output speed and torque of the open drive. Record a separate enclosed reducer only where fitted.",
    "providers": {
     "usual": [
      "OEM",
@@ -1085,7 +1080,6 @@
     "Manufacturer",
     "Model or product identifier",
     "Serial or registration number",
-    "Gearbox type",
     "Gear ratio",
     "Rated output torque",
     "Output speed",
@@ -1096,112 +1090,164 @@
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
-   "assemblyCount": 8
+   "assemblyCount": 12
   },
   "assemblies": [
    {
-    "code": "ME-PWT-GBX-004-ASM-001",
-    "name": "Heating chamber and lining",
-    "technicalFamilyCode": "HEAT",
+    "code": "ME-PWT-GBX-004-ASM-009",
+    "name": "Girth gear ring and pinion mesh",
+    "technicalFamilyCode": "GEAR",
     "sequence": 1,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "oven",
-    "assemblyCode": "ASM-T-0289"
+    "sourceTemplateCode": "open_girth_drive",
+    "assemblyCode": "ASM-T-0598"
    },
    {
-    "code": "ME-PWT-GBX-004-ASM-002",
-    "name": "Heater or burner train",
-    "technicalFamilyCode": "FUEL",
+    "code": "ME-PWT-GBX-004-ASM-010",
+    "name": "Gear segments and mounting hardware",
+    "technicalFamilyCode": "FRAME",
     "sequence": 2,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "oven",
-    "assemblyCode": "ASM-T-0290"
+    "sourceTemplateCode": "open_girth_drive",
+    "assemblyCode": "ASM-T-0004"
    },
    {
-    "code": "ME-PWT-GBX-004-ASM-003",
-    "name": "Temperature sensors and controller",
-    "technicalFamilyCode": "SENSE",
+    "code": "ME-PWT-GBX-004-ASM-011",
+    "name": "Drive pinion shaft",
+    "technicalFamilyCode": "ROT",
     "sequence": 3,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "oven",
-    "assemblyCode": "ASM-T-0291"
+    "sourceTemplateCode": "open_girth_drive",
+    "assemblyCode": "ASM-T-0597"
    },
    {
-    "code": "ME-PWT-GBX-004-ASM-004",
-    "name": "Air circulation and exhaust",
-    "technicalFamilyCode": "AIR",
+    "code": "ME-PWT-GBX-004-ASM-012",
+    "name": "Pinion support bearings and spacers",
+    "technicalFamilyCode": "BEARING",
     "sequence": 4,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "oven",
-    "assemblyCode": "ASM-T-0292"
+    "sourceTemplateCode": "open_girth_drive",
+    "assemblyCode": "ASM-T-0599"
    },
    {
-    "code": "ME-PWT-GBX-004-ASM-005",
-    "name": "Door and seals",
-    "technicalFamilyCode": "GUIDE",
+    "code": "ME-PWT-GBX-004-ASM-013",
+    "name": "Pinion support frame and anchorage",
+    "technicalFamilyCode": "FRAME",
     "sequence": 5,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "oven",
-    "assemblyCode": "ASM-T-0293"
+    "sourceTemplateCode": "open_girth_drive",
+    "assemblyCode": "ASM-T-0013"
    },
    {
-    "code": "ME-PWT-GBX-004-ASM-006",
-    "name": "Product supports or transport",
-    "technicalFamilyCode": "BELT",
+    "code": "ME-PWT-GBX-004-ASM-014",
+    "name": "Pinion drive coupling and guard",
+    "technicalFamilyCode": "ROT",
     "sequence": 6,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "oven",
-    "assemblyCode": "ASM-T-0294"
+    "sourceTemplateCode": "open_girth_drive",
+    "assemblyCode": "ASM-T-0569"
    },
    {
-    "code": "ME-PWT-GBX-004-ASM-007",
-    "name": "Overtemperature protection",
-    "technicalFamilyCode": "SAFE",
+    "code": "ME-PWT-GBX-004-ASM-015",
+    "name": "Reducer drive and coupling",
+    "technicalFamilyCode": "GEAR",
     "sequence": 7,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "oven",
-    "assemblyCode": "ASM-T-0295"
+    "sourceTemplateCode": "open_girth_drive",
+    "assemblyCode": "ASM-T-0712"
    },
    {
-    "code": "ME-PWT-GBX-004-ASM-008",
-    "name": "Insulation and external panels",
-    "technicalFamilyCode": "HEAT",
+    "code": "ME-PWT-GBX-004-ASM-016",
+    "name": "Open gear lubrication circuit",
+    "technicalFamilyCode": "LUBE",
     "sequence": 8,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "oven",
-    "assemblyCode": "ASM-T-0296"
+    "sourceTemplateCode": "open_girth_drive",
+    "assemblyCode": "ASM-T-0118"
+   },
+   {
+    "code": "ME-PWT-GBX-004-ASM-017",
+    "name": "Gear spray lubrication distribution",
+    "technicalFamilyCode": "LUBE",
+    "sequence": 9,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "open_girth_drive",
+    "assemblyCode": "ASM-T-0203"
+   },
+   {
+    "code": "ME-PWT-GBX-004-ASM-018",
+    "name": "Bearing temperature and vibration sensors",
+    "technicalFamilyCode": "SENSE",
+    "sequence": 10,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "open_girth_drive",
+    "assemblyCode": "ASM-T-0635"
+   },
+   {
+    "code": "ME-PWT-GBX-004-ASM-019",
+    "name": "Gear mesh guards and covers",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 11,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "open_girth_drive",
+    "assemblyCode": "ASM-T-0072"
+   },
+   {
+    "code": "ME-PWT-GBX-004-ASM-020",
+    "name": "Guard and access interlocks",
+    "technicalFamilyCode": "SAFE",
+    "sequence": 12,
+    "quantity": null,
+    "repeatable": true,
+    "required": false,
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
+    "mappingBasis": "CLASS_NAME",
+    "sourceTemplateCode": "open_girth_drive",
+    "assemblyCode": "ASM-T-0596"
    }
   ]
  },

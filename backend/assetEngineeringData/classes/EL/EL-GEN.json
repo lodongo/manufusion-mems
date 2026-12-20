@@ -1513,22 +1513,17 @@
    "PRF-MAINT",
    "PRF-ENVIRONMENT",
    "PRF-ELEC-SUPPLY",
-   "PRF-SWITCHGEAR",
-   "PRF-T-GENERATOR-SET"
+   "PRF-SWITCHGEAR"
   ],
   "specificAttributes": [
-   "ATT-ENR-003",
-   "ATT-ENR-001",
-   "ATT-ELC-007"
+   "ATT-ELC-035",
+   "ATT-ELC-003",
+   "ATT-ELC-001"
   ],
   "attributes": [
    "ATT-IDN-003",
    "ATT-IDN-004",
    "ATT-IDN-005",
-   "ATT-ENR-003",
-   "ATT-ENR-001",
-   "ATT-ELC-007",
-   "ATT-ENR-002",
    "ATT-IDN-001",
    "ATT-IDN-002",
    "ATT-IDN-014",
@@ -1598,19 +1593,14 @@
    "ATT-ELC-026",
    "ATT-ELC-032",
    "ATT-ELC-036",
-   "ATT-ELC-034",
-   "ATT-ENR-005",
-   "ATT-ENR-006",
-   "ATT-ENR-008"
+   "ATT-ELC-034"
   ],
   "requiredAttributes": [
    "ATT-IDN-003",
    "ATT-IDN-004",
    "ATT-IDN-005",
-   "ATT-ENR-003",
-   "ATT-ENR-001",
-   "ATT-ELC-007",
-   "ATT-ENR-002",
+   "ATT-ELC-035",
+   "ATT-ELC-003",
    "ATT-IDN-001",
    "ATT-IDN-014"
   ],
@@ -1620,8 +1610,8 @@
    "depreciable": true
   },
   "synonyms": [],
-  "attributeCount": 80,
-  "requiredAttributeCount": 9,
+  "attributeCount": 73,
+  "requiredAttributeCount": 7,
   "accountingIntegration": {
    "postingRuleKey": [
     "legalEntity",
@@ -1650,10 +1640,8 @@
     "ATT-IDN-003",
     "ATT-IDN-004",
     "ATT-IDN-005",
-    "ATT-ENR-003",
-    "ATT-ENR-001",
-    "ATT-ELC-007",
-    "ATT-ENR-002",
+    "ATT-ELC-035",
+    "ATT-ELC-003",
     "ATT-IDN-001",
     "ATT-IDN-014"
    ],
@@ -1667,9 +1655,9 @@
    "distinctInstancePolicy": "Same model and specification may represent distinct physical assets; enforce uniqueness on governed instance identifier within issuer/scope."
   },
   "setupGuidance": {
-   "id": "GENERATOR_SET",
-   "label": "Generating set",
-   "guidance": "The alternator plate gives kVA and kW; the rating basis (prime or standby) is on the genset data plate.",
+   "id": "SYNCHRONISING_PANEL",
+   "label": "Generator synchronising panel",
+   "guidance": "Identify the panel from the panel plate, wiring diagram and controller schedule. Confirm control voltage, frequency, synchronising inputs and breaker interfaces.",
    "providers": {
     "usual": [
      "OEM",
@@ -1687,10 +1675,8 @@
     "Manufacturer",
     "Model or product identifier",
     "Serial or registration number",
-    "Fuel / energy source",
-    "Rated electrical output",
-    "Rated apparent power",
-    "Rating basis",
+    "Control voltage",
+    "Frequency",
     "Asset name",
     "Lifecycle status"
    ]
@@ -1698,177 +1684,164 @@
   "maintenanceScope": {
    "scope": "ASSEMBLIES",
    "mappingBasis": "CLASS_NAME",
-   "assemblyCount": 13
+   "assemblyCount": 12
   },
   "assemblies": [
    {
-    "code": "EL-GEN-DSL-005-ASM-001",
-    "name": "Engine block and rotating assembly",
-    "technicalFamilyCode": "ROT",
+    "code": "EL-GEN-DSL-005-ASM-013",
+    "name": "Generator synchronising and load sharing controller",
+    "technicalFamilyCode": "CTRL",
     "sequence": 1,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "generator",
-    "assemblyCode": "ASM-T-0411"
+    "sourceTemplateCode": "generator_synchronising",
+    "assemblyCode": "ASM-T-0422"
    },
    {
-    "code": "EL-GEN-DSL-005-ASM-002",
-    "name": "Fuel injection and delivery",
-    "technicalFamilyCode": "FUEL",
+    "code": "EL-GEN-DSL-005-ASM-014",
+    "name": "Generator and bus CT and VT metering circuits",
+    "technicalFamilyCode": "METER",
     "sequence": 2,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "generator",
-    "assemblyCode": "ASM-T-0412"
+    "sourceTemplateCode": "generator_synchronising",
+    "assemblyCode": "ASM-T-0622"
    },
    {
-    "code": "EL-GEN-DSL-005-ASM-003",
-    "name": "Air intake and filtration",
-    "technicalFamilyCode": "FILTER",
+    "code": "EL-GEN-DSL-005-ASM-015",
+    "name": "Synchronism check protection relay and trip circuits",
+    "technicalFamilyCode": "CTRL",
     "sequence": 3,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "generator",
-    "assemblyCode": "ASM-T-0413"
+    "sourceTemplateCode": "generator_synchronising",
+    "assemblyCode": "ASM-T-0621"
    },
    {
-    "code": "EL-GEN-DSL-005-ASM-004",
-    "name": "Exhaust and silencer",
-    "technicalFamilyCode": "HEAT",
+    "code": "EL-GEN-DSL-005-ASM-016",
+    "name": "Generator breaker control contactors and interface",
+    "technicalFamilyCode": "ELEC",
     "sequence": 4,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "generator",
-    "assemblyCode": "ASM-T-0414"
+    "sourceTemplateCode": "generator_synchronising",
+    "assemblyCode": "ASM-T-0620"
    },
    {
-    "code": "EL-GEN-DSL-005-ASM-005",
-    "name": "Radiator and coolant circuit",
-    "technicalFamilyCode": "COOL",
+    "code": "EL-GEN-DSL-005-ASM-017",
+    "name": "Breaker closing interlocks and shutters",
+    "technicalFamilyCode": "SAFE",
     "sequence": 5,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "generator",
-    "assemblyCode": "ASM-T-0415"
+    "sourceTemplateCode": "generator_synchronising",
+    "assemblyCode": "ASM-T-0624"
    },
    {
-    "code": "EL-GEN-DSL-005-ASM-006",
-    "name": "Lubrication system",
-    "technicalFamilyCode": "LUBE",
+    "code": "EL-GEN-DSL-005-ASM-018",
+    "name": "Local controls and synchronism indication",
+    "technicalFamilyCode": "CTRL",
     "sequence": 6,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "generator",
-    "assemblyCode": "ASM-T-0321"
+    "sourceTemplateCode": "generator_synchronising",
+    "assemblyCode": "ASM-T-0627"
    },
    {
-    "code": "EL-GEN-DSL-005-ASM-007",
-    "name": "Alternator stator and rotor",
-    "technicalFamilyCode": "ELEC",
+    "code": "EL-GEN-DSL-005-ASM-019",
+    "name": "Auxiliary DC control power",
+    "technicalFamilyCode": "POWER",
     "sequence": 7,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "generator",
-    "assemblyCode": "ASM-T-0416"
+    "sourceTemplateCode": "generator_synchronising",
+    "assemblyCode": "ASM-T-0626"
    },
    {
-    "code": "EL-GEN-DSL-005-ASM-008",
-    "name": "Starter and battery",
-    "technicalFamilyCode": "BATTERY",
+    "code": "EL-GEN-DSL-005-ASM-020",
+    "name": "Control and metering cable terminations",
+    "technicalFamilyCode": "ELEC",
     "sequence": 8,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "generator",
-    "assemblyCode": "ASM-T-0417"
+    "sourceTemplateCode": "generator_synchronising",
+    "assemblyCode": "ASM-T-0623"
    },
    {
-    "code": "EL-GEN-DSL-005-ASM-009",
-    "name": "Governor and speed sensing",
-    "technicalFamilyCode": "CTRL",
+    "code": "EL-GEN-DSL-005-ASM-021",
+    "name": "Generator controller network interface",
+    "technicalFamilyCode": "DATA",
     "sequence": 9,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "generator",
-    "assemblyCode": "ASM-T-0418"
+    "sourceTemplateCode": "generator_synchronising",
+    "assemblyCode": "ASM-T-0838"
    },
    {
-    "code": "EL-GEN-DSL-005-ASM-010",
-    "name": "Automatic voltage regulator",
-    "technicalFamilyCode": "ELEC",
+    "code": "EL-GEN-DSL-005-ASM-022",
+    "name": "Panel enclosure ventilation",
+    "technicalFamilyCode": "AIR",
     "sequence": 10,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "generator",
-    "assemblyCode": "ASM-T-0419"
+    "sourceTemplateCode": "generator_synchronising",
+    "assemblyCode": "ASM-T-0625"
    },
    {
-    "code": "EL-GEN-DSL-005-ASM-011",
-    "name": "Output breaker and protection",
+    "code": "EL-GEN-DSL-005-ASM-023",
+    "name": "Protective earthing and bonding",
     "technicalFamilyCode": "ELEC",
     "sequence": 11,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "generator",
-    "assemblyCode": "ASM-T-0420"
+    "sourceTemplateCode": "generator_synchronising",
+    "assemblyCode": "ASM-T-0038"
    },
    {
-    "code": "EL-GEN-DSL-005-ASM-012",
-    "name": "Vibration isolation and baseframe",
-    "technicalFamilyCode": "FRAME",
+    "code": "EL-GEN-DSL-005-ASM-024",
+    "name": "Controller configuration and backup records",
+    "technicalFamilyCode": "DATA",
     "sequence": 12,
     "quantity": null,
     "repeatable": true,
     "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
+    "applicability": "Include only where fitted, using the installed configuration and quantity.",
     "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "generator",
-    "assemblyCode": "ASM-T-0421"
-   },
-   {
-    "code": "EL-GEN-DSL-005-ASM-013",
-    "name": "Automatic transfer or synchronization",
-    "technicalFamilyCode": "CTRL",
-    "sequence": 13,
-    "quantity": null,
-    "repeatable": true,
-    "required": false,
-    "applicability": "Fit where the installed equipment has this assembly; set the quantity per equipment.",
-    "mappingBasis": "CLASS_NAME",
-    "sourceTemplateCode": "generator",
-    "assemblyCode": "ASM-T-0422"
+    "sourceTemplateCode": "generator_synchronising",
+    "assemblyCode": "ASM-T-0403"
    }
   ]
  },

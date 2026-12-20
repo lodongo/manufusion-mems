@@ -36,6 +36,12 @@
    "name": "Specialist maintenance plan per item",
    "managedBy": "Engineering: a specialist defines a local maintenance plan for each item, or reclassifies it",
    "reason": "Unclassified or one-off equipment has no standard assemblies. Engineering defines a local maintenance plan for each registered item with the OEM or a specialist, and reclassifies it into a defined class when one fits."
+  },
+  "AIRCRAFT_ENGINE": {
+   "mode": "SPECIALIST_PLAN",
+   "name": "Aircraft engine specialist programme",
+   "managedBy": "Aviation engineering under the applicable approved engine maintenance programme",
+   "reason": "A separately tracked engine has its own serial number, operating history, cycles, component limits and overhaul records. Use the approved configuration for that engine model. Record airframe installation separately through the parent asset link."
   }
  },
  "classes": {
@@ -138,6 +144,7 @@
   "LP-LND-PAR-009": "LAND",
   "LP-LND-PAR-010": "LAND",
   "LP-LND-PAR-011": "LAND",
+  "TR-AVN-ACF-005": "AIRCRAFT_ENGINE",
   "XX-UNI-UNI-001": "INTANGIBLE_RIGHT",
   "XX-UNT-UNT-001": "SPECIALIST_PLAN",
   "XX-UNT-UNT-002": "SPECIALIST_PLAN",
