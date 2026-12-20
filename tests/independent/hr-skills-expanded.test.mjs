@@ -24,12 +24,12 @@ test('all industries and skill hierarchy categories are present', () => {
 test('replacement cannot silently give legacy role skills a different meaning', () => {
   assert.ok(HR_SKILL_EXPANDED.every(x => x.code.startsWith('HR_NSK_')||x.code.startsWith('HR_MSK_')));
   assert.equal(HR_SKILL_EXPANDED.filter(x=>x.code.startsWith('HR_NSK_')).length,2600);
-  assert.equal(HR_SKILL_EXPANDED.filter(x=>x.code.startsWith('HR_MSK_')).length,420);
+  assert.equal(HR_SKILL_EXPANDED.filter(x=>x.code.startsWith('HR_MSK_')).length,600);
   assert.ok(HR_SKILL_EXPANDED.every(x => !x.code.startsWith('HR_SK_')));
 });
 
 test('expanded technical topics retain stable identifiers and complete hierarchy',()=>{
- assert.equal(HR_SKILL_EXPANDED.length,3020);
+ assert.equal(HR_SKILL_EXPANDED.length,3200);
  for(const code of ['HR_MSK_101_001','HR_MSK_106_001','HR_MSK_107_001','HR_MSK_110_001'])assert.ok(HR_SKILL_EXPANDED.some(s=>s.code===code&&s.category&&s.subcategory&&s.description));
 });
 
