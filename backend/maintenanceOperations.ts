@@ -1,6 +1,8 @@
+import {workRolePlan,validateRoleTeam} from '../src/shared/workOrderRoles';
 import {trainingCoverage} from './maintenanceTrainingCore';
 import {normalizeDisciplineRequirements} from '../src/shared/disciplineRequirements';
-import {effectiveSafetyItems} from './safConfiguration';
+import {SAF_DEFAULT_LISTS} from './safDefaults';
+import {effectiveSafetyItems,safetyCatalogue as safetyDefinitions} from './safConfiguration';
 import {pmPastUnassigned,pmStoredZone,pmPaperPlanningScope,pmNeedsPlanning} from './maintenancePmPlanningScope';
 import {taskClassificationVerdict} from './safTaskDecision';
 import {calledScheduleDetails} from './maintenancePmCalledDetails';
@@ -26,7 +28,7 @@ import {stateOf,transitionPatch,shortWorkOrderStatus,type FactSet} from './maint
 import {responsibilityData,responsibilityFor,groupFields,approvalPreviewFor} from './maintenanceResponsibility';
 import { createHash } from 'node:crypto';
 import {pmRole} from './maintenancePmGovernance';
-import {windowInsight,windowGanttSettings,windowReschedule} from './maintenanceWindowPlanning';
+import {isCorrective,openCorrectiveWeeks,correctiveDates,windowInsight,windowGanttSettings,windowReschedule} from './maintenanceWindowPlanning';
 import type {PmAction} from './maintenancePmActivityCatalog';
 import { bypass } from './testModeCore';
 import { stableJson,requireAt,PERMS } from './scopeGuard';
@@ -77,7 +79,8 @@ import { maxStepMinutes, stepProgress, taskSteps } from '../src/shared/taskSteps
 import { workOrderPath } from './maintenancePath';
 import { settleWorkOrder } from './maintenanceSettlement';
 import { relaxSafety, safetyBypassActive, safetyBypassInForce } from './maintenanceSafetyBypass';
-import { postingPlanView, verifiedPostingPlan } from './maintenancePostingPlan';
+import {slipForReservation,refreshPlannedSlips} from './storesIssueVouchers';
+import { postingPlanView, verifiedPostingPlan, planningAccounts, checkedSplit } from './maintenancePostingPlan';
 import {
     closurePrerequisites,
     isRequestClosureOrder,
@@ -206,6 +209,18 @@ async function productionLine(ctx: OrgContext, wo: Doc) {
     if (!line || !['work_center', 'equipment', 'cost_center'].includes(str(line.data.level)) || !path.includes(str(wo.data.siteId)))
         throw new HttpError(409, 'The production-line mapping must reference a designated line node in the same site.');
     return { id, name: str(line.data.name), path };
+}
+// Resolve saved identifiers against current and historical SAF descriptions.
+async function riskDisplay(ctx:OrgContext,tasks:Obj[]){
+    const keys=['hazards','impacts','injuryNatures','controlMeasures','hazardMitigations','permitTypes'] as const;
+    const matrix=object((await getDoc(root(ctx)+'/saf/risk_matrix'))?.data.configuration);
+    const needed=new Set(tasks.flatMap(t=>rows(t.risk).flatMap(r=>[r.controls,r.hazard,r.impact,r.permit,r.precautions].flatMap(v=>str(v).split(/[;,\n]/).map(x=>x.trim())))));
+    const lists=needed.size?await Promise.all(keys.map(k=>safetyDefinitions(ctx.orgId,k))):[];
+    const fallback=needed.size?keys.flatMap(k=>rows(SAF_DEFAULT_LISTS.find(l=>l.key===k)?.items)):[];
+    const labels=Object.fromEntries([...fallback,...lists.flatMap(l=>l.items)]
+        .filter(i=>needed.has(str(i.code))&&(str(i.label)||str(i.description)))
+        .map(i=>[str(i.code),str(i.label)||str(i.description)]));
+    return {factors:matrix.factors||defaultMaintenanceRiskMatrix.factors,labels};
 }
 async function safetyCatalogue(ctx:OrgContext) {
     const out: Obj = {};
@@ -370,7 +385,9 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
         const planning = object(object(wo.data.taskPlanning)[str(t.id)]),
             allocation = object(planning.allocation);
         if (
-            texts(allocation.personnel).length < directHeadcount(t)+rows(allocation.overheadRoles??t.overheadRoles).reduce((n,r)=>n+Number(r.persons),0) ||
+            texts(allocation.personnel).length < (rows(allocation.roleTeam).length
+                ?workRolePlan(t,allocation.overheadRoles,allocation.taskRoles,[]).required
+                :directHeadcount(t)+rows(allocation.overheadRoles??t.overheadRoles).reduce((n,r)=>n+Number(r.persons),0)) ||
             allocation.competenciesConfirmed !== true
         )
             problems.push(`${str(t.description)}: allocate qualified personnel and confirm competencies.`);
@@ -706,7 +723,8 @@ async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
     if (action === 'verify_posting') {
         if (wo.data.source === 'preventive_maintenance') throw new HttpError(409, 'PM work posts through the stores issue voucher confirmation.');
         const plan = await verifiedPostingPlan(ctx, wo, b as Obj, name(ctx));
-        await saveWo(ctx, wo, { postingPlan: plan }, 'plan.posting_verified', `${rows(plan.split).map((x) => `${str(x.code)} ${Number(x.pct)}%`).join(', ')} · ${rows(plan.spares).length} spare GL account(s) verified`.slice(0, 300));
+        await saveWo(ctx, wo, { postingPlan: plan }, 'plan.posting_verified', `${rows(plan.split).map((x) => `${str(x.code)} ${Number(x.pct)}%`).join(', ')} · ${rows(plan.spares).map(s=>str(s.glCode)).join(', ')} spare GL account(s) verified`.slice(0, 300));
+        await refreshPlannedSlips(ctx,wo,plan);
         return { ok: true };
     }
     if (action === 'confirm_readiness') {
@@ -842,7 +860,9 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
         if(rawOverhead.length>30||new Set(rawOverhead.map(r=>str(r.roleCode))).size!==rawOverhead.length)throw new HttpError(400,'Duplicate or excessive overhead roles.');
         const roles=new Map((await assessmentExecutionRoles(ctx,wo)).roles.map(r=>[r.code,r]));
         const overheadRoles=rawOverhead.map(r=>{const role=roles.get(str(r.roleCode)),persons=Number(r.persons),hours=wo.data.source==='preventive_maintenance'?Number(task.hours):Number(r.hours);if(!role||!Number.isInteger(persons)||persons<1||persons>50||!Number.isFinite(hours)||hours<.25||hours>2000)throw new HttpError(400,'Choose a valid work group overhead role, headcount and hours.');return {roleCode:role.code,roleLabel:role.label,persons,hours};});
-        const directPersons=directHeadcount(task);
+        const rolePlan=workRolePlan(task,overheadRoles,b.taskRoles,[...roles.values()]);
+        const scoped=wo.data.source!=='preventive_maintenance'&&rolePlan.direct.length>0;
+        const directPersons=scoped?rolePlan.demand.filter(r=>!r.overhead).reduce((n,r)=>n+r.persons,0):directHeadcount(task);
         const previousOverhead=rows(object(p.allocation).overheadRoles??task.overheadRoles);
         const overheadChanged=JSON.stringify(overheadRoles)!==JSON.stringify(previousOverhead);
         if(overheadChanged&&str(object(wo.data.costApproval).status)==='pending'){
@@ -857,6 +877,11 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
         const pool = await workGroupResourcePool(ctx.orgId, wo);
         const outside = requireOutsideGroupOptIn(ids, pool.people, b.includeOutsideGroup);
         const executionPool=await capacityContext(ctx);if(executionPool.active&&ids.some(id=>!executionPool.artisans.some(a=>a.id===id)))throw new HttpError(409,'All assigned employees must hold an active maintenance execution role.');
+        let positions=null;
+        if(scoped){
+            try{positions=validateRoleTeam(rolePlan,b.roleTeam,executionPool.artisans,ids);}
+            catch(e){throw new HttpError(400,e instanceof Error?e.message:'Check the planned roles and employees.');}
+        }
         for (const id of ids) identifier(id);
         let pmVerification:Obj|null=null;
         if(wo.data.source==='preventive_maintenance'){
@@ -889,6 +914,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
                         ...p,
                         allocation: {
                             personnel: ids,
+                            ...(positions||{}),
                             overheadRoles,
                             workGroupId: pool.group?.id || '',
                             workGroupCode: pool.group?.code || '',
@@ -900,7 +926,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
                             trainingTag:trainingRequirements.length>0,trainingRequirements,
                             ...(skillGaps.length ? { skillGaps, skillGapsAcknowledged: { at: nowIso(), by: ctx.uid, name: name(ctx) } } : { skillGaps: [] }),
                             ...(pmVerification?{pmVerification}:{}),
-                            notes: requiredText(b.note, 'Allocation evidence'),
+                            notes: str(b.note).trim().slice(0,2000),
                             by: ctx.uid,
                             at: nowIso(),
                         },
@@ -911,7 +937,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
                 plannedByName: name(ctx),
             },
             'task.resources.allocated',
-            (pool.group?.code || 'No work group configured') + (outside.length ? ' · Outside group (explicitly selected): ' + outside.join(', ') : ' · Work group team only')+(pmVerification&&texts(pmVerification.warnings).length?' · Planner-confirmed despite: '+texts(pmVerification.warnings).join('; ').slice(0,600):'')+(skillGaps.length?' · Competency gap acknowledged: '+skillGaps.map(x=>x.label).join(', '):''),
+            (pool.group?.code || 'No work group configured') + (positions?' · '+positions.taskRoles.map(r=>r.key+' '+r.assessed+' → '+r.roleCode+' '+r.personnel.join(',')).join(' | ').slice(0,700):'') + (outside.length ? ' · Outside group (explicitly selected): ' + outside.join(', ') : ' · Work group team only')+(pmVerification&&texts(pmVerification.warnings).length?' · Planner-confirmed despite: '+texts(pmVerification.warnings).join('; ').slice(0,600):'')+(skillGaps.length?' · Competency gap acknowledged: '+skillGaps.map(x=>x.label).join(', '):''),
         );
         return { ok: true };
     }
@@ -1001,6 +1027,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
         if (!spare) throw new HttpError(400, 'Select a spare requirement.');
         await reserveTaskSpare(ctx, wo, task, spare, previous);
         await event(ctx, 'task.spare.reserved', wo.id, str(task.id));
+        if(b.createSlip===true)return {ok:true,slipIds:await slipForReservation(ctx,wo,maintenanceKey(wo.id,str(task.id),str(spare.id)),str(b.receivedBy),str(wo.data.scheduledStart))};
         return { ok: true };
     } else if (action === 'secure_spare' || (action === 'procure' && spare)) {
         // Warehouse first: reserve what is usable and uncommitted, then cover only the shortage, by linking an
@@ -1028,10 +1055,14 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
         const cp = object(object(current.data.taskPlanning)[str(task.id)]),
             cur = object(cp[str(spare.id)]);
         state = { ...cur, materialId, warehouseId };
+        // A reservation can succeed even if the remaining purchase still needs a GL.
+        // Give Stores a slip for the reserved balance and reuse it on retry.
+        const slipIds=action==='secure_spare'&&Number(reservation?.data.qty)>0
+            ?await slipForReservation(ctx,current,key,str(b.receivedBy),str(b.dateRequired)||str(current.data.scheduledStart)):[];
         if (!shortage) {
             if (action === 'procure') throw new HttpError(409, 'No shortage remains.');
             await event(ctx, 'task.spare.secured', wo.id, `${str(task.id)}/${str(spare.id)} reserved in full`);
-            return { ok: true, reserved, shortage: 0 };
+            return { ok: true, reserved, shortage: 0,slipIds };
         }
         const linkDoc = await getDoc(linkPath(ctx.orgId, key));
         const trace = linkDoc && linkDoc.data.status === 'active' ? (await procurementTrace(ctx.orgId, [str(linkDoc.data.requirementId)])).get(str(linkDoc.data.requirementId)) : undefined;
@@ -1051,7 +1082,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
                 kind = 'replenishment';
             } else {
                 const uom = PROCUREMENT_UNITS.find((u) => u.active && u.selectable && (u.code === str(spare.uom) || u.code === str(m.data.uom) || u.symbol.toLowerCase() === str(spare.uom).toLowerCase()));
-                if (!str(b.glCode)) throw new HttpError(400, `No open supply covers the shortage of ${shortage}. Choose the GL account and date required to raise the purchase requirement.`);
+                if (!str(b.glCode)) throw new HttpError(400, (slipIds.length?'Reserved stock is on Stores issue slip '+slipIds.join(', ')+'. ':'')+`No open supply covers the shortage of ${shortage}. Choose the GL account and date required to raise the purchase requirement.`);
                 requirePostingVerified(b);
                 requirementId = await createMaintenanceRequirement(
                     ctx,
@@ -1096,7 +1127,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
             },
         ]);
         state = { ...state, requirementId, supplyKind: kind, status: kind === 'replenishment' ? 'linked_replenishment' : 'awaiting_procurement' };
-        result = { requirementId, kind, reserved, shortage };
+        result = { requirementId, kind, reserved, shortage,slipIds };
         wo = current;
     } else if (action === 'service_sourcing') {
         // The planner confirms the supplier category and a qualified registered vendor, or routes the need to
@@ -1560,6 +1591,7 @@ async function windowAction(ctx: OrgContext, action: string) {
             workOrders: snapshot.workOrders,
             fingerprint: snapshot.fingerprint,
             safetyCatalogue: await safetyCatalogue(ctx),
+            riskDisplay:await riskDisplay(ctx,rows(snapshot.workOrders).flatMap(w=>rows(w.tasks))),
             approvedSnapshot: snapshot,
         };
     }
@@ -1576,6 +1608,7 @@ async function windowAction(ctx: OrgContext, action: string) {
             })),
             fingerprint: c.fingerprint,
             safetyCatalogue: await safetyCatalogue(ctx),
+            riskDisplay:await riskDisplay(ctx,[...c.wos.flatMap(tasksOf),...rows(object(w.data.approvedReport).workOrders).flatMap(w=>rows(w.tasks))]),
             approvedSnapshot: w.data.approvedReport || null,
         };
     if (['approve_engineering', 'approve_safety', 'reject_window', 'authorize_window'].includes(action))
@@ -1977,6 +2010,9 @@ function closureProcurementWrites(ctx:OrgContext,check:Awaited<ReturnType<typeof
     for(const r of check.cancellableRequisitions)cancel('procurement_requisitions',r,{orderId:'',orderNumber:''});
     for(const req of check.owned.filter(x=>!['cancelled','rejected'].includes(str(x.data.status))&&!check.heldIds.has(x.id)))cancel('procurement_requirements',req);
     return writes;
+}
+function incidentReportingOpen(wo:Doc){
+    return !!wo.data.startedAt||Object.values(object(wo.data.taskExecution)).some(v=>!!object(v).startedAt||!!object(v).physicalFinishedAt);
 }
 function earlyExecutionStarted(wo:Doc){return !!wo.data.startedAt||Object.values(object(wo.data.taskExecution)).some(v=>!!object(v).startedAt||['in_progress','blocked','awaiting_feedback','completed'].includes(str(object(v).status)));}
 async function ensureEarlyActuals(ctx:OrgContext,wo:Doc){
@@ -2716,6 +2752,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         return finalizeSafetyClosure(ctx,signed);
     }
     if (action === 'report_incident') {
+        if(!incidentReportingOpen(wo))throw new HttpError(409,'Work order incident reporting opens when execution starts.');
         await authority(ctx, wo, 'MNT.WO.safety', 'MNT.SAFETY.SIGNOFF');
         const id = 'INC_' + maintenanceKey(wo.id, nowIso(), ctx.uid).slice(0, 16);
         const data: Obj = {
@@ -2929,10 +2966,20 @@ export async function maintenanceOperations(ctx: OrgContext) {
             }));
             return {id:w.id,title:str(w.data.title),equipmentName:str(w.data.equipmentName),equipmentNumber:str(w.data.equipmentNumber),weekStart:str(w.data.weekStart),weekEnd:str(w.data.weekEnd),timeZone:str(w.data.timeZone)||'UTC',workOrderIds:orders.map(o=>o.id),activities};
         });
+        const cmWeeklyWindows=(await listDocs(root(ctx)+'/maintenance_cm_windows')).filter(w=>canAt(ctx,'MNT.view',texts(w.data.path),scope)).flatMap(w=>{
+            const ids=new Set(texts(w.data.workOrderIds));
+            const orders=wos.filter(o=>ids.has(o.id)&&correctiveDates(o,w).length>0);
+            const activities=orders.flatMap(o=>tasksOf(o).map(t=>{
+                const taskId=str(t.id),windowId=str(object(o.data.taskWindows)[taskId]);
+                const booked=windows.some(x=>x.id===windowId&&str(x.data.date)>=str(w.data.weekStart)&&str(x.data.date)<=str(w.data.weekEnd)&&!['cancelled','superseded','rejected'].includes(str(x.data.status)));
+                return {woCode:o.id,taskId,activity:str(t.title)||str(t.description),scopeDates:correctiveDates(o,w),windowId:booked?windowId:''};
+            }));
+            return orders.length?[{id:w.id,model:'cm_weekly_planning',title:str(w.data.title),equipmentName:str(w.data.equipmentName),equipmentNumber:str(w.data.equipmentNumber),weekStart:str(w.data.weekStart),weekEnd:str(w.data.weekEnd),timeZone:str(w.data.timeZone),workOrderIds:orders.map(o=>o.id),activities}]:[];
+        });
         const people=await Promise.all([...personIds].map(async id=>{const u=await getDoc('users/'+id);return [id,[str(u?.data.firstName),str(u?.data.lastName)].filter(Boolean).join(' ')||id];}));
         return {
             orders: items,
-            pmWeeklyWindows,pmWeeklyPeople:Object.fromEntries(people),
+            cmWeeklyWindows,pmWeeklyWindows,pmWeeklyPeople:Object.fromEntries(people),
             testModeOverride: ctx.role==='org_super_admin' && ctx.testMode===true,
             windows: windows.map((w) => ({
                 id: w.id,
@@ -3024,6 +3071,8 @@ export async function maintenanceOperations(ctx: OrgContext) {
             !object(wo.data.earlyClosureRequest).at&&!earlyExecutionStarted(wo)&&!earlyCheck?.blocked.length&&canAt(ctx, 'MNT.WO.cancel', recordPath(wo), await scopeOf(ctx));
         const users = await runQuery({ from: [{ collectionId: 'users' }], where: fieldEq('orgId', ctx.orgId) });
         const pool=await workGroupResourcePool(ctx.orgId,wo,users);
+        const rolePeople=wo.data.source!=='preventive_maintenance'&&permissions.plan&&tasksOf(wo).some(t=>rows(t.internalRoleRequirements).length||Array.isArray(t.subtaskRoles))
+            ?(await capacityContext(ctx)).artisans:[];
         const workflow=await getDoc(`${root(ctx)}/maintenance_workflow_settings/default`);
         const reviewRole=configuredMaintenanceRole(ctx,'MNT.ASSESS.REVIEW',recordPath(wo),workflow?.data.approverRoles);
         const routing=await responsibilityData(ctx,true),approvalKey=object(wo.data.technicalClosurePending).at?'technicalClosure':approvalStage&&stageReached(wo.data,approvalStage)&&stageApprovalPending(wo.data,approvalStage)||wo.data.workflowCode==='WO020'?'workOrder':null;
@@ -3040,6 +3089,8 @@ export async function maintenanceOperations(ctx: OrgContext) {
             closureRcaDocuments:object(wo.data.closureFeedback).rcaRequired===true&&!object(wo.data.closureRca).at?(await listDocs(root(ctx)+'/drkms_documents')).filter(doc=>publishedClosureRca(doc.data,wo.id)).map(doc=>({id:doc.id,title:str(doc.data.title)||doc.id})):[],
             currentUserName:name(ctx),
             closureBreakdown:isBreakdown(wo.data),
+            riskDisplay:await riskDisplay(ctx,tasksOf(wo)),
+            executionStarted:incidentReportingOpen(wo),corrective:isCorrective(wo),
             maintenanceCycle:cycle,
             windowClosureManaged:await windowManagedClosure(ctx,wo),
             startDateMoves:startDateMoves(wo.data),
@@ -3072,7 +3123,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             testModeOverride: ctx.role==='org_super_admin' && ctx.testMode===true,
             currentUserId: ctx.uid,
             workGroup: pool.group,
-            people: pool.people,
+            people: pool.people.map(p=>({...p,positions:rolePeople.find(a=>a.id===p.id)?.positions||[]})),
             issues: (await listDocs(`${root(ctx)}/goods_issues`))
                 .filter((i) => i.data.workOrderId === wo.id)
                 .map((i) => ({ id: i.id, ...i.data })),
@@ -3539,6 +3590,22 @@ export async function maintenanceOperations(ctx: OrgContext) {
             return windowSave({...ctx,body:{action:'save_window',equipmentId:str(wo.data.unitId),workOrderIds:[wo.id],tasks:[{woCode:wo.id,taskId:tid}],date:part('year')+'-'+part('month')+'-'+part('day'),startTime:part('hour')+':'+part('minute'),timeZone:cycle.timeZone,durationHours,manualOffsets:{[wo.id+'_'+tid]:0},pmConfirmedState:str(o.requiredMachineState)}});
         }
         const wo = await order(ctx, b.code);
+        if(action==='open_cm_window'){
+            if(isWindowFreeOrder(wo.data))throw new HttpError(409,'This order does not use a maintenance window.');
+            return openCorrectiveWeeks(ctx,wo,planningDeps());
+        }
+        if(action==='posting_accounts'){
+            await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
+            const cc=str(wo.data.costCenterId),wh=str(b.warehouseId);
+            if(wh){
+                await maintenancePermission(ctx,'INV.issue',await nodePath(ctx.orgId,identifier(wh)));
+                if(!tasksOf(wo).some(t=>rows(t.spares).some(s=>s.id===b.spareId&&t.id===b.taskId)))
+                    throw new HttpError(400,'Choose a spare on this work order.');
+                return {accounts:await planningAccounts(ctx.orgId,[wh],false)};
+            }
+            const split=await checkedSplit(ctx.orgId,cc,b.split);
+            return {accounts:await planningAccounts(ctx.orgId,split.map(s=>s.ccId),b.purchase!==true)};
+        }
         if(action==='reassess'&&wo.data.source==='preventive_maintenance')throw new HttpError(409,'Catalogue PM scope is locked; use planning risk and resource controls.');
         if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'A closed or cancelled work order cannot be modified.');
         if(object(wo.data.earlyClosureRequest).at&&['match_spare','candidate','reserve','procure','secure_spare','service_sourcing','secure_service','allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','lock_schedule','review_risk','submit_cost','confirm_readiness','reassess','return_to_planning'].includes(action))throw new HttpError(409,'Work order is pending early closure. Resource and scope changes are locked.');
@@ -3551,6 +3618,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
         if(action!=='skill_check')await syncOrderAfter(ctx,wo.id,action);return result;
     };
     if(['pm_common_plan_read','pm_reference_safety_setup','pm_planning_risk_setup','skill_check'].includes(action))return runOperation();
+    if(action==='posting_accounts')return runOperation();
     return withLock(ctx.orgId,'maintenance_operations',runOperation);
 }
 export const maintenanceOperationRoutes = {

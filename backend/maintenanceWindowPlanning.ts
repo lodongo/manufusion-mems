@@ -14,6 +14,8 @@ import {getMaintenanceCycle,localDate} from './maintenanceCycle';
 import {pmAllocationFindings} from './maintenancePmPersonnelCore';
 import {identifier,object,rows,texts} from './maintenanceDomain';
 import {normalizeGanttSettings,taskOrderViolations} from '../src/shared/maintenanceWindowPlan';
+import {weeklyWindow,civilDate} from './preventiveMaintenanceCore';
+import {pmWindowId} from './preventiveMaintenanceCallCore';
 import {stepProgress,taskSteps} from '../src/shared/taskSteps';
 
 type Deps={
@@ -35,8 +37,60 @@ const weekOf=(day:string,startDay:number)=>{const dow=new Date(day+'T00:00:00Z')
 const ACTIVE_WINDOW=['scheduled','authorized','in_progress','completed','draft'];
 const userName=async(id:string)=>{const u=await getDoc('users/'+id);return [str(u?.data.firstName),str(u?.data.lastName)].filter(Boolean).join(' ')||id;};
 
+export function isCorrective(wo:Doc){
+ const code=str(wo.data.maintenanceCategoryCode);
+ return wo.data.source!=='preventive_maintenance'&&(code==='MT03'||(!code&&(str(wo.data.maintenanceSubcategoryCode).startsWith('MT03.')||wo.data.maintenanceTypeCode==='MAI-002')));
+}
+export function correctiveDates(wo:Doc,window:Doc){
+ if(!isCorrective(wo)||wo.data.status==='cancelled'||wo.data.unitId!==window.data.equipmentId)return [];
+ const start=str(wo.data.scheduledStart),end=str(wo.data.scheduledEnd);
+ return Array.from({length:7},(_,i)=>addDay(str(window.data.weekStart),i)).filter(d=>d>=start&&d<=end);
+}
+export function correctiveWeeks(wo:Doc,firstDay:number){
+ const start=str(wo.data.scheduledStart),end=str(wo.data.scheduledEnd),equipmentId=str(wo.data.unitId);
+ if(!isCorrective(wo)||!equipmentId)throw new HttpError(409,'Choose a corrective work order with equipment.');
+ try{civilDate(start);civilDate(end);if(end<start)throw Error();}catch{throw new HttpError(409,'Set the scheduled start and end dates in Planning first.');}
+ const equipmentNumber=str(wo.data.assetTag)||str(wo.data.unitCode)||equipmentId;
+ const weeks=[];
+ for(let d=start;d<=end;){
+  if(weeks.length>=480)throw new HttpError(400,'The schedule exceeds 480 weeks. Check the scheduled dates.');
+  const w=weeklyWindow(d,firstDay,0,equipmentNumber),prefix=String(w.week).padStart(2,'0')+'_CM_';
+  weeks.push({id:prefix+w.year+'_'+pmWindowId(equipmentId,w.start),title:prefix+equipmentNumber,
+   equipmentId,equipmentNumber,equipmentName:str(wo.data.unitName),weekStart:w.start,weekEnd:w.end});
+  d=addDay(w.end,1);
+ }
+ return weeks;
+}
+// Daily scope is derived from the scheduled range. A weekly parent never
+// issues stock, creates task executions or reserves personnel by itself.
+export async function openCorrectiveWeeks(ctx:OrgContext,wo:Doc,deps:Deps){
+ const cycle=await getMaintenanceCycle(ctx),scope=await scopeOf(ctx);
+ const weeks=correctiveWeeks(wo,cycle.startDay),path=texts(wo.data.path);
+ if(!canAt(ctx,'MNT.view',path,scope))throw new HttpError(403,'Work order access required.');
+ const writes=[];
+ for(const week of weeks){
+  const docPath=root(ctx)+'/maintenance_cm_windows/'+week.id,old=await getDoc(docPath);
+  if(old&&(!canAt(ctx,'MNT.view',texts(old.data.path),scope)||old.data.equipmentId!==week.equipmentId))throw new HttpError(403,'Window access required.');
+  const ids=texts(old?.data.workOrderIds);
+  if(ids.includes(wo.id))continue;
+  if(['closed','cancelled'].includes(str(wo.data.status))||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'This work order is closed to planning.');
+  if(!writes.length){
+   if(canAt(ctx,'MNT.WO.plan',path,scope))await deps.authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
+   else await deps.authority(ctx,wo,'MNT.WO.schedule',deps.scheduleGate(ctx,wo));
+  }
+  const link={workOrderIds:[...ids,wo.id],updatedAt:nowIso(),updatedBy:ctx.uid};
+  writes.push(old?{path:docPath,fields:link,mask:Object.keys(link),updateTime:old.updateTime}:
+    {path:docPath,fields:{...week,...link,model:'cm_weekly_planning',path,status:'planning',timeZone:cycle.timeZone,createdBy:ctx.uid,createdAt:link.updatedAt},exists:false});
+ }
+ if(writes.length){
+  await commit(writes);
+  await deps.event(ctx,'window.cm_planned',wo.id,weeks.map(w=>w.title+' '+w.weekStart).join(', ').slice(0,900));
+ }
+ return {windowId:weeks[0].id,windowIds:weeks.map(w=>w.id)};
+}
 async function weeklyDoc(ctx:OrgContext,id:unknown){
- const d=await getDoc(root(ctx)+'/maintenance_pm_windows/'+identifier(id));
+ const key=identifier(id),collection=/^[0-9]{2}_CM_/.test(key)?'maintenance_cm_windows':'maintenance_pm_windows';
+ const d=await getDoc(root(ctx)+'/'+collection+'/'+key);
  if(!d||!canAt(ctx,'MNT.view',texts(d.data.path),await scopeOf(ctx)))throw new HttpError(404,'Weekly maintenance window not found.');
  return d;
 }
@@ -49,8 +103,9 @@ export async function windowInsight(ctx:OrgContext,deps:Deps){
  if(kind==='execution'){doc=await deps.currentWindow(ctx,b.windowId);zone=str(doc.data.timeZone)||cycle.timeZone;equipmentId=str(doc.data.equipmentId);path=texts(doc.data.path);orderIds=texts(doc.data.workOrderIds);weekStart=weekOf(str(doc.data.date)||localDate(new Date(str(doc.data.start)),zone),cycle.startDay);}
  else{doc=await weeklyDoc(ctx,b.windowId);zone=str(doc.data.timeZone)||cycle.timeZone;equipmentId=str(doc.data.equipmentId);path=texts(doc.data.path);orderIds=texts(doc.data.workOrderIds);weekStart=str(doc.data.weekStart)||weekOf(cycle.today,cycle.startDay);}
  const days=Array.from({length:7},(_,i)=>addDay(weekStart,i));
- const wos=(await Promise.all(orderIds.map(id=>deps.internalOrder(ctx,id).catch(()=>null)))).filter((w):w is Doc=>!!w&&canAt(ctx,'MNT.view',texts(w.data.path),scope));
- const children=kind==='execution'?[doc]:allWindows.filter(w=>!['cancelled','superseded','rejected'].includes(str(w.data.status))&&texts(w.data.workOrderIds).some(id=>orderIds.includes(id)));
+ const corrective=doc.data.model==='cm_weekly_planning';
+ const wos=(await Promise.all(orderIds.map(id=>deps.internalOrder(ctx,id).catch(()=>null)))).filter((w):w is Doc=>!!w&&canAt(ctx,'MNT.view',texts(w.data.path),scope)&&(!corrective||correctiveDates(w,doc).length>0));
+ const children=kind==='execution'?[doc]:allWindows.filter(w=>!['cancelled','superseded','rejected'].includes(str(w.data.status))&&(!corrective||days.includes(str(w.data.date)))&&texts(w.data.workOrderIds).some(id=>wos.some(wo=>wo.id===id)));
  const activities:Obj[]=[];
  for(const wo of wos){const list=tasksOf(wo);list.forEach((t,seq)=>{const tid=str(t.id),exec=object(object(wo.data.taskExecution)[tid]),allocation=object(object(object(wo.data.taskPlanning)[tid]).allocation);
   const child=children.find(w=>rows(object(w.data.schedule).tasks).some(s=>s.woCode===wo.id&&s.taskId===tid&&!s.safety));
@@ -59,7 +114,7 @@ export async function windowInsight(ctx:OrgContext,deps:Deps){
   const verified=object(allocation.pmVerification),verifiedAt=Date.parse(str(verified.start));
   const start=slot&&Number.isFinite(base)?base+Number(slot.start)*HOUR:Number.isFinite(verifiedAt)?verifiedAt:null,hours=slot?Math.max(0.25,Number(slot.finish)-Number(slot.start)):Math.max(0.25,Number(t.hours)||0.25);
   const occ=rows(wo.data.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===tid);
-  activities.push({key:wo.id+'_'+tid,woCode:wo.id,taskId:tid,title:str(t.title)||str(t.description)||tid,hours,start,personnel:slot?texts(slot.personnel):texts(allocation.personnel),seq,status:str(exec.status)||(exec.startedAt?'in_progress':slot?'scheduled':start?'verified':'unscheduled'),windowId:child?.id||'',dueDate:str(occ?.dueDate)||str(wo.data.scheduledStart),fixedTime:!!str(occ?.dueAt),pm:wo.data.source==='preventive_maintenance',
+  activities.push({...(corrective?{scopeDates:correctiveDates(wo,doc)}:{}),key:wo.id+'_'+tid,woCode:wo.id,taskId:tid,title:str(t.title)||str(t.description)||tid,hours,start,personnel:slot?texts(slot.personnel):texts(allocation.personnel),seq,status:str(exec.status)||(exec.startedAt?'in_progress':slot?'scheduled':start?'verified':'unscheduled'),windowId:child?.id||'',dueDate:str(occ?.dueDate)||str(wo.data.scheduledStart),fixedTime:!!str(occ?.dueAt),pm:wo.data.source==='preventive_maintenance',
    steps:taskSteps(t),stepHours:(Array.isArray(t.subtaskDurations)?t.subtaskDurations:[]).map(Number).slice(0,100),
    stepsDone:Object.values(stepProgress(taskSteps(t),exec.stepChecks).checks).map(c=>({index:c.index,minutes:c.minutes,name:c.name,at:c.at})),stepChecksRequired:exec.stepChecksRequired===true,
    dependsOn:texts(t.dependencies).slice(0,50),performers:texts(exec.performers),actualStart:str(object(exec.pmTiming).actualStartAt)||str(exec.startedAt),actualEnd:str(object(exec.pmTiming).actualEndAt)||str(exec.physicalFinishedAt)||str(exec.completedAt),
@@ -118,7 +173,7 @@ export async function windowGanttSettings(ctx:OrgContext,deps:Deps){
  const settings=normalizeGanttSettings(b.settings,allowed,allowedTasks),version=(Number(doc.data.ganttSettingsVersion)||0)+1;
  const violations=taskOrderViolations(settings.taskOrder,dependencies);
  if(violations.length)throw new HttpError(409,'The task sequence breaks technical dependencies: '+violations.slice(0,3).join(' '));
- const collection=kind==='execution'?'maintenance_windows':'maintenance_pm_windows';
+ const collection=kind==='execution'?'maintenance_windows':doc.data.model==='cm_weekly_planning'?'maintenance_cm_windows':'maintenance_pm_windows';
  await commit([{path:root(ctx)+'/'+collection+'/'+doc.id,fields:{ganttSettings:settings,ganttSettingsVersion:version,ganttSettingsAt:nowIso(),ganttSettingsBy:ctx.uid},mask:['ganttSettings','ganttSettingsVersion','ganttSettingsAt','ganttSettingsBy'],updateTime:doc.updateTime}]);
  await deps.event(ctx,'window.gantt_settings',doc.id,JSON.stringify(settings).slice(0,900));
  return {ok:true,settings,settingsVersion:version};

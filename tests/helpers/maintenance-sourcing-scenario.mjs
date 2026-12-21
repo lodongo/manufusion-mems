@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { seed, snapshot, listDocs, dump } from './maintenance-fixture.ts';
 import { writeFileSync } from 'node:fs';
+import {storesIssueVoucherRoutes} from '../../backend/storesIssueVouchers.ts';
+import {goodsIssuePostingPreview} from '../../backend/finOps.ts';
 import { maintenanceOperations } from '../../backend/maintenanceOperations.ts';
 import { maintenanceRoutes } from '../../backend/maintenance.ts';
 import {maintenanceMaterialCandidateRoutes} from '../../backend/maintenanceMaterialCandidates.ts';
@@ -230,6 +232,8 @@ catalogue('services', [
     },
 ]);
 catalogue('gl_accounts', [
+    {code:'62001370',name:'Default maintenance consumption',classCode:'GL',categoryCode:'EXP',groupCode:'MNT',accountType:'expense',
+        accountRole:'MAINT_CONSUMPTION',postingMode:'automatic',normalBalance:'debit',usedInProcurement:false,usedInBudget:true,postable:true},
     {
         code: '610000',
         name: 'Maintenance expense',
@@ -483,6 +487,17 @@ for(const p of [histReq,histPo,histInfo])await deleteRiskFixture(p);
 // 5. Warehouse reservation: full, and partial with a shortage requirement (never over-reserving).
 const full = await op('planner', 'secure_spare', { code: wo, taskId: 'drive', resourceId: 'bearing' });
 assert.equal(full.shortage, 0);
+const slip=id=>snapshot(r+'/stores_issue_vouchers/'+id).data;
+assert.equal(full.slipIds.length,1);
+assert.equal(slip(full.slipIds[0]).status,'open');
+assert.equal(slip(full.slipIds[0]).lines[0].qty,2);
+assert.equal(slip(full.slipIds[0]).lines[0].issuedQty,0);
+const waiting=await route(storesIssueVoucherRoutes,'/api/org/mnt/siv/get','stores',{id:full.slipIds[0]});
+assert.equal(waiting.can.issue,false);
+assert.equal(waiting.can.waitingForRelease,true);
+await assert.rejects(()=>route(storesIssueVoucherRoutes,'/api/org/mnt/siv/issue','stores',{id:waiting.id,expectedVersion:waiting.version,acknowledge:true,lines:[{no:10,qty:2}]}),/release before handing over/);
+assert.deepEqual((await op('planner','secure_spare',{code:wo,taskId:'drive',resourceId:'bearing'})).slipIds,full.slipIds);
+await assert.rejects(()=>op('planner','report_incident',{code:wo}),/execution starts/);
 assert.equal((await physicalOf(org, 'WAREHOUSE', 'BEARING')).available, 8);
 await assert.rejects(() => op('planner', 'secure_spare', { code: wo, taskId: 'drive', resourceId: 'sensor' }), /GL account/);
 assert.equal((await physicalOf(org, 'WAREHOUSE', 'SENSOR')).available, 0, 'The usable sensor is reserved even when the shortage still needs a GL account');
@@ -498,6 +513,10 @@ assert.ok(sensorReq.maintenanceSource.planningGroup.label);
 // Repeating it does not raise a second requirement.
 const again = await op('planner', 'secure_spare', { code: wo, taskId: 'drive', resourceId: 'sensor', glCode: '610000', postingVerified: true, dateRequired: date });
 assert.equal(again.requirementId, partial.requirementId);
+assert.equal(partial.slipIds.length,1);
+assert.equal((await listDocs(r+'/stores_issue_vouchers')).filter(x=>x.data.workOrderId===wo).length,2);
+assert.equal(slip(partial.slipIds[0]).lines[0].qty,1);
+assert.deepEqual(again.slipIds,partial.slipIds);
 assert.equal((await requirements()).length, 1);
 // 6. Registered material without stock: requirement for the full quantity.
 const belt = await op('planner', 'procure', { code: wo, taskId: 'drive', resourceId: 'belt', glCode: '610000', postingVerified: true, dateRequired: date });
@@ -585,7 +604,7 @@ for (const [id, po] of [['overhaul', 'PO00000102-V1'], ['calibration', 'PO000001
 read = await op('planner', 'read', { code: wo });
 assert.equal(read.readiness.ready, false, 'People and tools are still outstanding');
 for (const t of ['drive', 'gearbox'])
-    await op('planner', 'allocate', { code: wo, taskId: t, includeOutsideGroup: true, personnel: [people.tech[0]], toolsReady: true, competenciesConfirmed: true, note: 'Qualified technician and tools confirmed.' });
+    await op('planner', 'allocate', { code: wo, taskId: t, includeOutsideGroup: true, personnel: [people.tech[0]], toolsReady: true, competenciesConfirmed: true });
 read = await op('planner', 'read', { code: wo });
 assert.deepEqual(read.readiness.problems, []);
 assert.equal(read.readiness.ready, true);
@@ -602,4 +621,56 @@ await assert.rejects(()=>op('planner','reassess',{code:wo,note:'Scope check afte
 assert.equal(snapshot(r+'/work_orders/'+wo).data.status,beforeReassess.status);
 assert.deepEqual(snapshot(r+'/work_orders/'+wo).data.taskPlanning,beforeReassess.taskPlanning);
 assert.equal((await requirements()).length,5,'Reassessment refusal preserves existing requirements');
+// Confirm the adopted GL on the work order and refresh open slips. Reject forged accounts.
+seed(r+'/fin_entities/LE',{status:'active',functionalCurrency:'KES'});
+seed(r+'/fin_mapping/LE',{roles:{MAINT_CONSUMPTION:'62001370'}});
+const options=await op('planner','posting_accounts',{code:wo});
+assert.ok(options.accounts.some(a=>a.code==='610000'));
+const posting=await op('planner','read',{code:wo});
+assert.equal(posting.postingPlanView.finance,'live');
+assert.equal(posting.postingPlanView.spares.find(s=>s.materialId==='BEARING').mappedGlCode,'62001370');
+const choices=posting.postingPlanView.spares.map(s=>({key:s.key,mappedGlCode:s.mappedGlCode,glCode:'610000'}));
+await assert.rejects(()=>op('planner','verify_posting',{code:wo,verified:true,spares:choices.map(s=>({...s,glCode:'forged'}))}),/permitted expense/);
+await op('planner','verify_posting',{code:wo,verified:true,spares:choices});
+assert.equal(slip(full.slipIds[0]).lines[0].expenseGlCode,'610000');
+const preview=await goodsIssuePostingPreview(context('planner',{}),snapshot(r+'/work_orders/'+wo),[{key:'drive:bearing',taskId:'drive',warehouseId:'WAREHOUSE',materialId:'BEARING',qty:2}]);
+assert.deepEqual(preview.problems,[]);
+assert.equal(preview.lines[0].expenseGlCode,'610000');
+
+// A cross-week activity has a single task identity and scope on each date.
+const cm={...beforeReassess,maintenanceCategoryCode:'MT03',scheduledStart:'2026-12-23',scheduledEnd:'2026-12-30'};
+const addOrder=(code,changes={})=>seed(r+'/work_orders/'+code,{...cm,code,...changes});
+const openWeek=code=>op('planner','open_cm_window',{code});
+const code='WO00999991',second='WO00999992';
+addOrder(code,{assessmentTasks:cm.assessmentTasks.map(t=>({...t,risk:t.risk.map(i=>({...i,controls:'CTL-ROT-HC03-01'}))}))});
+const displayed=await op('planner','read',{code});
+assert.match(displayed.riskDisplay.labels['CTL-ROT-HC03-01'],/fixed guards/i);
+assert.equal(displayed.executionStarted,false);
+addOrder(code,{taskExecution:{drive:{status:'blocked'}}});
+assert.equal((await op('planner','read',{code})).executionStarted,false);
+addOrder(code,{taskExecution:{drive:{startedAt:now,status:'in_progress'}}});
+assert.equal((await op('planner','read',{code})).executionStarted,true);
+addOrder(code);
+const weeks=await openWeek(code);
+assert.equal(weeks.windowIds.length,2);
+assert.match(weeks.windowId,/^[0-9]{2}_CM_/);
+assert.deepEqual(await openWeek(code),weeks);
+addOrder(second,{scheduledEnd:cm.scheduledStart});
+assert.equal((await openWeek(second)).windowId,weeks.windowId);
+const space=await op('planner','workspace');
+assert.equal(space.cmWeeklyWindows.length,2);
+const weekView=space.cmWeeklyWindows.find(w=>w.id===weeks.windowId);
+assert.deepEqual(weekView.workOrderIds,[code,second]);
+assert.match(weekView.title,/^[0-9]{2}_CM_/);
+const dates=[];
+for(const windowId of weeks.windowIds){
+ const view=await op('planner','window_insight',{kind:'weekly',windowId});
+ const matches=view.activities.filter(a=>a.woCode===code&&a.taskId==='drive');
+ assert.equal(matches.length,1);
+ dates.push(...matches[0].scopeDates);
+}
+assert.deepEqual(dates,Array.from({length:8},(_,i)=>'2026-12-'+(23+i)));
+addOrder(second,{scheduledStart:'2027-01-04',scheduledEnd:'2027-01-04'});
+assert.ok(!(await op('planner','window_insight',{kind:'weekly',windowId:weeks.windowId})).orders.some(w=>w.code===second));
+assert.notEqual((await openWeek(second)).windowId,weeks.windowId);
 console.log('maintenance sourcing scenario passed: warehouse reserve, partial shortage, registered material, replenishment link, gated free text, material approval push, OEM/OCM vendors, onboarding, no duplicates, procurement progress and readiness');
