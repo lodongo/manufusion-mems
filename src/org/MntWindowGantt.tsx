@@ -43,6 +43,7 @@ type Props = {
 export default function MntWindowGantt(props: Props) {
     const { insight, scenario, day, onDay } = props;
     const zone = insight.timeZone, today = localParts(Date.now(), zone).day;
+    const dailyScope=insight.activities.filter(a=>a.scopeDates?.includes(day));
     const perDay = useMemo(() => insight.days.map(d => scenario.scheduled.filter(a => hoursInDay(a, d, zone) > 0)), [insight.days, scenario.scheduled, zone]);
     return (
         <div className='flex h-full min-h-0 flex-col'>
@@ -51,16 +52,23 @@ export default function MntWindowGantt(props: Props) {
                     <CalendarDays size={16} aria-hidden />Week
                 </button>
                 {insight.days.map((d, i) => {
+                    const count=new Set([...perDay[i].map(a=>a.key),...insight.activities.filter(a=>a.scopeDates?.includes(d)).map(a=>a.key)]).size;
                     const on = day === d, conflicts = perDay[i].filter(a => scenario.overlapKeys.has(a.key)).length;
                     return (
-                        <button key={d} type='button' role='tab' aria-selected={on} onClick={() => onDay(d)} aria-label={dayLabel(d, 'long') + ', ' + perDay[i].length + ' activities' + (conflicts ? ', ' + conflicts + ' overlapping' : '')}
+                        <button key={d} type='button' role='tab' aria-selected={on} onClick={() => onDay(d)} aria-label={dayLabel(d, 'long') + ', ' + count + ' activities' + (conflicts ? ', ' + conflicts + ' overlapping' : '')}
                             className={'flex min-h-11 shrink-0 flex-col items-center justify-center rounded-xl border px-3 text-xs leading-tight ' + (on ? 'border-brand bg-brand text-onbrand' : d === today ? 'border-brand/50 bg-brand/10 text-ink' : 'border-line bg-panel text-ink')}>
                             <span className='font-semibold'>{dayLabel(d)}</span>
-                            <span className={on ? '' : 'text-soft'}>{monthDay(d)}{perDay[i].length ? ' · ' + perDay[i].length : ''}{conflicts ? ' ⚠' : ''}</span>
+                            <span className={on ? '' : 'text-soft'}>{monthDay(d)}{count ? ' · ' + count : ''}{conflicts ? ' ⚠' : ''}</span>
                         </button>
                     );
                 })}
             </div>
+            {dailyScope.length>0&&<section aria-label='Daily scope' className='max-h-36 shrink-0 overflow-y-auto border-b border-line bg-panel p-2 text-sm'>
+                <h3 className='font-semibold'>Daily scope · {dayLabel(day, 'long')}</h3>
+                {dailyScope.map(a=><button key={a.key} className='block min-h-11 w-full text-left' type='button' onClick={()=>props.onFocusOrder(a.woCode)}>
+                    <span className='text-xs text-soft'>{a.woCode}</span> · {a.title}
+                </button>)}
+            </section>}
             <div className='min-h-0 flex-1'>{day ? <DayGantt key={day} {...props} /> : <WeekGrid insight={insight} scenario={scenario} onDay={onDay} perDay={perDay} today={today} onFocusOrder={props.onFocusOrder} />}</div>
         </div>
     );
@@ -75,7 +83,7 @@ function WeekGrid({ insight, scenario, onDay, perDay, today, onFocusOrder }: { i
         const cells = days.map(d => {
             const list = items.filter(a => hoursInDay(a, d, zone) > 0);
             return {
-                d, count: list.length, hours: list.reduce((n, a) => n + hoursInDay(a, d, zone), 0),
+                d, scope:insight.activities.filter(a=>a.woCode===o.code&&a.scopeDates?.includes(d)),count: list.length, hours: list.reduce((n, a) => n + hoursInDay(a, d, zone), 0),
                 conflict: list.some(a => scenario.overlapKeys.has(a.key)), critical: list.some(a => scenario.critical.has(a.key)), changed: list.some(a => a.moved),
             };
         });
@@ -112,6 +120,10 @@ function WeekGrid({ insight, scenario, onDay, perDay, today, onFocusOrder }: { i
                             </th>
                             {r.cells.map(c => (
                                 <td key={c.d} className='border-b border-line p-1 align-top'>
+                                    {c.scope.length>0&&<button type='button' onClick={()=>onDay(c.d)} className='mb-1 min-h-12 w-full rounded-lg border border-line bg-panel p-1.5 text-left text-xs'>
+                                        <span className='font-semibold text-soft'>Daily scope</span>
+                                        {c.scope.map(a=><span key={a.key} className='block break-words'>{a.title}</span>)}
+                                    </button>}
                                     {c.count ? (
                                         <button type='button' onClick={() => onDay(c.d)} aria-label={`${r.o.code} on ${dayLabel(c.d, 'long')}: ${fmtH(c.hours)}, ${c.count} activities${c.conflict ? ', overlapping people' : ''}`}
                                             className={'flex min-h-14 w-full flex-col justify-between gap-1 rounded-lg border p-1.5 text-left text-xs ' + (c.conflict ? 'border-red-500/60 bg-red-500/10 text-red-700' : c.critical ? 'border-amber-500/60 bg-amber-500/10 text-ink' : 'border-brand/30 bg-brand/5 text-ink')}>
@@ -119,7 +131,7 @@ function WeekGrid({ insight, scenario, onDay, perDay, today, onFocusOrder }: { i
                                             <span className='block h-1.5 w-full overflow-hidden rounded-full bg-line'><span className={'block h-full rounded-full ' + (c.conflict ? 'bg-red-500' : c.critical ? 'bg-amber-500' : 'bg-brand')} style={{ width: Math.max(6, (100 * c.hours) / max) + '%' }} /></span>
                                             <span className='text-soft'>{c.count} act.{c.changed ? ' · changed' : ''}</span>
                                         </button>
-                                    ) : <span aria-hidden className='block min-h-14 rounded-lg border border-dashed border-line/70' />}
+                                    ) : c.scope.length?null:<span aria-hidden className='block min-h-14 rounded-lg border border-dashed border-line/70' />}
                                 </td>
                             ))}
                             <td className='border-b border-line p-2 text-right align-top text-sm font-semibold tabular-nums'>{fmtH(r.total)}</td>
@@ -229,7 +241,7 @@ function DayGantt({ insight, scenario, names, day, onDay, onEdit, lockReason, on
 
     return (
         <div className='flex h-full min-h-0 flex-col'>
-            <div className='flex shrink-0 items-center gap-1 overflow-x-auto overscroll-x-contain border-b border-line bg-page px-2 py-1.5 [scrollbar-width:none] [&>*]:shrink-0'>
+            <div className='relative flex shrink-0 items-center gap-1 overflow-x-auto overscroll-x-contain border-b border-line bg-page px-2 py-1.5 [scrollbar-width:none] [&>*]:shrink-0'>
                 <button type='button' aria-label='Previous day' disabled={dayIndex <= 0} onClick={() => onDay(insight.days[dayIndex - 1])} className='flex h-11 w-11 items-center justify-center rounded-lg border border-line disabled:opacity-40'><ChevronLeft size={18} /></button>
                 <p className='min-w-[6.5rem] flex-1 whitespace-nowrap px-1 text-sm font-semibold text-ink'>{wide ? dayLabel(day, 'long') : dayLabel(day) + ' ' + monthDay(day)}</p>
                 <button type='button' aria-label='Next day' disabled={dayIndex >= insight.days.length - 1} onClick={() => onDay(insight.days[dayIndex + 1])} className='flex h-11 w-11 items-center justify-center rounded-lg border border-line disabled:opacity-40'><ChevronRight size={18} /></button>

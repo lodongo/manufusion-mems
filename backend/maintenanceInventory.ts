@@ -32,7 +32,8 @@ export async function reserveTaskSpare(ctx: OrgContext, wo: Doc, task: Obj, spar
         const prior = Number(previous?.data.qty) || 0;
         await verifyMaintenanceStockLedger(ctx.orgId, warehouseId, materialId);
         const stock = await physicalOf(ctx.orgId, warehouseId, materialId);
-        const qty = Math.min(quantity(spare.qty), Math.max(0, prior + stock.available));
+        const issued=Number(previous?.data.issued)||0;
+        const qty = Math.min(Math.max(0,quantity(spare.qty)-issued), Math.max(0, prior + stock.available));
         const version = (Number(previous?.data.version) || 0) + 1,
             at = nowIso();
         const data: Obj = {
@@ -41,9 +42,9 @@ export async function reserveTaskSpare(ctx: OrgContext, wo: Doc, task: Obj, spar
             spareId: str(spare.id),
             materialId,
             warehouseId,
-            qty,
+            qty,issued,
             version,
-            status: qty ? 'active' : 'shortage',
+            status: qty ? 'active' : issued>=Number(spare.qty)?'issued':'shortage',
             at,
             by: ctx.uid,
         };
@@ -67,9 +68,9 @@ export async function reserveTaskSpare(ctx: OrgContext, wo: Doc, task: Obj, spar
             reservationId: id,
             reserved: qty,
             required: spare.qty,
-            shortage: Math.max(0, Number(spare.qty) - qty),
+            shortage: Math.max(0, Number(spare.qty) - issued - qty),
             unitCost: valuation.avg || null,
-            status: qty >= Number(spare.qty) ? 'reserved' : 'shortage',
+            status: qty + issued >= Number(spare.qty) ? 'reserved' : 'shortage',
         };
         await commit([
             { path, fields: data, ...(previous ? { updateTime: previous.updateTime } : { exists: false }) },

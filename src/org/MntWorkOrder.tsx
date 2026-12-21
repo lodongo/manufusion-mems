@@ -1,3 +1,4 @@
+import {workRolePlan} from '../shared/workOrderRoles';
 import MntPmCommonPlan from './MntPmCommonPlan';
 import MntResourceBooking from './MntResourceBooking';
 import {ToolRequirementReview} from './MntToolCatalogue';
@@ -23,6 +24,7 @@ import MntReadiness from './MntReadiness';
 import MntPmTiming from './MntPmTiming';
 import MntTaskSteps from './MntTaskSteps';
 import MntWoPath from './MntWoPath';
+import MntGlSelector from './MntGlSelector';
 import MntPostingPlan from './MntPostingPlan';
 import MntSafetyBypassBanner from './MntSafetyBypass';
 import { stepProgress, taskSteps } from '../shared/taskSteps';
@@ -117,49 +119,40 @@ function Details({ task }: { task: MntData }) {
         </div>
     );
 }
-export function MntRiskTable({ risks }: { risks: MntData[] }) {
-    return (
-        <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-sm">
-                <thead>
-                    <tr>
-                        {[
-                            'Hazard / consequence',
-                            'Initial risk',
-                            'Controls and precautions',
-                            'Residual risk',
-                            'Permit / responsible person',
-                        ].map((h) => (
-                            <th key={h} className="border border-line p-3">
-                                {h}
-                            </th>
-                        ))}
-                    </tr>
-                </thead>
-                <tbody>
-                    {risks.map((r, i) => (
-                        <tr key={i}>
-                            <td className="border border-line p-3">
-                                {r.hazard}
-                                <p className="mt-1 text-soft">{r.impact}</p>
-                                {r.exposedPersonnel && <p>Exposed: {r.exposedPersonnel}</p>}
-                            </td>
-                            <td className="border border-line p-3">{r.before}</td>
-                            <td className="border border-line p-3">
-                                {r.controls}
-                                <p>{r.precautions}</p>
-                            </td>
-                            <td className="border border-line p-3">{r.after}</td>
-                            <td className="border border-line p-3">
-                                {r.permit || 'None'}
-                                <p>{r.responsiblePerson}</p>
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-        </div>
-    );
+export function MntRiskTable({ risks, display }: { risks: MntData[]; display?:MntData }) {
+    const values=(r:MntData,side:string)=>r[side+'Ratings']??r[side+'Score']?.ratings??r[side]?.ratings??{};
+    const configured:MntData[]=display?.factors||[];
+    const factors=[...new Set<string>([...configured.filter(f=>f.enabled).map(f=>f.code),
+        ...risks.flatMap(r=>['before','after'].flatMap(side=>Object.keys(values(r,side))))])];
+    const describe=(v:unknown)=>String(v||'').split(/[;\n]|,\s*(?=CTL-)/).map(x=>x.trim()).filter(Boolean).map((x,i)=>
+        <p key={i} className="mb-1">{display?.labels?.[x]||(/^CTL-|^SAF_/.test(x)?'Description unavailable · Review Safety register':x)}</p>);
+    const score=(r:MntData,side:string)=>{
+        const saved=r[side+'Score']??r[side];
+        return typeof saved==='object'&&saved?[saved.score,saved.band].filter(x=>x!=null).join(' · '):saved??'—';
+    };
+    const cell='border border-line p-2 align-top',textCell=cell+' min-w-40';
+    const scores=(side:string)=>factors.map(code=><th scope="col" key={side+code} className={cell}>{configured.find(f=>f.code===code)?.label||code}</th>);
+    if(!risks.length)return <p className="text-sm text-soft">No risk rows recorded for this activity.</p>;
+    return <div role="region" aria-label="Risk assessment scores" tabIndex={0} className="max-w-full overflow-x-auto print:overflow-visible">
+      <table className="w-full border-collapse text-left text-sm print:text-[8px]">
+       <thead className="bg-page">
+        <tr><th rowSpan={2} className={textCell}>Risk</th><th rowSpan={2} className={textCell}>Potential injury</th>
+        <th colSpan={factors.length+1} className={cell}>Pre-control scores</th>
+        <th rowSpan={2} className={textCell+' min-w-64'}>Controls and precautions</th>
+        <th colSpan={factors.length+1} className={cell}>Post-control scores</th>
+        <th rowSpan={2} className={textCell}>Permit / responsible person</th></tr>
+        <tr>{scores('before')}<th className={cell}>Initial risk</th>{scores('after')}<th className={cell}>Residual risk</th></tr>
+       </thead>
+       <tbody>{risks.map((r,i)=><tr key={i}>
+        <td className={cell}>{describe(r.hazard)}{r.exposedPersonnel&&<p>Exposed · {r.exposedPersonnel}</p>}</td>
+        <td className={cell}>{describe(r.impact)}</td>
+        {factors.map(k=><td className={cell} key={'before'+k}>{values(r,'before')[k]??'—'}</td>)}
+        <td className={cell}>{score(r,'before')}</td><td className={cell}>{describe(r.controls)}{describe(r.precautions)}</td>
+        {factors.map(k=><td className={cell} key={'after'+k}>{values(r,'after')[k]??'—'}</td>)}
+        <td className={cell}>{score(r,'after')}</td><td className={cell}>{describe(r.permit||'None')}{r.responsiblePerson}</td>
+       </tr>)}</tbody>
+      </table>
+    </div>;
 }
 
 function ResourceForm({
@@ -173,6 +166,8 @@ function ResourceForm({
     workGroup,
     item = {},
     costCenterLabel = '',
+    preventive=false,
+    requester='',
     onRun,
     onClose,
 }: {
@@ -186,12 +181,17 @@ function ResourceForm({
     workGroup?: MntData | null;
     item?: MntData;
     costCenterLabel?: string;
+    preventive?:boolean;
+    requester?:string;
     onRun: (action: string, b?: MntData) => Promise<boolean>;
     onClose: () => void;
 }) {
     const [includeOutsideGroup, setIncludeOutsideGroup] = useState(false);
     const [data, setData] = useState<MntData>({
-        personnel: previous.personnel || [],
+        ...(kind==='secure_spare'?{receivedBy:requester}:{}),
+        personnel: !preventive&&!previous.roleTeam?.length&&workRolePlan(task,[],[],[]).direct.length?[]:previous.personnel || [],
+        taskRoles: previous.taskRoles || [],
+        roleTeam:previous.roleTeam||[],
         competenciesConfirmed: previous.competenciesConfirmed === true,
         toolsReady: previous.toolsReady === true || task.toolboxSufficient === true,
         note: previous.note || '',
@@ -223,7 +223,10 @@ function ResourceForm({
     // PM orders record skill findings in their own personnel verification; the acknowledgement here is for other orders.
     const skillGaps=skills?.missing||[];
     const directRows: MntData[]=Array.isArray(task.subtaskRoles)?task.subtaskRoles.flat():task.internalRoleRequirements||[];
-    const directPeople=Array.isArray(task.subtaskRoles)?Array.from(new Set(directRows.map(r=>r.roleCode))).reduce((n,k)=>n+Math.max(...directRows.filter(r=>r.roleCode===k).map(r=>Number(r.persons)||0)),0):Number(task.persons)||0;
+    const roleOptions=executionRoles.data?.executionRoles||[];
+    const plan=workRolePlan(task,data.overheadRoles,data.taskRoles,roleOptions);
+    const byRole=kind==='allocate'&&!preventive&&plan.direct.length>0;
+    const directPeople=byRole?plan.demand.filter(s=>!s.overhead).reduce((n,r)=>n+r.persons,0):Array.isArray(task.subtaskRoles)?Array.from(new Set(directRows.map(r=>r.roleCode))).reduce((n,k)=>n+Math.max(...directRows.filter(r=>r.roleCode===k).map(r=>Number(r.persons)||0)),0):Number(task.persons)||0;
     const overheadPeople=(data.overheadRoles as MntData[]).reduce((n,r)=>n+(Number(r.persons)||0),0),requiredPeople=directPeople+overheadPeople,selectedPeople=new Set(data.personnel as string[]).size;
     const isGroupMember = (id:string) => people.some(p=>p.id===id && p.inWorkGroup===true);
     const outsideSelected=(data.personnel as string[]).filter(id=>!isGroupMember(id));
@@ -253,7 +256,27 @@ function ResourceForm({
             setError(e instanceof Error ? e.message : 'Could not load catalogue specification.');
         }
     };
+    const changeTeam=(roleTeam:MntData[],taskRoles=data.taskRoles,overheadRoles=data.overheadRoles)=>{
+        setData(old=>({...old,roleTeam,taskRoles,overheadRoles,personnel:roleTeam.flatMap(r=>r.personnel).filter(Boolean),competenciesConfirmed:false,skillGapsAcknowledged:false}));
+    };
+    const teamFor=(key:string):string[]=>data.roleTeam.find((x:MntData)=>x.key===key)?.personnel||[];
+    const setMember=(key:string,index:number,id:string)=>{
+        const personnel=[...teamFor(key)];personnel[index]=id;
+        changeTeam([...data.roleTeam.filter((x:MntData)=>x.key!==key),{key,personnel}]);
+    };
+    const setRole=(key:string,roleCode:string)=>{
+        const changes=plan.direct.map(r=>({key:r.key,roleCode:r.key===key?roleCode:r.roleCode}));
+        const next=workRolePlan(task,data.overheadRoles,changes,roleOptions);
+        changeTeam(next.demand.map(s=>({key:s.key,personnel:teamFor(s.key).slice(0,s.persons)})),changes);
+    };
+    const updateOverhead=(value:MntData[])=>{
+        if(!byRole)return patch('overheadRoles',value);
+        const next=workRolePlan(task,value,data.taskRoles,roleOptions);
+        changeTeam(next.demand.map(s=>({key:s.key,personnel:teamFor(s.key).slice(0,s.persons)})),data.taskRoles,value);
+    };
     const submit = async () => {
+        if(byRole&&plan.direct.some(r=>!r.valid))return setError('Select a current role for each task.');
+        if(byRole&&plan.demand.some(s=>Array.from({length:s.persons},(_,i)=>teamFor(s.key)[i]).some(id=>!people.some(p=>p.id===id&&p.positions?.includes(s.roleCode)))))return setError('Choose an eligible employee for every role.');
         setError('');
         if (kind === 'service_sourcing' && !data.supplierCategory) return setError('Choose the supplier category.');
         if (kind === 'service_sourcing' && !data.preferredVendorId && (String(data.suggestedVendor || '').trim().length < 3 || String(data.onboardingReason || '').trim().length < (vendors.vendors.length ? 20 : 10)))
@@ -275,12 +298,43 @@ function ResourceForm({
                     <p className="text-sm text-soft">
                         Personnel required: {directPeople} direct + {overheadPeople} overhead = {requiredPeople}. Selected: {selectedPeople}/{requiredPeople}.
                     </p>
-                    <section className="rounded-xl border border-line p-3 space-y-3"><h3 className="font-semibold">Additional overhead resources</h3><p className="text-xs text-soft">Planning only. Add supporting roles and time independently of assessed subtasks.</p>{(data.overheadRoles as MntData[]).map((r,i)=><div key={r.roleCode} className="rounded-lg border border-line p-3 space-y-2"><b>{r.roleLabel||r.roleCode}</b><div className="flex flex-wrap gap-3 items-end"><div><span className="block text-xs text-soft">People</span><div className="flex items-center gap-2"><button type="button" aria-label="Decrease overhead headcount" disabled={r.persons<=1} className="min-h-11 min-w-11 rounded-lg border border-line disabled:opacity-40" onClick={()=>patch('overheadRoles',data.overheadRoles.map((x:MntData,j:number)=>j===i?{...x,persons:Math.max(1,x.persons-1)}:x))}>&lt;</button><b>{r.persons}</b><button type="button" aria-label="Increase overhead headcount" disabled={r.persons>=50} className="min-h-11 min-w-11 rounded-lg border border-line disabled:opacity-40" onClick={()=>patch('overheadRoles',data.overheadRoles.map((x:MntData,j:number)=>j===i?{...x,persons:Math.min(50,x.persons+1)}:x))}>&gt;</button></div></div><Field label='Hours per person' disabled={!!task.pmActivityMode||!!task.pmCommonResourcePlan} type="number" min=".25" max="2000" step=".25" value={task.pmActivityMode||task.pmCommonResourcePlan?task.hours:r.hours} onChange={e=>patch('overheadRoles',data.overheadRoles.map((x:MntData,j:number)=>j===i?{...x,hours:Number(e.target.value)}:x))}/></div><div className="flex items-center justify-between text-sm"><span>{(Number(r.persons)*Number(r.hours)).toFixed(1)} person-hours</span><button type="button" className="min-h-11 text-rose-400" onClick={()=>patch('overheadRoles',data.overheadRoles.filter((_:MntData,j:number)=>j!==i))}>Remove</button></div></div>)}<SelectField id="mnt-overhead-role" label="Add overhead role" value="" onChange={e=>{const role=executionRoles.data?.executionRoles?.find(r=>r.code===e.target.value);if(role)patch('overheadRoles',[...data.overheadRoles,{roleCode:role.code,roleLabel:role.label,persons:1,hours:1}]);}}><option value="">Choose work group role</option>{executionRoles.data?.executionRoles?.filter(r=>!data.overheadRoles.some((x:MntData)=>x.roleCode===r.code)).map(r=><option key={r.code} value={r.code}>{r.label}</option>)}</SelectField></section>
+                    {byRole&&<section className="space-y-3 rounded-xl border border-line p-3">
+                      <h3 className="font-semibold">{task.title} · Task roles</h3>
+                      <p className="text-xs text-soft">Change a role here before choosing names. The original assessment is preserved.</p>
+                      {!previous.roleTeam?.length&&previous.personnel?.length>0&&<p className="text-xs text-soft">Previous allocation · {previous.personnel.map((id:string)=>people.find(p=>p.id===id)?.name||id).join(', ')}. Match names to roles below.</p>}
+                      {executionRoles.error&&<Button variant="secondary" onClick={executionRoles.reload}>Retry loading roles</Button>}
+                      {plan.direct.map(r=><div className="space-y-1" key={r.key}>
+                        <p className="text-sm">{r.index>=0?(r.index+1)+'. ':''}{r.task}</p>
+                        <p className="text-xs text-soft">Assessed · {r.assessedLabel} × {r.persons}</p>
+                        <MntSelect label="Planned role" value={r.roleCode} onChange={e=>setRole(r.key,e.target.value)}>
+                         {!r.valid&&<option value={r.roleCode} disabled>{executionRoles.loading?'Loading roles…':'Choose an active role'}</option>}
+                         {roleOptions.map(p=><option key={p.code} value={p.code}>{p.label}</option>)}
+                        </MntSelect></div>)}
+                    </section>}
+                    <section className="rounded-xl border border-line p-3 space-y-3"><h3 className="font-semibold">Additional overhead resources</h3><p className="text-xs text-soft">Planning only. Add supporting roles and time independently of assessed subtasks.</p>{(data.overheadRoles as MntData[]).map((r,i)=><div key={r.roleCode} className="rounded-lg border border-line p-3 space-y-2"><b>{r.roleLabel||r.roleCode}</b><div className="flex flex-wrap gap-3 items-end"><div><span className="block text-xs text-soft">People</span><div className="flex items-center gap-2"><button type="button" aria-label="Decrease overhead headcount" disabled={r.persons<=1} className="min-h-11 min-w-11 rounded-lg border border-line disabled:opacity-40" onClick={()=>updateOverhead(data.overheadRoles.map((x:MntData,j:number)=>j===i?{...x,persons:Math.max(1,x.persons-1)}:x))}>&lt;</button><b>{r.persons}</b><button type="button" aria-label="Increase overhead headcount" disabled={r.persons>=50} className="min-h-11 min-w-11 rounded-lg border border-line disabled:opacity-40" onClick={()=>updateOverhead(data.overheadRoles.map((x:MntData,j:number)=>j===i?{...x,persons:Math.min(50,x.persons+1)}:x))}>&gt;</button></div></div><Field label='Hours per person' disabled={!!task.pmActivityMode||!!task.pmCommonResourcePlan} type="number" min=".25" max="2000" step=".25" value={task.pmActivityMode||task.pmCommonResourcePlan?task.hours:r.hours} onChange={e=>updateOverhead(data.overheadRoles.map((x:MntData,j:number)=>j===i?{...x,hours:Number(e.target.value)}:x))}/></div><div className="flex items-center justify-between text-sm"><span>{(Number(r.persons)*Number(r.hours)).toFixed(1)} person-hours</span><button type="button" className="min-h-11 text-rose-400" onClick={()=>updateOverhead(data.overheadRoles.filter((_:MntData,j:number)=>j!==i))}>Remove</button></div></div>)}<SelectField id="mnt-overhead-role" label="Add overhead role" value="" onChange={e=>{const role=executionRoles.data?.executionRoles?.find(r=>r.code===e.target.value);if(role)updateOverhead([...data.overheadRoles,{roleCode:role.code,roleLabel:role.label,persons:1,hours:1}]);}}><option value="">Choose work group role</option>{executionRoles.data?.executionRoles?.filter(r=>!data.overheadRoles.some((x:MntData)=>x.roleCode===r.code)).map(r=><option key={r.code} value={r.code}>{r.label}</option>)}</SelectField></section>
                     <div className="rounded-xl border border-line p-3">
                         <p className="font-semibold">{workGroup ? workGroup.code+' · '+workGroup.name : 'No work group configured for this cost center'}</p>
                         <p className="mt-1 text-xs text-soft">{people.filter(p=>p.inWorkGroup===true).length} eligible work group members. Outside-group selection is off by default.</p>
                         <div className="mt-3"><MntCheck label="Include employees outside the work group" value={includeOutsideGroup} onChange={setIncludeOutsideGroup}/></div>
                         {!includeOutsideGroup&&outsideSelected.length>0&&<Alert tone="warn">Previously selected outside-group employees are retained for review only. To save them, explicitly enable outside-group selection again, or remove them below.</Alert>}
+                        {byRole?<div className="space-y-3 pt-2">
+                         {plan.demand.map(s=><div key={s.key} className="space-y-2">
+                          <p className="text-xs text-soft">{s.overhead?'Overhead':plan.direct.filter(r=>r.roleCode===s.roleCode).map(r=>r.index<0?'Activity':'Task '+(r.index+1)).join(' · ')}</p>
+                          {Array.from({length:s.persons},(_,i)=>{
+                           const id=teamFor(s.key)[i]||'';
+                           const choices=availablePeople.filter(p=>p.positions?.includes(s.roleCode)&&(p.id===id||!data.personnel.includes(p.id)));
+                           return <MntSelect key={i} label={s.roleLabel+(s.persons>1?' · '+(i+1):'')} value={id} onChange={e=>setMember(s.key,i,e.target.value)}>
+                             <option value="">{choices.length?'Choose employee':'No eligible employee for this role'}</option>
+                             {id&&!choices.some(p=>p.id===id)&&<option value={id} disabled>Review previous assignment</option>}
+                             {choices.map(p=><option key={p.id} value={p.id}>{p.name}{p.inWorkGroup?'':' · Outside group'}</option>)}
+                           </MntSelect>;
+                          })}
+                         </div>)}
+                         <MntResourceRecommendations code={code} taskId={task.id} hours={Number(task.hours)||1} outside={includeOutsideGroup} existing={data.personnel}
+                           eligibleIds={availablePeople.filter(p=>plan.demand.some(s=>p.positions?.includes(s.roleCode)&&teamFor(s.key).filter(Boolean).length<s.persons)).map(p=>p.id)}
+                           onPick={id=>{const slot=plan.demand.find(s=>people.some(p=>p.id===id&&p.positions?.includes(s.roleCode))&&teamFor(s.key).filter(Boolean).length<s.persons);
+                            if(slot&&!data.personnel.includes(id))setMember(slot.key,Array.from({length:slot.persons},(_,i)=>i).find(i=>!teamFor(slot.key)[i])!,id);}}/>
+                        </div>:<>
                         <MntResourceRecommendations code={code} taskId={task.id} hours={Number(task.hours)||1} outside={includeOutsideGroup} existing={data.personnel} onPick={id=>patch('personnel',[...new Set([...data.personnel,id])])} onPickTeam={ids=>patch('personnel',ids)} onVerification={v=>setData(old=>({...old,pmProposedStart:v.start,pmPersonnelVerified:v.verified,pmWarningsAcknowledged:v.acknowledged}))}/>
                         <p className={'mt-3 text-sm font-semibold '+(selectedPeople<requiredPeople?'text-amber-600':'text-green-600')}>{selectedPeople}/{requiredPeople} selected{selectedPeople<requiredPeople?' · Add '+(requiredPeople-selectedPeople)+' more':''}</p>
                         <div className="mt-3 space-y-2">{(data.personnel as string[]).map(id=>{const p=people.find(x=>x.id===id);return <div key={id} className="flex items-center justify-between gap-2 rounded-lg border border-line p-2 text-sm"><span>{p?.name||id}{!isGroupMember(id)?' · Outside group':''}</span><button type="button" className="min-h-10 px-2 text-rose-400" onClick={()=>patch('personnel',(data.personnel as string[]).filter(x=>x!==id))}>Remove</button></div>;})}</div>
@@ -289,6 +343,7 @@ function ResourceForm({
                             <optgroup label="Work group team">{availablePeople.filter(p=>p.inWorkGroup===true&&!data.personnel.includes(p.id)).map(p=><option key={p.id} value={p.id}>{p.name}{p.genericTitles?.length?' · '+p.genericTitles.join(', '):''}</option>)}</optgroup>
                             {includeOutsideGroup&&<optgroup label="Outside work group">{availablePeople.filter(p=>p.inWorkGroup!==true&&!data.personnel.includes(p.id)).map(p=><option key={p.id} value={p.id}>{p.name} · Outside group</option>)}</optgroup>}
                         </SelectField></div>
+                        </>}
                     </div>
                     {skills&&skills.required.length>0&&(
                         <section className="space-y-2 rounded-xl border border-line p-3" aria-label="Competency match">
@@ -364,7 +419,7 @@ function ResourceForm({
                               : 'Only the shortage is requested. An open replenishment that covers it is linked instead of buying twice.'}
                     </p>
                     {needsWarehouse && (
-                        <div className="block text-sm text-soft"><MntSelect label="Receive/issue warehouse" value={data.warehouseId} onChange={(e) => patch('warehouseId', e.target.value)}>
+                        <div className="block text-sm text-soft"><MntSelect label="Receive/issue warehouse" value={data.warehouseId} onChange={e=>setData({...data,warehouseId:e.target.value,glCode:'',postingVerified:false})}>
                                 <option value="">Choose warehouse</option>
                                 {warehouses.map((w) => (
                                     <option key={w.id} value={w.id}>{w.name}</option>
@@ -372,8 +427,19 @@ function ResourceForm({
                             </MntSelect></div>
                     )}
                     {expectedStart&&<p className="text-xs text-soft">Original resource availability target: {expectedStart}. A later delivery date does not change this target.</p>}<MntField label={isService?'Planned execution date':'Date required'} type="date" value={data.dateRequired} onChange={(v) => patch('dateRequired', v)} />
-                    <MntField label={kind === 'secure_spare' ? 'GL account (used only if a purchase is needed)' : 'Approved GL account for this purchase'} value={data.glCode} onChange={(v) => { patch('glCode', v); patch('postingVerified', false); }} />
-                    {(kind === 'procure' || data.glCode) && <label className="flex min-h-11 items-start gap-2 rounded-xl border border-line p-2 text-sm"><input type="checkbox" className="mt-0.5 h-5 w-5" checked={data.postingVerified === true} onChange={(e) => patch('postingVerified', e.target.checked)} /><span>I verified the posting of this purchase: cost center <b>{costCenterLabel || "of this work order"}</b> and GL account <b className="font-mono">{data.glCode || '—'}</b>.</span></label>}
+                    {kind==='secure_spare'&&<>
+                     <MntSelect label="Stores slip · Collecting employee" value={data.receivedBy} onChange={e=>patch('receivedBy',e.target.value)}>
+                      {requester&&!people.some(p=>p.id===requester)&&<option value={requester}>Me · requesting planner</option>}
+                      {people.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}
+                     </MntSelect>
+                     <p className="text-xs text-soft">The issue slip covers reserved stock only. Stores confirms handover after release.</p>
+                    </>}
+                    {kind==='secure_spare'&&item.shortage>0&&item.available>=item.shortage&&<p className="rounded-xl border border-line p-3 text-sm">Stock covers the remaining {item.shortage}. No purchase GL is needed.</p>}
+                    {(!needsWarehouse||data.warehouseId)&&<MntGlSelector key={data.warehouseId} code={code} purchase
+                      label={kind==='secure_spare'?'Choose GL for a shortage purchase':'Choose purchase GL account'}
+                      warehouseId={isService?'':data.warehouseId||previous.warehouseId||resource.warehouseId} taskId={task.id} spareId={resource.id}
+                      value={data.glCode||''} onChange={v=>setData(old=>({...old,glCode:v,postingVerified:false}))}/>}
+                    {(kind==='procure'||data.glCode)&&<MntCheck label={'I confirm GL '+(data.glCode||'—')+' for '+(isService?costCenterLabel||'this work order':'the receiving warehouse '+(data.warehouseId||previous.warehouseId||resource.warehouseId||''))+'.'} value={!!data.postingVerified} onChange={v=>patch('postingVerified',v)}/>}
                     <div className="block text-sm text-soft"><MntSelect label="Urgency" value={data.urgency} onChange={(e) => patch('urgency', e.target.value)}>
                             <option value="low">Low</option>
                             <option value="medium">Medium</option>
@@ -437,9 +503,9 @@ function ResourceForm({
                     <MntField label="Service ready on" type="date" value={data.readyAt} onChange={(v) => patch('readyAt', v)} />
                 </>
             )}
-            {!['candidate', 'procure', 'secure_spare', 'service_sourcing'].includes(kind) && (
+            {!['allocate', 'candidate', 'procure', 'secure_spare', 'service_sourcing'].includes(kind) && (
                 <MntField
-                    label={kind === 'allocate' ? 'Allocation and competency evidence' : 'Review notes'}
+                    label="Review notes"
                     value={data.note}
                     onChange={(v) => patch('note', v)}
                     multiline
@@ -452,7 +518,7 @@ function ResourceForm({
                     : kind === 'procure'
                       ? 'Submit purchase requirement'
                       : kind === 'secure_spare'
-                        ? 'Reserve and cover the shortage'
+                        ? 'Secure spare and create issue slip'
                         : kind === 'service_sourcing'
                           ? data.preferredVendorId
                               ? 'Confirm supplier'
@@ -843,6 +909,16 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
     const adjustPm=()=>{const now=Date.now(),t=execution?.pmTiming||{};setFailure('');setDialog({kind:'pm_adjust_timing'});setForm({now,reason:'',time:{mode:'start_end',start:toZoneInput(Date.parse(String(t.actualStartAt||execution?.startedAt||'')),pmZone),end:toZoneInput(Date.parse(String(t.actualEndAt||'')),pmZone),minutes:t.actualMinutes?String(t.actualMinutes):''}});};
     const pmHandovers: MntData[]=wo.pmHandovers?.[task?.id]||[],lastHandover=pmHandovers.at(-1);
     const closureStarted=!!wo.startedAt||retrospective||Object.values(wo.taskExecution||{}).some((e:any)=>!!e.startedAt||['in_progress','blocked','awaiting_feedback','completed'].includes(e.status));
+    const openWindows=async()=>{
+        const path='organization_admin/maintenance_windows';
+        if(!data.corrective)return navigate(path);
+        setBusy(true);setFailure('');
+        try{
+            const r=await mntApi({action:'open_cm_window',code});
+            navigate(path+'/'+r.windowId);
+        }catch(e){setFailure(e instanceof Error?e.message:'Could not open the planned week.');}
+        finally{setBusy(false);}
+    };
     const run = async (action: string, body: MntData = {}) => {
         setBusy(true);
         setFailure('');
@@ -850,7 +926,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
         try {
             const result = await mntApi({ code, action, ...body });
             setMessage(
-                result.kind === 'replenishment'
+                (result.slipIds?.length?'Stores issue slip '+result.slipIds.join(', ')+'. ':'')+(result.kind === 'replenishment'
                     ? 'Shortage linked to the open replenishment ' + result.requirementId + '; no duplicate purchase was raised.'
                     : result.shortage === 0
                       ? 'Reserved in full from the warehouse.'
@@ -858,7 +934,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                     ? 'Purchase requirement ' + result.requirementId + ' is in approval.'
                     : result.materialDraftId
                       ? 'Material draft ' + result.materialDraftId + ' created. Open Materials Master to complete and submit it.'
-                      : 'Saved.',
+                      : 'Saved.'),
             );
             reload();
             return true;
@@ -944,7 +1020,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                     <h1 className="mt-1 text-2xl font-semibold">{wo.title}</h1>
                     <PlaceSummary place={placeOf(wo)} variant="line" className="mt-1"/>
                 </div>
-                {wo.wrCode&&<Button variant="secondary" onClick={()=>navigate('organization_admin/work_requests/'+wo.wrCode)}>{wo.wrCode}</Button>}{wo.parentWoCode&&<Button variant="secondary" onClick={()=>navigate('organization_admin/work_orders/'+wo.parentWoCode)}>Parent {wo.parentWoCode}</Button>}{!windowFree&&<Button variant="secondary" onClick={() => navigate('organization_admin/maintenance_windows')}>
+                {wo.wrCode&&<Button variant="secondary" onClick={()=>navigate('organization_admin/work_requests/'+wo.wrCode)}>{wo.wrCode}</Button>}{wo.parentWoCode&&<Button variant="secondary" onClick={()=>navigate('organization_admin/work_orders/'+wo.parentWoCode)}>Parent {wo.parentWoCode}</Button>}{!windowFree&&<Button variant="secondary" busy={busy} onClick={openWindows}>
                     <CalendarClock size={17} />
                     Maintenance windows
                 </Button>}
@@ -1049,13 +1125,15 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                         <StepNav label="Task sections" noun="Section" current={tab} onChange={v=>{setTab(v);if(v==='Execution'&&pmOccurrence)setPmFull(true);}}
                             steps={(windowFree?['Details','Execution']:['Details', 'Spares', 'Services', 'Personnel', 'Tools', 'Equipment', 'Risk assessment', 'Execution']).map((s) => ({ key: s, label: s })).filter(s=>s.key!=='Execution'||!pmOccurrence||pmCanStart||!!execution.startedAt||!!execution.status)} />
                         {tab === 'Details' && (retrospective?<p className="whitespace-pre-wrap">{task.description}</p>:<Details task={task}/>)}
-                        {tab === 'Risk assessment' && <MntRiskTable risks={task.risk || []} />}
+                        {tab==='Spares'&&!retrospective&&!!task.spares?.length&&<WorkOrderVouchers key={wo.updatedAt||message} code={code}/>}
+                        {tab === 'Risk assessment' && <MntRiskTable risks={task.risk || []} display={data.riskDisplay} />}
                         {tab === 'Spares' && (
                             <div className="space-y-3">
                                 {(task.spares || []).map((s: MntData) => {
                                     const r = data.readiness.items.find((r: MntData) => r.taskId === task.id && r.spareId === s.id) || {},
                                         p = planning[s.id] || {};
                                     const editable = can.plan && ['planning', 'plan_ready', 'released', 'scheduled', 'in_progress'].includes(wo.status) && !execution.startedAt;
+                                    const toBuy=r.available==null?null:Math.max(0,(r.shortage??s.qty)-Math.max(0,r.available));
                                     const hasCode = !!(p.materialId || ['warehouse', 'material'].includes(s.source));
                                     return (
                                         <section key={s.id} className="min-w-0 space-y-3 rounded-xl border border-line p-4">
@@ -1067,13 +1145,13 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                                                         {s.requiredDate ? ' by ' + s.requiredDate : ''}
                                                     </p>
                                                 </div>
-                                                <ResourceStatus status={r.status} />
+                                                {r.status==='shortage'&&toBuy===0?<span className="rounded-full border border-line bg-page px-2 py-1 text-xs font-semibold">Ready to reserve</span>:<ResourceStatus status={r.status} />}
                                             </div>
                                             <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
                                                 {[
                                                     ['Usable in warehouse', r.available ?? '—'],
                                                     ['Reserved / issued', r.reserved ?? 0],
-                                                    ['Shortage', r.shortage ?? s.qty],
+                                                    ['Stock shortfall', toBuy??'—'],
                                                     ['Unit cost', typeof r.unitCost === 'number' ? `${r.priceSource?.currency ? r.priceSource.currency + ' ' : ''}${r.unitCost.toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'No price yet'],
                                                 ].map(([k, v]) => (
                                                     <div key={k} className="min-w-0">
@@ -1115,12 +1193,12 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                                                 <div className="flex flex-wrap gap-2">
                                                     {hasCode && r.shortage > 0 && !['awaiting_procurement', 'linked_replenishment', 'received_reserve'].includes(r.status) && (
                                                         <Button testOverride={!!data.testModeOverride} onClick={() => open('secure_spare', s, p)}>
-                                                            {r.status === 'awaiting_verification' ? 'Verify and submit requirement' : 'Reserve and cover shortage'}
+                                                            {r.status === 'awaiting_verification' ? 'Verify and submit requirement' : 'Secure spare'}
                                                         </Button>
                                                     )}
                                                     {r.status === 'received_reserve' && (
-                                                        <Button testOverride={!!data.testModeOverride} busy={busy} onClick={() => run('reserve', { taskId: task.id, resourceId: s.id })}>
-                                                            Reserve received stock
+                                                        <Button testOverride={!!data.testModeOverride} busy={busy} onClick={() => run('reserve', { taskId: task.id, resourceId: s.id,createSlip:true })}>
+                                                            Reserve received stock and create slip
                                                         </Button>
                                                     )}
                                                     {!hasCode && (
@@ -1202,6 +1280,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                                 </p>
                                 {wo.taskStandardSnapshots?.[task.id]&&<MntStandardHistory key={wo.code+':'+task.id} code={wo.code} taskId={task.id} standard={wo.taskStandardSnapshots[task.id]}/>}
                                 <section className='rounded-xl border border-line p-3 text-sm space-y-1'><b>Planning overhead</b>{(planning.allocation?.overheadRoles??task.overheadRoles??[]).map((r:MntData)=><p key={r.roleCode}>{r.roleLabel||r.roleCode} · {r.persons} × {Number(r.hours).toFixed(1)} h · {(Number(r.persons)*Number(r.hours)).toFixed(1)} person-hours</p>)}{!(planning.allocation?.overheadRoles??task.overheadRoles??[]).length&&<p className='text-soft'>No additional overhead resources.</p>}</section>
+                                {planning.allocation?.taskRoles?.map((r:MntData)=><p className="text-sm" key={r.key}>{r.task} · {r.roleLabel} · {r.personnel.map((id:string)=>data.people.find((p:MntData)=>p.id===id)?.name||id).join(', ')}</p>)}
                                 {!!planning.allocation?.trainingTag&&<section className='rounded-lg border border-amber-500/50 p-2 text-xs'><b>Training</b>{(planning.allocation.trainingRequirements||[]).map((t:MntData)=><p key={t.uid+'|'+t.skillCode}>{data.people.find((p:MntData)=>p.id===t.uid)?.name||t.uid} · {t.label} · {t.supervisorUids?.length?'Qualified team member assigned':'Supervision required'}</p>)}</section>}
                                 <p>
                                     Allocated:{' '}
@@ -1329,12 +1408,12 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                     ))}
                 </div>}
                 <div className="flex flex-wrap gap-2">
-                    {can.safety && wo.status!=='closed' && (
+                    {can.safety && !['closed','cancelled'].includes(wo.status) && (
                         <>
                             {can.signoff&&!data.windowClosureManaged&&(!retrospective||wo.directCompletion?.reportedWork)&&<Button testOverride={!!data.testModeOverride} variant="secondary" onClick={() => wo.safetySignoff?run('safety_signoff',{}):open('safety_signoff')}>{wo.safetySignoff?'Close work order':'Safety sign-off & close'}</Button>}
-                            <Button testOverride={!!data.testModeOverride} variant="secondary" onClick={() => open('report_incident')}>
+                            {data.executionStarted&&<Button testOverride={!!data.testModeOverride} variant="secondary" onClick={() => open('report_incident')}>
                                 Report incident / near miss
-                            </Button>
+                            </Button>}
                         </>
                     )}
                 </div>
@@ -1381,6 +1460,8 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                             item={dialog.previous?.item || data.readiness.items.find((x: MntData) => x.taskId === task.id && (x.spareId === dialog.resource?.id || x.serviceId === dialog.resource?.id)) || {}}
                             people={data.people}
                             workGroup={data.workGroup}
+                            requester={data.currentUserId}
+                            preventive={wo.source==='preventive_maintenance'}
                             costCenterLabel={data.postingPlanView?`${data.postingPlanView.costCenter.code} ${data.postingPlanView.costCenter.name}`.trim():''}
                             onRun={run}
                             onClose={() => setDialog(null)}

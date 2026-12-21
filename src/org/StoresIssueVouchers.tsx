@@ -27,7 +27,7 @@ export interface Voucher {
     items: number; outstanding: number; lines: VoucherLine[]; posting?: Posting | null;
     issues: Array<{ goodsIssueId: string; journalId: string; taskId: string; at: string; byName: string; amount?: number }>;
     history: Array<{ at: string; byName: string; action: string; note: string }>;
-    can?: { issue: boolean; cancel: boolean; close: boolean };
+    can?: { waitingForRelease?:boolean; issue: boolean; cancel: boolean; close: boolean };
     canIssue?: boolean;
     valuationChecks?:Array<{materialId:string;materialNumber:string;required:number;valued:number;shortfall:number}>;
 }
@@ -159,7 +159,7 @@ export function WorkOrderVouchers({ code }: { code: string }) {
             {done && <Alert tone='success'>{done}</Alert>}
             <StepSection title='Stores issue vouchers' hint='Stores issue reserved task spares only against a voucher (SIV). Each issue posts a goods issue to this work order.'
                 aside={data.canRaise && data.available.length > 0 && !raising ? <Button onClick={() => { setRaising(true); setDone(''); setPicked(Object.fromEntries(data.available.map((a) => [a.reservationId, String(a.qty)]))); }}>Raise voucher</Button> : undefined}>
-                {!data.canRaise && <p className='text-xs text-muted'>{['released', 'scheduled', 'in_progress'].includes(data.workOrderStatus) ? 'You cannot raise vouchers here (MNT.WO.plan or MNT.WO.execute is needed at this location).' : 'Vouchers are raised once the work order is released.'}</p>}
+                {!data.canRaise && <p className='text-xs text-muted'>{['released', 'scheduled', 'in_progress'].includes(data.workOrderStatus) ? 'You cannot raise vouchers here (MNT.WO.plan or MNT.WO.execute is needed at this location).' : 'Securing a spare creates the slip. Stores can issue after release.'}</p>}
                 {data.canRaise && !data.available.length && !raising && <p className='text-xs text-muted'>No reserved spares are waiting for a voucher.</p>}
                 {raising && (
                     <div className='space-y-3'>
@@ -305,6 +305,7 @@ export function VoucherDetail({ id, onBack, stores = false }: { id: string; onBa
                     {recheck && <div className='mt-2 space-y-2'><PostingReview preview={recheck} loading={false} confirmed={recheckOk} onConfirm={setRecheckOk} names={Object.fromEntries(v.lines.map((l) => [String(l.no), `${l.materialNumber} ${l.materialName}`]))} /><div className='flex gap-2'><Button busy={busy} disabled={!recheckOk} onClick={() => void reconfirm()}>Save confirmation</Button><Button variant='secondary' onClick={() => setRecheck(null)}>Cancel</Button></div></div>}
                 </StepSection>
             )}
+            {v.can?.waitingForRelease&&<Alert tone="info">Reserved for this order. Stores can issue once the order is released.</Alert>}
             <StepSection title='Materials' hint={v.can?.issue ? 'Enter what you physically hand over now. The rest stays open on the voucher.' : undefined}>
                 <div className='space-y-2'>
                     {v.lines.map((l) => (

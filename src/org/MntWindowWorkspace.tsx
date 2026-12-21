@@ -253,13 +253,13 @@ export default function MntWindowWorkspace(props: Props) {
     const subtitle = kind === 'execution'
         ? `${record.equipmentCode ? record.equipmentCode + ' · ' + record.equipmentName : record.lineName || ''} · ${new Date(record.start).toLocaleString()} → ${new Date(record.end).toLocaleString()}${record.durationHours ? ' · ' + record.durationHours + ' h' : ''} · ${record.timeZone || ''}`
         : `${record.equipmentNumber || ''} · ${record.equipmentName || ''} · ${record.weekStart} – ${record.weekEnd} · ${record.timeZone || ''}`;
-    const statusText = kind === 'execution' ? (record.finalClosure?.at ? 'closed' : String(record.status || '').replaceAll('_', ' ')) : 'weekly PM planning';
+    const statusText = kind === 'execution' ? (record.finalClosure?.at ? 'closed' : String(record.status || '').replaceAll('_', ' ')) : record.model==='cm_weekly_planning'?'weekly CM planning':'weekly PM planning';
 
     return (
         <>
             <Screen
                 title={record.title || record.id}
-                eyebrow={kind === 'execution' ? `${record.id} · Revision ${record.revision ?? 0} · ${statusText}` : `Weekly preventive maintenance window · ${record.id}`}
+                eyebrow={kind === 'execution' ? `${record.id} · Revision ${record.revision ?? 0} · ${statusText}` : record.model==='cm_weekly_planning'?'Weekly corrective maintenance window': `Weekly preventive maintenance window · ${record.id}`}
                 subtitle={subtitle}
                 onBack={props.onBack}
                 bodyFlush
@@ -521,6 +521,7 @@ function PostChecklist({ kind, record, windows, testModeOverride, insight, onClo
     const finishedActs = acts.filter(a => ['completed', 'partial', 'not_executed'].includes(a.status)), finished = finishedActs.length;
     const verifiedCount = finishedActs.filter(a => a.verifiedAt).length, mustVerify = !!insight?.settings.requireClosureVerification;
     const summary: MntData | undefined = kind === 'execution' ? record.closureSummary : undefined;
+    const started=acts.some(a=>a.actualStart||a.actualEnd)||!!record.startedAt;
     const children: MntData[] = kind === 'weekly' ? (insight?.childWindows || []).map(c => windows.find(w => w.id === c.id) || c) : [];
     return (
         <div className='h-full space-y-3 overflow-y-auto overscroll-contain p-2'>
@@ -531,12 +532,12 @@ function PostChecklist({ kind, record, windows, testModeOverride, insight, onClo
                     <Check ok={!!acts.length && finished === acts.length} warn label='Every activity executed and reported' detail={`${finished}/${acts.length} activities`} />
                     <Check ok={!!finished && verifiedCount === finished} warn={!mustVerify} label={mustVerify ? 'Closure verified on every executed task (required)' : 'Closure verified on executed tasks'} detail={`${verifiedCount}/${finished} verified${mustVerify ? ' · window closure waits for all of them' : ''}`} />
                     {kind === 'execution' && summary?.eligible && <Check ok={!!summary.ready} warn label='Tasks completed and reconciled' detail={summary.ready ? 'Ready for safety sign-off' : 'Complete and reconcile the tasks of every work order first'} />}
-                    {kind === 'execution' && summary?.eligible && <Check ok={(summary.safety || 0) >= (summary.total || 0) && (summary.total || 0) > 0} warn label='Safety sign-off and incident declaration' detail={`${summary.safety || 0}/${summary.total || 0} work orders`} />}
+                    {kind === 'execution' && summary?.eligible && <Check ok={(summary.safety || 0) >= (summary.total || 0) && (summary.total || 0) > 0} warn label={started?'Safety sign-off and incident declaration':'Safety sign-off'} detail={`${summary.safety || 0}/${summary.total || 0} work orders`} />}
                     {kind === 'execution' && <Check ok={!!record.finalClosure?.at} warn label='Window closed' detail={record.finalClosure?.at ? `Closed by ${record.finalClosure.name} · ${new Date(record.finalClosure.at).toLocaleString()}` : 'Open'} />}
                 </ul>
                 {kind === 'execution' && summary?.eligible && !record.finalClosure?.at && (
                     <div className='mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-page p-3'>
-                        <span className='text-sm'>Safety sign-off closes the work orders in this window. Report and clear individual incidents on their work orders.</span>
+                        <span className='text-sm'>Safety sign-off closes the work orders in this window.{started&&' Report and clear individual incidents on their work orders.'}</span>
                         <Button testOverride={testModeOverride} variant='secondary' disabled={!summary.ready} onClick={onCloseWindow}><ShieldCheck size={16} />Record sign-off</Button>
                     </div>
                 )}

@@ -113,7 +113,8 @@ test('work order posting plan: verified split and GL accounts before readiness, 
     assert.equal((ops.match(/requirePostingVerified\(b\)/g) || []).length, 4, 'every maintenance purchase requirement needs verification');
     const plan = src('backend/maintenancePostingPlan.ts');
     assert.match(plan, /body\.verified !== true/);
-    assert.match(plan, /str\(c\.glCode\) !== s\.glCode/, 'each spare GL is re-checked');
+    assert.match(plan, /c.mappedGlCode!==s.mappedGlCode/, 'each mapped spare GL is re-checked');
+    assert.match(plan, /eligible.find\(a=>a.code===glCode\)/, 'overrides must be approved across the entire split');
     assert.match(plan, /leOf\(units, u\.id\)\?\.id !== le\.id/, 'split cost centers stay in the legal entity');
     const fin = src('backend/finOps.ts');
     assert.match(fin, /splitAmount\(value, split\)/, 'goods issue debit is split; the GL account is the same for every part');

@@ -112,7 +112,7 @@ function RiskReport({ report, onClose }: { report: MntData; onClose: () => void 
                                     </p>
                                     <p className="text-sm">Isolation / LOTO: {t.isolation || 'See task permits and equipment controls'}</p>
                                     <p className="text-sm">Safety equipment: {t.safetyEquipment || 'See task controls'}</p>
-                                    <MntRiskTable risks={t.risk || []} />
+                                    <MntRiskTable risks={t.risk || []} display={report.riskDisplay} />
                                 </section>
                             ))}
                         </section>
@@ -249,7 +249,13 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
     const [paperCode,setPaperCode]=useState('');
     const [weeklyId,setWeeklyId]=useState(''),[returnWeekly,setReturnWeekly]=useState('');
     const scheduleCode=initialWindowId?.startsWith('schedule-')?initialWindowId.slice(9):'';
-    useEffect(()=>{if(initialWindowId&&data){setSelected(data.windows.find((w:MntData)=>w.id===initialWindowId)||null);setDraft(null);setPaperCode('');}},[initialWindowId,data]);
+    useEffect(()=>{
+        if(!initialWindowId||!data)return;
+        if([...(data.cmWeeklyWindows||[]),...(data.pmWeeklyWindows||[])].some(w=>w.id===initialWindowId)){
+            if(!returnWeekly)setWeeklyId(initialWindowId);
+        }else setSelected(data.windows.find((w:MntData)=>w.id===initialWindowId)||null);
+        setDraft(null);setPaperCode('');
+    },[initialWindowId,data,returnWeekly]);
     useEffect(()=>{setPaperCode('');},[selected?.id]);
     const request = useRef(0);
     const valid = !!draft && !!draft.equipmentId && !!draft.date && /^\d{2}:\d{2}$/.test(draft.startTime) && draft.durationHours >= 0.25 && draft.workOrderIds.length > 0;
@@ -280,10 +286,10 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
     if (error || !data) return <Alert tone="error">{error || 'Maintenance windows unavailable.'}</Alert>;
     const orders: MntData[] = data.orders,
         windows: MntData[] = data.windows;
-    const weeklyPlans:MntData[]=data.pmWeeklyWindows||[],weekly=weeklyPlans.find(w=>w.id===weeklyId);
+    const weeklyPlans:MntData[]=[...(data.cmWeeklyWindows||[]),...(data.pmWeeklyWindows||[])],weekly=weeklyPlans.find(w=>w.id===weeklyId);
     // Execution windows created for a weekly PM window are shown inside that window, not in the general list.
     const weeklyChildren=new Map<string,string[]>();
-    for(const plan of weeklyPlans){const ids=new Set<string>((plan.activities||[]).map((a:MntData)=>String(a.windowId||'')).filter(Boolean));const wos=new Set<string>(plan.workOrderIds||[]);for(const w of windows)if((w.workOrderIds||[]).some((id:string)=>wos.has(id)))ids.add(w.id);weeklyChildren.set(plan.id,[...ids].filter(id=>windows.some(w=>w.id===id)));}
+    for(const plan of weeklyPlans){const ids=new Set<string>((plan.activities||[]).map((a:MntData)=>String(a.windowId||'')).filter(Boolean));const wos=new Set<string>(plan.workOrderIds||[]);for(const w of windows)if((plan.model!=='cm_weekly_planning'||(w.date>=plan.weekStart&&w.date<=plan.weekEnd))&&(w.workOrderIds||[]).some((id:string)=>wos.has(id)))ids.add(w.id);weeklyChildren.set(plan.id,[...ids].filter(id=>windows.some(w=>w.id===id)));}
     const inWeekly=new Set([...weeklyChildren.values()].flat()),standalone=windows.filter(w=>!inWeekly.has(w.id));
     const patch = (next: Partial<Draft>) => setDraft((old) => (old ? { ...old, ...(['equipmentId','date','startTime','durationHours','timeZone','workOrderIds','manualOffsets'].some(k=>k in next)?{pmConfirmedState:'',pmAvailabilityReason:''}:{}), ...next } : old));
     const available = (d: Draft) => orders.filter((o) => o.status === 'released' || (d.windowId && o.windowId === d.windowId && ['scheduled'].includes(o.status)));
@@ -376,7 +382,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
                 windows={windows}
                 testModeOverride={!!data?.testModeOverride}
                 failure={failure}
-                onBack={() => { if (weekly) setWeeklyId(''); else { setSelected(null); if (returnWeekly) { setWeeklyId(returnWeekly); setReturnWeekly(''); } else if (initialWindowId) navigate('organization_admin/maintenance_windows'); } }}
+                onBack={() => { if (weekly) {setWeeklyId('');if(initialWindowId)navigate('organization_admin/maintenance_windows');} else { setSelected(null); if (returnWeekly) { setWeeklyId(returnWeekly); setReturnWeekly(''); } else if (initialWindowId) navigate('organization_admin/maintenance_windows'); } }}
                 onChanged={async () => { reload(); if (selected) { const fresh = await mntApi({ action: 'workspace' }); setSelected(fresh.windows.find((w: MntData) => w.id === selected.id) || null); } }}
                 onEditWindow={selected ? () => edit(selected) : undefined}
                 onReport={selected ? () => action('window_report') : undefined}
@@ -504,7 +510,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
                     </div>
                 </Card>
                         ) : (
-                <div className='space-y-3'>{weeklyPlans.length>0&&<Card className='space-y-2'><h2 className='font-semibold'>Weekly preventive maintenance windows</h2>{[...weeklyPlans].sort((a,b)=>b.weekStart.localeCompare(a.weekStart)).map(w=>{const n=(weeklyChildren.get(w.id)||[]).length;return <button key={w.id} type='button' onClick={()=>setWeeklyId(w.id)} className='block min-h-14 w-full rounded-xl border border-line p-3 text-left'><b>{w.title}</b><p className='text-xs text-soft'>{w.weekStart} – {w.weekEnd} · {w.workOrderIds.length} work orders · {w.activities.length} activities · {w.activities.filter((a:MntData)=>a.windowId).length} booked · {n} execution window{n===1?'':'s'} inside</p></button>;})}</Card>}
+                <div className='space-y-3'>{weeklyPlans.length>0&&<Card className='space-y-2'><h2 className='font-semibold'>{data.cmWeeklyWindows?.length?'Weekly maintenance windows':'Weekly preventive maintenance windows'}</h2>{[...weeklyPlans].sort((a,b)=>b.weekStart.localeCompare(a.weekStart)).map(w=>{const n=(weeklyChildren.get(w.id)||[]).length;return <button key={w.id} type='button' onClick={()=>setWeeklyId(w.id)} className='block min-h-14 w-full rounded-xl border border-line p-3 text-left'><b>{w.title}</b><p className='text-xs text-soft'>{w.weekStart} – {w.weekEnd} · {w.workOrderIds.length} work orders · {w.activities.length} activities · {w.activities.filter((a:MntData)=>a.windowId).length} booked · {n} execution window{n===1?'':'s'} inside</p></button>;})}</Card>}
                 <RichTable
                     id="mnt-windows"
                     title={weeklyPlans.length ? 'Other maintenance windows' : 'Maintenance windows'}
@@ -513,7 +519,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
                     rows={standalone}
                     rowKey={(w) => w.id}
                     onRowClick={(w) => setSelected(w)}
-                    empty={weeklyPlans.length ? 'No other windows. Execution windows of weekly PM windows are inside each weekly window above.' : 'No maintenance windows yet. Confirm readiness on a work order, then schedule a window.'}
+                    empty={weeklyPlans.length ? 'No other windows. Open a week above to see its execution windows.' : 'No maintenance windows yet. Confirm readiness on a work order, then schedule a window.'}
                 /></div>
             )}
             {dialogs}

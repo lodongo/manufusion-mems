@@ -157,7 +157,8 @@ async function flagsOf(ctx: OrgContext, d: Obj, whs: Set<string>, wo: Doc | null
     const stores = whs.has(str(d.warehouseId));
     const raiser = str(d.requestedBy) === ctx.uid || (wo ? await canRaise(ctx, wo) : false);
     const anyIssued = objs(d.lines).some((l) => Number(l.issuedQty) > 0);
-    return { issue: open && stores, cancel: open && !anyIssued && (raiser || stores), close: str(d.status) === 'partial' && (raiser || stores) };
+    const waitingForRelease=open&&!!wo&&!ISSUABLE.includes(str(wo.data.status));
+    return { waitingForRelease,issue: open && stores && !!wo && !waitingForRelease, cancel: open && !anyIssued && (raiser || stores), close: str(d.status) === 'partial' && (raiser || stores) };
 }
 
 const historyOf = (d: Obj | undefined, ctx: OrgContext, action: string, note = '') => [
@@ -216,10 +217,10 @@ async function cancelVoucher(ctx: OrgContext) {
  * by an executed break-in booking (its spares were reserved and must be issued by stores against the sub-order).
  * The caller holds the maintenance operations lock.
  */
-export async function raiseIssueVouchers(ctx: OrgContext, wo: Doc, input: Record<string, unknown>): Promise<{ ok: true; ids: string[] }> {
+export async function raiseIssueVouchers(ctx: OrgContext, wo: Doc, input: Record<string, unknown>,fromReservation=false): Promise<{ ok: true; ids: string[] }> {
     await maintenancePermission(ctx, 'MNT.view', maintenancePath(wo.data));
     if (!await canRaise(ctx, wo)) throw new HttpError(403, 'MNT.WO.plan or MNT.WO.execute is required at this location to raise a stores issue voucher.');
-    if (!ISSUABLE.includes(str(wo.data.status))) throw new HttpError(409, 'Stores issue vouchers are raised for released, scheduled or in-progress work orders.');
+    if (!ISSUABLE.includes(str(wo.data.status))&&!(fromReservation&&['planning','plan_ready'].includes(str(wo.data.status)))) throw new HttpError(409, 'Stores issue vouchers are raised for released, scheduled or in-progress work orders.');
     if (input.confirm !== true) throw new HttpError(400, 'Confirm the materials, quantities and the person collecting them.');
     const requiredDate = str(input.requiredDate);
     const today = nowIso().slice(0, 10);
@@ -266,11 +267,11 @@ export async function raiseIssueVouchers(ctx: OrgContext, wo: Doc, input: Record
         const id = `SIV${String(n).padStart(8, '0')}`;
         const unit = units.get(wh);
         const data: Obj = {
-            number: id, status: 'open', workOrderId: wo.id, workOrderTitle: str(wo.data.title),
+            number: id, status: 'open', fromReservation, workOrderId: wo.id, workOrderTitle: str(wo.data.title),
             costCenterId: str(wo.data.costCenterId), warehouseId: wh, warehouseCode: unit?.code ?? '', warehouseName: unit?.name ?? '',
             requiredDate, note, requestedBy: ctx.uid, requestedByName: nameOf(ctx.me),
             receivedBy, receivedByName: nameOf(receiver),
-            posting: { ...postingRecord(preview, ctx, system ? 'system' : 'user'), split: splitRecord, total: Math.round(list.reduce((n, l) => n + (posted.get(str(l.reservationId))?.value ?? 0), 0) * 100) / 100 },
+            posting: { ...postingRecord(preview, ctx, system ? 'system' : 'user'), ...(fromReservation?{confirmedByName:'Work order reservation · '+nameOf(ctx.me)}:{}),split: splitRecord, total: Math.round(list.reduce((n, l) => n + (posted.get(str(l.reservationId))?.value ?? 0), 0) * 100) / 100 },
             lines: list.map((l, i) => ({ ...(() => { const p = posted.get(str(l.reservationId)); return { expenseGlCode: p?.expenseGlCode ?? '', expenseGlName: p?.expenseGlName ?? '', unitCost: p?.unitCost ?? 0, value: p?.value ?? 0 }; })(), no: (i + 1) * 10, reservationId: str(l.reservationId), taskId: str(l.taskId), taskName: str(l.taskName), spareId: str(l.spareId), materialId: str(l.materialId), materialNumber: str(l.materialNumber), materialName: str(l.materialName), uom: str(l.uom), qty: Number(l.qty), issuedQty: 0 })),
             issues: [], issueSeq: 0, createdAt: at, updatedAt: at, version: 1,
             history: historyOf(undefined, ctx, 'Raised', note),
@@ -283,6 +284,34 @@ export async function raiseIssueVouchers(ctx: OrgContext, wo: Doc, input: Record
     return { ok: true, ids };
 }
 
+// This runs inside the same organization lock as the reservation. Only the
+// balance not already requested can produce a new voucher.
+export async function slipForReservation(ctx:OrgContext,wo:Doc,key:string,collector:string,day:string){
+    const line=(await available(ctx,wo)).find(l=>l.reservationId===key);
+    if(!line)return (await listDocs(col(ctx.orgId))).filter(v=>v.data.workOrderId===wo.id&&OPEN.includes(str(v.data.status))&&objs(v.data.lines).some(l=>l.reservationId===key)).map(v=>v.id);
+    const today=nowIso().slice(0,10);
+    const input={confirm:true,systemConfirm:true,requiredDate:DATE.test(day)&&day>today?day:today,
+        receivedBy:collector||ctx.uid,note:'Reserved for '+wo.id+'. Stores must confirm physical handover.',
+        lines:[{reservationId:key,qty:line.qty}]};
+    return (await raiseIssueVouchers(ctx,wo,input,true)).ids;
+}
+
+// A planner may change the GL or split between reservation and release. Use
+// the same approved plan on open, untouched slips. Never rewrite issued lines.
+export async function refreshPlannedSlips(ctx:OrgContext,wo:Doc,plan:Obj){
+    const pending=(await listDocs(col(ctx.orgId))).filter(v=>v.data.workOrderId===wo.id&&v.data.fromReservation===true&&v.data.status==='open'&&!objs(v.data.lines).some(l=>Number(l.issuedQty)>0));
+    for(const v of pending){
+        const lines=objs(v.data.lines);
+        const next=lines.map(l=>{
+            const selected=objs(plan.spares).find(s=>s.taskId===l.taskId&&s.materialId===l.materialId&&s.warehouseId===v.data.warehouseId);
+            return selected?{...l,expenseGlCode:str(selected.glCode),expenseGlName:str(selected.glName)}:l;
+        });
+        const posting={...(v.data.posting as Obj),split:plan.split,confirmedBy:ctx.uid,confirmedAt:plan.verifiedAt,confirmedByName:nameOf(ctx.me)};
+        if(!await writeDoc(col(ctx.orgId)+'/'+v.id,{...v.data,posting,lines:next,updatedAt:nowIso(),version:Number(v.data.version)+1,
+            history:historyOf(v.data,ctx,'Work order posting verified',next.map(l=>str(l.expenseGlCode)).join(', '))},{updateTime:v.updateTime}))
+            throw new HttpError(409,'Issue slip changed during verification. Reopen the posting and verify again.');
+    }
+}
 export const storesIssueVoucherRoutes = {
     /** Lines that can still go on a voucher for a work order, and the vouchers already raised. */
     'POST /api/org/mnt/siv/for-wo': [
@@ -399,6 +428,13 @@ export const storesIssueVoucherRoutes = {
             const { warehouses } = await issueRights(ctx);
             if (!warehouses.has(str(d.warehouseId))) throw new HttpError(403, 'You cannot issue from this warehouse (INV.issue).');
             if (!OPEN.includes(str(d.status))) throw new HttpError(409, 'This voucher is not waiting for stores.');
+            const issueOrder=await loadWo(ctx,str(d.workOrderId));
+            if(!ISSUABLE.includes(str(issueOrder.data.status)))throw new HttpError(409,'Wait for work order release before handing over stock.');
+            if(d.fromReservation===true){
+                const plan=issueOrder.data.postingPlan as Obj|undefined;
+                if(plan?.verifiedAt&&str((d.posting as Obj)?.confirmedAt)<str(plan.verifiedAt)&&JSON.stringify(objs(plan.split).map(s=>[s.ccId,s.pct]))!==JSON.stringify(objs((d.posting as Obj)?.split).map(s=>[s.ccId,s.pct])))
+                    throw new HttpError(409,'Cost centers changed. Review the work order posting again.');
+            }
             if (ctx.body.acknowledge !== true) throw new HttpError(400, 'Confirm that the quantities were physically handed over to the person collecting them.');
             const note = oneLine(ctx.body.note, 300);
             const given = objs(ctx.body.lines).map((l) => ({ no: Number(l.no), qty: Number(l.qty) })).filter((l) => l.qty > 0);
@@ -430,7 +466,7 @@ export const storesIssueVoucherRoutes = {
                 seq += 1;
                 const confirmedSplit = objs(((d.posting && typeof d.posting === 'object') ? (d.posting as Obj) : {}).split).map((x) => ({ ccId: str(x.ccId), pct: Number(x.pct) }));
                 const posted = await postGoodsIssue(ctx, {
-                    ...(confirmedSplit.length > 1 ? { ccSplit: confirmedSplit } : {}),
+                    ...(confirmedSplit.length ? { ccSplit: confirmedSplit } : {}),
                     warehouseId: str(d.warehouseId), workOrderId: str(d.workOrderId), taskId,
                     receivedBy: str(d.receivedBy), ref: `${id}-${seq}`, note: note || `Stores issue voucher ${id}`,
                     lines: [...materials].map(([materialId, qty]) => ({ materialId, qty })), acknowledge: true,

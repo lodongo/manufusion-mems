@@ -1,3 +1,4 @@
+import MntGlSelector from './MntGlSelector';
 import {useState} from 'react';
 import {Button} from '../admin/kit';
 import {Alert, Field} from '../components/ui';
@@ -34,7 +35,7 @@ export default function MntExternalProcurement({code,taskId,kind,resourceId='',e
    <CatalogPicker kind='services' onSelect={x=>void pick(x)}/>
    {item&&<p className='rounded-lg border border-line p-2 text-sm'>{item.name} · {item.code}</p>}
    {attrs.map(a=><Field key={a.code} label={a.name+(a.required?' *':'')+(a.unit?' ('+a.unit+')':'')} value={values[a.code]??''} onChange={e=>setValues(v=>({...v,[a.code]:e.target.value}))}/>)}
-   <Field label='Approved GL account *' value={form.glCode} onChange={e=>{set('glCode',e.target.value);setVerified(false);}}/>
+   <MntGlSelector code={code} purchase value={form.glCode} label='Choose purchase GL account' onChange={v=>{set('glCode',v);setVerified(false);}}/>
    <label className='flex min-h-11 items-start gap-2 rounded-xl border border-line p-2 text-sm'><input type='checkbox' className='mt-0.5 h-5 w-5' checked={verified} onChange={e=>setVerified(e.target.checked)}/><span>I verified the posting: the work order cost center and GL account <b className='font-mono'>{form.glCode.trim()||'—'}</b>.</span></label>
    <Field label='Date required *' type='date' value={form.dateRequired} onChange={e=>set('dateRequired',e.target.value)}/>
    <Field label='Estimated cost (optional)' type='number' min={0} value={form.budget} onChange={e=>set('budget',e.target.value)}/>

@@ -69,7 +69,7 @@ export default function MntWoPath({ code, path, status, canSchedule }: { code: s
                         <Aligned title="Procurement" ok={a.procurement.open === 0 && a.procurement.awaitingDelivery === 0}
                             lines={[`${a.procurement.requirements} requirement(s), ${a.procurement.open} open`, `${a.procurement.orders.length} purchase order(s), ${a.procurement.awaitingDelivery} awaiting delivery`, ...a.procurement.orders.slice(0, 4).map((o) => `${o.id} · ${o.status}`)]} />
                         <Aligned title="Safety" ok={a.safety.riskReviewed && a.safety.incidentsOpen === 0}
-                            lines={[a.safety.riskReviewed ? 'Risk review recorded' : 'Risk review open', `Permits: ${a.safety.permits.join(', ') || 'none required'}`, `${a.safety.isolationTasks} task(s) with hazards · ${a.safety.incidentsOpen} open incident(s)`]} />
+                            lines={[a.safety.riskReviewed ? 'Risk review recorded' : 'Risk review open', `Permits: ${a.safety.permits.join(', ') || 'none required'}`, `${a.safety.isolationTasks} task(s) with hazards` + (a.safety.incidentsOpen?' · '+a.safety.incidentsOpen+' open incident(s)':'')]} />
                         <Aligned title="Asset" ok={!!a.asset.unitId}
                             lines={[`${a.asset.unitCode} ${a.asset.unitName}`.trim() || 'No equipment', a.asset.assetTag ? `Asset ${a.asset.assetTag}` : 'No asset tag', a.asset.criticality ? `Criticality ${a.asset.criticality}` : '']} />
                         <Aligned title="People, leave and rota" ok={a.people.onLeave.length === 0}
