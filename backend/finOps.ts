@@ -4,7 +4,7 @@ import { bypass } from './testModeCore';
 import { record, orgUsers } from './org';
 import {
     P,
-    activePositions,
+    activePositions, workOrderAccount, linkedWorkOrderGl,
     cents,
     createRequest,
     entityOf,
@@ -171,7 +171,7 @@ export async function receiveGoods(ctx: OrgContext, a: { po: Obj; poId: string; 
     const cache = new Map<string, LeInfo>();
     const rates: Record<string, number> = {};
     const postedLines: Array<{ no: number; leId: string; costCenterId: string; glCode: string; type: string; warehouse: boolean; materialId: string; qty: number; value: number; docValue: number }> = [];
-    type Item = { l: Obj; qty: number; cc: string; wh: boolean; material: Doc | null; le: LeInfo; docValue: number; realigned: boolean; split: Array<{ ccId: string; pct: number }> | null };
+    type Item = { l: Obj; qty: number; cc: string; wh: boolean; material: Doc | null; le: LeInfo; docValue: number; realigned: boolean; orderedGl:boolean; split: Array<{ ccId: string; pct: number }> | null };
     const items: Item[] = [];
     for (const g of a.lines) {
         const l = objs(a.po.lines).find((x) => Number(x.no) === g.no);
@@ -190,7 +190,7 @@ export async function receiveGoods(ctx: OrgContext, a: { po: Obj; poId: string; 
         // posting was realigned at receipt. The GL account never splits; GR/IR stays on the line's cost center.
         const realigned = !wh && (!!g.costCenterId || !!g.glCode);
         const split = !wh && str(l.type) !== 'asset' && !realigned && le.state !== 'not_live' ? await lineWorkOrderSplit(ctx.orgId, l, le.le.id, units) : null;
-        items.push({ l: !wh && g.glCode ? { ...l, glCode: g.glCode } : l, qty: g.qty, cc, wh, material, le, docValue: round2(g.qty * (Number(l.netUnitPrice) || 0)), realigned, split });
+        items.push({ l: !wh && g.glCode ? { ...l, glCode: g.glCode } : l, qty: g.qty, cc, wh, material, le, docValue: round2(g.qty * (Number(l.netUnitPrice) || 0)), realigned, orderedGl:!wh&&!realigned&&await linkedWorkOrderGl(ctx.orgId,l),split });
     }
     // Stock quantities move in every case. They are written with the posting when finance is live.
     const mj = (it: Item, i: number) => ({ id: safeId(`GR_${a.deliveryId}_${Number(it.l.no)}_${i}`), data: mjEntry(it.material!.id, it.cc, str(it.material!.data.materialNumber), 'GOODS_RECEIPT', it.qty, a.poId, ctx.uid, { deliveryId: a.deliveryId, deliveryNote: a.ref, source: 'purchase_order' }) });
@@ -242,8 +242,8 @@ export async function receiveGoods(ctx: OrgContext, a: { po: Obj; poId: string; 
                 const g = add('GR_DIRECT');
                 if (it.split) {
                     const base = splitAmount(value, it.split), docs = splitAmount(it.docValue, it.split);
-                    base.forEach((part, k) => { if (part.amount !== 0) g.lines.push({ side: 'D', glCode: str(it.l.glCode), ccId: part.ccId, amount: part.amount, docAmount: docs[k].amount, description: `${desc} · ${it.split![k].pct}%`.slice(0, 200) }); });
-                } else g.lines.push({ side: 'D', glCode: str(it.l.glCode), ccId: it.cc, amount: value, docAmount: it.docValue, description: desc, qty: it.qty });
+                    base.forEach((part, k) => { if (part.amount !== 0) g.lines.push({ side: 'D', glCode: str(it.l.glCode), [workOrderAccount]:it.orderedGl, ccId: part.ccId, amount: part.amount, docAmount: docs[k].amount, description: `${desc} · ${it.split![k].pct}%`.slice(0, 200) }); });
+                } else g.lines.push({ side: 'D', glCode: str(it.l.glCode), [workOrderAccount]:it.orderedGl, ccId: it.cc, amount: value, docAmount: it.docValue, description: desc, qty: it.qty });
                 g.lines.push({ side: 'C', glCode: grirFor('GR_DIRECT'), ccId: it.cc, amount: value, docAmount: it.docValue, description: `GR/IR ${a.poId} delivery ${a.ref}`.slice(0, 200) });
             }
         }
@@ -339,6 +339,7 @@ export async function acceptService(ctx: OrgContext, a: { po: Obj; poId: string;
             const cc = ccOfLine(x.l);
             acceptedBudgetCosts.push({costCenterId:cc,amountMinor:cents(value)});
             const maintenanceSource=await maintenanceServiceProvenance(ctx.orgId,x.l,value);
+            const orderedGl=!!maintenanceSource&&await linkedWorkOrderGl(ctx.orgId,x.l);
             if(maintenanceSource)maintenanceServiceLines.push(maintenanceSource);
             // Maintenance services follow the work order's verified cost center split (GL unchanged). Budget-controlled
             // receipts stay on the committed cost center, whose budget the commitment was checked against.
@@ -347,8 +348,8 @@ export async function acceptService(ctx: OrgContext, a: { po: Obj; poId: string;
             const desc = `${a.poId} line ${Number(x.l.no)}: ${str(x.l.itemName) || str(x.l.requirement)}`;
             if (splitOk) {
                 const doc = splitAmount(x.amount, woSplit!), base = splitAmount(value, woSplit!);
-                base.forEach((part, i) => { if (part.amount !== 0) lines.push({ side: 'D', glCode: str(x.l.glCode), ccId: part.ccId, amount: part.amount, docAmount: doc[i].amount, description: `${desc} · ${woSplit![i].pct}%`.slice(0, 200) }); });
-            } else lines.push({ side: 'D', glCode: str(x.l.glCode), ccId: cc, amount: value, docAmount: x.amount, description: desc.slice(0, 200) });
+                base.forEach((part, i) => { if (part.amount !== 0) lines.push({ side: 'D', glCode: str(x.l.glCode), [workOrderAccount]:orderedGl, ccId: part.ccId, amount: part.amount, docAmount: doc[i].amount, description: `${desc} · ${woSplit![i].pct}%`.slice(0, 200) }); });
+            } else lines.push({ side: 'D', glCode: str(x.l.glCode), [workOrderAccount]:orderedGl, ccId: cc, amount: value, docAmount: x.amount, description: desc.slice(0, 200) });
             lines.push({ side: 'C', glCode: grir, ccId: cc, amount: value, docAmount: x.amount, description: `GR/IR ${a.poId} service ${a.receiptId}, invoice ${a.invoiceNo}`.slice(0, 200) });
         }
         const p = await post(ctx, {
@@ -576,7 +577,7 @@ export async function goodsIssuePostingPreview(ctx: OrgContext, wo: Doc, lines: 
             if (!maps.has(info.le.id)) { maps.set(info.le.id, await mappingOf(ctx.orgId, info.le.id)); charts.set(info.le.id, await chartOf(ctx.orgId, info.le.id)); }
             const map = maps.get(info.le.id)!, mro = mroFinancialContext(wo.data, l.taskId, m.data);
             const context = { event: 'GI_WO', costCenterId: ccId, categoryCode: str(m.data.categoryCode), maintenanceTypeCode: mro.maintenanceTypeCode || '', costNatureCode: mro.costNatureCode || '' };
-            try { gl = (applyPlan?await checkedExpense(ctx.orgId,wo,l.taskId,l.warehouseId,l.materialId):'') || roleAccount(map, 'MAINT_CONSUMPTION', str(m.data.categoryCode), context); name = charts.get(info.le.id)!.get(gl)?.name ?? ''; } catch (e) { out.problems.push(e instanceof Error ? e.message : 'The expense account is not mapped.'); }
+            try { gl = (applyPlan?await checkedExpense(ctx.orgId,wo,l.taskId,l.warehouseId,l.materialId):'') || roleAccount(map, 'MAINT_CONSUMPTION', str(m.data.categoryCode), context); name = charts.get(info.le.id)!.get(gl)?.name ?? ''; } catch (e) { if(applyPlan)out.problems.push(e instanceof Error ? e.message : 'The expense account is not mapped.'); }
             const v = await stockValOf(ctx.orgId, l.warehouseId, m.id);
             unitCost = round4(v.avg);
             valuedQty=round4(v.qty);valuationShortfall=Math.max(0,round4(l.qty-v.qty));
@@ -680,8 +681,8 @@ export async function postGoodsIssue(ctx: OrgContext, body: Record<string, unkno
                 if(mroContext)entry.accountDeterminationRuleId=mroRuleId;
                 const desc = `${str(m.data.materialNumber)} ${str(m.data.name)}: ${w.qty}`.slice(0, 200);
                 if (value > 0) {
-                    if (split && split.length > 1 && value > 0) for (const part of splitAmount(value, split).filter((x) => x.amount !== 0)) lines.push({ side: 'D', glCode: exp, ccId: part.ccId, amount: part.amount, description: `${desc} · ${split.find((x) => x.ccId === part.ccId)!.pct}%`.slice(0, 200), materialId: m.id });
-                    else lines.push({ side: 'D', glCode: exp, ccId: split?.[0]?.ccId || ccId, amount: value, description: desc, materialId: m.id, qty: w.qty });
+                    if (split && split.length > 1 && value > 0) for (const part of splitAmount(value, split).filter((x) => x.amount !== 0)) lines.push({ side: 'D', glCode: exp, [workOrderAccount]:!!override, ccId: part.ccId, amount: part.amount, description: `${desc} · ${split.find((x) => x.ccId === part.ccId)!.pct}%`.slice(0, 200), materialId: m.id });
+                    else lines.push({ side: 'D', glCode: exp, [workOrderAccount]:!!override, ccId: split?.[0]?.ccId || ccId, amount: value, description: desc, materialId: m.id, qty: w.qty });
                     lines.push({ side: 'C', glCode: inv, ccId: wh, amount: value, description: desc, materialId: m.id, qty: -w.qty });
                 }
                 stock.push({ warehouseId: wh, materialId: m.id, materialNumber: str(m.data.materialNumber), qty: -w.qty, value: -value, expectedUpdateTime: v.updateTime, glCode: inv } as StockMove);
@@ -870,7 +871,7 @@ export async function postMaintenanceReturn(ctx:OrgContext,issue:Doc,line:Obj,qt
    const original=originalMroIssueAccounts(line,defaults.expenseGlCode,defaults.inventoryGlCode);
    const inv=original.inventoryGlCode,exp=original.expenseGlCode;
    const v=await stockValOf(ctx.orgId,wh,materialId);
-   if(value>0)await post(ctx,{leId:info.le.id,type:'GI_WO',docCurrency:info.currency,fxRate:1,lines:[{side:'D',glCode:inv,ccId:wh,amount:value,description:'Unused maintenance material return',materialId,qty},{side:'C',glCode:exp,ccId:str(issue.data.costCenterId),amount:value,description:'Unused maintenance material return',materialId,qty:-qty}],narrative:'Return from '+str(issue.data.workOrderId),source:{kind:'goods_return',id:key,ref:issue.id,route:''},trace:{issueId:issue.id,taskId:str(issue.data.taskId),maintenanceTypeCode:str(line.maintenanceTypeCode),storesCostNatureCode:str(line.storesCostNatureCode),
+   if(value>0)await post(ctx,{leId:info.le.id,type:'GI_WO',docCurrency:info.currency,fxRate:1,lines:[{side:'D',glCode:inv,ccId:wh,amount:value,description:'Unused maintenance material return',materialId,qty},{side:'C',glCode:exp,[workOrderAccount]:!!str(line.expenseGlCode),ccId:str(issue.data.costCenterId),amount:value,description:'Unused maintenance material return',materialId,qty:-qty}],narrative:'Return from '+str(issue.data.workOrderId),source:{kind:'goods_return',id:key,ref:issue.id,route:''},trace:{issueId:issue.id,taskId:str(issue.data.taskId),maintenanceTypeCode:str(line.maintenanceTypeCode),storesCostNatureCode:str(line.storesCostNatureCode),
       originalExpenseGlCode:exp,originalInventoryGlCode:inv,usedOriginalIssueAccount:original.historicalExpenseAccount},sourceKey:'MRET_'+key,stock:[{warehouseId:wh,materialId,materialNumber:str(line.materialNumber),qty,value,expectedUpdateTime:v.updateTime,glCode:inv}],extra});
    else {const path=P(ctx.orgId).stock(wh,materialId),doc=await getDoc(path);await commit([...extra,{path,fields:{...(doc?.data||{}),warehouseId:wh,materialId,qtyM:(Number(doc?.data.qtyM)||0)+Math.round(qty*10000),valueC:Number(doc?.data.valueC)||0,glCode:inv,updatedAt:nowIso()},...(doc?{updateTime:doc.updateTime}:{exists:false})}]);}
   }else await commit(extra);

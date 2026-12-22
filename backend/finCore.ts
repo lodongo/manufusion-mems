@@ -703,6 +703,37 @@ export const CC_STATUS: Record<string, string> = { open: 'Open for posting', blo
  * chart of the cost center's legal entity, open for posting, not a system control account, and within the cost center's
  * account restriction when it has one.
  */
+/** Work orders use the active, postable entity chart, independently of
+ * procurement/budget preferences and the selectable cost center subset. */
+export async function workOrderChart(orgId:string,ccIds:string[]){
+    const units=await unitsOf(orgId),le=leOf(units,ccIds[0]);
+    if(!le||!ccIds.length||ccIds.some(id=>units.get(id)?.level!=='cost_center'||units.get(id)?.status==='inactive'||leOf(units,id)?.id!==le.id))
+        throw new HttpError(400,'Choose active cost centers under the same legal entity.');
+    await syncDefaultChart(orgId,le.id);
+    const master=await glMaster();
+    const codes=new Set((await orgGlCatalogue(orgId,master)).accounts
+        .filter(a=>postableOf(a)&&a.postable!==false&&a.pendingFinanceApproval!==true).map(a=>str(a.code)));
+    const accounts=[...(await chartOf(orgId,le.id)).values()]
+        .filter(a=>a.status==='active'&&a.postable&&codes.has(a.code)).sort((a,b)=>a.code.localeCompare(b.code));
+    return {accounts,le};
+}
+export async function checkWorkOrderGl(orgId:string,ccId:string,code:string,at=''){
+    const {accounts,le}=await workOrderChart(orgId,[ccId]);
+    const account=accounts.find(a=>a.code===code);
+    if(!account)throw new HttpError(400,at+'Choose an active GL account that allows posting.');
+    return {code,name:account.name,leId:le.id};
+}
+// Only trust the server-created link and original GL on the saved requirement.
+export async function linkedWorkOrderGl(orgId:string,line:Obj){
+    const id=str(line.requirementId),no=Number(line.requirementLineNo);
+    if(!/^[A-Za-z0-9_-]{1,90}$/.test(id)||!Number.isInteger(no)||no<1)return false;
+    const req=await getDoc('organizations/'+orgId+'/procurement_requirements/'+id);
+    if(req?.data.source!=='maintenance'||!str(req.data.maintenanceSourceKey))return false;
+    const prior=objs(req.data.lines).find(x=>Number(x.no)===no);
+    const ref=o(prior?.maintenanceSource);
+    return !!prior&&str(prior.glCode)===str(line.glCode)&&!!str(ref.taskId)&&str(ref.woCode)===str(o(req.data.maintenanceSource).woCode)&&/^WO[0-9]{8}(_[1-9][0-9]*)?$/.test(str(ref.woCode));
+}
+
 export async function choosableAccounts(orgId: string, ccId: string): Promise<{ le: Unit; accounts: Account[] }> {
     const units = await unitsOf(orgId);
     const cc = units.get(ccId);
@@ -749,7 +780,11 @@ export async function fxRate(from: string, to: string): Promise<number> {
 
 // ----- Posting engine -----
 
+// A symbol cannot be supplied in a JSON posting request. Only server-verified
+// work order lines may use the complete chart at journal validation.
+export const workOrderAccount=Symbol('work order GL');
 export interface PostLine {
+    [workOrderAccount]?: boolean;
     side: 'D' | 'C';
     glCode: string;
     ccId: string;
@@ -925,7 +960,7 @@ export async function preparePosting(ctx: OrgContext, input: PostInput): Promise
             const f = ccCache.get(cc.id) ?? (await ccFinOf(orgId, cc.id));
             ccCache.set(cc.id, f);
             if (f.status !== 'open') throw new HttpError(409, `Cost center ${cc.code} ${cc.name} is ${CC_STATUS[f.status] ?? f.status}.`);
-            if (!sys.has(acc.code) && !ccAllowsUserGl(f.glConfigured,f.allowedGl,acc.code,acc.statement)) throw new HttpError(409, `GL account ${acc.code} is not allowed on cost center ${cc.code}.`);
+            if (!l[workOrderAccount] && !sys.has(acc.code) && !ccAllowsUserGl(f.glConfigured,f.allowedGl,acc.code,acc.statement)) throw new HttpError(409, `GL account ${acc.code} is not allowed on cost center ${cc.code}.`);
             if (txnCodes.length && txnCodes.every((c) => f.txnOff.includes(c))) throw new HttpError(409, `${txnCodes.join(' / ')} is switched off for cost center ${cc.code} ${cc.name}.`);
             ccCode = cc.code;
             ccName = cc.name;

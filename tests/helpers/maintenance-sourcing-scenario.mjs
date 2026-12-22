@@ -8,7 +8,7 @@ import { maintenanceRoutes } from '../../backend/maintenance.ts';
 import {maintenanceMaterialCandidateRoutes} from '../../backend/maintenanceMaterialCandidates.ts';
 import { procurementRoutes } from '../../backend/procurement.ts';
 import { finOpsRoutes } from '../../backend/finOps.ts';
-import { physicalOf } from '../../backend/finCore.ts';
+import { physicalOf, linkedWorkOrderGl } from '../../backend/finCore.ts';
 import { MAINTENANCE_GATES } from '../../backend/maintenanceWorkflowConfig.ts';
 import { PROCUREMENT_UNITS } from '../../backend/procurementUnits.ts';
 import { maintenanceSourcingRoutes } from '../../backend/maintenanceSourcing.ts';
@@ -232,6 +232,8 @@ catalogue('services', [
     },
 ]);
 catalogue('gl_accounts', [
+    ...['619999','619998'].map(code=>({code,name:'Other account '+code,classCode:'GL',categoryCode:'OTHER',groupCode:'A',accountType:'liability',
+        accountRole:'OTHER',postingMode:code==='619999'?'automatic':'heading',normalBalance:'credit',usedInProcurement:false,usedInBudget:false,postable:code==='619999'})),
     {code:'62001370',name:'Default maintenance consumption',classCode:'GL',categoryCode:'EXP',groupCode:'MNT',accountType:'expense',
         accountRole:'MAINT_CONSUMPTION',postingMode:'automatic',normalBalance:'debit',usedInProcurement:false,usedInBudget:true,postable:true},
     {
@@ -558,9 +560,13 @@ await assert.rejects(() => op('planner', 'procure', { code: wo, taskId: 'gearbox
 await assert.rejects(() => op('planner', 'service_sourcing', { code: wo, taskId: 'gearbox', resourceId: 'overhaul', supplierCategory: 'VCL-001', preferredVendorId: 'VND000002' }), /approved vendor/);
 await assert.rejects(()=>op('planner','service_sourcing',{code:wo,taskId:'gearbox',resourceId:'overhaul',supplierCategory:'VCL-001',preferredVendorId:'VND000001',shortlistedVendorIds:['VND000002']}),/approved vendor/);
 await op('planner', 'service_sourcing', { code: wo, taskId: 'gearbox', resourceId: 'overhaul', supplierCategory: 'VCL-001', preferredVendorId: 'VND000001' });
-const svc = await op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'overhaul', glCode: '610000', postingVerified: true,dateRequired:date,budget:1200 });
+const svc = await op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'overhaul', glCode: '619999', postingVerified: true,dateRequired:date,budget:1200 });
 const svcReq = snapshot(r + '/procurement_requirements/' + svc.requirementId).data;
 assert.equal(svcReq.maintenanceSource.supplierCategory, 'VCL-001');
+const serviceLine={requirementId:svc.requirementId,requirementLineNo:svcReq.lines[0].no,glCode:'619999'};
+assert.equal(svcReq.lines[0].glCode,serviceLine.glCode);
+assert.equal(await linkedWorkOrderGl(org,serviceLine),true);
+assert.equal(await linkedWorkOrderGl(org,{...serviceLine,glCode:'610000'}),false);
 assert.deepEqual(svcReq.maintenanceSource.preferredVendor, { id: 'VND000001', name: 'Krones Service' });
 assert.equal(svcReq.maintenanceSource.executionDate, date);
 assert.equal(snapshot(r+'/work_orders/'+wo).data.taskPlanning.gearbox.overhaul.expectedCost,1200);
@@ -625,17 +631,22 @@ assert.equal((await requirements()).length,5,'Reassessment refusal preserves exi
 seed(r+'/fin_entities/LE',{status:'active',functionalCurrency:'KES'});
 seed(r+'/fin_mapping/LE',{roles:{MAINT_CONSUMPTION:'62001370'}});
 const options=await op('planner','posting_accounts',{code:wo});
+assert.ok(options.accounts.some(a=>a.code==='62001370'),JSON.stringify(options.accounts));
+assert.ok(options.accounts.some(a=>a.code==='619999'));
+const warehouseOptions=await op('planner','posting_accounts',{code:wo,warehouseId:'WAREHOUSE',taskId:'drive',spareId:'bearing',purchase:true});
+assert.ok(warehouseOptions.accounts.some(a=>a.code==='619999'));
+assert.ok(!options.accounts.some(a=>a.code==='619998'));
 assert.ok(options.accounts.some(a=>a.code==='610000'));
 const posting=await op('planner','read',{code:wo});
 assert.equal(posting.postingPlanView.finance,'live');
 assert.equal(posting.postingPlanView.spares.find(s=>s.materialId==='BEARING').mappedGlCode,'62001370');
-const choices=posting.postingPlanView.spares.map(s=>({key:s.key,mappedGlCode:s.mappedGlCode,glCode:'610000'}));
-await assert.rejects(()=>op('planner','verify_posting',{code:wo,verified:true,spares:choices.map(s=>({...s,glCode:'forged'}))}),/permitted expense/);
+const choices=posting.postingPlanView.spares.map(s=>({key:s.key,mappedGlCode:s.mappedGlCode,glCode:'619999'}));
+await assert.rejects(()=>op('planner','verify_posting',{code:wo,verified:true,spares:choices.map(s=>({...s,glCode:'forged'}))}),/allows posting/);
 await op('planner','verify_posting',{code:wo,verified:true,spares:choices});
-assert.equal(slip(full.slipIds[0]).lines[0].expenseGlCode,'610000');
+assert.equal(slip(full.slipIds[0]).lines[0].expenseGlCode,'619999');
 const preview=await goodsIssuePostingPreview(context('planner',{}),snapshot(r+'/work_orders/'+wo),[{key:'drive:bearing',taskId:'drive',warehouseId:'WAREHOUSE',materialId:'BEARING',qty:2}]);
 assert.deepEqual(preview.problems,[]);
-assert.equal(preview.lines[0].expenseGlCode,'610000');
+assert.equal(preview.lines[0].expenseGlCode,'619999');
 
 // A cross-week activity has a single task identity and scope on each date.
 const cm={...beforeReassess,maintenanceCategoryCode:'MT03',scheduledStart:'2026-12-23',scheduledEnd:'2026-12-30'};

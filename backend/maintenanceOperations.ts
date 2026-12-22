@@ -1,3 +1,4 @@
+import {executionAccess,taskChecks,recordCheck} from './maintenanceExecutionChecks';
 import {workRolePlan,validateRoleTeam} from '../src/shared/workOrderRoles';
 import {trainingCoverage} from './maintenanceTrainingCore';
 import {normalizeDisciplineRequirements} from '../src/shared/disciplineRequirements';
@@ -299,12 +300,14 @@ async function windowContext(ctx: OrgContext, window: Doc, internal = false) {
     });
     return { wos, equipment, fingerprint, configurationVersion: Number(settings?.data.version) || 0 };
 }
-export async function requireApprovedWindow(ctx: OrgContext, wo: Doc, taskId?: string) {
+export async function requireApprovedWindow(ctx: OrgContext, wo: Doc, taskId?: string, validated?: Map<string,Doc>) {
     const execution = object(object(wo.data.taskExecution)[taskId || '']);
     const id = str(execution.windowId) || str(object(wo.data.taskWindows)[taskId || '']) || str(wo.data.windowId);
     if (!id) throw new HttpError(409, 'Schedule the task in an approved maintenance window.');
-    const w = await getDoc(`${root(ctx)}/maintenance_windows/${identifier(id)}`);
-    if (!w) throw new HttpError(409, 'The task maintenance window no longer exists.');
+    const cached=validated?.get(id);
+    if(cached&&rows(cached.data.tasks).some(t=>t.woCode===wo.id&&t.taskId===taskId))return cached;
+    const w = await getDoc(root(ctx)+'/maintenance_windows/'+identifier(id));
+    if (!w||!texts(w.data.workOrderIds).includes(wo.id)) throw new HttpError(409, 'The task maintenance window no longer includes this order.');
     const context = await windowContext(ctx, w, true);
     if (w.data.model === EQUIPMENT_WINDOW) {
         // Planner-scheduled window: valid while the work, resources and safety setup match what was scheduled.
@@ -326,7 +329,76 @@ export async function requireApprovedWindow(ctx: OrgContext, wo: Doc, taskId?: s
     if (!selected.length) throw new HttpError(409, 'This task is not selected in the approved maintenance window.');
     if (rows(w.data.safetySteps).some((s) => !s.completedAt))
         throw new HttpError(409, 'Complete the maintenance window safety prerequisites before physical work starts.');
+    validated?.set(id,w);
     return w;
+}
+
+function planIssue(wo:Doc,check:Awaited<ReturnType<typeof planChecklist>>,approved:boolean){
+ const d=wo.data,stage=configuredOrderApprovalStage(d);
+ if(isWindowFreeOrder(d)||object(d.earlyClosureRequest).at||object(d.safetySignoff).at||['completed','closed','cancelled'].includes(str(d.status)))return 'This order is closed to new work.';
+ if(!approved)return 'Complete the activity assessment and its required approval.';
+ if(!object(d.readiness).at||!check.ready)return 'Complete planning and confirm readiness. '+[...check.items.filter(i=>!i.done).map(i=>i.label),...check.problems].slice(0,3).join(' · ');
+ if(!['scheduled','in_progress'].includes(str(d.status)))return 'Schedule this task in a maintenance window.';
+ if(stage&&stageApprovalPending(d,stage))return 'Work order approval required · '+STAGE_LABELS[stage];
+ return '';
+}
+function activeStart(wo:Doc,task:Obj,w:Doc){
+ const e=object(object(wo.data.taskExecution)[str(task.id)]);
+ if(w.data.status==='completed'||object(w.data.finalClosure).at)throw new HttpError(409,'The maintenance window has ended.');
+ if(terminalTask(wo.data.source,e.status)||e.status==='in_progress'||e.status==='awaiting_feedback')throw new HttpError(409,'This task has already started or finished.');
+ if(!texts(object(object(object(wo.data.taskPlanning)[str(task.id)]).allocation).personnel).length)
+    throw new HttpError(409,'Allocate personnel to this task.');
+}
+async function currentChecks(ctx:OrgContext,wo:Doc,task:Obj,w:Doc){
+ activeStart(wo,task,w);
+ const workflow=await getDoc(root(ctx)+'/maintenance_workflow_settings/default');
+ const role=configuredMaintenanceRole({...ctx,testMode:false},'MNT.ASSESS.REVIEW',recordPath(wo),workflow?.data.approverRoles);
+ const problem=planIssue(wo,await planChecklist(ctx,wo),maintenanceAssessmentReady(wo.data,role));
+ if(problem)throw new HttpError(409,problem);
+ const access=await executionAccess(ctx,wo);
+ const gate=taskChecks(wo,task,w,access,(await riskDisplay(ctx,[task])).labels,hash,ctx.uid);
+ return {gate,access};
+}
+async function startOptions(ctx:OrgContext,wo:Doc,problem:string,labels:Obj){
+ const results:Obj={},cache=new Map<string,Doc>(),access=problem?null:await executionAccess(ctx,wo);
+ for(const task of tasksOf(wo)){
+    const tid=str(task.id);
+    if(!access){results[tid]={reason:problem};continue;}
+    if(object(wo.data.pmPaper).channel==='paper'){results[tid]={reason:'This order was issued for paper execution.'};continue;}
+    try{
+        const w=await requireApprovedWindow(ctx,wo,tid,cache);
+        activeStart(wo,task,w);
+        const gate=taskChecks(wo,task,w,access,labels,hash,ctx.uid);
+        const selected=rows(w.data.tasks).find(t=>t.woCode===wo.id&&t.taskId===tid);
+        for(const id of texts(selected?.dependencies)){
+            const s=rows(w.data.tasks).find(t=>t.id===id);
+            const other=s?.woCode===wo.id?wo:s?await internalOrder(ctx,str(s.woCode)):null;
+            if(!other||object(object(other.data.taskExecution)[str(s?.taskId)]).status!=='completed'){
+                gate.canStart=false;
+                if(gate.ready)gate.reason='Complete the predecessor tasks first.';
+                break;
+            }
+        }
+        results[tid]=gate;
+    }catch(e){results[tid]={reason:e instanceof HttpError?e.message:'Could not verify the maintenance window. Reload before starting.'};}
+ }
+ return results;
+}
+async function paperStartIssue(ctx:OrgContext,wo:Doc,taskIds:Set<string>){
+ const tasks=tasksOf(wo).filter(t=>taskIds.has(str(t.id)));
+ if(!tasks.length||tasks.length!==taskIds.size)return 'Review the task scope for this paper issue.';
+ const problem=planIssue(wo,await planChecklist(ctx,wo),maintenanceAssessmentReady(wo.data))||await pmSchedulePlanningBlocker(ctx,wo);
+ if(problem)return problem;
+ const access=await executionAccess(ctx,wo),display=await riskDisplay(ctx,tasks),validated=new Map<string,Doc>();
+ for(const task of tasks){
+    try{
+        const window=await requireApprovedWindow(ctx,wo,str(task.id),validated);
+        activeStart(wo,task,window);
+        const gate=taskChecks(wo,task,window,access,display.labels,hash,ctx.uid);
+        if(!gate.ready)return (str(task.title)||str(task.id))+' · '+gate.reason+' Open Execution on the task.';
+    }catch(e){return e instanceof HttpError?e.message:'Could not verify planning for paper execution.';}
+ }
+ return '';
 }
 export async function enforceMaintenanceTransition(ctx: OrgContext, wo: Doc, action: string) {
     if(isWindowFreeOrder(wo.data)&&action!=='close')throw new HttpError(409,'Use safety sign-off to close the linked work order. Create a break-in sub-order for additional work.');
@@ -2526,6 +2598,8 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
                     prior = object(object(other.data.taskExecution)[str(s.taskId)]);
                 if (prior.status !== 'completed') throw new HttpError(409, 'Complete every predecessor task before starting this task.');
             }
+            const {gate}=await currentChecks(ctx,wo,task,w);
+            if(!gate.ready)throw new HttpError(409,gate.reason);
             const allocation = object(object(object(wo.data.taskPlanning)[str(task.id)]).allocation);
             for (const other of await listDocs(`${root(ctx)}/work_orders`))
                 for (const [id, raw] of Object.entries(object(other.data.taskExecution))) {
@@ -3071,6 +3145,13 @@ export async function maintenanceOperations(ctx: OrgContext) {
             !object(wo.data.earlyClosureRequest).at&&!earlyExecutionStarted(wo)&&!earlyCheck?.blocked.length&&canAt(ctx, 'MNT.WO.cancel', recordPath(wo), await scopeOf(ctx));
         const users = await runQuery({ from: [{ collectionId: 'users' }], where: fieldEq('orgId', ctx.orgId) });
         const pool=await workGroupResourcePool(ctx.orgId,wo,users);
+        const display=await riskDisplay(ctx,tasksOf(wo));
+        const names=new Map((tasksOf(wo).some(t=>texts(t.skillCodes).length)?await assessmentSkills():[]).map(s=>[s.code,s.label] as [string,string]));
+        const staff=new Map(users.map(u=>[u.id,new Set(texts(u.data.skillCodes))]));
+        const skillFit=Object.fromEntries(tasksOf(wo).map(t=>{
+            const ids=texts(object(object(object(wo.data.taskPlanning)[str(t.id)]).allocation).personnel);
+            return [str(t.id),trainingCoverage(texts(t.skillCodes),ids.map(uid=>({uid,skills:staff.get(uid)||new Set<string>()})),names)];
+        }));
         const rolePeople=wo.data.source!=='preventive_maintenance'&&permissions.plan&&tasksOf(wo).some(t=>rows(t.internalRoleRequirements).length||Array.isArray(t.subtaskRoles))
             ?(await capacityContext(ctx)).artisans:[];
         const workflow=await getDoc(`${root(ctx)}/maintenance_workflow_settings/default`);
@@ -3089,7 +3170,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             closureRcaDocuments:object(wo.data.closureFeedback).rcaRequired===true&&!object(wo.data.closureRca).at?(await listDocs(root(ctx)+'/drkms_documents')).filter(doc=>publishedClosureRca(doc.data,wo.id)).map(doc=>({id:doc.id,title:str(doc.data.title)||doc.id})):[],
             currentUserName:name(ctx),
             closureBreakdown:isBreakdown(wo.data),
-            riskDisplay:await riskDisplay(ctx,tasksOf(wo)),
+            riskDisplay:display,skillFit,
             executionStarted:incidentReportingOpen(wo),corrective:isCorrective(wo),
             maintenanceCycle:cycle,
             windowClosureManaged:await windowManagedClosure(ctx,wo),
@@ -3115,7 +3196,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
                 const check=await planChecklist(ctx, wo, readinessData);
                 const win=str(wo.data.planningWindowId)?await getDoc(root(ctx)+'/mnt_planning_windows/'+identifier(wo.data.planningWindowId)):null;
                 const approved=maintenanceAssessmentReady(wo.data,configuredMaintenanceRole({...ctx,testMode:false},'MNT.ASSESS.REVIEW',recordPath(wo),(await getDoc(root(ctx)+'/maintenance_workflow_settings/default'))?.data.approverRoles));
-                return {checklist:check,readinessModel:['planning','plan_ready','released','scheduled'].includes(str(wo.data.status))?readinessModel({wo:wo.data,items:approved?readinessData.items:[],checklist:approved?check.items:[],costStatus:check.cost.status,assessmentApproved:approved,window:win?{id:win.id,...win.data}:null,now:nowIso()}):null,manualLibrary:MANUAL_LIBRARY};
+                return {checklist:check,startChecks:await startOptions(ctx,wo,planIssue(wo,check,approved)||pmPlanningBlocker,display.labels),readinessModel:['planning','plan_ready','released','scheduled'].includes(str(wo.data.status))?readinessModel({wo:wo.data,items:approved?readinessData.items:[],checklist:approved?check.items:[],costStatus:check.cost.status,assessmentApproved:approved,window:win?{id:win.id,...win.data}:null,now:nowIso()}):null,manualLibrary:MANUAL_LIBRARY};
             })(),
             currency: str(ctx.org.data.currencyCode),
             permissions,
@@ -3207,7 +3288,8 @@ export async function maintenanceOperations(ctx: OrgContext) {
             const recipient=str(b.recipient).trim(),entry:PaperEvent={type,revision,by:ctx.uid,at,...(type==='issued'?{recipient}:{})};
             let checks:ReturnType<typeof normalizePaperReturn>|null=null;const paperScope=pmPaperPlanningScope(d,pmStoredZone(d)),paperTaskIds=new Set(rows(paperScope.assessmentTasks).map(t=>str(t.id)));
             if(type==='issued'){
-                const blocker=await pmSchedulePlanningBlocker(ctx,wo);if(blocker)throw new HttpError(409,blocker);const check=await planChecklist(ctx,wo);if(!check.ready)throw new HttpError(409,'Complete all PM planning and readiness before paper issue.');
+                const blocker=await paperStartIssue(ctx,wo,paperTaskIds);
+                if(blocker)throw new HttpError(409,blocker);
                 if(paper.channel==='paper'||Object.values(object(d.taskExecution)).some(x=>!!object(x).startedAt||!!object(x).status)||!['scheduled','released'].includes(str(d.status)))throw new HttpError(409,'Paper issue requires scheduled, unstarted work.');
                 if(!recipient||recipient.length>120||b.custodyConfirmed!==true)throw new HttpError(400,'Confirm physical handover and name the recipient.');
                 const [issues,links,reservations,times]=await Promise.all([listDocs(root(ctx)+'/goods_issues'),listDocs(root(ctx)+'/mnt_supply_links'),listDocs(root(ctx)+'/inventory_reservations'),listDocs(root(ctx)+'/maintenance_time_bookings')]);
@@ -3217,7 +3299,6 @@ export async function maintenanceOperations(ctx: OrgContext) {
                     // Paper release must not silently bypass exceptional-work authorization.
                     const snapshot=object(task.registrySafety);
                     if(task.pmActivityMode!=='check'||(!task.pmMasterSafetyReference&&texts(snapshot.classCodes)[0]!=='AC01')||object(snapshot.classificationVerdict).exception===true||task.lotoRequired===true||texts(task.permitCodes).length||rows(task.spares).length||rows(task.services).length||rows(task.toolRequirements).length||str(object(task.externalResource).type))throw new HttpError(409,'Paper execution is currently limited to routine checks without special permits, isolation or resource commitments. Use the existing controlled execution workflow for other tasks.');
-                    await requireApprovedWindow(ctx,wo,str(task.id));
                     const allocation=object(object(object(d.taskPlanning)[str(task.id)]).allocation);
                     if(!texts(allocation.personnel).length)throw new HttpError(409,'Allocate personnel for every check before paper issuance.');
                 }
@@ -3245,7 +3326,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             const orderPath=root(ctx)+'/work_orders/'+wo.id,collection=orderPath+'/pm_paper_events',revisionCollection=orderPath+'/pm_paper_documents';
             const register=(await listDocs(collection)).map(x=>x.data).sort((a,b)=>Number(a.sequence)-Number(b.sequence));
             const paperScope=pmPaperPlanningScope(d,pmStoredZone(d)),paperTaskIds=new Set(rows(paperScope.assessmentTasks).map(t=>str(t.id)));
-            if(action==='pm_paper_register')return {revision:str(object(d.pmPaper).revision),events:register,state:object(d.pmPaper),checks:rows(paperScope.pmOccurrences).map(o=>({id:str(o.id),dueDate:str(o.dueDate),localTime:str(o.localTime),taskName:str(tasksOf(wo).find(t=>t.id===o.taskId)?.title),personnel:texts(object(object(object(d.taskPlanning)[str(o.taskId)]).allocation).personnel)}))};
+            if(action==='pm_paper_register')return {startIssue:object(d.pmPaper).channel==='paper'?'':await paperStartIssue(ctx,wo,paperTaskIds),revision:str(object(d.pmPaper).revision),events:register,state:object(d.pmPaper),checks:rows(paperScope.pmOccurrences).map(o=>({id:str(o.id),dueDate:str(o.dueDate),localTime:str(o.localTime),taskName:str(tasksOf(wo).find(t=>t.id===o.taskId)?.title),personnel:texts(object(object(object(d.taskPlanning)[str(o.taskId)]).allocation).personnel)}))};
             if(['closed','cancelled'].includes(str(d.status))||object(d.earlyClosureRequest).at||object(d.safetySignoff).at)throw new HttpError(409,'Final or closing work orders cannot receive new print events.');
             if(object(d.pmPaper).channel==='paper'||Object.values(object(d.taskExecution)).some(x=>!!object(x).startedAt||!!object(x).status))throw new HttpError(409,'Use existing execution records; this work order has already entered execution.');
             for(const task of tasksOf(wo).filter(t=>paperTaskIds.has(str(t.id)))){const assigned=await requireApprovedWindow(ctx,wo,str(task.id));if(!canAt(ctx,'MNT.view',texts(assigned.data.path),await scopeOf(ctx)))throw new HttpError(403,'A linked Maintenance Window is outside your access scope.');await pmRegistrySafety(ctx,wo,task);}
@@ -3590,6 +3671,17 @@ export async function maintenanceOperations(ctx: OrgContext) {
             return windowSave({...ctx,body:{action:'save_window',equipmentId:str(wo.data.unitId),workOrderIds:[wo.id],tasks:[{woCode:wo.id,taskId:tid}],date:part('year')+'-'+part('month')+'-'+part('day'),startTime:part('hour')+':'+part('minute'),timeZone:cycle.timeZone,durationHours,manualOffsets:{[wo.id+'_'+tid]:0},pmConfirmedState:str(o.requiredMachineState)}});
         }
         const wo = await order(ctx, b.code);
+        if(action==='approve_task_plan'||action==='verify_task_mitigations'){
+            const task=tasksOf(wo).find(t=>t.id===b.taskId);
+            if(!task||isWindowFreeOrder(wo.data)||object(wo.data.pmPaper).channel==='paper')throw new HttpError(409,'Choose a scheduled task before paper issue.');
+            if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,str(task.id)))await maintenancePermission(ctx,'MNT.view',recordPath(wo));
+            const w=await requireApprovedWindow(ctx,wo,str(task.id));
+            const {gate,access}=await currentChecks(ctx,wo,task,w);
+            const preStartChecks=recordCheck(ctx,wo,str(task.id),gate,access,name(ctx));
+            await saveWo(ctx,wo,{preStartChecks},action==='approve_task_plan'?'task.plan_approved':'task.mitigations_verified',
+                str(task.id)+' · '+w.id+' · '+gate.items.length+' mitigation(s) · '+gate.signature);
+            return {ok:true};
+        }
         if(action==='open_cm_window'){
             if(isWindowFreeOrder(wo.data))throw new HttpError(409,'This order does not use a maintenance window.');
             return openCorrectiveWeeks(ctx,wo,planningDeps());
@@ -3601,10 +3693,10 @@ export async function maintenanceOperations(ctx: OrgContext) {
                 await maintenancePermission(ctx,'INV.issue',await nodePath(ctx.orgId,identifier(wh)));
                 if(!tasksOf(wo).some(t=>rows(t.spares).some(s=>s.id===b.spareId&&t.id===b.taskId)))
                     throw new HttpError(400,'Choose a spare on this work order.');
-                return {accounts:await planningAccounts(ctx.orgId,[wh],false)};
+                return {accounts:await planningAccounts(ctx.orgId,[wh])};
             }
             const split=await checkedSplit(ctx.orgId,cc,b.split);
-            return {accounts:await planningAccounts(ctx.orgId,split.map(s=>s.ccId),b.purchase!==true)};
+            return {accounts:await planningAccounts(ctx.orgId,split.map(s=>s.ccId))};
         }
         if(action==='reassess'&&wo.data.source==='preventive_maintenance')throw new HttpError(409,'Catalogue PM scope is locked; use planning risk and resource controls.');
         if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'A closed or cancelled work order cannot be modified.');

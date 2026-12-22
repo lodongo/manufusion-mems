@@ -16,7 +16,7 @@ export default function MntGlSelector({code,value,onChange,split,purchase=false,
  const selected=accounts.find(a=>a.code===value);
  if(!browse)return <Button variant="secondary" onClick={()=>setBrowse(true)}>{label}</Button>;
  return <div className="min-w-0 space-y-2 rounded-xl border border-line bg-panel p-2">
-  {result.loading?<p role="status">Loading approved GL accounts…</p>:result.error?<><Alert tone="error">{String(result.error)}</Alert><Button variant="secondary" onClick={result.reload}>Retry</Button></>:!accounts.length?<Alert tone="warn">No eligible GL accounts for this cost center selection.</Alert>:<>
+  {result.loading?<p role="status">Loading approved GL accounts…</p>:result.error?<><Alert tone="error">{String(result.error)}</Alert><Button variant="secondary" onClick={result.reload}>Retry</Button></>:!accounts.length?<Alert tone="warn">The legal entity has no active GL accounts that allow posting.</Alert>:<>
    <MntSelect label="Category" value={category} onChange={e=>{setCategory(e.target.value);setSub('');setGroup('');onChange('');}}>
     <option value="">Choose category</option>{options(accounts.map(a=>a.category))}
    </MntSelect>
