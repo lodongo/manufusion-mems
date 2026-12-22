@@ -29,7 +29,7 @@ import {stateOf,transitionPatch,shortWorkOrderStatus,type FactSet} from './maint
 import {responsibilityData,responsibilityFor,groupFields,approvalPreviewFor} from './maintenanceResponsibility';
 import { createHash } from 'node:crypto';
 import {pmRole} from './maintenancePmGovernance';
-import {isCorrective,openCorrectiveWeeks,correctiveDates,windowInsight,windowGanttSettings,windowReschedule} from './maintenanceWindowPlanning';
+import {confirmedForWindow,isCorrective,openCorrectiveWeeks,correctiveDates,windowInsight,windowGanttSettings,windowReschedule} from './maintenanceWindowPlanning';
 import type {PmAction} from './maintenancePmActivityCatalog';
 import { bypass } from './testModeCore';
 import { stableJson,requireAt,PERMS } from './scopeGuard';
@@ -439,9 +439,10 @@ function directHeadcount(task:Obj):number {
     for(const r of rows((task.subtaskRoles as unknown[]).flat())){const code=str(r.roleCode);peaks.set(code,Math.max(peaks.get(code)||0,Number(r.persons)||0));}
     return [...peaks.values()].reduce((n,v)=>n+v,0);
 }
+type ResourceKey='spares'|'services'|'people'|'tools'|'equipment'|'external_specialist';
+type ReadinessBlocker={key:ResourceKey|'schedule'|'risk'|'cost'|'posting';taskId:string;taskTitle:string;resourceId:string;message:string};
 async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
-    const items: Obj[] = [],
-        problems: string[] = [];
+    const items: Obj[] = [], blockers:ReadinessBlocker[]=[];
     const chosen = tasksOf(wo).filter((t) => (!selected || selected.has(str(t.id)))&&(wo.data.source!=='preventive_maintenance'||!terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status)&&!pmPastUnassigned(wo.data,str(t.id),pmStoredZone(wo.data))));
     const links = new Map(
         (await listDocs(`${root(ctx)}/mnt_supply_links`)).filter((l) => l.data.woCode === wo.id && l.data.status === 'active').map((l) => [l.id, l.data]),
@@ -456,20 +457,40 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
     for (const t of chosen) {
         const planning = object(object(wo.data.taskPlanning)[str(t.id)]),
             allocation = object(planning.allocation);
+        const block=(key:ResourceKey,message:string,resourceId='')=>blockers.push({
+            key,taskId:str(t.id),taskTitle:str(t.title)||str(t.description),resourceId,message
+        });
         if (
             texts(allocation.personnel).length < (rows(allocation.roleTeam).length
                 ?workRolePlan(t,allocation.overheadRoles,allocation.taskRoles,[]).required
                 :directHeadcount(t)+rows(allocation.overheadRoles??t.overheadRoles).reduce((n,r)=>n+Number(r.persons),0)) ||
             allocation.competenciesConfirmed !== true
         )
-            problems.push(`${str(t.description)}: allocate qualified personnel and confirm competencies.`);
-        if(pmPolicy){const v=object(allocation.pmVerification);if(!str(v.verifiedAt)||Number(v.policyVersion)!==pmPolicy.version||JSON.stringify(texts(v.personnel).sort())!==JSON.stringify(texts(allocation.personnel).sort()))problems.push(str(t.description)+': verify PM personnel against the current eligibility policy.');}
-        if(rows(allocation.trainingRequirements).some(r=>!texts(r.supervisorUids).length))problems.push(str(t.description)+': training assignment needs a qualified supervisor for every uncovered skill before work release.');
+            block('people','Allocate the required personnel and confirm their competencies.');
+        if(pmPolicy){
+            const v=object(allocation.pmVerification);
+            if(!str(v.verifiedAt)||Number(v.policyVersion)!==pmPolicy.version||JSON.stringify(texts(v.personnel).sort())!==JSON.stringify(texts(allocation.personnel).sort()))
+                block('people','Verify PM personnel against the current eligibility policy.');
+        }
+        const uncovered=[...new Set(rows(allocation.trainingRequirements).filter(r=>!texts(r.supervisorUids).length)
+            .map(r=>str(r.label)||str(r.skillCode)||'uncovered skill'))];
+        if(uncovered.length){
+            const count=uncovered.length,examples=uncovered.slice(0,2).join(', ')+(count>2?' and '+(count-2)+' more':'');
+            block('people','This training assignment needs a qualified supervisor for '+count+(count===1?' skill':' skills')+' ('+examples+'). Allocate a qualified team member to cover the gaps and save the plan.');
+        }
         const resourceState=resourceAvailability(wo.data,t,planning);
-        if(!resourceState.tools)problems.push(str(t.description)+': confirm tools availability.');
-        if(!resourceState.equipment)problems.push(str(t.description)+': confirm equipment availability.');
+        if(!resourceState.tools)block('tools','Confirm tools availability.');
+        if(!resourceState.equipment)block('equipment','Confirm equipment availability.');
         const window=resourceWindow(wo.data);
-        if(window){for(const r of rows(t.toolRequirements)){const b=object(object(planning.resourceBookings)[str(r.id)]);if(b.source!=='registered')continue;for(const tag of texts(b.assetTags)){const a=await getDoc(root(ctx)+'/assets/'+tag);if(!a||a.data.siteId!==wo.data.siteId||a.data.classCode!==r.assetClassCode||!(await assetUsable(a)))problems.push(str(t.description)+': confirm '+(r.kind==='Equipment'?'equipment':'tools')+' availability. '+tag+' is no longer eligible.');}}}
+        if(window)for(const r of rows(t.toolRequirements)){
+            const b=object(object(planning.resourceBookings)[str(r.id)]);
+            if(b.source!=='registered')continue;
+            for(const tag of texts(b.assetTags)){
+                const asset=await getDoc(root(ctx)+'/assets/'+tag);
+                if(!asset||asset.data.siteId!==wo.data.siteId||asset.data.classCode!==r.assetClassCode||!(await assetUsable(asset)))
+                    block(r.kind==='Equipment'?'equipment':'tools',tag+' is no longer eligible. Choose an available replacement.',str(r.id));
+            }
+        }
         for (const spare of rows(t.spares)) {
             const key = maintenanceKey(wo.id, str(t.id), str(spare.id));
             const p = object(planning[str(spare.id)]),
@@ -497,7 +518,7 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
                 reserved += Number(r?.data.issued) || 0;
             }
             if (materialId && warehouseId && available === null)
-                problems.push(`${str(t.description)}: reconcile stock movements and verify the approved material.`);
+                block('spares','Reconcile stock movements and verify the approved material for '+str(spare.description)+'.',str(spare.id));
             const link = links.get(key);
             const requirementId = str(link?.requirementId) || str(p.requirementId);
             const procurement = requirementId ? trace.get(requirementId) : undefined;
@@ -556,10 +577,11 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
                 supply: link ? { kind: str(link.kind), requirementId: str(link.requirementId), qty: Number(link.qty) || 0, at: str(link.at) } : null,
                 procurement: procurement ?? null,
             });
-            if (shortage > 0) problems.push(`${str(t.description)}: secure ${shortage} ${str(spare.uom)} of ${str(spare.description)}.`);
-            if (status === 'supply_closed') problems.push(`${str(t.description)}: requirement ${requirementId} for ${str(spare.description)} was cancelled or rejected; secure the spare again.`);
+            if(status==='supply_closed')block('spares','Requirement '+requirementId+' was cancelled or rejected. Secure '+str(spare.description)+' again.',str(spare.id));
+            else if(shortage>0)block('spares','Secure '+shortage+' '+str(spare.uom)+' of '+str(spare.description)+'.',str(spare.id));
         }
-        if(object(t.externalResource).type&&!object(planning.externalSpecialist).at)problems.push(`${str(t.description)}: buy the external specialist (purchase requirement, approved order) and record availability evidence.`);
+        if(object(t.externalResource).type&&!object(planning.externalSpecialist).at)
+            block('external_specialist','Secure the external specialist through procurement and confirm availability.');
         for (const s of rows(t.services)) {
             const p = object(planning[str(s.id)]);
             const procurement = str(p.requirementId) ? trace.get(str(p.requirementId)) : undefined;
@@ -586,15 +608,13 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
                             ? 'sourcing_confirmed'
                             : 'awaiting_sourcing';
             items.push({ taskId: t.id, serviceId: s.id, kind: 'service', ...p, description:str(s.description), status, procurement: procurement ?? null, orderReady });
-            if (!ready)
-                problems.push(
-                    status === 'order_inactive'
-                        ? `${str(t.description)}: the purchase order securing ${str(s.description)} is no longer active.`
-                        : `${str(t.description)}: secure service ${str(s.description)}.`,
-                );
+            if (!ready)block('services',status==='order_inactive'
+                ?'The purchase order securing '+str(s.description)+' is no longer active.'
+                :'Secure service '+str(s.description)+'.',str(s.id));
         }
     }
-    return { items, problems, ready: problems.length === 0 };
+    const problems=blockers.map(b=>b.taskTitle+': '+b.message);
+    return { items, problems, blockers, ready: blockers.length === 0 };
 }
 /**
  * The planner's readiness checklist: spares secured (reserved or issued, shortages sourced), services secured,
@@ -617,10 +637,10 @@ async function planChecklist(ctx: OrgContext, wo: Doc, ready?: Awaited<ReturnTyp
     const items = [
         { key: 'spares', label: 'Spares available and reserved', done: spares.every((i) => i.status === 'reserved'), detail: `${spares.filter((i) => i.status === 'reserved').length} of ${spares.length} reserved` },
         { key: 'services', label: 'Services engaged with procurement and secured', done: services.every((i) => i.status === 'secured'), detail: `${services.filter((i) => i.status === 'secured').length} of ${services.length} secured` },
-        {key:'external_specialist',label:'External specialists secured',done:!r.problems.some(p=>p.includes('secure external specialist')),detail:''},
-        { key: 'people', label: 'Qualified personnel allocated', done: !r.problems.some((p) => p.includes('allocate qualified personnel')), detail: '' },
-        {key:'tools',label:'Tools availability',done:!r.problems.some(p=>p.includes('confirm tools availability')),detail:''},
-        {key:'equipment',label:'Equipment availability',done:!r.problems.some(p=>p.includes('confirm equipment availability')),detail:''},
+        {key:'external_specialist',label:'External specialists secured',done:true,detail:''},
+        {key:'people',label:'Qualified personnel allocated',done:true,detail:''},
+        {key:'tools',label:'Tools availability',done:true,detail:''},
+        {key:'equipment',label:'Equipment availability',done:true,detail:''},
         { key: 'schedule', label: 'Schedule dates reviewed and locked', done: !!lock.at && lock.start === wo.data.scheduledStart && lock.end === wo.data.scheduledEnd, detail: `${str(wo.data.scheduledStart) || 'no start'} to ${str(wo.data.scheduledEnd) || 'no end'}` },
         ...await (async () => {
             const reviewed = !!riskReview.at && Number(riskReview.version) === version;
@@ -636,7 +656,22 @@ async function planChecklist(ctx: OrgContext, wo: Doc, ready?: Awaited<ReturnTyp
             return { key: 'posting', label: 'Posting verified (cost center split and GL accounts)', done: current, detail: current ? rows(plan.split).map((x) => `${str(x.code) || str(x.ccId)} ${Number(x.pct)}%`).join(', ') : plan.verifiedAt ? 'The assessment changed: verify again' : 'Verify the cost center and GL accounts' };
         })()]),
     ];
-    return { items, estimate: est, cost, budget, expectedBudget, expectedDates:expected, problems: r.problems, ready: items.every((i) => i.done) && r.ready };
+    // The counter, links and release decision all use the same structured blockers.
+    const blockers:ReadinessBlocker[]=[...r.blockers];
+    const reasons:Record<string,string>={
+        schedule:'Review the scheduled start and end dates and lock them.',
+        risk:'Review the task risks and save the risk review.',
+        cost:cost.status==='pending'?'Cost request '+str(cost.requestId)+' is awaiting approval.':'Submit the current estimate for approval.',
+        posting:'Verify the cost center and GL accounts.'
+    };
+    for(const item of items){
+        const issues=blockers.filter(b=>b.key===item.key);
+        if(issues.length){
+            item.done=false;
+            item.detail=issues.length===1?issues[0].message:issues.length+' items need attention';
+        }else if(!item.done)blockers.push({key:item.key as ReadinessBlocker['key'],taskId:'',taskTitle:'',resourceId:'',message:reasons[item.key]||item.label});
+    }
+    return {items,estimate:est,cost,budget,expectedBudget,expectedDates:expected,problems:r.problems,blockers,ready:blockers.length===0};
 }
 
 /** Evaluate on each successful maintenance mutation and on read. External changes are observed from live source records. */
@@ -1417,7 +1452,7 @@ async function windowSave(ctx: OrgContext) {
         if (str(wo.data.unitId) !== equipmentId) throw new HttpError(400, `${id} is on other equipment (${str(wo.data.unitCode)}).`);
         const inThis = !!existing && texts(existing.data.workOrderIds).includes(id);
         const pmSplit=wo.data.source==='preventive_maintenance'&&['scheduled','in_progress'].includes(str(wo.data.status))&&!existing&&rows(b.tasks).some(t=>t.woCode===wo.id)&&rows(b.tasks).filter(t=>t.woCode===wo.id).every(t=>!str(object(wo.data.taskWindows)[str(t.taskId)])&&!terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.taskId)]).status)&&!object(object(wo.data.taskExecution)[str(t.taskId)]).startedAt);
-        if (!(str(wo.data.status) === 'released' || pmSplit || (inThis && str(wo.data.status) === 'scheduled')))
+        if (!confirmedForWindow(wo)||!(str(wo.data.status) === 'released' || pmSplit || (inThis && str(wo.data.status) === 'scheduled')))
             throw new HttpError(409, `${id}: the planner must confirm readiness on the work order first.`);
         if(object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Work order is pending early closure.');
         await requireStageApproval(ctx,wo,'before_assessment');
@@ -2981,7 +3016,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
     if(action==='pm_verified_window_proposal'){
         const ids=[...new Set(texts(b.workOrderIds))];if(!ids.length||ids.length>30)throw new HttpError(400,'Choose 1 to 30 ready PM work orders.');
         const wos:Doc[]=[];
-        for(const id of ids){const wo=await order(ctx,id);await authority(ctx,wo,'MNT.WO.schedule',groupGateRole(ctx.workGroupPolicy,'MNT.WINDOW.LOCK',recordPath(wo))!==null?'MNT.WINDOW.LOCK':'MNT.WO.PLAN');if(wo.data.source!=='preventive_maintenance'||wo.data.status!=='released'||str(wo.data.unitId)!==str(b.equipmentId)||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,id+': choose ready PM work orders on the same equipment.');wos.push(wo);}
+        for(const id of ids){const wo=await order(ctx,id);await authority(ctx,wo,'MNT.WO.schedule',groupGateRole(ctx.workGroupPolicy,'MNT.WINDOW.LOCK',recordPath(wo))!==null?'MNT.WINDOW.LOCK':'MNT.WO.PLAN');if(!confirmedForWindow(wo)||wo.data.source!=='preventive_maintenance'||wo.data.status!=='released'||str(wo.data.unitId)!==str(b.equipmentId)||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,id+': choose ready PM work orders on the same equipment.');wos.push(wo);}
         try{
             const p=verifiedPlan(wos.flatMap(w=>verifiedPmIntervals(w)));
             const cycle=await getMaintenanceCycle(ctx),timeZone=cycle.timeZone;
@@ -3007,7 +3042,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             } catch {}
             items.push({
                 code: w.id,
-                source:str(w.data.source),pmWindowName:str(w.data.pmWindowName),
+                source:str(w.data.source),pmWindowName:str(w.data.pmWindowName),windowReady:confirmedForWindow(w),
                 ...responsibilityFor(routing,w.data,'wo'),
                 title: w.data.title,
                 status: w.data.status,
@@ -3078,7 +3113,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
     if (action === 'read') {
         const wo = await syncWorkOrderState(ctx,await order(ctx,b.code)),
             retrospective=isRequestClosureOrder(wo.data),executedBreakIn=isExecutedBreakIn(wo.data),windowFree=retrospective||executedBreakIn,
-            readinessData = windowFree?{items:[],problems:[],ready:true}:await readiness(ctx, wo),
+            readinessData = windowFree?{items:[],problems:[],blockers:[],ready:true}:await readiness(ctx, wo),
             permissions: Obj = {};
         let assessmentBlockReason='';
         for (const [key, perm, gate] of [
@@ -3138,6 +3173,11 @@ export async function maintenanceOperations(ctx: OrgContext) {
                 permissions.technicalApprove=!excluded.includes(ctx.uid)||ctx.testMode===true;
             }catch{/* no approval authority */}
         }
+        permissions.confirmReadiness=permissions.plan===true;
+        if(permissions.plan&&groupAt(ctx.workGroupPolicy,recordPath(wo))){
+            try{await requireMaintenanceRole(ctx,'MNT.WO.RELEASE',recordPath(wo));}
+            catch{permissions.confirmReadiness=false;}
+        }
         permissions.signoff=permissions.safety===true&&wo.data.workflowCode==='WO200'&&!object(wo.data.technicalClosurePending).at;
         permissions.schedule=!['closed','cancelled'].includes(str(wo.data.status))&&canAt(ctx,'MNT.WO.schedule',recordPath(wo),await scopeOf(ctx));
         permissions.cancel =
@@ -3171,7 +3211,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             currentUserName:name(ctx),
             closureBreakdown:isBreakdown(wo.data),
             riskDisplay:display,skillFit,
-            executionStarted:incidentReportingOpen(wo),corrective:isCorrective(wo),
+            executionStarted:incidentReportingOpen(wo),corrective:isCorrective(wo),windowReady:!windowFree&&confirmedForWindow(wo),
             maintenanceCycle:cycle,
             windowClosureManaged:await windowManagedClosure(ctx,wo),
             startDateMoves:startDateMoves(wo.data),

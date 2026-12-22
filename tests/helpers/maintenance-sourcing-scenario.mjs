@@ -648,6 +648,21 @@ const preview=await goodsIssuePostingPreview(context('planner',{}),snapshot(r+'/
 assert.deepEqual(preview.problems,[]);
 assert.equal(preview.lines[0].expenseGlCode,'619999');
 
+// A saved account on a revised assessment is only a proposal until reverified.
+{
+    const path=r+'/work_orders/'+wo,saved=snapshot(path).data;
+    const revised={...saved,assessmentTasksVersion:Number(saved.assessmentTasksVersion||0)+1};
+    seed(path,revised);
+    const review=(await op('planner','read',{code:wo})).postingPlanView;
+    assert.equal(review.current,false);
+    assert.equal(review.spares.find(s=>s.materialId==='BEARING').glCode,'619999');
+    const issue=await goodsIssuePostingPreview(context('planner',{}),snapshot(path),[{key:'drive:bearing',taskId:'drive',warehouseId:'WAREHOUSE',materialId:'BEARING',qty:2}]);
+    assert.equal(issue.lines[0].expenseGlCode,'62001370');
+    seed(path,{...revised,postingPlan:{...saved.postingPlan,spares:saved.postingPlan.spares.map(s=>({...s,warehouseId:'OTHER'}))}});
+    assert.equal((await op('planner','read',{code:wo})).postingPlanView.spares.find(s=>s.materialId==='BEARING').glCode,'62001370');
+    seed(path,saved);
+}
+
 // A cross-week activity has a single task identity and scope on each date.
 const cm={...beforeReassess,maintenanceCategoryCode:'MT03',scheduledStart:'2026-12-23',scheduledEnd:'2026-12-30'};
 const addOrder=(code,changes={})=>seed(r+'/work_orders/'+code,{...cm,code,...changes});
@@ -661,12 +676,18 @@ addOrder(code,{taskExecution:{drive:{status:'blocked'}}});
 assert.equal((await op('planner','read',{code})).executionStarted,false);
 addOrder(code,{taskExecution:{drive:{startedAt:now,status:'in_progress'}}});
 assert.equal((await op('planner','read',{code})).executionStarted,true);
-addOrder(code);
+addOrder(code,{status:'planning',readiness:null});
+await assert.rejects(()=>openWeek(code),/Confirm readiness/i);
+addOrder(code,{status:'released',readiness:null});
+await assert.rejects(()=>openWeek(code),/Confirm readiness/i);
+assert.equal((await listDocs(r+'/maintenance_cm_windows')).length,0);
+const released={status:'released',readiness:{at:now,by:'planner'}};
+addOrder(code,released);
 const weeks=await openWeek(code);
 assert.equal(weeks.windowIds.length,2);
 assert.match(weeks.windowId,/^[0-9]{2}_CM_/);
 assert.deepEqual(await openWeek(code),weeks);
-addOrder(second,{scheduledEnd:cm.scheduledStart});
+addOrder(second,{...released,scheduledEnd:cm.scheduledStart});
 assert.equal((await openWeek(second)).windowId,weeks.windowId);
 const space=await op('planner','workspace');
 assert.equal(space.cmWeeklyWindows.length,2);
@@ -681,7 +702,9 @@ for(const windowId of weeks.windowIds){
  dates.push(...matches[0].scopeDates);
 }
 assert.deepEqual(dates,Array.from({length:8},(_,i)=>'2026-12-'+(23+i)));
-addOrder(second,{scheduledStart:'2027-01-04',scheduledEnd:'2027-01-04'});
+addOrder(second,{status:'planning',readiness:released.readiness});
+assert.ok(!(await op('planner','window_insight',{kind:'weekly',windowId:weeks.windowId})).orders.some(w=>w.code===second));
+addOrder(second,{...released,scheduledStart:'2027-01-04',scheduledEnd:'2027-01-04'});
 assert.ok(!(await op('planner','window_insight',{kind:'weekly',windowId:weeks.windowId})).orders.some(w=>w.code===second));
 assert.notEqual((await openWeek(second)).windowId,weeks.windowId);
 console.log('maintenance sourcing scenario passed: warehouse reserve, partial shortage, registered material, replenishment link, gated free text, material approval push, OEM/OCM vendors, onboarding, no duplicates, procurement progress and readiness');

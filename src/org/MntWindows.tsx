@@ -292,7 +292,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
     for(const plan of weeklyPlans){const ids=new Set<string>((plan.activities||[]).map((a:MntData)=>String(a.windowId||'')).filter(Boolean));const wos=new Set<string>(plan.workOrderIds||[]);for(const w of windows)if((plan.model!=='cm_weekly_planning'||(w.date>=plan.weekStart&&w.date<=plan.weekEnd))&&(w.workOrderIds||[]).some((id:string)=>wos.has(id)))ids.add(w.id);weeklyChildren.set(plan.id,[...ids].filter(id=>windows.some(w=>w.id===id)));}
     const inWeekly=new Set([...weeklyChildren.values()].flat()),standalone=windows.filter(w=>!inWeekly.has(w.id));
     const patch = (next: Partial<Draft>) => setDraft((old) => (old ? { ...old, ...(['equipmentId','date','startTime','durationHours','timeZone','workOrderIds','manualOffsets'].some(k=>k in next)?{pmConfirmedState:'',pmAvailabilityReason:''}:{}), ...next } : old));
-    const available = (d: Draft) => orders.filter((o) => o.status === 'released' || (d.windowId && o.windowId === d.windowId && ['scheduled'].includes(o.status)));
+    const available = (d: Draft) => orders.filter((o) => o.windowReady && (o.status === 'released' || (d.windowId && o.windowId === d.windowId && o.status === 'scheduled')));
     const equipmentOptions = (d: Draft) => {
         const seen = new Map<string, string>();
         for (const o of available(d)) if (o.unitId) seen.set(o.unitId, `${o.unitCode} · ${o.unitName}`);
@@ -339,7 +339,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
     };
     const needed = Number(preview?.neededHours || 0);
     // Opened from a work order whose plan is confirmed: attach it to an open window of its equipment or create one.
-    const scheduleOrder = scheduleCode ? orders.find((o) => o.code === scheduleCode) : undefined;
+    const scheduleOrder = scheduleCode ? orders.find((o) => o.code === scheduleCode && o.windowReady && o.status==='released') : undefined;
     const attachable = scheduleOrder ? windows.filter((w) => w.equipmentId === scheduleOrder.unitId && !['in_progress', 'completed', 'superseded', 'cancelled', 'rejected'].includes(String(w.status)) && Date.parse(w.start) > Date.now() && !(w.workOrderIds || []).includes(scheduleOrder.code)) : [];
     const attach = (w: MntData) => { edit(w); patch({ workOrderIds: [...(w.workOrderIds || []), scheduleCode], reason: `Attach ${scheduleCode} after its plan was confirmed.` }); };
     const createFor = (o: MntData) => {
