@@ -34,10 +34,10 @@ test('proposals, allocation, windows and the planning screen honour the planner 
  assert.match(portfolio,/status:'proposed',advisory:true,warnings/);
  assert.match(ops,/const verification=pmAllocationFindings\(ids,recommendation\.people/);
  assert.match(ops,/if\(ids\.length<requiredPersons&&!\(pmNamedTeam&&ids\.length>=directPersons\)\)throw/);
- // All allocations retain competency gaps and task-level training evidence, while release requires supervision.
+ // All allocations retain competency gaps and task-level training evidence, while selected coaching requires supervision before release.
  assert.match(ops,/const skillAssessment=await allocationSkills\(task,ids\),skillGaps=skillAssessment\.missing;/);
- assert.match(ops,/const trainingRequirements=skillAssessment\.trainees;/);
- assert.match(ops,/Assign qualified supervision for training skill gaps before execution/);
+ assert.match(ops,/const trainingRequirements=coaching\.requirements;/);
+ assert.match(ops,/Assign qualified supervision for the selected coaching skills before execution/);
  assert.match(ops,/plannerAuthoritative:verification\.warnings\.length>0/);
  assert.match(ops,/Planner-confirmed despite: /);
  assert.match(ops,/const constraints=pmState\?new Map/);

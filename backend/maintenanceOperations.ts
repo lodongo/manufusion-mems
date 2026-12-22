@@ -1,6 +1,6 @@
 import {executionAccess,taskChecks,recordCheck} from './maintenanceExecutionChecks';
 import {workRolePlan,validateRoleTeam} from '../src/shared/workOrderRoles';
-import {trainingCoverage} from './maintenanceTrainingCore';
+import {trainingCoverage,coachingAssignments,plannedCoaching,MAX_COACHING_SKILLS} from './maintenanceTrainingCore';
 import {normalizeDisciplineRequirements} from '../src/shared/disciplineRequirements';
 import {SAF_DEFAULT_LISTS} from './safDefaults';
 import {effectiveSafetyItems,safetyCatalogue as safetyDefinitions} from './safConfiguration';
@@ -472,11 +472,11 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
             if(!str(v.verifiedAt)||Number(v.policyVersion)!==pmPolicy.version||JSON.stringify(texts(v.personnel).sort())!==JSON.stringify(texts(allocation.personnel).sort()))
                 block('people','Verify PM personnel against the current eligibility policy.');
         }
-        const uncovered=[...new Set(rows(allocation.trainingRequirements).filter(r=>!texts(r.supervisorUids).length)
+        const uncovered=[...new Set(plannedCoaching<Obj>(allocation).filter(r=>!texts(r.supervisorUids).length)
             .map(r=>str(r.label)||str(r.skillCode)||'uncovered skill'))];
         if(uncovered.length){
             const count=uncovered.length,examples=uncovered.slice(0,2).join(', ')+(count>2?' and '+(count-2)+' more':'');
-            block('people','This training assignment needs a qualified supervisor for '+count+(count===1?' skill':' skills')+' ('+examples+'). Allocate a qualified team member to cover the gaps and save the plan.');
+            block('people','The selected coaching needs a qualified supervisor for '+count+(count===1?' skill':' skills')+' ('+examples+'). Add a qualified team member or remove the coaching skill, then save the plan.');
         }
         const resourceState=resourceAvailability(wo.data,t,planning);
         if(!resourceState.tools)block('tools','Confirm tools availability.');
@@ -757,7 +757,7 @@ async function pmSchedulePlanningBlocker(ctx:OrgContext,wo:Doc):Promise<string>{
    const tid=str(t.id),a=object(object(object(d.taskPlanning)[tid]).allocation),e=object(object(d.taskExecution)[tid]);
    const safetyReviewed=!!t.pmSafetyReviewedAt&&!!(t.registryTaskId||t.pmMasterSafetyReference||t.pmEquipmentProgramReference)||!!t.pmSafetyBypassedAt&&await safetyBypassInForce(ctx.orgId);
    if(!safetyReviewed||!texts(a.personnel).length||a.competenciesConfirmed!==true||!object(a.pmVerification).verifiedAt)return 'Complete task risk and qualified personnel verification.';
-   if(rows(a.trainingRequirements).some(r=>!texts(r.supervisorUids).length))return 'Assign qualified supervision for training skill gaps before execution.';
+   if(plannedCoaching<Obj>(a).some(r=>!texts(r.supervisorUids).length))return 'Assign qualified supervision for the selected coaching skills before execution.';
    if(object(object(d.pmTaskExceptions)[tid]).status==='open')return 'Resolve open equipment-state exceptions.';
    const wid=str(e.windowId)||str(object(d.taskWindows)[tid]);if(!wid)return 'All called occurrences must be assigned to Maintenance Windows.';
    if(!windows.has(wid))windows.set(wid,await getDoc(base+'/maintenance_windows/'+identifier(wid)));
@@ -873,7 +873,7 @@ async function allocationSkills(task: Obj, personnel: string[]) {
  return trainingCoverage(required,employees,names);
 }
 function trainingClosureRows(d:Obj){
- return Object.entries(object(d.taskPlanning)).flatMap(([taskId,p])=>rows(object(object(p).allocation).trainingRequirements).map(t=>({taskId,uid:str(t.uid),skillCode:str(t.skillCode),label:str(t.label),supervisorUids:texts(t.supervisorUids)}))).filter(t=>t.uid&&t.skillCode);
+ return Object.entries(object(d.taskPlanning)).flatMap(([taskId,p])=>plannedCoaching<Obj>(object(object(p).allocation),!!object(object(d.taskExecution)[taskId]).startedAt).map(t=>({taskId,uid:str(t.uid),skillCode:str(t.skillCode),label:str(t.label),supervisorUids:texts(t.supervisorUids)}))).filter(t=>t.uid&&t.skillCode);
 }
 function trainingClosureEvidence(d:Obj,value:unknown,ctx:OrgContext){
  const expected=trainingClosureRows(d),submitted=rows(value);
@@ -960,7 +960,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
         await saveWo(ctx,wo,{taskPlanning:{...planning,[str(task.id)]:{...p,externalSpecialist}}},'task.external_specialist.confirmed',str(task.id));return {ok:true};
     }
     // Read-only: how the chosen employees cover the task's competencies (advisory, shown live while allocating).
-    if (action === 'skill_check') return { ...(await allocationSkills(task, texts(b.personnel))), pm: wo.data.source === 'preventive_maintenance' };
+    if (action === 'skill_check') return { ...(await allocationSkills(task, texts(b.personnel))), coachingLimit: MAX_COACHING_SKILLS, pm: wo.data.source === 'preventive_maintenance' };
     if (action === 'allocate') {
         const ids = [...new Set(texts(b.personnel))];
         const rawOverhead=b.overheadRoles===undefined?rows(object(p.allocation).overheadRoles??task.overheadRoles):rows(b.overheadRoles);
@@ -1006,7 +1006,10 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
         // Competency matching is advisory (PM records it in its own verification): a gap does not stop the plan, but the
         // planner must acknowledge it, and the missing skills are recorded on the allocation and in the audit history.
         const skillAssessment=await allocationSkills(task,ids),skillGaps=skillAssessment.missing;
-        const trainingRequirements=skillAssessment.trainees;
+        let coaching;
+        try{coaching=coachingAssignments(skillAssessment,b.coachingSkillCodes);}
+        catch(e){throw new HttpError(409,e instanceof Error?e.message:'Review the coaching selection.');}
+        const trainingRequirements=coaching.requirements;
         if (skillGaps.length && b.skillGapsAcknowledged !== true && !(wo.data.source==='preventive_maintenance'&&b.pmWarningsAcknowledged===true))
             throw new HttpError(409, `The allocated employees do not hold: ${skillGaps.map((x) => x.label).join(', ')}. Acknowledge the competency gap to save, or choose other employees.`);
         if ((typeof object(task.assessmentSetup).equipment!=='boolean'||task.toolboxSufficient===true)&&b.toolsReady!==true||b.competenciesConfirmed!==true)
@@ -1030,7 +1033,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
                             outsideGroupOptIn: outside.length > 0,
                             toolsReady: b.toolsReady===true,
                             competenciesConfirmed: true,
-                            trainingTag:trainingRequirements.length>0,trainingRequirements,
+                            trainingTag:trainingRequirements.length>0,trainingRequirements,coachingSkillCodes:coaching.codes,
                             ...(skillGaps.length ? { skillGaps, skillGapsAcknowledged: { at: nowIso(), by: ctx.uid, name: name(ctx) } } : { skillGaps: [] }),
                             ...(pmVerification?{pmVerification}:{}),
                             notes: str(b.note).trim().slice(0,2000),
@@ -1044,7 +1047,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
                 plannedByName: name(ctx),
             },
             'task.resources.allocated',
-            (pool.group?.code || 'No work group configured') + (positions?' · '+positions.taskRoles.map(r=>r.key+' '+r.assessed+' → '+r.roleCode+' '+r.personnel.join(',')).join(' | ').slice(0,700):'') + (outside.length ? ' · Outside group (explicitly selected): ' + outside.join(', ') : ' · Work group team only')+(pmVerification&&texts(pmVerification.warnings).length?' · Planner-confirmed despite: '+texts(pmVerification.warnings).join('; ').slice(0,600):'')+(skillGaps.length?' · Competency gap acknowledged: '+skillGaps.map(x=>x.label).join(', '):''),
+            (pool.group?.code || 'No work group configured') + (positions?' · '+positions.taskRoles.map(r=>r.key+' '+r.assessed+' → '+r.roleCode+' '+r.personnel.join(',')).join(' | ').slice(0,700):'') + (outside.length ? ' · Outside group (explicitly selected): ' + outside.join(', ') : ' · Work group team only')+(pmVerification&&texts(pmVerification.warnings).length?' · Planner-confirmed despite: '+texts(pmVerification.warnings).join('; ').slice(0,600):'')+(coaching.codes.length?' · Coaching selected: '+[...new Set(trainingRequirements.map(t=>t.label))].join(', '):'')+(skillGaps.length?' · Competency gap acknowledged: '+skillGaps.map(x=>x.label).join(', '):''),
         );
         return { ok: true };
     }
@@ -3192,6 +3195,8 @@ export async function maintenanceOperations(ctx: OrgContext) {
             const ids=texts(object(object(object(wo.data.taskPlanning)[str(t.id)]).allocation).personnel);
             return [str(t.id),trainingCoverage(texts(t.skillCodes),ids.map(uid=>({uid,skills:staff.get(uid)||new Set<string>()})),names)];
         }));
+        // Who could coach each task skill if the planner adds them to the team.
+        const skillHolders=permissions.plan?Object.fromEntries(tasksOf(wo).map(t=>[str(t.id),Object.fromEntries([...new Set(texts(t.skillCodes))].map(code=>[code,pool.people.filter(p=>staff.get(p.id)?.has(code)).map(p=>p.id)]))])):{};
         const rolePeople=wo.data.source!=='preventive_maintenance'&&permissions.plan&&tasksOf(wo).some(t=>rows(t.internalRoleRequirements).length||Array.isArray(t.subtaskRoles))
             ?(await capacityContext(ctx)).artisans:[];
         const workflow=await getDoc(`${root(ctx)}/maintenance_workflow_settings/default`);
@@ -3210,7 +3215,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             closureRcaDocuments:object(wo.data.closureFeedback).rcaRequired===true&&!object(wo.data.closureRca).at?(await listDocs(root(ctx)+'/drkms_documents')).filter(doc=>publishedClosureRca(doc.data,wo.id)).map(doc=>({id:doc.id,title:str(doc.data.title)||doc.id})):[],
             currentUserName:name(ctx),
             closureBreakdown:isBreakdown(wo.data),
-            riskDisplay:display,skillFit,
+            riskDisplay:display,skillFit,skillHolders,
             executionStarted:incidentReportingOpen(wo),corrective:isCorrective(wo),windowReady:!windowFree&&confirmedForWindow(wo),
             maintenanceCycle:cycle,
             windowClosureManaged:await windowManagedClosure(ctx,wo),

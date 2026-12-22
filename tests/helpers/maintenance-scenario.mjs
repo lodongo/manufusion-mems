@@ -537,6 +537,11 @@ assert.ok(snapshot(r + '/work_orders/' + wo).data.postingPlan.verifiedAt);
     assert.equal(readyPlan.checklist.ready,true);
     const changed=structuredClone(saved);
     changed.taskPlanning.bearings.allocation.trainingRequirements=[{uid:people.tech[0],skillCode:'Example',label:'Precision fitting',supervisorUids:[]}];
+    // A recorded gap without a coaching selection never blocks readiness; selected coaching still needs its coach.
+    delete changed.taskPlanning.bearings.allocation.coachingSkillCodes;
+    seed(key,changed);
+    assert.equal((await op('planner','read',{code:wo})).checklist.ready,true);
+    changed.taskPlanning.bearings.allocation.coachingSkillCodes=['Example'];
     seed(key,changed);
     const pending=await op('planner','read',{code:wo});
     assert.equal(pending.checklist.items.filter(i=>i.done).length,9);

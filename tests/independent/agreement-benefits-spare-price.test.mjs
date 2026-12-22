@@ -48,12 +48,12 @@ test('spare price: an active agreement in date, else the standard price', () => 
     assert.match(ui, /required \{s\.qty\} \{unitLabel\(s\.uom\)\}/, 'units by name');
 });
 
-test('competency gaps are advisory during planning and require supervision before release', () => {
+test('competency gaps are advisory and only selected coaching requires supervision before release', () => {
     const ops = src('backend/maintenanceOperations.ts');
     assert.doesNotMatch(ops, /'Allocated employees do not collectively cover the task HRM competencies\.'/);
     assert.match(ops, /if \(skillGaps\.length && b\.skillGapsAcknowledged !== true && !\(wo\.data\.source==='preventive_maintenance'&&b\.pmWarningsAcknowledged===true\)\)/);
     assert.match(ops,/trainingTag:trainingRequirements\.length>0/);
-    assert.match(ops,/training assignment needs a qualified supervisor/);
+    assert.match(ops,/selected coaching needs a qualified supervisor/);
     assert.match(ops, /skillGapsAcknowledged: \{ at: nowIso\(\), by: ctx\.uid/);
     assert.match(ops, /Competency gap acknowledged: /, 'in the audit note');
     assert.match(ops, /if \(action === 'skill_check'\) return/);
