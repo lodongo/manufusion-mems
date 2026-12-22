@@ -23,7 +23,7 @@ import {verifyMachineState,validateMachineException,pmFinishTiming,pmScheduleWin
 import {pmPersonnelPolicy} from './maintenancePmPersonnelPolicy';
 import {selectionWarnings,rolesCovered,pmAllocationFindings,pmPositionAllowed,pmTitlesForDiscipline,skillMatch} from './maintenancePmPersonnelCore';
 import {capacityForWindow,capacityContext,windowTeamAvailability,personnelRecommendations} from './maintenanceCapacity';
-import {levelResources} from './maintenanceResourceLeveling';
+import {levelResources,teamSlots} from './maintenanceResourceLeveling';
 import {getMaintenanceCycle,validateCycleDates,localDate,validateStartDateMove,startDateMoves} from './maintenanceCycle';
 import {stateOf,transitionPatch,shortWorkOrderStatus,type FactSet} from './maintenanceWorkflowState';
 import {responsibilityData,responsibilityFor,groupFields,approvalPreviewFor} from './maintenanceResponsibility';
@@ -82,7 +82,7 @@ import { settleWorkOrder } from './maintenanceSettlement';
 import { relaxSafety, safetyBypassActive, safetyBypassInForce } from './maintenanceSafetyBypass';
 import {slipForReservation,refreshPlannedSlips} from './storesIssueVouchers';
 import { postingPlanView, verifiedPostingPlan, planningAccounts, checkedSplit } from './maintenancePostingPlan';
-import {
+import { addedWorkOnly,
     closurePrerequisites,
     isRequestClosureOrder,
     isExecutedBreakIn,
@@ -689,8 +689,7 @@ export async function syncWorkOrderState(ctx:OrgContext,doc:Doc,source='refresh'
   let readinessPatch:Obj={};
   if(!isRequestClosureOrder(d)&&['planning','plan_ready','released','scheduled'].includes(status)){
     try{
-      const win=str(d.planningWindowId)?await getDoc(root(ctx)+'/mnt_planning_windows/'+identifier(d.planningWindowId)):null;
-      const model=readinessModel({wo:d,items:facts.items??[],checklist:facts.checklist??[],costStatus:facts.costStatus,assessmentApproved:!!facts.approved,window:win?{id:win.id,...win.data}:null,now:nowIso()});
+      const model=readinessModel({wo:d,items:facts.items??[],checklist:facts.checklist??[],costStatus:facts.costStatus,assessmentApproved:!!facts.approved,now:nowIso()});
       const snap=readinessSnapshot(model),{asOf:_a,...cmp}=snap,{asOf:_b,...was}=object(d.readinessSnapshot) as Obj;void _a;void _b;
       if(stableJson(cmp)!==stableJson(was))readinessPatch.readinessSnapshot=snap;
       if(model.fullyReady&&!str(d.readinessAchievedAt))readinessPatch.readinessAchievedAt=nowIso();
@@ -1420,7 +1419,11 @@ function verifiedPmIntervals(wo:Doc,selected?:Set<string>):VerifiedInterval[]{
 async function windowSave(ctx: OrgContext) {
     const b = ctx.body,
         existing = b.windowId ? await currentWindow(ctx, b.windowId) : null;
-    if (existing && str(b.reason).trim().length < 10 && b.action !== 'preview_window')
+    const readOnly = b.action === 'preview_window' || b.action === 'window_next_slot';
+    // Adding ready work to a window needs no reason. Moving its time or taking work out does.
+    const added = existing ? addedWorkOnly(existing.data, b) : [], addsOnly = added.length > 0;
+    const changeReason = str(b.reason).trim() || (addsOnly ? 'Added ' + added.join(', ') : '');
+    if (existing && !addsOnly && changeReason.length < 10 && !readOnly)
         throw new HttpError(400, 'Explain the reason for changing the window (at least 10 characters).');
     if (existing && ['in_progress', 'completed', 'superseded'].includes(str(existing.data.status)))
         throw new HttpError(409, 'A started, completed or replaced window cannot change.');
@@ -1443,7 +1446,7 @@ async function windowSave(ctx: OrgContext) {
     }
     const start = zonedInstant(date, startTime, timeZone),
         end = new Date(Date.parse(start) + durationHours * 3600000).toISOString();
-    if (Date.parse(start) < Date.now() - 15 * 60000 && (!existing || existing.data.start !== start))
+    if (b.action !== 'window_next_slot' && Date.parse(start) < Date.now() - 15 * 60000 && (!existing || existing.data.start !== start))
         throw new HttpError(400, 'The window cannot start in the past.');
     const ids = [...new Set(texts(b.workOrderIds))];
     if (!ids.length || ids.length > 30) throw new HttpError(400, 'Choose 1 to 30 work orders.');
@@ -1513,16 +1516,38 @@ async function windowSave(ctx: OrgContext) {
     const equipmentWindows=(await listDocs(root(ctx)+'/maintenance_windows')).filter(d=>d.data.model===EQUIPMENT_WINDOW&&d.data.equipmentId===equipmentId).map(d=>({id:d.id,start:str(d.data.start),end:str(d.data.end),status:str(d.data.status)}));
     const conflictingWindow=overlappingEquipmentWindow(Date.parse(start),Date.parse(end),equipmentWindows,existing?.id||'');
     if(conflictingWindow&&(pmState||wos.some(w=>w.data.source==='preventive_maintenance')))throw new HttpError(409,'Equipment already booked in '+conflictingWindow.id+'. Select a non-overlapping execution interval.');
+    const cycle=await getMaintenanceCycle(ctx);
+    // Work that carries cycle dates must stay inside the start and end dates confirmed on its work order.
+    const outsidePlan=(at:string,placed:{woCode:string;start:number;finish:number}[])=>{for(const t of placed){const w=wos.find(x=>x.id===t.woCode);if(!w||!w.data.cycleAdmission)continue;const zone=str(object(w.data.currentCycleAdmission).timeZone)||str(object(w.data.cycleAdmission).timeZone)||cycle.timeZone,a=localDate(new Date(Date.parse(at)+t.start*3600000),zone),z=localDate(new Date(Date.parse(at)+t.finish*3600000-1),zone);if(a<str(w.data.scheduledStart)||z>str(w.data.scheduledEnd))return w.id+': the task falls outside the Work Order start/end dates. Change and reconfirm the plan before scheduling.';}return '';};
+    if (b.action === 'window_next_slot') {
+        if (pmState) throw new HttpError(409, 'Preventive maintenance keeps its verified personnel times. Use the verified PM personnel times instead.');
+        const team = selected.map(t => ({ ...t, path: recordPath(wos.find(w => w.id === t.woCode)!) })) as unknown as Obj[];
+        const pathOf = (code: string) => texts(wos.find(w => w.id === code)?.data.path);
+        // The window must at least hold the work when everybody is free.
+        const least = Math.max(...levelResources(selected.map(t => ({ ...t, offset: 0 })), 72, new Map()).schedule.tasks.map(t => t.finish));
+        const hours = Math.min(72, Math.max(durationHours, Math.ceil(least * 4) / 4));
+        const quarter = 15 * 60000, from = Math.max(Date.parse(zonedInstant(date, '00:00', timeZone)), Math.ceil(Date.now() / quarter) * quarter), horizon = 14 * 24;
+        const base = new Date(from).toISOString(), open = await windowTeamAvailability(ctx, base, horizon, team, existing?.id || '');
+        const wall = (at: string) => { const p = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(at)), g = (k: string) => p.find(x => x.type === k)?.value || ''; return { date: `${g('year')}-${g('month')}-${g('day')}`, startTime: `${g('hour')}:${g('minute')}` }; };
+        let outside: Obj | null = null, checked = 0;
+        for (const found of teamSlots(selected.map(t => ({ ...t, offset: 0 })), hours, horizon, open)) {
+            const at = new Date(from + found.at * 3600000).toISOString(), slot = { ...wall(at), durationHours: hours, start: at };
+            if (outsidePlan(at, found.schedule.tasks)) { outside ??= slot; continue; }
+            if (++checked > 8) break;
+            const check = await capacityForWindow(ctx, at, found.schedule.tasks.map(t => ({ ...t, path: pathOf(t.woCode) })) as unknown as Obj[], existing?.id || '');
+            if (!check.blockers.length) return { slot, outsidePlan: false, searchedDays: 14 };
+        }
+        return { slot: outside, outsidePlan: !!outside, searchedDays: 14 };
+    }
     // PM windows follow the planner-confirmed occurrence intervals and named teams; personnel availability is advisory there.
     const constraints=pmState?new Map<string,{start:number;end:number}[]>():await windowTeamAvailability(ctx,start,durationHours,selected.map(t=>({...t,path:recordPath(wos.find(w=>w.id===t.woCode)!)})) as unknown as Obj[],existing?.id||'');
     const levelled=levelResources(selected,durationHours,constraints),schedule=levelled.schedule;
     selected.splice(0,selected.length,...levelled.tasks);
     const needed = Math.max(...schedule.tasks.map((t) => t.finish));
-    const cycle=await getMaintenanceCycle(ctx);
-    for(const t of schedule.tasks){const w=wos.find(x=>x.id===t.woCode);if(!w||!w.data.cycleAdmission)continue;const zone=str(object(w.data.currentCycleAdmission).timeZone)||str(object(w.data.cycleAdmission).timeZone)||cycle.timeZone,a=localDate(new Date(Date.parse(start)+t.start*3600000),zone),z=localDate(new Date(Date.parse(start)+t.finish*3600000-1),zone);if(a<str(w.data.scheduledStart)||z>str(w.data.scheduledEnd))throw new HttpError(409,w.id+': the task falls outside the Work Order start/end dates. Change and reconfirm the plan before scheduling.');}
+    const planDates=outsidePlan(start,schedule.tasks);if(planDates)throw new HttpError(409,planDates);
     const capacity=await capacityForWindow(ctx,start,schedule.tasks.map(t=>({...t,path:texts(wos.find(w=>w.id===t.woCode)?.data.path)})) as unknown as Obj[],existing?.id||'',!!pmState);
     const pmProblems=pmSlotProblems(pmTasks,schedule.tasks.map(t=>({id:t.id,start:Date.parse(start)+t.start*3600000,end:Date.parse(start)+t.finish*3600000})));
-    if (b.action === 'preview_window') return { schedule:{...schedule,conflicts:[...schedule.conflicts,...capacity.blockers,...pmProblems]}, neededHours: needed, start, end,capacityWarnings:capacity.warnings,pmRequiredState:pmState };
+    if (b.action === 'preview_window') return { schedule:{...schedule,conflicts:[...schedule.conflicts,...capacity.blockers,...pmProblems]}, neededHours: needed, start, end,capacityBlockers:capacity.blockers,capacityWarnings:capacity.warnings,pmRequiredState:pmState };
     if(pmProblems.length)throw new HttpError(409,pmProblems.slice(0,8).join(' '));
     // PM windows follow verified maintenance intervals; production scheduling is not a prerequisite.
     // Required machine state and physical safety authorization remain mandatory at execution.
@@ -1597,7 +1622,7 @@ async function windowSave(ctx: OrgContext) {
         ...(pmState?{pmRequiredMachineState:pmState,pmPlanningBasis:'maintenance_schedule'}:{}),
         capacityOverride:capacity.warnings.length?{by:ctx.uid,at:nowIso(),reason:overrideReason,warnings:capacity.warnings}:null,
         updatedAt: nowIso(),
-        history: history(ctx, existing?.data || {}, revision === 1 ? 'Window scheduled' : 'Window revised (revision ' + revision + ')', str(b.reason)),
+        history: history(ctx, existing?.data || {}, revision === 1 ? 'Window scheduled' : 'Window revised (revision ' + revision + ')', changeReason),
     };
     data.fingerprint = (await windowContext(ctx, { id, data, updateTime: '' } as unknown as Doc)).fingerprint;
     const writes: Write[] = [
@@ -1628,7 +1653,7 @@ async function windowSave(ctx: OrgContext) {
         writes.push({ path: `${root(ctx)}/maintenance_windows/${old.id}`, fields: { status: 'superseded', supersededBy: id, history: history(ctx, old.data, 'Replaced by equipment window ' + id) }, mask: ['status', 'supersededBy', 'history'], updateTime: old.updateTime });
     await commit(writes);
     for(const woId of touched.keys())await syncOrderAfter(ctx,woId,'window.scheduled');
-    await event(ctx, 'window.scheduled', id, `${str(equipment.data.code)} ${date} ${startTime} ${durationHours} h · ${ids.join(', ')}${existing ? ' · ' + str(b.reason) : ''}`);
+    await event(ctx, 'window.scheduled', id, `${str(equipment.data.code)} ${date} ${startTime} ${durationHours} h · ${ids.join(', ')}${existing ? ' · ' + changeReason : ''}`);
     return { ok: true, windowId: id };
 }
 
@@ -1651,7 +1676,7 @@ async function windowManagedClosure(ctx:OrgContext,wo:Doc){
     return windowClosureSummary(w,members).eligible;
 }
 async function windowAction(ctx: OrgContext, action: string) {
-    if (action === 'save_window' || action === 'preview_window') return windowSave(ctx);
+    if (action === 'save_window' || action === 'preview_window' || action === 'window_next_slot') return windowSave(ctx);
     const w = await currentWindow(ctx, ctx.body.windowId),
         c = await windowContext(ctx, w),
         b = ctx.body,
@@ -2959,35 +2984,12 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
     throw new HttpError(400, 'Unknown task execution action.');
 }
 
-/** Moves the scheduled dates (planning window mapping) under the same rules as locking the schedule. */
-async function applyDates(ctx: OrgContext, wo: Doc, start: string, end: string, reason: string, extra: Obj, action: string) {
-    const cycle = await getMaintenanceCycle(ctx);
-    validateCycleDates(str(wo.data.maintenanceTypeCode), start, end, cycle, wo.data);
-    const moves = validateStartDateMove(wo.data, start);
-    const baseline = protectExpectedDates(wo.data, {});
-    const changed = start !== str(wo.data.scheduledStart) || end !== str(wo.data.scheduledEnd);
-    const ca = object(wo.data.costApproval);
-    // A move to another budget period needs a new cost approval; a ready work order goes back to planning for it.
-    const supersede = periodOf(start) !== periodOf(str(wo.data.scheduledStart)) && !!str(ca.status);
-    const back = supersede && str(wo.data.status) === 'released';
-    await saveWo(ctx, wo, {
-        ...baseline, ...extra, scheduledStart: start, scheduledEnd: end, startDateMoves: moves,
-        ...(start !== str(wo.data.scheduledStart) ? { currentCycleAdmission: { startDay: cycle.startDay, timeZone: cycle.timeZone, version: cycle.version, at: nowIso() } } : {}),
-        dateChanges: changed ? [...rows(wo.data.dateChanges), { at: nowIso(), by: ctx.uid, name: name(ctx), fromStart: str(wo.data.scheduledStart), fromEnd: str(wo.data.scheduledEnd), toStart: start, toEnd: end, reason, source: 'planning_window' }] : rows(wo.data.dateChanges),
-        scheduleLock: { start, end, at: nowIso(), by: ctx.uid, name: name(ctx), source: 'planning_window' },
-        ...(supersede ? { costApproval: { ...ca, status: 'superseded' } } : {}),
-        ...(back ? { status: 'planning' } : {}),
-    }, action, `${start} to ${end} · ${reason}${supersede ? ' · cost approval superseded (period changed)' : ''}${back ? ' · back to planning for cost re-approval' : ''}`);
-    return { costSuperseded: supersede };
-}
-
 export async function maintenanceOperations(ctx: OrgContext) {
     const b = ctx.body,
         action = str(b.action);
     let cachedScope: Awaited<ReturnType<typeof scopeOf>> | null = null;
     const readinessResult = await readinessActions(ctx, action, {
-        order, authority, saveWo, applyDates, syncOrderAfter, displayName: name,
-        authorityAt: async (c, path, permission, gate) => { await maintenancePermission(c, permission, path); if (gate) await requireMaintenanceRole(c, gate, path); },
+        order, authority, saveWo, syncOrderAfter, displayName: name,
         visible: async (c, path) => { cachedScope ??= await scopeOf(c); return canAt(c, 'MNT.view', path, cachedScope); },
     });
     if (readinessResult !== undefined) return readinessResult;
@@ -3239,9 +3241,8 @@ export async function maintenanceOperations(ctx: OrgContext) {
             ...await (async()=>{
                 if(windowFree)return {checklist:null,readinessModel:null};
                 const check=await planChecklist(ctx, wo, readinessData);
-                const win=str(wo.data.planningWindowId)?await getDoc(root(ctx)+'/mnt_planning_windows/'+identifier(wo.data.planningWindowId)):null;
                 const approved=maintenanceAssessmentReady(wo.data,configuredMaintenanceRole({...ctx,testMode:false},'MNT.ASSESS.REVIEW',recordPath(wo),(await getDoc(root(ctx)+'/maintenance_workflow_settings/default'))?.data.approverRoles));
-                return {checklist:check,startChecks:await startOptions(ctx,wo,planIssue(wo,check,approved)||pmPlanningBlocker,display.labels),readinessModel:['planning','plan_ready','released','scheduled'].includes(str(wo.data.status))?readinessModel({wo:wo.data,items:approved?readinessData.items:[],checklist:approved?check.items:[],costStatus:check.cost.status,assessmentApproved:approved,window:win?{id:win.id,...win.data}:null,now:nowIso()}):null,manualLibrary:MANUAL_LIBRARY};
+                return {checklist:check,startChecks:await startOptions(ctx,wo,planIssue(wo,check,approved)||pmPlanningBlocker,display.labels),readinessModel:['planning','plan_ready','released','scheduled'].includes(str(wo.data.status))?readinessModel({wo:wo.data,items:approved?readinessData.items:[],checklist:approved?check.items:[],costStatus:check.cost.status,assessmentApproved:approved,now:nowIso()}):null,manualLibrary:MANUAL_LIBRARY};
             })(),
             currency: str(ctx.org.data.currencyCode),
             permissions,
@@ -3487,6 +3488,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             [
                 'save_window',
                 'preview_window',
+                'window_next_slot',
                 'approve_engineering',
                 'approve_safety',
                 'authorize_window',
@@ -3496,7 +3498,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
                 'reject_window',
             ].includes(action)
         )
-            {const result=await windowAction(ctx,action);if(action!=='preview_window'&&action!=='save_window'&&b.windowId){const w=await getDoc(root(ctx)+'/maintenance_windows/'+str(b.windowId));for(const id of texts(w?.data.workOrderIds))await syncOrderAfter(ctx,id,'window.'+action);}return result;}
+            {const result=await windowAction(ctx,action);if(!['preview_window','window_next_slot','save_window'].includes(action)&&b.windowId){const w=await getDoc(root(ctx)+'/maintenance_windows/'+str(b.windowId));for(const id of texts(w?.data.workOrderIds))await syncOrderAfter(ctx,id,'window.'+action);}return result;}
         if(['pm_direct_plan','pm_planning_risk_setup','pm_planning_risk','pm_reference_safety_setup','pm_reference_safety_confirm'].includes(action)){
             const wo=await order(ctx,b.code),d=wo.data;
             await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');

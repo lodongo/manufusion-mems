@@ -106,7 +106,7 @@ test('work order: maintenance path card, create-or-attach window after plan conf
  assert.match(wo,/onReadinessConfirmed=\{can\.schedule&&wo\.source!=='preventive_maintenance'\?\(\)=>navigate\('organization_admin\/maintenance_windows\/schedule-'\+code\)/);
  assert.match(rd,/if \(action === 'confirm_readiness'\) onReadinessConfirmed\?\.\(\);/);
  assert.match(path,/Create or attach a window/);assert.match(path,/People, leave and rota/);assert.match(path,/<WorkOrderVouchers code=\{code\} \/>/);
- assert.match(win,/Attach to an open window/);assert.match(win,/reason: `Attach \$\{scheduleCode\} after its plan was confirmed\.`/);
+ assert.match(win,/Attach to an open window/);assert.match(win,/workOrderIds: \[\.\.\.\(w\.workOrderIds \|\| \[\]\), scheduleCode\] \}\)/,'attaching needs no typed reason');
  assert.match(win,/navigate\('organization_admin\/work_orders\/' \+ scheduleCode\)/);
  const gather=read('backend/maintenancePath.ts');
  assert.match(gather,/hr_leave_requests/);assert.match(gather,/l\.data\.status === 'approved'/);assert.match(gather,/orgUsers\(ctx\.orgId\)/,'only users of the organization');

@@ -17,3 +17,13 @@ export function levelResources(input:ScheduleTask[],windowHours:number,availabil
  const result=criticalPath(out,windowHours);
  return {tasks:out,schedule:{...result,conflicts:[...new Set([...result.conflicts,...conflicts])]}};
 }
+
+/** Earliest quarter-hour start, in hours from the horizon start, at which the whole levelled plan fits the team. */
+export function* teamSlots(input:ScheduleTask[],windowHours:number,horizonHours:number,availability:Map<string,Span[]>){
+ for(let at=0;at+windowHours<=horizonHours;at+=0.25){
+  const shifted=new Map([...availability].map(([id,spans])=>[id,spans.map(s=>({start:Math.max(0,s.start-at),end:Math.min(windowHours,s.end-at)})).filter(s=>s.end>s.start)] as [string,Span[]]));
+  if(input.some(t=>shifted.has(t.id)&&!shifted.get(t.id)!.some(s=>s.end-s.start>=t.hours-1e-8)))continue;
+  const levelled=levelResources(input,windowHours,shifted);
+  if(!levelled.schedule.conflicts.length&&Math.max(...levelled.schedule.tasks.map(t=>t.finish))<=windowHours+1e-6)yield {at,schedule:levelled.schedule};
+ }
+}

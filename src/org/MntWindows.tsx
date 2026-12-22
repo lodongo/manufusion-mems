@@ -8,7 +8,7 @@ import { Alert, Field } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
 import { Button, Card, Spinner, useLoad } from '../admin/kit';
 import { workspaceNavigate as navigate } from '../lib/route';
-import { MntDialog, MntField, MntRiskTable, mntApi, type MntData } from './MntWorkOrder';
+import { MntCheck, MntDialog, MntField, MntRiskTable, mntApi, type MntData } from './MntWorkOrder';
 import MntGateHint from './MntGateHint';
 
 
@@ -141,6 +141,27 @@ function RiskReport({ report, onClose }: { report: MntData; onClose: () => void 
     );
 }
 
+interface Blocker { text: string; label?: string; run?: () => void; more?: { label: string; run: () => void } }
+/** Everything that keeps the save button inactive, each with what to do about it. */
+function WhyInactive({ action, items }: { action: string; items: Blocker[] }) {
+    return (
+        <section role="status" aria-label={`Why ${action} is inactive`} className="space-y-3 rounded-xl border border-danger/50 bg-danger/10 p-3 text-sm">
+            <p className="font-semibold text-ink">Why “{action}” is inactive</p>
+            <ol className="space-y-3">
+                {items.map((x, i) => (
+                    <li key={i} className="space-y-2">
+                        <p className="break-words text-ink">{i + 1}. {x.text}</p>
+                        {(x.run || x.more) && <div className="grid gap-2 sm:grid-cols-2">
+                            {x.run && <Button onClick={x.run}>{x.label}</Button>}
+                            {x.more && <Button variant="secondary" onClick={x.more.run}>{x.more.label}</Button>}
+                        </div>}
+                    </li>
+                ))}
+            </ol>
+        </section>
+    );
+}
+
 function Gantt({ schedule, start, onMove }: { schedule: MntData; start: string; onMove?: (id: string, offset: number) => void }) {
     const scale = Math.max(1, Number(schedule.duration) || 1),
         groups = [...new Set((schedule.tasks || []).map((t: MntData) => t.woCode))] as string[];
@@ -240,6 +261,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
         [selected, setSelected] = useState<MntData | null>(null),
         [preview, setPreview] = useState<MntData | null>(null),
         [previewError, setPreviewError] = useState(''),
+        [slotNote, setSlotNote] = useState<{ tone: 'success' | 'warn'; text: string } | null>(null),
         [failure, setFailure] = useState(''),
         [busy, setBusy] = useState(false),
         [dialog, setDialog] = useState(''),
@@ -291,7 +313,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
     const weeklyChildren=new Map<string,string[]>();
     for(const plan of weeklyPlans){const ids=new Set<string>((plan.activities||[]).map((a:MntData)=>String(a.windowId||'')).filter(Boolean));const wos=new Set<string>(plan.workOrderIds||[]);for(const w of windows)if((plan.model!=='cm_weekly_planning'||(w.date>=plan.weekStart&&w.date<=plan.weekEnd))&&(w.workOrderIds||[]).some((id:string)=>wos.has(id)))ids.add(w.id);weeklyChildren.set(plan.id,[...ids].filter(id=>windows.some(w=>w.id===id)));}
     const inWeekly=new Set([...weeklyChildren.values()].flat()),standalone=windows.filter(w=>!inWeekly.has(w.id));
-    const patch = (next: Partial<Draft>) => setDraft((old) => (old ? { ...old, ...(['equipmentId','date','startTime','durationHours','timeZone','workOrderIds','manualOffsets'].some(k=>k in next)?{pmConfirmedState:'',pmAvailabilityReason:''}:{}), ...next } : old));
+    const patch = (next: Partial<Draft>) => setDraft((old) => (old ? { ...old, ...(['equipmentId','date','startTime','durationHours','timeZone','workOrderIds','manualOffsets'].some(k=>k in next)?{pmConfirmedState:'',pmAvailabilityReason:'',capacityOverrideReason:''}:{}), ...next } : old));
     const available = (d: Draft) => orders.filter((o) => o.windowReady && (o.status === 'released' || (d.windowId && o.windowId === d.windowId && o.status === 'scheduled')));
     const equipmentOptions = (d: Draft) => {
         const seen = new Map<string, string>();
@@ -327,7 +349,26 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
         }
     };
     async function adoptVerifiedTimes(){if(!draft)return;setBusy(true);setFailure('');try{const p=await mntApi({action:'pm_verified_window_proposal',equipmentId:draft.equipmentId,workOrderIds:draft.workOrderIds});patch({date:p.date,startTime:p.startTime,timeZone:p.timeZone,durationHours:p.durationHours,manualOffsets:p.manualOffsets});}catch(e){setFailure(e instanceof Error?e.message:'Verified PM slot unavailable');}finally{setBusy(false);}}
+    // The earliest time the whole team is free, inside working hours and clear of leave and other scheduled work.
+    const nextSlot = async () => {
+        if (!draft) return;
+        setBusy(true); setFailure(''); setSlotNote(null);
+        try {
+            const r = await mntApi({ action: 'window_next_slot', ...draft });
+            if (!r.slot) setSlotNote({ tone: 'warn', text: `The team has no common free time in the ${r.searchedDays} days from ${draft.date}. Change the team on the work order, choose a later date, or ask the administrator to review working hours.` });
+            else if (r.outsidePlan) setSlotNote({ tone: 'warn', text: `The team is next free on ${r.slot.date} at ${r.slot.startTime}, outside the dates confirmed on the work order. Open the work order, choose Return to planning and change the dates, or change the team.` });
+            else {
+                patch({ date: r.slot.date, startTime: r.slot.startTime, durationHours: r.slot.durationHours, manualOffsets: {} });
+                setSlotNote({ tone: 'success', text: `Moved to ${r.slot.date} at ${r.slot.startTime}, the next time the team is free.` });
+            }
+        } catch (e) {
+            setFailure(e instanceof Error ? e.message : 'No free time could be found.');
+        } finally {
+            setBusy(false);
+        }
+    };
     const edit = (w?: MntData) => {
+        setSlotNote(null);
         setSelected(null);
         setFailure('');
         setPreviewError('');
@@ -338,10 +379,42 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
         );
     };
     const needed = Number(preview?.neededHours || 0);
+    const editing = draft?.windowId ? windows.find((w) => w.id === draft.windowId) : undefined;
+    // Adding ready work needs no reason; moving the time or taking work out of the window does.
+    const needsReason = !!draft && !!editing && (draft.date !== editing.date || draft.startTime !== editing.startTime || draft.durationHours !== Number(editing.durationHours) || draft.timeZone !== (editing.timeZone || 'UTC') || (editing.workOrderIds || []).some((id: string) => !draft.workOrderIds.includes(id)) || !draft.workOrderIds.some((id) => !(editing.workOrderIds || []).includes(id)));
+    const saveLabel = draft?.windowId ? 'Save changes' : 'Schedule window';
+    const people: string[] = preview?.capacityBlockers || [];
+    const clashes: string[] = (preview?.schedule?.conflicts || []).filter((x: string) => !people.includes(x) && !(people.length && /no continuous available team slot/.test(x)));
+    const warningsOpen = !!preview?.capacityWarnings?.length && !draft?.capacityOverrideReason;
+    const openOrder = (code = draft?.workOrderIds[0] || '') => () => navigate('organization_admin/work_orders/' + code);
+    const allPm = !!draft && draft.workOrderIds.length > 0 && draft.workOrderIds.every((id) => orders.find((o) => o.code === id)?.source === 'preventive_maintenance');
+    const blockers: Blocker[] = [];
+    if (draft) {
+        if (!draft.equipmentId) blockers.push({ text: 'Choose the equipment.' });
+        else if (!draft.workOrderIds.length) blockers.push({ text: 'Tick at least one ready work order.' });
+        if (!draft.date || !/^\d{2}:\d{2}$/.test(draft.startTime)) blockers.push({ text: 'Enter the date and start time.' });
+        if (!(draft.durationHours >= 0.25)) blockers.push({ text: 'Enter a duration of at least 0.25 hours.' });
+        if (previewError) {
+            const code = /\bWO\d{8}(?:_\d+)?\b/.exec(previewError)?.[0];
+            if (/outside the Work Order start\/end dates/.test(previewError)) blockers.push({ text: previewError.replace('Change and reconfirm the plan before scheduling.', 'Pick a time inside those dates, or open the work order and choose Return to planning to change them.'), label: 'Find the next free time', run: nextSlot, more: { label: 'Open the work order', run: openOrder(code) } });
+            else if (/in the past/.test(previewError)) blockers.push({ text: previewError, ...(allPm ? {} : { label: 'Find the next free time', run: nextSlot }) });
+            else blockers.push({ text: previewError, ...(code ? { more: { label: 'Open ' + code, run: openOrder(code) } } : {}) });
+        }
+        if (preview) {
+            if (needed > draft.durationHours && needed <= 72) blockers.push({ text: `The work needs ${needed.toFixed(2)} h but the window is ${draft.durationHours} h.`, label: `Set duration to ${Math.ceil(needed * 4) / 4} h`, run: () => patch({ durationHours: Math.ceil(needed * 4) / 4 }) });
+            else if (needed > 72) blockers.push({ text: `The work needs ${needed.toFixed(2)} h and a window holds 72 h at most. Untick a work order and schedule it in another window.` });
+            const team = [...people, ...clashes.filter((x) => /team slot/.test(x))], other = clashes.filter((x) => !/team slot/.test(x));
+            for (const text of other) blockers.push({ text });
+            team.forEach((text, i) => blockers.push({ text: text.replace('no continuous available team slot in this window.', 'the allocated team is not free for long enough in this window.'), ...(i === team.length - 1 ? { ...(allPm ? {} : { label: 'Use the next free time', run: nextSlot }), more: { label: 'Change the team', run: openOrder(/\bWO\d{8}(?:_\d+)?\b/.exec(text)?.[0]) } } : {}) }));
+            if (warningsOpen) blockers.push({ text: 'Read the capacity warnings and tick the acceptance box.' });
+        }
+        if (needsReason && draft.reason.trim().length < 10) blockers.push({ text: 'Give the reason for the change (at least 10 characters).' });
+    }
+    const checking = valid && !preview && !previewError;
     // Opened from a work order whose plan is confirmed: attach it to an open window of its equipment or create one.
     const scheduleOrder = scheduleCode ? orders.find((o) => o.code === scheduleCode && o.windowReady && o.status==='released') : undefined;
     const attachable = scheduleOrder ? windows.filter((w) => w.equipmentId === scheduleOrder.unitId && !['in_progress', 'completed', 'superseded', 'cancelled', 'rejected'].includes(String(w.status)) && Date.parse(w.start) > Date.now() && !(w.workOrderIds || []).includes(scheduleOrder.code)) : [];
-    const attach = (w: MntData) => { edit(w); patch({ workOrderIds: [...(w.workOrderIds || []), scheduleCode], reason: `Attach ${scheduleCode} after its plan was confirmed.` }); };
+    const attach = (w: MntData) => { edit(w); patch({ workOrderIds: [...(w.workOrderIds || []), scheduleCode] }); };
     const createFor = (o: MntData) => {
         const hours = Math.max(0.25, Math.ceil(((o.tasks || []).reduce((n: number, t: MntData) => n + (Number(t.hours) || 0), 0) || 8) * 4) / 4);
         const start = String(o.scheduledStart || ''), date = /^\d{4}-\d{2}-\d{2}$/.test(start) && start >= today() ? start : today();
@@ -420,7 +493,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
                     </Button>
                 </div>
             </div>
-            {failure && <MntGateHint message={failure} />}
+            {failure && !draft && <MntGateHint message={failure} />}
             {scheduleCode && !draft && !selected && (
                 <Card className="space-y-3" aria-label="Schedule the work order">
                     <h2 className="font-semibold">Schedule {scheduleCode}</h2>
@@ -487,22 +560,24 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
                                 The work needs {needed.toFixed(2)} h of the {draft.durationHours} h window{needed > draft.durationHours ? ': lengthen the window or remove a work order.' : '.'}
                             </p>
                             {!!preview.capacityWarnings?.length&&<Alert tone='warn'><div className='space-y-1 text-xs'>{preview.capacityWarnings.map((w:string)=><p key={w}>{w}</p>)}</div></Alert>}
-                            {!!preview.schedule?.conflicts?.length&&<Alert tone='error'><div className='space-y-1 text-xs'>{preview.schedule.conflicts.map((w:string)=><p key={w}>{w}</p>)}</div></Alert>}
-                            
-                            {!!preview.capacityWarnings?.length&&<MntField label="Capacity warning acknowledgement *" value={draft.capacityOverrideReason||''} multiline onChange={v=>patch({capacityOverrideReason:v})}/>}
+                            {!!preview.capacityWarnings?.length&&<MntCheck label="I have read these capacity warnings and accept them for this window." value={!!draft.capacityOverrideReason} onChange={v=>patch({capacityOverrideReason:v?'Planner read and accepted the capacity warnings shown.':''})}/>}
                             <div className='flex flex-wrap gap-2 text-xs'><span>Automatically levelled plan · move earliest starts as needed.</span><button type='button' className='text-teal-500 underline' onClick={()=>patch({manualOffsets:{}})}>Reset offsets</button></div>
                             <Gantt schedule={preview.schedule} start={preview.start} onMove={(id,offset)=>patch({manualOffsets:{...draft.manualOffsets,[id]:Math.round(offset*4)/4}})} />
                         </div>
                     )}
-                    {previewError && <Alert tone="error">{previewError}</Alert>}
-                    {draft.windowId && <MntField label="Reason for the change *" value={draft.reason} multiline onChange={(v) => patch({ reason: v })} />}
+                    {needsReason && <MntField label="Reason for the change *" value={draft.reason} multiline onChange={(v) => patch({ reason: v })} />}
+                    {failure && <MntGateHint message={failure} />}
+                    {slotNote && <Alert tone={slotNote.tone}>{slotNote.text}</Alert>}
+                    {blockers.length > 0 && <WhyInactive action={saveLabel} items={blockers} />}
+                    {checking && !blockers.length && <p role="status" className="text-sm text-soft">Checking people, working hours and equipment…</p>}
+                    {!checking && !blockers.length && <p className="text-sm text-soft">Next: {saveLabel.toLowerCase()}. Then stores issue the spares, safety prerequisites are verified, and the team starts work.</p>}
                     <div className="flex gap-2">
                         <Button
                             busy={busy}
-                            disabled={!valid || !preview || needed > draft.durationHours || (preview.schedule?.conflicts?.length ?? 0) > 0 || (!!draft.windowId && draft.reason.trim().length < 10)|| (!!preview.capacityWarnings?.length&&(draft.capacityOverrideReason||'').trim().length<10)}
+                            disabled={!valid || !preview || blockers.length > 0}
                             onClick={() => action('save_window', draft)}
                         >
-                            {draft.windowId ? 'Save changes' : 'Schedule window'}
+                            {saveLabel}
                         </Button>
                         <Button variant="secondary" onClick={() => setDraft(null)}>
                             Cancel

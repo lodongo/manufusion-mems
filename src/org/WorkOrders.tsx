@@ -7,7 +7,7 @@ import { workspaceNavigate as navigate } from '../lib/route';
 import { Alert, Field, SelectField } from '../components/ui';
 import MntTaskAssessment from './MntTaskAssessment';
 import MntWorkOrder from './MntWorkOrder';
-import { PlanningWindows, ReadinessReport } from './MntReadinessBoard';
+import { ReadinessReport } from './MntReadinessBoard';
 import {WorkspaceViewPicker} from '../components/WorkspaceViewPicker';
 import {Screen} from '../components/screen';
 import RichTable, { type Column } from '../components/RichTable';
@@ -170,9 +170,9 @@ export default function WorkOrders({ id, sub, category }: { id?: string; sub?: s
 // ---------------------------------------------------------------------------
 
 function OrderList({ setup, category }: { setup: MntSetup;category?:string }) {
-    type Tab = 'assessment' | 'planning' | 'readiness' | 'windows' | 'execution' | 'verification' | 'mine' | 'closed' | 'all';
-    const [tab, setTab] = useState<Tab>(() => category?'assessment':restoredTableTab<Tab>(['assessment', 'planning', 'readiness', 'windows', 'execution', 'verification', 'mine', 'closed', 'all'], 'assessment'));
-    const listTab = !!category || (tab !== 'readiness' && tab !== 'windows');
+    type Tab = 'assessment' | 'planning' | 'readiness' | 'execution' | 'verification' | 'mine' | 'closed' | 'all';
+    const [tab, setTab] = useState<Tab>(() => category?'assessment':restoredTableTab<Tab>(['assessment', 'planning', 'readiness', 'execution', 'verification', 'mine', 'closed', 'all'], 'assessment'));
+    const listTab = !!category || tab !== 'readiness';
     const { data, error, loading, reload } = useLoad(() => (listTab ? callBackend<{ rows: Row[];testDeletionEnabled?:boolean;legacyAssessmentCount?:number }>('/api/org/mnt/wo/list', { view: tab, maintenanceCategoryCode:category||'' }) : Promise.resolve(null)), [tab,category]);
     const cur = setup.currency;
     const columns = useMemo<Array<Column<Row>>>(
@@ -227,7 +227,6 @@ function OrderList({ setup, category }: { setup: MntSetup;category?:string }) {
         ['assessment', 'Assessment'],
         ['planning', 'Planning'],
         ['readiness', 'Readiness'],
-        ['windows', 'Planning windows'],
         ['execution', 'Execution'],
         ['verification', 'Verify & close'],
         ['mine', 'Mine'],
@@ -235,9 +234,8 @@ function OrderList({ setup, category }: { setup: MntSetup;category?:string }) {
         ['all', 'All'],
     ];
     return (
-        <Screen title='Work orders' bodyClassName={listTab?'flex flex-col':''} toolbar={<WorkspaceViewPicker label='Work order views' value={tab} onChange={setTab} options={tabs.filter(([value])=>!category||!['readiness','windows'].includes(value)).map(([value,label])=>({value,label}))}/>} >
+        <Screen title='Work orders' bodyClassName={listTab?'flex flex-col':''} toolbar={<WorkspaceViewPicker label='Work order views' value={tab} onChange={setTab} options={tabs.filter(([value])=>!category||value!=='readiness').map(([value,label])=>({value,label}))}/>} >
             {tab === 'readiness' && <ReadinessReport />}
-            {tab === 'windows' && <PlanningWindows />}
             {!category&&!!data?.legacyAssessmentCount&&<Button variant="secondary" onClick={()=>navigate('organization_admin/work_orders/legacy_assessments')}>Legacy assessments ({data.legacyAssessmentCount})</Button>}
             {data?.testDeletionEnabled&&<MntTestDeletion kind="order" onDeleted={reload}/>}
             {error && <Alert tone='error'>{error}</Alert>}

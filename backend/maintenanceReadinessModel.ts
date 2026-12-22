@@ -4,7 +4,7 @@
 // The workflow state (maintenanceWorkflowState.ts) stays the authorization gate and reports the FIRST blocker. This
 // model shows every readiness dimension side by side, so a preceding item never hides or blocks progress downstream:
 //   assessment · spares · services · specialist · people · tools · equipment · permits · risk · schedule · cost
-// and, after full readiness, the opportunity (a planning window or maintenance window).
+// and, after full readiness, the maintenance window that schedules it.
 // Each dimension holds items (one per spare, service, task …) and each item sub-steps:
 //   - system sub-steps are read from live records (requirement → approval → sourcing → requisition → PO approval →
 //     delivery → reserved; services up to secured on a purchase order). Evidence further down the chain marks the
@@ -36,7 +36,7 @@ export const DIMENSIONS: Array<{ key: DimensionKey; label: string }> = [
     { key: 'risk', label: 'Risk review' },
     { key: 'schedule', label: 'Schedule' },
     { key: 'cost', label: 'Cost approval' },
-    { key: 'opportunity', label: 'Opportunity / window' },
+    { key: 'opportunity', label: 'Maintenance window' },
 ];
 const DIM_LABEL = new Map(DIMENSIONS.map((d) => [d.key, d.label]));
 
@@ -136,7 +136,6 @@ export interface ReadinessInput {
     checklist: Obj[];
     costStatus?: string;
     assessmentApproved: boolean;
-    window?: Obj | null;
     now: string;
 }
 
@@ -233,14 +232,10 @@ export function readinessModel(input: ReadinessInput) {
     const readinessPct = resource.length ? Math.round((resource.reduce((n, d) => n + (d.total ? d.done / d.total : 1), 0) / resource.length) * 100) : 0;
     const fullyReady = resource.length > 0 && resource.every((d) => d.state === 'done');
 
-    // Opportunity: after (or alongside) readiness, when the work can be done. A planning window maps the dates.
-    const status = str(wo.status);
-    const w = input.window;
-    const inWindow = !!w && str(wo.scheduledStart) >= str(w.start) && str(wo.scheduledEnd) <= str(w.end);
-    const scheduled = ['scheduled', 'in_progress'].includes(status);
-    push('opportunity', [{ id: 'window', label: w ? `${str(w.name)} (${str(w.start)} to ${str(w.end)})` : 'No planning window', state: 'waiting', steps: [
-        sys('window', w ? 'Mapped to the planning window' : 'Planning window identified', scheduled || inWindow, str(wo.readinessAchievedAt) || started, str(wo.planningWindowMappedAt), now, w ? { type: 'planning_window', id: str(w.id), number: str(w.id) } : undefined),
-        sys('lock', 'Scheduled in a maintenance window', scheduled, str(wo.planningWindowMappedAt) || str(wo.readinessAchievedAt) || started, str(wo.scheduledAt), now),
+    // After full readiness the work order is scheduled in a maintenance window: one equipment, one date and time.
+    const scheduled = ['scheduled', 'in_progress'].includes(str(wo.status));
+    push('opportunity', [{ id: 'window', label: scheduled && str(wo.windowId) ? 'Scheduled in ' + str(wo.windowId) : 'Not scheduled yet', state: 'waiting', steps: [
+        sys('lock', 'Scheduled in a maintenance window', scheduled, str(wo.readinessAchievedAt) || started, str(wo.scheduledAt), now),
     ] }]);
     const opportunity = dims.find((d) => d.key === 'opportunity')!;
     const phase = scheduled ? 'scheduled' : fullyReady ? (opportunity.state === 'done' ? 'scheduled' : 'ready_awaiting_opportunity') : 'not_ready';
@@ -282,22 +277,4 @@ export function bottlenecks(snaps: Array<{ code: string; snapshot: ReturnType<ty
         const sorted = [...ages].sort((a, b) => a - b);
         return { ...g, dimensionLabel: DIM_LABEL.get(g.dimension as DimensionKey) || g.dimension, averageAgeDays: sorted.length ? Math.round((sorted.reduce((a, b) => a + b, 0) / sorted.length) * 10) / 10 : null, maxAgeDays: sorted.length ? sorted[sorted.length - 1] : null };
     }).sort((a, b) => b.delayed - a.delayed || b.open - a.open);
-}
-
-/** Scheduled dates inside a planning window: keep the duration where it fits, else the whole window. */
-export function datesWithin(window: { start: string; end: string }, current: { start: string; end: string }, requestedStart?: string) {
-    const valid = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d));
-    if (!valid(window.start) || !valid(window.end) || window.end < window.start) throw new Error('The planning window dates are invalid.');
-    const days = valid(current.start) && valid(current.end) ? Math.max(0, Math.round((Date.parse(current.end) - Date.parse(current.start)) / DAY)) : 0;
-    let start = requestedStart && valid(requestedStart) ? requestedStart : window.start;
-    if (start < window.start || start > window.end) throw new Error(`Choose a start from ${window.start} to ${window.end}.`);
-    const wanted = new Date(Date.parse(start) + days * DAY).toISOString().slice(0, 10);
-    let end = wanted;
-    let fits = true;
-    if (wanted > window.end) {
-        // Too long for the rest of the window: start as early as the window allows, keep within it.
-        const earliest = new Date(Date.parse(window.end) - days * DAY).toISOString().slice(0, 10);
-        if (earliest >= window.start) { start = earliest; end = window.end; } else { start = window.start; end = window.end; fits = false; }
-    }
-    return { start, end, fits, durationDays: days + 1 };
 }
