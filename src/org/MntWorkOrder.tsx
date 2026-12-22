@@ -1,4 +1,4 @@
-import {SkillFit,TaskChecks,RiskDownload} from './MntTaskChecks';
+import {SkillFit,CoachingPicker,coachable,TaskChecks,RiskDownload} from './MntTaskChecks';
 import {riskDescriptions,riskFactors,riskRatings as values,riskScore as score} from '../shared/workOrderRisk';
 import {workRolePlan} from '../shared/workOrderRoles';
 import MntPmCommonPlan from './MntPmCommonPlan';
@@ -164,6 +164,7 @@ function ResourceForm({
     costCenterLabel = '',
     preventive=false,
     requester='',
+    skillHolders={},
     onRun,
     onClose,
 }: {
@@ -179,6 +180,7 @@ function ResourceForm({
     costCenterLabel?: string;
     preventive?:boolean;
     requester?:string;
+    skillHolders?:Record<string,string[]>;
     onRun: (action: string, b?: MntData) => Promise<boolean>;
     onClose: () => void;
 }) {
@@ -189,6 +191,7 @@ function ResourceForm({
         taskRoles: previous.taskRoles || [],
         roleTeam:previous.roleTeam||[],
         competenciesConfirmed: previous.competenciesConfirmed === true,
+        coachingSkillCodes: previous.coachingSkillCodes || [],
         toolsReady: previous.toolsReady === true || task.toolboxSufficient === true,
         note: previous.note || '',
         overheadRoles: previous.overheadRoles ?? task.overheadRoles ?? [],
@@ -208,13 +211,19 @@ function ResourceForm({
     });
     const executionRoles=useLoad(()=>callBackend<{executionRoles?:Array<{code:string;label:string}>}>('/api/org/mnt/assessment/options',{code}),[code]);
     // Competency match is advisory: shown live while choosing people; a gap only needs to be acknowledged to save.
-    const [skills,setSkills]=useState<{required:Array<{code:string;label:string;covered:boolean}>;missing:Array<{code:string;label:string}>;trainees?:{uid:string;skillCode:string;label:string;supervisorUids:string[]}[];pm?:boolean}|null>(null);
+    const [skills,setSkills]=useState<{required:Array<{code:string;label:string;covered:boolean}>;missing:Array<{code:string;label:string}>;trainees?:{uid:string;skillCode:string;label:string;supervisorUids:string[]}[];coachingLimit?:number;pm?:boolean}|null>(null);
     const personnelKey=JSON.stringify([...(data.personnel as string[])].sort());
     useEffect(()=>{
         if(kind!=='allocate')return;
         let alive=true;
         setSkills(null);
-        mntApi({action:'skill_check',code,taskId:task.id,personnel:JSON.parse(personnelKey)}).then(r=>{if(alive)setSkills(r as typeof skills);}).catch(()=>{if(alive)setSkills(null);});
+        mntApi({action:'skill_check',code,taskId:task.id,personnel:JSON.parse(personnelKey)}).then(r=>{
+            if(!alive)return;
+            setSkills(r as typeof skills);
+            // A changed team keeps only the coaching it can still deliver.
+            const allowed=coachable(r.trainees||[]).map(t=>t.skillCode);
+            setData(old=>({...old,coachingSkillCodes:(old.coachingSkillCodes||[]).filter((c:string)=>allowed.includes(c))}));
+        }).catch(()=>{if(alive)setSkills(null);});
         return ()=>{alive=false;};
     },[kind,code,task.id,personnelKey]);
     // PM orders record skill findings in their own personnel verification; the acknowledgement here is for other orders.
@@ -347,13 +356,14 @@ function ResourceForm({
                             <p className="text-sm font-semibold">Competency match <span className="font-normal text-soft">(advisory)</span></p>
                             <SkillFit skills={skills} people={people} ids={data.personnel}/>
                             {skillGaps.length>0&&<>
-                                <Alert tone="warn">The plan and audit history will record the skills marked in red.</Alert>
+                                <Alert tone="warn">The plan and audit history will record the skills not held by this team.</Alert>
                                 <MntCheck label="I accept the competency gap and will arrange the supervision or support the work needs." value={!!data.skillGapsAcknowledged} onChange={(v)=>patch('skillGapsAcknowledged',v)}/>
                             </>}
+                            <CoachingPicker skills={skills} people={people} holders={skillHolders} value={data.coachingSkillCodes} onChange={v=>patch('coachingSkillCodes',v)}/>
                         </section>
                     )}
                     <MntCheck
-                        label={skillGaps.length?'I confirm the allocated personnel for this task, with the competency gap noted above.':'I confirm the allocated personnel and reviewed any training requirements.'}
+                        label={skillGaps.length?'I confirm the allocated personnel for this task, with the competency gap noted above.':'I confirm the allocated personnel and reviewed any coaching selected.'}
                         value={!!data.competenciesConfirmed}
                         onChange={(v) => patch('competenciesConfirmed', v)}
                     />
@@ -1314,6 +1324,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                                 <section className='rounded-xl border border-line p-3 text-sm space-y-1'><b>Planning overhead</b>{(planning.allocation?.overheadRoles??task.overheadRoles??[]).map((r:MntData)=><p key={r.roleCode}>{r.roleLabel||r.roleCode} · {r.persons} × {Number(r.hours).toFixed(1)} h · {(Number(r.persons)*Number(r.hours)).toFixed(1)} person-hours</p>)}{!(planning.allocation?.overheadRoles??task.overheadRoles??[]).length&&<p className='text-soft'>No additional overhead resources.</p>}</section>
                                 {planning.allocation?.taskRoles?.map((r:MntData)=><p className="text-sm" key={r.key}>{r.task} · {r.roleLabel} · {r.personnel.map((id:string)=>data.people.find((p:MntData)=>p.id===id)?.name||id).join(', ')}</p>)}
                                 {!!task.skillCodes?.length&&<SkillFit skills={data.skillFit?.[task.id]} people={data.people} ids={planning.allocation?.personnel||[]}/>}
+                                {!!planning.allocation?.coachingSkillCodes?.length&&<div className="rounded-xl border border-line p-3 text-sm"><p className="font-semibold">Coaching on this task</p>{planning.allocation.trainingRequirements?.map((t:MntData)=><p key={t.uid+t.skillCode} className="break-words">{t.label} · {[t.uid,...t.supervisorUids].map((id,i)=>(i===0?'Learner ':i===1?'Coach ':'')+(data.people.find((p:MntData)=>p.id===id)?.name||id)).join(', ')}</p>)}</div>}
                                 <p>
                                     Allocated:{' '}
                                     {(planning.allocation?.personnel || [])
@@ -1467,9 +1478,10 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                             <p>
                                 {h.action} · {h.name}
                             </p>
-                            <p className="text-xs text-soft">
-                                {h.at} · {h.note}
-                            </p>
+                            <p className="text-xs text-soft">{h.at}</p>
+                            {h.note&&(h.note.length>160
+                                ?<details className="text-xs text-soft"><summary className="min-h-11 cursor-pointer break-words py-2">{h.note.slice(0,120)}… <b>Show all</b></summary><p className="break-words">{h.note}</p></details>
+                                :<p className="break-words text-xs text-soft">{h.note}</p>)}
                         </li>
                     ))}
                 </ol>
@@ -1485,6 +1497,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                             task={task}
                             resource={dialog.resource}
                             previous={dialog.previous}
+                            skillHolders={data.skillHolders?.[task.id]||{}}
                             item={dialog.previous?.item || data.readiness.items.find((x: MntData) => x.taskId === task.id && (x.spareId === dialog.resource?.id || x.serviceId === dialog.resource?.id)) || {}}
                             people={data.people}
                             workGroup={data.workGroup}

@@ -66,7 +66,7 @@ export function Screen({
                 </div>
                 {toolbar&&<div className='min-w-0 max-w-full'>{toolbar}</div>}
             </header>
-            <div className={bodyFlush ? `min-h-0 min-w-0 flex-1 overflow-hidden ${bodyClassName}` : `min-h-0 min-w-0 flex-1 space-y-3 overflow-auto overscroll-contain py-3 ${bodyClassName}`}>{children}</div>
+            <div className={bodyFlush ? `min-h-0 min-w-0 flex-1 overflow-hidden relative ${bodyClassName}` : `min-h-0 min-w-0 flex-1 relative space-y-3 overflow-auto overscroll-contain py-3 ${bodyClassName}`}>{children}</div>
         </div>
     );
 }

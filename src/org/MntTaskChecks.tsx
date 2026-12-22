@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {Check,Download,X} from 'lucide-react';
 import {Button} from '../admin/kit';
-import {Alert} from '../components/ui';
+import {Alert,SelectField} from '../components/ui';
 import type {MntData} from './MntWorkOrder';
 
 export function SkillFit({skills,people,ids}:{skills:MntData;people:MntData[];ids:string[]}){
@@ -22,16 +22,48 @@ export function SkillFit({skills,people,ids}:{skills:MntData;people:MntData[];id
  return <div className="min-w-0 space-y-2">
     <p className="font-semibold">{Math.round(100*matched/total)}% task fit <span className="text-sm font-normal text-soft">· {matched} of {total} skills covered</span></p>
     <progress className="block h-2 w-full accent-green-600" aria-label="Team skill coverage" value={matched} max={total}/>
-    {list()}
-    {matched<total&&<p className="text-sm font-semibold">Training · {total-matched} {total-matched===1?'skill needs':'skills need'} qualified supervision before release.</p>}
+    {total>6?<details><summary className="cursor-pointer py-2 text-sm font-semibold">Show all {total} skills</summary>{list()}</details>:list()}
+    {matched<total&&<p className="text-sm font-semibold">{total-matched} {total-matched===1?'skill is':'skills are'} not held by this team.</p>}
     {Array.from(new Set(ids)).map(id=>{
         const gaps=new Set<string>(trainees.filter(t=>t.uid===id).map(t=>t.skillCode));
         const summary=(people.find(p=>p.id===id)?.name||id)+' · '+Math.round(100*(total-gaps.size)/total)+'% fit';
         return ids.length===1?<p key={id} className="text-sm">{summary}</p>:<details key={id}>
-            <summary className="cursor-pointer py-2 text-sm font-semibold">{summary}{gaps.size?' · Training':''}</summary>
+            <summary className="cursor-pointer py-2 text-sm font-semibold">{summary}{gaps.size?' · '+gaps.size+(gaps.size===1?' gap':' gaps'):''}</summary>
             {list(gaps)}
         </details>;
     })}
+ </div>;
+}
+
+type Trainee={uid:string;skillCode:string;label:string;supervisorUids:string[]};
+/** Skills this team can coach: someone lacks the skill and another team member holds it. */
+export const coachable=(trainees:Trainee[])=>trainees.filter((t,i)=>t.supervisorUids.length>0&&trainees.findIndex(x=>x.skillCode===t.skillCode)===i);
+
+export function CoachingPicker({skills,people,holders,value,onChange}:{skills:MntData;people:MntData[];holders:Record<string,string[]>;value:string[];onChange:(codes:string[])=>void}){
+ const trainees:Trainee[]=skills.trainees||[],limit=Number(skills.coachingLimit)||3;
+ if(!trainees.length)return null;
+ const options=coachable(trainees),name=(id:string)=>people.find(p=>p.id===id)?.name||id;
+ const missing:MntData[]=skills.missing||[];
+ const coaches=Array.from(new Set(missing.flatMap(s=>holders[s.code]||[])));
+ return <div className="space-y-2 border-t border-line pt-3">
+    <p className="font-semibold">Coaching on this task <span className="text-sm font-normal text-soft">· {value.length} of {limit}</span></p>
+    <p className="text-sm text-soft">Optional. Choose up to {limit} skills to coach. Other gaps are only recorded.</p>
+    {value.map(code=>{
+        const rows=trainees.filter(t=>t.skillCode===code);
+        return <div key={code} className="flex items-start justify-between gap-2 rounded-lg border border-line p-3 text-sm">
+            <span className="min-w-0 break-words"><b className="block">{rows[0]?.label||code}</b>
+                <span className="block text-soft">Learner · {rows.map(t=>name(t.uid)).join(', ')}</span>
+                <span className="block text-soft">Coach · {(rows[0]?.supervisorUids||[]).map(name).join(', ')}</span></span>
+            <button type="button" aria-label={'Remove coaching in '+(rows[0]?.label||code)} className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-line" onClick={()=>onChange(value.filter(c=>c!==code))}><X size={18}/></button>
+        </div>;
+    })}
+    {options.length>0&&value.length<limit&&<SelectField id="mnt-coaching-skill" label="Add coaching skill" value="" onChange={e=>{if(e.target.value&&!value.includes(e.target.value))onChange([...value,e.target.value]);}}>
+        <option value="">Choose skill</option>
+        {options.filter(t=>!value.includes(t.skillCode)).map(t=><option key={t.skillCode} value={t.skillCode}>{t.label}</option>)}
+    </SelectField>}
+    {missing.length>0&&<p className="text-sm text-soft">{options.length?missing.length+(missing.length===1?' skill has':' skills have')+' no coach on this team.':'No one on this team can coach the missing skills.'} {coaches.length
+        ?'To coach these, add a qualified employee: '+coaches.slice(0,3).map(name).join(', ')+(coaches.length>3?' and '+(coaches.length-3)+' more':'')+'.'
+        :'No employee has these skills on record.'}</p>}
  </div>;
 }
 

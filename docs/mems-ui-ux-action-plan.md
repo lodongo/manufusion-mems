@@ -508,3 +508,10 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - Show each blocker beside Confirm readiness and link to the affected task, resource, approval or posting section. Use the same checks for the counter and confirmation, including uncovered skills that need a qualified supervisor. Keep the allocation action above the skill list.
 - Display saved cost center splits and GL selections first. Allow changes per destination, restore saved values on cancel and preload the account hierarchy. Consolidate legacy COGS and OPEX headings for display while retaining separate posting accounts. A prior choice on an unchanged stock line can be reviewed again after reassessment and requires new verification.
 - Tested with synthetic work orders at 360, 390, 768, 1280 and 1440 pixels in three existing themes. Checked the path from a staffing blocker to Personnel and back, the transition from complete checklist to confirmed readiness, changing a single GL account, editing a cost center, cancellation and retaining a second spare.
+
+### Coaching selection and work order scrolling · 22 December 2026
+
+- Coaching is optional and limited to three skills per task, chosen from skills another team member holds. The server repeats both checks. All other gaps need the planner's acknowledgement and stay on the allocation and in the audit trail; they do not block readiness.
+- Selected coaching without a qualified coach still blocks readiness. Only selected coaching requires a competency outcome at technical closure.
+- The work order and shared Screen scroll areas contain absolutely positioned content. Hidden screen-reader text can no longer lengthen the page beyond its content.
+- Collapse skill lists longer than six and audit notes longer than 160 characters.

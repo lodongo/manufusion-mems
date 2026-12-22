@@ -178,6 +178,8 @@ body:has(.mnt-full-screen) {
         max-height: calc(100dvh - var(--mems-top, 4rem) - 3.75rem);
         min-height: 0;
         min-width: 0;
+        /* Contain absolutely positioned descendants (including screen-reader text) so they cannot lengthen the page. */
+        position: relative;
         overflow-y: auto;
         overscroll-behavior-y: contain;
         -webkit-overflow-scrolling: touch;
