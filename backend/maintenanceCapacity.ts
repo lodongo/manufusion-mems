@@ -65,22 +65,34 @@ export function unavailableReason(label:string,span:Span,zone:string,onLeave:boo
  const shifts=working.filter(s=>overlap(s,day)).map(s=>time(s.start)+'–'+time(s.end));
  return shifts.length?label+' works '+shifts.join(', ')+' on '+from+', which does not cover '+time(span.start)+'–'+time(span.end)+'.':label+' has no working shift on '+from+'.';
 }
+type StaffConflict={woCode:string;taskId:string;uid:string;start:number;end:number;message:string};
+export class WindowStaffingError extends HttpError {
+ constructor(messages:string[],readonly issues:StaffConflict[]){
+  super(409,messages.slice(0,8).join(' '));
+ }
+}
+
 /** personnelAdvisory: planner-confirmed PM windows record availability and overlap findings as warnings; a missing maintenance execution role still blocks. */
 export async function capacityForWindow(ctx:OrgContext,start:string,tasks:Obj[],excludeWindow:string,personnelAdvisory=false){
- const base=Date.parse(start),c=await capacityContext(ctx,new Date(base).toISOString().slice(0,10)),warnings:string[]=[],hard:string[]=[],blockers={push:(...m:string[])=>(personnelAdvisory?warnings:hard).push(...m)};
+ const base=Date.parse(start),c=await capacityContext(ctx,new Date(base).toISOString().slice(0,10)),warnings:string[]=[],hard:string[]=[],issues:StaffConflict[]=[];
  const seen:Array<Span&{uid:string;taskId:string}>=[];
  const provisional=unwindowedPmBookings(await listDocs(root(ctx)+'/work_orders'),c.bookings);
  for(const t of tasks){const span={start:base+Number(t.start)*3600000,end:base+Number(t.finish)*3600000};if(!Number.isFinite(span.start)||!Number.isFinite(span.end)||span.end<=span.start)continue;
  for(const uid of texts(t.personnel)){const person=c.artisans.find(a=>a.id===uid),key=str(t.woCode)+' · '+(str(t.description)||str(t.taskId)),label=person?.name||uid;
- if([...c.bookings.filter(b=>b.windowId!==excludeWindow),...provisional.filter(b=>!(b.woCode===str(t.woCode)&&b.taskId===str(t.taskId)))].some(b=>b.uid===uid&&!b.final&&overlap(b,span))||seen.some(b=>b.uid===uid&&overlap(b,span)))blockers.push(key+': '+label+' has a conflicting scheduled activity.');
+ const block=(message:string,advisory=personnelAdvisory)=>{
+  if(advisory){warnings.push(message);return;}
+  hard.push(message);
+  issues.push({woCode:str(t.woCode),taskId:str(t.taskId),uid,start:span.start,end:span.end,message});
+ };
+ if([...c.bookings.filter(b=>b.windowId!==excludeWindow),...provisional.filter(b=>!(b.woCode===str(t.woCode)&&b.taskId===str(t.taskId)))].some(b=>b.uid===uid&&!b.final&&overlap(b,span))||seen.some(b=>b.uid===uid&&overlap(b,span)))block(key+': '+label+' has a conflicting scheduled activity.');
  seen.push({...span,uid,taskId:key});
  if(!person){(c.active?hard:warnings).push(key+': no active maintenance execution role for '+label+'.');continue;}
- const wc=texts(t.path).filter(id=>c.nodes.some(n=>n.id===id&&n.data.level==='work_center'));const keys=[...new Set([...person.scopeKeys.filter(x=>!x.startsWith('employee:')&&!x.startsWith('group:')),...wc.map(id=>'node:'+id),...(person.groupId?['group:'+person.groupId]:[]),'employee:'+uid])];const first=ruleAt(c.rules,keys,new Date(span.start).toISOString().slice(0,10));if(!first){if(c.approvedLeave.some(l=>l.uid===uid&&l.start<=new Date(span.end-1+14*3600000).toISOString().slice(0,10)&&l.end>=new Date(span.start-12*3600000).toISOString().slice(0,10)))blockers.push(key+': '+label+' has approved leave near this slot. Configure employee timezone before scheduling.');warnings.push(key+': '+label+' has no effective capacity configuration.');continue;}
+ const wc=texts(t.path).filter(id=>c.nodes.some(n=>n.id===id&&n.data.level==='work_center'));const keys=[...new Set([...person.scopeKeys.filter(x=>!x.startsWith('employee:')&&!x.startsWith('group:')),...wc.map(id=>'node:'+id),...(person.groupId?['group:'+person.groupId]:[]),'employee:'+uid])];const first=ruleAt(c.rules,keys,new Date(span.start).toISOString().slice(0,10));if(!first){if(c.approvedLeave.some(l=>l.uid===uid&&l.start<=new Date(span.end-1+14*3600000).toISOString().slice(0,10)&&l.end>=new Date(span.start-12*3600000).toISOString().slice(0,10)))block(key+': '+label+' has approved leave near this slot. Configure employee timezone before scheduling.');warnings.push(key+': '+label+' has no effective capacity configuration.');continue;}
  const zone=first.values.zone,from=inZoneDay(span.start,zone),through=inZoneDay(span.end-1,zone),av=availability(c.rules,keys,dateAdd(from,-1),through,c.approvedLeave.filter(l=>l.uid===uid),[],c.adjustments);
- if(!covered(span,av.net))blockers.push(key+': '+unavailableReason(label,span,zone,c.approvedLeave.some(l=>l.uid===uid&&l.start<=through&&l.end>=from),availability(c.rules,keys,dateAdd(from,-1),through,[],[],c.adjustments).net));const range={start:midnight(from,zone),end:midnight(dateAdd(through,1),zone)},target=availability(c.rules,keys,from,through,c.approvedLeave.filter(l=>l.uid===uid),[],c.adjustments).loadableHours;const scheduled=[...c.bookings.filter(b=>b.uid===uid&&!b.final&&b.windowId!==excludeWindow),...provisional.filter(b=>b.uid===uid&&!(b.woCode===str(t.woCode)&&b.taskId===str(t.taskId))),...seen.filter(b=>b.uid===uid)].reduce((n,b)=>n+Math.max(0,Math.min(b.end,range.end)-Math.max(b.start,range.start))/3600000,0);if(scheduled>target+1e-6)warnings.push(key+': '+label+' exceeds configured loading target for the affected date(s).');
+ if(!covered(span,av.net))block(key+': '+unavailableReason(label,span,zone,c.approvedLeave.some(l=>l.uid===uid&&l.start<=through&&l.end>=from),availability(c.rules,keys,dateAdd(from,-1),through,[],[],c.adjustments).net));const range={start:midnight(from,zone),end:midnight(dateAdd(through,1),zone)},target=availability(c.rules,keys,from,through,c.approvedLeave.filter(l=>l.uid===uid),[],c.adjustments).loadableHours;const scheduled=[...c.bookings.filter(b=>b.uid===uid&&!b.final&&b.windowId!==excludeWindow),...provisional.filter(b=>b.uid===uid&&!(b.woCode===str(t.woCode)&&b.taskId===str(t.taskId))),...seen.filter(b=>b.uid===uid)].reduce((n,b)=>n+Math.max(0,Math.min(b.end,range.end)-Math.max(b.start,range.start))/3600000,0);if(scheduled>target+1e-6)warnings.push(key+': '+label+' exceeds configured loading target for the affected date(s).');
  }
  }
- return {blockers:[...new Set(hard)],warnings:[...new Set(warnings)]};
+ return {blockers:[...new Set(hard)],warnings:[...new Set(warnings)],issues};
 }
 type RecommendationSnapshot={c:Awaited<ReturnType<typeof capacityContext>>;policy:Awaited<ReturnType<typeof pmPersonnelPolicy>>|null;week?:string;strictTarget?:boolean;provisional:ReturnType<typeof unwindowedPmBookings>};
 export async function personnelRecommendations(ctx:OrgContext,wo:Doc,t:Obj,start:number,end:number,includeOutsideGroup:boolean,snapshot?:RecommendationSnapshot){

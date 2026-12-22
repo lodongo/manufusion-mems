@@ -22,7 +22,7 @@ import {terminalTask,taskPerformed,skippedPmTask,validateUnexecuted,missedSiblin
 import {verifyMachineState,validateMachineException,pmFinishTiming,pmScheduleWindow} from './maintenancePmExecutionCore';
 import {pmPersonnelPolicy} from './maintenancePmPersonnelPolicy';
 import {selectionWarnings,rolesCovered,pmAllocationFindings,pmPositionAllowed,pmTitlesForDiscipline,skillMatch} from './maintenancePmPersonnelCore';
-import {capacityForWindow,capacityContext,windowTeamAvailability,personnelRecommendations} from './maintenanceCapacity';
+import {WindowStaffingError,capacityForWindow,capacityContext,windowTeamAvailability,personnelRecommendations} from './maintenanceCapacity';
 import {levelResources,teamSlots} from './maintenanceResourceLeveling';
 import {getMaintenanceCycle,validateCycleDates,localDate,validateStartDateMove,startDateMoves} from './maintenanceCycle';
 import {stateOf,transitionPatch,shortWorkOrderStatus,type FactSet} from './maintenanceWorkflowState';
@@ -1553,7 +1553,7 @@ async function windowSave(ctx: OrgContext) {
     // Required machine state and physical safety authorization remain mandatory at execution.
     if (needed > durationHours + 1e-6)
         throw new HttpError(409, `The work needs ${Math.round(needed * 100) / 100} h but the window is ${durationHours} h. Lengthen the window or remove a work order.`);
-    if(capacity.blockers.length)throw new HttpError(409,capacity.blockers.slice(0,8).join(' '));
+    if(capacity.blockers.length)throw new WindowStaffingError(capacity.blockers,capacity.issues);
     if (schedule.conflicts.length) throw new HttpError(409, schedule.conflicts.join(' '));
     const overrideReason=(str(b.capacityOverrideReason).trim()||(pmState?'PM planner allocation confirmed; availability, overlap and loading findings are advisory.':'' )).slice(0,500);if(capacity.warnings.length&&overrideReason.length<10)throw new HttpError(409,'Acknowledge capacity warnings with a documented planning reason (10+ characters).');
     // Safety prerequisites to verify before physical work starts (isolation and permits).

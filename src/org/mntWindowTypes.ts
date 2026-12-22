@@ -1,10 +1,10 @@
 import type { GanttSettings, PlanActivity, Scheduled } from '../shared/maintenanceWindowPlan';
 import { localParts } from '../shared/maintenanceWindowPlan';
 
-export type InsightActivity = PlanActivity & { scopeDates?:string[]; dueDate: string; fixedTime: boolean; pm: boolean; steps?: string[]; stepHours?: number[]; stepsDone?: Array<{ index: number; minutes: number; name: string; at: string }>; stepChecksRequired?: boolean; dependsOn?: string[]; performers?: string[]; actualStart?: string; actualEnd?: string; reconciled?: boolean; verifiedAt?: string; verifiedBy?: string };
+export type InsightActivity = PlanActivity & { canAllocate?:boolean; scopeDates?:string[]; dueDate: string; fixedTime: boolean; pm: boolean; steps?: string[]; stepHours?: number[]; stepsDone?: Array<{ index: number; minutes: number; name: string; at: string }>; stepChecksRequired?: boolean; dependsOn?: string[]; performers?: string[]; actualStart?: string; actualEnd?: string; reconciled?: boolean; verifiedAt?: string; verifiedBy?: string };
 export type InsightSpan = { start: string; end: string };
 export type InsightPerson = {
-    id: string; name: string; group: string;
+    id: string; name: string; group: string; groupId?:string;
     days: Record<string, { shiftHours: number | null; loadableHours: number | null; spans: InsightSpan[]; leave: boolean; configured: boolean }>;
     other: Array<InsightSpan & { windowId: string; woCode: string }>;
 };

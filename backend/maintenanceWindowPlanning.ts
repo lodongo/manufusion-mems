@@ -8,7 +8,7 @@ import {getDoc,listDocs,str,HttpError,nowIso,type Doc,type Obj} from './core';
 import type {OrgContext} from './guards';
 import {canAt,scopeOf} from './access';
 import {commit} from './finCore';
-import {capacityContext,personnelRecommendations} from './maintenanceCapacity';
+import {WindowStaffingError,capacityContext,personnelRecommendations} from './maintenanceCapacity';
 import {availability,ruleAt,inZoneDay} from './maintenanceCapacityCore';
 import {getMaintenanceCycle,localDate} from './maintenanceCycle';
 import {pmAllocationFindings} from './maintenancePmPersonnelCore';
@@ -119,7 +119,7 @@ export async function windowInsight(ctx:OrgContext,deps:Deps){
   const verified=object(allocation.pmVerification),verifiedAt=Date.parse(str(verified.start));
   const start=slot&&Number.isFinite(base)?base+Number(slot.start)*HOUR:Number.isFinite(verifiedAt)?verifiedAt:null,hours=slot?Math.max(0.25,Number(slot.finish)-Number(slot.start)):Math.max(0.25,Number(t.hours)||0.25);
   const occ=rows(wo.data.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===tid);
-  activities.push({...(corrective?{scopeDates:correctiveDates(wo,doc)}:{}),key:wo.id+'_'+tid,woCode:wo.id,taskId:tid,title:str(t.title)||str(t.description)||tid,hours,start,personnel:slot?texts(slot.personnel):texts(allocation.personnel),seq,status:str(exec.status)||(exec.startedAt?'in_progress':slot?'scheduled':start?'verified':'unscheduled'),windowId:child?.id||'',dueDate:str(occ?.dueDate)||str(wo.data.scheduledStart),fixedTime:!!str(occ?.dueAt),pm:wo.data.source==='preventive_maintenance',
+  activities.push({canAllocate:canAt(ctx,'MNT.WO.plan',texts(wo.data.path),scope),...(corrective?{scopeDates:correctiveDates(wo,doc)}:{}),key:wo.id+'_'+tid,woCode:wo.id,taskId:tid,title:str(t.title)||str(t.description)||tid,hours,start,personnel:slot?texts(slot.personnel):texts(allocation.personnel),seq,status:str(exec.status)||(exec.startedAt?'in_progress':slot?'scheduled':start?'verified':'unscheduled'),windowId:child?.id||'',dueDate:str(occ?.dueDate)||str(wo.data.scheduledStart),fixedTime:!!str(occ?.dueAt),pm:wo.data.source==='preventive_maintenance',
    steps:taskSteps(t),stepHours:(Array.isArray(t.subtaskDurations)?t.subtaskDurations:[]).map(Number).slice(0,100),
    stepsDone:Object.values(stepProgress(taskSteps(t),exec.stepChecks).checks).map(c=>({index:c.index,minutes:c.minutes,name:c.name,at:c.at})),stepChecksRequired:exec.stepChecksRequired===true,
    dependsOn:texts(t.dependencies).slice(0,50),performers:texts(exec.performers),actualStart:str(object(exec.pmTiming).actualStartAt)||str(exec.startedAt),actualEnd:str(object(exec.pmTiming).actualEndAt)||str(exec.physicalFinishedAt)||str(exec.completedAt),
@@ -137,7 +137,7 @@ export async function windowInsight(ctx:OrgContext,deps:Deps){
    perDay[day]={shiftHours,loadableHours:loadable,spans:spans.map(s=>({start:new Date(s.start).toISOString(),end:new Date(s.end).toISOString()})),leave:leave.some(l=>l.start<=day&&l.end>=day),configured:shiftHours!==null};}
   // Other bookings count for loading; their identity is shown only when the user may view that window.
   const other=c.bookings.filter(x=>x.uid===uid&&!childIds.has(x.windowId)&&x.end>from&&x.start<to).map(x=>{const seen=canAt(ctx,'MNT.view',windowPaths.get(x.windowId)||[],scope);return {start:new Date(x.start).toISOString(),end:new Date(x.end).toISOString(),windowId:seen?x.windowId:'',woCode:seen?x.woCode:''};});
-  return {id:uid,name:a?.name||await userName(uid),group:a?.groupName||'',days:perDay,other};
+  return {id:uid,name:a?.name||await userName(uid),group:a?.groupName||'',groupId:a?.groupId||'',days:perDay,other};
  }));
  const eqKeys=path.map(id=>'node:'+id),equipmentDays:Obj={};
  for(const day of days){let hours:number|null=null,basis='';const rule=ruleAt(c.rules,eqKeys,day);if(rule&&rule.scope!=='org'){try{const av=availability(c.rules,eqKeys,day,day,[],[],c.adjustments);if(!av.missingDays){hours=Math.round(av.netHours*100)/100;basis='Site / work centre calendar';}}catch{/* no rule */}}equipmentDays[day]={availableHours:hours,basis};}
@@ -252,6 +252,10 @@ export async function windowReschedule(ctx:OrgContext,deps:Deps){
   for(const r of restore){const current=await getDoc(root(ctx)+'/work_orders/'+r.id);if(!current)continue;
    await commit([{path:root(ctx)+'/work_orders/'+r.id,fields:{taskPlanning:r.taskPlanning,updatedAt:nowIso(),history:deps.history(ctx,current.data,'pm.window.reschedule_reverted',w.id)},mask:['taskPlanning','updatedAt','history'],updateTime:current.updateTime}]).catch(()=>undefined);}
   if(changed.size)await deps.event(ctx,'window.reschedule_reverted',w.id,e instanceof Error?e.message.slice(0,500):'refused');
+  // Keep the original error for older clients. Opt-in callers get the exact
+  // rejected slot and employee only after the normal save has refused the move.
+  if(e instanceof WindowStaffingError&&b.explainCapacity===true)
+   return {ok:false,capacityIssues:e.issues.slice(0,20),message:e.message};
   throw e;
  }
 }

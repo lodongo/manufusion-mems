@@ -151,10 +151,11 @@ export function MntRiskTable({ risks, display }: { risks: MntData[]; display?:Mn
     </div>;
 }
 
-function ResourceForm({
+export function ResourceForm({
     kind,
     code,
     expectedStart,
+    proposedStart,
     task,
     resource,
     previous,
@@ -171,6 +172,7 @@ function ResourceForm({
     kind: string;
     code: string;
     expectedStart?:string;
+    proposedStart?:number;
     task: MntData;
     resource: MntData;
     previous: MntData;
@@ -336,12 +338,12 @@ function ResourceForm({
                            </MntSelect>;
                           })}
                          </div>)}
-                         <MntResourceRecommendations code={code} taskId={task.id} hours={Number(task.hours)||1} outside={includeOutsideGroup} existing={data.personnel}
+                         <MntResourceRecommendations initialStart={proposedStart} code={code} taskId={task.id} hours={Number(task.hours)||1} outside={includeOutsideGroup} existing={data.personnel}
                            eligibleIds={availablePeople.filter(p=>plan.demand.some(s=>p.positions?.includes(s.roleCode)&&teamFor(s.key).filter(Boolean).length<s.persons)).map(p=>p.id)}
                            onPick={id=>{const slot=plan.demand.find(s=>people.some(p=>p.id===id&&p.positions?.includes(s.roleCode))&&teamFor(s.key).filter(Boolean).length<s.persons);
                             if(slot&&!data.personnel.includes(id))setMember(slot.key,Array.from({length:slot.persons},(_,i)=>i).find(i=>!teamFor(slot.key)[i])!,id);}}/>
                         </div>:<>
-                        <MntResourceRecommendations code={code} taskId={task.id} hours={Number(task.hours)||1} outside={includeOutsideGroup} existing={data.personnel} onPick={id=>patch('personnel',[...new Set([...data.personnel,id])])} onPickTeam={ids=>patch('personnel',ids)} onVerification={v=>setData(old=>({...old,pmProposedStart:v.start,pmPersonnelVerified:v.verified,pmWarningsAcknowledged:v.acknowledged}))}/>
+                        <MntResourceRecommendations initialStart={proposedStart} code={code} taskId={task.id} hours={Number(task.hours)||1} outside={includeOutsideGroup} existing={data.personnel} onPick={id=>patch('personnel',[...new Set([...data.personnel,id])])} onPickTeam={ids=>patch('personnel',ids)} onVerification={v=>setData(old=>({...old,pmProposedStart:v.start,pmPersonnelVerified:v.verified,pmWarningsAcknowledged:v.acknowledged}))}/>
                         <p className={'mt-3 text-sm font-semibold '+(selectedPeople<requiredPeople?'text-amber-600':'text-green-600')}>{selectedPeople}/{requiredPeople} selected{selectedPeople<requiredPeople?' · Add '+(requiredPeople-selectedPeople)+' more':''}</p>
                         <div className="mt-3 space-y-2">{(data.personnel as string[]).map(id=>{const p=people.find(x=>x.id===id);return <div key={id} className="flex items-center justify-between gap-2 rounded-lg border border-line p-2 text-sm"><span>{p?.name||id}{!isGroupMember(id)?' · Outside group':''}</span><button type="button" className="min-h-10 px-2 text-rose-400" onClick={()=>patch('personnel',(data.personnel as string[]).filter(x=>x!==id))}>Remove</button></div>;})}</div>
                         <div className="mt-3"><SelectField id="mnt-allocate-person" label="Add execution personnel" value="" disabled={!availablePeople.some(p=>!data.personnel.includes(p.id))} onChange={e=>{if(e.target.value&&!data.personnel.includes(e.target.value))patch('personnel',[...data.personnel,e.target.value]);}}>

@@ -20,6 +20,7 @@ import MntGateHint from './MntGateHint';
 import { windowColumns } from './mntWindowColumns';
 import MntSelect from './MntSelect';
 import { PmSegments, PmStatusPill } from './mntPmUi';
+import {GanttTeam,type CapacityIssue,type TeamAction} from './MntGanttTeam';
 import MntWindowGantt from './MntWindowGantt';
 import MntWindowOrder, { BreakInDialog, WithdrawVerificationDialog } from './MntWindowOrder';
 import { MntWindowEquipment, MntWindowResources } from './MntWindowLoading';
@@ -68,10 +69,13 @@ export default function MntWindowWorkspace(props: Props) {
     const [undo, setUndo] = useState<{ label: string; moves: Map<string, { woCode: string; taskId: string; start: string }[]> } | null>(null);
     const [pending, setPending] = useState(false);
     const timer = useRef<number | undefined>(undefined);
+    const [team,setTeam]=useState<TeamAction|null>(null);
+    const [allocation,setAllocation]=useState<TeamAction|null>(null);
+    const [rejections,setRejections]=useState<{issue:CapacityIssue;moves:Scheduled[]}[]>([]);
     const [focusOrder, setFocusOrder] = useState('');
     const [breakInFor, setBreakInFor] = useState<InsightActivity | null>(null), [withdrawFor, setWithdrawFor] = useState<InsightActivity | null>(null);
     const [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
-    useEffect(() => { setEdits({}); setDraftSettings(null); setFocusOrder(''); setUndo(null); }, [record.id]);
+    useEffect(() => { setEdits({}); setDraftSettings(null); setFocusOrder(''); setUndo(null);setRejections([]);setTeam(null);setAllocation(null); }, [record.id]);
     useEffect(() => () => window.clearTimeout(timer.current), []);
 
     const settings = draftSettings ?? insight?.settings ?? normalizeGanttSettings({});
@@ -123,10 +127,17 @@ export default function MntWindowWorkspace(props: Props) {
         const groups = new Map<string, Scheduled[]>();
         for (const c of list) groups.set(c.windowId, [...(groups.get(c.windowId) || []), c]);
         setBusy(true); setError('');
+        setNotice('');setRejections([]);setAllocation(null);
+        const conflicts:typeof rejections=[];
         const done: string[] = [], failed: string[] = [], previous = new Map<string, { woCode: string; taskId: string; start: string }[]>();
         for (const [windowId, moves] of groups) {
             try {
-                await mntApi({ action: 'window_reschedule', windowId, source, moves: moves.map(c => ({ woCode: c.woCode, taskId: c.taskId, start: new Date(c.start).toISOString() })) });
+                const result=await mntApi({ action: 'window_reschedule', windowId, source, moves: moves.map(c => ({ woCode: c.woCode, taskId: c.taskId, start: new Date(c.start).toISOString() })),explainCapacity:true });
+                if(result?.ok===false){
+                    if(result.capacityIssues?.length)for(const issue of result.capacityIssues)conflicts.push({issue,moves});
+                    else failed.push(result.message||'Could not move this activity.');
+                    continue;
+                }
                 done.push(windowId);
                 const back = moves.map(c => { const a = insight.activities.find(x => x.key === c.key); return a?.start ? { woCode: c.woCode, taskId: c.taskId, start: new Date(a.start).toISOString() } : null; }).filter((m): m is { woCode: string; taskId: string; start: string } => !!m);
                 if (back.length) previous.set(windowId, back);
@@ -135,7 +146,8 @@ export default function MntWindowWorkspace(props: Props) {
         setBusy(false);
         const saved = new Set(list.filter(c => done.includes(c.windowId)).map(c => c.key));
         setEdits(old => Object.fromEntries(Object.entries(old).filter(([k]) => !saved.has(k))));
-        if (failed.length) { setError(failed.join(' · ')); setEdits({}); }
+        setRejections(conflicts);
+        if(failed.length||conflicts.length){setError(failed.join(' · '));setEdits({});}
         if (done.length) {
             const n = saved.size;
             setNotice(`${label} · ${n} activit${n === 1 ? 'y' : 'ies'} saved.`);
@@ -145,7 +157,7 @@ export default function MntWindowWorkspace(props: Props) {
     }
     async function undoLast() {
         if (!undo) return;
-        const restore = undo; setUndo(null); setBusy(true); setError('');
+        const restore = undo; setUndo(null); setRejections([]); setAllocation(null); setBusy(true); setError('');
         const failed: string[] = [];
         for (const [windowId, moves] of restore.moves) {
             const future = moves.filter(m => Date.parse(m.start) >= Date.now());
@@ -164,6 +176,8 @@ export default function MntWindowWorkspace(props: Props) {
         timer.current = window.setTimeout(() => { void persistRef.current(changesRef.current, source, label); }, delay);
     };
     const edit = (key: string, start: number | null) => {
+        if(busy)return;
+        setRejections([]);setAllocation(null);setNotice('');setError('');
         setEdits(old => {
             const next = { ...old };
             if (start === null) delete next[key]; else next[key] = start;
@@ -239,6 +253,34 @@ export default function MntWindowWorkspace(props: Props) {
         await persist(list, 'gantt_optimize', (mode === 'compress' ? 'Optimized for shortest finish' : 'Clashes resolved') + (gain > 0 ? ` (${fmtH(gain / 3600000)} earlier)` : '') + (r.overlaps ? ` · ${r.overlaps} still double-booked` : '') + (r.outside ? ` · ${r.outside} PM kept in place` : ''));
     }
 
+    const openTeam=(mode:TeamAction['mode'],activity:Scheduled,start:number,uid?:string)=>{
+        if(!busy&&!pending)setTeam({mode,activity,start,uid});
+        else setNotice('Wait for the current change to finish saving.');
+    };
+    const staffingAlerts=(!!rejections.length||!!allocation)&&<div className="max-h-[36%] shrink-0 overflow-auto overscroll-contain border-b border-line bg-panel px-2" role="alert">
+        {allocation&&insight&&<div className="flex flex-wrap items-center gap-2 py-1">
+            <p className="min-w-0 flex-1 basis-56 break-words text-xs font-semibold">Work order team saved · {allocation.activity.title}. Apply to the window for {dayLabel(localParts(allocation.start,insight.timeZone).day)} at {clock(allocation.start,insight.timeZone)}.</p>
+            <Button disabled={busy||pending||insightLoad.loading||!!lockReason(allocation.activity)}
+                onClick={()=>void persist([{...allocation.activity,start:allocation.start}],'gantt_edit','Window team updated')}>Update window</Button>
+            <Button variant="secondary" onClick={()=>setAllocation(null)}>Dismiss</Button>
+        </div>}
+        {rejections.map(({issue,moves},index)=>{
+            const a=scenario.scheduled.find(row=>row.woCode===issue.woCode&&row.taskId===issue.taskId);
+            return <div key={index} className="flex flex-wrap items-center gap-1 py-1">
+                <p className="min-w-0 flex-1 basis-60 break-words text-xs font-semibold text-danger">Time not saved · {issue.message}</p>
+                {a&&<><Button variant="secondary" onClick={()=>openTeam('rota',a,issue.start,issue.uid)}>Duty rota</Button>
+                    {insight?.activities.find(i=>i.key===a.key)?.canAllocate&&!lockReason(a)&&<Button variant="secondary" onClick={()=>openTeam('employee',a,issue.start,issue.uid)}>Change employee</Button>}</>}
+                <Button disabled={busy||pending||insightLoad.loading||moves.some(m=>!!lockReason(m))} onClick={()=>void persist(moves,'gantt_edit','Start changed')}>Retry time</Button>
+                <Button variant="secondary" onClick={()=>setRejections(old=>old.filter(x=>x.issue!==issue))}>Dismiss</Button>
+            </div>;
+        })}
+    </div>;
+    const feedback=<>
+        {staffingAlerts}
+        {(failure||notice||error||busy||pending)&&<div role="status" className="max-h-[24%] shrink-0 overflow-auto bg-panel px-2 py-1 text-xs">
+            {failure||error?<MntGateHint message={failure||error}/>:busy||pending?'Saving changes…':notice}
+        </div>}
+    </>;
     const tabs = [
         { key: 'pre' as const, label: 'Pre-maintenance checklist', Icon: ClipboardCheck },
         { key: 'orders' as const, label: 'Mapped orders', Icon: ListChecks, count: insight?.orders.length ?? (record.workOrderIds || []).length },
@@ -257,6 +299,11 @@ export default function MntWindowWorkspace(props: Props) {
 
     return (
         <>
+            {team&&insight&&<GanttTeam request={team} insight={insight} close={()=>{setTeam(null);insightLoad.reload();}} allocated={()=>{
+                const retry=rejections.some(({issue})=>issue.woCode===team.activity.woCode&&issue.taskId===team.activity.taskId&&issue.start===team.start);
+                if(!retry){setRejections([]);setAllocation(team);}
+                setTeam(null);setNotice(retry?'Work order team saved. Retry the time to update the window.':'');insightLoad.reload();
+            }}/>}
             <Screen
                 title={record.title || record.id}
                 eyebrow={kind === 'execution' ? `${record.id} · Revision ${record.revision ?? 0} · ${statusText}` : record.model==='cm_weekly_planning'?'Weekly corrective maintenance window': `Weekly preventive maintenance window · ${record.id}`}
@@ -270,20 +317,24 @@ export default function MntWindowWorkspace(props: Props) {
                     {kind === 'execution' && props.onReport && <Button variant='secondary' aria-label='Print consolidated risk assessment' onClick={props.onReport}><Printer size={16} /></Button>}
                 </>}
                 toolbar={<div className='space-y-2'>
-                    <PmSegments label='Maintenance window sections' value={tab} onChange={openTab} items={tabs} />
+                    <div className="px-1"><PmSegments label='Maintenance window sections' value={tab} onChange={openTab} items={tabs} /></div>
                     {planningTab && insight && <ScenarioBar insight={insight} scenario={scenario} applicable={applicable.length} blocked={blocked.length} settingsDirty={settingsDirty} canConfigure={insight.canConfigure} busy={busy} pending={pending}
                         onReset={() => { window.clearTimeout(timer.current); setPending(false); setEdits({}); setDraftSettings(null); }} onApply={() => persist(applicable, 'gantt_apply', 'Pending changes saved')}
                         onSaveSettings={() => applySettings(settings, 'gantt_settings', 'Plan settings applied')} onOptimize={runOptimize} onCritical={() => setDialog('critical')} />}
                 </div>}
             >
                 <div className='flex h-full min-h-0 flex-col'>
+                    {staffingAlerts}
                     {(failure || notice || (error && !dialog)) && <div className='shrink-0 space-y-1 p-2'>{failure && <MntGateHint message={failure} />}{error && !dialog && <MntGateHint message={error} />}{notice && <Alert tone='success'><span className='flex flex-wrap items-center justify-between gap-2'><span>{notice}</span>{undo && <Button variant='secondary' busy={busy} onClick={undoLast}><Undo2 size={16} />Undo</Button>}</span></Alert>}</div>}
                     <div className='min-h-0 flex-1'>
                         {insightLoad.error && tab !== 'pre' && tab !== 'post' ? <div className='p-3'><Alert tone='error'>{insightLoad.error}</Alert></div>
                             : !insight && tab !== 'pre' && tab !== 'post' ? <Spinner />
                                 : tab === 'gantt' && insight && focusOrder ? <MntWindowOrder insight={insight} scenario={scenario} names={names} woCode={focusOrder} onBack={() => setFocusOrder('')}
                                     canReorder={insight.canConfigure} onReorder={reorder} onVerify={(a, v) => verify(a, v)} onBookBreakIn={a => { setError(''); setBreakInFor(a); }} lockReason={lockReason} />
-                                : tab === 'gantt' && insight ? <MntWindowGantt insight={insight} scenario={scenario} names={names} day={day} onDay={setDay} onEdit={edit} lockReason={lockReason} onFocusOrder={code => { setFocusOrder(code); track('navigation', 'mnt.window.order', 'maintenance_window', record.id, code); }} />
+                                : tab === 'gantt' && insight ? <MntWindowGantt staffingConflict={!!rejections.length} onStaff={openTeam} feedback={feedback} tools={<>
+                                    {undo&&<Button variant="secondary" aria-label="Undo saved move" disabled={busy||pending} onClick={undoLast}><Undo2 size={17}/></Button>}
+                                    <Button variant="secondary" aria-label="Gantt plan settings" onClick={()=>setDialog('settings')}><Settings2 size={17}/></Button>
+                                </>} insight={insight} scenario={scenario} names={names} day={day} onDay={setDay} onEdit={edit} lockReason={a=>busy?'Saving changes…':lockReason(a)} onFocusOrder={code => { setFocusOrder(code); track('navigation', 'mnt.window.order', 'maintenance_window', record.id, code); }} />
                                     : tab === 'resources' && insight ? <MntWindowResources insight={insight} scenario={scenario} names={names} onToggleCritical={toggleCritical} canConfigure={insight.canConfigure} />
                                         : tab === 'equipment' && insight ? <MntWindowEquipment insight={insight} scenario={scenario} />
                                             : tab === 'orders' && insight ? <MappedOrders insight={insight} scenario={scenario} names={names} onOpen={code => { setFocusOrder(code); openTab('gantt'); }} />
