@@ -71,8 +71,13 @@ export async function postingPlanView(ctx: OrgContext, wo: Doc) {
         costCenter: { id: ccId, code: cc?.code ?? '', name: cc?.name ?? '' },
         costCenters: await splitCostCenters(ctx.orgId, ccId),
         finance: preview?.finance ?? 'not_live', currency: preview?.currency ?? '', problems: preview?.problems ?? [],
-        spares: spares.map((s) => { const p = preview?.lines.find((l) => l.key === s.key); const code=issueOverride(wo,s.taskId,s.warehouseId,s.materialId);
-            return {...s,glCode:code||p?.expenseGlCode||'',glName:code?str(rows(plan.spares).find(x=>x.key===s.key)?.glName):p?.expenseGlName||'',
+        spares: spares.map((s) => {
+            const p=preview?.lines.find(l=>l.key===s.key);
+            // A revised assessment may reuse a choice for review only on the same stock line.
+            // Goods issue still requires a current verified plan through issueOverride.
+            const previous=plan.verifiedAt?rows(plan.spares).find(x=>x.key===s.key&&x.taskId===s.taskId&&x.warehouseId===s.warehouseId&&x.materialId===s.materialId):undefined;
+            const code=str(previous?.glCode);
+            return {...s,glCode:code||p?.expenseGlCode||'',glName:code?str(previous?.glName):p?.expenseGlName||'',
                 mappedGlCode:p?.expenseGlCode||'',mappedGlName:p?.expenseGlName||'',value:p?.value??0}; }),
         services: tasks.flatMap((t) => rows(t.services).map((v) => ({ key: `${str(t.id)}:${str(v.id)}`, taskId: str(t.id), taskTitle: str(t.title), description: str(v.description) }))),
         plan: plan.verifiedAt ? plan : null,

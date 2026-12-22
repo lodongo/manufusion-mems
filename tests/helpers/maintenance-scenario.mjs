@@ -530,7 +530,24 @@ await assert.rejects(() => op('planner', 'verify_posting', { code: wo, verified:
 await assert.rejects(() => op('planner', 'verify_posting', { code: wo, verified: true, split: [{ ccId: postingView.costCenter.id, pct: '60' }], spares: sparesGl }), /100%/);
 await op('planner', 'verify_posting', { code: wo, verified: true, split: [{ ccId: postingView.costCenter.id, pct: '100' }], spares: sparesGl });
 assert.ok(snapshot(r + '/work_orders/' + wo).data.postingPlan.verifiedAt);
+{
+    const key=r+'/work_orders/'+wo, saved=snapshot(key).data;
+    const readyPlan=await op('planner','read',{code:wo});
+    assert.equal(readyPlan.windowReady,false);
+    assert.equal(readyPlan.checklist.ready,true);
+    const changed=structuredClone(saved);
+    changed.taskPlanning.bearings.allocation.trainingRequirements=[{uid:people.tech[0],skillCode:'Example',label:'Precision fitting',supervisorUids:[]}];
+    seed(key,changed);
+    const pending=await op('planner','read',{code:wo});
+    assert.equal(pending.checklist.items.filter(i=>i.done).length,9);
+    assert.equal(pending.checklist.blockers[0].key,'people');
+    assert.equal(pending.checklist.blockers[0].taskId,'bearings');
+    assert.match(pending.checklist.blockers[0].message,/Precision fitting/);
+    await assert.rejects(()=>op('planner','confirm_readiness',{code:wo}),/qualified supervisor/i);
+    seed(key,saved);
+}
 await op('planner', 'confirm_readiness', { code: wo });
+assert.equal((await op('planner','read',{code:wo})).windowReady,true);
 assert.equal(snapshot(r + '/work_orders/' + wo).data.status, 'released');
 await assert.rejects(() => op('planner', 'save_window', { equipmentId: 'OTHER_LINE', date, startTime: '08:00', durationHours: 8, workOrderIds: [wo] }), /other equipment/);
 await assert.rejects(() => op('planner', 'save_window', { equipmentId: 'CONVEYOR', date, startTime: '08:00', durationHours: 1, workOrderIds: [wo] }), /needs 3 h/);

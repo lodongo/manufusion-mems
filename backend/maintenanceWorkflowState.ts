@@ -43,8 +43,11 @@ export function stateOf(d:Obj,f:FactSet):{code:StateCode;label:string;reason:str
   if(!f.approved){if(d.source==='preventive_maintenance')return make('WO060','Repair or initialize catalogue-derived PM planning scope; no work assessment is required');if(!tasks.length||reviewAssessmentPrerequisites(d,'__workflow__')||object(d.assessmentReview).status==='changes_requested')return make('WO010','Complete or correct assessment');return make('WO020','Independent approval of current assessment');}
   const items=f.items||[],openSpare=items.find(i=>i.spareId&&i.status!=='reserved'),openService=items.find(i=>i.kind==='service'&&i.status!=='secured');
   if(openSpare)return make('WO030',str(openSpare.description)||str(openSpare.status));
+  const openStock=f.checklist?.find(x=>x.key==='spares'&&x.done!==true);
+  if(openStock)return make('WO030',str(openStock.detail));
   if(openService)return make('WO040',str(openService.description)||str(openService.status));
   if(tasks.some(t=>object(t.externalResource).type&&!object(object(plan[str(t.id)]).externalSpecialist).at))return make('WO050','Secure each assessed external specialist requirement');
+  if(f.checklist?.some(x=>x.key==='people'&&x.done!==true))return make('WO060',str(f.checklist.find(x=>x.key==='people')?.detail)||'Confirm qualified staffing and supervision');
   if(tasks.some(t=>texts(object(object(plan[str(t.id)]).allocation).personnel).length<Number(t.persons)))return make('WO060','Allocate qualified internal personnel');
   if(tasks.some(t=>typeof object(t.assessmentSetup).equipment==='boolean'&&object(object(plan[str(t.id)]).allocation).competenciesConfirmed!==true))return make('WO060','Confirm allocated personnel competency coverage');
  if(f.checklist?.some(x=>x.key==='tools'&&x.done!==true)||tasks.some(t=>{const a=object(object(plan[str(t.id)]).allocation);return typeof object(t.assessmentSetup).equipment!=='boolean'&&(a.toolsReady!==true||a.competenciesConfirmed!==true);}))return make('WO070','Confirm toolbox and secure additional tools');
@@ -52,6 +55,7 @@ export function stateOf(d:Obj,f:FactSet):{code:StateCode;label:string;reason:str
   const done=(key:string)=>f.checklist?.some(x=>x.key===key&&x.done===true);
   if(!done('risk'))return make('WO080');if(!done('schedule'))return make('WO090');
   if(!done('cost'))return make(f.costStatus==='pending'?'WO110':'WO100',f.costStatus||'');
+  if(f.checklist?.some(x=>x.key==='posting'&&x.done!==true))return make('WO120','Verify the cost center and GL accounts');
   if(['planning','plan_ready'].includes(status))return make('WO120');
   if(stageApprovalPending(d,'after_readiness'))return make('WO125');
   if(status==='released'||f.windowStatus==='missing')return make('WO130');

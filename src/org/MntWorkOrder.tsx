@@ -25,6 +25,7 @@ import MntPmFeedback,{BreakInLifecycle,PmOutcomeSummary} from './MntPmFeedback';
 import MntReadiness from './MntReadiness';
 import MntPmTiming from './MntPmTiming';
 import MntTaskSteps from './MntTaskSteps';
+import { WindowReadiness, type JumpToPlan } from './MntReadinessLinks';
 import MntWoPath from './MntWoPath';
 import MntGlSelector from './MntGlSelector';
 import MntPostingPlan from './MntPostingPlan';
@@ -906,7 +907,20 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
     const adjustPm=()=>{const now=Date.now(),t=execution?.pmTiming||{};setFailure('');setDialog({kind:'pm_adjust_timing'});setForm({now,reason:'',time:{mode:'start_end',start:toZoneInput(Date.parse(String(t.actualStartAt||execution?.startedAt||'')),pmZone),end:toZoneInput(Date.parse(String(t.actualEndAt||'')),pmZone),minutes:t.actualMinutes?String(t.actualMinutes):''}});};
     const pmHandovers: MntData[]=wo.pmHandovers?.[task?.id]||[],lastHandover=pmHandovers.at(-1);
     const closureStarted=!!wo.startedAt||retrospective||Object.values(wo.taskExecution||{}).some((e:any)=>!!e.startedAt||['in_progress','blocked','awaiting_feedback','completed'].includes(e.status));
+    const jump:JumpToPlan=(id,taskId,section)=>{
+        setReviewTab('details');
+        if(taskId&&section){setSelected(taskId);setTab(section);}
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+            const node=document.getElementById(id)||document.getElementById(section?'mnt-task-section':'mnt-planning');
+            if(!node)return;
+            for(let parent=node.parentElement;parent;parent=parent.parentElement)
+                if(parent instanceof HTMLDetailsElement)parent.open=true;
+            node.focus({preventScroll:true});
+            node.scrollIntoView({block:node.offsetHeight>window.innerHeight/2?'start':'center'});
+        }));
+    };
     const openWindows=async()=>{
+        if(!data.windowReady)return;
         const path='organization_admin/maintenance_windows';
         if(!data.corrective)return navigate(path);
         setBusy(true);setFailure('');
@@ -1017,14 +1031,16 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                     <h1 className="mt-1 text-2xl font-semibold">{wo.title}</h1>
                     <PlaceSummary place={placeOf(wo)} variant="line" className="mt-1"/>
                 </div>
-                {wo.wrCode&&<Button variant="secondary" onClick={()=>navigate('organization_admin/work_requests/'+wo.wrCode)}>{wo.wrCode}</Button>}{wo.parentWoCode&&<Button variant="secondary" onClick={()=>navigate('organization_admin/work_orders/'+wo.parentWoCode)}>Parent {wo.parentWoCode}</Button>}{!windowFree&&<Button variant="secondary" busy={busy} onClick={openWindows}>
+                {wo.wrCode&&<Button variant="secondary" onClick={()=>navigate('organization_admin/work_requests/'+wo.wrCode)}>{wo.wrCode}</Button>}{wo.parentWoCode&&<Button variant="secondary" onClick={()=>navigate('organization_admin/work_orders/'+wo.parentWoCode)}>Parent {wo.parentWoCode}</Button>}{!windowFree&&<Button variant="secondary" busy={busy} disabled={!data.windowReady} onClick={openWindows}>
                     <CalendarClock size={17} />
                     Maintenance windows
                 </Button>}
             </div>
+            {!windowFree&&<WindowReadiness data={data} onGo={jump} onAssess={openAssessment}/>}
+            {reviewTab==='status'&&failure&&<MntGateHint message={failure}/>}
             {!['closed','cancelled'].includes(wo.status)&&<MntSafetyBypassBanner applied={wo.safetyBypass}/>}
-            {data.maintenancePath&&<MntWoPath code={code} path={data.maintenancePath} status={wo.status} canSchedule={!!can.schedule}/>}
-            {!!wo.orderApprovalStage&&<Card className="space-y-2"><p className="font-semibold">Work order approval · {wo.orderApprovalLabel}</p><p className="text-sm text-soft">{wo.orderStageApprovalPending?(wo.orderStageApprovalReached?'Awaiting independent approval':'Approval will be available at the configured stage'):'Approved · '+(wo.stageApproval?.name||'')}</p>{can.approveOrderStage&&<><TextArea label='Approval notes (minimum 10 characters)' value={assessmentReviewNote} onChange={e=>setAssessmentReviewNote(e.target.value)}/><Button testOverride={!!data.testModeOverride} busy={busy} disabled={assessmentReviewNote.trim().length<10} onClick={async()=>{if(await run('approve_order_stage',{note:assessmentReviewNote}))setAssessmentReviewNote('');}}>Approve work order</Button></>}</Card>}
+            {data.maintenancePath&&<MntWoPath code={code} path={data.maintenancePath} status={wo.status} canSchedule={!!can.schedule&&!!data.windowReady}/>}
+            {!!wo.orderApprovalStage&&<div id="mnt-order-approval" tabIndex={-1}><Card className="space-y-2"><p className="font-semibold">Work order approval · {wo.orderApprovalLabel}</p><p className="text-sm text-soft">{wo.orderStageApprovalPending?(wo.orderStageApprovalReached?'Awaiting independent approval':'Approval will be available at the configured stage'):'Approved · '+(wo.stageApproval?.name||'')}</p>{can.approveOrderStage&&<><TextArea label='Approval notes (minimum 10 characters)' value={assessmentReviewNote} onChange={e=>setAssessmentReviewNote(e.target.value)}/><Button testOverride={!!data.testModeOverride} busy={busy} disabled={assessmentReviewNote.trim().length<10} onClick={async()=>{if(await run('approve_order_stage',{note:assessmentReviewNote}))setAssessmentReviewNote('');}}>Approve work order</Button></>}</Card></div>}
             {!!wo.technicalClosure?.trainingVerification?.length&&<Card className='space-y-2'><h3 className='font-semibold'>Training verification record</h3>{wo.technicalClosure.trainingVerification.map((v:MntData)=><div className='border-b border-line pb-1 text-sm' key={v.taskId+'|'+v.uid+'|'+v.skillCode}><b>{data.people.find((p:MntData)=>p.id===v.uid)?.name||v.uid} · {v.label}</b><p>{String(v.outcome).replaceAll('_',' ')}</p><p className='text-xs text-soft'>{v.evidence}</p></div>)}</Card>}
             {!!wo.technicalClosurePending?.at&&<Card className="space-y-2"><p className="font-semibold">Awaiting technical closure approval</p><p className="text-sm text-soft">Applicable safety sign-off and closure checks recorded. Independent technical approval is required before final closure.</p>{can.technicalApprove&&<>{!!trainingRows.length&&<div className='space-y-2'><h3 className='font-semibold'>Training · competency verification</h3><p className='text-xs text-soft'>Record observed practical evidence for each employee and skill. This records a technical review, not an automatic HR skill award.</p>{trainingRows.map(t=>{const key=trainingKey(t),v=trainingResults[key]||{outcome:'',evidence:''};return <div key={key} className='rounded-lg border border-line p-2 space-y-2'><p className='text-sm font-semibold'>{t.label} · {t.skillCode}</p><p className='text-xs text-soft'>Employee: {(data.people||[]).find((p:MntData)=>p.id===t.uid)?.name||t.uid} · Task: {tasks.find(x=>x.id===t.taskId)?.description||t.taskId}</p><SelectField label='Competency outcome' value={v.outcome} onChange={e=>setTrainingResults(old=>({...old,[key]:{...v,outcome:e.target.value}}))}><option value=''>Choose outcome</option><option value='demonstrated'>Demonstrated competence</option><option value='not_yet_competent'>Further training required</option><option value='not_performed'>Not performed / not observed</option></SelectField><TextArea label='Evidence and supervisor observations' value={v.evidence} onChange={e=>setTrainingResults(old=>({...old,[key]:{...v,evidence:e.target.value}}))}/></div>})}</div>}<TextArea label='Technical approval notes (minimum 10 characters)' value={assessmentReviewNote} onChange={e=>setAssessmentReviewNote(e.target.value)}/><Button busy={busy} disabled={assessmentReviewNote.trim().length<10||!trainingReady} onClick={async()=>{if(await run('technical_close',{note:assessmentReviewNote,trainingVerification:trainingRows.map(t=>({...t,...trainingResults[trainingKey(t)]}))})){setAssessmentReviewNote('');setTrainingResults({});}}}>Approve technical closure</Button></>}</Card>}
             <MntApprovalProgress preview={wo.approvalPreview}/>
@@ -1035,12 +1051,13 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
             {(can.createBreakIn||data.subOrders?.length>0||data.pmFindings?.length>0)&&<Card className="space-y-2"><h2 className="font-semibold">Sub-orders and follow-ups</h2>{(data.subOrders||[]).map((x:MntData)=><Button key={x.code} variant="secondary" onClick={()=>navigate('organization_admin/work_orders/'+x.code)}>{x.code} · {['pm_break_in','executed_break_in'].includes(x.origin)?'Executed break-in':x.origin==='pm_finding'?'PM finding':'Break-in'} · {x.title} · {x.workflowLabel||x.status}</Button>)}{(data.pmFindings||[]).filter((f:MntData)=>!f.woCode).map((f:MntData)=><Button key={f.code} variant="secondary" onClick={()=>navigate('organization_admin/work_requests/'+f.code)}>{f.code} · PM finding · {f.title} · {String(f.status).replaceAll('_',' ')} · sub-order on confirmation</Button>)}{can.createBreakIn&&<Button onClick={()=>{open('create_break_in');const today=data.maintenanceCycle?.today||new Date().toISOString().slice(0,10);setForm({scheduledStart:today,scheduledEnd:today});}}>Create break-in sub-order</Button>}</Card>}
             <MaintenanceResponsibility record={wo}/>
             <div className="grid grid-cols-2 gap-1 rounded-xl border border-line bg-panel p-1" role="group" aria-label="Work order views"><Button className="min-w-0 px-2" variant={reviewTab==='status'?'primary':'secondary'} onClick={()=>setReviewTab('status')}>Status review</Button><Button className="min-w-0 px-2" variant={reviewTab==='details'?'primary':'secondary'} onClick={()=>setReviewTab('details')}>Work order details</Button></div>
+            <div id="mnt-assessment" tabIndex={-1}/>
             {wo.source!=='preventive_maintenance'&&!windowFree&&!['closed','cancelled'].includes(wo.status)&&(!wo.assessmentTasksAt||wo.assessmentReview?.status==='changes_requested')&&(wo.workflowCode==='WO010'||wo.workflowCode==='WO015'||wo.status==='planning'&&can.assess)&&<Card className="space-y-2"><p className="font-semibold">Assessment {wo.assessmentDraft?'· Draft saved':wo.assessedAt&&!wo.assessmentReady?'· In progress':''}</p>{wo.assessmentDraft?.updatedAt?<p className="text-xs text-soft">Last saved {new Date(wo.assessmentDraft.updatedAt).toLocaleString()}</p>:!wo.assessmentReady&&<p className="text-sm text-soft">No saved draft is required. You can start or restart this assessment.</p>}<div className="flex flex-wrap gap-2"><Button testOverride={!!data.testModeOverride} disabled={!can.assess} onClick={openAssessment}><Wrench size={16}/>{wo.assessmentReview?.status==='changes_requested'?'Prepare corrected revision':'Continue assessment'}</Button></div>{!can.assess&&<p role="status" className="rounded-lg border border-line bg-page p-2 text-sm text-soft">{data.assessmentBlockReason||'Assessment editing requires the configured Work Group assessor at this location. Check your assigned job role and scope.'}</p>}</Card>}
             {!windowFree&&tasks.some(t=>(t.services||[]).length)&&((wo.assessmentApprovalRequired!==false&&!wo.assessmentReviewCurrent)||wo.orderStageApprovalPending)&&<Card className="space-y-3"><h3 className="font-semibold">External services · assessment review</h3><p className="text-sm text-soft">Review these technical requirements and outsourcing justification as part of the configured approval. Supplier selection and commercial planning follow the assessment.</p>{tasks.filter(t=>(t.services||[]).length).map(t=><section key={t.id} className="space-y-2"><p className="text-sm font-medium">{t.title||t.description}</p>{(t.services||[]).map((s:MntData)=><div key={s.id} className="space-y-1 rounded-lg border border-line p-3 text-sm"><p className="font-medium">{s.description}</p><OrderedStepReview label='Scope' values={legacySteps(s.scopeSteps,s.scope,s.instructions)}/><OrderedStepReview label='Deliverables' values={legacySteps(s.deliverableItems,s.deliverables)}/><OrderedStepReview label='Certifications' values={legacySteps(s.certificationItems,s.certifications)}/>{s.acceptanceCriteria&&<p>Acceptance: {s.acceptanceCriteria}</p>}{!!s.skillRequirements?.length?<p>Required skills: {s.skillRequirements.map((r:MntData)=>(r.skillLabel||r.skillCode)+' · '+r.level).join('; ')}</p>:s.qualifications&&<p>Previous competencies: {s.qualifications}</p>}<div className="rounded-lg bg-page p-2"><p className="font-medium">External service justification</p><p>{serviceJustificationLabels(s.justificationReasons)||'Not recorded'}</p>{s.justification&&<p className="whitespace-pre-wrap break-words">{s.justification}</p>}{!!s.missingToolRequirements?.length&&<ToolRequirementReview values={s.missingToolRequirements}/>}{!!s.missingSkillCodes?.length&&<p>Missing skills: {(s.skillRequirements||[]).filter((r:MntData)=>s.missingSkillCodes.includes(r.skillCode)).map((r:MntData)=>r.skillLabel||r.skillCode).join('; ')}</p>}</div><p>{s.quantity??1} required · {s.personnel??'—'} people · {s.durationHours??'—'} h</p>{s.specialistRequired&&<p>External specialist support: {(s.skillRequirements||[]).map((r:MntData)=>(r.skillLabel||r.skillCode)+' · '+r.level).join('; ')}</p>}</div>)}</section>)}</Card>}
             {!['closed','cancelled'].includes(wo.status)&&can.close&&!wo.closureFeedback?.at&&(wo.earlyClosureRequest?.at||['completed','verified'].includes(wo.status))&&<Card className="space-y-2"><h2 className="font-semibold">Closure feedback</h2><p className="text-sm text-soft">Record closure reason, schedule, actual work dates and applicable machine downtime.</p><Button onClick={()=>open('closure_feedback')}>Record closure feedback</Button></Card>}
             {!!wo.closureFeedback?.at&&<Card className="space-y-2"><h2 className="font-semibold">Closure feedback</h2><p className="text-sm">{wo.closureFeedback.byName} · {new Date(wo.closureFeedback.at).toLocaleString()}</p><MntCompactPoint title="Closure reason" detail={wo.closureFeedback.reason}/>{[['Scheduled start',wo.closureFeedback.scheduledStartAt],['Scheduled end',wo.closureFeedback.scheduledEndAt],['Actual start',wo.closureFeedback.actualStartAt],['Actual end',wo.closureFeedback.actualEndAt],['Machine stop',wo.closureFeedback.machineStopAt],['Machine restart',wo.closureFeedback.machineStartAt]].filter((x)=>x[1]).map(([label,value])=><div key={label} className="flex justify-between gap-2 text-sm"><span>{label}</span><b>{new Date(value).toLocaleString()}</b></div>)}{wo.closureFeedback.downtimeMinutes!=null&&<p className="text-sm">Machine downtime: {Number(wo.closureFeedback.downtimeMinutes).toFixed(1)} min</p>}{wo.closureFeedback.rcaRequired&&<p className="text-sm font-semibold">{wo.closureRca?.at?'RCA verified · '+wo.closureRca.documentId:'Awaiting RCA'}</p>}{!['closed','cancelled'].includes(wo.status)&&can.close&&wo.closureFeedback.rcaRequired&&!wo.closureRca?.at&&<><p className="text-xs text-soft">Publish an RCA linked to this work order in Documents & Records. Select the completed document to continue.</p>{(data.closureRcaDocuments||[]).map((d:MntData)=><Button key={d.id} variant="secondary" busy={busy} onClick={()=>void run('confirm_closure_rca',{documentId:d.id})}>{d.title} · Confirm RCA</Button>)}</>}</Card>}
             {dialog?.kind==='closure_feedback'&&<MntDialog title="Closure feedback" onClose={()=>setDialog(null)}><ClosureFeedbackForm wo={wo} started={closureStarted} breakdown={!!data.closureBreakdown} actor={data.currentUserName||data.currentUserId} busy={busy} onSave={async feedback=>{if(await run('record_closure_feedback',{feedback}))setDialog(null);}}/>{failure&&<MntGateHint message={failure}/>}</MntDialog>}
-            {reviewTab==='status'?<MntStatusReview data={data} onRefresh={reload}/>:<>
+            {reviewTab==='status'?<MntStatusReview data={data} onRefresh={reload} onGo={jump}/>:<>
             {wo.executionMode==='confirmed_request'&&wo.source!=='preventive_maintenance'&&!wo.pmPlanningScope&&<OrderAssessmentHeader key={wo.code+':'+(wo.assessedAt||'new')} wo={wo} cycle={data.maintenanceCycle} options={data.assemblyOptions||[]} can={false} testOverride={!!data.testModeOverride} onDone={reload}/>}
             {wo.workflowCode&&<Card className="space-y-2"><p className="text-xs text-soft">Operational state · {wo.workflowStatusCode||wo.workflowCode}</p><p className="font-semibold">{wo.workflowLabel}</p><p className="text-sm text-soft">Since {wo.workflowSince?new Date(wo.workflowSince).toLocaleString():'—'}</p>{wo.workflowReason&&<MntCompactPoint title="Current state details" detail={wo.workflowReason}/>}<details><summary className="cursor-pointer text-sm font-semibold">State transition history ({(wo.workflowTransitions||[]).length})</summary><ol className="mt-2 space-y-2">{[...(wo.workflowTransitions||[])].reverse().map((e:MntData,i:number)=><li key={i} className="border-l-2 border-line pl-3 text-sm"><p className="font-medium">{e.from?(e.fromStatusCode||e.from)+' → ':''}{e.toStatusCode||e.to} · {e.label}</p><p className="text-xs text-soft">{new Date(e.at).toLocaleString()} · {e.byName||e.by} · {e.source}</p>{e.reason&&<MntCompactPoint detail={e.reason}/>}</li>)}</ol></details></Card>}
             {executedBreakIn&&data.executedBreakIn&&<BreakInLifecycle wo={wo} info={data.executedBreakIn} onConfirmUsage={()=>open('break_in_usage')} onSubmitCost={()=>{open('break_in_cost');setForm({reason:''});}}/>}
@@ -1057,7 +1074,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                 )}
 
 
-                {can.plan&&wo.status==='released'&&<Button variant="secondary" onClick={()=>open('return_to_planning')}>Return to planning / change dates</Button>}
+                {can.plan&&wo.status==='released'&&<div id="mnt-return-plan" tabIndex={-1}><Button variant="secondary" onClick={()=>open('return_to_planning')}>Return to planning / change dates</Button></div>}
                 {wo.source!=='preventive_maintenance'&&can.plan &&
                     !wo.assessmentTasksAt && tasks.length > 0 &&
                     ['planning','plan_ready','released'].includes(wo.status) &&
@@ -1067,14 +1084,16 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                         </Button>
                     )}
             </div>
+            <div id="mnt-planning" tabIndex={-1}/>
             {wo.source==='preventive_maintenance'&&data.pmPlanningBlocker&&<Alert tone='warn'>Planning incomplete · {data.pmPlanningBlocker}</Alert>}
             {data.readinessModel && !(wo.source==='preventive_maintenance'&&wo.pmPlanningScope?.source==='published_catalogue'&&['planning','plan_ready'].includes(wo.status)) && (
                 <ReadinessOverview code={code} model={data.readinessModel} library={data.manualLibrary || {}} canPlan={!!can.plan} windowId={wo.planningWindowId || ''} onChanged={reload} />
             )}
-            {data.postingPlanView&&wo.source!=='preventive_maintenance'&&(wo.assessmentReady??wo.assessmentReviewCurrent)&&['planning','plan_ready','released','scheduled','in_progress'].includes(wo.status)&&<div id="mnt-wo-posting" className="scroll-mt-28"><MntPostingPlan key={(data.postingPlanView.plan?.verifiedAt||'')+String(wo.assessmentTasksVersion)} code={code} view={data.postingPlanView} canPlan={!!can.plan&&['planning','plan_ready'].includes(wo.status)} onDone={reload}/></div>}
+            {data.postingPlanView&&wo.source!=='preventive_maintenance'&&(wo.assessmentReady??wo.assessmentReviewCurrent)&&['planning','plan_ready','released','scheduled','in_progress'].includes(wo.status)&&<div id="mnt-wo-posting" tabIndex={-1} className="scroll-mt-28"><MntPostingPlan key={(data.postingPlanView.plan?.verifiedAt||'')+String(wo.assessmentTasksVersion)} code={code} view={data.postingPlanView} canPlan={!!can.plan&&['planning','plan_ready'].includes(wo.status)} onDone={reload}/></div>}
             {tasks.length > 0 && (wo.assessmentReady??wo.assessmentReviewCurrent) && data.checklist && (
-                wo.source==='preventive_maintenance'&&wo.pmPlanningScope?.source==='published_catalogue'&&['planning','plan_ready'].includes(wo.status)&&can.plan&&wo.initialScheduledStart&&(wo.pmOccurrences||[]).length?<div className='space-y-3'><Card><p className='font-semibold'>Preventive maintenance planning</p><p className='text-xs text-soft'>Plan by called schedule. Routine resources, safety references and dates are handled in the simplified plan.</p><PmWorkOrderSchedulePicker wo={wo} schedules={data.pmPendingScheduleIds||[]} onDone={reload}/></Card><details><summary className='text-sm text-soft cursor-pointer'>Advanced readiness / exceptional resource or approval issues</summary><MntReadiness code={code} wo={wo} cycle={data.maintenanceCycle} checklist={data.checklist} canPlan={!!can.plan} testModeOverride={!!data.testModeOverride} currency={data.currency || ''} onDone={reload} onReadinessConfirmed={can.schedule&&wo.source!=='preventive_maintenance'?()=>navigate('organization_admin/maintenance_windows/schedule-'+code):undefined} /></details></div>:<MntReadiness code={code} wo={wo} cycle={data.maintenanceCycle} checklist={data.checklist} canPlan={!!can.plan} testModeOverride={!!data.testModeOverride} currency={data.currency || ''} onDone={reload} onReadinessConfirmed={can.schedule&&wo.source!=='preventive_maintenance'?()=>navigate('organization_admin/maintenance_windows/schedule-'+code):undefined} />
+                wo.source==='preventive_maintenance'&&wo.pmPlanningScope?.source==='published_catalogue'&&['planning','plan_ready'].includes(wo.status)&&can.plan&&wo.initialScheduledStart&&(wo.pmOccurrences||[]).length?<div className='space-y-3'><Card><p className='font-semibold'>Preventive maintenance planning</p><p className='text-xs text-soft'>Plan by called schedule. Routine resources, safety references and dates are handled in the simplified plan.</p><PmWorkOrderSchedulePicker wo={wo} schedules={data.pmPendingScheduleIds||[]} onDone={reload}/></Card><details><summary className='text-sm text-soft cursor-pointer'>Advanced readiness / exceptional resource or approval issues</summary><MntReadiness code={code} onGo={jump} canConfirm={!!can.confirmReadiness} onOpenWindow={data.windowReady?openWindows:undefined} wo={wo} cycle={data.maintenanceCycle} checklist={data.checklist} canPlan={!!can.plan} testModeOverride={!!data.testModeOverride} currency={data.currency || ''} onDone={reload} onReadinessConfirmed={can.schedule&&wo.source!=='preventive_maintenance'?()=>navigate('organization_admin/maintenance_windows/schedule-'+code):undefined} /></details></div>:<MntReadiness code={code} onGo={jump} canConfirm={!!can.confirmReadiness} onOpenWindow={data.windowReady?openWindows:undefined} wo={wo} cycle={data.maintenanceCycle} checklist={data.checklist} canPlan={!!can.plan} testModeOverride={!!data.testModeOverride} currency={data.currency || ''} onDone={reload} onReadinessConfirmed={can.schedule&&wo.source!=='preventive_maintenance'?()=>navigate('organization_admin/maintenance_windows/schedule-'+code):undefined} />
             )}
+            <div id="mnt-assessment-review" tabIndex={-1}/>
             {!windowFree&&tasks.length>0&&wo.assessmentApprovalRequired!==false&&<Card className={'space-y-3 '+(wo.assessmentReviewCurrent?'border-emerald-500 bg-emerald-500/10':'border-amber-500 bg-amber-500/10')}>
                 <p className="font-semibold">Independent work assessment review · {wo.assessmentReviewCurrent?'Approved':'Action required'}</p>
                 <p className="text-sm">{wo.assessmentReviewCurrent?'Approved by '+(wo.assessmentReview.name||'reviewer'):'Awaiting approval of current activity assessment'}</p>
@@ -1119,8 +1138,10 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                                 {retrospective?'Actual work · no prospective plan':executedBreakIn?`Executed break-in · ${task.hours} h`:`${task.priority || 'normal'} priority · ${task.hours} estimated hours`}
                             </p>
                         </div>
-                        <StepNav label="Task sections" noun="Section" current={tab} onChange={v=>{setTab(v);if(v==='Execution'&&pmOccurrence)setPmFull(true);}}
-                            steps={(windowFree?['Details','Execution']:['Details', 'Spares', 'Services', 'Personnel', 'Tools', 'Equipment', 'Risk assessment', 'Execution']).map((s) => ({ key: s, label: s })).filter(s=>s.key!=='Execution'||!pmOccurrence||pmCanStart||!!startGate?.signature||!!execution.startedAt||!!execution.status)} />
+                        <div id="mnt-task-section" tabIndex={-1} className="scroll-mt-28"><StepNav label="Task sections" noun="Section" current={tab} onChange={v=>{setTab(v);if(v==='Execution'&&pmOccurrence)setPmFull(true);}}
+                            steps={(windowFree?['Details','Execution']:['Details', 'Spares', 'Services', 'Personnel', 'Tools', 'Equipment', 'Risk assessment', 'Execution']).map((s) => ({ key: s, label: s })).filter(s=>s.key!=='Execution'||!pmOccurrence||pmCanStart||!!startGate?.signature||!!execution.startedAt||!!execution.status)} /></div>
+                        {!data.windowReady&&data.checklist&&wo.assessmentReady&&['planning','plan_ready'].includes(wo.status)&&tab!=='Details'&&
+                            <Button variant="secondary" onClick={()=>jump('mnt-readiness-actions')}>Back to readiness</Button>}
                         {tab === 'Details' && (retrospective?<p className="whitespace-pre-wrap">{task.description}</p>:<Details task={task}/>)}
                         {tab==='Spares'&&!retrospective&&!!task.spares?.length&&<WorkOrderVouchers key={wo.updatedAt||message} code={code}/>}
                         {tab === 'Risk assessment' && <><RiskDownload code={code} title={wo.title} equipment={equipmentText(placeOf(wo))} tasks={tasks} display={data.riskDisplay}/>
@@ -1135,7 +1156,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                                     const toBuy=r.available==null?null:Math.max(0,(r.shortage??s.qty)-Math.max(0,r.available));
                                     const hasCode = !!(p.materialId || ['warehouse', 'material'].includes(s.source));
                                     return (
-                                        <section key={s.id} className="min-w-0 space-y-3 rounded-xl border border-line p-4">
+                                        <section key={s.id} id={'mnt-resource-'+s.id} tabIndex={-1} className="min-w-0 scroll-mt-28 space-y-3 rounded-xl border border-line p-4">
                                             <div className="flex flex-wrap items-start justify-between gap-2">
                                                 <div className="min-w-0">
                                                     <h3 className="break-words font-semibold">{s.description}</h3>
@@ -1230,7 +1251,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                                         r = data.readiness.items.find((x: MntData) => x.taskId === task.id && x.serviceId === s.id) || {};
                                     const editable = can.plan && ['planning', 'plan_ready', 'released', 'scheduled', 'in_progress'].includes(wo.status) && !execution.startedAt;
                                     return (
-                                        <section key={s.id} className="min-w-0 space-y-3 rounded-xl border border-line p-4">
+                                        <section key={s.id} id={'mnt-resource-'+s.id} tabIndex={-1} className="min-w-0 scroll-mt-28 space-y-3 rounded-xl border border-line p-4">
                                             <div className="flex flex-wrap items-start justify-between gap-2">
                                                 <h3 className="min-w-0 break-words font-semibold">{s.description}</h3>
                                                 <ResourceStatus status={r.status || 'awaiting_sourcing'} />
@@ -1279,6 +1300,13 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                         )}
                         {tab === 'Personnel' && (
                             <div className="space-y-3">
+                                {can.plan &&
+                                    ['planning', 'plan_ready', 'released', 'scheduled', 'in_progress'].includes(wo.status) &&
+                                    !execution.startedAt && (
+                                        <Button testOverride={!!data.testModeOverride} variant="secondary" onClick={() => open('allocate', {}, planning.allocation || {})}>
+                                            Allocate personnel
+                                        </Button>
+                                    )}
                                 <p>
                                     {task.persons} people {!task.skillCodes?.length&&task.skills?' · '+task.skills:''}{Array.isArray(task.internalRoleRequirements)&&task.internalRoleRequirements.map((r:MntData)=><span key={r.roleCode} className='block text-xs text-soft'>{r.roleLabel||r.roleCode} · {r.persons} people × {Number(r.hours).toFixed(1)} hours</span>)}
                                 </p>
@@ -1292,13 +1320,6 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                                         .map((id: string) => data.people.find((p: MntData) => p.id === id)?.name || id)
                                         .join(', ') || 'Pending'}
                                 </p>
-                                {can.plan &&
-                                    ['planning', 'plan_ready', 'released', 'scheduled', 'in_progress'].includes(wo.status) &&
-                                    !execution.startedAt && (
-                                        <Button testOverride={!!data.testModeOverride} variant="secondary" onClick={() => open('allocate', {}, planning.allocation || {})}>
-                                            Allocate personnel
-                                        </Button>
-                                    )}
                             </div>
                         )}
                         {(tab==='Tools'||tab==='Equipment')&&<MntResourceBooking key={task.id+':'+tab} code={code} kind={tab} task={task as any} planning={planning} canPlan={!!can.plan&&!execution.startedAt&&['planning','plan_ready','released','scheduled','in_progress'].includes(wo.status)} onRun={run} onRefresh={reload}/>}
@@ -1404,7 +1425,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                     <ShieldCheck size={19} />
                     {data.windowClosureManaged?'Maintenance window closure':'Closure'}
                 </h2>
-                {data.windowClosureManaged?<div className="space-y-2"><p className="text-sm text-soft">Safety sign-off closes the work orders through the maintenance window. Record task feedback and reconcile materials here.</p><Button variant="secondary" onClick={()=>navigate('organization_admin/maintenance_windows')}>Open maintenance windows</Button></div>:<div className="grid gap-2 text-sm sm:grid-cols-3">
+                {data.windowClosureManaged?<div className="space-y-2"><p className="text-sm text-soft">Safety sign-off closes the work orders through the maintenance window. Record task feedback and reconcile materials here.</p><Button variant="secondary" disabled={!data.windowReady} onClick={openWindows}>Open maintenance windows</Button></div>:<div className="grid gap-2 text-sm sm:grid-cols-3">
                     {[
                         ['Safety sign-off', wo.safetySignoff],
                     ].map(([label, v]) => (

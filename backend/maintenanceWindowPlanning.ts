@@ -41,8 +41,12 @@ export function isCorrective(wo:Doc){
  const code=str(wo.data.maintenanceCategoryCode);
  return wo.data.source!=='preventive_maintenance'&&(code==='MT03'||(!code&&(str(wo.data.maintenanceSubcategoryCode).startsWith('MT03.')||wo.data.maintenanceTypeCode==='MAI-002')));
 }
+// A completed checklist is only a preview. Release records the planner's explicit confirmation.
+export function confirmedForWindow(wo:Doc){
+ return !!str(object(wo.data.readiness).at)&&['released','scheduled','in_progress','completed','verified','closed'].includes(str(wo.data.status));
+}
 export function correctiveDates(wo:Doc,window:Doc){
- if(!isCorrective(wo)||wo.data.status==='cancelled'||wo.data.unitId!==window.data.equipmentId)return [];
+ if(!isCorrective(wo)||!confirmedForWindow(wo)||wo.data.unitId!==window.data.equipmentId)return [];
  const start=str(wo.data.scheduledStart),end=str(wo.data.scheduledEnd);
  return Array.from({length:7},(_,i)=>addDay(str(window.data.weekStart),i)).filter(d=>d>=start&&d<=end);
 }
@@ -64,6 +68,7 @@ export function correctiveWeeks(wo:Doc,firstDay:number){
 // Daily scope is derived from the scheduled range. A weekly parent never
 // issues stock, creates task executions or reserves personnel by itself.
 export async function openCorrectiveWeeks(ctx:OrgContext,wo:Doc,deps:Deps){
+ if(!confirmedForWindow(wo))throw new HttpError(409,'Confirm readiness on the work order before opening its maintenance window.');
  const cycle=await getMaintenanceCycle(ctx),scope=await scopeOf(ctx);
  const weeks=correctiveWeeks(wo,cycle.startDay),path=texts(wo.data.path);
  if(!canAt(ctx,'MNT.view',path,scope))throw new HttpError(403,'Work order access required.');
