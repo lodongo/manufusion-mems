@@ -1180,6 +1180,18 @@ await assert.rejects(()=>op('planner','save_window',otherWindowBody),/conflictin
     assert.equal((await op('planner','workspace',{})).windows.length,windowsBefore,'searching never books anything');
 }
 const otherWindow=await op('planner','save_window',{...otherWindowBody,startTime:'18:00'});
+{
+    const key=r+'/maintenance_windows/'+otherWindow.windowId;
+    const before=snapshot(key).data;
+    const request={windowId:otherWindow.windowId,source:'gantt_edit',moves:[{woCode:other,taskId:'other',start:date+'T08:00:00.000Z'}]};
+    await assert.rejects(()=>op('planner','window_reschedule',request),/conflicting scheduled activity/);
+    const result=await op('planner','window_reschedule',{...request,explainCapacity:true});
+    assert.equal(result.ok,false);
+    const issue=result.capacityIssues[0];
+    assert.deepEqual([issue.woCode,issue.taskId,issue.uid,issue.start],[other,'other',people.tech[0],Date.parse(request.moves[0].start)]);
+    assert.equal(snapshot(key).data.revision,before.revision);
+    assert.equal(snapshot(key).data.start,before.start);
+}
 const sameLine = await op('planner', 'save_window', {
     windowId: subset.windowId,
     capacityOverrideReason:'Legacy fixture capacity has not been adopted; planner documents the warning.', reason: 'Schedule every remaining task of the follow-up work order together.',

@@ -522,3 +522,10 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - An inactive Schedule window button lists every reason, each with its next step: use the next free time, set the needed duration, change the team or open the work order.
 - The next free time covers 14 days, respects working hours, leave, other bookings and the dates confirmed on the work order, and is re-checked when the window is saved.
 - Adding ready work needs no typed reason. Moving the time of a saved window or removing work from it still does. Capacity warnings are accepted with a tick and recorded with the window.
+
+### Landscape maintenance Gantt · 22 December 2026
+
+- Open the phone chart along the long edge and let the planner return to the window. Keep the rest of MEMS in its usual orientation. Drag an activity using touch or a mouse, use arrow keys or tap for a precise time and quick adjustments.
+- Expand orders and activities individually or show all tasks. Scale task bars to the scheduled activity using assessed durations. Show equal estimates if the durations are incomplete. Sort each level independently without changing task numbers, dependencies, checks or bookings.
+- Return the affected employee and interval for a staffing conflict on the Gantt. Show shift coverage, the authorized rota editor and the work order allocation form in context. Keep the proposed start for retry. The existing window save validates every move and the existing allocation checks apply.
+- Verified sorting, expansion, a refused touch move, rota navigation, employee replacement, retry, undo, nudging and scheduling locks in Chromium with synthetic data. Checked 360, 390, 768, 1280 and 1440 pixel widths in three existing themes. The server scenario also verifies that refusal leaves the window revision and time intact.
