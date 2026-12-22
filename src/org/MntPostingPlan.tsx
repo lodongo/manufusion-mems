@@ -43,7 +43,7 @@ export default function MntPostingPlan({ code, view, canPlan, onDone }: { code: 
                 <Landmark size={18} aria-hidden className="mt-0.5 shrink-0 text-brand" />
                 <div className="min-w-0 flex-1">
                     <h3 className="font-semibold">Cost center and GL accounts</h3>
-                    <p className="text-xs text-soft">{view.current ? `Verified by ${view.plan?.verifiedByName} · ${new Date(view.plan!.verifiedAt).toLocaleString()}` : view.plan ? 'The assessment changed since it was verified: verify again.' : 'Required before readiness: verify the default cost center and GL accounts, or split the cost center.'}</p>
+                    <p className="text-xs text-soft">{view.current ? `Verified by ${view.plan?.verifiedByName} · ${new Date(view.plan!.verifiedAt).toLocaleString()}` : view.plan ? 'The assessment changed since it was verified: verify again.' : 'Confirm the cost center and GL accounts before release. You can change the accounts or split costs.'}</p>
                 </div>
             </div>
             {view.current && !editing && view.plan && (
@@ -52,7 +52,7 @@ export default function MntPostingPlan({ code, view, canPlan, onDone }: { code: 
             {canPlan&&editing&&<CostSplitEditor rows={rows} onChange={r=>{setRows(r);setOk(false);setChoices({});}} costCenters={view.costCenters} defaultCcId={view.costCenter.id}/>}
             {view.spares.length > 0 && (
                 <div className="space-y-1">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-soft">Spare expense accounts</p>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-soft">Spare GL accounts</p>
                     <ul className="space-y-2 text-sm">
                         {view.spares.map(s=><li key={s.key} className="min-w-0 space-y-2 rounded-xl border border-line p-3">
                             <p>{s.description||s.materialId} × {s.qty} · {s.taskTitle}</p>

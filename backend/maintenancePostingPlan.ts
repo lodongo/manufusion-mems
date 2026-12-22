@@ -1,6 +1,6 @@
 import { HttpError, getDoc, nowIso, str, type Doc, type Obj } from './core';
 import type { OrgContext } from './guards';
-import { ccFinOf, leOf, unitsOf, choosableAccounts } from './finCore';
+import { ccFinOf, leOf, unitsOf, workOrderChart } from './finCore';
 import { goodsIssuePostingPreview } from './finOps';
 import { isDefaultSplit, normalizeSplit, splitProblems, type SplitShare } from '../src/shared/costSplit';
 
@@ -28,13 +28,10 @@ export async function checkedSplit(orgId: string, woCcId: string, raw: unknown):
     return normalizeSplit(raw, woCcId);
 }
 
-// Procurement and issue overrides use the same approved entity chart. An
-// expense override has to be permitted at every destination of a split.
-export async function planningAccounts(orgId:string,centers:string[],expense=true){
-    const lists=await Promise.all([...new Set(centers)].map(async cc=>(await choosableAccounts(orgId,cc)).accounts));
-    const allowed=lists.slice(1).map(list=>new Set(list.map(a=>a.code)));
-    return (lists[0]||[]).filter(a=>(!expense||a.statement==='PL'&&a.normalBalance!=='credit'&&a.normalBalance!=='C')&&allowed.every(s=>s.has(a.code)))
-        .map(a=>({code:a.code,name:a.name,category:a.className||a.classCode||'Other',subcategory:a.categoryName||a.categoryCode||'Other',group:a.groupName||a.groupCode||'Other'}));
+export async function planningAccounts(orgId:string,centers:string[]){
+    const {accounts}=await workOrderChart(orgId,centers);
+    return accounts.map(a=>({code:a.code,name:a.name,category:a.className||a.classCode||'Other',
+        subcategory:a.categoryName||a.categoryCode||'Other',group:a.groupName||a.groupCode||'Other'}));
 }
 
 export function issueOverride(wo:Doc,taskId:string,warehouseId:string,materialId:string){
@@ -49,7 +46,7 @@ export async function checkedExpense(orgId:string,wo:Doc,taskId:string,wh:string
     if(!code)return '';
     const centers=split?.length?split.map(s=>s.ccId):rows(object(wo.data.postingPlan).split).map(s=>str(s.ccId));
     if(!(await planningAccounts(orgId,centers)).some(a=>a.code===code))
-        throw new HttpError(409,'The selected expense account is no longer available. Review the work order posting.');
+        throw new HttpError(409,'The selected GL account is no longer available. Review the work order posting.');
     return code;
 }
 
@@ -101,7 +98,7 @@ export async function verifiedPostingPlan(ctx: OrgContext, wo: Doc, body: Obj, w
         if(override){
             eligible??=await planningAccounts(ctx.orgId,split.map(x=>x.ccId));
             const choice=eligible.find(a=>a.code===glCode);
-            if(!choice)throw new HttpError(400,'Select a permitted expense account for every cost center.');
+            if(!choice)throw new HttpError(400,'Select an active GL account that allows posting for this legal entity.');
             glName=choice.name;
         }
         if(view.finance==='live'&&!glCode)throw new HttpError(409,'Confirm a GL account for '+s.description+'.');

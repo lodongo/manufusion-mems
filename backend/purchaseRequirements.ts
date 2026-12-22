@@ -10,7 +10,7 @@ import { col as structureCol, signedUrl } from './structure';
 import { PROCUREMENT_UNITS } from './procurementUnits';
 import { buyingPolicy, requirementNeedsApproval } from './procurementPolicy';
 import { covers, deskScope } from './buyerGroups';
-import { checkChosenGl, choosableAccounts } from './finCore';
+import { checkChosenGl, choosableAccounts, checkWorkOrderGl } from './finCore';
 import { verificationProblems } from '../src/shared/postingVerification';
 import { requireAt } from './scopeGuard';
 import { STORAGE_COST_TYPES } from './warehouse';
@@ -372,7 +372,7 @@ async function refsOf(ctx: OrgContext) {
     };
 }
 
-async function prepareItem(ctx: OrgContext, l: Obj, no: number, options: { deferMissingReplenishmentGl?: boolean } = {}): Promise<Obj> {
+async function prepareItem(ctx: OrgContext, l: Obj, no: number, options: { deferMissingReplenishmentGl?: boolean; workOrder?:boolean } = {}): Promise<Obj> {
     const at = `Item ${no}: `;
     const refs = await refsOf(ctx);
     const type = str(l.type) as LineKind;
@@ -421,7 +421,7 @@ async function prepareItem(ctx: OrgContext, l: Obj, no: number, options: { defer
     const glCode = str(l.glCode);
     // Only accounts approved in the chart of the cost center's legal entity, open, and allowed for the cost center.
     const glDeferred = options.deferMissingReplenishmentGl === true && mayDeferReplenishmentGl(ctx, glCode);
-    const glOk = glDeferred ? null : await checkChosenGl(ctx.orgId, cc.id, glCode, at);
+    const glOk = glDeferred ? null : options.workOrder ? await checkWorkOrderGl(ctx.orgId,cc.id,glCode,at) : await checkChosenGl(ctx.orgId, cc.id, glCode, at);
 
     // Family and catalogue entry (dropdowns down to the technical attributes).
     const asked = str(l.source);
@@ -641,7 +641,7 @@ export async function createMaintenanceRequirement(ctx: OrgContext, input: Obj, 
         if (str(existing.data.status) === 'unverified' && str(existing.data.source) === 'maintenance') await verifyMaintenanceRequest(ctx, existing, input);
         return existing.id;
     }
-    const line = await prepareItem(ctx, input, 10);
+    const line = await prepareItem(ctx, input, 10, {workOrder:true});
     const missing = missingOf(line);
     if (missing.length) throw new HttpError(400, 'Complete procurement specifications: ' + missing.join(', '));
     const approver = await approverFor(ctx, ctx.me);
@@ -668,7 +668,7 @@ async function verifyMaintenanceRequest(ctx: OrgContext, doc: Doc, input: Obj) {
         ...cur, source: 'warehouse', costCenterId: str(cur.warehouseId), glCode: str(input.glCode),
         dateRequired: str(input.dateRequired) || str(cur.dateRequired), urgency: str(input.urgency) || str(cur.urgency) || 'medium',
         budget: input.budget ?? cur.budget ?? null,
-    }, 10);
+    }, 10, {workOrder:true});
     if (str(line.materialId) !== str(cur.materialId) || str(line.warehouseId) !== str(cur.warehouseId)) throw new HttpError(409, 'The material or warehouse of this request cannot be changed.');
     const missing = missingOf(line);
     if (missing.length) throw new HttpError(400, `Complete before verifying: ${missing.join(', ')}.`);

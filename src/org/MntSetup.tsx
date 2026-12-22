@@ -1,3 +1,4 @@
+import MntExecutionPolicy from './MntExecutionPolicy';
 import MntSelect from './MntSelect';
 import {useEffect,useState} from 'react';
 import {MntTaskCatalogueAdoption} from './MntTaskCatalogue';
@@ -45,6 +46,7 @@ function MaintenanceApprovalSetup(){
  return <div className="space-y-4"><PageTitle title="Maintenance Management · Setup" subtitle="Organization-wide governance" action={<Button variant='secondary' onClick={()=>workspaceNavigate('organization_home/mnt_setup')}>Back to Setup</Button>}/>
  <MntTaskCatalogueAdoption/>
  <MntToolAdoption/>
+ <MntExecutionPolicy/>
  <ClosurePolicy/>
  {error&&<Alert tone="error">{error}</Alert>}{notice&&<Alert tone="info">{notice}</Alert>}
  {!policy||!data?(busy?<Spinner/>:<Button onClick={()=>void load()}>Reload</Button>):<>

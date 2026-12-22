@@ -1,3 +1,4 @@
+import {executionSettings} from './maintenanceExecutionChecks';
 import {readSiteCatalogueActivity} from './siteCatalogueActivity';
 import {readCandidateActivityIndex,readCandidateActivityDetail,catalogueSourceOf,verifiedActivityOrigin} from './assetCatalogue';
 import {requestClassification,requestEngineType,requestCategoryOnly,reviewRequestClassification} from '../src/shared/maintenanceProgramClassification';
@@ -1166,6 +1167,13 @@ export const maintenanceRoutes = {
     ...maintenanceReliabilityRoutes,
     ...maintenanceCapacityRoutes,
     ...maintenanceTimeRoutes,
+    'POST /api/org/mnt/setup/execution-policy': [orgRoute('org.mnt.setup.execution-policy','ADM.workflows',async ctx=>withLock(ctx.orgId,'maintenance_operations',async()=>{
+        requireMnt(ctx);
+        if(ctx.role!=='org_super_admin')throw new HttpError(403,'Organization Super Admin is required.');
+        const settings=await executionSettings(ctx);
+        if(ctx.body.save===true)await rec(ctx,'mnt.execution_policy.saved','Task approvals v'+settings.version,str(ctx.body.reason));
+        return settings;
+    }))],
     'POST /api/org/mnt/setup/closure-policy': [orgRoute('org.mnt.setup.closure-policy','ADM.workflows',async ctx=>{
         requireMnt(ctx);if(ctx.role!=='org_super_admin')throw new HttpError(403,'Organization Super Admin is required.');
         const path='organizations/'+ctx.orgId+'/maintenance_closure_settings/default',prior=await getDoc(path),version=Number(prior?.data.version)||0;

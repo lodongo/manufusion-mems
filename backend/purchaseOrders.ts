@@ -10,7 +10,7 @@ import { covers, deskScope, lineKeyOf, ownersOf, type DeskScope } from './buyerG
 import { METHODS, getAuthority, resolveAuthority, type Authority } from './procurementPolicy';
 import { vendorsPath } from './vendors';
 import { receiveGoods, receiptPlan } from './finOps';
-import { checkChosenGl, commit, withLock, type Write } from './finCore';
+import { checkChosenGl, checkWorkOrderGl, linkedWorkOrderGl, commit, withLock, type Write } from './finCore';
 import { chargesTotal, rescaleCharges, type Charge } from '../src/shared/procurementCharges';
 import {preparePoApprovalBudget,preparePoCancellationBudget,parsePoGatePolicy,PO_GATE_PATH} from './corporatePoBudget';
 import { agreementLinker, loadLinkData } from './agreementPerformance';
@@ -652,7 +652,8 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
     const glBad: string[] = [];
     for (const l of lines) {
         try {
-            await checkChosenGl(ctx.orgId, ccOf(l), str(l.glCode), `Line ${Number(l.no)}: `);
+            const validateGl=await linkedWorkOrderGl(ctx.orgId,l)?checkWorkOrderGl:checkChosenGl;
+            await validateGl(ctx.orgId, ccOf(l), str(l.glCode), `Line ${Number(l.no)}: `);
         } catch (e) {
             glBad.push(e instanceof Error ? e.message : `Line ${Number(l.no)}: GL account not allowed.`);
         }

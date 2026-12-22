@@ -338,7 +338,7 @@ const risk = [
     {
         hazard: 'Stored energy',
         impact: 'Personnel injury',
-        controls: 'Isolate supply, lock and prove zero energy before starting.',
+        controls: 'Isolate supply, lock and prove zero energy before starting.; Verify the exclusion zone.',
         beforeRatings: { P: 2, S: 2, E: 2, A: 1 },
         afterRatings: { P: 1, S: 2, E: 1, A: 1 },
         permit: 'LOTO',
@@ -582,8 +582,56 @@ const report = await op('planner', 'window_report', { windowId });
 if (process.env.MEMS_UI_SNAPSHOT) writeFileSync(process.env.MEMS_UI_SNAPSHOT, JSON.stringify(dump()));
 assert.equal(report.workOrders[0].tasks.length, 3);
 assert.ok(!JSON.stringify(report).includes('HISTORICAL_UNSELECTED_HAZARD'));
+seed(r+'/positions/ENG',{title:'Engineer',status:'active'});
+const policyRoute='/api/org/mnt/setup/execution-policy';
+const config=(expectedVersion,planRole,mitigationRole,approvalEnabled=true)=>route(maintenanceRoutes,policyRoute,'planner',
+    {save:true,reason:'Review site execution approval roles',planRole,mitigationRole,approvalEnabled,expectedVersion});
+const readChecks=async taskId=>(await op('tech','read',{code:wo})).startChecks[taskId];
+assert.equal((await readChecks('bearings')).requiresApproval,true);
+await assert.rejects(()=>config(0,'missing','SAFETY'),/active security position/);
+const firstGate=await readChecks('bearings');
+assert.equal(firstGate.canApprove,true);
+await op('tech','approve_task_plan',{code:wo,taskId:'bearings',signature:firstGate.signature,confirmed:true});
+assert.equal((await readChecks('bearings')).canVerify,true);
+await config(0,'ENG','SAFETY');
+await assert.rejects(()=>config(0,'',''),/changed/);
+await assert.rejects(()=>op('engineer','approve_task_plan',{code:wo,taskId:'bearings',signature:firstGate.signature,confirmed:true}),/changed/);
 for (const [index, t] of tasks.entries()) {
-    await op('tech', 'start_task', { code: wo, taskId: t.id });
+    const input={code:wo,taskId:t.id,confirmed:true};
+    const override=(action,body)=>maintenanceOperations({...context('tech',{action,...body}),testMode:true,bypassed:[]});
+    if(index===2)await config(1,'','',false);
+    const gate=await readChecks(t.id);
+    assert.equal(gate.canStart,false,JSON.stringify(gate));
+    const request={...input,signature:gate.signature};
+    if(index===0){
+        const wrongSite=context('engineer',{action:'approve_task_plan',...request});
+        wrongSite.me={...wrongSite.me,data:{...wrongSite.me.data,assignments:[{positionCode:'ENG',nodeId:'OTHER_SITE'}]}};
+        await assert.rejects(()=>maintenanceOperations(wrongSite),/assigned approval role/);
+        const other=context('tech',{action:'approve_task_plan',...request});
+        await assert.rejects(()=>maintenanceOperations({...other,testMode:true,role:'org_user'}),/assigned approval role/);
+    }
+    if(index<2){
+        await assert.rejects(()=>op('tech','start_task',input),/approval is required/);
+        await assert.rejects(()=>op('tech','approve_task_plan',request),/assigned approval role/);
+        if(index===1)await override('approve_task_plan',request);
+        else await op('engineer','approve_task_plan',request);
+    }
+    const sign={...request,checked:gate.items.map(i=>i.id)};
+    assert.ok(sign.checked.length>=2);
+    if(index===1){
+        await assert.rejects(()=>override('start_task',input),/Verify every/);
+        await assert.rejects(()=>override('verify_task_mitigations',{...sign,checked:[]}),/individually/);
+        await override('verify_task_mitigations',sign);
+        assert.equal((await readChecks(t.id)).canStart,false);
+        await override('start_task',input);
+    }else{
+        await assert.rejects(()=>op('tech','start_task',input),/Verify every/);
+        if(index===0)await assert.rejects(()=>op('engineer','verify_task_mitigations',sign),/assigned approval role/);
+        await assert.rejects(()=>op('safety','verify_task_mitigations',{...sign,checked:sign.checked.map(()=>sign.checked[0])}),/individually/);
+        await op(index===0?'safety':'tech','verify_task_mitigations',sign);
+        assert.equal((await readChecks(t.id)).canStart,true);
+        await op('tech', 'start_task', { code: wo, taskId: t.id });
+    }
     if (index === 0)
         await assert.rejects(
             () =>
