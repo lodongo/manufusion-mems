@@ -1167,6 +1167,18 @@ await assert.rejects(
 // Cross-equipment windows do not waive an individual's scheduling conflict.
 const otherWindowBody={capacityOverrideReason:'Legacy fixture capacity has not been adopted; planner documents the warning.', title:'Other line equipment',equipmentId:'OTHER_LINE',date,startTime:'09:00',durationHours:2,workOrderIds:[other]};
 await assert.rejects(()=>op('planner','save_window',otherWindowBody),/conflicting scheduled activity/);
+// The refused window says what to do: the next free slot avoids the technician's other booking and saves as proposed.
+{
+    const blocked=await op('planner','preview_window',otherWindowBody);
+    assert.ok(blocked.capacityBlockers.some(x=>/conflicting scheduled activity/.test(x)));
+    const windowsBefore=[...(await op('planner','workspace',{})).windows].length;
+    const next=await op('planner','window_next_slot',otherWindowBody);
+    assert.ok(next.slot&&!next.outsidePlan,JSON.stringify(next));
+    assert.ok(Date.parse(next.slot.start)>=Date.now()-60000);
+    const free=await op('planner','preview_window',{...otherWindowBody,...next.slot});
+    assert.deepEqual([free.capacityBlockers,free.schedule.conflicts],[[],[]]);
+    assert.equal((await op('planner','workspace',{})).windows.length,windowsBefore,'searching never books anything');
+}
 const otherWindow=await op('planner','save_window',{...otherWindowBody,startTime:'18:00'});
 const sameLine = await op('planner', 'save_window', {
     windowId: subset.windowId,

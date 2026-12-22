@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { bottlenecks, datesWithin, prioritySort, readinessModel, readinessSnapshot } from '../../backend/maintenanceReadinessModel.ts';
+import { bottlenecks, prioritySort, readinessModel, readinessSnapshot } from '../../backend/maintenanceReadinessModel.ts';
 
 const read = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
 const NOW = '2026-11-25T10:00:00.000Z';
@@ -68,25 +68,20 @@ test('Manual follow-up steps: any order, blocked, not needed, expected date over
     assert.ok(opp.items.find((i) => i.id === 'manual').steps.every((s) => s.state === 'not_needed'));
 });
 
-test('Full readiness, then the opportunity: planning window mapping', () => {
+test('Full readiness, then one maintenance window schedules the work', () => {
     const items = [sparePO({ status: 'reserved', shortage: 0, procurement: { ...sparePO().procurement, stage: 'received' } })];
     const ready = readinessModel({ wo: wo({ status: 'released' }), items, checklist: allChecks, assessmentApproved: true, now: NOW });
     assert.equal(ready.fullyReady, true);
     assert.equal(ready.readinessPct, 100);
     assert.equal(ready.phase, 'ready_awaiting_opportunity');
-    const mapped = readinessModel({ wo: wo({ status: 'released', planningWindowId: 'PW20261205AB12', planningWindowMappedAt: '2026-11-24T08:00:00.000Z' }), items, checklist: allChecks, assessmentApproved: true, window: { id: 'PW20261205AB12', name: 'December shutdown', start: '2026-12-04', end: '2026-12-08' }, now: NOW });
-    assert.equal(mapped.dimensions.find((d) => d.key === 'opportunity').items[0].steps[0].state, 'done');
-    assert.equal(mapped.phase, 'ready_awaiting_opportunity', 'mapped but not yet in a maintenance window');
+    const step = (m) => m.dimensions.find((d) => d.key === 'opportunity').items[0].steps;
+    assert.deepEqual(step(ready).map((x) => [x.label, x.state]), [['Scheduled in a maintenance window', 'waiting']]);
+    const booked = readinessModel({ wo: wo({ status: 'scheduled', windowId: 'MW_1' }), items, checklist: allChecks, assessmentApproved: true, now: NOW });
+    assert.equal(step(booked)[0].state, 'done');
+    assert.equal(booked.phase, 'scheduled');
     const permits = readinessModel({ wo: wo({ assessmentTasks: [{ id: 'T1', description: 'Hot work', permitCodes: ['HOT'] }] }), items: [], checklist: allChecks, assessmentApproved: true, now: NOW });
     assert.equal(permits.dimensions.find((d) => d.key === 'permits').state, 'waiting');
     assert.equal(permits.fullyReady, false);
-});
-
-test('Dates inside a planning window keep the duration where possible', () => {
-    assert.deepEqual(datesWithin({ start: '2026-12-04', end: '2026-12-08' }, { start: '2026-11-28', end: '2026-11-29' }), { start: '2026-12-04', end: '2026-12-05', fits: true, durationDays: 2 });
-    assert.deepEqual(datesWithin({ start: '2026-12-04', end: '2026-12-08' }, { start: '2026-11-28', end: '2026-11-30' }, '2026-12-07'), { start: '2026-12-06', end: '2026-12-08', fits: true, durationDays: 3 });
-    assert.equal(datesWithin({ start: '2026-12-04', end: '2026-12-05' }, { start: '2026-11-01', end: '2026-11-10' }).fits, false);
-    assert.throws(() => datesWithin({ start: '2026-12-04', end: '2026-12-05' }, { start: '', end: '' }, '2026-12-09'), /Choose a start/);
 });
 
 test('Priority sequence and cross-order bottlenecks', () => {
@@ -105,14 +100,12 @@ test('Priority sequence and cross-order bottlenecks', () => {
     assert.deepEqual(top[0].workOrders, ['WO1', 'WO2']);
 });
 
-test('Server controls: planner role, reasons, window scope, dates through the schedule rules, audit', () => {
+test('Server controls: planner role, reasons, one kind of window, audit', () => {
     const r = read('backend/maintenanceReadiness.ts');
     assert.match(r, /await deps\.authority\(ctx, wo, 'MNT\.WO\.plan', 'MNT\.WO\.PLAN'\)/);
     assert.match(r, /\['blocked', 'not_needed', 'remove'\]\.includes\(state\) && note\.length < 10/);
-    assert.match(r, /does not cover the equipment of this work order/);
-    assert.match(r, /mnt\.planning_window\.created/);
+    assert.doesNotMatch(r, /planning_window/, 'work is scheduled only in maintenance windows');
     const o = read('backend/maintenanceOperations.ts');
-    assert.match(o, /validateCycleDates\(str\(wo\.data\.maintenanceTypeCode\), start, end, cycle, wo\.data\);/);
-    assert.match(o, /const back = supersede && str\(wo\.data\.status\) === 'released';/);
+    assert.match(o, /await event\(ctx, 'window\.scheduled', id,/);
     assert.match(o, /readinessPatch\.readinessSnapshot=snap/);
 });

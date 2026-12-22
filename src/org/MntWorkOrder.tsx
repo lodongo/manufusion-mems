@@ -40,7 +40,7 @@ export type MntData = Record<string, any>;
 export const mntInput = 'mt-1 w-full rounded-xl border border-line bg-panel p-3 text-base text-ink';
 export const mntApi = (body: MntData) => {
     const next = { ...body };
-    if (['save_window', 'preview_window'].includes(body.action)) {
+    if (['save_window', 'preview_window', 'window_next_slot'].includes(body.action)) {
         for (const key of ['start', 'end'])
             if (body[key] && Number.isFinite(Date.parse(body[key]))) next[key] = new Date(body[key]).toISOString();
         next.timeZone = body.timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -1097,7 +1097,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
             <div id="mnt-planning" tabIndex={-1}/>
             {wo.source==='preventive_maintenance'&&data.pmPlanningBlocker&&<Alert tone='warn'>Planning incomplete · {data.pmPlanningBlocker}</Alert>}
             {data.readinessModel && !(wo.source==='preventive_maintenance'&&wo.pmPlanningScope?.source==='published_catalogue'&&['planning','plan_ready'].includes(wo.status)) && (
-                <ReadinessOverview code={code} model={data.readinessModel} library={data.manualLibrary || {}} canPlan={!!can.plan} windowId={wo.planningWindowId || ''} onChanged={reload} />
+                <ReadinessOverview code={code} model={data.readinessModel} library={data.manualLibrary || {}} canPlan={!!can.plan} windowId={wo.windowId || ''} status={wo.status} onChanged={reload} />
             )}
             {data.postingPlanView&&wo.source!=='preventive_maintenance'&&(wo.assessmentReady??wo.assessmentReviewCurrent)&&['planning','plan_ready','released','scheduled','in_progress'].includes(wo.status)&&<div id="mnt-wo-posting" tabIndex={-1} className="scroll-mt-28"><MntPostingPlan key={(data.postingPlanView.plan?.verifiedAt||'')+String(wo.assessmentTasksVersion)} code={code} view={data.postingPlanView} canPlan={!!can.plan&&['planning','plan_ready'].includes(wo.status)} onDone={reload}/></div>}
             {tasks.length > 0 && (wo.assessmentReady??wo.assessmentReviewCurrent) && data.checklist && (

@@ -4,13 +4,12 @@ import { callBackend } from '../lib/backend';
 import { workspaceNavigate as navigate } from '../lib/route';
 import { Alert, Field, SelectField, TextArea } from '../components/ui';
 import { Segmented, messageOf } from '../components/screen';
-import { appPrompt } from '../components/dialogs';
 import RichTable, { type Column } from '../components/RichTable';
 import { Badge, Button, Card, Spinner, useLoad } from '../admin/kit';
 
 // Work order readiness: every readiness area side by side (a waiting spare never hides progress elsewhere), each with
 // its sub-steps, their ages against targets, linked documents and the planner's follow-up steps (updated in any order),
-// then the opportunity (planning window). Also the prioritised readiness report and the planning windows.
+// then the maintenance window that schedules the work. Also the prioritised readiness report.
 
 const API = '/api/org/mnt/operations';
 type StepState = 'done' | 'in_progress' | 'waiting' | 'blocked' | 'not_needed';
@@ -19,11 +18,10 @@ interface Item { id: string; label: string; detail?: string; steps: Step[]; stat
 interface Dimension { key: string; label: string; state: StepState | 'delayed'; done: number; total: number; items: Item[]; current: string }
 export interface ReadinessModel { phase: 'not_ready' | 'ready_awaiting_opportunity' | 'scheduled'; readinessPct: number; fullyReady: boolean; dimensions: Dimension[]; delays: Array<{ dimensionLabel: string; item: string; label: string; ageDays: number | null; targetDays: number | null; expectedDate: string }>; waitingOn: Array<{ key: string; label: string; current: string; state: string }> }
 type Library = Record<string, Array<{ key: string; label: string }>>;
-interface PlanningWindow { id: string; name: string; kindLabel: string; start: string; end: string; scopeName: string; status: string; note?: string; mapped?: Array<{ code: string; title: string; scheduledStart: string; scheduledEnd: string; status: string }> }
 
 export const PHASE: Record<string, { label: string; tone: 'brand' | 'warn' | 'muted' }> = {
     not_ready: { label: 'Preparing', tone: 'warn' },
-    ready_awaiting_opportunity: { label: 'Fully ready · awaiting opportunity', tone: 'brand' },
+    ready_awaiting_opportunity: { label: 'Ready · schedule a maintenance window', tone: 'brand' },
     scheduled: { label: 'Scheduled', tone: 'brand' },
 };
 const STATE_TEXT: Record<string, string> = { done: 'Done', in_progress: 'In progress', waiting: 'Waiting', blocked: 'Blocked', not_needed: 'Not needed', delayed: 'Delayed' };
@@ -98,58 +96,10 @@ function StepSheet({ code, dimension, step, library, onClose, onDone }: { code: 
     );
 }
 
-/** Map the work order to a planning window: scheduled dates move inside the window. */
-function WindowSheet({ code, current, onClose, onDone }: { code: string; current: string; onClose: () => void; onDone: (t: string) => void }) {
-    const { data, loading } = useLoad(() => callBackend<{ windows: PlanningWindow[] }>(API, { action: 'planning_windows' }), []);
-    const open = (data?.windows ?? []).filter((w) => w.status === 'open');
-    const [id, setId] = useState(current);
-    const [start, setStart] = useState('');
-    const [reason, setReason] = useState('');
-    const [shorter, setShorter] = useState(false);
-    const [busy, setBusy] = useState(false);
-    const [error, setError] = useState('');
-    const w = open.find((x) => x.id === id);
-    const run = async (action: 'planning_window_map' | 'planning_window_unmap') => {
-        setBusy(true); setError('');
-        try {
-            const r = await callBackend<{ start?: string; end?: string; costSuperseded?: boolean }>(API, { action, code, windowId: id, start, reason: reason.trim(), acceptShorter: shorter });
-            onDone(action === 'planning_window_unmap' ? 'Removed from the planning window.' : `Scheduled ${r.start} to ${r.end}.${r.costSuperseded ? ' The budget period changed, so the cost must be approved again.' : ''}`);
-        } catch (e) {
-            const m = messageOf(e);
-            if (/Confirm to use the whole window/.test(m)) setShorter(true);
-            setError(m);
-        } finally { setBusy(false); }
-    };
-    return (
-        <div role='dialog' aria-modal='true' aria-label='Planning window' className='fixed inset-0 z-50 flex items-end justify-center bg-[#000000]/50 sm:items-center' onClick={onClose}>
-            <div className='max-h-[90dvh] w-full max-w-lg space-y-3 overflow-y-auto overscroll-contain rounded-t-2xl bg-page p-4 sm:rounded-2xl' onClick={(e) => e.stopPropagation()}>
-                <p className='text-sm font-semibold text-ink'>Planning window</p>
-                <p className='text-xs text-muted'>Mapping sets the scheduled start and end inside the window, keeping the work's duration where it fits. If the start moves to another budget month, the cost approval must be repeated.</p>
-                {loading && !data ? <Spinner /> : open.length ? (
-                    <SelectField label='Window' value={id} onChange={(e) => setId(e.target.value)}>
-                        <option value=''>Choose a window</option>
-                        {open.map((x) => <option key={x.id} value={x.id}>{`${x.name} · ${x.start} to ${x.end} · ${x.scopeName}`}</option>)}
-                    </SelectField>
-                ) : <Alert tone='info'>No open planning window covers your sites yet. Create one under Work orders › Planning windows.</Alert>}
-                {w && <Field label='Start on (optional)' type='date' value={start} min={w.start} max={w.end} onChange={(e) => setStart(e.target.value)} hint={`Leave empty to start on ${w.start}.`} />}
-                <TextArea label='Reason (required)' value={reason} maxLength={300} onChange={(e) => setReason(e.target.value)} error={reason && reason.trim().length < 10 ? 'At least 10 characters.' : undefined} />
-                {shorter && <label className='flex min-h-11 items-center gap-2 text-sm text-ink'><input type='checkbox' checked={shorter} onChange={(e) => setShorter(e.target.checked)} className='h-5 w-5' /> Use the whole window although the work is longer</label>}
-                {error && <Alert tone='error'>{error}</Alert>}
-                <div className='grid grid-cols-2 gap-2'>
-                    {current ? <Button variant='secondary' disabled={busy || reason.trim().length < 10} onClick={() => run('planning_window_unmap')}>Remove mapping</Button> : <Button variant='secondary' onClick={onClose}>Cancel</Button>}
-                    <Button disabled={busy || !id || reason.trim().length < 10} busy={busy} onClick={() => run('planning_window_map')}><CalendarRange className='h-4 w-4' /> Map and reschedule</Button>
-                </div>
-            </div>
-        </div>
-    );
-}
-
 /** One work order: readiness areas, sub-steps, follow-ups, opportunity. */
-export function ReadinessOverview({ code, model, library, canPlan, windowId, onChanged }: { code: string; model: ReadinessModel; library: Library; canPlan: boolean; windowId?: string; onChanged: () => void }) {
+export function ReadinessOverview({ code, model, library, canPlan, windowId, status, onChanged }: { code: string; model: ReadinessModel; library: Library; canPlan: boolean; windowId?: string; status: string; onChanged: () => void }) {
     const [open, setOpen] = useState<string>(() => model.waitingOn[0]?.key ?? '');
     const [sheet, setSheet] = useState<{ dimension: Dimension; step: Step | null } | null>(null);
-    const [windowSheet, setWindowSheet] = useState(false);
-    const [notice, setNotice] = useState('');
     const phase = PHASE[model.phase];
     const refHref = (r: Step['ref']) => (r?.type === 'purchase_order' ? 'organization_admin/procurement/orders' : r?.type === 'requirement' ? 'organization_admin/procurement/requirements' : '');
     return (
@@ -171,9 +121,8 @@ export function ReadinessOverview({ code, model, library, canPlan, windowId, onC
                     ))}
                 </div>
                 {model.fullyReady && model.phase === 'ready_awaiting_opportunity' && canPlan && (
-                    <Alert tone='success'>Fully ready. Map it to a planning window, or confirm readiness and schedule it in a maintenance window.</Alert>
+                    <Alert tone='success'>{status === 'released' ? 'Readiness is confirmed. Next: schedule a maintenance window.' : 'Every area is ready. Next: confirm readiness, then schedule a maintenance window.'}</Alert>
                 )}
-                {notice && <Alert tone='success'>{notice}</Alert>}
             </Card>
             {model.dimensions.map((d) => {
                 const expanded = open === d.key;
@@ -216,9 +165,11 @@ export function ReadinessOverview({ code, model, library, canPlan, windowId, onC
                                         </ol>
                                     </div>
                                 ))}
+                                {d.key === 'opportunity' && !windowId && status !== 'released' && <p className='text-sm text-soft'>Confirm readiness first. Then you can schedule this work in a maintenance window.</p>}
                                 <div className='grid grid-cols-1 gap-2 sm:grid-cols-2'>
                                     {canPlan && <Button variant='secondary' onClick={() => setSheet({ dimension: d, step: null })}><Plus className='h-4 w-4' /> Add follow-up step</Button>}
-                                    {canPlan && d.key === 'opportunity' && <Button onClick={() => setWindowSheet(true)}><CalendarRange className='h-4 w-4' /> {windowId ? 'Change planning window' : 'Map to a planning window'}</Button>}
+                                    {d.key === 'opportunity' && windowId && <Button onClick={() => navigate('organization_admin/maintenance_windows/' + windowId)}><CalendarRange className='h-4 w-4' /> Open maintenance window</Button>}
+                                    {d.key === 'opportunity' && !windowId && canPlan && status === 'released' && <Button onClick={() => navigate('organization_admin/maintenance_windows/schedule-' + code)}><CalendarRange className='h-4 w-4' /> Schedule maintenance window</Button>}
                                 </div>
                             </div>
                         )}
@@ -226,14 +177,13 @@ export function ReadinessOverview({ code, model, library, canPlan, windowId, onC
                 );
             })}
             {sheet && <StepSheet code={code} dimension={sheet.dimension} step={sheet.step} library={library} onClose={() => setSheet(null)} onDone={() => { setSheet(null); onChanged(); }} />}
-            {windowSheet && <WindowSheet code={code} current={windowId ?? ''} onClose={() => setWindowSheet(false)} onDone={(t) => { setWindowSheet(false); setNotice(t); onChanged(); }} />}
         </section>
     );
 }
 
 interface ReportRow {
     code: string; title: string; status: string; workflowLabel: string; workflowReason: string; priorityLabel: string; severityLabel: string; sequence: number;
-    scheduledStart: string; scheduledEnd: string; unitName: string; siteName: string; maintenanceType: string; planningWindowId: string; readinessAchievedAt: string;
+    scheduledStart: string; scheduledEnd: string; unitName: string; siteName: string; maintenanceType: string; windowId: string; readinessAchievedAt: string;
     phase: string; readinessPct: number; fullyReady: boolean; delays: number; dimensions: Array<{ key: string; state: string; done: number; total: number; current: string }>;
     steps: Array<{ d: string; k: string; l: string; s: string; a: number | null; t: number | null; x: boolean; i: string }>;
 }
@@ -261,7 +211,7 @@ export function ReadinessReport() {
         { key: 'state', label: 'Workflow state', value: (r) => r.workflowLabel, hidden: true },
         { key: 'unit', label: 'Equipment', value: (r) => r.unitName, hidden: true },
         { key: 'site', label: 'Site', value: (r) => r.siteName, hidden: true },
-        { key: 'window', label: 'Planning window', value: (r) => r.planningWindowId, hidden: true },
+        { key: 'window', label: 'Maintenance window', value: (r) => r.windowId, hidden: true },
         { key: 'readyAt', label: 'Fully ready since', type: 'date', value: (r) => r.readinessAchievedAt.slice(0, 10), hidden: true },
     ], [dimLabel]);
     if (loading && !data) return <Spinner />;
@@ -270,7 +220,7 @@ export function ReadinessReport() {
     return (
         <div className='space-y-3'>
             <div className='grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6'>
-                {[['Open work orders', s.total], ['Average readiness', s.averagePct + '%'], ['Fully ready', s.fullyReady], ['Awaiting opportunity', s.awaitingOpportunity], ['Scheduled', s.scheduled], ['With delays', s.withDelays]].map(([k, v]) => (
+                {[['Open work orders', s.total], ['Average readiness', s.averagePct + '%'], ['Fully ready', s.fullyReady], ['To schedule', s.awaitingOpportunity], ['Scheduled', s.scheduled], ['With delays', s.withDelays]].map(([k, v]) => (
                     <div key={String(k)} className='rounded-xl border border-line bg-panel p-3'><p className='text-xs text-muted'>{k}</p><p className='text-lg font-semibold tabular-nums text-ink'>{v}</p></div>
                 ))}
             </div>
@@ -303,7 +253,7 @@ export function ReadinessReport() {
             <Segmented label='Readiness filter' value={filter} onChange={setFilter} options={[
                 { value: 'all', label: 'All', count: data.workOrders.length },
                 { value: 'not_ready', label: 'Preparing', count: data.workOrders.filter((r) => r.phase === 'not_ready').length },
-                { value: 'ready_awaiting_opportunity', label: 'Awaiting opportunity', count: s.awaitingOpportunity },
+                { value: 'ready_awaiting_opportunity', label: 'To schedule', count: s.awaitingOpportunity },
                 { value: 'scheduled', label: 'Scheduled', count: s.scheduled },
                 { value: 'delayed', label: 'Delayed', count: s.withDelays },
             ]} />
@@ -340,75 +290,6 @@ export function ReadinessReport() {
                     </div>
                 </div>
             )}
-        </div>
-    );
-}
-
-/** Planning windows: periods for an opportunity (shutdown, production stop …) that work orders can be mapped to. */
-export function PlanningWindows() {
-    const { data, loading, error, reload } = useLoad(() => callBackend<{ windows: PlanningWindow[]; kinds: Record<string, string> }>(API, { action: 'planning_windows' }), []);
-    const places = useLoad(() => callBackend<{ nodes: Array<{ id: string; name: string; code: string; level: string }> }>(API, { action: 'line_options' }), []);
-    const [form, setForm] = useState({ name: '', kind: 'shutdown', start: '', end: '', scopeNodeId: '', note: '' });
-    const [show, setShow] = useState(false);
-    const [busy, setBusy] = useState(false);
-    const [msg, setMsg] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
-    const problem = form.name.trim().length < 3 ? 'Name the window.' : !form.start || !form.end ? 'Enter the dates.' : form.end < form.start ? 'The end is before the start.' : !form.scopeNodeId ? 'Choose where it applies.' : '';
-    const create = async () => {
-        setBusy(true); setMsg(null);
-        try { await callBackend(API, { action: 'planning_window_save', ...form }); setShow(false); setForm({ name: '', kind: 'shutdown', start: '', end: '', scopeNodeId: '', note: '' }); setMsg({ tone: 'success', text: 'Planning window created.' }); reload(); }
-        catch (e) { setMsg({ tone: 'error', text: messageOf(e) }); } finally { setBusy(false); }
-    };
-    const close = async (w: PlanningWindow) => {
-        const reason = (await appPrompt(`Why close ${w.name}? (at least 10 characters)`)) ?? '';
-        if (!reason) return;
-        if (reason.trim().length < 10) { setMsg({ tone: 'error', text: 'Give a reason of at least 10 characters.' }); return; }
-        try { await callBackend(API, { action: 'planning_window_close', id: w.id, reason }); reload(); } catch (e) { setMsg({ tone: 'error', text: messageOf(e) }); }
-    };
-    if (loading && !data) return <Spinner />;
-    return (
-        <div className='space-y-3'>
-            {error && <Alert tone='error'>{error}</Alert>}
-            {msg && <Alert tone={msg.tone}>{msg.text}</Alert>}
-            <Button onClick={() => setShow((x) => !x)}><Plus className='h-4 w-4' /> New planning window</Button>
-            {show && (
-                <Card className='space-y-3'>
-                    <Field label='Name' value={form.name} maxLength={80} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-                    <SelectField label='Kind' value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>
-                        {Object.entries(data?.kinds ?? {}).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                    </SelectField>
-                    <div className='grid grid-cols-2 gap-2'>
-                        <Field label='From' type='date' value={form.start} onChange={(e) => setForm({ ...form, start: e.target.value })} />
-                        <Field label='To' type='date' value={form.end} min={form.start} onChange={(e) => setForm({ ...form, end: e.target.value })} error={form.end && form.start && form.end < form.start ? 'Before the start.' : undefined} />
-                    </div>
-                    <SelectField label='Applies to' value={form.scopeNodeId} onChange={(e) => setForm({ ...form, scopeNodeId: e.target.value })} hint='Work orders on this equipment or line (or below it) can be mapped.'>
-                        <option value=''>Choose</option>
-                        {(places.data?.nodes ?? []).map((n) => <option key={n.id} value={n.id}>{`${n.name}${n.code ? ' · ' + n.code : ''}`}</option>)}
-                    </SelectField>
-                    <TextArea label='Note' value={form.note} maxLength={500} onChange={(e) => setForm({ ...form, note: e.target.value })} />
-                    <Button disabled={busy || !!problem} busy={busy} onClick={create}>Create window</Button>
-                    {problem && <p className='text-xs text-muted'>{problem}</p>}
-                </Card>
-            )}
-            {(data?.windows ?? []).map((w) => (
-                <Card key={w.id} className='space-y-2'>
-                    <div className='flex flex-wrap items-start justify-between gap-2'>
-                        <div className='min-w-0'>
-                            <p className='text-sm font-semibold text-ink'>{w.name}</p>
-                            <p className='text-xs text-soft'>{w.kindLabel} · {w.start} to {w.end} · {w.scopeName}</p>
-                        </div>
-                        <Badge tone={w.status === 'open' ? 'brand' : 'muted'}>{w.status === 'open' ? 'Open' : 'Closed'}</Badge>
-                    </div>
-                    {w.note && <p className='text-xs text-muted'>{w.note}</p>}
-                    <ul className='space-y-1'>
-                        {(w.mapped ?? []).map((m) => (
-                            <li key={m.code}><button type='button' onClick={() => navigate(`organization_admin/work_orders/${m.code}`)} className='flex min-h-11 w-full items-center justify-between gap-2 rounded-lg bg-page px-3 text-left text-xs'><span className='min-w-0 truncate'><span className='font-mono font-semibold text-ink'>{m.code}</span> · {m.title}</span><span className='shrink-0 text-soft'>{m.scheduledStart} to {m.scheduledEnd}</span></button></li>
-                        ))}
-                        {!w.mapped?.length && <li className='text-xs text-muted'>No work orders mapped yet.</li>}
-                    </ul>
-                    {w.status === 'open' && <Button variant='secondary' onClick={() => close(w)}>Close window</Button>}
-                </Card>
-            ))}
-            {!data?.windows.length && <p className='text-sm text-muted'>No planning windows yet.</p>}
         </div>
     );
 }

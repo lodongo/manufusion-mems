@@ -154,3 +154,10 @@ export function closurePrerequisites(wo: Obj) {
     if (!object(wo.safetySignoff).at) throw new HttpError(409, 'Safety sign-off is required.');
     if (!isWindowFreeOrder(wo)&&!wo.windowId) throw new HttpError(409, 'An approved maintenance window is required.');
 }
+
+/** Work orders added to a saved window when nothing else changes; empty when its time moves or work is taken out. */
+export function addedWorkOnly(before: Record<string, unknown>, next: Record<string, unknown>): string[] {
+    const ids = (v: unknown) => (Array.isArray(v) ? v.map(String) : []), was = ids(before.workOrderIds), now = ids(next.workOrderIds);
+    const same = before.date === next.date && before.startTime === next.startTime && Number(before.durationHours) === Number(next.durationHours) && (before.timeZone || 'UTC') === (next.timeZone || 'UTC');
+    return same && was.every((x) => now.includes(x)) ? now.filter((x) => !was.includes(x)) : [];
+}
