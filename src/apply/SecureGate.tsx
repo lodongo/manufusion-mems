@@ -1,0 +1,17 @@
+import type { ReactNode } from 'react';
+import { Lock, ShieldCheck } from 'lucide-react';
+
+/** The frame of a page opened by a secure link: a fixed heading, scrolling content, and actions that stay in reach. */
+export function SecureFrame({ issuer, title, note, children, footer }: { issuer: string; title: string; note?: ReactNode; children: ReactNode; footer?: ReactNode }) {
+    return (
+        <div className='flex h-[100dvh] flex-col bg-page text-ink'>
+            <header className='shrink-0 border-b border-line p-4'><div className='mx-auto max-w-3xl'><p className='truncate text-xs text-brandsoft'>{issuer}</p><h1 className='truncate text-lg font-semibold'>{title}</h1>{note && <div className='text-xs text-muted'>{note}</div>}</div></header>
+            <main className='min-h-0 flex-1 overflow-y-auto overscroll-contain'><div className='mx-auto max-w-3xl space-y-4 p-4'>{children}</div></main>
+            {footer && <footer className='shrink-0 border-t border-line bg-page p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]'><div className='mx-auto max-w-3xl space-y-2'>{footer}</div></footer>}
+        </div>
+    );
+}
+export function GateIntro({ heading, children }: { heading: string; children: ReactNode }) {
+    return <><ShieldCheck className='h-10 w-10 text-brand' /><div><h2 className='text-base font-semibold'>{heading}</h2><p className='text-sm text-soft'>{children}</p></div></>;
+}
+export const OnlyYou = ({ children }: { children: ReactNode }) => <p className='flex items-center gap-2 text-xs text-muted'><Lock className='h-4 w-4 shrink-0' /> {children}</p>;

@@ -214,6 +214,8 @@ import { apRoutes } from './accountsPayable';
 import { procurementRuleRoutes } from './procurementRules';
 import { approvalCoverRoutes } from './approvalCover';
 import { supplierQuoteRoutes } from './supplierQuote';
+import { supplierDeskRoutes } from './supplierDesk';
+import { signedCopyRoutes } from './signedCopies';
 import { purchaseDocRoutes } from './purchaseDocs';
 import { goodsControlRoutes } from './goodsControl';
 import { supplierBalanceRoutes } from './supplierBalances';
@@ -1812,6 +1814,8 @@ export const handler = router(recordWiredRoutes({
     ...procurementRuleRoutes,
     ...approvalCoverRoutes,
     ...supplierQuoteRoutes,
+    ...supplierDeskRoutes,
+    ...signedCopyRoutes,
     ...purchaseDocRoutes,
     ...goodsControlRoutes,
     ...supplierBalanceRoutes,

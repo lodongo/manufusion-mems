@@ -18,6 +18,8 @@ import PhotoRequired from './components/PhotoRequired';
 import PendingApproval from './components/PendingApproval';
 import RegisterStart from './apply/RegisterStart';
 import SupplierQuotePage from './apply/SupplierQuotePage';
+import SupplierDeskPage from './apply/SupplierDeskPage';
+import CopyCheckPage from './apply/CopyCheckPage';
 import OrgHomePage from './org/OrgHomePage';
 import DocumentSignatureVerification from './org/DocumentSignatureVerification';
 import QuickWorkspace from './org/QuickWorkspace';
@@ -235,6 +237,9 @@ function App() {
         if (authUser === undefined) return <Loading />;
         // Suppliers open their own quotation here; the link and a one-time code decide, never a MEMS sign-in.
         if (/^supplier-quote\/[A-Za-z0-9_-]{43}$/.test(route)) return <SupplierQuotePage token={route.slice('supplier-quote/'.length)} />;
+        if (/^supplier\/[A-Za-z0-9_-]{43}$/.test(route)) return <SupplierDeskPage token={route.slice('supplier/'.length)} />;
+        // The QR code of a signed copy; its access code decides what is shown.
+        if (/^copy\/[A-Za-z0-9_-]{43}$/.test(route)) return <CopyCheckPage token={route.slice('copy/'.length)} />;
         if (route === 'site') return <SitePage />;
         if (!authUser && route === 'register') return <RegisterStart />;
         if (setup === 'checking') return <Loading />;

@@ -12,6 +12,7 @@ import { bankVerified, vendorsPath } from './vendors';
 import { rulesForLines, entityOfLines } from './procurementRules';
 import { amendmentProblems, convertQty } from '../src/shared/procurementStandard';
 import { delegatesFor, type Delegate } from './approvalCover';
+import { agreedLine, approvalDays, daysUntil, pricesEnd, pricesExpired, supplierSync, versionDiff, versionUnconfirmed } from '../src/shared/purchaseTiming';
 import { receiveGoods, receiptPlan } from './finOps';
 import { checkChosenGl, checkWorkOrderGl, linkedWorkOrderGl, commit, withLock, type Write } from './finCore';
 import { chargesTotal, rescaleCharges, type Charge } from '../src/shared/procurementCharges';
@@ -550,7 +551,11 @@ export function sees(ctx: OrgContext, acc: Access, vis: Visibility, what: 'quote
     return vis[what].some((r) => (acc as unknown as Record<string, boolean>)[r]);
 }
 export const daysBetween = (fromIso: string, toIso: string) => Math.max(0, Math.floor((Date.parse(toIso) - Date.parse(fromIso)) / 86_400_000));
-const isExpired = (d: Obj) => ['draft', 'validated'].includes(str(d.status)) && objs(d.lines).some((l) => str(l.quoteValidUntil) && str(l.quoteValidUntil) < today());
+const isExpired = (d: Obj) => pricesExpired(d, today());
+/** Nobody can bind the organization to a price the supplier no longer offers. */
+function needLivePrices(ctx: OrgContext, d: Obj, doing: string) {
+    if (isExpired(d) && !bypass(ctx, 'prc.po.price_validity')) throw new HttpError(409, `The supplier's prices ended on ${pricesEnd(d)}, so the order cannot be ${doing}. Ask the supplier to keep them (Prices on the order); approvals already given stay valid when the prices do not change.`);
+}
 
 function poRow(d: Obj, id: string, ctx: OrgContext, acc?: Access, priceOk = true) {
     const step = currentStep(d);
@@ -591,6 +596,8 @@ function poRow(d: Obj, id: string, ctx: OrgContext, acc?: Access, priceOk = true
         acknowledged: !!str(ack.at),
         acknowledgedAt: str(ack.at),
         expired: isExpired(d),
+        pricesEnd: ['draft', 'validated', 'pending_approval', 'open'].includes(str(d.status)) && !str(d.sentAt) ? pricesEnd(d) : '',
+        supplier: supplierSync(d, verOf(id)),
         ageDays: daysBetween(ageFrom, ageTo),
         leadQuotedDays: quoted,
         dueOn,
@@ -714,8 +721,13 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
         const moved = quoteBase > 0 ? Math.abs(baseTotal - quoteBase) / quoteBase : 0;
         add('Cost', 'cost.rate', 'Exchange rate', moved > 0.05 ? 'warn' : 'pass', `${currency} ${fmt(total)} is ${orgCurrency} ${fmt(baseTotal)} at the latest rate${fx.asOf ? ` (${fx.asOf.slice(0, 10)})` : ''} and ${orgCurrency} ${fmt(quoteBase)} at the rate on the quotes${moved > 0.05 ? `. The rate has moved ${(moved * 100).toFixed(1)}%.` : '.'}`);
     }
-    const stale = lines.filter((l) => str(l.quoteValidUntil) && str(l.quoteValidUntil) < today());
-    add('Cost', 'cost.validity', 'Quotes are still valid', stale.length ? 'fail' : 'pass', stale.length ? `The quote expired on ${Array.from(new Set(stale.map((l) => str(l.quoteValidUntil)))).join(', ')}. An order cannot be submitted on an expired price. Suspend the requisition, revise it with the supplier's new price and validity, and have the requester confirm it again.` : 'Every quote is within its validity.');
+    const stale = lines.filter((l) => !agreedLine(l) && str(l.quoteValidUntil) && str(l.quoteValidUntil) < today());
+    add('Cost', 'cost.validity', 'Quotes are still valid', stale.length ? 'fail' : 'pass', stale.length ? `The quote expired on ${Array.from(new Set(stale.map((l) => str(l.quoteValidUntil)))).join(', ')}. An order cannot be submitted on an expired price. Ask the supplier to keep the prices, or to give new ones (Prices on the order).` : 'Every quote is within its validity.');
+    const end = pricesEnd(po);
+    if (end && !stale.length) {
+        const need = approvalDays(resolveAuthority(authority, baseTotal).approval.levels.length, c.escalateAfterHours), left = daysUntil(end, today());
+        add('Cost', 'cost.validity_time', 'Enough time to approve', left < need ? 'warn' : 'pass', left < need ? `Prices end on ${end}, in ${left} day(s). Approval may take up to ${need}. Ask the supplier to keep the prices first; otherwise late approvals move up sooner.` : `Prices hold until ${end}, approval takes at most ${need} day(s).`);
+    }
     const drift: string[] = [];
     const revised: string[] = [];
     for (const l of lines) {
@@ -858,20 +870,29 @@ async function emailOrder(ctx: OrgContext, d: Obj, id: string): Promise<void> {
     const rows = objs(d.lines)
         .map((l) => `<tr><td>${esc(l.no)}</td><td>${esc(l.itemName)}</td><td style="text-align:right">${esc(l.quantity)} ${esc(l.unit)}</td><td style="text-align:right">${esc(fmt(Number(l.netUnitPrice) || 0))}</td><td style="text-align:right">${esc(fmt(Number(l.total) || 0))}</td><td>${esc(l.dateRequired)}</td></tr>`)
         .join('');
-    const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#111"><p>Dear ${esc(str(v(vendor)))},</p><p>Please find purchase order <strong>${esc(d.number)}</strong> from ${esc(orgName)}.</p><table cellpadding="6" cellspacing="0" border="1" style="border-collapse:collapse;border-color:#ccc"><thead><tr><th>No</th><th>Item</th><th>Quantity</th><th>Unit price (${esc(d.currency)})</th><th>Total (${esc(d.currency)})</th><th>Required by</th></tr></thead><tbody>${rows}</tbody></table><p><strong>Order total: ${esc(d.currency)} ${esc(fmt(Number(d.total) || 0))}</strong><br/>Payment terms: ${esc(d.paymentTermsLabel)}</p>${str(d.notes) ? `<p>${esc(d.notes)}</p>` : ''}<p>Please confirm receipt of this order and the delivery date by replying to this email, quoting ${esc(d.number)}.</p></div>`;
-    const res = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from, to: [to], subject: `Purchase order ${str(d.number)} from ${orgName}`, html, reply_to: str(ctx.me.data.email) || undefined }),
-    });
-    if (!res.ok) throw new HttpError(502, `The email service refused the message (${res.status}). The order stays open; print it or try again.`);
-    void id;
+    // A later version says what it replaces and what changed, so the supplier never works from two versions.
+    const replaces = Number(d.supplierHas) || 0, before = replaces && str(d.amendOf) ? await getDoc(`${ordersPath(ctx.orgId)}/${str(d.amendOf)}`) : null;
+    const changed = before ? versionDiff(before.data, d, str(d.currency)).map((c) => `Line ${c.no}, ${c.item}: ${c.what === 'removed' ? 'removed' : c.what === 'added' ? `added, ${c.changes.map((x) => x.to).join(' at ')}` : c.changes.map((x) => `${x.label.toLowerCase()} ${x.from} to ${x.to}`).join('; ')}`) : [];
+    const { publicBase } = await import('./supplierAccess');
+    const link = publicBase() ? await (await import('./supplierDesk')).orderLink(ctx.orgId, d, id, ctx.uid) : null;
+    const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#111"><p>Dear ${esc(str(v(vendor)))},</p>${replaces ? `<p><strong>This version replaces V${replaces}. Please stop using V${replaces}.</strong></p>` : ''}<p>Please find purchase order <strong>${esc(d.number)}</strong> from ${esc(orgName)}.</p>${changed.length ? `<p>What changed:</p><ul>${changed.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}<table cellpadding="6" cellspacing="0" border="1" style="border-collapse:collapse;border-color:#ccc"><thead><tr><th>No</th><th>Item</th><th>Quantity</th><th>Unit price (${esc(d.currency)})</th><th>Total (${esc(d.currency)})</th><th>Required by</th></tr></thead><tbody>${rows}</tbody></table><p><strong>Order total: ${esc(d.currency)} ${esc(fmt(Number(d.total) || 0))}</strong><br/>Payment terms: ${esc(d.paymentTermsLabel)}</p>${str(d.notes) ? `<p>${esc(d.notes)}</p>` : ''}${link ? `<p>Please confirm this version on the secure page. The page always shows the version in force.</p>${link.html}` : `<p>Please confirm receipt of this order and the delivery date by replying to this email, quoting ${esc(d.number)}.</p>`}</div>`;
+    let sent = false;
+    try {
+        const res = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ from, to: [to], subject: replaces ? `Changed purchase order ${str(d.number)} from ${orgName}, replaces V${replaces}` : `Purchase order ${str(d.number)} from ${orgName}`, html, reply_to: str(ctx.me.data.email) || undefined }),
+        });
+        sent = res.ok;
+        if (!res.ok) throw new HttpError(502, `The email service refused the message (${res.status}). The order stays open; print it or try again.`);
+    } finally { if (!sent) await link?.drop(); }
 }
 const v = (vendor: Doc | null) => str(vendor?.data.legalName) || 'Supplier';
 
 async function sendOrder(ctx: OrgContext, id: string, method: 'email' | 'print', auto: boolean) {
     return mutate(ctx, 'po', id, 'send', async (d) => {
         if (!(str(d.status) === 'open' || (str(d.status) === 'partial' && !!str(d.amendOf) && !str(d.sentAt)))) throw new HttpError(409, 'Only an approved order that has not been sent can be sent.');
+        needLivePrices(ctx, d, 'sent');
         if (method === 'email') await emailOrder(ctx, d, id);
         const at = nowIso();
         return {
@@ -887,7 +908,8 @@ async function sendOrder(ctx: OrgContext, id: string, method: 'email' | 'print',
 async function orderSettings(orgId: string) {
     const doc = await getDoc(settingsPath(orgId));
     const w = Number(doc?.data.consolidationWindowDays);
-    return { autoSend: doc?.data.autoSend === true, consolidationWindowDays: Number.isInteger(w) && w >= 0 && w <= 90 ? w : 7, version: Number(doc?.data.version) || 0, data: doc?.data ?? {} };
+    const days = (v: unknown, dflt: number, max: number) => (Number.isInteger(v) && (v as number) >= 0 && (v as number) <= max ? (v as number) : dflt);
+    return { autoSend: doc?.data.autoSend === true, quoteValidityDays: days(doc?.data.quoteValidityDays, 30, 365), askPriceDays: days(doc?.data.askPriceDays, 0, 30), consolidationWindowDays: Number.isInteger(w) && w >= 0 && w <= 90 ? w : 7, version: Number(doc?.data.version) || 0, data: doc?.data ?? {} };
 }
 
 // ----- Order specification and consolidation -----
@@ -947,6 +969,8 @@ async function alignPosting(ctx: OrgContext, po: Obj, given: Array<{ no: number;
 export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 'procurement' | 'inventory', onlyLines?: Set<number>) {
     if ((str(doc.data.poType) || poTypeOf(objs(doc.data.lines))) === 'service') throw new HttpError(409, 'Services are received by the requester and accepted by the cost center owner, not as a delivery.');
     if ((await versionsOf(ctx.orgId, baseOf(doc.id))).some((p) => p.id !== doc.id && str(p.data.status) === 'pending_approval')) throw new HttpError(409, 'An amendment of this order is in approval. Deliveries wait for its decision.');
+    // The supplier may still be delivering against the version before: the receiver compares the goods with this one.
+    if (versionUnconfirmed(doc.data) && body.versionChecked !== true) throw new HttpError(409, `The supplier has not confirmed V${verOf(doc.id)}, which replaced V${Number(doc.data.supplierHas)}. Compare the goods with V${verOf(doc.id)} and confirm it before recording the delivery.`);
     const ref = oneLine(body.ref, 40);
     if (ref.length < 2) throw new HttpError(400, 'Enter the delivery note number.');
     const date = str(body.date);
@@ -1006,7 +1030,7 @@ export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 
         const inspection = toInspect.size ? await quality.openInspection(ctx, { po: d, poId: doc.id, recNo, deliveryId, ref, reasons: toInspect, posted: posted.posted }) : null;
         const [noteStored] = await storeFiles(ctx, doc.id, [noteFile], ref);
         const files = [{ id: str(noteStored.id), kind: 'delivery_note', name: str(noteStored.name) }];
-        const entry = { postingVerification: { at, by: ctx.uid, lines: verified }, id: deliveryId, recNo, status: 'posted', kind: 'goods', via, at, date, ref, by: ctx.uid, byName: nameOfUser(ctx.me), note: cleanText(body.note).slice(0, 300), ...(inspection ? { inspection } : {}), lines: aligned.lines.map((x) => ({ ...x, ...(converted.has(x.no) ? { uom: converted.get(x.no) } : {}) })), realigned: aligned.changes, postingReason: aligned.reason, files, invoiceId: '', journals: posted.journals, financeNote: posted.note, rates: posted.rates, posted: posted.posted };
+        const entry = { postingVerification: { at, by: ctx.uid, lines: verified }, ...(versionUnconfirmed(d) ? { versionChecked: verOf(doc.id) } : {}), id: deliveryId, recNo, status: 'posted', kind: 'goods', via, at, date, ref, by: ctx.uid, byName: nameOfUser(ctx.me), note: cleanText(body.note).slice(0, 300), ...(inspection ? { inspection } : {}), lines: aligned.lines.map((x) => ({ ...x, ...(converted.has(x.no) ? { uom: converted.get(x.no) } : {}) })), realigned: aligned.changes, postingReason: aligned.reason, files, invoiceId: '', journals: posted.journals, financeNote: posted.note, rates: posted.rates, posted: posted.posted };
         register = { recNo, poId: doc.id, poNumber: str(d.number) || doc.id, vendorId: str(d.vendorId), vendorName: str(d.vendorName), currency: str(d.currency), deliveryId, kind: 'goods', via, date, ref, status: 'posted', lines: posted.posted.map((x) => ({ ...x, itemName: str(objs(d.lines).find((l) => Number(l.no) === x.no)?.itemName) || str(objs(d.lines).find((l) => Number(l.no) === x.no)?.requirement), unit: str(objs(d.lines).find((l) => Number(l.no) === x.no)?.unit) })), warehouseIds: Array.from(new Set(posted.posted.filter((x) => x.warehouse).map((x) => x.costCenterId))), legalEntityIds: Array.from(new Set(posted.posted.map((x) => x.leId))), journals: posted.journals, invoiceId: '', by: ctx.uid, byName: nameOfUser(ctx.me), at };
         return {
             patch: { lines, deliveries: [...objs(d.deliveries), entry], deliverySeq: seq, status: full ? 'full' : 'partial', ...(full ? { deliveredAt: at } : {}), ...(!str(d.firstDeliveryAt) ? { firstDeliveryAt: at } : {}) },
@@ -1176,7 +1200,10 @@ async function forkVersion(ctx: OrgContext, src: Obj, srcId: string, kind: 'retu
         amendReason: amend ? reason : '',
         baseTotal: 0,
         rev: 1,
-        lines: objs(src.lines).map((l) => (amend ? { ...l } : { ...l, receivedQty: 0 })),
+        // What the supplier already agreed to, and the last version it received.
+        lines: objs(src.lines).map((l) => (amend ? { ...l, agreedPrice: Number(l.netUnitPrice) || 0, agreedQty: Number(l.quantity) || 0 } : { ...l, receivedQty: 0 })),
+        supplierHas: str(src.sentAt) ? verOf(srcId) : Number(src.supplierHas) || 0,
+        supplierQuery: null,
         ...(amend ? {} : { deliveries: [], deliverySeq: 0, firstDeliveryAt: '', deliveredAt: '' }),
         originAt: str(src.originAt) || str(src.createdAt),
         createdAt: at,
@@ -1187,6 +1214,17 @@ async function forkVersion(ctx: OrgContext, src: Obj, srcId: string, kind: 'retu
     if (!(await writeDoc(`${ordersPath(ctx.orgId)}/${id}`, data, { exists: false }))) throw new HttpError(409, 'That version already exists. Please try again.');
     await record(ctx, 'org.procurement.order.version', id, `${kind} of ${srcId}: ${reason}`.slice(0, 380));
     return id;
+}
+
+/** Takes an order out of approval because the supplier changed its price: this version is closed and a new draft is made. */
+export async function recallForPrice(ctx: OrgContext, id: string, reason: string): Promise<string> {
+    let newId = '';
+    await mutate(ctx, 'po', id, 'recall', async (d) => {
+        if (str(d.status) !== 'pending_approval') throw new HttpError(409, 'The order is no longer in approval.');
+        newId = await forkVersion(ctx, d, id, 'return', reason);
+        return { patch: { status: 'returned', returnReason: reason, returnedBy: ctx.uid, returnedByName: nameOfUser(ctx.me), nextVersion: newId }, event: 'taken back, price changed', note: `${reason} (new version ${newId})`.slice(0, 380), label: 'Taken back from approval: the supplier changed its price' };
+    });
+    return newId;
 }
 
 // ----- Routes -----
@@ -1542,6 +1580,8 @@ export const purchaseOrderRoutes = {
                 currency: str(ctx.org.data.currencyCode),
                 autoSend: s.autoSend,
                 consolidationWindowDays: s.consolidationWindowDays,
+                quoteValidityDays: s.quoteValidityDays,
+                askPriceDays: s.askPriceDays,
                 emailReady: can(ctx, 'PRC.setup.manage') || can(ctx, 'PRC.po.manage') ? await mailerReady() : false,
                 payableGlCode: str(fin?.data.payableGlCode),
                 can: { manage: can(ctx, 'PRC.po.manage'), approve: can(ctx, 'PRC.po.approve'), receive: can(ctx, 'PRC.po.receive'), settings: can(ctx, 'PRC.setup.manage'), reassign: can(ctx, 'PRC.po.reassign'), journals: can(ctx, 'PRC.journal.view') },
@@ -1559,9 +1599,12 @@ export const purchaseOrderRoutes = {
             const windowDays = ctx.body.consolidationWindowDays === undefined ? cur.consolidationWindowDays : Number(ctx.body.consolidationWindowDays);
             if (!Number.isInteger(windowDays) || windowDays < 0 || windowDays > 90) throw new HttpError(400, 'The consolidation window is a whole number of days from 0 (off) to 90.');
             if (autoSend && !cur.autoSend && !(await mailerReady())) throw new HttpError(409, 'Automatic email needs an email service. Ask the MEMS administrator to connect one first.');
-            if (cur.autoSend === autoSend && cur.consolidationWindowDays === windowDays) throw new HttpError(400, 'Nothing has changed.');
-            await writeDoc(settingsPath(ctx.orgId), { ...cur.data, autoSend, consolidationWindowDays: windowDays, version: cur.version + 1, updatedAt: nowIso(), updatedBy: ctx.uid });
-            await record(ctx, 'org.procurement.orders.settings', 'Purchase order settings', `Send automatically: ${autoSend ? 'on' : 'off'}; consolidation window: ${windowDays} day(s). Reason: ${reason}`.slice(0, 400));
+            const whole = (v: unknown, now: number, what: string, max: number) => { if (v === undefined) return now; const x = Number(v); if (!Number.isInteger(x) || x < 0 || x > max) throw new HttpError(400, `${what}: enter whole days from 0 to ${max}.`); return x; };
+            const quoteValidityDays = whole(ctx.body.quoteValidityDays, cur.quoteValidityDays, 'Validity asked from suppliers', 365), askPriceDays = whole(ctx.body.askPriceDays, cur.askPriceDays, 'Ask before prices end', 30);
+            if (askPriceDays > 0 && !cur.askPriceDays && !(await mailerReady())) throw new HttpError(409, 'Asking suppliers automatically needs an email service. Ask the MEMS administrator to connect one first.');
+            if (cur.autoSend === autoSend && cur.consolidationWindowDays === windowDays && cur.quoteValidityDays === quoteValidityDays && cur.askPriceDays === askPriceDays) throw new HttpError(400, 'Nothing has changed.');
+            await writeDoc(settingsPath(ctx.orgId), { ...cur.data, autoSend, consolidationWindowDays: windowDays, quoteValidityDays, askPriceDays, version: cur.version + 1, updatedAt: nowIso(), updatedBy: ctx.uid });
+            await record(ctx, 'org.procurement.orders.settings', 'Purchase order settings', `Send automatically: ${autoSend ? 'on' : 'off'}; consolidation window: ${windowDays} day(s); validity asked: ${quoteValidityDays} day(s); suppliers asked ${askPriceDays ? `${askPriceDays} day(s) before prices end` : 'by a buyer only'}. Reason: ${reason}`.slice(0, 400));
             return { ok: true };
         }),
     ],
@@ -1670,6 +1713,10 @@ export const purchaseOrderRoutes = {
                 amendOf: str(d.amendOf),
                 emergencyId: str(o(d.emergency).id),
                 amendReason: str(d.amendReason),
+                changes: str(d.amendOf) && priceOk ? versionDiff(versions.find((p) => p.id === str(d.amendOf))?.data ?? d, d, str(d.currency)) : [],
+                supplierQuery: str(o(d.supplierQuery).at) ? { at: str(o(d.supplierQuery).at), byName: str(o(d.supplierQuery).byName), note: str(o(d.supplierQuery).note) } : null,
+                versionUnconfirmed: versionUnconfirmed(d),
+                supplierHas: Number(d.supplierHas) || 0,
                 prevId: str(d.prevId),
                 payableReady: !!str(fin?.data.payableGlCode),
                 lines,
@@ -1687,7 +1734,7 @@ export const purchaseOrderRoutes = {
                 ap: await (await import('./accountsPayable')).apSummaryForPo(ctx, doc.id, priceOk),
                 invoiceTolerancePct: (await getAuthority(ctx.orgId)).controls.matchTolerancePct,
                 receipts: objs(d.receipts).map((r) => ({ id: str(r.id), status: str(r.status), periodFrom: str(r.periodFrom), periodTo: str(r.periodTo), renderedByName: str(r.renderedByName), renderedAt: str(r.renderedAt), invoiceNo: str(r.invoiceNo), invoiceAmount: Number(r.invoiceAmount) || 0, amount: Number(r.amount) || 0, journalId: str(r.journalId), lines: objs(r.lines), files: objs(r.files).map((f) => ({ id: str(f.id), kind: str(f.kind), name: str(f.name) })), decidedByName: str(r.decidedByName), decidedAt: str(r.decidedAt), decisionNote: str(r.decisionNote), mine: str(r.renderedBy) === ctx.uid })),
-                ack: { at: str(ack.at), byName: str(ack.byName), ref: str(ack.ref), date: str(ack.date), note: str(ack.note), fileName: str(ack.fileName), fileId: str(ack.fileId) },
+                ack: { at: str(ack.at), byName: str(ack.byName), ref: str(ack.ref), date: str(ack.date), note: str(ack.note), fileName: str(ack.fileName), fileId: str(ack.fileId), source: str(ack.source) },
                 history: objs(d.history).map((h) => ({ at: str(h.at), byName: str(h.byName), action: str(h.action), note: str(h.note), from: str(h.from), to: str(h.to) })),
                 returnReason: str(d.returnReason),
                 rejectReason: str(d.rejectReason),
@@ -2216,10 +2263,11 @@ export const purchaseOrderRoutes = {
             // The approver accepts the notice of personal responsibility (versioned and recorded with the approval).
             if (ctx.body.responsibilityAcknowledged !== true || Number(ctx.body.responsibilityVersion) !== RESPONSIBILITY_VERSION) throw new HttpError(400, 'Read the notice of responsibility and accept it before approving.');
             const note = oneLine(ctx.body.note, 300);
-            let prevId = '';
+            let prevId = '', toSupplier = false;
             const result = await mutate(ctx, 'po', doc.id, 'approve', async (d) => {
                 const chk = approverCheck(ctx, d);
                 if (!chk.ok) throw new HttpError(403, chk.why || 'You cannot approve this order now.');
+                needLivePrices(ctx, d, 'approved');
                 if (chk.testMode) bypass(ctx, 'prc.po.approver_authority');
                 const cur = currentStep(d)!;
                 const at = nowIso();
@@ -2234,6 +2282,8 @@ export const purchaseOrderRoutes = {
                         const prev = await getDoc(`${ordersPath(ctx.orgId)}/${str(d.amendOf)}`);
                         if (prev) {
                             prevId = prev.id;
+                            // The supplier got the version before by email, so it gets this one the same way at once.
+                            toSupplier = str(prev.data.sentMethod) === 'email';
                             const lines = objs(d.lines).map((l) => {
                                 const pl = objs(prev.data.lines).find((x) => Number(x.no) === Number(l.no));
                                 const got = Number(pl?.receivedQty) || 0;
@@ -2255,7 +2305,7 @@ export const purchaseOrderRoutes = {
                     await mutate(ctx, 'po', prevId, 'supersede', async () => ({ patch: { status: 'superseded', supersededBy: doc.id }, event: 'superseded', note: `Replaced by ${doc.id}`, label: `Superseded by ${doc.id}` })).catch(() => undefined);
                 }
                 const s = await orderSettings(ctx.orgId);
-                if (s.autoSend && str(result.status) === 'open') {
+                if ((s.autoSend && str(result.status) === 'open') || (toSupplier && ['open', 'partial'].includes(str(result.status)))) {
                     try {
                         await sendOrder(ctx, doc.id, 'email', true);
                     } catch (e) {
@@ -2321,6 +2371,8 @@ export const purchaseOrderRoutes = {
                 return { patch: { status: 'cancelled', cancelReason: reason,...(request.at?{maintenanceCancellationAcknowledgement:{at:nowIso(),by:ctx.uid,byName:nameOfUser(ctx.me),reason,supplierNotProcessedConfirmed:ctx.body.supplierNotProcessedConfirmed===true}}:{}),...(budget?.summary||{}) },atomicWrites:budget?.writes,event: 'cancelled', note: reason, label: 'Cancelled' };
             });
             await releaseRequisitions(ctx, doc.data, doc.id, 'order cancelled');
+            const untold = await (await import('./supplierDesk')).tellCancelled(ctx.org, doc.data, doc.id);
+            if (untold) await mutate(ctx, 'po', doc.id, 'cancel.notice', async () => ({ patch: { sendError: untold }, event: 'supplier not told of the cancellation', note: untold, label: untold })).catch(() => undefined);
             const cancelled=await getDoc(ordersPath(ctx.orgId)+'/'+doc.id);
             const request=o(cancelled?.data.maintenanceCancellationRequest);
             if(request.at&&str(request.woCode)){const {finalizeProcurementEarlyClosure}=await import('./maintenanceOperations');try{const closure=await finalizeProcurementEarlyClosure(ctx,str(request.woCode));return {...out,maintenanceClosure:closure||null};}catch(e){console.error('PO cancelled; maintenance closure requires retry',doc.id,e);return {...out,maintenanceClosurePending:true,maintenanceClosureNote:'PO cancelled. Maintenance must retry the final closure checks.'};}}

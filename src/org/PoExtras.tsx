@@ -122,6 +122,17 @@ export interface PoLite {
 
 const tone = (s: string) => (s === 'accepted' ? 'brand' : s === 'rejected' ? 'danger' : 'warn');
 
+// ----- Goods against a version the supplier never confirmed -----
+
+export function VersionCheck({ ver, had, checked, onChange }: { ver: number; had: number; checked: boolean; onChange: (v: boolean) => void }) {
+    return (
+        <div className='space-y-2 rounded-xl border border-amber-500/50 p-3 text-sm text-ink'>
+            <p>V{ver} replaced V{had}, but the supplier has not confirmed V{ver}. The goods may follow the old version.</p>
+            <div className='flex min-h-11 items-center gap-3'><Toggle label={`I compared the goods with V${ver}`} checked={checked} onChange={onChange} /><span>I compared the goods with V{ver}.</span></div>
+        </div>
+    );
+}
+
 // ----- Supplier acknowledgement -----
 
 export function AckPanel({ po, onDone }: { po: PoLite; onDone: (m: string) => void }) {

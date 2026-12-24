@@ -3,6 +3,7 @@ import { hasPerm, orgRoute } from './guards';
 import { orgUsers, record } from './org';
 import { requireProcurement } from './procurementSetup';
 import type { Step } from './purchaseOrders';
+import { escalateHours, pricesEnd } from '../src/shared/purchaseTiming';
 
 // ---------------------------------------------------------------------------
 // Cover for an approval that nobody acts on, without ever approving by itself.
@@ -52,10 +53,10 @@ export function escalationTarget(levels: Array<{ code: string; positionCode: str
     return (above.find((l) => !busy.has(l.code)) ?? above[0])?.positionCode ?? '';
 }
 
-const PLACES: Array<{ col: string; steps: (d: Obj) => Obj; put: (d: Obj, a: Obj) => Obj }> = [
+const PLACES: Array<{ col: string; steps: (d: Obj) => Obj; put: (d: Obj, a: Obj) => Obj; end?: (d: Obj) => string }> = [
     ...['procurement_orders', 'ap_invoices', 'ap_payments', 'receipt_adjustments', 'purchase_agreements', 'emergency_purchases', 'purchase_budget_requests', 'supplier_returns', 'supplier_advances', 'supplier_credits', 'petty_cash_vouchers', 'petty_cash_topups']
-        .map((c) => ({ col: c, steps: (d: Obj) => (str(d.status) === 'pending_approval' ? o(d.approval) : {}), put: (d: Obj, a: Obj) => ({ ...d, approval: a }) })),
-    { col: 'procurement_quotations', steps: (d) => (str(d.status) === 'recommended' && str(o(o(d.recommendation).waiver).status) === 'pending' ? o(o(d.recommendation).waiver) : {}), put: (d, a) => ({ ...d, recommendation: { ...o(d.recommendation), waiver: a } }) },
+        .map((c) => ({ col: c, steps: (d: Obj) => (str(d.status) === 'pending_approval' ? o(d.approval) : {}), put: (d: Obj, a: Obj) => ({ ...d, approval: a }), ...(c === 'procurement_orders' ? { end: pricesEnd } : {}) })),
+    { col: 'procurement_quotations', steps: (d) => (str(d.status) === 'recommended' && str(o(o(d.recommendation).waiver).status) === 'pending' ? o(o(d.recommendation).waiver) : {}), put: (d, a) => ({ ...d, recommendation: { ...o(d.recommendation), waiver: a } }), end: (d) => str(objs(d.quotes).find((q) => str(q.id) === str(o(d.recommendation).quoteId))?.validUntil) },
 ];
 
 /** Refreshes delegates and escalation on every approval in progress. Runs every few minutes and when a delegation changes. */
@@ -75,7 +76,9 @@ export async function refreshCover(orgId: string, deadline = Date.now() + 20_000
             const cur = steps[idx];
             const [delegates] = await delegatesFor(orgId, [cur], users);
             const waited = (Date.now() - Date.parse(since)) / 3_600_000;
-            const target = !cur.escalatedTo && waited >= authority.controls.escalateAfterHours && cur.positionCode !== 'TEST_MODE' ? escalationTarget(authority.levels, steps, cur.level) : '';
+            // Prices that end soon shorten the wait, so the decision can still be made in time.
+            const wait = escalateHours(authority.controls.escalateAfterHours, since, place.end?.(doc.data) ?? '', steps.filter((s) => s.status === 'pending').length);
+            const target = !cur.escalatedTo && waited >= wait && cur.positionCode !== 'TEST_MODE' ? escalationTarget(authority.levels, steps, cur.level) : '';
             const sameDelegates = JSON.stringify(cur.delegates ?? []) === JSON.stringify(delegates);
             if (sameDelegates && !target) continue;
             const next = steps.map((s, i) => (i === idx ? { ...s, delegates, ...(target ? { escalatedTo: target, escalatedAt: nowIso() } : {}) } : s));
@@ -84,7 +87,7 @@ export async function refreshCover(orgId: string, deadline = Date.now() + 20_000
                 if (target) out.escalated++;
                 if (!sameDelegates) out.delegated++;
                 const { audit } = await import('./audit');
-                await audit([{ category: 'workflow', action: target ? 'approval.escalated' : 'approval.delegates_updated', orgId, target: { type: place.col, id: doc.id, label: cur.level }, details: target ? `Level ${cur.level} waited ${Math.floor(waited)} hours; ${target} may now act too` : `Level ${cur.level}: ${delegates.map((x) => x.name).join(', ') || 'no delegate'}` }]);
+                await audit([{ category: 'workflow', action: target ? 'approval.escalated' : 'approval.delegates_updated', orgId, target: { type: place.col, id: doc.id, label: cur.level }, details: target ? `Level ${cur.level} waited ${Math.floor(waited)} hours${wait < authority.controls.escalateAfterHours ? ' and prices end soon' : ''}; ${target} may now act too` : `Level ${cur.level}: ${delegates.map((x) => x.name).join(', ') || 'no delegate'}` }]);
             }
         }
     }

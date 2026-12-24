@@ -77,6 +77,9 @@ export function unseal(key: Buffer, box: Obj, bound: string): string {
     return Buffer.concat([d.update(Buffer.from(str(box.data), 'base64')), d.final()]).toString('utf8');
 }
 
+/** How long the buyer asks prices to hold after closing (order settings; 30 days unless changed). */
+const validityAsked = async (orgId: string) => { const v = (await getDoc(`organizations/${orgId}/procurement_setup/orders`))?.data.quoteValidityDays; return Number.isInteger(v) ? Number(v) : 30; };
+
 // ----- The supplier's side -----
 
 interface Open { id: string; link: Doc; orgId: string; caseId: string; vendorId: string; org: Doc; kase: Doc; vendor: Doc }
@@ -171,7 +174,7 @@ export const supplierQuoteRoutes = {
             const [terms, incoterms, rates, saved] = await Promise.all([metaList('vendorPaymentTerms'), metaList('vendorIncoterms'), latestRates(str(x.org.data.currencyCode)), mine(x)]);
             return {
                 buyer: orgName(x.org), supplier: str(x.vendor.data.legalName), number: str(d.number), closingAt: str(review.closingAt), closed: closingPassed(d), sealed: review.sealed === true,
-                currencies: rates.list.length ? rates.list : [{ code: str(x.org.data.currencyCode), name: '' }], currency: str(x.vendor.data.currencyCode) || str(x.org.data.currencyCode),
+                currencies: rates.list.length ? rates.list : [{ code: str(x.org.data.currencyCode), name: '' }], currency: str(x.vendor.data.currencyCode) || str(x.org.data.currencyCode), validityDays: await validityAsked(x.orgId),
                 paymentTerms: terms.map((t) => ({ code: t.code, label: t.label })), incoterms: incoterms.map((t) => ({ code: t.code, label: t.label })), chargeTypes: CHARGE_TYPES, maxFiles: MAX_FILES,
                 // Only what the supplier needs to price: never budgets, cost centers, last prices or other suppliers.
                 lines: objs(d.lines).map((l) => ({ no: Number(l.no), item: str(l.itemName) || str(l.requirement), description: str(l.requirement), quantity: Number(l.quantity) || 0, unit: str(l.unit), dateRequired: str(l.dateRequired), service: str(l.type) === 'service' })),

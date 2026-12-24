@@ -6,7 +6,7 @@ import { Alert, Field, SelectField } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
 import { Badge, Button, Spinner, Toggle, useLoad } from '../admin/kit';
 import { Screen, useConfirm } from '../components/screen';
-import { FilePick } from './PoExtras';
+import { FilePick, VersionCheck } from './PoExtras';
 import { UnitAtReceipt, type OtherUnit } from './PurchaseControls';
 import { type Upload } from './fileTools';
 import { ReceiptPostingCheck, receiptPostingOf, type ReceiptPostingLine } from './PostingCheck';
@@ -59,6 +59,7 @@ interface Line {
     split: Array<{ code: string; name: string; pct: number }>;
 }
 interface Detail {
+    versionNotice: { ver: number; had: number } | null;
     poId: string;
     poNumber: string;
     vendorName: string;
@@ -91,6 +92,7 @@ function Receive({ d, onDone, onClose }: { d: Detail; onDone: (m: string) => voi
     const [other, setOther] = useState<Record<number, OtherUnit | undefined>>({});
     const moved = (no: number) => { const u = other[no]; return u && u.unit && Number(u.qty) > 0 ? { qty: 0, deliveredUnit: u.unit, deliveredQty: Number(u.qty) } : null; };
     const [problem, setProblem] = useState('');
+    const [compared, setCompared] = useState(false);
     const confirm = useConfirm();
     const open = d.lines.filter((l) => l.outstanding > 0);
     const given = open.map((l) => ({ no: l.no, qty: other[l.no] ? 0 : Number(qty[l.no]) || 0, materialId: mat[l.no] ?? '', ...(moved(l.no) ?? {}) })).filter((g) => g.qty > 0 || 'deliveredUnit' in g);
@@ -100,6 +102,7 @@ function Receive({ d, onDone, onClose }: { d: Detail; onDone: (m: string) => voi
         return { no: l.no, item: l.item, warehouse: l.kind === 'stock', type: l.kind === 'asset' ? 'asset' : 'material', costCenterId: l.costCenterId, costCenterCode: l.costCenterCode, costCenterName: l.costCenterName, glCode: l.kind === 'stock' || l.kind === 'asset' ? '' : l.debitGlCode, debitGlCode: l.debitGlCode, debitGlName: l.debitGlName, creditGlCode: l.creditGlCode, creditGlName: l.creditGlName, split: l.split?.length ? l.split : null };
     });
     const missing = [
+        d.versionNotice && !compared ? `That you compared the goods with V${d.versionNotice.ver}` : '',
         ref.trim().length < 2 ? 'The delivery note number' : '',
         !date || date > today() ? 'A delivery date that is not in the future' : '',
         !file ? "The supplier's delivery note document" : '',
@@ -115,6 +118,7 @@ function Receive({ d, onDone, onClose }: { d: Detail; onDone: (m: string) => voi
                     <X className='h-4 w-4' />
                 </button>
             </div>
+            {d.versionNotice && <VersionCheck ver={d.versionNotice.ver} had={d.versionNotice.had} checked={compared} onChange={setCompared} />}
             <Field id='ip-ref' label='Delivery note number *' value={ref} maxLength={40} onChange={(e) => setRef(e.target.value)} />
             <Field id='ip-date' label='Delivery date *' type='date' max={today()} value={date} onChange={(e) => setDate(e.target.value)} />
             <FilePick label='Delivery note document *' value={file} onPick={setFile} onError={setProblem} />
@@ -143,7 +147,7 @@ function Receive({ d, onDone, onClose }: { d: Detail; onDone: (m: string) => voi
                 disabled={missing.length > 0}
                 onClick={() =>
                     confirm.ask({ title: 'Record the delivery', message: <div className='space-y-2'><p>{`${given.length} line(s) on delivery note ${ref.trim()}. Stock and the ledger are posted now.`}</p><ReceiptPostingCheck lines={postingLines} /></div>, confirmLabel: 'Record delivery', acknowledge: 'The quantities were physically received and counted, and the delivery note is the supplier’s. I verified the warehouse or cost center and the GL account each line posts to.' }, async () => {
-                        const out = await callBackend<{ recNo?: string; inspectionId?: string }>(`${API}/receive`, { poId: d.poId, ref, date, note, lines: given, deliveryNote: { kind: 'delivery_note', ...file }, ...receiptPostingOf(postingLines) });
+                        const out = await callBackend<{ recNo?: string; inspectionId?: string }>(`${API}/receive`, { poId: d.poId, ref, date, note, lines: given, versionChecked: compared, deliveryNote: { kind: 'delivery_note', ...file }, ...receiptPostingOf(postingLines) });
                         onDone(`${out.recNo ?? 'Delivery'} recorded.${out.inspectionId ? ` The goods are in quarantine until ${out.inspectionId} is done.` : ''}`);
                     })
                 }

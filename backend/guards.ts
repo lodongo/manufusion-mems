@@ -571,5 +571,18 @@ export function orgRoute(name: string, permission: string | null, fn: (ctx: OrgC
         }
         return result;
     });
-    return Object.assign(guarded, { governanceMetadata: Object.freeze({ name, permission, kind: 'organization' as const } satisfies GovernanceHandlerMetadata) });
+    return Object.assign(guarded, { inner: fn, governanceMetadata: Object.freeze({ name, permission, kind: 'organization' as const } satisfies GovernanceHandlerMetadata) });
+}
+
+/**
+ * Runs another organization route for the person already signed in, under that route's own permission, module and record
+ * rules. Used where one action builds on another (a signed copy reads a record exactly as its own screen may).
+ */
+export async function runAs(ctx: OrgContext, route: unknown, body: Record<string, unknown>): Promise<Record<string, unknown>> {
+    const h = (Array.isArray(route) ? route[0] : route) as { inner?: (c: OrgContext) => Promise<unknown>; governanceMetadata?: GovernanceHandlerMetadata } & ((c: unknown) => Promise<unknown>);
+    const permission = h.governanceMetadata?.permission ?? '';
+    if (permission && ctx.role !== 'org_super_admin' && !hasPerm(permission.startsWith('ADM.') ? ctx.directPermissions : ctx.permissions, permission)) throw new HttpError(403, 'You do not have permission to do this.');
+    const off = permission ? moduleDisableReason(h.governanceMetadata!.name, permission, ctx.org.data.modules) : '';
+    if (off) throw new HttpError(403, off);
+    return (await (h.inner ?? h)({ ...ctx, body })) as Record<string, unknown>;
 }

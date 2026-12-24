@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { FileText, PackageCheck, Printer } from 'lucide-react';
+import { FileText, PackageCheck } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { workspaceNavigate as navigate } from '../lib/route';
 import { Alert, Field, SelectField } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
 import { Badge, Button, Spinner, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
-import { downloadReportPdf } from '../lib/report';
+import { SignedCopyButton } from './SignedCopy';
 import { ConfirmBox, StepSection } from './materialCreateUi';
 import CostSplitEditor, { splitRowProblems, splitRows, type CostCenterOption, type SplitRow } from './CostSplitEditor';
 
@@ -67,30 +67,6 @@ function PostingReview({ preview, names, loading, confirmed, onConfirm, split, o
     );
 }
 const postingBody = (p: Preview) => ({ costCenterId: p.costCenter.id, total: p.total, lines: p.lines.map((l) => ({ key: l.key, expenseGlCode: l.expenseGlCode })) });
-
-export async function voucherPdf(v: Voucher) {
-    await downloadReportPdf({
-        title: `${v.number} Stores Issue Voucher`,
-        subtitle: `${v.workOrderId} ${v.workOrderTitle} · ${v.statusLabel}`,
-        fileName: v.number,
-        sections: [
-            {
-                heading: 'Voucher',
-                facts: [
-                    ['Work order', `${v.workOrderId} ${v.workOrderTitle}`.trim()],
-                    ['Warehouse', `${v.warehouseCode} ${v.warehouseName}`.trim()],
-                    ['Needed by', v.requiredDate],
-                    ['Raised by', `${v.requestedByName} · ${fmtDate(v.createdAt)}`],
-                    ['Collected by', v.receivedByName],
-                    ['Status', v.statusLabel],
-                ],
-            },
-            { heading: 'Materials', table: { head: ['Line', 'Task', 'Material', 'Description', 'Requested', 'Issued', 'Unit'], body: v.lines.map((l) => [String(l.no), l.taskName, l.materialNumber, l.materialName, String(l.qty), String(l.issuedQty), l.uom]) } },
-            ...(v.issues.length ? [{ heading: 'Goods issues posted', table: { head: ['Goods issue', 'Journal', 'Task', 'When', 'Issued by'], body: v.issues.map((i) => [i.goodsIssueId, i.journalId || 'Not posted', i.taskId, fmtDate(i.at), i.byName]) } }] : []),
-            { heading: 'Signatures', facts: [['Issued by (stores)', ''], ['Received by', v.receivedByName], ['Date', '']] },
-        ],
-    });
-}
 
 // ----- On the work order: raise and follow vouchers -----
 
@@ -282,7 +258,7 @@ export function VoucherDetail({ id, onBack, stores = false }: { id: string; onBa
                     <p className='flex min-w-0 items-center gap-2'><span className='truncate font-mono text-sm font-semibold text-ink'>{v.number}</span><Badge tone={tone(v.status)}>{v.statusLabel}</Badge></p>
                     <p className='truncate text-xs text-muted'>{v.workOrderId} {v.workOrderTitle} · {v.warehouseCode}</p>
                 </div>
-                <Button variant='secondary' aria-label='Download voucher PDF' onClick={() => void voucherPdf(v).catch((e) => setFailure(msg(e)))}><Printer className='h-4 w-4' /><span className='hidden sm:inline'>Print</span></Button>
+                <SignedCopyButton kind='voucher_siv' id={v.id} compact />
                 {v.can?.issue && <Button busy={busy} onClick={() => void issue()}>Issue</Button>}
             </div>
             {done && <Alert tone='success'>{done}</Alert>}
