@@ -1,3 +1,4 @@
+import { needClear } from './supplierScreening';
 import { HttpError, getDoc, listDocs, nowIso, randomId, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { bypass } from './testModeCore';
@@ -82,6 +83,7 @@ export const purchaseExceptionRoutes = {
             if (!lines.length) throw new HttpError(400, 'Add at least one item.');
             const vendor = await getDoc(`${vendorsPath(ctx.orgId)}/${/^[A-Za-z0-9_-]{1,120}$/.test(str(b.vendorId)) ? str(b.vendorId) : '_'}`);
             if (!vendor || str(vendor.data.status) !== 'approved' || !bankVerified(vendor.data)) throw new HttpError(409, 'An emergency is bought only from an approved supplier with verified bank details.');
+            await needClear(ctx.orgId, vendor);
             const rules = await rulesForLines(ctx.orgId, lines);
             if (rules.locked) throw new HttpError(409, rules.locked);
             return withLock(ctx.orgId, `emergency_${ccId}`, async () => {

@@ -26,23 +26,26 @@
     "test:budget-preparation": "node --import tsx --test backend/budgetPolicy.test.ts backend/budgetPreparation.test.ts backend/budgetCycleSetup.test.ts backend/orgGlBaseline.test.ts backend/ccGlSelection.test.ts"
   },
   "dependencies": {
+    "@google-cloud/storage": "^7.18.0",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "exceljs": "^4.4.0",
     "firebase": "^11.0.0",
+    "google-auth-library": "^10.0.0",
+    "jspdf": "^2.5.2",
+    "jspdf-autotable": "^3.8.4",
     "lucide-react": "^0.469.0",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "jspdf": "^2.5.2",
-    "qrcode": "^1.5.4",
-    "pdf-lib": "^1.17.1",
-    "jspdf-autotable": "^3.8.4",
-    "exceljs": "^4.4.0",
-    "@google-cloud/storage": "^7.18.0",
-    "google-auth-library": "^10.0.0",
     "tsx": "^4.20.0"
   },
   "optionalDependencies": {
     "@rollup/rollup-linux-x64-gnu": "^4.0.0"
   },
   "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/qrcode": "^1.5.5",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.0",
@@ -50,9 +53,7 @@
     "postcss": "^8.4.0",
     "tailwindcss": "^3.4.0",
     "typescript": "^5.7.0",
-    "vite": "^6.0.0",
-    "@types/node": "^22.15.0",
-    "@types/qrcode": "^1.5.5"
+    "vite": "^6.0.0"
   },
   "description": "MEMS source recovery with portable Cloud Run hosting and Firebase Auth/Firestore"
 }

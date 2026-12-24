@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
 import { HttpError, deleteDoc, getDoc, isObj, listDocs, nowIso, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
+import { needsLatin } from '../src/shared/nameScreening';
+import { needClear, ownersOf, standing } from './supplierScreening';
 import { bypass } from './testModeCore';
 import { record } from './org';
 import { nextOrgCounter } from './positions';
@@ -244,11 +246,33 @@ async function readVendor(ctx: OrgContext, b: Obj, m: AllMeta): Promise<Obj> {
         },
         conflict,
         conflictNotes: cleanText(b.conflictNotes).slice(0, 600),
-        sanctionsScreened: b.sanctionsScreened === true,
+        owners: readOwners(b.owners),
+        ownersComplete: b.ownersComplete === true,
         riskCode: risk?.code ?? '',
         riskLabel: risk?.label ?? '',
         riskNotes: cleanText(b.riskNotes).slice(0, 600),
     };
+}
+
+/** Owners holding 25% or more (through any chain of companies) and every director. */
+function readOwners(raw: unknown): Obj[] {
+    const list = objs(raw).filter((x) => oneLine(x.name, 120)), seen = new Set<string>();
+    if (list.length > 40) throw new HttpError(400, 'List up to 40 owners and directors.');
+    return list.map((x, i) => {
+        const name = oneLine(x.name, 120), at = `Owner or director ${i + 1}`, role = str(x.role), kind = str(x.kind), share = x.share === null || x.share === undefined || String(x.share).trim() === '' ? null : Number(x.share);
+        if (name.length < 3) throw new HttpError(400, `${at}: enter the full name.`);
+        if (needsLatin(name)) throw new HttpError(400, `${at}: enter the name in Latin letters, as in the passport or register.`);
+        if (!['owner', 'director'].includes(role) || !['person', 'company'].includes(kind)) throw new HttpError(400, `${at}: choose owner or director, and person or company.`);
+        if (share !== null && !(share > 0 && share <= 100)) throw new HttpError(400, `${at}: enter a share between 0 and 100%.`);
+        const key = `${name.toUpperCase()}|${role}`;
+        if (seen.has(key)) throw new HttpError(400, `${at}: listed twice.`);
+        seen.add(key);
+        return { name, role, kind, country: oneLine(x.country, 60), share };
+    });
+}
+async function screeningOf(orgId: string, doc: Doc) {
+    if (!['pending_approval', 'approved', 'suspended'].includes(str(doc.data.status))) return null;
+    try { return await standing(orgId, doc); } catch { return { state: 'unchecked' as const, why: 'The official lists could not be read just now.' }; }
 }
 
 const overridesOf = (d: Obj) => objs(d.overrides);
@@ -292,7 +316,8 @@ function gapsOf(d: Obj, m: AllMeta): string[] {
     need(!!str(d.riskCode), 'Risk rating');
     need(str(d.conflict) === 'none' || str(d.conflict) === 'declared', 'Conflict of interest answer');
     if (str(d.conflict) === 'declared') need(cleanText(d.conflictNotes).length >= 10, 'Details of the conflict of interest');
-    need(d.sanctionsScreened === true, 'Sanctions and exclusion list screening confirmed');
+    need(objs(d.owners).length > 0 && d.ownersComplete === true, 'Owners holding 25% or more, and directors');
+    need(!needsLatin(str(d.legalName)) || (!!str(d.tradeName) && !needsLatin(str(d.tradeName))), 'Trading name in Latin letters, so that the name can be compared with official lists');
 
     const docs = objs(d.documents);
     for (const t of m.documents) {
@@ -517,7 +542,8 @@ export const vendorRoutes = {
                 })),
                 canSla: can(ctx, 'PRC.vendors.sla') && ['approved', 'suspended'].includes(str(d.status)),
                 canSrm: can(ctx, 'PRC.vendors.manage') && str(d.status) === 'approved',
-                sanctionsScreened: d.sanctionsScreened === true,
+                owners: ownersOf(d), ownersComplete: d.ownersComplete === true,
+                screening: await screeningOf(ctx.orgId, doc),
                 riskCode: str(d.riskCode),
                 riskNotes: str(d.riskNotes),
                 documents: objs(d.documents).map((x) => ({ id: str(x.id), typeCode: str(x.typeCode), typeName: str(x.typeName), number: str(x.number), expiry: str(x.expiry), expires: x.expires === true, name: str(x.name), type: str(x.type), size: Number(x.size) || 0, uploadedAt: str(x.uploadedAt), uploadedBy: str(x.uploadedBy) })),
@@ -582,6 +608,7 @@ export const vendorRoutes = {
                 if (str(d.status) === 'returned') {
                     if (str(d.legalName) !== str(v.legalName)) sensitive.push('legal name');
                     if (str(d.taxPin) !== str(v.taxPin)) sensitive.push('tax PIN');
+                    if (JSON.stringify(ownersOf(d)) !== JSON.stringify(ownersOf(v))) sensitive.push('owners or directors');
                     if (JSON.stringify(o(d.bank)) !== JSON.stringify(o(v.bank))) sensitive.push('bank details');
                     if (str(d.classCode) !== str(v.classCode) || str(d.sourcingCode) !== str(v.sourcingCode)) sensitive.push('class or sourcing channel');
                 }
@@ -799,6 +826,7 @@ export const vendorRoutes = {
                 if (gaps.length) throw new HttpError(409, `${gaps.join('; ')}. Return the vendor for a current document.`);
                 if (!bankVerified(d)) throw new HttpError(409, 'The bank details are not verified. The Supplier Bank Verifier confirms them with the supplier first.');
                 if (str(o(d.bankVerification).by) === ctx.uid && !bypass(ctx, 'prc.vendors.bank_verifier_independence')) throw new HttpError(403, 'You verified the bank details, so someone else must approve this vendor.');
+                await needClear(ctx.orgId, { id, data: d as Doc['data'] } as Doc);
                 if (overridesOf(d).some((x) => x.resolved !== true) && ctx.body.acknowledgeOverrides !== true) throw new HttpError(409, 'This vendor has a temporary document override. Confirm that you accept it.');
                 return { patch: { status: 'approved', approvedAt: nowIso(), approvedBy: ctx.uid, approvedByName: nameOfUser(ctx.me), returnReason: '' }, event: 'approved', label: 'Vendor approved', note };
             });

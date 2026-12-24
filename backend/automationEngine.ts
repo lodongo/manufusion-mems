@@ -420,6 +420,27 @@ async function executeApprovalCover(mode: 'scheduled' | 'manual', deadline: numb
     return result;
 }
 
+// ===== Supplier screening =====
+// Loads the official sanctions and exclusion lists once a day, then compares every supplier whose names or lists changed.
+
+const SCREEN_JOB_ID = 'prc.supplier-screening';
+const SCREEN_STATE = 'system/supplier_screening_state';
+async function executeScreening(mode: 'scheduled' | 'manual', deadline: number) {
+    const startedAt = nowIso(), prior = (await getDoc(SCREEN_STATE))?.data ?? {}, { SOURCES, refreshList, listState } = await import('./screeningLists'), { screenOrg } = await import('./supplierScreening');
+    const result = { loaded: 0, failed: 0, organizations: 0, compared: 0, waiting: 0, resumeFrom: '' };
+    for (const s of SOURCES) { if (Date.now() > deadline - 30_000) break; const r = await refreshList(s.key); if (r === 'loaded') result.loaded++; if (r === 'failed') result.failed++; }
+    const orgs = (await listDocs('organizations')).filter((o) => !['suspended', 'pending_approval', 'rejected'].includes(str(o.data.status))).map((o) => o.id).sort(), cursor = str(prior.cursor);
+    for (const org of orgs.filter((x) => !cursor || x >= cursor)) {
+        if (Date.now() > deadline - 5000) { result.resumeFrom = org; break; }
+        try { const r = await screenOrg(org, deadline - 3000); result.organizations++; result.compared += r.compared; result.waiting += r.waiting; if (!r.done) { result.resumeFrom = org; break; } } catch (e) { result.failed++; console.warn('Supplier screening failed', org, e instanceof Error ? e.message : ''); }
+    }
+    const completedAt = nowIso(), old = (await listState()).sources.filter((s) => s.stale).map((s) => s.name);
+    const error = old.length ? `Out of date: ${old.join(', ')}` : result.failed ? 'Some steps failed; retry on the next run.' : '';
+    await writeDoc(SCREEN_STATE, { ...prior, lastStartedAt: startedAt, cursor: result.resumeFrom, ...(result.resumeFrom ? {} : { lastCompletedAt: completedAt }), lastResult: result, lastError: error, lastErrorAt: error ? completedAt : '' });
+    if (result.loaded || result.compared || result.failed) await writeDoc(`${RUNS_COL}/${startedAt.replace(/[^0-9]/g, '')}_${randomId(4)}`, { jobId: SCREEN_JOB_ID, mode, status: result.failed ? 'failed' : 'success', startedAt, completedAt, ...result, summary: `${result.loaded} list(s) loaded, ${result.compared} supplier(s) compared, ${result.waiting} waiting for a decision` }, { exists: false });
+    return result;
+}
+
 // ===== Job registry =====
 // One shared, OIDC-verified heartbeat drives every job. Each job decides whether it is due, runs under its own lock for
 // the tick, keeps its own state and history, and fails on its own without stopping the others.
@@ -496,6 +517,11 @@ const JOBS: Job[] = [
         id: COVER_JOB_ID,
         due: async (at) => { const st = (await getDoc(COVER_STATE))?.data ?? {}; return !!str(st.cursor) || at.getTime() - (Date.parse(str(st.lastCompletedAt)) || 0) >= 15 * 60_000; },
         run: (mode, deadline) => executeApprovalCover(mode, deadline),
+    },
+    {
+        id: SCREEN_JOB_ID,
+        due: async (at) => { const st = (await getDoc(SCREEN_STATE))?.data ?? {}; return !!str(st.cursor) || at.getTime() - (Date.parse(str(st.lastCompletedAt)) || 0) >= 60 * 60_000; },
+        run: (mode, deadline) => executeScreening(mode, deadline),
     },
     {
         id: PA_JOB_ID,

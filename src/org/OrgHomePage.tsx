@@ -97,6 +97,10 @@ const Purchases = lazy(() => import('./Purchases'));
 const PurchaseControls = lazy(() => import('./PurchaseControls'));
 const ApprovalDelegates = lazy(() => import('./ApprovalDelegates'));
 const SignedCopies = lazy(() => import('./SignedCopy'));
+const SupplierScreening = lazy(() => import('./SupplierScreening'));
+const SupplierConduct = lazy(() => import('./SupplierConduct'));
+const Tenders = lazy(() => import('./Tenders'));
+const ProcurementCompliance = lazy(() => import('./ProcurementCompliance'));
 const ProjectManagement = lazy(() => import('./prj/ProjectManagement'));
 
 type Module = OrgContextData['modules'][number];
@@ -168,7 +172,10 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Service catalog', path: 'service_catalog', permission: 'PRC.view' },
         { label: 'Asset catalog', path: 'asset_dictionary', permission: 'AST.catalog.view' },
         { label: 'Vendors', path: 'procurement_vendors', permission: 'PRC.vendors.view' },
+        { label: 'Supplier screening', path: 'supplier_screening', anyPermission: ['PRC.screening.decide', 'PRC.screening.senior', 'PRC.vendors.view'], hint: 'Sanctions and exclusion lists' },
+        { label: 'Supplier conduct', path: 'supplier_conduct', anyPermission: ['PRC.conduct.review', 'PRC.vendors.view'], hint: 'Code of conduct and high-risk questions' },
         { label: 'Quotations', path: 'procurement_quotations', permission: 'PRC.quotes.view' },
+        { label: 'Tenders', path: 'tenders', anyPermission: ['PRC.quotes.view', 'PRC.tender.publish', 'PRC.complaint.decide'], hint: 'Public tenders and complaints' },
         { label: 'Purchase agreements', path: 'procurement_agreements', permission: 'PRC.agreements.view' },
         { label: 'Supplier evaluation', path: 'procurement_srm', permission: 'PRC.srm.view' },
         { label: 'Purchase requisitions', path: 'procurement_requisitions', everyone: true },
@@ -180,6 +187,7 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Budget requests', path: 'purchase_budgets', anyPermission: ['PRC.budget.approve', 'PRC.po.manage'] },
         { label: 'Approval delegates', path: 'approval_delegates', permission: 'PRC.approval.delegate' },
         { label: 'Signed copies', path: 'signed_copies', everyone: true, hint: 'Every signed print, its access code and checks' },
+        { label: 'Compliance', path: 'procurement_compliance', permission: 'PRC.compliance.view', hint: 'Each requirement, its control and the evidence' },
         { label: 'Procurement dashboard', path: 'procurement_dashboard', everyone: true },
         { label: 'Journals', path: 'fin_journal', everyone: true },
         { label: 'Buyer groups', path: 'procurement_buyers', permission: 'PRC.buyers.manage' },
@@ -498,6 +506,10 @@ export default function OrgHomePage({
     else if (activeMenu && (['goods_checks', 'supplier_returns', 'emergency_purchases', 'petty_cash', 'purchase_budgets', 'fin_advances'] as const).some((x) => x === section)) content = <PurchaseControls key={`${section}/${id ?? ''}`} area={section as 'goods_checks'} id={id} />;
     else if (activeMenu && section === 'approval_delegates') content = <ApprovalDelegates />;
     else if (activeMenu && section === 'signed_copies') content = <SignedCopies />;
+    else if (activeMenu && section === 'supplier_screening') content = <SupplierScreening key={id || 'list'} id={id} />;
+    else if (activeMenu && section === 'supplier_conduct') content = <SupplierConduct key={id || 'list'} id={id} />;
+    else if (activeMenu && section === 'tenders') content = <Tenders key={id || 'list'} id={id} />;
+    else if (activeMenu && section === 'procurement_compliance') content = <ProcurementCompliance />;
     else if (activeMenu && section === 'procurement_setup') content = <ProcurementSetup back='organization_home' />;
     else if (activeMenu && section === 'procurement_vendors') content = <Vendors id={id} sub={sub} />;
     else if (activeMenu && section === 'procurement_quotations') content = <Quotations id={id} />;

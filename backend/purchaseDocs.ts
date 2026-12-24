@@ -108,6 +108,7 @@ function actionsFor(ctx: OrgContext, k: KindKey, d: Obj): { list: string[]; why:
 }
 const strings = (v: unknown) => (Array.isArray(v) ? v.map(str) : []);
 
+export { visible as controlVisible };
 async function visible(ctx: OrgContext, k: KindKey, d: Obj, acts = actionsFor(ctx, k, d)): Promise<boolean> {
     if (ctx.role === 'org_super_admin' || str(d.createdBy) === ctx.uid || str(d.custodianUid) === ctx.uid || acts.list.length) return true;
     for (const p of KINDS[k].view) if (can(ctx, p) && (!p.startsWith('FIN.') || (await leAllowed(ctx, p, str(d.legalEntityId))))) return true;

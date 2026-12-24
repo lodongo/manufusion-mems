@@ -15,3 +15,7 @@ export function GateIntro({ heading, children }: { heading: string; children: Re
     return <><ShieldCheck className='h-10 w-10 text-brand' /><div><h2 className='text-base font-semibold'>{heading}</h2><p className='text-sm text-soft'>{children}</p></div></>;
 }
 export const OnlyYou = ({ children }: { children: ReactNode }) => <p className='flex items-center gap-2 text-xs text-muted'><Lock className='h-4 w-4 shrink-0' /> {children}</p>;
+/** The code of conduct, folded until it is wanted; it is always complete. */
+export function ConductText({ clauses, open = false }: { clauses: Array<{ title: string; text: string }>; open?: boolean }) {
+    return <details open={open} className='text-sm'><summary className='flex min-h-11 cursor-pointer items-center text-brand'>Read the code ({clauses.length} points)</summary><ol className='space-y-3'>{clauses.map((c, i) => <li key={c.title}><p className='font-semibold text-ink'>{i + 1}. {c.title}</p><p className='text-soft'>{c.text}</p></li>)}</ol></details>;
+}

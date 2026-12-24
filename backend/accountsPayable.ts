@@ -1,3 +1,4 @@
+import { needClear } from './supplierScreening';
 import { HttpError, fieldEq, getDoc, listDocs, nowIso, runQuery, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { record } from './org';
@@ -760,6 +761,7 @@ export const apRoutes = {
                 if (docs.some(({ doc }) => str(doc!.data.vendorId) !== str(first.vendorId) || str(doc!.data.currency) !== str(first.currency) || str(doc!.data.legalEntityId) !== str(first.legalEntityId))) throw new HttpError(400, 'A payment is for one supplier, in one currency and from one legal entity.');
                 const vendor = await getDoc(`${vendorsPath(ctx.orgId)}/${str(first.vendorId)}`);
                 if (!vendor || str(vendor.data.status) !== 'approved' || !bankVerified(vendor.data)) throw new HttpError(409, 'The supplier must be approved and its bank details verified by a second person before it is paid.');
+                await needClear(ctx.orgId, vendor);
                 const { openBalances } = await import('./supplierBalances');
                 const waiting = await openBalances(ctx.orgId, docs.map(({ doc }) => doc!.data));
                 if (waiting.length) throw new HttpError(409, `Set ${waiting.map((x) => x.id).join(', ')} against the invoice first, so the supplier is not paid twice (Accounts payable, Credits and advances).`);
@@ -830,6 +832,7 @@ export const apRoutes = {
                     // The supplier's bank details may have changed since the payment was prepared.
                     const vendor = await getDoc(`${vendorsPath(ctx.orgId)}/${str(d.vendorId)}`);
                     if (!vendor || str(vendor.data.status) !== 'approved' || !bankVerified(vendor.data)) throw new HttpError(409, "The supplier's bank details changed or are not verified. Verify them before this payment is released.");
+                    await needClear(ctx.orgId, vendor);
                     let bookedBase = 0, fxCc = '';
                     for (const a of objs(d.invoices)) {
                         const inv = await getDoc(`${P(ctx.orgId).invoices}/${str(a.id)}`);

@@ -19,7 +19,7 @@ test('server: waiver on recommend, chart of authority route, independence, rejec
     assert.match(q, /You recommended this quotation, so someone else must approve the waiver/);
     assert.match(q, /a different person must approve this one/);
     assert.match(q, /orgRoute\('org\.procurement\.quotes\.waiver\.decide', 'PRC\.quotes\.waiver'/);
-    assert.match(q, /status: 'sourcing', recommendation: null, rev: \(Number\(d\.rev\) \|\| 0\) \+ 1, lastWaiver/);
+    assert.match(q, /status: 'sourcing', recommendation: null, awardNotice: null, rev: \(Number\(d\.rev\) \|\| 0\) \+ 1, lastWaiver/);
     const po = read('backend/purchaseOrders.ts');
     assert.match(po, /const blocked = waiverBlock\(d\);\n\s+if \(blocked\) throw new HttpError\(409, blocked\);/);
     assert.match(po, /!waiverBlock\(c\.data\)/);

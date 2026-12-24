@@ -50,10 +50,19 @@ const view = await supplier('load', { token: tokens.V1, session: s1 });
 assert.ok(!JSON.stringify(view).includes('400000') && !JSON.stringify(view).includes('Supplier 2'), 'budgets and other suppliers stay hidden');
 const today = new Date().toISOString().slice(0, 10), later = new Date(Date.now() + 40 * 86_400_000).toISOString().slice(0, 10);
 const quote = (price) => ({ ref: 'Q-1', date: today, validUntil: later, currency: 'KES', paymentTermsCode: view.paymentTerms?.[0]?.code ?? '', incotermCode: view.incoterms?.[0]?.code ?? '', vatIncluded: false, leadTimeDays: 14, warrantyMonths: 12, charges: [], lines: [{ no: 10, unitPrice: price, quantity: 2, compliance: 'full' }], files: [{ name: 'q.pdf', type: 'application/pdf', data: 'data:application/pdf;base64,JVBERi0xLjQK' }], keepFiles: [], accurate: true });
-const a = await supplier('save', { token: tokens.V1, session: s1, ...quote(390123) });
+assert.ok(view.conduct.length > 5, 'the code of conduct comes with the first quotation');
+assert.match((await supplier('save', { token: tokens.V1, session: s1, ...quote(390123) })).error, /code of conduct/);
+const sign = { conduct: true, signer: 'Jane Seller' };
+const a = await supplier('save', { token: tokens.V1, session: s1, ...quote(390123), ...sign });
 assert.equal(a.code, 200, JSON.stringify(a));
 assert.equal((await supplier('save', { token: tokens.V1, session: s1, ...quote(380123) })).submission, 2, 'revised before closing');
-assert.equal((await supplier('save', { token: tokens.V2, session: s2, ...quote(370456) })).code, 200);
+assert.equal((await supplier('save', { token: tokens.V2, session: s2, ...quote(370456), ...sign })).code, 200);
+assert.equal((await supplier('load', { token: tokens.V1, session: s1 })).conduct, null, 'signed once');
+// A supplier that will not quote says so itself.
+const s3 = await signIn('V3');
+assert.equal((await supplier('decline', { token: tokens.V3, session: s3, name: 'Tom Seller', reason: 'No stock this month' })).code, 200);
+assert.equal(kase().invites.find((i) => i.vendorId === 'V3').status, 'declined');
+assert.equal((await supplier('decline', { token: tokens.V1, session: s1, name: 'Jane Seller', reason: 'Changed our mind' })).code, 409);
 // Nobody can read a price: not on screen, not in the stored case, not in the stored submission.
 const everything = JSON.stringify([await listDocs(r + '/procurement_quotations'), await listDocs(`${r}/procurement_quotations/${id}/sealed`), await listDocs(`${r}/procurement_quotations/${id}/sealed_files`), await call('get', 'BUYER', { id })]);
 assert.ok(!everything.includes('380123') && !everything.includes('370456'));
@@ -69,7 +78,7 @@ await assert.rejects(() => call('opening/confirm', 'OPEN1', { id, confirm: true 
 assert.equal((await call('opening/confirm', 'OPEN2', { id, confirm: true })).opened, true);
 let d = kase();
 assert.deepEqual(d.quotes.map((q) => [q.vendorId, q.lines[0].unitPrice, q.submission]).sort(), [['V1', 380123, 2], ['V2', 370456, 1]]);
-assert.equal(d.opening.record.length, 2); assert.equal(d.invites.find((i) => i.vendorId === 'V3').status, 'no_response');
+assert.equal(d.opening.record.length, 2); assert.equal(d.invites.find((i) => i.vendorId === 'V3').status, 'declined');
 assert.equal((await listDocs(`${r}/procurement_quotations/${id}/files`)).length >= 2, true, 'documents opened with the prices');
 
 // The seal itself: another key, another case or a changed byte never opens.

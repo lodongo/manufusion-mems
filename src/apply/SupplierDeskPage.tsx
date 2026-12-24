@@ -5,7 +5,9 @@ import { Alert, Field, TextArea } from '../components/ui';
 import { Badge, Button, Spinner, Toggle } from '../admin/kit';
 import { messageOf } from '../components/screen';
 import { AccessCode, savePdf, type Issued } from '../org/SignedCopy';
-import { GateIntro, OnlyYou, SecureFrame } from './SecureGate';
+import { ConductText, GateIntro, OnlyYou, SecureFrame } from './SecureGate';
+import { FilePick } from '../org/PoExtras';
+import type { Upload } from '../org/fileTools';
 
 // Public page of a supplier: its purchase order, always in the version in force, or a request to keep its prices.
 
@@ -17,6 +19,7 @@ interface Loaded extends Omit<Intro, 'email'> {
     order?: { id: string; ver: number; sentAt: string; currency: string; total: number; charges: Array<{ label: string; amount: number }>; grandTotal: number; paymentTerms: string; notes: string; delivered: boolean; lines: OLine[]; ack: { at: string; byName: string } | null; query: { at: string; note: string } | null; replaces: number; reason: string; changes: Array<{ no: number; item: string; what: string; changes: Array<{ label: string; from: string; to: string }> }> } | null;
     coming?: { ver: number; approved: boolean } | null;
     versions?: Array<{ id: string; ver: number; sentAt: string; current: boolean; label: string }>;
+    conduct?: { signed: boolean; signedAt: string; clauses: Array<{ title: string; text: string }>; answers: string; questions: Array<{ id: string; subject: string; text: string; proof: boolean }>; given: Array<{ id: string; answer: string; note: string; fileId?: string }>; returnReason: string };
     price?: { currency: string; until: string; wish: string; status: string; sent: boolean; answered: string; lines: Array<{ no: number; item: string; quantity: number; unit: string; price: number }> };
 }
 const fmt = (n: number, cur = '') => `${cur ? `${cur} ` : ''}${n.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
@@ -101,6 +104,42 @@ function PriceView({ d, send, problem, busy }: { d: Loaded; send: Send; problem:
     );
 }
 
+type Given = { answer: string; note: string; file: Upload | null; fileId: string };
+function ConductView({ d, send, problem, busy, onError }: { d: Loaded; send: Send; problem: string; busy: boolean; onError: (m: string) => void }) {
+    const c = d.conduct!;
+    const [name, setName] = useState('');
+    const [title, setTitle] = useState('');
+    const [sure, setSure] = useState(false);
+    const [given, setGiven] = useState<Record<string, Given>>(() => Object.fromEntries(c.questions.map((q) => { const g = c.given.find((x) => x.id === q.id); return [q.id, { answer: g?.answer ?? '', note: g?.note ?? '', file: null, fileId: g?.fileId ?? '' }]; })));
+    const put = (id: string, p: Partial<Given>) => setGiven({ ...given, [id]: { ...given[id], ...p } });
+    const signing = !c.signed, asking = c.signed && c.questions.length > 0;
+    const open = asking ? c.questions.filter((q) => { const g = given[q.id]; return !g.answer || (q.proof && g.answer === 'yes' && !g.file && !g.fileId) || (g.answer !== 'yes' && g.note.trim().length < 5); }).length : 0;
+    const missing = [open ? `${open} question(s)` : '', name.trim().length < 3 ? 'Your name' : '', !sure ? 'Your confirmation' : ''].filter(Boolean);
+    const go = () => { void send(signing ? { action: 'sign', name, title, confirm: sure } : { action: 'answers', name, confirm: sure, answers: c.questions.map((q) => ({ id: q.id, answer: given[q.id].answer, note: given[q.id].note, fileId: given[q.id].fileId, ...(given[q.id].file ? { file: given[q.id].file } : {}) })) }).then(() => setSure(false)); };
+    if (!signing && !asking) return <SecureFrame issuer={d.buyer} title='Supplier code of conduct'><div className='space-y-2 text-center'><CheckCircle2 className='mx-auto h-12 w-12 text-emerald-500' /><p className='text-base font-semibold'>Thank you. Nothing else is needed.</p><p className='text-sm text-soft'>Signed on {day(c.signedAt)}.{c.answers === 'answered' ? ` ${d.buyer} reviews your answers.` : ''}</p></div><ConductText clauses={c.clauses} /></SecureFrame>;
+    return (
+        <SecureFrame issuer={d.buyer} title={signing ? 'Supplier code of conduct' : 'How you work'} note={d.supplier}
+            footer={<>{problem && <Alert tone='error'>{problem}</Alert>}{missing.length > 0 && <p className='text-xs text-soft'>Still needed: {missing.join('; ')}</p>}<Button className='w-full' busy={busy} disabled={!!missing.length} onClick={go}>{signing ? 'Sign' : 'Send the answers'}</Button></>}>
+            {signing ? <section className='rounded-2xl border border-line bg-panel p-4'><ConductText clauses={c.clauses} open /></section> : <>
+                {c.returnReason && <Alert tone='warn'>{d.buyer} asks you to correct this: {c.returnReason}</Alert>}
+                <p className='text-sm text-soft'>{c.questions.length} questions. Attach proof where asked, up to 450 KB for each file.</p>
+                {c.questions.map((q, i) => { const g = given[q.id]; return (
+                    <section key={q.id} className='space-y-3 rounded-2xl border border-line bg-panel p-4'>
+                        <p className='text-xs text-muted'>{i + 1} of {c.questions.length}, {q.subject}</p><h2 className='text-sm font-semibold text-ink'>{q.text}</h2>
+                        <div className='grid grid-cols-2 gap-2 sm:grid-cols-4'>{([['yes', 'Yes'], ['partly', 'Partly'], ['no', 'No'], ['na', 'Does not apply']] as const).map(([v, l]) => <button key={v} type='button' aria-pressed={g.answer === v} onClick={() => put(q.id, { answer: v })} className={`min-h-11 rounded-xl border px-2 text-sm ${g.answer === v ? 'border-brand bg-brand/10 text-ink' : 'border-line text-soft'}`}>{l}</button>)}</div>
+                        {g.answer && g.answer !== 'yes' && <TextArea label='Explain briefly *' value={g.note} maxLength={400} onChange={(e) => put(q.id, { note: e.target.value })} />}
+                        {q.proof && g.answer === 'yes' && <FilePick label={g.fileId && !g.file ? 'Proof already sent. Choose a file to replace it.' : 'Proof *'} value={g.file} onPick={(file) => put(q.id, { file })} onError={onError} />}
+                    </section>
+                ); })}
+            </>}
+            <section className='space-y-3 rounded-2xl border border-line bg-panel p-4'>
+                {signing && <Field label='Your job title' value={title} maxLength={80} onChange={(e) => setTitle(e.target.value)} />}
+                <Who d={d} name={name} setName={setName} sure={sure} setSure={setSure} says={signing ? 'We accept this code, and I may sign' : 'The answers are true, and I may answer'} />
+            </section>
+        </SecureFrame>
+    );
+}
+
 export default function SupplierDeskPage({ token }: { token: string }) {
     const [intro, setIntro] = useState<Intro | null>(null);
     const [error, setError] = useState('');
@@ -120,12 +159,12 @@ export default function SupplierDeskPage({ token }: { token: string }) {
     const send: Send = (body) => act(async () => { try { await publicPost(`${API}/answer`, { token, session, ...body }); } finally { await load(session); } });
     const copy = (version: string) => void act(async () => { const c = await publicPost<Issued>(`${API}/copy`, { token, session, version }); setCopied(c); await savePdf(c.data, c.name); });
     if (copied) return <SecureFrame issuer={data?.buyer ?? ''} title={`Signed copy ${copied.printId}`} footer={<Button className='w-full' onClick={() => setCopied(null)}>Back to the order</Button>}>{copied.state !== 'final' && <Alert tone='warn'>Every page is marked: {copied.mark}.</Alert>}<AccessCode code={copied.code} /><p className='text-sm text-soft'>Anyone who scans the QR code on the copy needs this code.</p></SecureFrame>;
-    if (data && session) return data.kind === 'order' ? <OrderView key={`${data.order?.id}|${data.order?.ack?.at}|${data.order?.query?.at}`} d={data} send={send} copy={copy} problem={error} busy={busy} /> : <PriceView key={data.price?.status} d={data} send={send} problem={error} busy={busy} />;
+    if (data && session) return data.kind === 'conduct' ? <ConductView key={`${data.conduct?.signed}|${data.conduct?.answers}`} d={data} send={send} problem={error} busy={busy} onError={setError} /> : data.kind === 'order' ? <OrderView key={`${data.order?.id}|${data.order?.ack?.at}|${data.order?.query?.at}`} d={data} send={send} copy={copy} problem={error} busy={busy} /> : <PriceView key={data.price?.status} d={data} send={send} problem={error} busy={busy} />;
     return (
-        <SecureFrame issuer={intro?.buyer ?? 'MEMS'} title={!intro ? 'Secure page' : intro.kind === 'order' ? `Purchase order ${intro.number}` : `Prices for ${intro.number}`}>
+        <SecureFrame issuer={intro?.buyer ?? 'MEMS'} title={!intro ? 'Secure page' : intro.kind === 'conduct' ? 'Supplier code of conduct' : intro.kind === 'order' ? `Purchase order ${intro.number}` : `Prices for ${intro.number}`}>
             {error && <Alert tone='error'>{error}</Alert>}
             {!intro ? !error && <Spinner /> : <>
-                <GateIntro heading={intro.supplier}>{intro.kind === 'order' ? 'Here you see the order in the version in force, and confirm it.' : `${intro.buyer} asks if you can keep your prices.`} We send a one-time code to {intro.email} to make sure it is you.</GateIntro>
+                <GateIntro heading={intro.supplier}>{intro.kind === 'conduct' ? `${intro.buyer} asks its suppliers to sign its code of conduct.` : intro.kind === 'order' ? 'Here you see the order in the version in force, and confirm it.' : `${intro.buyer} asks if you can keep your prices.`} We send a one-time code to {intro.email} to make sure it is you.</GateIntro>
                 {!sent ? <Button className='w-full' busy={busy} onClick={() => void act(async () => { await publicPost(`${API}/code`, { token }); setSent(true); })}>Send me the code</Button> : <>
                     <Field label='Code from the email' inputMode='numeric' autoComplete='one-time-code' maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} />
                     <Button className='w-full' busy={busy} disabled={code.length !== 6} onClick={() => void act(async () => { const r = await publicPost<{ session: string }>(`${API}/verify`, { token, code }); await load(r.session); setSession(r.session); })}>Continue</Button>

@@ -6,6 +6,7 @@ import { VendorOrders } from './VendorOrders';
 import { VendorAgreements } from './VendorAgreements';
 import { navigate } from '../lib/route';
 import { Alert, Field, SelectField, TextArea } from '../components/ui';
+import { SCREEN_BASE, STATE_LABEL, stateTone, type ScreenState } from './SupplierScreening';
 import RichTable, { type Column } from '../components/RichTable';
 import { Badge, Button, Spinner, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
@@ -150,7 +151,9 @@ interface Full extends Row {
     bank: { bankName?: string; branch?: string; accountName?: string; accountNumber?: string; swift?: string };
     conflict: string;
     conflictNotes: string;
-    sanctionsScreened: boolean;
+    owners: OwnerRow[];
+    ownersComplete: boolean;
+    screening: { state: ScreenState; why: string } | null;
     riskCode: string;
     riskNotes: string;
     documents: VDoc[];
@@ -164,6 +167,8 @@ interface Full extends Row {
     can: Flags;
     mine: boolean;
 }
+interface OwnerRow { name: string; role: string; kind: string; country: string; share: number | null }
+type OwnerForm = Omit<OwnerRow, 'share'> & { share: string };
 interface Form {
     legalName: string;
     tradeName: string;
@@ -195,7 +200,8 @@ interface Form {
     swift: string;
     conflict: string;
     conflictNotes: string;
-    sanctionsScreened: boolean;
+    owners: OwnerForm[];
+    ownersComplete: boolean;
     riskCode: string;
     riskNotes: string;
 }
@@ -245,7 +251,8 @@ const emptyForm = (currency: string): Form => ({
     swift: '',
     conflict: '',
     conflictNotes: '',
-    sanctionsScreened: false,
+    owners: [],
+    ownersComplete: false,
     riskCode: '',
     riskNotes: '',
 });
@@ -281,7 +288,8 @@ const fromFull = (v: Full): Form => ({
     swift: v.bank.swift ?? '',
     conflict: v.conflict,
     conflictNotes: v.conflictNotes,
-    sanctionsScreened: v.sanctionsScreened,
+    owners: v.owners.map((x) => ({ ...x, share: x.share === null ? '' : String(x.share) })),
+    ownersComplete: v.ownersComplete,
     riskCode: v.riskCode,
     riskNotes: v.riskNotes,
 });
@@ -736,10 +744,22 @@ function VendorForm({ id }: { id: string }) {
                         ))}
                         {f.conflict === 'declared' && <TextArea label='Conflict details' hideLabel value={f.conflictNotes} rows={3} maxLength={600} onChange={(e) => set({ conflictNotes: e.target.value })} placeholder='Who, and what the interest is'/>}
                     </fieldset>
-                    <label className='flex min-h-11 items-start gap-3 rounded-xl border border-line bg-panel p-3 text-sm text-ink'>
-                        <input type='checkbox' className='mt-0.5 h-5 w-5 shrink-0 accent-emerald-500' checked={f.sanctionsScreened} onChange={(e) => set({ sanctionsScreened: e.target.checked })} />
-                        <span>I have checked this vendor and its owners against sanctions and debarment lists, and found no match.</span>
-                    </label>
+                    <fieldset className='space-y-3 rounded-2xl border border-line bg-panel p-3'>
+                        <legend className='px-1 text-sm font-semibold text-ink'>Owners and directors</legend>
+                        <p className='text-xs text-muted'>Everyone who holds 25% or more, also through other companies, and every director. MEMS compares these names with the official sanctions lists every day.</p>
+                        {f.owners.map((x, i) => { const put = (p: Partial<OwnerForm>) => set({ owners: f.owners.map((y, k) => (k === i ? { ...y, ...p } : y)) }); return (
+                            <div key={i} className='grid gap-3 rounded-xl border border-line p-3 sm:grid-cols-2'>
+                                <Field id={`v-own-${i}`} label='Full name, in Latin letters' value={x.name} maxLength={120} onChange={(e) => put({ name: e.target.value })} />
+                                <Field id={`v-ownc-${i}`} label='Country' value={x.country} maxLength={60} onChange={(e) => put({ country: e.target.value })} />
+                                <SelectField id={`v-ownr-${i}`} label='Role' value={x.role} onChange={(e) => put({ role: e.target.value })}><option value='owner'>Owner</option><option value='director'>Director</option></SelectField>
+                                <SelectField id={`v-ownk-${i}`} label='Person or company' value={x.kind} onChange={(e) => put({ kind: e.target.value })}><option value='person'>Person</option><option value='company'>Company</option></SelectField>
+                                {x.role === 'owner' && <Field id={`v-owns-${i}`} label='Share, %' inputMode='decimal' value={x.share} maxLength={6} onChange={(e) => put({ share: e.target.value.replace(/[^\d.]/g, '') })} />}
+                                <div className='flex items-end'><Button variant='secondary' onClick={() => set({ owners: f.owners.filter((_y, k) => k !== i) })}>Remove</Button></div>
+                            </div>
+                        ); })}
+                        <Button variant='secondary' disabled={f.owners.length >= 40} onClick={() => set({ owners: [...f.owners, { name: '', role: 'owner', kind: 'person', country: '', share: '' }] })}>Add a person or company</Button>
+                        <label className='flex min-h-11 items-center gap-3 text-sm text-ink'><input type='checkbox' className='h-5 w-5 shrink-0 accent-emerald-500' checked={f.ownersComplete} onChange={(e) => set({ ownersComplete: e.target.checked })} />The list is complete</label>
+                    </fieldset>
                 </>
             )}
 
@@ -1118,9 +1138,11 @@ function Detail({ id }: { id: string }) {
                 {v.riskLabel && <Badge tone={v.riskLabel === 'High' ? 'warn' : 'muted'}>{v.riskLabel} risk</Badge>}
                 {v.expiringDocs > 0 && <Badge tone='warn'>{v.expiringDocs} document(s) expire within 30 days</Badge>}
                 {['pending_approval', 'approved'].includes(v.status) && <Badge tone={v.bankVerified ? 'brand' : 'danger'}>{v.bankVerified ? 'Bank details verified' : 'Bank details not verified'}</Badge>}
+                {v.screening && <Badge tone={stateTone(v.screening.state)}>Sanctions lists: {STATE_LABEL[v.screening.state].toLowerCase()}</Badge>}
             </div>
             {['pending_approval', 'approved'].includes(v.status) && !v.bankVerified && !c.bankVerify && <Alert tone='warn'>Nothing can be ordered from or paid to this supplier until a second person verifies the bank details.</Alert>}
             {tab === 'overview' && c.bankVerify && <BankCheck v={v} onDone={(m) => { setNotice(m); reload(); }} />}
+            {v.screening && v.screening.state !== 'clear' && <Alert tone={v.screening.state === 'blocked' ? 'error' : 'warn'}>{v.screening.why} <button type='button' className='min-h-11 underline' onClick={() => navigate(`${SCREEN_BASE}/${v.id}`)}>Open the screening</button></Alert>}
             {v.returnReason && <Alert tone='warn'>{v.returnReason}</Alert>}
             {v.suspendReason && <Alert tone='error'>Suspended: {v.suspendReason}</Alert>}
             {c.blocked && <Alert tone='info'>{c.blocked}</Alert>}
@@ -1275,7 +1297,8 @@ function Detail({ id }: { id: string }) {
                 <dl className='space-y-1'>
                     <Line label='Conflict of interest' value={v.conflict === 'none' ? 'None declared' : v.conflict === 'declared' ? 'Declared' : ''} />
                     <Line label='Details' value={v.conflictNotes} />
-                    <Line label='Sanctions check' value={v.sanctionsScreened ? 'Confirmed clear' : 'Not confirmed'} />
+                    <Line label='Sanctions lists' value={v.screening ? STATE_LABEL[v.screening.state] : 'Compared when submitted'} />
+                    <Line label='Owners, directors' value={v.owners.map((x) => `${x.name} (${x.role}${x.share ? `, ${x.share}%` : ''})`).join('; ')} />
                     <Line label='Risk notes' value={v.riskNotes} />
                 </dl>
             </section>

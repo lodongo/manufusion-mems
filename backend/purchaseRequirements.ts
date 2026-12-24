@@ -10,7 +10,8 @@ import { col as structureCol, signedUrl } from './structure';
 import { PROCUREMENT_UNITS } from './procurementUnits';
 import { buyingPolicy, requirementNeedsApproval } from './procurementPolicy';
 import { covers, deskScope } from './buyerGroups';
-import { checkChosenGl, choosableAccounts, checkWorkOrderGl } from './finCore';
+import { checkChosenGl, choosableAccounts, checkWorkOrderGl, commit } from './finCore';
+import { requirementReserve } from './purchaseBudget';
 import { verificationProblems } from '../src/shared/postingVerification';
 import { requireAt } from './scopeGuard';
 import { STORAGE_COST_TYPES } from './warehouse';
@@ -570,6 +571,16 @@ function reasonOf(body: Obj): string {
     return reason;
 }
 
+/** Saves a requirement together with the budget change its new status asks for, all or nothing. */
+async function saveWithBudget(ctx: OrgContext, id: string, path: string, fresh: Doc, next: Obj): Promise<void> {
+    const held = (s: unknown) => ['approved', 'acknowledged'].includes(str(s));
+    if (held(fresh.data.status) === held(next.status)) { await writeDoc(path, next); return; }
+    const r = await requirementReserve(ctx.orgId, id, next, str(ctx.org.data.currencyCode));
+    next.budgetReserve = r.note[id] ?? null;
+    if (!r.writes.length || !fresh.updateTime) { await writeDoc(path, next); return; }
+    await commit([...r.writes, { path, fields: next, updateTime: fresh.updateTime }]);
+}
+
 /** Applies one transition under a lock: re-reads the document, checks it is still in the expected state, and appends to the history. */
 async function transition(ctx: OrgContext, body: Obj, action: string, run: (d: Obj, id: string) => { patch: Obj; note: string; label: string }) {
     const { id } = await load(ctx, body);
@@ -581,7 +592,7 @@ async function transition(ctx: OrgContext, body: Obj, action: string, run: (d: O
         const { patch, note, label } = run(d, id);
         const at = nowIso();
         const next: Obj = { ...d, ...patch, history: [...history(d), { at, by: ctx.uid, byName: nameOfUser(ctx.me), action, note, from: str(d.status), to: str(patch.status ?? d.status) }], updatedAt: at, version: (Number(d.version) || 1) + 1 };
-        await writeDoc(path, next);
+        await saveWithBudget(ctx, id, path, fresh, next);
         await record(ctx, `org.procurement.req.${action}`, id, `${label}${note ? `. ${note}` : ''}`.slice(0, 400));
         try{const {syncProcurementOrderStates}=await import('./maintenanceOperations');await syncProcurementOrderStates(ctx,[id],'procurement.requirement.'+action);}catch(e){console.error('Maintenance status observation failed',id,e);}
         return { ok: true, status: str(next.status) };
@@ -611,7 +622,7 @@ async function mutate(ctx: OrgContext, body: Obj, action: string, statuses: stri
         const at = nowIso();
         const next: Obj = { ...d, ...c.patch, updatedAt: at, version: (Number(d.version) || 1) + 1 };
         if (c.event) next.history = [...history(d), { at, by: ctx.uid, byName: nameOfUser(ctx.me), action: c.event, note: c.note ?? '', from: str(d.status), to: str(next.status) }];
-        await writeDoc(path, next);
+        await saveWithBudget(ctx, id, path, fresh, next);
         await record(ctx, `org.procurement.req.${action}`, id, `${c.label}${c.note ? `. ${c.note}` : ''}`.slice(0, 400));
         try{const {syncProcurementOrderStates}=await import('./maintenanceOperations');await syncProcurementOrderStates(ctx,[id],'procurement.requirement.'+action);}catch(e){console.error('Maintenance status observation failed',id,e);}
         return { ok: true, id, status: str(next.status), version: Number(next.version), ...(c.result ?? {}) };

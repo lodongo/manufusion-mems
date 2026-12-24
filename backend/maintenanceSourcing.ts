@@ -1,3 +1,4 @@
+import { needClear } from './supplierScreening';
 import {maintenanceAssessmentReady} from './maintenanceAssessmentReview';
 import {maintenancePermission,requireMaintenanceRole,configuredMaintenanceRole} from './maintenanceAccess';
 import {requireStageApproval} from './maintenanceStageApproval';
@@ -635,6 +636,7 @@ export const maintenanceSourcingRoutes = {
                 vendorId = str(ctx.body.vendorId);
                 const v = /^VND\d{6}$/.test(vendorId) ? await getDoc(`${vendorsPath(ctx.orgId)}/${vendorId}`) : null;
                 if (!v || str(v.data.status) !== 'approved') throw new HttpError(409, 'Link an approved vendor. Register the vendor and have it approved first.');
+                await needClear(ctx.orgId, v);
                 if (str(v.data.classCode) !== str(doc.data.supplierCategory)) throw new HttpError(409, 'The vendor class does not match the requested supplier category.');
             }
             const at = nowIso();

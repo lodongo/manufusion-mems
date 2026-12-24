@@ -1,3 +1,4 @@
+import { needDeliverable } from './supplierScreening';
 import { HttpError, getDoc, listDocs, nowIso, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { bypass } from './testModeCore';
@@ -192,6 +193,7 @@ export const poFinanceRoutes = {
             requireProcurement(ctx);
             const doc = await loadPo(ctx, str(ctx.body.id));
             if (!doc.acc.requester) throw new HttpError(403, 'Only the person who asked for the service can record that it was rendered.');
+            await needDeliverable(ctx.orgId, str(doc.data.vendorId), doc.id.replace(/-V\d+$/, ''));
             const periodFrom = str(ctx.body.periodFrom);
             const periodTo = str(ctx.body.periodTo);
             const re = /^\d{4}-\d{2}-\d{2}$/;

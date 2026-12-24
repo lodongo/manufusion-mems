@@ -12,6 +12,7 @@
 import { HttpError, encodeValue, getDoc, isObj, listDocs, runQuery, str, type Doc } from './core';
 import { hasPerm, orgRoute, type OrgContext } from './guards';
 import { allowedAt } from './scopeGuard';
+import { KINDS, controlVisible, type KindKey } from './purchaseDocs';
 import { audit } from './audit';
 
 type Obj = Record<string, unknown>;
@@ -105,6 +106,25 @@ export const SOURCES: Source[] = [
         type: 'INV', label: 'Supplier invoice', module: 'Finance', coll: 'ap_invoices', link: 'fin_ap', linkLabel: 'Accounts payable', adapters: ['fin.ap_invoice'],
         ref: (id, d) => first(d.supplierInvoiceNo, id), title: (id, d) => first(d.vendorName, 'Supplier invoice'), sub: (d) => [str(d.currency), str(d.amount)].filter(Boolean).join(' '), status: (d) => str(d.status), when: (d) => first(d.updatedAt, d.createdAt),
         visible: (h, id, d) => h.involved('INV', id, d) || h.holds('FIN.ap.view'),
+    },
+    ...([
+        ['EMG', 'emergency', 'emergency_purchases', 'Emergency purchases', 'prc.emergency'], ['PBR', 'budget', 'purchase_budgets', 'Budget requests', 'prc.budget_request'], ['QIN', 'inspection', 'goods_checks', 'Goods checks', 'prc.inspection'],
+        ['UCN', 'unit', 'goods_checks', 'Goods checks', 'prc.unit_conversion'], ['RTV', 'return', 'supplier_returns', 'Returns', 'prc.supplier_return'], ['SCN', 'credit', 'fin_advances', 'Advances and credit notes', 'fin.supplier_credit'],
+        ['ADV', 'advance', 'fin_advances', 'Advances and credit notes', 'fin.supplier_advance'], ['PCV', 'voucher', 'petty_cash', 'Petty cash', 'prc.petty_cash'], ['PCT', 'topup', 'petty_cash', 'Petty cash', 'prc.petty_topup'],
+    ] as Array<[string, KindKey, string, string, string]>).map(([type, kind, link, linkLabel, adapter]): Source => ({
+        type, label: KINDS[kind].name, module: link === 'fin_advances' ? 'Finance' : 'Procurement', coll: KINDS[kind].col, link, linkLabel, adapters: [adapter],
+        ref: (id) => id, title: (_id, d) => first(d.title, d.vendorName, d.fundName, KINDS[kind].name), sub: (d) => [str(d.currency), Number(d.amount) ? Number(d.amount).toLocaleString('en-US', { maximumFractionDigits: 2 }) : ''].filter(Boolean).join(' '), status: (d) => KINDS[kind].status[str(d.status)] ?? str(d.status), when: (d) => first(d.updatedAt, d.createdAt),
+        visible: (h, id, d) => controlVisible(h.ctx, kind, d).then((ok) => ok || h.involved(type, id, d)),
+    })),
+    {
+        type: 'CMP', label: 'Supplier complaint', module: 'Procurement', coll: 'tender_complaints', link: 'tenders', linkLabel: 'Tenders', adapters: ['prc.tender_complaint'],
+        ref: (id) => id, title: (_id, d) => first(d.title, d.number, 'Complaint'), sub: (d) => first(d.company), status: (d) => str(d.status), when: (d) => first(d.decidedAt, d.receivedAt),
+        visible: (h, id, d) => h.involved('CMP', id, d) || h.holds('PRC.complaint.decide'),
+    },
+    {
+        type: 'TND', label: 'Published tender', module: 'Procurement', coll: 'tender_notices', link: 'tenders', linkLabel: 'Tenders', adapters: [],
+        ref: (id) => id, title: (_id, d) => first(d.title, 'Tender'), sub: (d) => first(d.number), status: () => 'published', when: (d) => first(d.publishedAt),
+        visible: (h, id, d) => h.involved('TND', id, d) || h.holds('PRC.quotes.view', 'PRC.tender.publish'),
     },
     {
         type: 'WR', label: 'Work request', module: 'Maintenance', coll: 'work_requests', link: 'work_requests', linkLabel: 'Work requests', adapters: ['mnt.wr'],

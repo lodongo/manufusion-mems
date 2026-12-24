@@ -9,6 +9,7 @@ import { fmtDate } from '../admin/format';
 import { Screen, Segmented, messageOf, useConfirm } from '../components/screen';
 import { downloadDataUrl } from '../lib/xlsx';
 import { SignedCopyButton } from './SignedCopy';
+import BudgetLine from './BudgetReserve';
 import { OpenItems, OptionCard, ReviewSection, StepProgress, StepSection, type WizardStep } from './materialCreateUi';
 
 // Purchase requirements (REQ + 9 digits). Anyone in the organization raises one. The requirement starts as a private
@@ -1368,6 +1369,7 @@ function Detail({ id }: { id: string }) {
             {problem && <Alert tone='error'>{problem}</Alert>}
             {data.status === 'returned_user' && data.returnReason && <Alert tone='warn'>Returned: {data.returnReason}</Alert>}
             {data.glResolutionRequired && <Alert tone='warn'>GL assignment deferred under development override. Return to the requester to choose an approved GL account before procurement acknowledgement. No financial posting is permitted without valid GL assignment.</Alert>}
+            {['approved', 'acknowledged'].includes(data.status) && <BudgetLine id={data.id} />}
             {data.storesGate ? <Alert tone='info'>{data.storesGate}</Alert> : data.storesRelease?.status === 'released' ? <Alert tone='success'>Released by the stores ({data.storesRelease.byName}, {data.storesRelease.at.slice(0, 10)}){data.storesRelease.note ? `: ${data.storesRelease.note}` : ''}</Alert> : null}
             {c.edit && o?.approver.problem && <Alert tone='error'>{o.approver.problem}</Alert>}
             <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>

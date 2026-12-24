@@ -17,6 +17,8 @@ export interface Limits {
     independentOpener: boolean;
     evaluationDays: number;
     standstillDays: number;
+    /** How long an open tender stays open after it is published. */
+    tenderDays: number;
     maxAdvancePct: number;
     recordsYears: number;
     maxTolerancePct: number;
@@ -29,24 +31,27 @@ export interface Limits {
     taxInvoiceLabel: string;
 }
 const BASE: Limits = {
-    minQuotes: 3, openers: 2, independentOpener: false, evaluationDays: 0, standstillDays: 0, maxAdvancePct: 20, recordsYears: 6,
+    minQuotes: 3, openers: 2, independentOpener: false, evaluationDays: 0, standstillDays: 0, tenderDays: 14, maxAdvancePct: 20, recordsYears: 6,
     maxTolerancePct: 5, maxRatifyDays: 7, minCommittee: 3, maxLineIncreasePct: 15, maxTotalIncreasePct: 25, taxInvoice: false, taxInvoiceLabel: '',
 };
 export const STANDARD: Record<Profile, Limits> = {
     private: BASE,
-    public: { ...BASE, openers: 3, independentOpener: true, evaluationDays: 30, standstillDays: 14 },
+    public: { ...BASE, openers: 3, independentOpener: true, evaluationDays: 30, standstillDays: 14, tenderDays: 30 },
 };
 export const MIN_SPLIT_DAYS = 7;
+/** Days a published tender waits between the award notice and the contract, so that companies can complain. */
+export const TENDER_STANDSTILL = 10;
 
 // ----- Legal additions -----
 
-export type AdditionKind = 'tax_invoice' | 'min_quotes' | 'openers' | 'evaluation_days' | 'standstill_days' | 'max_advance_pct' | 'records_years' | 'note';
+export type AdditionKind = 'tax_invoice' | 'min_quotes' | 'openers' | 'evaluation_days' | 'standstill_days' | 'tender_days' | 'max_advance_pct' | 'records_years' | 'note';
 export const ADDITION_KINDS: Array<{ kind: AdditionKind; label: string; unit: string; min: number; max: number; enforced: boolean; hint: string }> = [
     { kind: 'tax_invoice', label: 'Electronic tax invoice required', unit: '', min: 0, max: 0, enforced: true, hint: 'A supplier invoice is held until its electronic tax invoice number or an exemption reason is recorded.' },
     { kind: 'min_quotes', label: 'Minimum quotations', unit: 'quotations', min: 3, max: 20, enforced: true, hint: 'More quotations than the standard asks for.' },
     { kind: 'openers', label: 'People opening sealed prices', unit: 'people', min: 2, max: 7, enforced: true, hint: 'Sealed prices open only when this many authorized people confirm.' },
     { kind: 'evaluation_days', label: 'Longest evaluation period', unit: 'days', min: 1, max: 180, enforced: true, hint: 'A recommendation is refused after this many days from closing.' },
     { kind: 'standstill_days', label: 'Wait between award notice and contract', unit: 'days', min: 1, max: 90, enforced: true, hint: 'A requisition cannot be made before the wait has passed.' },
+    { kind: 'tender_days', label: 'Open tender: shortest time to answer', unit: 'days', min: 14, max: 120, enforced: true, hint: 'A tender is not published with a closing time earlier than this.' },
     { kind: 'max_advance_pct', label: 'Highest supplier advance', unit: '% of the order', min: 0, max: 20, enforced: true, hint: 'A lower ceiling than the standard 20%.' },
     { kind: 'records_years', label: 'Keep purchasing records', unit: 'years', min: 6, max: 50, enforced: false, hint: 'Shown on records. MEMS never deletes purchasing records by itself.' },
     { kind: 'note', label: 'Other legal requirement', unit: '', min: 0, max: 0, enforced: false, hint: 'Shown to buyers and approvers. It is checked by people, not by MEMS.' },
@@ -89,6 +94,7 @@ export function effectiveLimits(profile: Profile, additions: Addition[], day: st
         else if (a.kind === 'openers') out.openers = Math.max(out.openers, a.value);
         else if (a.kind === 'evaluation_days') out.evaluationDays = out.evaluationDays ? Math.min(out.evaluationDays, a.value) : a.value;
         else if (a.kind === 'standstill_days') out.standstillDays = Math.max(out.standstillDays, a.value);
+        else if (a.kind === 'tender_days') out.tenderDays = Math.max(out.tenderDays, a.value);
         else if (a.kind === 'max_advance_pct') out.maxAdvancePct = Math.min(out.maxAdvancePct, a.value);
         else if (a.kind === 'records_years') out.recordsYears = Math.max(out.recordsYears, a.value);
         else if (a.kind === 'tax_invoice') { out.taxInvoice = true; out.taxInvoiceLabel = a.title; }
@@ -101,7 +107,7 @@ export function strictest(list: Limits[]): Limits {
     return list.reduce((a, b) => ({
         minQuotes: Math.max(a.minQuotes, b.minQuotes), openers: Math.max(a.openers, b.openers), independentOpener: a.independentOpener || b.independentOpener,
         evaluationDays: a.evaluationDays && b.evaluationDays ? Math.min(a.evaluationDays, b.evaluationDays) : a.evaluationDays || b.evaluationDays,
-        standstillDays: Math.max(a.standstillDays, b.standstillDays), maxAdvancePct: Math.min(a.maxAdvancePct, b.maxAdvancePct), recordsYears: Math.max(a.recordsYears, b.recordsYears),
+        standstillDays: Math.max(a.standstillDays, b.standstillDays), tenderDays: Math.max(a.tenderDays, b.tenderDays), maxAdvancePct: Math.min(a.maxAdvancePct, b.maxAdvancePct), recordsYears: Math.max(a.recordsYears, b.recordsYears),
         maxTolerancePct: Math.min(a.maxTolerancePct, b.maxTolerancePct), maxRatifyDays: Math.min(a.maxRatifyDays, b.maxRatifyDays), minCommittee: Math.max(a.minCommittee, b.minCommittee),
         maxLineIncreasePct: Math.min(a.maxLineIncreasePct, b.maxLineIncreasePct), maxTotalIncreasePct: Math.min(a.maxTotalIncreasePct, b.maxTotalIncreasePct),
         taxInvoice: a.taxInvoice || b.taxInvoice, taxInvoiceLabel: a.taxInvoiceLabel || b.taxInvoiceLabel,
