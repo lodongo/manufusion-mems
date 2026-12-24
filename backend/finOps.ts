@@ -53,6 +53,7 @@ import { standardCostContext } from './materialStandardCost';
 import {migrationQuantities,migrationKey,openingEligibility,openingBatch} from './openingBalanceManagement';
 import { mroFinancialContext, originalMroIssueAccounts } from './mroGlDetermination';
 import {externalCostNature} from './maintenanceExternalProcurement';
+import { landedByLine, landedForReceipt, type LandedBasis } from '../src/shared/procurementStandard';
 
 // ---------------------------------------------------------------------------
 // Operational events that post to the journal of a legal entity:
@@ -106,6 +107,8 @@ export interface ReceiptLine {
     /** Posting aligned at receipt (not for warehouse stock): checked by the caller (same legal entity, approved GL). */
     costCenterId?: string;
     glCode?: string;
+    /** Goods that must pass inspection: they enter the warehouse in quarantine and cannot be issued. */
+    hold?: boolean;
 }
 /** What receiving each line of an order will do: warehouse or not, the material it lands as, and the finance state. */
 export async function receiptPlan(orgId: string, po: Obj): Promise<Obj[]> {
@@ -166,12 +169,16 @@ export async function receiptPlan(orgId: string, po: Obj): Promise<Obj[]> {
  * Posts a delivery of materials or assets. Call it inside the order lock, after the quantities were checked.
  * Idempotent: the same delivery id never posts twice.
  */
-export async function receiveGoods(ctx: OrgContext, a: { po: Obj; poId: string; deliveryId: string; date: string; ref: string; lines: ReceiptLine[] }): Promise<{ journals: string[]; note: string; rates: Record<string, number>; posted: Array<{ no: number; leId: string; costCenterId: string; glCode: string; type: string; warehouse: boolean; materialId: string; qty: number; value: number; docValue: number }> }> {
+export async function receiveGoods(ctx: OrgContext, a: { po: Obj; poId: string; deliveryId: string; date: string; ref: string; lines: ReceiptLine[]; landedBasis?: LandedBasis }): Promise<{ journals: string[]; note: string; rates: Record<string, number>; posted: Array<{ no: number; leId: string; costCenterId: string; glCode: string; type: string; warehouse: boolean; materialId: string; qty: number; value: number; docValue: number; landed: number }> }> {
     const units = await unitsOf(ctx.orgId);
     const cache = new Map<string, LeInfo>();
     const rates: Record<string, number> = {};
-    const postedLines: Array<{ no: number; leId: string; costCenterId: string; glCode: string; type: string; warehouse: boolean; materialId: string; qty: number; value: number; docValue: number }> = [];
-    type Item = { l: Obj; qty: number; cc: string; wh: boolean; material: Doc | null; le: LeInfo; docValue: number; realigned: boolean; orderedGl:boolean; split: Array<{ ccId: string; pct: number }> | null };
+    const postedLines: Array<{ no: number; leId: string; costCenterId: string; glCode: string; type: string; warehouse: boolean; materialId: string; qty: number; value: number; docValue: number; landed: number }> = [];
+    // Freight, duty, clearing and the like belong to the cost of the goods: each receipt takes its share.
+    const goodsLines = objs(a.po.lines).filter((x) => str(x.type) !== 'service');
+    const liveRq = new Set(goodsLines.map((x) => str(x.requisitionId)));
+    const landedOf = landedByLine(goodsLines.map((x) => ({ no: Number(x.no), quantity: Number(x.quantity) || 0, total: Number(x.total) || (Number(x.quantity) || 0) * (Number(x.netUnitPrice) || 0) })), objs(a.po.charges).filter((c) => liveRq.has(str(c.requisitionId))), a.landedBasis ?? 'value');
+    type Item = { l: Obj; landed: number; hold: boolean; qty: number; cc: string; wh: boolean; material: Doc | null; le: LeInfo; docValue: number; realigned: boolean; orderedGl:boolean; split: Array<{ ccId: string; pct: number }> | null };
     const items: Item[] = [];
     for (const g of a.lines) {
         const l = objs(a.po.lines).find((x) => Number(x.no) === g.no);
@@ -190,10 +197,11 @@ export async function receiveGoods(ctx: OrgContext, a: { po: Obj; poId: string; 
         // posting was realigned at receipt. The GL account never splits; GR/IR stays on the line's cost center.
         const realigned = !wh && (!!g.costCenterId || !!g.glCode);
         const split = !wh && str(l.type) !== 'asset' && !realigned && le.state !== 'not_live' ? await lineWorkOrderSplit(ctx.orgId, l, le.le.id, units) : null;
-        items.push({ l: !wh && g.glCode ? { ...l, glCode: g.glCode } : l, qty: g.qty, cc, wh, material, le, docValue: round2(g.qty * (Number(l.netUnitPrice) || 0)), realigned, orderedGl:!wh&&!realigned&&await linkedWorkOrderGl(ctx.orgId,l),split });
+        const landed = str(l.type) === 'service' ? 0 : landedForReceipt(landedOf.get(Number(l.no)) ?? 0, Number(l.quantity) || 0, Number(l.receivedQty) || 0, g.qty);
+        items.push({ landed, hold: wh && g.hold === true, l: !wh && g.glCode ? { ...l, glCode: g.glCode } : l, qty: g.qty, cc, wh, material, le, docValue: round2(g.qty * (Number(l.netUnitPrice) || 0) + landed), realigned, orderedGl:!wh&&!realigned&&await linkedWorkOrderGl(ctx.orgId,l),split });
     }
     // Stock quantities move in every case. They are written with the posting when finance is live.
-    const mj = (it: Item, i: number) => ({ id: safeId(`GR_${a.deliveryId}_${Number(it.l.no)}_${i}`), data: mjEntry(it.material!.id, it.cc, str(it.material!.data.materialNumber), 'GOODS_RECEIPT', it.qty, a.poId, ctx.uid, { deliveryId: a.deliveryId, deliveryNote: a.ref, source: 'purchase_order' }) });
+    const mj = (it: Item, i: number) => ({ id: safeId(`GR_${a.deliveryId}_${Number(it.l.no)}_${i}`), data: mjEntry(it.material!.id, it.cc, str(it.material!.data.materialNumber), 'GOODS_RECEIPT', it.qty, a.poId, ctx.uid, { deliveryId: a.deliveryId, deliveryNote: a.ref, source: 'purchase_order', ...(it.hold ? { balancesDelta: { physicalStock: it.qty, quarantinedStock: it.qty } } : {}) }) });
     const journals: string[] = [];
     const notLive: string[] = [];
     const byLe = new Map<string, Item[]>();
@@ -203,12 +211,12 @@ export async function receiveGoods(ctx: OrgContext, a: { po: Obj; poId: string; 
         if (info.state === 'not_live') {
             for (const [i, it] of list.entries()) if (it.material) await writeDoc(mjPath(ctx.orgId, mj(it, i).id), { ...mj(it, i).data, journalId: '', financeNote: 'Finance not live: not posted' } as unknown as Fields, { exists: false });
             notLive.push(info.le.code);
-            for (const it of list) postedLines.push({ no: Number(it.l.no), leId, costCenterId: it.cc, glCode: str(it.l.glCode), type: str(it.l.type), warehouse: it.wh, materialId: it.material?.id ?? '', qty: it.qty, value: 0, docValue: it.docValue });
+            for (const it of list) postedLines.push({ no: Number(it.l.no), leId, costCenterId: it.cc, glCode: str(it.l.glCode), type: str(it.l.type), warehouse: it.wh, materialId: it.material?.id ?? '', qty: it.qty, value: 0, docValue: it.docValue, landed: it.landed });
             continue;
         }
         const rate = await fxRate(str(a.po.currency), info.currency);
         rates[leId] = rate;
-        for (const it of list) postedLines.push({ no: Number(it.l.no), leId, costCenterId: it.cc, glCode: it.wh ? '' : str(it.l.glCode), type: str(it.l.type), warehouse: it.wh, materialId: it.material?.id ?? '', qty: it.qty, value: round2(it.docValue * rate), docValue: it.docValue , ...(it.split ? { split: it.split } : {}) });
+        for (const it of list) postedLines.push({ no: Number(it.l.no), leId, costCenterId: it.cc, glCode: it.wh ? '' : str(it.l.glCode), type: str(it.l.type), warehouse: it.wh, materialId: it.material?.id ?? '', qty: it.qty, value: round2(it.docValue * rate), docValue: it.docValue, landed: it.landed, ...(it.split ? { split: it.split } : {}) });
         const map = await mappingOf(ctx.orgId, leId);
         const grirFor=(event:'GR_STOCK'|'GR_DIRECT'|'GR_ASSET')=>roleAccount(map,'GRIR','',{event});
         const groups: Record<string, { lines: PostLine[]; stock: StockMove[]; extra: Write[] }> = {};
@@ -880,6 +888,12 @@ export async function postMaintenanceReturn(ctx:OrgContext,issue:Doc,line:Obj,qt
 
 // ===== Receipt reversal and re-posting (approved receipt adjustment requests) =====
 
+/** The receipt value of part of a posted line, freight and duty included. */
+export const postedShare = (p: Pick<PostedLine, 'qty' | 'docValue'>, qty: number, fallbackPrice = 0) => (p.qty > 0 && p.docValue > 0 ? round2((p.docValue * qty) / p.qty) : round2(qty * fallbackPrice));
+/** Moves accepted goods out of quarantine (stock on hand does not change). Safe to repeat. */
+export async function releaseQuarantine(ctx: OrgContext, a: { inspectionId: string; lines: Array<{ no: number; warehouseId: string; materialId: string; materialNumber: string; qty: number }> }): Promise<void> {
+    for (const l of a.lines) if (l.qty > 0) await writeDoc(mjPath(ctx.orgId, safeId(`QIN_${a.inspectionId}_${l.no}`)), mjEntry(l.materialId, l.warehouseId, l.materialNumber, 'INSPECTION_RELEASE', 0, a.inspectionId, ctx.uid, { balancesDelta: { quarantinedStock: -l.qty }, source: 'goods_inspection' }) as unknown as Fields, { exists: false });
+}
 export interface PostedLine { no: number; leId: string; costCenterId: string; glCode: string; type: string; warehouse: boolean; materialId: string; qty: number; value: number; docValue: number; split?: Array<{ ccId: string; pct: number }> }
 
 /** The expense side of a posted direct line: the whole value on its cost center, or its shares when it was split. */
@@ -904,26 +918,26 @@ async function lineWorkOrderSplit(orgId: string, l: Obj, leId: string, units: Ma
  * Reverses received quantities of one delivery: Dr GR/IR, Cr inventory (stock leaves the warehouse), the line account
  * or asset clearing, at the value they were received at. Stock must still be available in the warehouse.
  */
-export async function reverseGoods(ctx: OrgContext, a: { po: Obj; poId: string; recNo: string; posted: PostedLine[]; rates: Record<string, number>; lines: Array<{ no: number; qty: number }>; key: string }): Promise<{ journals: string[]; note: string }> {
+export async function reverseGoods(ctx: OrgContext, a: { po: Obj; poId: string; recNo: string; posted: PostedLine[]; rates: Record<string, number>; lines: Array<{ no: number; qty: number; fromQuarantine?: number }>; key: string; supplierReturn?: boolean }): Promise<{ journals: string[]; note: string }> {
     const units = await unitsOf(ctx.orgId);
     const journals: string[] = [];
     const notLive: string[] = [];
-    const byLe = new Map<string, Array<{ p: PostedLine; qty: number; l: Obj }>>();
+    const byLe = new Map<string, Array<{ p: PostedLine; qty: number; quarantine: number; l: Obj }>>();
     for (const g of a.lines) {
         const p = a.posted.find((x) => x.no === g.no);
         const l = objs(a.po.lines).find((x) => Number(x.no) === g.no);
         if (!p || !l) throw new HttpError(400, `Line ${g.no} is not on ${a.recNo}.`);
-        byLe.set(p.leId, [...(byLe.get(p.leId) ?? []), { p, qty: g.qty, l }]);
+        byLe.set(p.leId, [...(byLe.get(p.leId) ?? []), { p, qty: g.qty, quarantine: Math.min(g.qty, g.fromQuarantine ?? 0), l }]);
     }
     for (const [leId, list] of byLe) {
         for (const it of list) {
             if (!it.p.warehouse) continue;
             const ph = await physicalOf(ctx.orgId, it.p.costCenterId, it.p.materialId);
-            if (ph.available + 1e-9 < it.qty) throw new HttpError(409, `Line ${it.p.no}: only ${ph.available} is available in warehouse ${units.get(it.p.costCenterId)?.code ?? it.p.costCenterId}; ${it.qty} cannot be reversed.`);
+            if (ph.available + 1e-9 < it.qty - it.quarantine) throw new HttpError(409, `Line ${it.p.no}: only ${ph.available} is available in warehouse ${units.get(it.p.costCenterId)?.code ?? it.p.costCenterId}; ${it.qty} cannot be reversed.`);
         }
         const state = await financeState(ctx.orgId, leId);
         if (state === 'blocked') throw new HttpError(409, `Finance for ${units.get(leId)?.code ?? leId} is blocked, so nothing can be reversed now.`);
-        const mjFor = (it: { p: PostedLine; qty: number; l: Obj }, i: number) => ({ id: safeId(`GRX_${a.key}_${it.p.no}_${i}`), data: mjEntry(it.p.materialId, it.p.costCenterId, str(it.l.itemCode), 'GOODS_RECEIPT_REVERSAL', -it.qty, a.poId, ctx.uid, { receiptNo: a.recNo, source: 'receipt_adjustment', adjustmentId: a.key }) });
+        const mjFor = (it: { p: PostedLine; qty: number; quarantine: number; l: Obj }, i: number) => ({ id: safeId(`GRX_${a.key}_${it.p.no}_${i}`), data: mjEntry(it.p.materialId, it.p.costCenterId, str(it.l.itemCode), a.supplierReturn ? 'SUPPLIER_RETURN' : 'GOODS_RECEIPT_REVERSAL', -it.qty, a.poId, ctx.uid, { receiptNo: a.recNo, source: a.supplierReturn ? 'supplier_return' : 'receipt_adjustment', adjustmentId: a.key, ...(it.quarantine > 0 ? { balancesDelta: { physicalStock: -it.qty, quarantinedStock: -it.quarantine } } : {}) }) });
         if (state === 'not_live' || !a.rates[leId]) {
             for (const [i, it] of list.entries()) if (it.p.warehouse) await writeDoc(mjPath(ctx.orgId, mjFor(it, i).id), { ...mjFor(it, i).data, journalId: '', financeNote: 'Finance not live: not posted' } as unknown as Fields, { exists: false });
             notLive.push(units.get(leId)?.code ?? leId);
@@ -934,7 +948,7 @@ export async function reverseGoods(ctx: OrgContext, a: { po: Obj; poId: string; 
         const groups: Record<string, { lines: PostLine[]; stock: StockMove[]; extra: Write[] }> = {};
         const add = (t: string) => (groups[t] ??= { lines: [], stock: [], extra: [] });
         for (const [i, it] of list.entries()) {
-            const doc = round2(it.qty * (Number(it.l.netUnitPrice) || 0));
+            const doc = postedShare(it.p, it.qty, Number(it.l.netUnitPrice) || 0);
             const value = round2(doc * rate);
             if (!(value > 0)) continue;
             const desc = `Reversal of ${a.recNo} line ${it.p.no}`.slice(0, 200);
@@ -958,7 +972,7 @@ export async function reverseGoods(ctx: OrgContext, a: { po: Obj; poId: string; 
             }
         }
         for (const [type, g] of Object.entries(groups)) {
-            const p = await post(ctx, { leId, type, docCurrency: str(a.po.currency), fxRate: rate, lines: g.lines, narrative: `Reversal of receipt ${a.recNo} on ${a.poId} (${a.key})`, source: { kind: 'receipt_adjustment', id: a.key, ref: a.recNo, route: `organization_home/fin_ap/adjustments/${a.key}` }, trace: { poId: a.poId, receiptNo: a.recNo, adjustmentId: a.key }, sourceKey: `GRX_${a.key}_${leId}_${type}`, approvalRef: a.key, stock: g.stock, extra: g.extra });
+            const p = await post(ctx, { leId, type: a.supplierReturn ? 'RTV' : type, docCurrency: str(a.po.currency), fxRate: rate, lines: g.lines, narrative: `${a.supplierReturn ? 'Return to supplier of' : 'Reversal of'} receipt ${a.recNo} on ${a.poId} (${a.key})`, source: { kind: a.supplierReturn ? 'supplier_return' : 'receipt_adjustment', id: a.key, ref: a.recNo, route: a.supplierReturn ? `organization_home/procurement_returns/${a.key}` : `organization_home/fin_ap/adjustments/${a.key}` }, trace: { poId: a.poId, receiptNo: a.recNo, adjustmentId: a.key }, sourceKey: `GRX_${a.key}_${leId}_${type}`, approvalRef: a.key, stock: g.stock, extra: g.extra });
             journals.push(p.id);
         }
     }
@@ -988,7 +1002,7 @@ export async function repostGoods(ctx: OrgContext, a: { po: Obj; poId: string; r
         const map = await mappingOf(ctx.orgId, leId);
         const groups: Record<string, PostLine[]> = {};
         for (const it of list) {
-            const doc = round2(it.c.qty * (Number(it.l.netUnitPrice) || 0));
+            const doc = postedShare(it.p, it.c.qty, Number(it.l.netUnitPrice) || 0);
             const value = round2(doc * rate);
             if (!(value > 0)) continue;
             const desc = `${a.recNo} line ${it.p.no} re-posted`.slice(0, 200);

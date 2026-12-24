@@ -8,7 +8,10 @@ import { col as structureCol } from './structure';
 import { can, requireProcurement, requirementsPath } from './procurementSetup';
 import { covers, deskScope, lineKeyOf, ownersOf, type DeskScope } from './buyerGroups';
 import { METHODS, getAuthority, resolveAuthority, type Authority } from './procurementPolicy';
-import { vendorsPath } from './vendors';
+import { bankVerified, vendorsPath } from './vendors';
+import { rulesForLines, entityOfLines } from './procurementRules';
+import { amendmentProblems, convertQty } from '../src/shared/procurementStandard';
+import { delegatesFor, type Delegate } from './approvalCover';
 import { receiveGoods, receiptPlan } from './finOps';
 import { checkChosenGl, checkWorkOrderGl, linkedWorkOrderGl, commit, withLock, type Write } from './finCore';
 import { chargesTotal, rescaleCharges, type Charge } from '../src/shared/procurementCharges';
@@ -212,6 +215,17 @@ export interface Step {
     byName: string;
     at: string;
     note: string;
+    /** People a holder of this job role named to act for them, in date and up to a value. */
+    delegates?: Delegate[];
+    /** The next authority level that may also act after the step waited too long. */
+    escalatedTo?: string;
+    escalatedAt?: string;
+}
+/** May this person act on a step: they hold its job role, are a delegate in date and within the limit, or it escalated to them. */
+export function holdsStep(ctx: Pick<OrgContext, 'uid' | 'me'>, step: Pick<Step, 'positionCode' | 'delegates' | 'escalatedTo'>, amount: number): boolean {
+    const mine = myPositions(ctx.me), t = today();
+    if (mine.includes(step.positionCode) || (!!step.escalatedTo && mine.includes(step.escalatedTo))) return true;
+    return (step.delegates ?? []).some((x) => x.uid === ctx.uid && x.from <= t && x.to >= t && amount <= x.maxAmount);
 }
 
 /** Who must approve an amount: each level of the chart of authority resolved to the job role that holds it. */
@@ -247,6 +261,8 @@ export async function approvalRoute(orgId: string, creator: Doc | null, amount: 
         if (!holders) problems.push(`Nobody other than the preparer holds ${positionTitle}, which approves level ${lv} (${title}).`);
         steps.push({ level: lv, title, positionCode: position, positionTitle, viaReportingLine: viaLine, status: 'pending', by: '', byName: '', at: '', note: '' });
     }
+    const cover = await delegatesFor(orgId, steps, users);
+    steps.forEach((s, i) => { if (cover[i].length) s.delegates = cover[i]; });
     return { amount, steps, problems, authorityVersion: authority.version, resolved };
 }
 
@@ -334,7 +350,6 @@ export interface Access {
 /** Why a person may open an order: they are responsible for it, own a cost center in it, asked for something in it, approve it, or hold the permission and the buyer group. */
 export function accessFlags(ctx: OrgContext, d: Obj, scope: DeskScope, owned: Set<string>): Access {
     const lines = objs(d.lines);
-    const mine = new Set(myPositions(ctx.me));
     const a = {
         owner: ownerOf(d) === ctx.uid,
         creator: str(d.createdBy) === ctx.uid,
@@ -342,7 +357,7 @@ export function accessFlags(ctx: OrgContext, d: Obj, scope: DeskScope, owned: Se
         // (the mutations record the bypass).
         ccOwner: lines.some((l) => owned.has(ccOf(l))) || ctx.testMode === true,
         requester: requesterIds(d).includes(ctx.uid) || ctx.testMode === true,
-        approver: steps(d).some((s) => mine.has(s.positionCode)) && can(ctx, 'PRC.po.approve'),
+        approver: steps(d).some((s) => holdsStep(ctx, s, Number(o(d.approval).amount) || 0)) && can(ctx, 'PRC.po.approve'),
         viewer: canViewPo(ctx) && covers(scope, scopeLinesOf(d)),
     };
     return { ...a, any: Object.values(a).some(Boolean) };
@@ -495,7 +510,7 @@ const inForce = (s: string) => ['draft', 'validated', 'pending_approval', ...PLA
 export const steps = (d: Obj): Step[] => objs(o(d.approval).steps) as unknown as Step[];
 const currentStep = (d: Obj): Step | undefined => steps(d).find((s) => s.status === 'pending');
 export const editable = (d: Obj) => ['draft', 'validated'].includes(str(d.status));
-export const outstanding = (l: Obj) => Math.max(0, round((Number(l.quantity) || 0) - (Number(l.receivedQty) || 0), 4));
+export const outstanding = (l: Obj) => Math.max(0, round((Number(l.quantity) || 0) - (Number(l.receivedQty) || 0), 4)); // a service part may carry six decimals; the balance is read to four
 
 /** May this person approve the current level of this order now, and if not, why not. */
 export function approverCheck(ctx: OrgContext, d: Obj): { ok: boolean; why: string; testMode?: boolean } {
@@ -509,7 +524,7 @@ export function approverCheck(ctx: OrgContext, d: Obj): { ok: boolean; why: stri
     return strict;
 }
 function approverIdentity(ctx: OrgContext, d: Obj, step: Step): { ok: boolean; why: string } {
-    if (!myPositions(ctx.me).includes(step.positionCode)) return { ok: false, why: `Level ${step.level} is approved by ${step.positionTitle}.` };
+    if (!holdsStep(ctx, step, Number(o(d.approval).amount) || 0)) return { ok: false, why: `Level ${step.level} is approved by ${step.positionTitle}.` };
     if (ctx.uid === str(d.createdBy) || ctx.uid === str(d.confirmedBy) || ctx.uid === ownerOf(d)) return { ok: false, why: 'You prepared or confirmed this order, so someone else must approve it.' };
     const requesters = Array.isArray(d.requesterUids) ? (d.requesterUids as unknown[]).map(str) : [];
     if (requesters.includes(ctx.uid)) return { ok: false, why: 'You raised a requirement in this order, so someone else must approve it.' };
@@ -605,7 +620,7 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
     const base = baseOf(id);
     const [vendorDoc, authority, fx, allOrders, users, caseDocs, units, finance, rqDocs] = await Promise.all([
         getDoc(`${vendorsPath(ctx.orgId)}/${str(po.vendorId)}`),
-        getAuthority(ctx.orgId),
+        entityOfLines(ctx.orgId, lines).then((le) => getAuthority(ctx.orgId, le)),
         ratesOf(orgCurrency),
         listDocs(ordersPath(ctx.orgId)),
         orgUsers(ctx.orgId),
@@ -618,6 +633,7 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
     const orders = allOrders.filter((p) => baseOf(p.id) !== base);
     const v = vendorDoc?.data ?? null;
     const c = authority.controls;
+    const rules = await rulesForLines(ctx.orgId, lines);
 
     // Value in the organization currency: at the latest rate, compared with the rate on the quotes.
     // The chart of authority approves the discounted goods plus taxes and charges (never the price before discounts).
@@ -660,11 +676,22 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
     }
     add('Finance', 'finance.gl', 'GL accounts approved for the cost centers', glBad.length ? 'fail' : 'pass', glBad.length ? glBad.slice(0, 3).join(' ') : "Every line uses an approved, open GL account of its cost center's legal entity. Receipts post to GR/IR through the approved mapping.");
 
+    if (rules.locked) add('Procurement', 'rules.verified', 'Legal additions verified', 'fail', rules.locked);
+    for (const a of rules.additions.filter((x) => x.kind === 'note')) add('Procurement', `rules.note.${a.title.slice(0, 40)}`, 'Legal requirement to check', 'info', `${a.title} (${a.source}).`);
+    const firstApproved = allOrders.filter((p) => baseOf(p.id) === base && p.id !== id && str(p.data.approvedAt)).sort((a, b) => verOf(a.id) - verOf(b.id))[0];
+    if (firstApproved) {
+        const over = amendmentProblems(
+            { lines: objs(firstApproved.data.lines).map((l) => ({ no: Number(l.no), quantity: Number(l.quantity) || 0 })), total: Number(firstApproved.data.grandTotal) || Number(firstApproved.data.total) || 0 },
+            { lines: lines.map((l) => ({ no: Number(l.no), quantity: Number(l.quantity) || 0 })), total: grandTotal }, rules.limits);
+        add('Procurement', 'amend.limits', 'Amendment stays within the standard', over.length ? 'fail' : 'pass', over.length ? `${over.join(' ')} Raise a new purchase for the rest.` : `Within ${rules.limits.maxLineIncreasePct}% per line and ${rules.limits.maxTotalIncreasePct}% in total of the version first approved.`);
+    }
+
     // ----- Supplier -----
     if (!v) add('Supplier', 'vendor.found', 'Supplier is on record', 'fail', 'The supplier could not be found.');
     else {
         const status = str(v.status);
         add('Supplier', 'vendor.approved', 'Supplier is approved', status === 'approved' ? 'pass' : 'fail', status === 'approved' ? `${str(v.legalName)} is an approved supplier.` : `${str(v.legalName)} is ${status || 'not approved'}. Only approved suppliers can be bought from.`);
+        add('Supplier', 'vendor.bank', 'Supplier bank details verified', bankVerified(v) ? 'pass' : 'fail', bankVerified(v) ? `Verified by ${str(o(v.bankVerification).byName)} on ${str(o(v.bankVerification).at).slice(0, 10)}.` : 'A second person must verify the bank details with the supplier before anything is ordered (Vendors, Verify bank details).');
         const docs = objs(v.documents);
         const expired = docs.filter((x) => x.expires === true && str(x.expiry) && str(x.expiry) < today());
         const overrides = objs(v.overrides).filter((x) => x.resolved !== true && str(x.expiresAt) >= today());
@@ -704,8 +731,13 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
     add('Cost', 'cost.recommended', 'Price is from a recommended quotation', notRec.length ? 'fail' : 'pass', notRec.length ? `${notRec.map((d) => str(d!.data.number)).join(', ')} is no longer recommended.` : 'Prices are those of the recommended quotation(s).');
     const budgeted = lines.filter((l) => typeof l.budget === 'number' && (l.budget as number) > 0);
     const over = budgeted.filter((l) => fxRate && (Number(l.total) || 0) * fxRate > (l.budget as number) * (1 + c.matchTolerancePct / 100));
-    if (c.budgetRequired && !budgeted.length) add('Cost', 'cost.budget', 'Within budget', 'warn', 'No budget was recorded on the items, so the order cannot be checked against one.');
-    else add('Cost', 'cost.budget', 'Within budget', over.length ? 'warn' : 'pass', over.length ? `Above the item budget (tolerance ${c.matchTolerancePct}%): line ${over.map((l) => l.no).join(', ')}.` : budgeted.length ? 'Every budgeted line is within budget.' : 'No budget recorded.');
+    const unbudgeted = lines.filter((l) => !budgeted.includes(l));
+    const extra = o(po.budgetApproval);
+    const covered = Number(extra.amount) > 0 && baseTotal <= Number(extra.amount) + 0.005;
+    const budgetGap = over.length > 0 || unbudgeted.length > 0;
+    if (budgetGap && covered) add('Cost', 'cost.budget', 'Within budget', 'pass', `Budget of ${orgCurrency} ${fmt(Number(extra.amount))} approved for this order (${str(extra.id)}).`);
+    else if (unbudgeted.length) add('Cost', 'cost.budget', 'Within budget', 'fail', `Line ${unbudgeted.map((l) => l.no).join(', ')} has no budget. Request budget for this order; it stays blocked until the budget is approved.`);
+    else add('Cost', 'cost.budget', 'Within budget', over.length ? 'fail' : 'pass', over.length ? 'Request more budget for this order; it stays blocked until the budget is approved. ' + (over.length ? `Above the item budget (tolerance ${c.matchTolerancePct}%): line ${over.map((l) => l.no).join(', ')}.` : '') : 'Every line is within its budget.');
     const sourcing = resolveAuthority(authority, baseTotal);
     const shorts: string[] = [];
     const lessCompetition: string[] = [];
@@ -714,24 +746,28 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
     for (const d of caseDocs) {
         if (!d) continue;
         const received = objs(d.data.quotes).length;
-        if (received < sourcing.sourcing.minQuotes && !str(o(d.data.recommendation).shortfallReason)) shorts.push(`${str(d.data.number)} has ${received} quote(s)`);
+        if (received < sourcing.sourcing.minQuotes && !isObj(o(d.data.recommendation).waiver) && !str(o(d.data.recommendation).shortfallReason)) shorts.push(`${str(d.data.number)} has ${received} quote(s)`);
         const waiver = o(o(d.data.recommendation).waiver);
         if (waiverBlock(d.data)) waiverFails.push(`${str(d.data.number)}: ${waiverBlock(d.data)}`);
         else if (str(waiver.status) === 'approved') waived.push(`${str(d.data.number)} went ahead with ${Number(waiver.received) || received} of ${Number(waiver.required) || sourcing.sourcing.minQuotes} quote(s) on a waiver approved by ${str(waiver.approvedByName) || 'the chart of authority'}`);
         const mode = str(o(d.data.review).mode);
         if ((COMPETITION[mode] ?? 0) < (COMPETITION[sourcing.sourcing.method] ?? 0)) lessCompetition.push(`${str(d.data.number)} was sourced by ${METHODS.find((m) => m.code === mode)?.label ?? mode}`);
     }
+    if (shorts.length) waiverFails.push(`${shorts.join('; ')}. The standard asks for ${sourcing.sourcing.minQuotes}; request the fewer-quotes waiver on the quotation`);
     if (waiverFails.length) add('Cost', 'cost.waiver', 'Fewer quotes approved', 'fail', `${waiverFails.join('; ')}.`);
     else if (waived.length) add('Cost', 'cost.waiver', 'Fewer quotes approved', 'warn', `${waived.join('; ')}.`);
-    add('Cost', 'cost.sourcing', 'Sourcing follows the chart of authority', shorts.length || lessCompetition.length ? 'warn' : 'pass', shorts.length || lessCompetition.length ? `For ${orgCurrency} ${fmt(baseTotal)} the chart asks for ${sourcing.sourcing.methodLabel} and ${sourcing.sourcing.minQuotes} quote(s). ${[...shorts, ...lessCompetition].join('; ')}.` : `${sourcing.sourcing.methodLabel} with ${sourcing.sourcing.minQuotes} quote(s) is met.`);
-    if (baseTotal >= c.contractThreshold) add('Cost', 'cost.contract', 'Written contract', str(po.contractRef) ? 'pass' : 'warn', str(po.contractRef) ? `Contract reference ${str(po.contractRef)}.` : `Orders from ${orgCurrency} ${fmt(c.contractThreshold)} need a written contract. Enter its reference on the order.`);
+    add('Cost', 'cost.sourcing', 'Sourcing follows the chart of authority', lessCompetition.length ? 'warn' : 'pass', lessCompetition.length ? `For ${orgCurrency} ${fmt(baseTotal)} the chart asks for ${sourcing.sourcing.methodLabel} and ${sourcing.sourcing.minQuotes} quote(s). ${lessCompetition.join('; ')}.` : `${sourcing.sourcing.methodLabel} with ${sourcing.sourcing.minQuotes} quote(s) is met.`);
+    if (baseTotal >= c.contractThreshold) add('Cost', 'cost.contract', 'Written contract', str(po.contractRef) ? 'pass' : 'fail', str(po.contractRef) ? `Contract reference ${str(po.contractRef)}.` : `Orders from ${orgCurrency} ${fmt(c.contractThreshold)} need a written contract. Enter its reference on the order.`);
     const since = addDays(today(), -c.splitOrderDays);
     const recent = orders.filter((p) => p.id !== id && str(p.data.vendorId) === str(po.vendorId) && ['pending_approval', ...PLACED].includes(str(p.data.status)) && (str(p.data.createdAt).slice(0, 10) >= since));
     const recentBase = recent.reduce((s, p) => s + (Number(p.data.baseTotal) || 0), 0);
+    // Orders that together need more approvers are approved on their combined value, so splitting gains nothing.
+    let routeAmount = baseTotal;
     if (c.splitOrderDays > 0 && recent.length) {
         const own = resolveAuthority(authority, baseTotal).approval.approvers;
         const combined = resolveAuthority(authority, baseTotal + recentBase).approval.approvers;
-        add('Cost', 'cost.split', 'Not a split order', combined > own ? 'warn' : 'pass', `${recent.length} other order(s) to this supplier in the last ${c.splitOrderDays} days total ${orgCurrency} ${fmt(recentBase)}. ${combined > own ? `Together they would need ${combined} approver(s) instead of ${own}.` : 'The approval band does not change.'}`);
+        if (combined > own) routeAmount = round(baseTotal + recentBase);
+        add('Cost', 'cost.split', 'Not a split order', combined > own ? 'warn' : 'pass', `${recent.length} other order(s) to this supplier in the last ${c.splitOrderDays} days total ${orgCurrency} ${fmt(recentBase)}. ${combined > own ? `Together they need ${combined} approver(s) instead of ${own}, so this order is approved on the combined value of ${orgCurrency} ${fmt(baseTotal + recentBase)}.` : 'The approval band does not change.'}`);
     } else add('Cost', 'cost.split', 'Not a split order', 'pass', `No other order to this supplier in the last ${c.splitOrderDays} days.`);
 
     // ----- Service level agreements -----
@@ -789,26 +825,26 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
 
     // ----- Approval -----
     const creator = users.find((u) => u.id === str(po.createdBy)) ?? null;
-    const route = baseTotal > 0 ? await approvalRoute(ctx.orgId, creator, baseTotal, authority, ctx.testMode === true) : null;
-    if (route) add('Approval', 'approval.route', 'Approval route exists', route.problems.length ? (ctx.testMode === true ? 'warn' : 'fail') : 'pass', route.problems.length ? `${ctx.testMode === true ? 'Test mode: the organization super admin approves the unresolved levels. ' : ''}${route.problems.join(' ')}` : `${route.steps.map((s) => `${s.level} ${s.positionTitle}`).join(' then ')} will approve ${orgCurrency} ${fmt(baseTotal)}.`);
+    const route = baseTotal > 0 ? await approvalRoute(ctx.orgId, creator, routeAmount, authority, ctx.testMode === true) : null;
+    if (route) add('Approval', 'approval.route', 'Approval route exists', route.problems.length ? (ctx.testMode === true ? 'warn' : 'fail') : 'pass', route.problems.length ? `${ctx.testMode === true ? 'Test mode: the organization super admin approves the unresolved levels. ' : ''}${route.problems.join(' ')}` : `${route.steps.map((s) => `${s.level} ${s.positionTitle}`).join(' then ')} will approve ${orgCurrency} ${fmt(baseTotal)}${routeAmount > baseTotal ? `, at the level of the combined ${orgCurrency} ${fmt(routeAmount)}` : ''}.`);
     const unconfirmed = Array.from(new Set(lines.map((l) => str(l.requisitionId)))).length;
     add('Approval', 'approval.requisitions', 'Requisitions confirmed by their requesters', 'pass', `${unconfirmed} requisition(s), each confirmed by the person who raised the requirement.`);
 
-    return { checks, total, baseTotal, fxRate, fxAsOf: fx.asOf, quoteBase, chargesTotal: overheads, grandTotal, grossGoods };
+    return { checks, total, baseTotal, routeAmount, budgetGap: budgetGap && !covered, rules: { standard: rules.standard, entities: rules.entities }, fxRate, fxAsOf: fx.asOf, quoteBase, chargesTotal: overheads, grandTotal, grossGoods };
 }
 
 // ----- Sending -----
 
-async function secret(name: string): Promise<string> {
+export async function secret(name: string): Promise<string> {
     try {
         return String((await secrets.readSecret(name)) ?? '').trim();
     } catch {
         return '';
     }
 }
-const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m] as string);
+export const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m] as string);
 
-async function mailerReady(): Promise<boolean> {
+export async function mailerReady(): Promise<boolean> {
     return !!((await secret('RESEND_API_KEY')) && (await secret('PO_FROM_EMAIL')));
 }
 
@@ -918,7 +954,19 @@ export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 
     const { cleanFile, storeFiles } = await import('./poFinance');
     if (!body.deliveryNote) throw new HttpError(400, "Attach the supplier's delivery note (PDF, JPEG or PNG).");
     const noteFile = cleanFile({ ...o(body.deliveryNote), kind: 'delivery_note' }, ['delivery_note']);
-    const given = objs(body.lines).map((l) => ({ no: Number(l.no), qty: Number(l.qty), materialId: str(l.materialId).slice(0, 120), costCenterId: via === 'procurement' ? str(l.costCenterId).slice(0, 120) : '', glCode: via === 'procurement' ? str(l.glCode).slice(0, 40) : '' })).filter((l) => l.qty > 0);
+    const given = objs(body.lines).map((l) => ({ no: Number(l.no), qty: Number(l.qty), deliveredUnit: oneLine(l.deliveredUnit, 40), deliveredQty: Number(l.deliveredQty), materialId: str(l.materialId).slice(0, 120), costCenterId: via === 'procurement' ? str(l.costCenterId).slice(0, 120) : '', glCode: via === 'procurement' ? str(l.glCode).slice(0, 40) : '' })).filter((l) => l.qty > 0 || (!!l.deliveredUnit && l.deliveredQty > 0));
+    // Delivered in another unit than ordered: a known conversion is applied, a new one needs a second person first.
+    const quality = await import('./goodsControl');
+    const converted = new Map<number, Obj>();
+    for (const g of given) {
+        const l = objs(doc.data.lines).find((x) => Number(x.no) === g.no);
+        if (!l || !g.deliveredUnit || g.deliveredUnit === str(l.unit)) continue;
+        if (!(g.deliveredQty > 0)) throw new HttpError(400, `Line ${g.no}: enter the quantity delivered in ${g.deliveredUnit}.`);
+        const c = await quality.conversionFor(ctx.orgId, l, g.deliveredUnit);
+        if (!c) throw new HttpError(409, `Line ${g.no}: MEMS has no approved conversion from ${g.deliveredUnit} to ${str(l.unit)} for this item. Ask for one; another person approves it, then record the receipt.`);
+        g.qty = convertQty(g.deliveredQty, c.factor);
+        converted.set(g.no, { deliveredQty: g.deliveredQty, deliveredUnit: g.deliveredUnit, orderedUnit: str(l.unit), factor: c.factor, source: c.source });
+    }
     if (!given.length) throw new HttpError(400, 'Enter the quantity received for at least one line.');
     if (onlyLines && given.some((g) => !onlyLines.has(g.no))) throw new HttpError(403, 'A line is not received through a warehouse you work in.');
     if (given.some((g) => !Number.isFinite(g.qty) || g.qty > 1e9)) throw new HttpError(400, 'Enter valid quantities.');
@@ -936,6 +984,8 @@ export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 
     if (verifyGaps.length) throw new HttpError(409, verifyGaps.join(' '));
     const { docNoFor } = await import('./accountsPayable');
     const recNo = await docNoFor(ctx.orgId, 'REC');
+    const [receiving, vendorDoc] = await Promise.all([quality.receivingSetup(ctx.orgId), getDoc(`${vendorsPath(ctx.orgId)}/${str(doc.data.vendorId)}`)]);
+    const toInspect = quality.linesToInspect(receiving, vendorDoc?.data ?? {}, objs(doc.data.lines).filter((l) => given.some((g) => g.no === Number(l.no))));
     let register: Obj | null = null;
     const out = await mutate(ctx, 'po', doc.id, 'receive', async (d) => {
         if (!DELIVERING.includes(str(d.status))) throw new HttpError(409, 'Deliveries can only be recorded on an approved order.');
@@ -952,17 +1002,18 @@ export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 
         const seq = (Number(d.deliverySeq) || 0) + 1;
         const at = nowIso();
         const deliveryId = `${doc.id}_D${seq}`;
-        const posted = await receiveGoods(ctx, { po: d, poId: doc.id, deliveryId, date, ref, lines: aligned.lines });
+        const posted = await receiveGoods(ctx, { po: d, poId: doc.id, deliveryId, date, ref, lines: aligned.lines.map((x) => ({ ...x, hold: toInspect.has(x.no) })), landedBasis: receiving.landedBasis });
+        const inspection = toInspect.size ? await quality.openInspection(ctx, { po: d, poId: doc.id, recNo, deliveryId, ref, reasons: toInspect, posted: posted.posted }) : null;
         const [noteStored] = await storeFiles(ctx, doc.id, [noteFile], ref);
         const files = [{ id: str(noteStored.id), kind: 'delivery_note', name: str(noteStored.name) }];
-        const entry = { postingVerification: { at, by: ctx.uid, lines: verified }, id: deliveryId, recNo, status: 'posted', kind: 'goods', via, at, date, ref, by: ctx.uid, byName: nameOfUser(ctx.me), note: cleanText(body.note).slice(0, 300), lines: aligned.lines, realigned: aligned.changes, postingReason: aligned.reason, files, invoiceId: '', journals: posted.journals, financeNote: posted.note, rates: posted.rates, posted: posted.posted };
+        const entry = { postingVerification: { at, by: ctx.uid, lines: verified }, id: deliveryId, recNo, status: 'posted', kind: 'goods', via, at, date, ref, by: ctx.uid, byName: nameOfUser(ctx.me), note: cleanText(body.note).slice(0, 300), ...(inspection ? { inspection } : {}), lines: aligned.lines.map((x) => ({ ...x, ...(converted.has(x.no) ? { uom: converted.get(x.no) } : {}) })), realigned: aligned.changes, postingReason: aligned.reason, files, invoiceId: '', journals: posted.journals, financeNote: posted.note, rates: posted.rates, posted: posted.posted };
         register = { recNo, poId: doc.id, poNumber: str(d.number) || doc.id, vendorId: str(d.vendorId), vendorName: str(d.vendorName), currency: str(d.currency), deliveryId, kind: 'goods', via, date, ref, status: 'posted', lines: posted.posted.map((x) => ({ ...x, itemName: str(objs(d.lines).find((l) => Number(l.no) === x.no)?.itemName) || str(objs(d.lines).find((l) => Number(l.no) === x.no)?.requirement), unit: str(objs(d.lines).find((l) => Number(l.no) === x.no)?.unit) })), warehouseIds: Array.from(new Set(posted.posted.filter((x) => x.warehouse).map((x) => x.costCenterId))), legalEntityIds: Array.from(new Set(posted.posted.map((x) => x.leId))), journals: posted.journals, invoiceId: '', by: ctx.uid, byName: nameOfUser(ctx.me), at };
         return {
             patch: { lines, deliveries: [...objs(d.deliveries), entry], deliverySeq: seq, status: full ? 'full' : 'partial', ...(full ? { deliveredAt: at } : {}), ...(!str(d.firstDeliveryAt) ? { firstDeliveryAt: at } : {}) },
             event: full ? 'delivered in full' : 'delivered partially',
-            note: `${recNo}, delivery note ${ref}, ${given.length} line(s)${via === 'inventory' ? ' (received in the warehouse)' : ''}${aligned.changes.length ? `; posting aligned: ${aligned.changes.join('; ')} (${aligned.reason})` : ''}${posted.journals.length ? `; journal ${posted.journals.join(', ')}` : ''}${posted.note ? `; ${posted.note}` : ''}`.slice(0, 380),
+            note: `${recNo}, delivery note ${ref}, ${given.length} line(s)${inspection ? `; waiting for inspection ${inspection.id}` : ''}${converted.size ? `; converted: ${[...converted].map(([no, c]) => `line ${no} ${c.deliveredQty} ${c.deliveredUnit} = ${convertQty(Number(c.deliveredQty), Number(c.factor))} ${c.orderedUnit}`).join(', ')}` : ''}${via === 'inventory' ? ' (received in the warehouse)' : ''}${aligned.changes.length ? `; posting aligned: ${aligned.changes.join('; ')} (${aligned.reason})` : ''}${posted.journals.length ? `; journal ${posted.journals.join(', ')}` : ''}${posted.note ? `; ${posted.note}` : ''}`.slice(0, 380),
             label: `${recNo}: ${full ? 'delivered in full' : 'delivered partially'}`,
-            result: { recNo, journals: posted.journals, financeNote: posted.note },
+            result: { recNo, inspectionId: inspection?.id ?? '', journals: posted.journals, financeNote: posted.note },
         };
     });
     if (register) {
@@ -1236,6 +1287,12 @@ export const purchaseOrderRoutes = {
             if (str(d.status) !== 'recommended') throw new HttpError(409, 'Only a recommended quotation can become a requisition.');
             const blocked = waiverBlock(d);
             if (blocked) throw new HttpError(409, blocked);
+            const wait = Number(o(o(d.rules).limits).standstillDays) || 0;
+            if (wait > 0) {
+                const told = Date.parse(str(o(d.awardNotice).at));
+                if (!Number.isFinite(told)) throw new HttpError(409, 'Tell every supplier that quoted about the outcome first (Quotations, Analysis).');
+                if (Date.now() < told + wait * 86_400_000) throw new HttpError(409, `The law asks for ${wait} days between the award notice and the contract. This purchase can continue on ${new Date(told + wait * 86_400_000).toISOString().slice(0, 10)}.`);
+            }
             const rec = o(d.recommendation);
             const quote = objs(d.quotes).find((q) => str(q.id) === str(rec.quoteId));
             if (!quote) throw new HttpError(409, 'The recommended quote could not be found.');
@@ -1611,6 +1668,7 @@ export const purchaseOrderRoutes = {
                 rev: Number(d.rev) || 0,
                 ownerUid: ownerOf(d),
                 amendOf: str(d.amendOf),
+                emergencyId: str(o(d.emergency).id),
                 amendReason: str(d.amendReason),
                 prevId: str(d.prevId),
                 payableReady: !!str(fin?.data.payableGlCode),
@@ -1620,7 +1678,7 @@ export const purchaseOrderRoutes = {
                 validation: { at: str(val.at), byName: str(val.byName), rev: Number(val.rev) || 0, current: Number(val.rev) === (Number(d.rev) || 0), fails: Number(val.fails) || 0, warns: Number(val.warns) || 0, checks: objs(val.checks), ackReason: str(val.ackReason) },
                 approval: { amount: priceOk ? Number(o(d.approval).amount) || 0 : 0, steps: steps(d), authorityVersion: Number(o(d.approval).authorityVersion) || 0 },
                 approveWhy: ap.why,
-                deliveries: deliveries.map((x) => ({ id: str(x.id), recNo: str(x.recNo) || str(x.id), status: str(x.status) || 'posted', kind: str(x.kind) || 'goods', via: str(x.via) || 'procurement', journals: Array.isArray(x.journals) ? x.journals.map(String) : [], financeNote: str(x.financeNote), at: str(x.at), date: str(x.date), ref: str(x.ref), byName: str(x.byName), note: str(x.note), lines: objs(x.lines).map((y) => ({ no: Number(y.no), qty: Number(y.qty) || 0, reversedQty: Number(y.reversedQty) || 0 })), posted: objs(x.posted).map((y) => ({ no: Number(y.no), costCenterId: str(y.costCenterId), glCode: str(y.glCode), warehouse: y.warehouse === true, type: str(y.type), leId: str(y.leId) })), files: objs(x.files).map((f) => ({ id: str(f.id), kind: str(f.kind), name: str(f.name) })), invoiceId: str(x.invoiceId), realigned: Array.isArray(x.realigned) ? x.realigned.map(String) : [], postingReason: str(x.postingReason) })),
+                deliveries: deliveries.map((x) => ({ id: str(x.id), recNo: str(x.recNo) || str(x.id), status: str(x.status) || 'posted', inspection: { id: str(o(x.inspection).id), status: str(o(x.inspection).status), refused: objs(o(x.inspection).rejected).length }, kind: str(x.kind) || 'goods', via: str(x.via) || 'procurement', journals: Array.isArray(x.journals) ? x.journals.map(String) : [], financeNote: str(x.financeNote), at: str(x.at), date: str(x.date), ref: str(x.ref), byName: str(x.byName), note: str(x.note), lines: objs(x.lines).map((y) => ({ no: Number(y.no), qty: Number(y.qty) || 0, reversedQty: Number(y.reversedQty) || 0 })), posted: objs(x.posted).map((y) => ({ no: Number(y.no), costCenterId: str(y.costCenterId), glCode: str(y.glCode), warehouse: y.warehouse === true, type: str(y.type), leId: str(y.leId) })), files: objs(x.files).map((f) => ({ id: str(f.id), kind: str(f.kind), name: str(f.name) })), invoiceId: str(x.invoiceId), realigned: Array.isArray(x.realigned) ? x.realigned.map(String) : [], postingReason: str(x.postingReason) })),
                 charges: priceOk ? liveCharges(d) : [],
                 chargesTotal: priceOk ? chargesTotal(liveCharges(d)) : null,
                 grandTotal: priceOk ? round((Number(d.total) || 0) + chargesTotal(liveCharges(d))) : null,
@@ -1657,6 +1715,10 @@ export const purchaseOrderRoutes = {
                     acknowledge: acc.owner && can(ctx, 'PRC.po.manage') && ['sent', 'partial'].includes(status) && !str(ack.at),
                     renderService: poType === 'service' && DELIVERING.includes(status) && acc.requester && !locked,
                     acceptService: poType === 'service' && DELIVERING.includes(status) && acc.ccOwner && can(ctx, 'PRC.service.accept') && !locked,
+                    budget: mgr && editable(d) && val.budgetGap === true,
+                    advance: can(ctx, 'PRC.advance.request') && ['open', 'sent'].includes(status) && !str(o(d.emergency).id),
+                    returnGoods: can(ctx, 'PRC.return.request') && poType !== 'service' && deliveries.some((x) => str(x.status) !== 'reversed'),
+                    milestones: mgr && editable(d) && poType === 'service',
                 },
                 mine: acc.owner,
             };
@@ -2023,6 +2085,7 @@ export const purchaseOrderRoutes = {
             let newId = '';
             const out = await mutate(ctx, 'po', doc.id, 'amend', async (d) => {
                 needOwner(ctx, d);
+                if (str(o(d.emergency).id)) throw new HttpError(409, 'An emergency order is not amended. Raise a normal purchase for anything more.');
                 if (!['open', 'sent', 'partial'].includes(str(d.status))) throw new HttpError(409, 'Only an approved order can be amended. A draft is edited directly; a submitted order waits for its decision.');
                 if ((await versionsOf(ctx.orgId, baseOf(doc.id))).some((p) => verOf(p.id) > verOf(doc.id) && inForce(str(p.data.status)))) throw new HttpError(409, 'A newer version of this order is already open.');
                 if (objs(d.receipts).some((r) => str(r.status) === 'submitted')) throw new HttpError(409, 'A service receipt is waiting for acceptance. Decide it first.');
@@ -2086,7 +2149,7 @@ export const purchaseOrderRoutes = {
                 const fails = r.checks.filter((c) => c.result === 'fail').length;
                 const warns = r.checks.filter((c) => c.result === 'warn').length;
                 const at = nowIso();
-                const validation = { at, by: ctx.uid, byName: nameOfUser(ctx.me), rev: Number(d.rev) || 1, fails, warns, checks: r.checks, ackReason: '' };
+                const validation = { routeAmount: r.routeAmount, budgetGap: r.budgetGap, rules: r.rules, at, by: ctx.uid, byName: nameOfUser(ctx.me), rev: Number(d.rev) || 1, fails, warns, checks: r.checks, ackReason: '' };
                 return {
                     patch: { status: fails ? 'draft' : 'validated', validation, total: r.total, chargesTotal: r.chargesTotal, grandTotal: r.grandTotal, grossGoods: r.grossGoods, baseTotal: r.baseTotal, fxRate: r.fxRate, fxAsOf: r.fxAsOf, poType: poTypeOf(objs(d.lines)) },
                     event: fails ? 'validation failed' : 'validated',
@@ -2110,7 +2173,8 @@ export const purchaseOrderRoutes = {
                 if (Number(val.fails) > 0) throw new HttpError(409, 'The order has failed checks.');
                 if (isExpired(d)) throw new HttpError(409, 'A quote behind this order has expired. It cannot be submitted.');
                 // Checked again now: a supplier suspended, a document expired or a quote withdrawn since validation blocks it.
-                const recheck = (await runChecks(ctx, d, doc.id)).checks.filter((c) => c.result === 'fail');
+                const again = await runChecks(ctx, d, doc.id);
+                const recheck = again.checks.filter((c) => c.result === 'fail');
                 if (recheck.length) throw new HttpError(409, `Something changed since validation: ${recheck.map((c) => c.label).join(', ')}. Validate the order again.`);
                 const warns = Number(val.warns) || 0;
                 if (warns > 0 && (ctx.body.acknowledge !== true || reason.length < 20)) throw new HttpError(400, `${warns} warning(s) need your written reason (at least 20 characters) before you confirm.`);
@@ -2119,10 +2183,11 @@ export const purchaseOrderRoutes = {
                 const verify = verificationProblems(objs(d.lines).map((l) => ({ key: String(Number(l.no)), costCenterId: str(l.costCenterId), glCode: str(l.glCode) })), ctx.body.posting);
                 if (verify.length) throw new HttpError(409, verify.join(' '));
                 // The approval route is worked out again now, on the value and the people of today.
-                const authority = await getAuthority(ctx.orgId);
+                const authority = await getAuthority(ctx.orgId, await entityOfLines(ctx.orgId, objs(d.lines)));
                 const users = await orgUsers(ctx.orgId);
                 const creator = users.find((u) => u.id === ownerOf(d)) ?? null;
-                const base = Number(d.baseTotal) || 0;
+                // Split purchases are approved on their combined value (worked out again now with the other checks).
+                const base = Math.max(Number(d.baseTotal) || 0, again.routeAmount);
                 const route = await approvalRoute(ctx.orgId, creator, base, authority, ctx.testMode === true);
                 if (route.problems.length && !bypass(ctx, 'prc.po.authority_route')) throw new HttpError(409, route.problems.join(' '));
                 const at = nowIso();
@@ -2245,6 +2310,7 @@ export const purchaseOrderRoutes = {
                 const early = can(ctx, 'PRC.po.manage') && owner && ['draft', 'validated', 'rejected'].includes(status);
                 const late = can(ctx, 'PRC.po.approve') && ['open', 'sent'].includes(status) && !objs(d.deliveries).length && !owner;
                 if (!early && !late) throw new HttpError(403, 'You cannot cancel this order now.');
+                if (late && (await (await import('./supplierBalances')).advancesOfOrder(ctx.orgId, baseOf(doc.id))).some((x) => ['pending_approval', 'approved', 'paid'].includes(str(x.data.status)) && (str(x.data.status) !== 'paid' || Number(x.data.balance) > 0))) throw new HttpError(409, 'An advance on this order is open. Recover or withdraw it before cancelling.');
                 const request=o(d.maintenanceCancellationRequest);
                 if(request.at){
                     if(objs(d.deliveries).length||objs(d.receipts).length||objs(d.lines).some(l=>Number(l.receivedQty)>0||Number(l.invoicedQty)>0)||str(d.firstDeliveryAt)||str(d.deliveredAt)||['partial','full'].includes(str(d.invoiceStatus)))throw new HttpError(409,'Goods, services or invoices exist. Resolve the commitment through normal procurement and maintenance reconciliation.');

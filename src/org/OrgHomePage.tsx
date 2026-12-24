@@ -93,6 +93,9 @@ const WarehouseOverview = lazy(() => import('./WarehouseOverview'));
 const DocumentRegistryPage = lazy(() => import('./DocumentRegistryPage'));
 const MyDocSignatures = lazy(() => import('./MyDocSignatures'));
 const ProductionFoundation = lazy(() => import('./ProductionFoundation'));
+const Purchases = lazy(() => import('./Purchases'));
+const PurchaseControls = lazy(() => import('./PurchaseControls'));
+const ApprovalDelegates = lazy(() => import('./ApprovalDelegates'));
 const ProjectManagement = lazy(() => import('./prj/ProjectManagement'));
 
 type Module = OrgContextData['modules'][number];
@@ -157,6 +160,7 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
     AST: ASSET_SUBMODULES.map(({path,label,Icon,permission,note}) => ({ path,label,Icon,permission,hint:note })),
     PRJ: PRJ_SUBMODULES.map((s) => ({ label: s.label, path: s.path, permission: s.permission, hint: s.hint })),
     PRC: [
+        { label: 'Purchases', path: 'purchases', everyone: true, hint: 'Where every purchase stands and what waits for you' },
         { label: 'Purchase requirements', path: 'purchase_requirements', everyone: true },
         { label: 'Materials Master', path: 'material_catalog', permission: 'PRC.view' },
         { label: 'Maintenance material candidates', path: 'mnt_material_candidates', permission: 'PRC.materials.manage' },
@@ -168,6 +172,12 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Supplier evaluation', path: 'procurement_srm', permission: 'PRC.srm.view' },
         { label: 'Purchase requisitions', path: 'procurement_requisitions', everyone: true },
         { label: 'Purchase orders', path: 'procurement_orders', everyone: true },
+        { label: 'Goods checks', path: 'goods_checks', anyPermission: ['PRC.inspect', 'PRC.unit.approve', 'PRC.po.receive', 'INV.receive', 'PRC.po.view'], hint: 'Inspection, quarantine and unit conversions' },
+        { label: 'Returns to suppliers', path: 'supplier_returns', anyPermission: ['PRC.return.request', 'PRC.return.approve', 'PRC.po.view', 'FIN.ap.view'] },
+        { label: 'Emergency purchases', path: 'emergency_purchases', anyPermission: ['PRC.emergency.declare', 'PRC.emergency.ratify', 'PRC.po.view'] },
+        { label: 'Petty cash', path: 'petty_cash', anyPermission: ['PRC.petty.request', 'PRC.petty.approve', 'PRC.petty.custody', 'PRC.petty.check', 'PRC.petty.setup'] },
+        { label: 'Budget requests', path: 'purchase_budgets', anyPermission: ['PRC.budget.approve', 'PRC.po.manage'] },
+        { label: 'Approval delegates', path: 'approval_delegates', permission: 'PRC.approval.delegate' },
         { label: 'Procurement dashboard', path: 'procurement_dashboard', everyone: true },
         { label: 'Journals', path: 'fin_journal', everyone: true },
         { label: 'Buyer groups', path: 'procurement_buyers', permission: 'PRC.buyers.manage' },
@@ -186,6 +196,7 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Setup', path: 'fin_setup', prefix: 'FIN.' },
         { label: 'Accounts Receivable', path: 'fin_ar', prefix: 'FIN.' },
         { label: 'Accounts Payable', path: 'fin_ap', permission: 'FIN.ap.view' },
+        { label: 'Advances and credit notes', path: 'fin_advances', anyPermission: ['FIN.ap.view', 'FIN.advance.approve'] },
         { label: 'Fixed Asset Accounting', path: 'fin_assets', prefix: 'FIN.', Icon: Landmark },
         { label: 'Finance approvals', path: 'fin_approvals', prefix: 'FIN.' },
         { label: 'GL account master (MEMS)', path: 'gl_accounts', permission: 'FIN.gl.view' },
@@ -481,6 +492,9 @@ export default function OrgHomePage({
     else if (activeMenu?.module.code === 'PRC' && section === 'asset_dictionary') content = <AssetRegister view='dictionary' />;
     else if (activeMenu && section === 'inventory_on_hand') content = <InventoryOnHand />;
     else if (activeMenu && section === 'purchase_requirements') content = <PurchaseRequirements id={id} sub={sub} no={route.split('/')[4]} />;
+    else if (activeMenu && section === 'purchases') content = <Purchases id={id} />;
+    else if (activeMenu && (['goods_checks', 'supplier_returns', 'emergency_purchases', 'petty_cash', 'purchase_budgets', 'fin_advances'] as const).some((x) => x === section)) content = <PurchaseControls key={`${section}/${id ?? ''}`} area={section as 'goods_checks'} id={id} />;
+    else if (activeMenu && section === 'approval_delegates') content = <ApprovalDelegates />;
     else if (activeMenu && section === 'procurement_setup') content = <ProcurementSetup back='organization_home' />;
     else if (activeMenu && section === 'procurement_vendors') content = <Vendors id={id} sub={sub} />;
     else if (activeMenu && section === 'procurement_quotations') content = <Quotations id={id} />;

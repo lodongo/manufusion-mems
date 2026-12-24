@@ -58,6 +58,18 @@ export interface CustomCode {
 type Rule = [RegExp, string, string, string?];
 const PATH_RULES: Rule[] = [
     // ----- Procurement -----
+    [/^org\/procurement\/(rules|delegations)\//, 'PRC', 'AUT'],
+    [/^org\/procurement\/(control|purchases)\//, 'PRC', 'RPT'],
+    [/^org\/procurement\/emergency\//, 'PRC', 'PUR'],
+    [/^org\/procurement\/budget\//, 'FIN', 'BUD'],
+    [/^org\/procurement\/petty\//, 'FIN', 'PTC'],
+    [/^org\/procurement\/receiving\//, 'PRC', 'SET'],
+    [/^org\/procurement\/inspections\//, 'INV', 'QRT'],
+    [/^org\/procurement\/units\//, 'PRC', 'GRN'],
+    [/^org\/procurement\/returns\//, 'PRC', 'RTV'],
+    [/^org\/fin\/ap\/(credits|balances)\//, 'FIN', 'APY'],
+    [/^org\/fin\/ap\/advances\//, 'FIN', 'APP'],
+    [/^supplier\/quote\//, 'PRC', 'RFQ'],
     [/^org\/procurement\/req\//, 'PRC', 'REQ'],
     [/^org\/procurement\/quotes\//, 'PRC', 'RFQ'],
     [/^org\/procurement\/requisitions\//, 'PRC', 'PRQ'],

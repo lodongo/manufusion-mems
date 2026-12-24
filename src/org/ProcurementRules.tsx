@@ -169,6 +169,9 @@ interface Controls {
     contractThreshold: number;
     conflictDeclarationFrom: number;
     tenderCommitteeMin: number;
+    sealedFrom: number;
+    pettyCashLimit: number;
+    escalateAfterHours: number;
 }
 interface Auth {
     levels: Level[];
@@ -183,6 +186,10 @@ interface Out {
     methods: Array<{ code: string; label: string; note: string }>;
     currency: string;
     canManage: boolean;
+    own: boolean;
+    legalEntityId: string;
+    entities: Array<{ id: string; code: string; name: string; own: boolean }>;
+    locked: { minQuotes: number; maxTolerancePct: number; maxRatifyDays: number; minCommittee: number; minSplitDays: number };
 }
 interface Resolved {
     amount: number;
@@ -213,7 +220,8 @@ function chain<T extends { from: number; to: number | null }>(rows: T[]): T[] {
 const bandText = (b: { from: number; to: number | null }, cur: string) => `${cur} ${fmt(b.from)} ${b.to === null ? 'and above' : `up to ${fmt(b.to)}`}`;
 
 export function AuthorityTiers() {
-    const { data, error, loading, reload } = useLoad(() => callBackend<Out>('/api/org/procurement/authority/tiers'));
+    const [leId, setLeId] = useState('');
+    const { data, error, loading, reload } = useLoad(() => callBackend<Out>('/api/org/procurement/authority/tiers', { legalEntityId: leId }), [leId]);
     const [draft, setDraft] = useState<Draft | null>(null);
     const [section, setSection] = useState<Section>('sourcing');
     const [notice, setNotice] = useState('');
@@ -226,7 +234,7 @@ export function AuthorityTiers() {
     const positions = useLoad(() => callBackend<{ positions: Position[] }>('/api/org/procurement/authority/positions').catch(() => ({ positions: [] as Position[] })));
 
     useEffect(() => {
-        if (data) setDraft({ levels: data.authority.levels, sourcing: data.authority.sourcing, approval: data.authority.approval, controls: data.authority.controls });
+        if (data) setDraft({ levels: data.authority.levels, sourcing: data.authority.sourcing.map((b) => ({ ...b, minQuotes: Math.max(data.locked.minQuotes, b.minQuotes) })), approval: data.authority.approval, controls: data.authority.controls });
     }, [data]);
 
     if (loading && !data) return <Spinner />;
@@ -239,7 +247,6 @@ export function AuthorityTiers() {
 
     const setSourcing = (rows: Sourcing[]) => setDraft({ ...draft, sourcing: chain(rows) });
     const setApproval = (rows: Approval[]) => setDraft({ ...draft, approval: chain(rows) });
-    const setControls = (p: Partial<Controls>) => setDraft({ ...draft, controls: { ...draft.controls, ...p } });
     const patchSourcing = (i: number, p: Partial<Sourcing>) => setSourcing(draft.sourcing.map((b, k) => (k === i ? { ...b, ...p } : b)));
     const patchApproval = (i: number, p: Partial<Approval>) => setApproval(draft.approval.map((b, k) => (k === i ? { ...b, ...p } : b)));
 
@@ -269,7 +276,7 @@ export function AuthorityTiers() {
                 acknowledge: 'I am authorised to change the limits of authority.',
             },
             async (reason) => {
-                const out = await callBackend<{ unmapped?: string[] }>('/api/org/procurement/authority/save', { ...draft, expectedVersion: data.authority.version, reason });
+                const out = await callBackend<{ unmapped?: string[] }>('/api/org/procurement/authority/save', { ...draft, legalEntityId: leId, expectedVersion: data.authority.version, reason });
                 setNotice(`Saved. The change is recorded in the audit trail.${out.unmapped && out.unmapped.length ? ` These approval levels are used but have no job role yet: ${out.unmapped.join(', ')}. Nobody can approve at those levels until you map them.` : ''}`);
                 reload();
             }
@@ -279,7 +286,7 @@ export function AuthorityTiers() {
         setChecking(true);
         setProblem('');
         try {
-            setResolved(await callBackend<Resolved>('/api/org/procurement/authority/resolve', { amount: num(amount) }));
+            setResolved(await callBackend<Resolved>('/api/org/procurement/authority/resolve', { amount: num(amount), legalEntityId: leId }));
         } catch (e) {
             setProblem(messageOf(e));
         } finally {
@@ -300,6 +307,7 @@ export function AuthorityTiers() {
         <div className='space-y-3'>
             {notice && <Alert tone='success'>{notice}</Alert>}
             <Alert tone='info'>Amounts are in {cur || 'the organization currency'}. These limits are the organization&apos;s chart of authority. They are applied by quotations, purchase requisitions and purchase orders as those are released.{data.authority.version === 0 ? ' Nothing has been saved yet, so the suggested defaults are shown. Review them and save your own.' : ''}</Alert>
+            {data.entities.length > 0 && <SelectField label='Limits of' value={leId} onChange={(e) => setLeId(e.target.value)} hint={leId && !data.own ? 'This legal entity uses the limits of the organization until you save its own.' : undefined}><option value=''>Whole organization</option>{data.entities.map((x) => <option key={x.id} value={x.id}>{x.code} {x.name}{x.own ? ' (own limits)' : ''}</option>)}</SelectField>}
             <StepNav label='Authority sections' noun='Section' steps={SECTIONS.map((x) => ({ key: x.value, label: x.label }))} current={section} onChange={(k) => setSection(k as Section)} />
 
             {section === 'sourcing' && (
@@ -321,7 +329,7 @@ export function AuthorityTiers() {
                                 ))}
                             </SelectField>
                             <div className='grid grid-cols-1 gap-3 sm:grid-cols-2'>
-                                <Field id={`s-q-${i}`} label='Quotes or bids needed' type='number' inputMode='numeric' min='1' max='20' disabled={!canManage} value={String(b.minQuotes)} onChange={(e) => patchSourcing(i, { minQuotes: num(e.target.value) })} />
+                                <Field id={`s-q-${i}`} label='Quotes or bids needed' type='number' inputMode='numeric' min={data.locked.minQuotes} max='20' hint={`Never fewer than ${data.locked.minQuotes} without an approved waiver.`} disabled={!canManage} value={String(b.minQuotes)} onChange={(e) => patchSourcing(i, { minQuotes: num(e.target.value) })} />
                                 <Field id={`s-e-${i}`} label='People who evaluate' type='number' inputMode='numeric' min='1' max='20' disabled={!canManage} value={String(b.minEvaluators)} onChange={(e) => patchSourcing(i, { minEvaluators: num(e.target.value) })} />
                             </div>
                             {b.method === 'single_source' && <p className='text-xs text-muted'>A written justification is required for single or sole source buying.</p>}
@@ -375,24 +383,23 @@ export function AuthorityTiers() {
 
             {section === 'controls' && (
                 <section className='space-y-3 rounded-2xl border border-line bg-panel p-3'>
-                    <label className='flex min-h-11 items-center gap-3 text-sm text-ink'>
-                        <input type='checkbox' disabled={!canManage} checked={c.requireApprovedVendor} onChange={(e) => setControls({ requireApprovedVendor: e.target.checked })} className='h-5 w-5 accent-emerald-500' />
-                        Buy only from approved vendors
-                    </label>
-                    <label className='flex min-h-11 items-center gap-3 text-sm text-ink'>
-                        <input type='checkbox' disabled={!canManage} checked={c.budgetRequired} onChange={(e) => setControls({ budgetRequired: e.target.checked })} className='h-5 w-5 accent-emerald-500' />
-                        Check the budget before a requisition is approved
-                    </label>
+                    {money('c-sealed', 'Sealed prices from', 'sealedFrom', 'From this value nobody can see supplier prices until two authorized people open them after closing. Every tender is sealed.')}
+                    {money('c-petty', 'Petty cash limit', 'pettyCashLimit', 'The most one person or payee can receive in a day, for non-stock items only.')}
+                    {count('c-escalate', 'Escalate a late approval after (hours)', 'escalateAfterHours', 'The delegate acts first. After this time the next authority level may also decide. Nothing is approved automatically.')}
                     {money('c-emerg', 'Emergency buying ceiling', 'emergencyCeiling', 'The most that may be bought in an emergency without the normal sourcing steps.')}
-                    {count('c-ratify', 'Days to ratify an emergency purchase', 'emergencyRatifyDays', 'The approver must confirm an emergency purchase within this many days.')}
+                    {count('c-ratify', 'Days to ratify an emergency purchase', 'emergencyRatifyDays', `The approver confirms an emergency within this many days (at most ${data.locked.maxRatifyDays}). Nothing is paid before.`)}
                     {money('c-contract', 'Written contract needed from', 'contractThreshold')}
                     {money('c-conflict', 'Conflict of interest declaration from', 'conflictDeclarationFrom', 'Evaluators sign a declaration from this amount.')}
-                    {count('c-committee', 'Tender committee size', 'tenderCommitteeMin', 'The fewest members for opening and evaluating tenders.')}
-                    {count('c-split', 'Split order check (days)', 'splitOrderDays', 'Orders to the same vendor within this period are added together, so a large buy cannot be split to stay under a limit. 0 switches the check off.')}
-                    {count('c-match', 'Invoice matching tolerance (%)', 'matchTolerancePct', 'How far an invoice may differ from the order and receipt before it is stopped.')}
+                    {count('c-committee', 'Tender committee size', 'tenderCommitteeMin', `The fewest members for evaluating tenders (at least ${data.locked.minCommittee}).`)}
+                    {count('c-split', 'Split order check (days)', 'splitOrderDays', 'Orders to the same vendor within this period are added together, so a large buy cannot be split to stay under a limit. They are then approved on their combined value.')}
+                    {count('c-match', 'Invoice matching tolerance (%)', 'matchTolerancePct', `How far an invoice may differ before a reason is needed (at most ${data.locked.maxTolerancePct}%). Beyond ${data.locked.maxTolerancePct}% it never passes.`)}
                     <div className='rounded-xl border border-line bg-page p-3'>
                         <p className='text-sm font-medium text-ink'>Always enforced</p>
                         <ul className='mt-1 list-disc space-y-0.5 pl-5 text-xs text-muted'>
+                            <li>Nothing is received without an approved order, except petty cash and a declared emergency.</li>
+                            <li>Suppliers are approved and their bank details verified by a second person before an order or a payment.</li>
+                            <li>Order, receipt and invoice must match before anything is paid.</li>
+                            <li>An order over its budget waits until the budget is approved.</li>
                             <li>Nobody approves their own requirement, requisition, order or vendor.</li>
                             <li>Whoever created or edited a vendor cannot approve it.</li>
                             <li>Whoever prepares an order cannot approve it, and the requisition approver cannot approve the order.</li>

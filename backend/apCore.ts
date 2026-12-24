@@ -9,6 +9,7 @@ const str = (v: unknown) => (typeof v === 'string' ? v : v === undefined || v ==
 const objs = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter((x): x is Obj => !!x && typeof x === 'object' && !Array.isArray(x)) : []);
 const r2 = (n: number) => Math.round(n * 100) / 100;
 const r4 = (n: number) => Math.round(n * 10000) / 10000;
+const r6 = (n: number) => Math.round(n * 1e6) / 1e6;
 
 export const DOC_KINDS = ['REC', 'INV', 'PAY', 'RAD'] as const;
 export type DocKind = (typeof DOC_KINDS)[number];
@@ -41,7 +42,9 @@ export function receiptValue(delivery: Obj, poLines: Obj[]): { lines: Array<{ no
             const no = Number(l.no);
             const qty = Math.max(0, (Number(l.qty) || 0) - (Number(l.reversedQty) || 0));
             const pl = poLines.find((x) => Number(x.no) === no);
-            return { no, qty: r4(qty), value: r2(qty * (Number(pl?.netUnitPrice) || 0)) };
+            // A service received by amount, percentage or milestone carries its exact amount; goods are valued at the order price.
+            const exact = l.amount === undefined || l.amount === null ? null : Number(l.amount);
+            return { no, qty: r6(qty), value: exact !== null && qty > 0 ? exact : r2(qty * (Number(pl?.netUnitPrice) || 0)) };
         })
         .filter((l) => l.qty > 0);
     return { lines, goods: r2(lines.reduce((s, l) => s + l.value, 0)) };
@@ -85,6 +88,14 @@ export interface MatchInput {
     invoiceDate: string;
     legalEntities: number;
     financeProblem: string;
+    /** Locked ceiling: beyond it an invoice never passes, whatever the reason. */
+    maxTolerancePct?: number;
+    /** Goods still waiting for inspection, or refused by it and not returned yet. */
+    inspectionProblem?: string;
+    /** The emergency behind the order, when it is not ratified. */
+    emergencyProblem?: string;
+    emergencyId?: string;
+    taxInvoice?: { required: boolean; label: string; number: string; exemption: string };
 }
 
 /**
@@ -96,19 +107,25 @@ export function matchChecks(m: MatchInput): Check[] {
     const out: Check[] = [];
     const add = (code: string, label: string, result: Check['result'], detail: string) => out.push({ code, label, result, detail });
     const badReq = m.requirements.filter((r) => ['rejected', 'cancelled', 'draft', 'returned'].includes(r.status));
-    add('match.requirement', 'Purchase requirement', !m.requirements.length ? 'warn' : badReq.length ? 'fail' : 'pass', !m.requirements.length ? 'No purchase requirement is linked to these lines.' : badReq.length ? `Requirement ${badReq.map((r) => r.id).join(', ')} is ${badReq[0].status}.` : `${m.requirements.length} approved requirement(s).`);
+    add('match.requirement', 'Purchase requirement', !m.requirements.length ? (m.emergencyId ? 'pass' : 'warn') : badReq.length ? 'fail' : 'pass', !m.requirements.length ? (m.emergencyId ? `Bought under the declared emergency ${m.emergencyId}.` : 'No purchase requirement is linked to these lines.') : badReq.length ? `Requirement ${badReq.map((r) => r.id).join(', ')} is ${badReq[0].status}.` : `${m.requirements.length} approved requirement(s).`);
     const badRq = m.requisitions.filter((r) => r.status !== 'converted');
-    add('match.requisition', 'Purchase requisition', !m.requisitions.length ? 'warn' : badRq.length ? 'fail' : 'pass', !m.requisitions.length ? 'No requisition is linked to these lines.' : badRq.length ? `Requisition ${badRq.map((r) => r.id).join(', ')} is not on the order any more.` : `${m.requisitions.length} requisition(s) on the order.`);
+    add('match.requisition', 'Purchase requisition', !m.requisitions.length ? (m.emergencyId ? 'pass' : 'warn') : badRq.length ? 'fail' : 'pass', !m.requisitions.length ? (m.emergencyId ? `Bought under the declared emergency ${m.emergencyId}.` : 'No requisition is linked to these lines.') : badRq.length ? `Requisition ${badRq.map((r) => r.id).join(', ')} is not on the order any more.` : `${m.requisitions.length} requisition(s) on the order.`);
     add('match.order', 'Purchase order', ['open', 'sent', 'partial', 'full'].includes(m.poStatus) ? 'pass' : 'fail', `${m.poNumber} is ${m.poStatus}.`);
     const dead = m.receipts.filter((r) => !r.live);
     const taken = m.receipts.filter((r) => r.otherInvoice);
     add('match.receipt', 'Goods or service receipt', !m.receipts.length || dead.length || taken.length ? 'fail' : 'pass', !m.receipts.length ? 'No receipt is selected.' : dead.length ? `${dead.map((r) => r.recNo).join(', ')} is reversed.` : taken.length ? `${taken.map((r) => `${r.recNo} (${r.otherInvoice})`).join(', ')} is already on another invoice.` : `${m.receipts.map((r) => r.recNo).join(', ')}.`);
     add('match.quantity', 'Quantity: invoiced against received', m.linesOver.length ? 'fail' : 'pass', m.linesOver.length ? `Line ${m.linesOver.join(', ')} would be invoiced beyond what was received.` : 'Every quantity is received.');
+    if (m.emergencyId) add('match.emergency', 'Emergency ratified', m.emergencyProblem ? 'fail' : 'pass', m.emergencyProblem || `${m.emergencyId} is ratified.`);
+    add('match.inspection', 'Inspection', m.inspectionProblem ? 'fail' : 'pass', m.inspectionProblem || 'Nothing is waiting for inspection or return.');
     const v = variancePct(m.amount, m.expected.total);
+    const cap = m.maxTolerancePct ?? 5;
+    const beyond = Math.abs(v) > cap;
     const priceOut = Math.abs(v) > m.tolerancePct;
-    add('match.price', 'Amount against the order', priceOut ? (m.varianceReason.length >= 20 ? 'warn' : 'fail') : 'pass', `Invoice ${r2(m.amount)} against ${r2(m.expected.total)} expected (${v}%, tolerance ${m.tolerancePct}%).${priceOut ? (m.varianceReason.length >= 20 ? ` Reason: ${m.varianceReason}` : ' A reason of at least 20 characters is needed.') : ''}`);
+    add('match.price', 'Amount against the order', beyond ? 'fail' : priceOut ? (m.varianceReason.length >= 20 ? 'warn' : 'fail') : 'pass', `Invoice ${r2(m.amount)} against ${r2(m.expected.total)} expected (${v}%, tolerance ${m.tolerancePct}%).${beyond ? ` Beyond ${cap}% no reason is accepted: ask the supplier to correct the invoice, or amend the order.` : priceOut ? (m.varianceReason.length >= 20 ? ` Reason: ${m.varianceReason}` : ' A reason of at least 20 characters is needed.') : ''}`);
     const tv = m.expected.tax > 0 ? variancePct(m.tax, m.expected.tax) : m.tax > 0 ? 100 : 0;
-    add('match.tax', 'Tax against the order', Math.abs(tv) > m.tolerancePct ? 'warn' : 'pass', `Tax ${r2(m.tax)} against ${r2(m.expected.tax)} from the taxes on the order.`);
+    const taxOut = Math.abs(tv) > m.tolerancePct && Math.abs(m.tax - m.expected.tax) > 0.01;
+    add('match.tax', 'Tax against the order', taxOut ? (m.varianceReason.length >= 20 ? 'warn' : 'fail') : 'pass', `Tax ${r2(m.tax)} against ${r2(m.expected.tax)} recoverable tax on the order.${taxOut ? (m.varianceReason.length >= 20 ? ` Reason: ${m.varianceReason}` : ' A reason of at least 20 characters is needed.') : ''}`);
+    if (m.taxInvoice?.required) add('match.taxinvoice', m.taxInvoice.label || 'Electronic tax invoice', m.taxInvoice.number ? 'pass' : m.taxInvoice.exemption.length >= 10 ? 'warn' : 'fail', m.taxInvoice.number ? `Number ${m.taxInvoice.number}.` : m.taxInvoice.exemption.length >= 10 ? `Exempt: ${m.taxInvoice.exemption}` : 'Enter the electronic tax invoice number, or why the supplier is exempt.');
     add('match.duplicate', 'Duplicate invoice number', m.duplicateOf ? 'fail' : 'pass', m.duplicateOf ? `The supplier's invoice number is already on ${m.duplicateOf}.` : 'Not recorded before for this supplier.');
     add('match.vendor', 'Supplier', ['blocked', 'suspended', 'rejected', 'inactive'].includes(m.vendorStatus) ? 'fail' : 'pass', `Supplier status: ${m.vendorStatus || 'unknown'}.`);
     const early = m.receipts.filter((r) => r.date && m.invoiceDate && m.invoiceDate < r.date);
@@ -140,13 +157,19 @@ export function apInvoiceLines(a: { grir: Array<{ ccId: string; amount: number; 
     return lines;
 }
 
-/** The AP payment journal: Dr supplier payables (gross), Cr bank (net), Cr withholding tax payable. */
-export function apPaymentLines(a: { gross: number; wht: number; rate: number; accounts: { payable: string; bank: string; wht: string }; ref: string }) {
-    const gross = r2(a.gross * a.rate);
+/**
+ * The AP payment journal: Dr supplier payables (at the rate each invoice was booked at), Cr bank (net) and withholding
+ * tax at today's rate, and the exchange difference as a gain or a loss.
+ */
+export function apPaymentLines(a: { gross: number; wht: number; rate: number; accounts: { payable: string; bank: string; wht: string; fx?: string }; ref: string; bookedBase?: number; fxCc?: string }) {
+    const gross = r2(a.bookedBase ?? a.gross * a.rate);
     const wht = r2(a.wht * a.rate);
-    const lines: Array<{ side: 'D' | 'C'; glCode: string; amount: number; docAmount: number; description: string; ref: string }> = [{ side: 'D', glCode: a.accounts.payable, amount: gross, docAmount: r2(a.gross), description: `Supplier payment ${a.ref}`, ref: a.ref }];
+    const bank = r2(r2(a.gross * a.rate) - wht);
+    const lines: Array<{ side: 'D' | 'C'; glCode: string; ccId?: string; amount: number; docAmount: number; description: string; ref: string }> = [{ side: 'D', glCode: a.accounts.payable, amount: gross, docAmount: r2(a.gross), description: `Supplier payment ${a.ref}`, ref: a.ref }];
     if (wht > 0) lines.push({ side: 'C', glCode: a.accounts.wht, amount: wht, docAmount: r2(a.wht), description: `Withholding tax on ${a.ref}`, ref: a.ref });
-    lines.push({ side: 'C', glCode: a.accounts.bank, amount: r2(gross - wht), docAmount: r2(a.gross - a.wht), description: `Paid from bank ${a.ref}`, ref: a.ref });
+    lines.push({ side: 'C', glCode: a.accounts.bank, amount: bank, docAmount: r2(a.gross - a.wht), description: `Paid from bank ${a.ref}`, ref: a.ref });
+    const fx = r2(bank + wht - gross);
+    if (fx) lines.push({ side: fx > 0 ? 'D' : 'C', glCode: a.accounts.fx ?? '', ccId: a.fxCc ?? '', amount: Math.abs(fx), docAmount: 0, description: `Exchange ${fx > 0 ? 'loss' : 'gain'} on ${a.ref}`, ref: a.ref });
     return lines;
 }
 
@@ -155,6 +178,12 @@ export function invoiceAfterPayment(amount: number, paid: number) {
     const out = r2(amount - paid);
     if (out < -0.005) throw new Error('The payment is more than the invoice outstanding.');
     return { paid: r2(paid), outstanding: Math.max(0, out), status: out <= 0.005 ? 'paid' : 'part_paid' };
+}
+
+/** The booked value of part of an invoice: the last part takes what is left, so no cents stay behind. */
+export function bookedPart(inv: { amount: number; rate: number; settled: number; settledBase: number }, part: number): number {
+    const total = r2(inv.amount * inv.rate);
+    return inv.settled + part >= inv.amount - 0.005 ? r2(total - inv.settledBase) : r2(part * inv.rate);
 }
 
 /** Delivery progress of an order: per line ordered, received and pending, and the whole order. */

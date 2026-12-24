@@ -8,7 +8,9 @@ import { METHODS, describeApproval, getAuthority, resolveAuthority } from './pro
 import { covers, deskScope, inScope, lineKeyOf, ownersOf, type DeskScope } from './buyerGroups';
 import { metaList, vendorsPath } from './vendors';
 import { chargesTotal, readCharges } from '../src/shared/procurementCharges';
-import { approvalRoute, lastPricesFor, myPositions, type Step } from './purchaseOrders';
+import { approvalRoute, holdsStep, lastPricesFor, myPositions, type Step } from './purchaseOrders';
+import { entityOfLines, rulesForLines } from './procurementRules';
+import { STANDARD, type Limits } from '../src/shared/procurementStandard';
 
 // ---------------------------------------------------------------------------
 // Quotations (QTN + 9 digits): procurement works an acknowledged purchase requirement towards an award.
@@ -48,8 +50,14 @@ const STATUS_LABEL: Record<string, string> = {
 /** How competitive a method is. Choosing a lower number than the chart of authority asks for needs a reason. */
 const COMPETITION: Record<string, number> = { direct: 0, single_source: 0, rfq: 1, rfp: 1, rft: 2, open_tender: 3 };
 
-const casesPath = (orgId: string) => `organizations/${orgId}/procurement_quotations`;
+export const casesPath = (orgId: string) => `organizations/${orgId}/procurement_quotations`;
 const evalPath = (orgId: string) => `organizations/${orgId}/procurement_setup/evaluation`;
+/** Sealed quotations whose prices nobody may see yet. */
+export const isSealed = (d: Obj) => o(d.review).sealed === true && !str(o(d.opening).openedAt);
+export const closingPassed = (d: Obj, now = Date.now()) => { const t = Date.parse(str(o(d.review).closingAt)); return Number.isFinite(t) && now > t; };
+/** The limits this purchase started under (the locked standard for older cases). */
+export const caseLimits = (d: Obj): Limits => ({ ...STANDARD.private, ...(o(o(d.rules).limits) as unknown as Partial<Limits>) });
+const conflicted = (d: Obj, uid: string) => objs(d.conflicts).some((x) => str(x.uid) === uid);
 const objs = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter(isObj) : []);
 const o = (v: unknown): Obj => (isObj(v) ? v : {});
 const today = () => new Date().toISOString().slice(0, 10);
@@ -121,7 +129,7 @@ function scopeCovers(scopes: Obj[], key: string): boolean {
 }
 
 /** Latest conversion of each currency to the organization currency, from the platform currency list. */
-async function latestRates(orgCurrency: string) {
+export async function latestRates(orgCurrency: string) {
     const doc = await getDoc('reference/currencies');
     const per = new Map<string, number>([['USD', 1]]);
     const list: Array<{ code: string; name: string }> = [];
@@ -169,7 +177,7 @@ function totalsOf(q: Obj, orgCurrency: string) {
 }
 
 /** What a quote still lacks. A quote with gaps is kept but is not ranked. */
-function gapsOf(q: Obj, _caseLines: Obj[], orgCurrency: string): string[] {
+export function gapsOf(q: Obj, _caseLines: Obj[], orgCurrency: string): string[] {
     const out: string[] = [];
     if (!str(q.ref)) out.push('Quote reference');
     if (!str(q.date)) out.push('Quote date');
@@ -182,6 +190,8 @@ function gapsOf(q: Obj, _caseLines: Obj[], orgCurrency: string): string[] {
     if (!bids.length) out.push('Price for at least one item');
     for (const l of bids) if (!(Number(l.unitPrice) > 0) || !(Number(l.quantity) > 0)) out.push(`Price and quantity for item ${Number(l.no)}`);
     if (!objs(q.attachments).length) out.push('The vendor\'s quotation document');
+    // Entered by the buyer from the supplier's document: a second person checks every figure before it is ranked.
+    if (str(q.source) === 'buyer' && !str(o(q.verified).at)) out.push('Verification of the entered figures by a second person');
     return out;
 }
 
@@ -309,7 +319,7 @@ function analyse(c: Obj, quotes: Obj[], vendors: Map<string, Doc>, cfg: EvalConf
 
 // ----- Access -----
 
-const canView = (ctx: OrgContext) => can(ctx, 'PRC.quotes.view') || can(ctx, 'PRC.quotes.manage') || can(ctx, 'PRC.quotes.evaluate') || can(ctx, 'PRC.quotes.waiver');
+const canView = (ctx: OrgContext) => can(ctx, 'PRC.quotes.view') || can(ctx, 'PRC.quotes.manage') || can(ctx, 'PRC.quotes.evaluate') || can(ctx, 'PRC.quotes.waiver') || can(ctx, 'PRC.quotes.open') || can(ctx, 'PRC.quotes.verify');
 function requireView(ctx: OrgContext) {
     requireProcurement(ctx);
     if (!canView(ctx)) throw new HttpError(403, 'You do not have permission to view quotations.');
@@ -322,7 +332,7 @@ const visibleTo = (scope: DeskScope, d: Obj) => covers(scope, objs(d.lines));
 /** Buyers see their groups' cases. Evaluators (the technical team) see every case they may be asked to evaluate. */
 async function scopeOf(ctx: OrgContext): Promise<DeskScope> {
     const s = await deskScope(ctx);
-    return !s.all && (can(ctx, 'PRC.quotes.evaluate') || can(ctx, 'PRC.quotes.waiver')) ? { ...s, all: true } : s;
+    return !s.all && (can(ctx, 'PRC.quotes.evaluate') || can(ctx, 'PRC.quotes.waiver') || can(ctx, 'PRC.quotes.open') || can(ctx, 'PRC.quotes.verify')) ? { ...s, all: true } : s;
 }
 
 async function lock<T>(ctx: OrgContext, id: string, fn: () => Promise<T>): Promise<T> {
@@ -354,7 +364,7 @@ interface Change {
 }
 
 /** One change to a case under a lock, re-read, checked and added to the history and the audit trail. */
-async function change(ctx: OrgContext, body: Obj, action: string, write: boolean, run: (d: Obj, id: string) => Promise<Change>) {
+export async function change(ctx: OrgContext, body: Obj, action: string, write: boolean, run: (d: Obj, id: string) => Promise<Change>) {
     const { id } = await load(ctx, body, write);
     return lock(ctx, id, async () => {
         const path = `${casesPath(ctx.orgId)}/${id}`;
@@ -393,7 +403,7 @@ interface Waiver {
 }
 
 async function buildWaiver(ctx: OrgContext, d: Obj, value: number, reason: string, received: number, required: number): Promise<Waiver> {
-    const authority = await getAuthority(ctx.orgId);
+    const authority = await getAuthority(ctx.orgId, await entityOfLines(ctx.orgId, objs(d.lines)));
     const route = await approvalRoute(ctx.orgId, ctx.me, value, authority, ctx.testMode === true);
     if (route.problems.length && !bypass(ctx, 'prc.quotes.waiver_route')) throw new HttpError(409, `The fewer-quotes waiver cannot be routed through the chart of authority: ${route.problems.join(' ')}`);
     return { status: 'pending', reason, received, required, value: round(value), steps: route.steps, authorityVersion: route.authorityVersion ?? authority.version, requestedBy: ctx.uid, requestedByName: nameOfUser(ctx.me), requestedAt: nowIso() };
@@ -408,7 +418,7 @@ function waiverTurn(ctx: OrgContext, w: Obj): { ok: boolean; why: string; step: 
     const step = steps.find((x) => str(x.status) === 'pending') ?? null;
     if (!step) return { ok: true, why: '', step: null };
     if (steps.some((x) => str(x.status) === 'approved' && str(x.by) === ctx.uid) && ctx.testMode !== true) return { ok: false, why: 'You approved an earlier level, so a different person must approve this one.', step };
-    if (!myPositions(ctx.me).includes(str(step.positionCode)) && ctx.testMode !== true) return { ok: false, why: `Level ${str(step.level)} (${str(step.title)}) is approved by ${str(step.positionTitle)}.`, step };
+    if (!holdsStep(ctx, step as unknown as Step, Number(w.value) || 0) && ctx.testMode !== true) return { ok: false, why: `Level ${str(step.level)} (${str(step.title)}) is approved by ${str(step.positionTitle)}.`, step };
     return { ok: true, why: '', step };
 }
 const estimateOf = (d: Obj): number | null => {
@@ -475,7 +485,7 @@ function snapshotLine(l: Obj): Obj {
 
 // ----- Reading a quote from a request -----
 
-async function readQuote(ctx: OrgContext, body: Obj, d: Obj, vendor: Doc, existing?: Obj): Promise<Obj> {
+export async function readQuote(ctx: Pick<OrgContext, 'org'>, body: Obj, d: Obj, vendor: Doc, existing?: Obj): Promise<Obj> {
     const [terms, incoterms] = await Promise.all([metaList('vendorPaymentTerms'), metaList('vendorIncoterms')]);
     const orgCurrency = str(ctx.org.data.currencyCode);
     const t = today();
@@ -683,7 +693,7 @@ export const quotationRoutes = {
             const { id, doc } = await load(ctx, ctx.body);
             const d = doc.data;
             const cfg = await evaluationConfig(ctx.orgId);
-            const [authority, vendors, classes] = await Promise.all([getAuthority(ctx.orgId), vendorMap(ctx.orgId), metaList('vendorClasses')]);
+            const [authority, vendors, classes] = await Promise.all([entityOfLines(ctx.orgId, objs(d.lines)).then((le) => getAuthority(ctx.orgId, le)), vendorMap(ctx.orgId), metaList('vendorClasses')]);
             const orgCurrency = str(ctx.org.data.currencyCode);
             const quotes = objs(d.quotes);
             const estimate = estimateOf(d);
@@ -693,7 +703,12 @@ export const quotationRoutes = {
             const recQuote = ranked.find((r) => r.quoteId === str(rec.quoteId));
             const award = recQuote?.base ?? null;
             const awardAuthority = award !== null ? resolveAuthority(authority, award) : null;
-            const minQuotes = suggested?.sourcing.minQuotes ?? 1;
+            const limits = caseLimits(d);
+            const minQuotes = Math.max(limits.minQuotes, suggested?.sourcing.minQuotes ?? 1);
+            const sealed = isSealed(d);
+            const sealedReceived = sealed ? (await listDocs(`${casesPath(ctx.orgId)}/${id}/sealed`)).length : 0;
+            const { mailerReady } = await import('./purchaseOrders');
+            const reviewReady = o(d.review);
             const minEvaluators = Math.max(suggested?.sourcing.minEvaluators ?? 1, suggested?.requires.tenderCommittee ?? 0);
             const status = str(d.status);
             const writable = can(ctx, 'PRC.quotes.manage') && ['reviewing', 'researching', 'consulting', 'sourcing'].includes(status);
@@ -752,12 +767,23 @@ export const quotationRoutes = {
                     recommend: can(ctx, 'PRC.quotes.manage') && status === 'sourcing',
                     reopen: can(ctx, 'PRC.quotes.manage') && status === 'recommended',
                     cancel: can(ctx, 'PRC.quotes.manage') && OPEN.includes(status),
-                    waiverRequest: can(ctx, 'PRC.quotes.manage') && status === 'recommended' && !isObj(rec.waiver) && quotes.length < (Number(o(d.review).minQuotes) || minQuotes),
+                    waiverRequest: can(ctx, 'PRC.quotes.manage') && status === 'recommended' && !isObj(rec.waiver) && quotes.length < Math.max(minQuotes, Number(o(d.review).minQuotes) || 0),
                     waiverDecide: status === 'recommended' && isObj(rec.waiver) && waiverTurn(ctx, o(rec.waiver)).ok,
                     waiverWhy: status === 'recommended' && isObj(rec.waiver) && str(o(rec.waiver).status) === 'pending' ? waiverTurn(ctx, o(rec.waiver)).why : '',
-                    requisition: can(ctx, 'PRC.prq.manage') && status === 'recommended' && (quotes.length >= (Number(o(d.review).minQuotes) || minQuotes) || str(o(rec.waiver).status) === 'approved'),
+                    requisition: can(ctx, 'PRC.prq.manage') && status === 'recommended' && (quotes.length >= Math.max(minQuotes, Number(o(d.review).minQuotes) || 0) || str(o(rec.waiver).status) === 'approved'),
                 },
                 lastWaiver: d.lastWaiver ?? null,
+                sealed: { on: o(d.review).sealed === true, open: !sealed, closingAt: str(o(d.review).closingAt), closed: closingPassed(d), received: sealedReceived, needed: limits.openers, independent: limits.independentOpener, confirmations: objs(o(d.opening).confirmations).map((x) => ({ name: str(x.name), at: str(x.at) })), openedAt: str(o(d.opening).openedAt) },
+                rules: { locked: str(o(d.rules).locked), notes: objs(o(d.rules).additions).map((a) => ({ title: str(a.title), source: str(a.source), kind: str(a.kind) })), standstillDays: limits.standstillDays, evaluationDays: limits.evaluationDays },
+                awardNotice: o(d.awardNotice),
+                emailReady: await mailerReady(),
+                actions: {
+                    links: writable && status === 'sourcing' && !closingPassed(d) && !!str(reviewReady.closingAt),
+                    buyerEntry: writable && status === 'sourcing' && reviewReady.sealed !== true && !closingPassed(d),
+                    open: status === 'sourcing' && sealed && closingPassed(d) && can(ctx, 'PRC.quotes.open') && !conflicted(d, ctx.uid) && !objs(o(d.opening).confirmations).some((x) => str(x.uid) === ctx.uid),
+                    verify: status === 'sourcing' && can(ctx, 'PRC.quotes.verify'),
+                    notify: can(ctx, 'PRC.quotes.manage') && status === 'recommended' && limits.standstillDays > 0 && !str(o(d.awardNotice).at),
+                },
             };
         }),
     ],
@@ -787,21 +813,34 @@ export const quotationRoutes = {
                 if (typed !== null && (Number.isNaN(typed) || typed <= 0 || typed > 1e13)) throw new HttpError(400, 'Enter an estimated value above zero.');
                 const estimate = typed !== null ? round(typed) : estimateOf(d);
                 if (estimate === null) throw new HttpError(400, 'No budget was given on the items. Enter an estimated value so the chart of authority can suggest the method.');
-                const authority = await getAuthority(ctx.orgId);
+                const rules = await rulesForLines(ctx.orgId, objs(d.lines));
+                if (rules.locked) throw new HttpError(409, rules.locked);
+                const authority = await getAuthority(ctx.orgId, await entityOfLines(ctx.orgId, objs(d.lines)));
                 const sug = resolveAuthority(authority, estimate);
                 const reason = cleanText(ctx.body.deviationReason).slice(0, 600);
                 if ((COMPETITION[mode] ?? 0) < (COMPETITION[sug.sourcing.method] ?? 0) && reason.length < 20)
                     throw new HttpError(400, `For ${estimate.toLocaleString()} the chart of authority asks for ${sug.sourcing.methodLabel}. Choosing less competition needs a written reason of at least 20 characters.`);
                 if (mode === 'single_source' && reason.length < 20) throw new HttpError(400, 'Single or sole source buying needs a written justification of at least 20 characters.');
                 const closing = str(ctx.body.closingDate);
-                if (closing && (!/^\d{4}-\d{2}-\d{2}$/.test(closing) || closing < today())) throw new HttpError(400, 'The closing date cannot be in the past.');
+                if (closing && !/^\d{4}-\d{2}-\d{2}$/.test(closing)) throw new HttpError(400, 'Enter a valid closing date.');
+                const given = Date.parse(str(ctx.body.closingAt) || (closing ? `${closing}T23:59:59Z` : ''));
+                const closingAt = Number.isFinite(given) ? new Date(given).toISOString() : '';
+                const prevClosing = str(o(d.review).closingAt);
+                const moved = closingAt !== prevClosing;
+                if (closingAt && moved && given <= Date.now()) throw new HttpError(400, 'The closing time cannot be in the past.');
+                if (moved && prevClosing && closingPassed(d) && (objs(d.quotes).length || (await listDocs(`${casesPath(ctx.orgId)}/${str(d.number)}/sealed`)).length)) throw new HttpError(409, 'Quotations have closed and some were received, so the closing time cannot be moved.');
+                // Prices are sealed at the value set in the chart of authority and for every tender. Once sealed, always sealed.
+                const sealed = o(d.review).sealed === true || (!objs(d.quotes).length && (sug.requires.sealed || ['rft', 'open_tender'].includes(mode)));
+                if (sealed && !closingAt) throw new HttpError(400, 'Prices are sealed for this value, so enter the closing date and time.');
+                const minQuotes = Math.max(rules.limits.minQuotes, sug.sourcing.minQuotes);
                 return {
                     patch: {
                         status: 'sourcing',
-                        review: { mode, note, estimateTotal: typed !== null ? round(typed) : null, suggestedMethod: sug.sourcing.method, minQuotes: sug.sourcing.minQuotes, minEvaluators: sug.sourcing.minEvaluators, deviationReason: reason, closingDate: closing, authorityVersion: authority.version, reviewedBy: ctx.uid, byName, at },
+                        rules: { limits: rules.limits as unknown as Obj, entities: rules.entities, standard: rules.standard, additions: rules.additions as unknown as Obj[], at },
+                        review: { sealed, closingAt, mode, note, estimateTotal: typed !== null ? round(typed) : null, suggestedMethod: sug.sourcing.method, minQuotes, minEvaluators: sug.sourcing.minEvaluators, deviationReason: reason, closingDate: closing, authorityVersion: authority.version, reviewedBy: ctx.uid, byName, at },
                     },
                     event: 'method decided',
-                    note: `${METHODS.find((m) => m.code === mode)?.label}. Estimate ${estimate.toLocaleString()}; the chart of authority suggests ${sug.sourcing.methodLabel} with ${sug.sourcing.minQuotes} quote(s).${reason ? ` ${reason}` : ''}`.slice(0, 380),
+                    note: `${METHODS.find((m) => m.code === mode)?.label}. Estimate ${estimate.toLocaleString()}; the chart of authority suggests ${sug.sourcing.methodLabel} with ${minQuotes} quote(s).${sealed ? ' Prices are sealed until closing.' : ''}${reason ? ` ${reason}` : ''}`.slice(0, 380),
                     label: `Reviewed: ${METHODS.find((m) => m.code === mode)?.label}`,
                 };
             })
@@ -833,13 +872,12 @@ export const quotationRoutes = {
                 if (str(d.status) !== 'sourcing') throw new HttpError(409, 'Decide the mode of procurement first.');
                 const vendor = await getDoc(`${vendorsPath(ctx.orgId)}/${str(ctx.body.vendorId)}`);
                 if (!vendor) throw new HttpError(404, 'Vendor not found.');
-                const authority = await getAuthority(ctx.orgId);
-                const status = str(vendor.data.status);
-                if (authority.controls.requireApprovedVendor ? status !== 'approved' : ['rejected', 'cancelled', 'suspended', 'draft'].includes(status)) throw new HttpError(409, 'Only approved vendors can be invited.');
+                if (closingPassed(d)) throw new HttpError(409, 'Quotations have closed.');
+                if (str(vendor.data.status) !== 'approved') throw new HttpError(409, 'Only approved vendors can be invited.');
                 const invites = objs(d.invites);
                 if (invites.some((i) => str(i.vendorId) === vendor.id)) throw new HttpError(409, 'That vendor is already invited.');
                 if (invites.length >= MAX_INVITES) throw new HttpError(400, `Invite up to ${MAX_INVITES} vendors.`);
-                const entry = { vendorId: vendor.id, vendorNumber: str(vendor.data.number) || vendor.id, vendorName: str(vendor.data.legalName), invitedAt: nowIso(), invitedBy: nameOfUser(ctx.me), status: 'invited', note: oneLine(ctx.body.note, 200) };
+                const entry = { vendorId: vendor.id, vendorNumber: str(vendor.data.number) || vendor.id, vendorName: str(vendor.data.legalName), invitedAt: nowIso(), invitedBy: nameOfUser(ctx.me), invitedByUid: ctx.uid, status: 'invited', note: oneLine(ctx.body.note, 200) };
                 return { patch: { invites: [...invites, entry] }, event: 'vendor invited', note: entry.vendorName, label: `Vendor invited: ${entry.vendorName}` };
             })
         ),
@@ -876,8 +914,13 @@ export const quotationRoutes = {
                 if (!inv) throw new HttpError(400, 'Invite the vendor before recording its quote.');
                 const vendor = await getDoc(`${vendorsPath(ctx.orgId)}/${vendorId}`);
                 if (!vendor) throw new HttpError(404, 'Vendor not found.');
+                if (o(d.review).sealed === true) throw new HttpError(409, 'Prices are sealed for this purchase. The supplier enters them through the secure link; nobody can enter them here.');
+                if (closingPassed(d)) throw new HttpError(409, 'Quotations have closed. Late quotations are refused.');
                 const quotes = objs(d.quotes);
                 const existing = quotes.find((q) => str(q.vendorId) === vendorId);
+                if (existing && str(existing.source) === 'supplier') throw new HttpError(409, 'The supplier entered this quotation, so only the supplier can change it, through the secure link before closing.');
+                const entryReason = oneLine(ctx.body.entryReason, 200) || str(existing?.entryReason);
+                if (entryReason.length < 10) throw new HttpError(400, 'Say why you are entering this quotation instead of the supplier (at least 10 characters).');
                 const read = await readQuote(ctx, ctx.body, d, vendor, existing);
                 const at = nowIso();
                 let id = str(existing?.id);
@@ -886,7 +929,7 @@ export const quotationRoutes = {
                     seq += 1;
                     id = `Q${seq}`;
                 }
-                const quote: Obj = { ...read, id, tech: existing?.tech ?? {}, attachments: existing?.attachments ?? [], createdBy: str(existing?.createdBy) || ctx.uid, createdByName: str(existing?.createdByName) || nameOfUser(ctx.me), createdAt: str(existing?.createdAt) || at, updatedAt: at };
+                const quote: Obj = { ...read, source: 'buyer', entryReason, enteredBy: ctx.uid, enteredByName: nameOfUser(ctx.me), verified: null, id, tech: existing?.tech ?? {}, attachments: existing?.attachments ?? [], createdBy: str(existing?.createdBy) || ctx.uid, createdByName: str(existing?.createdByName) || nameOfUser(ctx.me), createdAt: str(existing?.createdAt) || at, updatedAt: at };
                 const next = existing ? quotes.map((q) => (str(q.id) === id ? quote : q)) : [...quotes, quote];
                 const invites = objs(d.invites).map((i) => (str(i.vendorId) === vendorId ? { ...i, status: 'received', note: '' } : i));
                 const gaps = gapsOf(quote, objs(d.lines), str(ctx.org.data.currencyCode));
@@ -905,6 +948,7 @@ export const quotationRoutes = {
                 const quotes = objs(d.quotes);
                 const q = quotes.find((x) => str(x.id) === qid);
                 if (!q) throw new HttpError(404, 'Quote not found.');
+                if (str(q.source) === 'supplier') throw new HttpError(409, 'The supplier submitted this quotation, so it stays on the record. Give your reason when you recommend another one.');
                 for (const a of objs(q.attachments)) await deleteDoc(`${casesPath(ctx.orgId)}/${id}/files/${str(a.id)}`);
                 const invites = objs(d.invites).map((i) => (str(i.vendorId) === str(q.vendorId) ? { ...i, status: 'invited' } : i));
                 return { patch: { quotes: quotes.filter((x) => str(x.id) !== qid), invites, rev: (Number(d.rev) || 0) + 1 }, event: 'quote removed', note: `${str(q.vendorName)}: ${reason}`, label: `Quote removed: ${str(q.vendorName)}` };
@@ -925,13 +969,14 @@ export const quotationRoutes = {
                 const quotes = objs(d.quotes);
                 const q = quotes.find((x) => str(x.id) === qid);
                 if (!q) throw new HttpError(404, 'Record the quote before attaching its document.');
+                if (str(q.source) === 'supplier') throw new HttpError(409, 'Only the supplier can add documents to this quotation.');
                 if (objs(q.attachments).length >= MAX_FILES_PER_QUOTE) throw new HttpError(400, `Attach up to ${MAX_FILES_PER_QUOTE} files to a quote.`);
                 const seq = (Number(d.fileSeq) || 0) + 1;
                 const fileId = `${id}_F${seq}`;
                 const at = nowIso();
                 await writeDoc(`${casesPath(ctx.orgId)}/${id}/files/${fileId}`, { name, type, data, uploadedBy: ctx.uid, uploadedAt: at }, { exists: false });
                 const meta = { id: fileId, name, type, size: Math.round((data.length * 3) / 4), uploadedAt: at, uploadedBy: nameOfUser(ctx.me) };
-                const next = quotes.map((x) => (str(x.id) === qid ? { ...x, attachments: [...objs(x.attachments), meta] } : x));
+                const next = quotes.map((x) => (str(x.id) === qid ? { ...x, verified: null, attachments: [...objs(x.attachments), meta] } : x));
                 return { patch: { quotes: next, fileSeq: seq, rev: (Number(d.rev) || 0) + 1 }, event: 'quote file', note: `${str(q.vendorName)}: ${name}`, label: 'Quote document attached' };
             });
         }),
@@ -989,6 +1034,7 @@ export const quotationRoutes = {
             change(ctx, ctx.body, 'sign', false, async (d) => {
                 if (str(d.status) !== 'sourcing') throw new HttpError(409, 'This quotation is not collecting quotes.');
                 if (!objs(d.quotes).length) throw new HttpError(409, 'There are no quotes to evaluate yet.');
+                if (conflicted(d, ctx.uid)) throw new HttpError(403, 'You declared a conflict of interest on this purchase, so you no longer take part in it.');
                 const conflict = str(ctx.body.conflict);
                 if (!['none', 'declared'].includes(conflict)) throw new HttpError(400, 'Declare whether you have a conflict of interest.');
                 const note = oneLine(ctx.body.note, 300);
@@ -996,7 +1042,7 @@ export const quotationRoutes = {
                 if (ctx.body.confirm !== true) throw new HttpError(400, 'Confirm that you reviewed the quotes.');
                 const signs = objs(d.signs).filter((s) => str(s.uid) !== ctx.uid);
                 const entry = { uid: ctx.uid, name: nameOfUser(ctx.me), at: nowIso(), conflict, note, rev: Number(d.rev) || 0 };
-                return { patch: { signs: [...signs, entry] }, event: 'evaluator signed', note: conflict === 'declared' ? `Conflict declared: ${note}` : '', label: `Evaluator sign-off by ${entry.name}${conflict === 'declared' ? ' (conflict declared; does not count)' : ''}` };
+                return { patch: { signs: [...signs, entry], ...(conflict === 'declared' ? { conflicts: [...objs(d.conflicts), { uid: ctx.uid, name: entry.name, at: entry.at, note }] } : {}) }, event: 'evaluator signed', note: conflict === 'declared' ? `Conflict declared: ${note}` : '', label: `Evaluator sign-off by ${entry.name}${conflict === 'declared' ? ' (conflict declared; does not count)' : ''}` };
             })
         ),
     ],
@@ -1005,8 +1051,13 @@ export const quotationRoutes = {
         orgRoute('org.procurement.quotes.recommend', 'PRC.quotes.manage', async (ctx) =>
             change(ctx, ctx.body, 'recommend', true, async (d) => {
                 if (str(d.status) !== 'sourcing') throw new HttpError(409, 'Only a quotation that is collecting quotes can be recommended.');
+                if (isSealed(d)) throw new HttpError(409, 'The sealed prices are not open yet.');
+                if (conflicted(d, ctx.uid)) throw new HttpError(403, 'You declared a conflict of interest on this purchase, so you no longer take part in it.');
                 const review = o(d.review);
-                const [cfg, vendors, authority, classes] = await Promise.all([evaluationConfig(ctx.orgId), vendorMap(ctx.orgId), getAuthority(ctx.orgId), metaList('vendorClasses')]);
+                const limits = caseLimits(d);
+                const closedAt = Date.parse(str(review.closingAt));
+                if (limits.evaluationDays && Number.isFinite(closedAt) && Date.now() > closedAt + limits.evaluationDays * 86_400_000) throw new HttpError(409, `The evaluation had to finish within ${limits.evaluationDays} days of closing. Cancel this quotation and source again.`);
+                const [cfg, vendors, authority, classes] = await Promise.all([evaluationConfig(ctx.orgId), vendorMap(ctx.orgId), entityOfLines(ctx.orgId, objs(d.lines)).then((le) => getAuthority(ctx.orgId, le)), metaList('vendorClasses')]);
                 const orgCurrency = str(ctx.org.data.currencyCode);
                 const ranked = analyse(d, objs(d.quotes), vendors, cfg, classes.length, orgCurrency);
                 const chosen = ranked.find((r) => r.quoteId === str(ctx.body.quoteId));
@@ -1014,7 +1065,7 @@ export const quotationRoutes = {
                 if (!chosen.eligible) throw new HttpError(409, `That quote cannot be recommended: ${chosen.flags.join('; ')}.`);
                 const estimate = estimateOf(d) ?? chosen.base ?? 0;
                 const sug = resolveAuthority(authority, estimate);
-                const minQuotes = Number(review.minQuotes) || sug.sourcing.minQuotes;
+                const minQuotes = Math.max(limits.minQuotes, Number(review.minQuotes) || sug.sourcing.minQuotes);
                 const minSigns = Math.max(Number(review.minEvaluators) || sug.sourcing.minEvaluators, sug.requires.tenderCommittee);
                 const reason = cleanText(ctx.body.reason).slice(0, 600);
                 const shortfall = cleanText(ctx.body.shortfallReason).slice(0, 600);
@@ -1040,7 +1091,7 @@ export const quotationRoutes = {
                 if (isObj(rec.waiver)) throw new HttpError(409, 'A waiver is already recorded for this recommendation.');
                 const authority = await getAuthority(ctx.orgId);
                 const received = objs(d.quotes).length;
-                const required = Number(o(d.review).minQuotes) || resolveAuthority(authority, estimateOf(d) ?? Number(rec.base) ?? 0).sourcing.minQuotes;
+                const required = Math.max(caseLimits(d).minQuotes, Number(o(d.review).minQuotes) || resolveAuthority(authority, estimateOf(d) ?? Number(rec.base) ?? 0).sourcing.minQuotes);
                 if (received >= required) throw new HttpError(409, `${received} quote(s) meet the ${required} needed; no waiver is needed.`);
                 const reason = cleanText(ctx.body.reason || rec.shortfallReason).slice(0, 600);
                 if (reason.length < 20) throw new HttpError(400, 'Explain why fewer quotes are acceptable in at least 20 characters.');
@@ -1076,6 +1127,36 @@ export const quotationRoutes = {
                 return { patch: { recommendation: { ...rec, waiver } }, event: done ? 'waiver approved' : 'waiver level approved', note: `${step ? `${str(step.level)} ${str(step.title)}` : 'Approved'}${note ? `. ${note}` : ''}`.slice(0, 380), label: done ? 'Fewer-quotes waiver approved: the quotation can become a requisition' : `Fewer-quotes waiver approved at ${str(step?.level)}` };
             });
         }),
+    ],
+
+    // A second person compares the figures the buyer entered with the supplier's document.
+    'POST /api/org/procurement/quotes/quote/verify': [
+        orgRoute('org.procurement.quotes.quote.verify', 'PRC.quotes.verify', async (ctx) =>
+            change(ctx, ctx.body, 'quote.verify', false, async (d) => {
+                if (str(d.status) !== 'sourcing') throw new HttpError(409, 'This quotation is not collecting quotes.');
+                const q = objs(d.quotes).find((x) => str(x.id) === str(ctx.body.quoteId));
+                if (!q || str(q.source) !== 'buyer') throw new HttpError(409, 'Only a quotation entered by the buyer is verified.');
+                if (str(o(q.verified).at)) throw new HttpError(409, 'This quotation is already verified.');
+                if ([str(q.enteredBy), str(q.createdBy)].includes(ctx.uid) && !bypass(ctx, 'prc.quotes.verifier_independence')) throw new HttpError(403, 'You entered this quotation, so someone else must verify it.');
+                if (!objs(q.attachments).length) throw new HttpError(409, "The supplier's document is not attached yet.");
+                if (ctx.body.confirm !== true || Math.abs(Number(ctx.body.total) - totalsOf(q, str(ctx.org.data.currencyCode)).total) > 0.01) throw new HttpError(400, "Enter the total from the supplier's document. It does not match the figures entered.");
+                const at = nowIso();
+                return { patch: { quotes: objs(d.quotes).map((x) => (str(x.id) === str(q.id) ? { ...x, verified: { at, by: ctx.uid, byName: nameOfUser(ctx.me) } } : x)) }, event: 'quote verified', note: str(q.vendorName), label: `Entered figures verified: ${str(q.vendorName)}` };
+            })
+        ),
+    ],
+
+    // Tells every supplier that quoted about the outcome. The wait before a contract counts from here.
+    'POST /api/org/procurement/quotes/award/notify': [
+        orgRoute('org.procurement.quotes.award.notify', 'PRC.quotes.manage', async (ctx) =>
+            change(ctx, ctx.body, 'award.notify', true, async (d) => {
+                if (str(d.status) !== 'recommended') throw new HttpError(409, 'Recommend a quotation first.');
+                if (str(o(d.awardNotice).at)) throw new HttpError(409, 'The suppliers were already told.');
+                if (ctx.body.confirm !== true) throw new HttpError(400, 'Confirm that every supplier that quoted was told the outcome in writing.');
+                const at = nowIso(), wait = caseLimits(d).standstillDays;
+                return { patch: { awardNotice: { at, by: ctx.uid, byName: nameOfUser(ctx.me), suppliers: objs(d.quotes).map((q) => str(q.vendorName)) } }, event: 'suppliers told the outcome', note: wait ? `The contract can follow after ${wait} days` : '', label: 'Award notice recorded' };
+            })
+        ),
     ],
 
     'POST /api/org/procurement/quotes/reopen': [

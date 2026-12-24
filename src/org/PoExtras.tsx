@@ -3,9 +3,9 @@ import { FileUp, Paperclip } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
 import { Alert, Field, SelectField } from '../components/ui';
-import { Badge, Button, Spinner, useLoad } from '../admin/kit';
+import { Badge, Button, Spinner, Toggle, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
-import { messageOf, useConfirm } from '../components/screen';
+import { Segmented, messageOf, useConfirm } from '../components/screen';
 import RichTable from '../components/RichTable';
 import { openStored, readUpload, type Upload } from './fileTools';
 import { ReceiptPostingCheck, receiptPostingOf, type ReceiptPostingLine } from './PostingCheck';
@@ -85,6 +85,7 @@ export interface XLine {
     outstanding?: number;
     quoteValidUntil?: string;
     costCenterName?: string;
+    milestones?: Array<{ id: string; name: string; pct: number }>;
     priceRevised?: boolean;
 }
 export interface Receipt {
@@ -98,7 +99,7 @@ export interface Receipt {
     invoiceAmount: number;
     amount: number;
     journalId: string;
-    lines: Array<{ no: number; itemName: string; unit: string; qty: number; amount: number; what: string }>;
+    lines: Array<{ no: number; itemName: string; unit: string; qty: number; amount: number; what: string; basis?: string; pct?: number; milestoneIds?: string[]; milestoneNames?: string[] }>;
     files: Array<{ id: string; kind: string; name: string }>;
     decidedByName: string;
     decidedAt: string;
@@ -171,8 +172,18 @@ export function AckPanel({ po, onDone }: { po: PoLite; onDone: (m: string) => vo
 
 // ----- Services: rendered by the requester, accepted by the cost center owner -----
 
+type Basis = 'quantity' | 'amount' | 'percent' | 'milestone';
+const partText = (l: Receipt['lines'][number], cur: string) => `${l.no} ${l.itemName}: ${l.basis === 'milestone' ? `${(l.milestoneNames ?? []).join(', ')} reached` : l.basis === 'percent' ? `${l.pct}%` : l.basis === 'amount' ? money(l.amount, cur) : `${l.qty} ${l.unit}`}`;
+
 export function ServicePanel({ po, onDone }: { po: PoLite; onDone: (m: string) => void }) {
     const open = po.lines.filter((l) => (l.outstanding ?? 0) > 0);
+    const [ways, setWays] = useState<Record<number, Basis>>({});
+    const [reached, setReached] = useState<Record<number, string[]>>({});
+    const wayOf = (l: XLine): Basis => (l.milestones?.length ? 'milestone' : ways[l.no] ?? 'quantity');
+    const lineTotal = (l: XLine) => l.total ?? l.quantity * (l.netUnitPrice ?? 0);
+    const recorded = (no: number) => po.receipts.filter((r) => ['submitted', 'accepted'].includes(r.status)).flatMap((r) => r.lines.filter((x) => x.no === no));
+    const leftOf = (l: XLine) => Math.max(0, Math.round((lineTotal(l) - recorded(l.no).reduce((s, x) => s + (x.amount || 0), 0)) * 100) / 100);
+    const doneOf = (l: XLine) => recorded(l.no).flatMap((x) => x.milestoneIds ?? []);
     const [from, setFrom] = useState('');
     const [to, setTo] = useState(todayIso());
     const [qty, setQty] = useState<Record<number, string>>({});
@@ -184,13 +195,20 @@ export function ServicePanel({ po, onDone }: { po: PoLite; onDone: (m: string) =
     const [note, setNote] = useState('');
     const [problem, setProblem] = useState('');
     const confirm = useConfirm();
-    const given = open.map((l) => ({ no: l.no, qty: Number(qty[l.no]) || 0, what: what[l.no] ?? '' })).filter((x) => x.qty > 0);
-    const over = open.filter((l) => (Number(qty[l.no]) || 0) > (l.outstanding ?? 0));
-    const value = given.reduce((s, g) => s + g.qty * (po.lines.find((l) => l.no === g.no)?.netUnitPrice ?? 0), 0);
+    /** One line as the person entered it, with its value. The server works the value out again. */
+    const partOf = (l: XLine) => {
+        const way = wayOf(l), n = Number(qty[l.no]) || 0, ids = reached[l.no] ?? [];
+        const pct = way === 'milestone' ? (l.milestones ?? []).filter((m) => ids.includes(m.id)).reduce((s, m) => s + m.pct, 0) : n;
+        const worth = way === 'quantity' ? n * (l.netUnitPrice ?? 0) : way === 'amount' ? n : (lineTotal(l) * pct) / 100;
+        return { way, n, ids, worth: Math.round(worth * 100) / 100, tooMuch: way === 'quantity' ? n > (l.outstanding ?? 0) : worth > leftOf(l) + 0.011 };
+    };
+    const given = open.map((l) => { const p = partOf(l); return { no: l.no, basis: p.way, ...(p.way === 'quantity' ? { qty: p.n } : p.way === 'amount' ? { amount: p.n } : p.way === 'percent' ? { pct: p.n } : { milestoneIds: p.ids }), what: what[l.no] ?? '', worth: p.worth }; }).filter((x) => x.worth > 0);
+    const over = open.filter((l) => partOf(l).tooMuch);
+    const value = Math.round(given.reduce((s, g) => s + g.worth, 0) * 100) / 100;
     const missing = [
         !from || !to || from > to || to > todayIso() ? 'The period the service was rendered' : '',
         !given.length ? 'How much of at least one service was rendered' : '',
-        over.length ? `Quantities within what is outstanding (line ${over.map((l) => l.no).join(', ')})` : '',
+        over.length ? `Values within what is outstanding (line ${over.map((l) => l.no).join(', ')})` : '',
         invNo.trim().length < 2 || !(Number(invAmt) > 0) ? 'The invoice number and amount' : '',
         !files.timesheet ? 'The signed and stamped timesheet' : '',
         !files.report ? 'The service report' : '',
@@ -236,7 +254,7 @@ export function ServicePanel({ po, onDone }: { po: PoLite; onDone: (m: string) =
                             ['Recorded by', `${r.renderedByName}, ${fmtDate(r.renderedAt)}`],
                             ['Value of service', money(r.amount, po.currency)],
                             ['Invoice', `${r.invoiceNo}, ${money(r.invoiceAmount, po.currency)}${Math.abs(r.invoiceAmount - r.amount) > 0.01 ? ` (differs by ${money(Math.abs(r.invoiceAmount - r.amount), po.currency)})` : ''}`],
-                            ['Lines', r.lines.map((l) => `${l.no} ${l.itemName}: ${l.qty} ${l.unit}`).join('; ')],
+                            ['Lines', r.lines.map((l) => partText(l, po.currency)).join('; ')],
                             ['Decision', r.decidedAt ? `${r.decidedByName}, ${fmtDate(r.decidedAt)}${r.decisionNote ? `: ${r.decisionNote}` : ''}` : ''],
                             ['Journal', r.journalId ? <button key='j' type='button' className='min-h-11 text-brand' onClick={() => navigate(`organization_home/finance_journals/${r.journalId}`)}>{r.journalId}</button> : ''],
                         ]}
@@ -265,7 +283,15 @@ export function ServicePanel({ po, onDone }: { po: PoLite; onDone: (m: string) =
                     <Field id='sv-to' label='Rendered to *' type='date' max={todayIso()} value={to} onChange={(e) => setTo(e.target.value)} />
                     {open.map((l) => (
                         <div key={l.no} className='space-y-1 rounded-xl border border-line p-2'>
-                            <Field id={`sv-q-${l.no}`} label={`Line ${l.no} · ${l.itemName || l.requirement} (outstanding ${l.outstanding} ${l.unit})`} inputMode='decimal' value={qty[l.no] ?? ''} error={(Number(qty[l.no]) || 0) > (l.outstanding ?? 0) ? `Only ${l.outstanding} ${l.unit} is outstanding.` : ''} onChange={(e) => setQty({ ...qty, [l.no]: e.target.value.replace(/[^\d.]/g, '') })} />
+                            <p className='text-sm text-ink'>Line {l.no} · {l.itemName || l.requirement}</p>
+                            {l.milestones?.length ? (
+                                <ul>{l.milestones.map((m) => { const was = doneOf(l).includes(m.id), on = (reached[l.no] ?? []).includes(m.id); return <li key={m.id} className='flex min-h-11 items-center justify-between gap-3 text-sm text-ink'><span className='min-w-0'>{m.name} <span className='text-muted'>{m.pct}%</span></span>{was ? <Badge tone='brand'>Recorded</Badge> : <Toggle label={`${m.name} reached`} checked={on} onChange={(v) => setReached({ ...reached, [l.no]: v ? [...(reached[l.no] ?? []), m.id] : (reached[l.no] ?? []).filter((x) => x !== m.id) })} />}</li>; })}</ul>
+                            ) : (
+                                <>
+                                    <Segmented label='Received by' value={wayOf(l)} onChange={(w) => { setWays({ ...ways, [l.no]: w }); setQty({ ...qty, [l.no]: '' }); }} options={[{ value: 'quantity', label: 'Quantity' }, ...(l.netUnitPrice ? [{ value: 'amount' as Basis, label: 'Amount' }, { value: 'percent' as Basis, label: '%' }] : [])]} />
+                                    <Field id={`sv-q-${l.no}`} label={wayOf(l) === 'quantity' ? `Quantity (outstanding ${l.outstanding} ${l.unit})` : wayOf(l) === 'amount' ? `Amount (${money(leftOf(l), po.currency)} left)` : `Percentage of the line (${money(leftOf(l), po.currency)} left)`} inputMode='decimal' value={qty[l.no] ?? ''} error={partOf(l).tooMuch ? 'More than what is left on this line.' : ''} onChange={(e) => setQty({ ...qty, [l.no]: e.target.value.replace(/[^\d.]/g, '') })} />
+                                </>
+                            )}
                             <Field id={`sv-w-${l.no}`} label='What was done, optional' value={what[l.no] ?? ''} maxLength={200} onChange={(e) => setWhat({ ...what, [l.no]: e.target.value })} />
                         </div>
                     ))}
@@ -305,6 +331,7 @@ export function ServicePanel({ po, onDone }: { po: PoLite; onDone: (m: string) =
                                 });
                                 setQty({});
                                 setWhat({});
+                                setReached({});
                                 setFiles({ timesheet: null, report: null, invoice: null });
                                 onDone('Service recorded. It waits for the cost center owner to accept.');
                             })

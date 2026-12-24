@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { Check, ChevronDown, ChevronRight, Download, FileText, Paperclip, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, Download, FileText, Paperclip, Pencil, Plus, Trash2, X, Lock } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
 import { downloadDataUrl } from '../lib/xlsx';
 import { downloadReportPdf } from '../lib/report';
-import { Alert, Field, SelectField, TextArea } from '../components/ui';
+import { Alert, Field, SelectField, TextArea, SearchField } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
 import { Badge, Button, Spinner, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
@@ -140,6 +140,8 @@ interface Invite {
     contactEmail: string;
     contactPhone: string;
     scopeMatch: string;
+    linkSentAt?: string;
+    linkSentTo?: string;
 }
 interface QuoteLine {
     no: number;
@@ -164,6 +166,11 @@ interface FileMeta {
 }
 interface Quote {
     id: string;
+    source?: string;
+    entryReason?: string;
+    enteredByName?: string;
+    verified?: { at: string; byName: string } | null;
+    submission?: number;
     vendorId: string;
     vendorName: string;
     classLabel: string;
@@ -250,6 +257,11 @@ interface CaseOut extends Row {
     history: Array<{ at: string; byName: string; action: string; note: string; from: string; to: string }>;
     currency: string;
     ratesAsOf: string;
+    sealed: { on: boolean; open: boolean; closingAt: string; closed: boolean; received: number; needed: number; independent: boolean; confirmations: Array<{ name: string; at: string }>; openedAt: string };
+    rules: { locked: string; notes: Array<{ title: string; source: string; kind: string }>; standstillDays: number; evaluationDays: number };
+    awardNotice: { at?: string; byName?: string };
+    emailReady: boolean;
+    actions: { links: boolean; buyerEntry: boolean; open: boolean; verify: boolean; notify: boolean };
     can: { review: boolean; invite: boolean; record: boolean; technical: boolean; sign: boolean; recommend: boolean; reopen: boolean; cancel: boolean; waiverRequest: boolean; waiverDecide: boolean; waiverWhy: string; requisition: boolean };
 }
 interface Waiver {
@@ -485,6 +497,7 @@ function QuoteForm({ c, vendorId, options, onClose, onSaved }: { c: CaseOut; ven
     const inv = c.invites.find((i) => i.vendorId === vendorId);
     const existing = c.quotes.find((q) => q.vendorId === vendorId);
     const [d, setD] = useState<Draft>(() => draftOf(c, vendorId, options.currency));
+    const [entryReason, setEntryReason] = useState(existing?.entryReason ?? '');
     const [problem, setProblem] = useState('');
     const [busy, setBusy] = useState(false);
     const today = new Date().toISOString().slice(0, 10);
@@ -525,7 +538,7 @@ function QuoteForm({ c, vendorId, options, onClose, onSaved }: { c: CaseOut; ven
 
     const dateErr = d.date && d.date > today ? 'The quote date cannot be in the future.' : '';
     const validErr = d.date && d.validUntil && d.validUntil < d.date ? 'Cannot be before the quote date.' : '';
-    const blocked = !!dateErr || !!validErr || chargeErrs.length > 0;
+    const blocked = !!dateErr || !!validErr || chargeErrs.length > 0 || entryReason.trim().length < 10;
 
     const save = async () => {
         setBusy(true);
@@ -534,6 +547,7 @@ function QuoteForm({ c, vendorId, options, onClose, onSaved }: { c: CaseOut; ven
             await callBackend(`${API}/quote/save`, {
                 id: c.id,
                 vendorId,
+                entryReason,
                 ref: d.ref,
                 date: d.date,
                 validUntil: d.validUntil,
@@ -573,6 +587,7 @@ function QuoteForm({ c, vendorId, options, onClose, onSaved }: { c: CaseOut; ven
             {problem && <Alert tone='error'>{problem}</Alert>}
             <Alert tone='info'>{options.fieldsNote} You can save a part-filled quote. It is only ranked once every mandatory field is filled and the vendor document is attached.</Alert>
             {existing && <Alert tone='warn'>Saving a change makes earlier evaluator sign-offs lapse. Evaluators sign again on the new figures.</Alert>}
+            <Field id='q-why' label='Why do you enter it instead of the supplier? *' maxLength={200} value={entryReason} onChange={(e) => setEntryReason(e.target.value)} hint='The supplier normally uses the secure link. A second person compares what you enter with the document.' />
             <section className='space-y-3 rounded-2xl border border-line bg-panel p-3'>
                 <h2 className='text-sm font-semibold text-ink'>Quote details</h2>
                 <Field id='q-ref' label='Quote reference *' maxLength={40} value={d.ref} onChange={(e) => set({ ref: e.target.value })} />
@@ -854,7 +869,7 @@ function Case({ id }: { id: string }) {
                         <p className='text-xs text-muted'>Quotes asked</p>
                     </div>
                     <div className='rounded-xl border border-line p-2'>
-                        <p className='text-lg font-semibold text-ink'>{c.received}</p>
+                        <p className='text-lg font-semibold text-ink'>{c.sealed.on && !c.sealed.open ? c.sealed.received : c.received}</p>
                         <p className='text-xs text-muted'>Received</p>
                     </div>
                     <div className='rounded-xl border border-line p-2'>
@@ -865,6 +880,7 @@ function Case({ id }: { id: string }) {
                 <p className='text-xs text-muted'>From {c.requirementId} · requested by {c.requester}{c.groups ? ` · ${c.groups}` : ''}</p>
             </section>
 
+            <SealCard c={c} confirm={guard} />
             {tab === 'review' && <ReviewTab c={c} o={o} confirm={guard} />}
             {tab === 'vendors' && <VendorsTab c={c} confirm={guard} onRecord={(v) => { setTab('quotes'); setEditing(v); }} />}
             {tab === 'quotes' && <QuotesTab c={c} run={run} confirm={guard} onEdit={(v) => setEditing(v)} setProblem={setProblem} />}
@@ -900,19 +916,38 @@ function Case({ id }: { id: string }) {
 type Run = (fn: () => Promise<unknown>, done?: string) => Promise<void>;
 type Confirm = { ask: ReturnType<typeof useConfirm>['ask'] };
 
+/** Closing time, sealed prices and the opening by several people. */
+function SealCard({ c, confirm }: { c: CaseOut; confirm: Confirm }) {
+    const s = c.sealed;
+    if (c.rules.locked) return <Alert tone='error'>{c.rules.locked}</Alert>;
+    if (!s.on && !s.closingAt && !c.rules.notes.length) return null;
+    const when = s.closingAt ? new Date(s.closingAt).toLocaleString() : '';
+    return (
+        <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
+            <div className='flex items-center justify-between gap-2'><h2 className='flex items-center gap-2 text-sm font-semibold text-ink'>{s.on && <Lock className='h-4 w-4 text-brand' />}{s.on ? (s.open ? 'Sealed prices, opened' : 'Prices are sealed') : 'Closing'}</h2>{when && <span className='text-xs text-muted'>{s.closed ? 'Closed' : 'Closes'} {when}</span>}</div>
+            {s.on && !s.open && <p className='text-sm text-soft'>{s.received} quotation(s) received. Nobody can see a price{s.closed ? ` until ${s.needed} authorized people open them together${s.independent ? ', one of them independent' : ''}.` : ' before closing.'}</p>}
+            {s.on && s.confirmations.length > 0 && <p className='text-xs text-muted'>{s.open ? 'Opened by' : 'Confirmed by'} {s.confirmations.map((x) => x.name).join(', ')}{s.openedAt ? `, ${fmtDate(s.openedAt)}` : ` (${s.confirmations.length} of ${s.needed})`}</p>}
+            {c.actions.open && <Button onClick={() => confirm.ask({ title: 'Open the sealed prices', message: `${s.needed} people confirm before the prices show. The record of the opening is never changed.`, confirmLabel: 'Confirm', acknowledge: 'I attend this opening and have no interest in any of the suppliers.' }, async () => { await callBackend(`${API}/opening/confirm`, { id: c.id, confirm: true }); })}>Confirm the opening</Button>}
+            {c.rules.notes.filter((n) => n.kind === 'note').map((n) => <p key={n.title} className='text-xs text-soft'>Legal requirement: {n.title} ({n.source})</p>)}
+        </section>
+    );
+}
+
 function ReviewTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confirm }) {
     const [mode, setMode] = useState(c.review.mode ?? '');
     const [note, setNote] = useState(c.review.note ?? '');
     const [estimate, setEstimate] = useState(s(c.review.estimateTotal ?? ''));
     const [deviation, setDeviation] = useState(c.review.deviationReason ?? '');
-    const [closing, setClosing] = useState(c.review.closingDate ?? '');
+    const localOf = (iso: string) => { const t = new Date(iso); return Number.isFinite(t.getTime()) ? new Date(t.getTime() - t.getTimezoneOffset() * 60_000).toISOString().slice(0, 16) : ''; };
+    const [closing, setClosing] = useState(localOf(c.sealed.closingAt));
     const sug = c.authority.suggested;
     const budgetSum = c.lines.reduce((sum, l) => sum + (l.budget ?? 0), 0);
     const research = mode === 'research' || mode === 'consult';
     const today = new Date().toISOString().slice(0, 10);
     const hasQuotes = c.quotes.length > 0;
     const noteErr = research && note.trim().length > 0 && note.trim().length < 10 ? 'Use at least 10 characters.' : '';
-    const closingErr = closing && closing < today ? 'The closing date cannot be in the past.' : '';
+    const closingIso = closing ? new Date(closing).toISOString() : '';
+    const closingErr = closingIso && closingIso !== c.sealed.closingAt && closingIso < new Date().toISOString() ? 'The closing time cannot be in the past.' : '';
     const needEstimate = !research && mode !== '' && budgetSum <= 0 && !(Number(estimate) > 0);
     const ok = mode !== '' && !noteErr && !closingErr && !needEstimate && (!research || note.trim().length >= 10);
 
@@ -926,7 +961,7 @@ function ReviewTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confirm
                 confirmLabel: 'Save review',
             },
             async () => {
-                await callBackend(`${API}/review`, { id: c.id, mode, note, estimateTotal: estimate, deviationReason: deviation, closingDate: closing });
+                await callBackend(`${API}/review`, { id: c.id, mode, note, estimateTotal: estimate, deviationReason: deviation, closingDate: closingIso.slice(0, 10), closingAt: closingIso });
             }
         );
 
@@ -968,7 +1003,7 @@ function ReviewTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confirm
                             mode !== '' && (
                                 <>
                                     <Field id='rv-est' label={`Estimated value (${c.currency})${budgetSum > 0 ? '' : ' *'}`} type='number' inputMode='decimal' min='0' step='any' value={estimate} onChange={(e) => setEstimate(e.target.value)} hint={budgetSum > 0 ? `Left empty, the budgets on the items are used: ${money(budgetSum, c.currency)}` : 'No budget was given on the items, so enter the estimate.'} />
-                                    <Field id='rv-close' label='Closing date for quotes' type='date' min={today} value={closing} error={closingErr} onChange={(e) => setClosing(e.target.value)} />
+                                    <Field id='rv-close' label='Quotations close on' type='datetime-local' min={`${today}T00:00`} hint='Suppliers can send and change their quotation until then. It is required when prices are sealed.' value={closing} error={closingErr} onChange={(e) => setClosing(e.target.value)} />
                                     <TextArea label='Notes on the review' id='rv-note2' value={note} maxLength={600} rows={2} onChange={(e) => setNote(e.target.value)}/>
                                     <TextArea label='Reason for choosing less competition than the chart asks for, or for single source' id='rv-dev' value={deviation} maxLength={600} rows={2} onChange={(e) => setDeviation(e.target.value)}/>
                                 </>
@@ -1027,10 +1062,7 @@ function VendorsTab({ c, confirm, onRecord }: { c: CaseOut; confirm: Confirm; on
             {c.can.invite && (
                 <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
                     <h2 className='text-sm font-semibold text-ink'>Invite an approved vendor</h2>
-                    <div className='relative'>
-                        <Search className='pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-muted' />
-                        <Field label='Search vendors' hideLabel value={q} onChange={(e) => void search(e.target.value)} placeholder='Vendor name or number'/>
-                    </div>
+                    <SearchField label='Search vendors' value={q} onChange={(e) => void search(e.target.value)} placeholder='Vendor name or number' />
                     {err && <Alert tone='error'>{err}</Alert>}
                     {searching && <Spinner />}
                     {q.trim().length >= 2 && !searching && hits.length === 0 && <p className='text-xs text-muted'>No approved vendor matches.</p>}
@@ -1051,6 +1083,8 @@ function VendorsTab({ c, confirm, onRecord }: { c: CaseOut; confirm: Confirm; on
                     )}
                 </section>
             )}
+            {c.invites.length > 0 && c.status === 'sourcing' && !c.sealed.closingAt && <Alert tone='info'>Set the closing time under Review, then send each supplier its secure link.</Alert>}
+            {c.actions.links && !c.emailReady && <Alert tone='warn'>Email is not set up on the server, so secure links cannot be sent.</Alert>}
             {c.invites.length === 0 && <p className='text-sm text-muted'>No vendors invited yet.</p>}
             {c.invites.map((i) => (
                 <section key={i.vendorId} className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
@@ -1067,11 +1101,13 @@ function VendorsTab({ c, confirm, onRecord }: { c: CaseOut; confirm: Confirm; on
                         {i.contactPhone ? ` · ${i.contactPhone}` : ''}
                         {i.contactEmail ? ` · ${i.contactEmail}` : ''}
                     </p>
+                    {i.linkSentAt && <p className='text-xs text-brandsoft'>Secure link sent {fmtDate(i.linkSentAt)} to {i.linkSentTo}</p>}
+                    {c.actions.links && <Button disabled={!c.emailReady} onClick={() => confirm.ask({ title: `${i.linkSentAt ? 'Send a new link to' : 'Ask'} ${i.vendorName}`, message: `An email goes to ${i.contactEmail || 'the contact on record'} with a secure link. The supplier enters its own quotation until closing.${i.linkSentAt ? ' The earlier link stops working.' : ''}`, confirmLabel: 'Send the link' }, async () => { await callBackend(`${API}/link/send`, { id: c.id, vendorId: i.vendorId }); })}>{i.linkSentAt ? 'Send a new link' : 'Send the secure link'}</Button>}
                     <p className='text-xs text-muted'>SRM score: {i.srmScore === null ? 'none (not scored)' : i.srmScore} · asked {fmtDate(i.invitedAt)} by {i.invitedBy}{i.note ? ` · ${i.note}` : ''}</p>
                     {i.scopeMatch !== 'full' && <p className='text-xs text-amber-400'>{i.scopeMatch === 'none' ? 'Not approved for these subcategories.' : 'Approved for only some of these subcategories.'}</p>}
                     {c.can.record && (
                         <div className='flex flex-wrap gap-2'>
-                            <Button variant='secondary' onClick={() => onRecord(i.vendorId)}>{i.status === 'received' ? 'Change quote' : 'Record quote'}</Button>
+                            {c.actions.buyerEntry && c.quotes.find((x) => x.vendorId === i.vendorId)?.source !== 'supplier' && <Button variant='secondary' onClick={() => onRecord(i.vendorId)}>{i.status === 'received' ? 'Change quote' : 'Enter it myself'}</Button>}
                             {i.status !== 'received' && (
                                 <>
                                     <Button variant='secondary' onClick={() => confirm.ask({ title: `${i.vendorName} declined`, message: 'Record that the vendor declined to quote.', confirmLabel: 'Record' }, async () => { await callBackend(`${API}/invite/update`, { id: c.id, vendorId: i.vendorId, action: 'declined' }); })}>Declined</Button>
@@ -1083,6 +1119,17 @@ function VendorsTab({ c, confirm, onRecord }: { c: CaseOut; confirm: Confirm; on
                     )}
                 </section>
             ))}
+        </div>
+    );
+}
+
+/** The second person types the total from the supplier's document; it must equal what the buyer entered. */
+function VerifyQuote({ c, q, confirm }: { c: CaseOut; q: Quote; confirm: Confirm }) {
+    const [total, setTotal] = useState('');
+    return (
+        <div className='space-y-2 rounded-xl border border-brand p-3'>
+            <Field id={`vq-${q.id}`} label={`Total on the supplier's document (${q.currency}) *`} inputMode='decimal' value={total} onChange={(e) => setTotal(e.target.value.replace(/[^\d.]/g, ''))} hint='Open the document below and read the total from it.' />
+            <Button disabled={!(Number(total) > 0)} onClick={() => confirm.ask({ title: `Verify ${q.vendorName}`, message: 'The quotation can then be ranked.', confirmLabel: 'Verify', acknowledge: "I compared every figure with the supplier's document." }, async () => { await callBackend(`${API}/quote/verify`, { id: c.id, quoteId: q.id, total: Number(total), confirm: true }); })}>Verify the figures</Button>
         </div>
     );
 }
@@ -1112,7 +1159,7 @@ function QuotesTab({ c, run, confirm, onEdit, setProblem }: { c: CaseOut; run: R
             ? confirm.ask({ title: `Not acceptable: ${q.vendorName}`, message: 'The quote is left out of the ranking.', confirmLabel: 'Record', tone: 'danger', reason: { label: 'Why is it not acceptable?', minLength: 10 } }, async (reason) => { await callBackend(`${API}/technical`, { id: c.id, quoteId: q.id, preference, note: reason }); })
             : confirm.ask({ title: `${preference ? TECH_LABEL[preference] : 'Clear'}: ${q.vendorName}`, message: 'This is the technical team\'s view. Evaluator sign-offs lapse and are given again.', confirmLabel: 'Record' }, async () => { await callBackend(`${API}/technical`, { id: c.id, quoteId: q.id, preference }); });
 
-    if (c.quotes.length === 0) return <p className='text-sm text-muted'>No quotes recorded yet. Record each vendor&apos;s quote from the Vendors tab.</p>;
+    if (c.quotes.length === 0) return <p className='text-sm text-muted'>{c.sealed.on && !c.sealed.open ? `${c.sealed.received} sealed quotation(s). They show here after the opening.` : 'No quotation yet. Send the suppliers their secure link from the Vendors tab.'}</p>;
     return (
         <div className='space-y-3'>
             {c.quotes.map((q) => {
@@ -1138,6 +1185,8 @@ function QuotesTab({ c, run, confirm, onEdit, setProblem }: { c: CaseOut; run: R
                         )}
                         <p className='text-xs text-soft'>{q.paymentTermsLabel || 'No payment terms'} · lead time {q.leadTimeDays ?? '-'} days{q.warrantyMonths !== null ? ` · warranty ${q.warrantyMonths} months` : ''}{q.discountPct ? ` · discount ${q.discountPct}%` : ''}</p>
                         {q.gaps.length > 0 ? <Alert tone='warn'>Not ranked yet. Missing: {q.gaps.join(', ')}.</Alert> : <p className='text-xs text-brandsoft'>All mandatory fields filled.</p>}
+                        <p className='text-xs text-muted'>{q.source === 'supplier' ? `Sent by the supplier through the secure link, submission ${q.submission ?? 1}` : q.source === 'buyer' ? `Entered by ${q.enteredByName || 'the buyer'}: ${q.entryReason}. ${q.verified?.at ? `Verified by ${q.verified.byName}` : 'Not verified yet'}` : ''}</p>
+                        {c.actions.verify && q.source === 'buyer' && !q.verified?.at && q.attachments.length > 0 && <VerifyQuote c={c} q={q} confirm={confirm} />}
                         {q.tech.preference && <Badge tone={q.tech.preference === 'not_acceptable' ? 'danger' : 'brand'}>Technical: {TECH_LABEL[q.tech.preference]}</Badge>}
                         <button type='button' aria-expanded={isOpen} onClick={() => setOpen({ ...open, [q.id]: !isOpen })} className='flex min-h-11 items-center gap-1 text-xs text-brand'>
                             {isOpen ? <ChevronDown className='h-4 w-4' /> : <ChevronRight className='h-4 w-4' />} Items and terms
@@ -1251,6 +1300,13 @@ function AnalysisTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confi
 
     return (
         <div className='space-y-3'>
+            {c.rules.standstillDays > 0 && c.status === 'recommended' && (
+                <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
+                    <h2 className='text-sm font-semibold text-ink'>Award notice</h2>
+                    {c.awardNotice.at ? <p className='text-sm text-soft'>Suppliers were told on {fmtDate(c.awardNotice.at)}. The contract can follow from {fmtDate(new Date(Date.parse(c.awardNotice.at) + c.rules.standstillDays * 86_400_000).toISOString())}.</p> : <p className='text-sm text-soft'>Tell every supplier that quoted about the outcome. The law asks for {c.rules.standstillDays} days before the contract.</p>}
+                    {c.actions.notify && <Button onClick={() => confirm.ask({ title: 'Record the award notice', message: `The ${c.rules.standstillDays} days start now.`, confirmLabel: 'Record', acknowledge: 'Every supplier that quoted was told the outcome in writing.' }, async () => { await callBackend(`${API}/award/notify`, { id: c.id, confirm: true }); })}>Suppliers were told</Button>}
+                </section>
+            )}
             <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
                 <h2 className='text-sm font-semibold text-ink'>How quotes are scored</h2>
                 <ul className='space-y-1 text-xs text-soft'>

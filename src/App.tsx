@@ -17,6 +17,7 @@ import ChangePassword from './components/ChangePassword';
 import PhotoRequired from './components/PhotoRequired';
 import PendingApproval from './components/PendingApproval';
 import RegisterStart from './apply/RegisterStart';
+import SupplierQuotePage from './apply/SupplierQuotePage';
 import OrgHomePage from './org/OrgHomePage';
 import DocumentSignatureVerification from './org/DocumentSignatureVerification';
 import QuickWorkspace from './org/QuickWorkspace';
@@ -232,6 +233,8 @@ function App() {
 
     const render = () => {
         if (authUser === undefined) return <Loading />;
+        // Suppliers open their own quotation here; the link and a one-time code decide, never a MEMS sign-in.
+        if (/^supplier-quote\/[A-Za-z0-9_-]{43}$/.test(route)) return <SupplierQuotePage token={route.slice('supplier-quote/'.length)} />;
         if (route === 'site') return <SitePage />;
         if (!authUser && route === 'register') return <RegisterStart />;
         if (setup === 'checking') return <Loading />;

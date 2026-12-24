@@ -10,6 +10,7 @@ import { verificationProblems } from '../src/shared/postingVerification';
 import {periodAt,yearsOf} from './finCore';
 import {prepareServiceAcceptanceBudget} from './corporateServiceBudget';
 import { getAuthority } from './procurementPolicy';
+import { readMilestones, servicePart, type Milestone, type ServiceBasis } from '../src/shared/procurementStandard';
 import {
     DELIVERING,
     baseOf,
@@ -56,7 +57,7 @@ const filesPath = (orgId: string) => `organizations/${orgId}/procurement_files`;
 const financePath = (orgId: string) => `organizations/${orgId}/procurement_setup/finance`;
 const journalsPath = (orgId: string) => `organizations/${orgId}/finance_journals`;
 const JNL_ID = /^JNL\d{9}$/;
-const KIND_LABEL: Record<string, string> = { acknowledgement: 'Acknowledgement', timesheet: 'Signed and stamped timesheet', report: 'Service report', invoice: 'Supplier invoice', delivery_note: 'Delivery note' };
+const KIND_LABEL: Record<string, string> = { acknowledgement: 'Acknowledgement', timesheet: 'Signed and stamped timesheet', report: 'Service report', invoice: 'Supplier invoice', delivery_note: 'Delivery note', credit_note: 'Supplier credit note', advance_security: 'Advance security', inspection: 'Photo or report', petty_receipt: 'Receipt' };
 
 interface Upload {
     kind: string;
@@ -166,6 +167,24 @@ export const poFinanceRoutes = {
         }),
     ],
 
+    // Milestones of a service line, agreed before the order is confirmed. They add up to 100% and are part of what is approved.
+    'POST /api/org/procurement/orders/service/milestones': [
+        orgRoute('org.procurement.orders.service.milestones', 'PRC.po.manage', async (ctx) => {
+            requireProcurement(ctx);
+            const doc = await loadPo(ctx, str(ctx.body.id));
+            const no = Number(ctx.body.no);
+            let milestones: Milestone[] = [];
+            if (ctx.body.clear !== true) try { milestones = readMilestones(ctx.body.milestones); } catch (e) { throw new HttpError(400, e instanceof Error ? e.message : 'Check the milestones.'); }
+            return mutate(ctx, 'po', doc.id, 'service.milestones', async (d) => {
+                needOwner(ctx, d);
+                if (!['draft', 'validated'].includes(str(d.status))) throw new HttpError(409, 'Milestones are set before the order is confirmed for approval.');
+                const l = objs(d.lines).find((x) => Number(x.no) === no);
+                if (!l || str(l.type) !== 'service') throw new HttpError(400, 'Choose a service line of this order.');
+                return { patch: { status: 'draft', validation: null, lines: objs(d.lines).map((x) => (x === l ? { ...x, milestones } : x)) }, event: milestones.length ? 'milestones set' : 'milestones removed', note: `Line ${no}: ${milestones.map((m) => `${m.name} ${m.pct}%`).join(', ')}`.slice(0, 380), label: `Line ${no}: ${milestones.length} milestone(s)` };
+            });
+        }),
+    ],
+
     // ===== Services: rendered by the requester =====
 
     'POST /api/org/procurement/orders/service/render': [
@@ -183,7 +202,7 @@ export const poFinanceRoutes = {
             if (invoiceNo.length < 2 || !re.test(invoiceDate) || invoiceDate > today() || !(invoiceAmount > 0) || invoiceAmount > 1e12) throw new HttpError(400, "Enter the supplier's invoice number, date and amount.");
             if (ctx.body.signedStamped !== true) throw new HttpError(400, 'Confirm that the timesheets and reports are signed and stamped.');
             const note = cleanText(ctx.body.note).slice(0, 400);
-            const given = objs(ctx.body.lines).map((l) => ({ no: Number(l.no), qty: Number(l.qty), what: oneLine(l.what, 200) })).filter((l) => l.qty > 0);
+            const given = objs(ctx.body.lines).map((l) => ({ no: Number(l.no), basis: (['amount', 'percent', 'milestone'].includes(str(l.basis)) ? str(l.basis) : 'quantity') as ServiceBasis, qty: Number(l.qty), amount: Number(l.amount), pct: Number(l.pct), milestoneIds: Array.isArray(l.milestoneIds) ? l.milestoneIds.map(str).slice(0, 20) : [], what: oneLine(l.what, 200) })).filter((l) => (l.basis === 'quantity' ? l.qty > 0 : l.basis === 'amount' ? l.amount > 0 : l.basis === 'percent' ? l.pct > 0 : l.milestoneIds.length > 0));
             if (!given.length) throw new HttpError(400, 'Enter how much of at least one service line was rendered.');
             const filesIn = objs(ctx.body.files).map((f) => cleanFile(f, ['timesheet', 'report', 'invoice']));
             if (filesIn.length > MAX_FILES) throw new HttpError(400, `Attach up to ${MAX_FILES} documents.`);
@@ -201,9 +220,28 @@ export const poFinanceRoutes = {
                 const lines = given.map((g) => {
                     const l = objs(d.lines).find((x) => Number(x.no) === g.no);
                     if (!l) throw new HttpError(400, 'A line does not exist on this order.');
-                    if (str(rqs.get(str(l.requisitionId))?.data.requesterUid) !== ctx.uid && !bypass(ctx, 'prc.service.requester_records')) throw new HttpError(403, `Line ${g.no} was asked for by someone else.`);
+                    if ((str(rqs.get(str(l.requisitionId))?.data.requesterUid) || str(o(d.emergency).declaredBy)) !== ctx.uid && !bypass(ctx, 'prc.service.requester_records')) throw new HttpError(403, `Line ${g.no} was asked for by someone else.`);
                     const pending = receipts.filter((r) => str(r.status) === 'submitted').reduce((s, r) => s + (objs(r.lines).find((x) => Number(x.no) === g.no) ? Number(objs(r.lines).find((x) => Number(x.no) === g.no)!.qty) || 0 : 0), 0);
                     const left = round(outstanding(l) - pending, 4);
+                    const price = Number(l.netUnitPrice) || 0;
+                    const milestones = objs(l.milestones) as unknown as Milestone[];
+                    if (milestones.length && g.basis !== 'milestone') throw new HttpError(400, `Line ${g.no} is received by milestone. Choose the milestone that was reached.`);
+                    if (g.basis !== 'quantity') {
+                        // Money already received or waiting for acceptance on this line, whatever way it was recorded.
+                        const mine = receipts.filter((r) => ['submitted', 'accepted'].includes(str(r.status))).flatMap((r) => objs(r.lines).filter((x) => Number(x.no) === g.no));
+                        const lineTotal = Number(l.total) || round((Number(l.quantity) || 0) * price);
+                        const leftAmount = round(lineTotal - mine.reduce((s, x) => s + (Number(x.amount) || 0), 0));
+                        try {
+                            const part = servicePart({ basis: g.basis, total: lineTotal, quantity: Number(l.quantity) || 0, price, left: leftAmount, amount: g.amount, pct: g.pct, milestones, done: mine.flatMap((x) => (Array.isArray(x.milestoneIds) ? x.milestoneIds.map(str) : [])), milestoneIds: g.milestoneIds });
+                            const openQty = round((Number(l.quantity) || 0) - (Number(l.receivedQty) || 0) - pending, 6);
+                            const qty = part.amount >= leftAmount - 0.005 ? openQty : Math.min(part.qty, openQty);
+                            amount += part.amount;
+                            return { no: g.no, itemName: str(l.itemName), unit: str(l.unit), qty, unitPrice: price, amount: part.amount, what: g.what, costCenterId: ccOf(l), basis: g.basis, ...(g.basis === 'percent' ? { pct: g.pct } : {}), ...(g.basis === 'milestone' ? { milestoneIds: g.milestoneIds, milestoneNames: milestones.filter((m) => g.milestoneIds.includes(m.id)).map((m) => m.name) } : {}) };
+                        } catch (e) {
+                            if (e instanceof HttpError) throw e;
+                            throw new HttpError(400, `Line ${g.no}: ${e instanceof Error ? e.message : 'not valid.'}`);
+                        }
+                    }
                     if (g.qty > left + 1e-9) throw new HttpError(400, `Line ${g.no}: only ${left} ${str(l.unit)} is still to be rendered (some may be waiting for acceptance).`);
                     const value = round(g.qty * (Number(l.netUnitPrice) || 0));
                     amount += value;
@@ -285,11 +323,11 @@ export const poFinanceRoutes = {
                 const at = nowIso();
                 const lines = objs(d.lines).map((l) => {
                     const x = rlines.find((q) => Number(q.no) === Number(l.no));
-                    return x ? { ...l, receivedQty: round((Number(l.receivedQty) || 0) + (Number(x.qty) || 0), 4) } : l;
+                    return x ? { ...l, receivedQty: round((Number(l.receivedQty) || 0) + (Number(x.qty) || 0), 6) } : l;
                 });
                 const full = lines.every((l) => outstanding(l) <= 0);
                 const seqD = (Number(d.deliverySeq) || 0) + 1;
-                const delivery = { id: `${doc.id}_D${seqD}`, recNo, status: 'posted', kind: 'service', via: 'procurement', at, date: today(), ref: `${rid} / ${str(r.invoiceNo)}`, by: str(r.renderedBy) || ctx.uid, byName: nameOfUser(ctx.me), note: `Service accepted${journalId ? `, journal ${journalId}` : ''}${posted.note ? `. ${posted.note}` : ''}`.slice(0, 300), lines: rlines.map((x) => ({ no: Number(x.no), qty: Number(x.qty) })) };
+                const delivery = { id: `${doc.id}_D${seqD}`, recNo, status: 'posted', kind: 'service', via: 'procurement', at, date: today(), ref: `${rid} / ${str(r.invoiceNo)}`, by: str(r.renderedBy) || ctx.uid, byName: nameOfUser(ctx.me), note: `Service accepted${journalId ? `, journal ${journalId}` : ''}${posted.note ? `. ${posted.note}` : ''}`.slice(0, 300), lines: rlines.map((x) => ({ no: Number(x.no), qty: Number(x.qty), amount: Number(x.amount) || 0 })) };
                 register = { recNo, poId: doc.id, poNumber: str(d.number) || doc.id, vendorId: str(d.vendorId), vendorName: str(d.vendorName), currency: str(d.currency), deliveryId: delivery.id, kind: 'service', via: 'procurement', date: delivery.date, ref: delivery.ref, status: 'posted', lines: rlines.map((x) => ({ no: Number(x.no), qty: Number(x.qty) || 0, value: Number(x.amount) || 0, itemName: str(pl(Number(x.no))?.itemName) || str(pl(Number(x.no))?.requirement), unit: str(pl(Number(x.no))?.unit) })), warehouseIds: [], invoiceId: '', by: ctx.uid, byName: nameOfUser(ctx.me), at };
                 return {
                     patch: {

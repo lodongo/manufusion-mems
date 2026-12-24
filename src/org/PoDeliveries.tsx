@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { ChevronDown, ChevronRight, Paperclip, Plus, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
+import { navigate } from '../lib/route';
 import { Alert, Field, SelectField } from '../components/ui';
 import { Badge, Button, Spinner, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
@@ -43,6 +44,7 @@ export interface DReceipt {
     invoiceId: string;
     realigned: string[];
     postingReason: string;
+    inspection?: { id: string; status: string; refused: number };
 }
 export interface DInvoice {
     id: string;
@@ -114,7 +116,7 @@ export function progressOf(lines: DLine[]) {
 
 function InvoiceForm({ po, receipt, onDone, onClose }: { po: DPo; receipt: DReceipt; onDone: (m: string) => void; onClose: () => void }) {
     const [scope, setScope] = useState<'receipt' | 'order'>('receipt');
-    const prep = useLoad(() => callBackend<{ expected: { goods: number; charges: number; tax: number; total: number }; recNos: string[]; tolerancePct: number; orderScopeAllowed: boolean; blocking: Array<{ label: string; detail: string }>; postingAccounts: PostingAccount[] }>(`/api/org/fin/ap/invoices/prepare`, { poId: po.id, scope, deliveryId: receipt.id }), [po.id, scope, receipt.id]);
+    const prep = useLoad(() => callBackend<{ expected: { goods: number; charges: number; tax: number; total: number }; recNos: string[]; tolerancePct: number; maxTolerancePct: number; taxInvoice: { label: string } | null; orderScopeAllowed: boolean; blocking: Array<{ label: string; detail: string }>; postingAccounts: PostingAccount[] }>(`/api/org/fin/ap/invoices/prepare`, { poId: po.id, scope, deliveryId: receipt.id }), [po.id, scope, receipt.id]);
     const [number, setNumber] = useState('');
     const [date, setDate] = useState(todayIso());
     const [amount, setAmount] = useState('');
@@ -123,20 +125,25 @@ function InvoiceForm({ po, receipt, onDone, onClose }: { po: DPo; receipt: DRece
     const [note, setNote] = useState('');
     const [file, setFile] = useState<Upload | null>(null);
     const [problem, setProblem] = useState('');
+    const [taxNo, setTaxNo] = useState('');
+    const [exempt, setExempt] = useState('');
     const [result, setResult] = useState<{ id: string; status: string; checks: Array<{ label: string; result: string; detail: string }> } | null>(null);
     const confirm = useConfirm();
     const exp = prep.data?.expected.total ?? 0;
     const tol = prep.data?.tolerancePct ?? 0;
     const a = Number(amount);
     const variance = exp > 0 && a > 0 ? Math.round(((a - exp) / exp) * 10000) / 100 : 0;
-    const out = Math.abs(variance) > tol;
+    const taxDiff = a > 0 && Math.abs(Number(tax || 0) - (prep.data?.expected.tax ?? 0)) > Math.max(0.01, ((prep.data?.expected.tax ?? 0) * tol) / 100);
+    const beyond = Math.abs(variance) > (prep.data?.maxTolerancePct ?? 5);
+    const out = Math.abs(variance) > tol || taxDiff;
     const missing = [
         number.trim().length < 2 ? "The supplier's invoice number" : '',
         !date || date > todayIso() ? 'An invoice date that is not in the future' : '',
         !(a > 0) ? 'The amount including tax' : '',
         Number(tax || 0) < 0 || (a > 0 && Number(tax || 0) >= a) ? 'Tax of zero or more, below the amount' : '',
         !file ? 'The invoice document' : '',
-        out && reason.trim().length < 20 ? `A reason (20+ characters) for the ${variance}% difference` : '',
+        out && reason.trim().length < 20 ? `A reason (20+ characters) for the difference in ${Math.abs(variance) > tol ? 'the amount' : 'the tax'}` : '',
+        prep.data?.taxInvoice && !taxNo.trim() && exempt.trim().length < 10 ? `${prep.data.taxInvoice.label}: its number, or why the supplier is exempt` : '',
         prep.data?.blocking.length ? prep.data.blocking.map((b) => b.detail).join(' ') : '',
     ].filter(Boolean);
     if (result)
@@ -188,6 +195,8 @@ function InvoiceForm({ po, receipt, onDone, onClose }: { po: DPo; receipt: DRece
             <Field id='iv-amt' label={`Amount including tax (${po.currency}) *`} inputMode='decimal' value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^\d.]/g, ''))} />
             <Field id='iv-tax' label={`Tax on the invoice (${po.currency})`} inputMode='decimal' value={tax} onChange={(e) => setTax(e.target.value.replace(/[^\d.]/g, ''))} />
             {a > 0 && <p className={`text-xs ${out ? 'text-amber-300' : 'text-muted'}`}>Difference from expected: {variance}%</p>}
+            {beyond && <Alert tone='error'>More than {prep.data?.maxTolerancePct ?? 5}% from the order. It will be held whatever the reason: ask the supplier for a corrected invoice, or amend the order.</Alert>}
+            {prep.data?.taxInvoice && <><Field id='iv-tin' label={`${prep.data.taxInvoice.label} number`} value={taxNo} maxLength={60} onChange={(e) => setTaxNo(e.target.value)} />{!taxNo.trim() && <Field id='iv-tex' label='Or why the supplier is exempt' value={exempt} maxLength={200} onChange={(e) => setExempt(e.target.value)} />}</>}
             {out && <Field id='iv-why' label='Reason for the difference *' value={reason} maxLength={300} onChange={(e) => setReason(e.target.value)} />}
             <Field id='iv-note' label='Note, optional' value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} />
             <FilePick label='Invoice document *' value={file} onPick={setFile} onError={setProblem} />
@@ -197,7 +206,7 @@ function InvoiceForm({ po, receipt, onDone, onClose }: { po: DPo; receipt: DRece
                 disabled={missing.length > 0}
                 onClick={() =>
                     confirm.ask({ title: 'Record the invoice', message: <div className='space-y-2'><p>{`${number.trim()} for ${money(a, po.currency)} on ${scope === 'order' ? 'the whole order' : receipt.recNo}. It is matched against the requirement, requisition, order and receipts, then goes for chart-of-authority approval.`}</p><AccountsCheck accounts={prep.data?.postingAccounts ?? []} /></div>, confirmLabel: 'Record invoice', acknowledge: 'The attached document is the supplier’s own invoice.' + ' ' + ACCOUNTS_ACK }, async () => {
-                        const out2 = await callBackend<{ id: string; status: string; checks: Array<{ label: string; result: string; detail: string }> }>(`/api/org/fin/ap/invoices/create`, { ...accountsOf(prep.data?.postingAccounts ?? []), poId: po.id, scope, deliveryId: receipt.id, number, date, amount: a, taxAmount: Number(tax || 0), varianceReason: reason, note, file: { kind: 'invoice', ...file } });
+                        const out2 = await callBackend<{ id: string; status: string; checks: Array<{ label: string; result: string; detail: string }> }>(`/api/org/fin/ap/invoices/create`, { ...accountsOf(prep.data?.postingAccounts ?? []), poId: po.id, scope, deliveryId: receipt.id, number, date, amount: a, taxAmount: Number(tax || 0), taxInvoiceNo: taxNo, taxExemption: exempt, varianceReason: reason, note, file: { kind: 'invoice', ...file } });
                         setResult(out2);
                     })
                 }
@@ -360,6 +369,7 @@ function ReceiptEvent({ po, r, onDone }: { po: DPo; r: DReceipt; onDone: (m: str
                         )}
                     </div>
                     {problem && <Alert tone='error'>{problem}</Alert>}
+                    {r.inspection?.id && <button type='button' className='min-h-11 text-left text-xs text-brand' onClick={() => navigate(`organization_home/goods_checks/${r.inspection!.id}`)}>{r.inspection.status !== 'done' ? `In quarantine, waiting for inspection ${r.inspection.id}` : r.inspection.refused ? `Inspected: goods refused (${r.inspection.id})` : `Inspection passed (${r.inspection.id})`}</button>}
                     <section className='space-y-1'>
                         <h3 className='text-xs font-semibold text-muted'>Invoice</h3>
                         {liveInv ? (

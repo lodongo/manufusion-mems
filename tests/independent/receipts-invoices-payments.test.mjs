@@ -36,7 +36,8 @@ test('due diligence: requirement, requisition, order, receipt, quantity, price, 
     assert.ok(ok.every((c) => c.result === 'pass'), JSON.stringify(ok.filter((c) => c.result !== 'pass')));
     const r = (over, code) => matchChecks({ ...base, ...over }).find((c) => c.code === code).result;
     assert.equal(r({ amount: 130 }, 'match.price'), 'fail');
-    assert.equal(r({ amount: 130, varianceReason: 'Supplier added a fuel surcharge agreed by phone' }, 'match.price'), 'warn');
+    assert.equal(r({ amount: 120, varianceReason: 'Supplier added a fuel surcharge agreed by phone' }, 'match.price'), 'warn');
+    assert.equal(r({ amount: 130, varianceReason: 'Supplier added a fuel surcharge agreed by phone' }, 'match.price'), 'fail', 'beyond the locked 5% no reason helps');
     assert.equal(r({ duplicateOf: 'INV_00000003' }, 'match.duplicate'), 'fail');
     assert.equal(r({ linesOver: [10] }, 'match.quantity'), 'fail');
     assert.equal(r({ receipts: [{ ...base.receipts[0], otherInvoice: 'INV_00000001' }] }, 'match.receipt'), 'fail');
@@ -47,7 +48,12 @@ test('due diligence: requirement, requisition, order, receipt, quantity, price, 
     assert.equal(r({ vendorStatus: 'blocked' }, 'match.vendor'), 'fail');
     assert.equal(r({ legalEntities: 2 }, 'match.entity'), 'fail');
     assert.equal(r({ financeProblem: 'Not mapped' }, 'match.finance'), 'fail');
-    assert.equal(r({ tax: 30 }, 'match.tax'), 'warn');
+    assert.equal(r({ tax: 30 }, 'match.tax'), 'fail');
+    assert.equal(r({ tax: 30, varianceReason: 'Supplier charged the higher rate on spares' }, 'match.tax'), 'warn');
+    assert.equal(r({ inspectionProblem: 'REC_00000001 is waiting for inspection.' }, 'match.inspection'), 'fail');
+    assert.equal(r({ requirements: [], emergencyId: 'EMG_00000001', emergencyProblem: 'not ratified' }, 'match.emergency'), 'fail');
+    assert.equal(r({ taxInvoice: { required: true, label: 'e-invoice', number: '', exemption: '' } }, 'match.taxinvoice'), 'fail');
+    assert.equal(r({ taxInvoice: { required: true, label: 'e-invoice', number: 'X1', exemption: '' } }, 'match.taxinvoice'), 'pass');
     assert.equal(r({ invoiceDate: '2026-10-01' }, 'match.date'), 'warn');
 });
 
@@ -134,7 +140,7 @@ test('the deliveries tab shows received and pending, a + to receive, tap-to-open
 });
 
 import { spawnSync } from 'node:child_process';
-for (const [name, file] of [['end to end: pending POs, warehouse receipt, invoice on hold, duplicate refused, withdraw, approved reversal', 'ap-scenario.mjs'], ['end to end with finance live: GR, invoice approved then posted, payment posted with withholding tax, no correction after payment', 'ap-live-scenario.mjs']]) {
+for (const [name, file] of [['end to end: pending POs, warehouse receipt, invoice on hold, duplicate refused, withdraw, approved reversal', 'ap-scenario.mjs'], ['end to end with finance live: GR, invoice approved then posted, payment posted with withholding tax, no correction after payment', 'ap-live-scenario.mjs'], ['purchase controls: freight in stock value, quarantine, return and credit note, advance, exchange difference, emergency, petty cash', 'purchase-controls-scenario.mjs'], ['sourcing: supplier link with one-time code, sealed prices opened by two people, late quotations refused, buyer entry verified', 'sealed-quotes-scenario.mjs']]) {
     test(name, () => {
         const result = spawnSync(process.execPath, ['--import', 'tsx', '--import', './tests/helpers/maintenance-register.mjs', `./tests/helpers/${file}`], { cwd: process.cwd(), encoding: 'utf8', timeout: 90000 });
         assert.equal(result.status, 0, result.stderr || result.stdout);

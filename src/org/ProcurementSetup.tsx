@@ -10,6 +10,7 @@ import { Screen, Segmented, useConfirm } from '../components/screen';
 import { AuthorityTiers, BuyingRules } from './ProcurementRules';
 import EvaluationMetrics from './EvaluationMetrics';
 import { BuyerGroupsPanel } from './BuyerGroups';
+import { LegalAdditions, ReceivingRules } from './ProcurementControlsSetup';
 
 // Procurement setup: which categories and subcategories of the Material, Service and Asset masters this organization
 // accepts. Purchase requirements can only use what is adopted here. Saving needs a reason, is versioned and audited.
@@ -247,12 +248,16 @@ export default function ProcurementSetup({ back }: { back: string }) {
 
     const kinds = overview.data?.kinds ?? [];
     const short: Record<string, string> = { material: 'Materials', service: 'Services', asset: 'Assets' };
-    const options = [...kinds.map((k) => ({ value: k.kind as string, label: short[k.kind] ?? k.label })), { value: 'buying', label: 'Buying rules' }, { value: 'limits', label: 'Authority limits' }, { value: 'metrics', label: 'Evaluation metrics' }, { value: 'buyers', label: 'Buyer groups' }, { value: 'chart', label: 'Chart of authority' }, {value:'stock',label:'Stock policies'}];
+    const options = [...kinds.map((k) => ({ value: k.kind as string, label: short[k.kind] ?? k.label })), { value: 'legal', label: 'Standard and law' }, { value: 'buying', label: 'Buying rules' }, { value: 'receiving', label: 'Receiving' }, { value: 'limits', label: 'Authority limits' }, { value: 'metrics', label: 'Evaluation metrics' }, { value: 'buyers', label: 'Buyer groups' }, { value: 'chart', label: 'Chart of authority' }, {value:'stock',label:'Stock policies'}];
     const kind = kinds.find((k) => k.kind === tab);
 
     return (
         <Screen title='Procurement setup' subtitle='Accepted categories and chart of authority' onBack={() => navigate(back)} toolbar={<Segmented label='Setup sections' value={tab} options={options} onChange={setTab} />}>
-            {tab === 'stock' ? (
+            {tab === 'legal' ? (
+                <LegalAdditions />
+            ) : tab === 'receiving' ? (
+                <ReceivingRules />
+            ) : tab === 'stock' ? (
                 <StockConfigurationCatalogue />
             ) : tab === 'buying' ? (
                 <BuyingRules />

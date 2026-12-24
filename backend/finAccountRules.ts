@@ -16,7 +16,13 @@ export const DETERMINATION_EVENTS = [
   {code:'REALLOC',label:'Cost-center reallocation',roles:[],implemented:true},
   {code:'YE_CLOSE',label:'Year-end profit transfer',roles:['RETAINED_EARNINGS'],implemented:true},
   {code:'AP_INVOICE',label:'Supplier invoice',roles:['GRIR','VAT_INPUT','SUPPLIER_PAYABLE','PRICE_VARIANCE'],implemented:true},
-  {code:'AP_PAYMENT',label:'Supplier payment',roles:['SUPPLIER_PAYABLE','BANK','WHT_PAYABLE'],implemented:true},
+  {code:'AP_PAYMENT',label:'Supplier payment',roles:['SUPPLIER_PAYABLE','BANK','WHT_PAYABLE','FX_GAIN_LOSS'],implemented:true},
+  {code:'AP_CREDIT',label:'Supplier credit note',roles:['SUPPLIER_PAYABLE','GRIR','VAT_INPUT','PRICE_VARIANCE'],implemented:true},
+  {code:'RTV',label:'Return to supplier',roles:['INVENTORY','ASSET_CLEARING','GRIR'],implemented:true},
+  {code:'SADV_PAY',label:'Supplier advance',roles:['SUPPLIER_ADVANCE','BANK'],implemented:true},
+  {code:'SADV_CLEAR',label:'Supplier advance set against an invoice',roles:['SUPPLIER_PAYABLE','SUPPLIER_ADVANCE','FX_GAIN_LOSS'],implemented:true},
+  {code:'PTC_SPEND',label:'Petty cash expense',roles:['PETTY_CASH'],implemented:true},
+  {code:'PTC_TOPUP',label:'Petty cash top-up',roles:['PETTY_CASH','BANK'],implemented:true},
   {code:'AR_INVOICE',label:'Customer invoice',roles:['VAT_OUTPUT'],implemented:false},
 ] as const;
 

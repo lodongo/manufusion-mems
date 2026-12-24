@@ -90,6 +90,7 @@ interface VDoc {
     uploadedBy: string;
 }
 interface Flags {
+    bankVerify?: boolean;
     edit: boolean;
     submit: boolean;
     discard: boolean;
@@ -120,6 +121,8 @@ interface Sla {
     endReason: string;
 }
 interface Full extends Row {
+    bankVerified: boolean;
+    bankVerification: { byName: string; at: string; method: string; contact: string };
     srmScore: number | null;
     srmAt: string;
     srmNote: string;
@@ -1048,6 +1051,25 @@ function OverridePanel({ v, onDone, onError }: { v: Full; onDone: (message: stri
     );
 }
 
+/** A second person confirms the account with the supplier through a contact MEMS already knows, never from the same email. */
+function BankCheck({ v, onDone }: { v: Full; onDone: (m: string) => void }) {
+    const [f, setF] = useState({ method: 'call_back', contact: '', evidence: '', last4: '' });
+    const confirm = useConfirm();
+    const ok = f.contact.trim().length >= 3 && f.evidence.trim().length >= 10 && f.last4.trim().length === 4;
+    return (
+        <section className='space-y-3 rounded-2xl border border-brand bg-panel p-3'>
+            <h2 className='text-sm font-semibold text-ink'>Verify the bank details</h2>
+            <p className='text-xs text-muted'>Call the supplier on a number you already know. Ask them to read out the account; the last four characters must match what is recorded.</p>
+            <SelectField id='bk-m' label='How did you check? *' value={f.method} onChange={(e) => setF({ ...f, method: e.target.value })}><option value='call_back'>Called back on a known number</option><option value='bank_letter'>Letter from the bank</option><option value='visit'>Visited the supplier</option></SelectField>
+            <Field id='bk-c' label='Who confirmed it? *' maxLength={120} value={f.contact} onChange={(e) => setF({ ...f, contact: e.target.value })} />
+            <Field id='bk-l' label='Last 4 characters of the account they gave you *' maxLength={4} autoComplete='off' value={f.last4} onChange={(e) => setF({ ...f, last4: e.target.value })} />
+            <Field id='bk-e' label='What did you check? *' maxLength={300} value={f.evidence} onChange={(e) => setF({ ...f, evidence: e.target.value })} />
+            <Button disabled={!ok} onClick={() => confirm.ask({ title: 'Verify the bank details', message: `${v.legalName}, ${v.bank.bankName}.`, confirmLabel: 'Verify', acknowledge: 'The account belongs to this supplier and I did not enter these details.' }, async () => { await callBackend(`${API}/bank/verify`, { id: v.id, ...f, confirm: true }); onDone('Bank details verified.'); })}>Verify</Button>
+            {confirm.sheet}
+        </section>
+    );
+}
+
 function Detail({ id }: { id: string }) {
     const { data, error, loading, reload } = useLoad(() => callBackend<Full>(`${API}/get`, { id }), [id]);
     const [notice, setNotice] = useState('');
@@ -1095,7 +1117,10 @@ function Detail({ id }: { id: string }) {
                 <Badge tone={tone(v.status)}>{v.statusLabel}</Badge>
                 {v.riskLabel && <Badge tone={v.riskLabel === 'High' ? 'warn' : 'muted'}>{v.riskLabel} risk</Badge>}
                 {v.expiringDocs > 0 && <Badge tone='warn'>{v.expiringDocs} document(s) expire within 30 days</Badge>}
+                {['pending_approval', 'approved'].includes(v.status) && <Badge tone={v.bankVerified ? 'brand' : 'danger'}>{v.bankVerified ? 'Bank details verified' : 'Bank details not verified'}</Badge>}
             </div>
+            {['pending_approval', 'approved'].includes(v.status) && !v.bankVerified && !c.bankVerify && <Alert tone='warn'>Nothing can be ordered from or paid to this supplier until a second person verifies the bank details.</Alert>}
+            {tab === 'overview' && c.bankVerify && <BankCheck v={v} onDone={(m) => { setNotice(m); reload(); }} />}
             {v.returnReason && <Alert tone='warn'>{v.returnReason}</Alert>}
             {v.suspendReason && <Alert tone='error'>Suspended: {v.suspendReason}</Alert>}
             {c.blocked && <Alert tone='info'>{c.blocked}</Alert>}
@@ -1242,6 +1267,7 @@ function Detail({ id }: { id: string }) {
                     <Line label='Account name' value={v.bank.accountName} />
                     <Line label='Account number' value={v.bank.accountNumber} />
                     <Line label='SWIFT' value={v.bank.swift} />
+                    {v.bankVerified && <Line label='Verified' value={`${v.bankVerification.byName}, ${fmtDate(v.bankVerification.at)}, with ${v.bankVerification.contact}`} />}
                 </dl>
             </section>
             <section className='space-y-1.5 rounded-2xl border border-line bg-panel p-3'>

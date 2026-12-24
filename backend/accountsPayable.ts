@@ -4,15 +4,17 @@ import { record } from './org';
 import { bypass } from './testModeCore';
 import { getAuthority } from './procurementPolicy';
 import {
-    approvalRoute, baseOf, ccOf, cleanText, DELIVERING, invoiceStatusOf, myPositions, mutate, nameOfUser, o, objs, oneLine, ordersPath, outstanding, PLACED, recordDelivery, reqsPath, resolvePo, round, steps as stepsOf, today, type Step,
+    approvalRoute, baseOf, ccOf, cleanText, DELIVERING, holdsStep, invoiceStatusOf, mutate, nameOfUser, o, objs, oneLine, ordersPath, outstanding, PLACED, recordDelivery, reqsPath, resolvePo, round, steps as stepsOf, today, type Step,
 } from './purchaseOrders';
 import { chartOf, checkChosenGl, entityOf, financeState, fxRate, leOf, mappingOf, nextCounter, permAt, post, roleAccount, scopeOf, unitsOf, withLock, type PostLine, type Unit } from './finCore';
-import { chargesTotal, taxesTotal } from '../src/shared/procurementCharges';
-import { ADJUST_STATUS, apInvoiceLines, apPaymentLines, deliveryProgress, docNo, DOC_NO, expectedFor, INVOICE_STATUS, invoiceAfterPayment, LIVE_INVOICE, matchChecks, PAY_METHODS, PAYABLE_INVOICE, PAYMENT_STATUS, receiptLive, receiptValue, variancePct, type Check, type DocKind } from './apCore';
-import { repostGoods, reverseGoods, receiptPlan, type PostedLine } from './finOps';
+import { chargesTotal } from '../src/shared/procurementCharges';
+import { recoverableTax } from '../src/shared/procurementStandard';
+import { rulesForLines } from './procurementRules';
+import { ADJUST_STATUS, apInvoiceLines, apPaymentLines, bookedPart, deliveryProgress, docNo, DOC_NO, expectedFor, INVOICE_STATUS, invoiceAfterPayment, LIVE_INVOICE, matchChecks, PAY_METHODS, PAYABLE_INVOICE, PAYMENT_STATUS, receiptLive, receiptValue, variancePct, type Check, type DocKind } from './apCore';
+import { postedShare, repostGoods, reverseGoods, receiptPlan, type PostedLine } from './finOps';
 import { verificationProblems } from '../src/shared/postingVerification';
 import { requirementsPath } from './procurementSetup';
-import { vendorsPath } from './vendors';
+import { bankVerified, vendorsPath } from './vendors';
 
 // ---------------------------------------------------------------------------
 // Goods receipts, supplier invoices, payments and receipt adjustments.
@@ -55,14 +57,14 @@ export async function writeReceipt(ctx: OrgContext, reg: Obj) {
 
 // ----- Shared pieces -----
 
-async function loadOrder(orgId: string, id: string): Promise<Doc> {
+export async function loadOrder(orgId: string, id: string): Promise<Doc> {
     const doc = await resolvePo(orgId, id);
     if (!doc) throw new HttpError(404, 'Purchase order not found.');
     return doc;
 }
 
 /** What a delivery posted, per line and legal entity (older deliveries are worked out from the order). */
-async function postedOf(orgId: string, po: Obj, delivery: Obj, units: Map<string, Unit>): Promise<{ posted: PostedLine[]; rates: Record<string, number> }> {
+export async function postedOf(orgId: string, po: Obj, delivery: Obj, units: Map<string, Unit>): Promise<{ posted: PostedLine[]; rates: Record<string, number> }> {
     const saved = objs(delivery.posted);
     const rates: Record<string, number> = {};
     for (const [k, v] of Object.entries(o(delivery.rates))) if (Number(v) > 0) rates[k] = Number(v);
@@ -74,7 +76,7 @@ async function postedOf(orgId: string, po: Obj, delivery: Obj, units: Map<string
         const cc = str(g.costCenterId) || ccOf(l);
         const le = leOf(units, cc);
         const wh = str(l.type) === 'material' && !!(await getDoc(`organizations/${orgId}/warehouses/${cc}`));
-        const docValue = r2((Number(g.qty) || 0) * (Number(l.netUnitPrice) || 0));
+        const docValue = Number(g.amount) > 0 ? r2(Number(g.amount)) : r2((Number(g.qty) || 0) * (Number(l.netUnitPrice) || 0));
         if (le && !rates[le.id]) {
             const cur = (await entityOf(orgId, le.id)).functionalCurrency || str(o(o((le as unknown as Obj).attributes)).currencyCode);
             rates[le.id] = cur ? await fxRate(str(po.currency), cur).catch(() => 1) : 1;
@@ -84,7 +86,7 @@ async function postedOf(orgId: string, po: Obj, delivery: Obj, units: Map<string
     return { posted: out, rates };
 }
 
-const recNoOf = (dv: Obj) => str(dv.recNo) || str(dv.id);
+export const recNoOf = (dv: Obj) => str(dv.recNo) || str(dv.id);
 
 /** Chart of authority approval: who may act on the current level now, and why not. */
 export function decider(ctx: OrgContext, d: Obj, perm: string): { ok: boolean; why: string; testMode?: boolean } {
@@ -92,7 +94,7 @@ export function decider(ctx: OrgContext, d: Obj, perm: string): { ok: boolean; w
     const step = stepsOf(d).find((s) => s.status === 'pending');
     if (!step || !can(ctx, perm)) return { ok: false, why: '' };
     const conflict = (Array.isArray(d.conflictUids) ? (d.conflictUids as unknown[]).map(str) : []).includes(ctx.uid) || str(d.createdBy) === ctx.uid;
-    const strict = !myPositions(ctx.me).includes(step.positionCode)
+    const strict = !holdsStep(ctx, step, Number(o(d.approval).amount) || 0)
         ? { ok: false, why: `Level ${step.level} is approved by ${step.positionTitle}.` }
         : conflict
           ? { ok: false, why: 'You prepared or took part in this, so someone else must approve it.' }
@@ -104,7 +106,7 @@ export function decider(ctx: OrgContext, d: Obj, perm: string): { ok: boolean; w
 }
 
 /** One approval decision on a document under a lock. Returns the new document and whether this was the last level. */
-async function decide(ctx: OrgContext, path: string, perm: string, onFinal: (d: Obj) => Promise<Obj>, onReject: (d: Obj, reason: string) => Promise<Obj>, label: string) {
+export async function decide(ctx: OrgContext, path: string, perm: string, onFinal: (d: Obj) => Promise<Obj>, onReject: (d: Obj, reason: string) => Promise<Obj>, label: string) {
     const action = str(ctx.body.action);
     if (!['approve', 'reject'].includes(action)) throw new HttpError(400, 'Approve or reject.');
     const reason = cleanText(ctx.body.reason).slice(0, 400);
@@ -134,12 +136,12 @@ async function decide(ctx: OrgContext, path: string, perm: string, onFinal: (d: 
     });
 }
 
-async function routeApproval(ctx: OrgContext, amountBase: number) {
-    const authority = await getAuthority(ctx.orgId);
+export async function routeApproval(ctx: OrgContext, amountBase: number, leId = '') {
+    const authority = await getAuthority(ctx.orgId, leId);
     return approvalRoute(ctx.orgId, ctx.me, amountBase, authority, ctx.testMode === true);
 }
 
-async function toOrgCurrency(ctx: OrgContext, amount: number, currency: string) {
+export async function toOrgCurrency(ctx: OrgContext, amount: number, currency: string) {
     const orgCurrency = str(ctx.org.data.currencyCode);
     if (!orgCurrency || currency === orgCurrency) return r2(amount);
     return r2(amount * (await fxRate(currency, orgCurrency)));
@@ -164,7 +166,7 @@ interface Draft {
     rate: number;
 }
 
-async function draftInvoice(ctx: OrgContext, po: Doc, v: { scope: string; deliveryId: string; number: string; amount: number; tax: number; date: string; reason: string }, selfId = ''): Promise<Draft> {
+async function draftInvoice(ctx: OrgContext, po: Doc, v: { scope: string; deliveryId: string; number: string; amount: number; tax: number; date: string; reason: string; taxInvoiceNo?: string; taxExemption?: string }, selfId = ''): Promise<Draft> {
     const d = po.data;
     const units = await unitsOf(ctx.orgId);
     const all = objs(d.deliveries);
@@ -196,26 +198,29 @@ async function draftInvoice(ctx: OrgContext, po: Doc, v: { scope: string; delive
         const { posted, rates } = await postedOf(ctx.orgId, d, dv, units);
         for (const l of rv.lines) {
             const cur = lines.get(l.no) ?? { no: l.no, qty: 0, value: 0 };
-            lines.set(l.no, { no: l.no, qty: round(cur.qty + l.qty, 4), value: r2(cur.value + l.value) });
+            lines.set(l.no, { no: l.no, qty: round(cur.qty + l.qty, 6), value: r2(cur.value + l.value) });
             const p = posted.find((x) => x.no === l.no);
             if (!p) continue;
             les.add(p.leId);
             rate = rates[p.leId] || rate || 1;
             varianceCc = varianceCc || p.costCenterId;
             const g = grir.get(p.costCenterId) ?? { ccId: p.costCenterId, amount: 0, docAmount: 0 };
-            grir.set(p.costCenterId, { ccId: p.costCenterId, amount: r2(g.amount + l.value * (rates[p.leId] || 1)), docAmount: r2(g.docAmount + l.value) });
+            // What the receipt put on GR/IR, freight and duty included, less anything returned.
+            const booked = postedShare(p, l.qty, l.qty > 0 ? l.value / l.qty : 0);
+            grir.set(p.costCenterId, { ccId: p.costCenterId, amount: r2(g.amount + r2(booked * (rates[p.leId] || 1))), docAmount: r2(g.docAmount + booked) });
         }
     }
     const goods = r2(Array.from(lines.values()).reduce((s, l) => s + l.value, 0));
     const live = objs(d.charges).filter((c) => objs(d.lines).some((l) => str(l.requisitionId) === str(c.requisitionId)));
-    const expected = expectedFor(goods, Number(d.total) || 0, chargesTotal(live), taxesTotal(live));
+    const expected = expectedFor(goods, Number(d.total) || 0, chargesTotal(live), recoverableTax(live));
     // Invoiced quantities never exceed what was received, counting every other live invoice of the order.
     const others = Array.from(invoiceDocs.entries()).filter(([id, x]) => id !== selfId && LIVE_INVOICE.includes(str(x.status)));
     const linesOver: number[] = [];
     for (const l of lines.values()) {
         const pl = objs(d.lines).find((x) => Number(x.no) === l.no);
-        const already = others.reduce((s, [, x]) => s + (objs(x.lines).find((y) => Number(y.no) === l.no) ? Number(objs(x.lines).find((y) => Number(y.no) === l.no)!.qty) || 0 : 0), 0);
-        if (already + l.qty > (Number(pl?.receivedQty) || 0) + 1e-9) linesOver.push(l.no);
+        const qtyOn = (list: unknown) => objs(list).filter((y) => Number(y.no) === l.no).reduce((s, y) => s + (Number(y.qty) || 0), 0);
+        const already = others.reduce((s, [, x]) => s + qtyOn(x.lines) - qtyOn(x.returnedLines), 0);
+        if (already + l.qty > (Number(pl?.receivedQty) || 0) + 1e-5) linesOver.push(l.no);
     }
     const reqIds = Array.from(new Set(objs(d.lines).map((l) => str(l.requirementId)).filter(Boolean)));
     const rqIds = Array.from(new Set(objs(d.lines).map((l) => str(l.requisitionId)).filter(Boolean)));
@@ -223,8 +228,11 @@ async function draftInvoice(ctx: OrgContext, po: Doc, v: { scope: string; delive
         Promise.all(reqIds.map(async (id) => ({ id, status: str((await getDoc(`${requirementsPath(ctx.orgId)}/${id}`))?.data.status) || 'missing' }))),
         Promise.all(rqIds.map(async (id) => ({ id, status: str((await getDoc(`${reqsPath(ctx.orgId)}/${id}`))?.data.status) || 'missing' }))),
         getDoc(`${vendorsPath(ctx.orgId)}/${str(d.vendorId)}`),
-        getAuthority(ctx.orgId),
+        getAuthority(ctx.orgId, Array.from(les)[0] ?? ''),
     ]);
+    const rules = await rulesForLines(ctx.orgId, objs(d.lines));
+    const emergencyId = str(o(d.emergency).id);
+    const emergency = emergencyId ? await getDoc(`organizations/${ctx.orgId}/emergency_purchases/${emergencyId}`) : null;
     // Duplicate supplier invoice number across every invoice of this supplier.
     const dupe = v.number ? (await runQuery({ from: [{ collectionId: 'ap_invoices' }], where: fieldEq('vendorId', str(d.vendorId)) }, `organizations/${ctx.orgId}`)).find((x) => x.id !== selfId && LIVE_INVOICE.includes(str(x.data.status)) && str(x.data.supplierInvoiceNo).toLowerCase() === v.number.toLowerCase()) : undefined;
     let financeProblem = '';
@@ -234,7 +242,8 @@ async function draftInvoice(ctx: OrgContext, po: Doc, v: { scope: string; delive
         if (state !== 'live') financeProblem = `Finance is ${state === 'blocked' ? 'blocked' : 'not live'} for ${units.get(leId)?.code ?? leId}, so the invoice cannot be posted to payables.`;
         else {
             const map = await mappingOf(ctx.orgId, leId);
-            const need = ['GRIR', 'SUPPLIER_PAYABLE', ...(v.tax > 0 ? ['VAT_INPUT'] : []), ...(Math.abs(v.amount - v.tax - goods) >= 0.01 ? ['PRICE_VARIANCE'] : [])];
+            const bookedDoc = r2(Array.from(grir.values()).reduce((s, g) => s + g.docAmount, 0));
+            const need = ['GRIR', 'SUPPLIER_PAYABLE', ...(v.tax > 0 ? ['VAT_INPUT'] : []), ...(Math.abs(v.amount - v.tax - bookedDoc) >= 0.01 ? ['PRICE_VARIANCE'] : [])];
             for (const role of need) {
                 try {
                     roleAccount(map, role, '', { event: 'AP_INVOICE' });
@@ -262,8 +271,22 @@ async function draftInvoice(ctx: OrgContext, po: Doc, v: { scope: string; delive
         invoiceDate: v.date,
         legalEntities: les.size,
         financeProblem,
+        maxTolerancePct: rules.limits.maxTolerancePct,
+        inspectionProblem: chosen.map((x) => inspectionProblem(x)).filter(Boolean).join(' '),
+        emergencyId,
+        emergencyProblem: emergencyId && str(emergency?.data.status) !== 'ratified' ? `${emergencyId} is not ratified yet, so nothing can be paid on it.` : '',
+        taxInvoice: { required: rules.limits.taxInvoice && v.tax >= 0, label: rules.limits.taxInvoiceLabel, number: v.taxInvoiceNo ?? '', exemption: v.taxExemption ?? '' },
     });
     return { po, deliveries: chosen, leId, goods, expected, lines: Array.from(lines.values()), checks, grir: Array.from(grir.values()), varianceCc, rate: rate || 1 };
+}
+
+/** Why a receipt cannot be invoiced yet: goods in inspection, or refused goods that were not returned. */
+export function inspectionProblem(dv: Obj): string {
+    const q = o(dv.inspection);
+    if (!str(q.id)) return '';
+    if (str(q.status) !== 'done') return `${recNoOf(dv)} is waiting for inspection ${str(q.id)}.`;
+    const open = objs(q.rejected).filter((r) => (Number(r.qty) || 0) > (Number(objs(dv.lines).find((l) => Number(l.no) === Number(r.no))?.reversedQty) || 0) + 1e-6);
+    return open.length ? `${recNoOf(dv)}: goods refused by ${str(q.id)} are not returned to the supplier yet (line ${open.map((r) => Number(r.no)).join(', ')}).` : '';
 }
 
 function readInvoiceBody(b: Obj) {
@@ -276,7 +299,7 @@ function readInvoiceBody(b: Obj) {
     if (!Number.isFinite(amount) || amount <= 0 || amount > 1e12) throw new HttpError(400, 'Enter the invoice amount including tax.');
     if (!Number.isFinite(tax) || tax < 0 || tax >= amount) throw new HttpError(400, 'The tax must be zero or more and less than the invoice amount.');
     const scope = str(b.scope) === 'order' ? 'order' : 'receipt';
-    return { number, date, amount: r2(amount), tax: r2(tax), scope, deliveryId: str(b.deliveryId), reason: cleanText(b.varianceReason).slice(0, 300), note: cleanText(b.note).slice(0, 300) };
+    return { number, date, amount: r2(amount), tax: r2(tax), scope, deliveryId: str(b.deliveryId), taxInvoiceNo: oneLine(b.taxInvoiceNo, 60), taxExemption: cleanText(b.taxExemption).slice(0, 200), reason: cleanText(b.varianceReason).slice(0, 300), note: cleanText(b.note).slice(0, 300) };
 }
 
 /** Marks the receipts of an invoice (or frees them) on the order and in the register. */
@@ -285,7 +308,7 @@ async function claimReceipts(ctx: OrgContext, poId: string, invoiceId: string, d
         const deliveries = objs(d.deliveries).map((x) => (deliveryIds.includes(str(x.id)) ? { ...x, invoiceId: claim ? invoiceId : str(x.invoiceId) === invoiceId ? '' : str(x.invoiceId) } : x));
         const poLines = objs(d.lines).map((l) => {
             const g = lines.find((x) => x.no === Number(l.no));
-            return g ? { ...l, invoicedQty: Math.max(0, round((Number(l.invoicedQty) || 0) + (claim ? g.qty : -g.qty), 4)) } : l;
+            return g ? { ...l, invoicedQty: Math.max(0, round((Number(l.invoicedQty) || 0) + (claim ? g.qty : -g.qty), 6)) } : l;
         });
         return { patch: { deliveries, lines: poLines, invoiceStatus: invoiceStatusOf(poLines) }, event: claim ? 'invoiced' : 'invoice released', note: `${invoiceId}: ${deliveryIds.length} receipt(s)`, label: claim ? `Invoice ${invoiceId} recorded` : `Invoice ${invoiceId} released its receipts` };
     });
@@ -295,7 +318,7 @@ async function claimReceipts(ctx: OrgContext, poId: string, invoiceId: string, d
     }
 }
 
-async function leAllowed(ctx: OrgContext, perm: string, leId: string) {
+export async function leAllowed(ctx: OrgContext, perm: string, leId: string) {
     if (ctx.role === 'org_super_admin') return true;
     const [units, scope] = await Promise.all([unitsOf(ctx.orgId), scopeOf(ctx)]);
     return !leId || permAt(ctx, perm, leId, units, scope);
@@ -357,7 +380,7 @@ export async function postingAccounts(orgId: string, leId: string, kind: 'invoic
     return [row('SUPPLIER_PAYABLE', 'D', 'Supplier payable cleared'), row('BANK', 'C', 'Bank (net paid)'), ...(o2.wht ? [row('WHT_PAYABLE', 'C', 'Withholding tax payable')] : [])];
 }
 /** Mandatory verification: the posting the person confirmed must match the accounts as they stand now. */
-async function requirePostingVerified(body: Obj, rows: PostingAccount[], what: string) {
+export async function requirePostingVerified(body: Obj, rows: PostingAccount[], what: string) {
     if (body.postingVerified !== true) throw new HttpError(400, `Verify the GL accounts and cost centers this ${what} posts to.`);
     const gaps = verificationProblems(rows.map((r) => ({ key: r.key, costCenterId: r.costCenterId, glCode: r.glCode })), body.posting);
     if (gaps.length) throw new HttpError(409, `The accounts of this ${what} changed. Review them again. ${gaps.join(' ').replace(/Line ([A-Z_]+)/g, '$1')}`.trim());
@@ -365,11 +388,14 @@ async function requirePostingVerified(body: Obj, rows: PostingAccount[], what: s
 const invoiceAccounts = (orgId: string, d: Obj) => postingAccounts(orgId, str(d.legalEntityId), 'invoice', { grirCcs: objs(d.grir).map((g) => str(g.ccId)), varianceCc: str(d.varianceCc) });
 const paymentAccounts = (orgId: string, d: Obj) => postingAccounts(orgId, str(d.legalEntityId), 'payment', { wht: Number(d.wht) > 0 });
 
+/** What an invoice booked on supplier payables and how much of it is settled. */
+export const bookedOf = (d: Obj) => ({ amount: Number(d.amount) || 0, rate: Number(d.postedRate) || 1, settled: r2((Number(d.paid) || 0) + (Number(d.credited) || 0)), settledBase: Number(d.settledBase) || 0 });
+
 async function finalPostInvoice(ctx: OrgContext, id: string, d: Obj): Promise<Obj> {
     const leId = str(d.legalEntityId);
     const map = await mappingOf(ctx.orgId, leId);
     const acc = (role: string) => roleAccount(map, role, '', { event: 'AP_INVOICE' });
-    const rate = await fxRate(str(d.currency), str(d.leCurrency) || str(d.currency)).catch(() => Number(d.rate) || 1);
+    const rate = await fxRate(str(d.currency), str(d.leCurrency) || str(d.currency));
     const grir = objs(d.grir).map((g) => ({ ccId: str(g.ccId), amount: Number(g.amount) || 0, docAmount: Number(g.docAmount) || 0 }));
     const needVariance = Math.abs(r2((Number(d.amount) || 0) * rate - (Number(d.taxAmount) || 0) * rate - grir.reduce((s, g) => s + g.amount, 0))) >= 0.01;
     const lines = apInvoiceLines({ grir, amount: Number(d.amount) || 0, tax: Number(d.taxAmount) || 0, rate, varianceCc: str(d.varianceCc), accounts: { grir: acc('GRIR'), vat: Number(d.taxAmount) > 0 ? acc('VAT_INPUT') : '', payable: acc('SUPPLIER_PAYABLE'), variance: needVariance ? acc('PRICE_VARIANCE') : '' }, ref: id });
@@ -505,9 +531,9 @@ export const apRoutes = {
             const scope = str(ctx.body.scope) === 'order' ? 'order' : 'receipt';
             const draft = await draftInvoice(ctx, po, { scope, deliveryId: str(ctx.body.deliveryId), number: '', amount: 0, tax: 0, date: today(), reason: '' });
             if (!(await leAllowed(ctx, 'FIN.ap.capture', draft.leId))) throw new HttpError(403, 'You do not capture invoices for this legal entity.');
-            const authority = await getAuthority(ctx.orgId);
+            const [authority, rules] = await Promise.all([getAuthority(ctx.orgId, draft.leId), rulesForLines(ctx.orgId, objs(po.data.lines))]);
             const accounts = await postingAccounts(ctx.orgId, draft.leId, 'invoice', { grirCcs: draft.grir.map((g) => g.ccId), varianceCc: draft.varianceCc });
-            return { postingAccounts: accounts, poId: po.id, poNumber: str(po.data.number) || po.id, vendorName: str(po.data.vendorName), currency: str(po.data.currency), scope, orderScopeAllowed: str(po.data.status) === 'full', expected: draft.expected, lines: draft.lines, recNos: draft.deliveries.map(recNoOf), tolerancePct: authority.controls.matchTolerancePct, blocking: draft.checks.filter((c) => c.result === 'fail' && ['match.receipt', 'match.entity', 'match.order'].includes(c.code)) };
+            return { postingAccounts: accounts, poId: po.id, poNumber: str(po.data.number) || po.id, vendorName: str(po.data.vendorName), currency: str(po.data.currency), scope, orderScopeAllowed: str(po.data.status) === 'full', expected: draft.expected, lines: draft.lines, recNos: draft.deliveries.map(recNoOf), tolerancePct: authority.controls.matchTolerancePct, maxTolerancePct: rules.limits.maxTolerancePct, taxInvoice: rules.limits.taxInvoice ? { label: rules.limits.taxInvoiceLabel } : null, blocking: draft.checks.filter((c) => c.result === 'fail' && ['match.receipt', 'match.entity', 'match.order', 'match.inspection', 'match.emergency'].includes(c.code)) };
         }),
     ],
     'POST /api/org/fin/ap/invoices/create': [
@@ -530,7 +556,7 @@ export const apRoutes = {
                 const [stored] = await storeFiles(ctx, fresh.id, [file], v.number);
                 const fails = draft.checks.filter((c) => c.result === 'fail');
                 const base = await toOrgCurrency(ctx, v.amount, str(fresh.data.currency));
-                const route = fails.length ? null : await routeApproval(ctx, base);
+                const route = fails.length ? null : await routeApproval(ctx, base, draft.leId);
                 const routeFail = route && route.problems.length && ctx.testMode !== true ? route.problems.join(' ') : '';
                 const checks = routeFail ? [...draft.checks, { code: 'match.route', label: 'Approval route', result: 'fail' as const, detail: routeFail }] : draft.checks;
                 const status = fails.length || routeFail ? 'on_hold' : 'pending_approval';
@@ -541,6 +567,7 @@ export const apRoutes = {
                     postingVerification: { at: nowIso(), by: ctx.uid, accounts: accounts.map((a) => ({ key: a.key, glCode: a.glCode, costCenterId: a.costCenterId })) },
                     id, supplierInvoiceNo: v.number, poId: fresh.id, poBase: baseOf(fresh.id), poNumber: str(fresh.data.number) || fresh.id, vendorId: str(fresh.data.vendorId), vendorName: str(fresh.data.vendorName), currency: str(fresh.data.currency),
                     legalEntityId: draft.leId, leCurrency: str(entity?.functionalCurrency), scope: v.scope, deliveryIds: draft.deliveries.map((x) => str(x.id)), recNos: draft.deliveries.map(recNoOf), lines: draft.lines, goods: draft.goods, expected: draft.expected,
+                    taxInvoiceNo: v.taxInvoiceNo, taxExemption: v.taxExemption,
                     amount: v.amount, taxAmount: v.tax, variancePct: variancePct(v.amount, draft.expected.total), varianceReason: v.reason, date: v.date, dueDate: terms ? addDays(v.date, terms) : '', note: v.note, file: { id: str(stored.id), name: str(stored.name) },
                     checks, status, grir: draft.grir, varianceCc: draft.varianceCc, rate: draft.rate, amountBase: base,
                     approval: route ? { amount: base, steps: route.steps, authorityVersion: route.authorityVersion, problems: route.problems } : { amount: base, steps: [], problems: [] },
@@ -565,14 +592,15 @@ export const apRoutes = {
                 if (!doc || str(doc.data.status) !== 'on_hold') throw new HttpError(409, 'Only an invoice on hold is checked again.');
                 const d = doc.data;
                 const reason = cleanText(ctx.body.varianceReason).slice(0, 300) || str(d.varianceReason);
+                const taxInvoiceNo = oneLine(ctx.body.taxInvoiceNo, 60) || str(d.taxInvoiceNo), taxExemption = cleanText(ctx.body.taxExemption).slice(0, 200) || str(d.taxExemption);
                 const po = await loadOrder(ctx.orgId, str(d.poId));
-                const draft = await draftInvoice(ctx, po, { scope: str(d.scope), deliveryId: str((d.deliveryIds as unknown[])?.[0]), number: str(d.supplierInvoiceNo), amount: Number(d.amount), tax: Number(d.taxAmount), date: str(d.date), reason }, id);
+                const draft = await draftInvoice(ctx, po, { scope: str(d.scope), deliveryId: str((d.deliveryIds as unknown[])?.[0]), number: str(d.supplierInvoiceNo), amount: Number(d.amount), tax: Number(d.taxAmount), date: str(d.date), reason, taxInvoiceNo, taxExemption }, id);
                 const fails = draft.checks.filter((c) => c.result === 'fail');
-                const route = fails.length ? null : await routeApproval(ctx, Number(d.amountBase) || 0);
+                const route = fails.length ? null : await routeApproval(ctx, Number(d.amountBase) || 0, draft.leId);
                 const routeFail = route && route.problems.length && ctx.testMode !== true ? route.problems.join(' ') : '';
                 const status = fails.length || routeFail ? 'on_hold' : 'pending_approval';
                 const at = nowIso();
-                await writeDoc(path, { ...d, varianceReason: reason, checks: routeFail ? [...draft.checks, { code: 'match.route', label: 'Approval route', result: 'fail', detail: routeFail }] : draft.checks, status, approval: route ? { amount: Number(d.amountBase) || 0, steps: route.steps, authorityVersion: route.authorityVersion, problems: route.problems } : d.approval, updatedAt: at, history: [...objs(d.history), { at, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'checked again', note: status }] });
+                await writeDoc(path, { ...d, varianceReason: reason, taxInvoiceNo, taxExemption, lines: draft.lines, goods: draft.goods, expected: draft.expected, grir: draft.grir, varianceCc: draft.varianceCc, rate: draft.rate, variancePct: variancePct(Number(d.amount), draft.expected.total), checks: routeFail ? [...draft.checks, { code: 'match.route', label: 'Approval route', result: 'fail', detail: routeFail }] : draft.checks, status, approval: route ? { amount: Number(d.amountBase) || 0, steps: route.steps, authorityVersion: route.authorityVersion, problems: route.problems } : d.approval, updatedAt: at, history: [...objs(d.history), { at, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'checked again', note: status }] });
                 await record(ctx, 'org.ap.invoice.recheck', id, status);
                 return { ok: true, id, status };
             });
@@ -605,6 +633,7 @@ export const apRoutes = {
                 if (!doc || !DOC_NO.INV.test(id)) throw new HttpError(404, 'Invoice not found.');
                 const d = doc.data;
                 if (str(d.status) !== 'posted' || (Number(d.paid) || 0) > 0) throw new HttpError(409, 'Only a posted invoice with nothing paid can be reversed.');
+                if (objs(d.applied).length) throw new HttpError(409, 'A credit note or an advance is set against this invoice, so it cannot be reversed.');
                 if (objs(d.payments).some((p) => str(p.status) === 'pending_approval') || (Number(d.reserved) || 0) > 0) throw new HttpError(409, 'A payment of this invoice is in approval. It must be decided first.');
                 if (str(d.createdBy) === ctx.uid && !bypass(ctx, 'ap.reverse_independence')) throw new HttpError(403, 'You recorded this invoice, so someone else must reverse it.');
                 const lines = objs(d.postedLines).map((l) => ({ side: (str(l.side) === 'D' ? 'C' : 'D') as 'D' | 'C', glCode: str(l.glCode), ccId: str(l.ccId), amount: Number(l.amount) || 0, docAmount: Number(l.docAmount) || 0, description: `Reversal of ${id}`, ref: id }));
@@ -628,6 +657,11 @@ export const apRoutes = {
                 await requirePostingVerified(ctx.body, await invoiceAccounts(ctx.orgId, current.data), 'invoice');
             }
             const out = await decide(ctx, `${P(ctx.orgId).invoices}/${id}`, 'FIN.ap.approve', (d) => finalPostInvoice(ctx, id, d), async () => ({}), 'Invoice');
+            // Advances on the same order and open credit notes are set against the invoice at once. A failure leaves them open.
+            if (out.status === 'posted') {
+                const { applyOpenBalances } = await import('./supplierBalances');
+                try { await applyOpenBalances(ctx, id); } catch (e) { await record(ctx, 'org.ap.balances.pending', id, `Advances or credits still to be set against the invoice: ${e instanceof Error ? e.message : 'unknown'}`.slice(0, 400)); }
+            }
             if (out.status === 'rejected') {
                 const d = (await getDoc(`${P(ctx.orgId).invoices}/${id}`))!.data;
                 await claimReceipts(ctx, str(d.poId), id, (d.deliveryIds as string[]) ?? [], objs(d.lines).map((l) => ({ no: Number(l.no), qty: Number(l.qty) || 0 })), false);
@@ -656,6 +690,7 @@ export const apRoutes = {
                 lines: objs(d.lines),
                 expectedDetail: o(d.expected),
                 varianceReason: str(d.varianceReason),
+                taxInvoiceNo: str(d.taxInvoiceNo), taxExemption: str(d.taxExemption), credited: Number(d.credited) || 0, applied: objs(d.applied),
                 note: str(d.note),
                 file: o(d.file),
                 checks: objs(d.checks),
@@ -673,7 +708,7 @@ export const apRoutes = {
     'POST /api/org/fin/ap/file': [
         orgRoute('org.fin.ap.file', 'FIN.ap.view', async (ctx) => {
             const f = await getDoc(`${P(ctx.orgId).files}/${str(ctx.body.fileId)}`);
-            if (!f || !['invoice', 'delivery_note', 'payment_proof'].includes(str(f.data.kind))) throw new HttpError(404, 'File not found.');
+            if (!f || !['invoice', 'delivery_note', 'payment_proof', 'credit_note', 'advance_security'].includes(str(f.data.kind))) throw new HttpError(404, 'File not found.');
             await record(ctx, 'org.ap.file.view', str(f.data.poId), `${str(f.data.kind)}: ${str(f.data.name)}`.slice(0, 200));
             return { name: str(f.data.name), type: str(f.data.type), data: str(f.data.data), kind: str(f.data.kind) };
         }),
@@ -720,6 +755,11 @@ export const apRoutes = {
                 }
                 const first = docs[0].doc!.data;
                 if (docs.some(({ doc }) => str(doc!.data.vendorId) !== str(first.vendorId) || str(doc!.data.currency) !== str(first.currency) || str(doc!.data.legalEntityId) !== str(first.legalEntityId))) throw new HttpError(400, 'A payment is for one supplier, in one currency and from one legal entity.');
+                const vendor = await getDoc(`${vendorsPath(ctx.orgId)}/${str(first.vendorId)}`);
+                if (!vendor || str(vendor.data.status) !== 'approved' || !bankVerified(vendor.data)) throw new HttpError(409, 'The supplier must be approved and its bank details verified by a second person before it is paid.');
+                const { openBalances } = await import('./supplierBalances');
+                const waiting = await openBalances(ctx.orgId, docs.map(({ doc }) => doc!.data));
+                if (waiting.length) throw new HttpError(409, `Set ${waiting.map((x) => x.id).join(', ')} against the invoice first, so the supplier is not paid twice (Accounts payable, Credits and advances).`);
                 const leId = str(first.legalEntityId);
                 if (!(await leAllowed(ctx, 'FIN.ap.pay', leId))) throw new HttpError(403, 'You do not prepare payments for this legal entity.');
                 const gross = r2(alloc.reduce((s, a) => s + a.amount, 0));
@@ -732,7 +772,7 @@ export const apRoutes = {
                 const accounts = await postingAccounts(ctx.orgId, leId, 'payment', { wht: wht > 0 });
                 await requirePostingVerified(ctx.body, accounts, 'payment');
                 const base = await toOrgCurrency(ctx, gross, str(first.currency));
-                const route = await routeApproval(ctx, base);
+                const route = await routeApproval(ctx, base, leId);
                 if (route.problems.length && ctx.testMode !== true) throw new HttpError(409, route.problems.join(' '));
                 const id = await docNoFor(ctx.orgId, 'PAY');
                 const at = nowIso();
@@ -764,8 +804,8 @@ export const apRoutes = {
                     const reserved = Math.max(0, r2((Number(doc.data.reserved) || 0) - amount));
                     const payments = objs(doc.data.payments).map((p) => (str(p.id) === id ? { ...p, status: paid ? 'paid' : 'rejected', decidedAt: at } : p));
                     if (paid) {
-                        const s = invoiceAfterPayment(Number(doc.data.amount) || 0, (Number(doc.data.paid) || 0) + amount);
-                        await writeDoc(`${P(ctx.orgId).invoices}/${doc.id}`, { ...doc.data, reserved, payments, paid: s.paid, outstanding: s.outstanding, status: s.status, updatedAt: at });
+                        const s = invoiceAfterPayment(r2((Number(doc.data.amount) || 0) - (Number(doc.data.credited) || 0)), (Number(doc.data.paid) || 0) + amount);
+                        await writeDoc(`${P(ctx.orgId).invoices}/${doc.id}`, { ...doc.data, reserved, payments, settledBase: r2((Number(doc.data.settledBase) || 0) + bookedPart(bookedOf(doc.data), amount)), paid: s.paid, outstanding: s.outstanding, status: s.status, updatedAt: at });
                     } else await writeDoc(`${P(ctx.orgId).invoices}/${doc.id}`, { ...doc.data, reserved, payments, updatedAt: at });
                 }
             };
@@ -783,9 +823,20 @@ export const apRoutes = {
                     const leId = str(d.legalEntityId);
                     const map = await mappingOf(ctx.orgId, leId);
                     const entity = await entityOf(ctx.orgId, leId);
-                    const rate = await fxRate(str(d.currency), entity.functionalCurrency || str(d.currency)).catch(() => 1);
-                    const lines = apPaymentLines({ gross: Number(d.gross) || 0, wht: Number(d.wht) || 0, rate, accounts: { payable: roleAccount(map, 'SUPPLIER_PAYABLE', '', { event: 'AP_PAYMENT' }), bank: roleAccount(map, 'BANK', '', { event: 'AP_PAYMENT' }), wht: Number(d.wht) > 0 ? roleAccount(map, 'WHT_PAYABLE', '', { event: 'AP_PAYMENT' }) : '' }, ref: id });
-                    const posted = await post(ctx, { leId, type: 'AP_PAYMENT', date: today(), docCurrency: str(d.currency), fxRate: rate, lines: lines.map((l) => ({ ...l, ccId: '' })), narrative: `Payment ${id} to ${str(d.vendorName)} (${PAY_METHODS[str(d.method)]}${str(d.reference) ? ` ${str(d.reference)}` : ''})`, source: { kind: 'ap_payment', id, ref: str(d.reference) || id, route: `organization_home/fin_ap/payments/${id}` }, trace: { paymentId: id, invoices: d.invoices, vendorId: str(d.vendorId) }, sourceKey: `APPAY_${id}`, approvalRef: id });
+                    const rate = await fxRate(str(d.currency), entity.functionalCurrency || str(d.currency));
+                    // The supplier's bank details may have changed since the payment was prepared.
+                    const vendor = await getDoc(`${vendorsPath(ctx.orgId)}/${str(d.vendorId)}`);
+                    if (!vendor || str(vendor.data.status) !== 'approved' || !bankVerified(vendor.data)) throw new HttpError(409, "The supplier's bank details changed or are not verified. Verify them before this payment is released.");
+                    let bookedBase = 0, fxCc = '';
+                    for (const a of objs(d.invoices)) {
+                        const inv = await getDoc(`${P(ctx.orgId).invoices}/${str(a.id)}`);
+                        if (!inv || !PAYABLE_INVOICE.includes(str(inv.data.status))) throw new HttpError(409, `${str(a.id)} is not open for payment any more.`);
+                        bookedBase = r2(bookedBase + bookedPart(bookedOf(inv.data), Number(a.amount) || 0));
+                        fxCc = fxCc || str(inv.data.varianceCc);
+                    }
+                    const fxNeeded = r2(r2((Number(d.gross) || 0) * rate) - bookedBase) !== 0;
+                    const lines = apPaymentLines({ bookedBase, fxCc, gross: Number(d.gross) || 0, wht: Number(d.wht) || 0, rate, accounts: { payable: roleAccount(map, 'SUPPLIER_PAYABLE', '', { event: 'AP_PAYMENT' }), bank: roleAccount(map, 'BANK', '', { event: 'AP_PAYMENT' }), wht: Number(d.wht) > 0 ? roleAccount(map, 'WHT_PAYABLE', '', { event: 'AP_PAYMENT' }) : '', fx: fxNeeded ? roleAccount(map, 'FX_GAIN_LOSS', '', { event: 'AP_PAYMENT' }) : '' }, ref: id });
+                    const posted = await post(ctx, { leId, type: 'AP_PAYMENT', date: today(), docCurrency: str(d.currency), fxRate: rate, lines: lines.map((l) => ({ ...l, ccId: l.ccId ?? '' })), narrative: `Payment ${id} to ${str(d.vendorName)} (${PAY_METHODS[str(d.method)]}${str(d.reference) ? ` ${str(d.reference)}` : ''})`, source: { kind: 'ap_payment', id, ref: str(d.reference) || id, route: `organization_home/fin_ap/payments/${id}` }, trace: { paymentId: id, invoices: d.invoices, vendorId: str(d.vendorId) }, sourceKey: `APPAY_${id}`, approvalRef: id });
                     await settle(d, true);
                     return { status: 'paid', journalId: posted.id, paidAt: nowIso() };
                 },
@@ -848,6 +899,7 @@ export const apRoutes = {
             if (!dv) throw new HttpError(404, 'Receipt not found.');
             if (str(dv.kind) === 'service' || str(d.poType) === 'service') throw new HttpError(409, 'Service receipts are corrected by rejecting and re-recording the service, not here.');
             if (!receiptLive(dv)) throw new HttpError(409, 'This receipt is already reversed.');
+            if (str(o(dv.inspection).id)) throw new HttpError(409, 'This receipt went through inspection. Use a return to the supplier instead.');
             const invId = str(dv.invoiceId);
             if (invId) {
                 const inv = DOC_NO.INV.test(invId) ? await getDoc(`${P(ctx.orgId).invoices}/${invId}`) : null;
