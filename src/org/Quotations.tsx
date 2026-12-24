@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { Check, ChevronDown, ChevronRight, Download, FileText, Paperclip, Pencil, Plus, Search, Trash2, X, Lock } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, Download, FileText, Paperclip, Pencil, Plus, Trash2, X, Lock } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
 import { downloadDataUrl } from '../lib/xlsx';
 import { downloadReportPdf } from '../lib/report';
-import { Alert, Field, SelectField, TextArea } from '../components/ui';
+import { Alert, Field, SelectField, TextArea, SearchField } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
 import { Badge, Button, Spinner, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
@@ -869,7 +869,7 @@ function Case({ id }: { id: string }) {
                         <p className='text-xs text-muted'>Quotes asked</p>
                     </div>
                     <div className='rounded-xl border border-line p-2'>
-                        <p className='text-lg font-semibold text-ink'>{c.received}</p>
+                        <p className='text-lg font-semibold text-ink'>{c.sealed.on && !c.sealed.open ? c.sealed.received : c.received}</p>
                         <p className='text-xs text-muted'>Received</p>
                     </div>
                     <div className='rounded-xl border border-line p-2'>
@@ -1062,10 +1062,7 @@ function VendorsTab({ c, confirm, onRecord }: { c: CaseOut; confirm: Confirm; on
             {c.can.invite && (
                 <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
                     <h2 className='text-sm font-semibold text-ink'>Invite an approved vendor</h2>
-                    <div className='relative'>
-                        <Search className='pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-muted' />
-                        <Field label='Search vendors' hideLabel value={q} onChange={(e) => void search(e.target.value)} placeholder='Vendor name or number'/>
-                    </div>
+                    <SearchField label='Search vendors' value={q} onChange={(e) => void search(e.target.value)} placeholder='Vendor name or number' />
                     {err && <Alert tone='error'>{err}</Alert>}
                     {searching && <Spinner />}
                     {q.trim().length >= 2 && !searching && hits.length === 0 && <p className='text-xs text-muted'>No approved vendor matches.</p>}

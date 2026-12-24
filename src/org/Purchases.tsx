@@ -108,7 +108,7 @@ function View({ id }: { id: string }) {
             <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
                 <Steps stages={d.stages} at={d.stage} done={d.done} stopped={d.stopped} />
                 <p className='text-sm font-semibold text-ink'>{d.stages[d.stage]}: {d.state}</p>
-                {!d.done && !d.stopped && <p className='text-xs text-muted'>{d.who ? `With ${d.who}` : 'Waiting'} for {ageOf(d.ageHours)}</p>}
+                {!d.done && !d.stopped && <p className='text-xs text-muted'>{d.who ? `With ${d.who}` : 'Waiting'}{d.ageHours < 1 ? '' : ` for ${ageOf(d.ageHours)}`}</p>}
                 {d.action && <Alert tone='info'>Your step: {d.action.label}</Alert>}
             </section>
             <Section title='Items'>
@@ -183,7 +183,7 @@ function Hub() {
                 <RichTable id='prc.purchases' tabKey={tab} columns={COLS} rows={rows} rowKey={(r) => r.id} onRowClick={(r) => navigate(`${BASE}/${r.id}`)} empty='No purchases here.' fileName='purchases' height='h-full' rowClassName={(r) => (!r.done && !r.stopped && r.ageHours >= 48 ? 'bg-amber-500/10' : '')} />
             ) : tab === 'me' ? (
                 data.actions.length ? (
-                    <ul className='grid gap-2 lg:grid-cols-2'>
+                    <ul className='grid grid-cols-1 gap-2 lg:grid-cols-2'>
                         {data.actions.map((t) => (
                             <li key={`${t.kind}${t.refId}${t.label}`}>
                                 <button type='button' onClick={() => go(taskLink(t))} className='flex min-h-16 w-full items-center gap-3 rounded-2xl border border-line bg-panel p-3 text-left active:bg-page'>
@@ -200,7 +200,7 @@ function Hub() {
                 ) : <Empty>Nothing is waiting for you.</Empty>
             ) : rows.length ? (
                 <>
-                    <ul className='grid gap-2 lg:grid-cols-2'>{rows.slice(0, more.n).map((r) => <Card key={r.id} r={r} stages={data.stages} />)}</ul>
+                    <ul className='grid grid-cols-1 gap-2 lg:grid-cols-2'>{rows.slice(0, more.n).map((r) => <Card key={r.id} r={r} stages={data.stages} />)}</ul>
                     <div ref={more.end} />
                 </>
             ) : <Empty>{q ? 'Nothing matches your search.' : tab === 'mine' ? 'You have not asked for anything yet.' : 'No purchases yet.'}</Empty>}

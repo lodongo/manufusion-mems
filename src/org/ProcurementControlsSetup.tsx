@@ -136,7 +136,7 @@ export function Delegations() {
                     <Button disabled={!ok} onClick={() => confirm.ask({ title: 'Name the delegate', message: `${data.people.find((p) => p.uid === f.toUid)?.name} may approve up to ${money(Number(f.maxAmount), data.currency)} from ${f.startsOn} to ${f.endsOn}.`, confirmLabel: 'Name delegate', reason: { label: 'Reason', minLength: 10 } }, async (reason) => { await callBackend(`${API}/delegations/create`, { ...f, maxAmount: Number(f.maxAmount), reason }); setNotice('Your delegate can act from the start date.'); setF({ toUid: '', startsOn: todayIso(), endsOn: '', maxAmount: '' }); reload(); })}>Name delegate</Button>
                 </Section>
             )}
-            <ul className='grid gap-2 lg:grid-cols-2'>{data.rows.map((r) => (
+            <ul className='grid grid-cols-1 gap-2 lg:grid-cols-2'>{data.rows.map((r) => (
                 <li key={r.id} className='space-y-1 rounded-2xl border border-line bg-panel p-3 text-sm'>
                     <div className='flex justify-between gap-2'><p className='min-w-0 text-ink'>{r.from} to {r.to}</p><Badge tone={r.status === 'active' ? 'brand' : r.status === 'planned' ? 'warn' : 'muted'}>{r.status}</Badge></div>
                     <p className='text-xs text-muted'>{r.startsOn} to {r.endsOn}, up to {money(r.maxAmount, data.currency)}. {r.reason}</p>

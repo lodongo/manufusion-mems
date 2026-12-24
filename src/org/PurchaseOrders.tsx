@@ -1016,7 +1016,7 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
                     error={(Number(qty[l.no]) || 0) > (l.outstanding ?? 0) ? `Only ${l.outstanding} ${l.unit} is outstanding.` : ''}
                     onChange={(e) => setQty({ ...qty, [l.no]: e.target.value.replace(/[^\d.]/g, '') })}
                 />}
-                <UnitAtReceipt poId={po.id} no={l.no} orderedUnit={l.unit} value={other[l.no]} onChange={(u) => setOther({ ...other, [l.no]: u })} />
+                <UnitAtReceipt poId={po.id} no={l.no} item={`${l.itemName || l.requirement} (outstanding ${l.outstanding} ${l.unit})`} orderedUnit={l.unit} value={other[l.no]} onChange={(u) => setOther({ ...other, [l.no]: u })} />
                 {p?.warehouse && (p.materialId ? (
                     <p className='text-xs text-muted'>Received into stock as {p.materialNumber} {p.materialName}</p>
                 ) : (

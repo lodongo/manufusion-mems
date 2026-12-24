@@ -234,7 +234,7 @@ export function AuthorityTiers() {
     const positions = useLoad(() => callBackend<{ positions: Position[] }>('/api/org/procurement/authority/positions').catch(() => ({ positions: [] as Position[] })));
 
     useEffect(() => {
-        if (data) setDraft({ levels: data.authority.levels, sourcing: data.authority.sourcing, approval: data.authority.approval, controls: data.authority.controls });
+        if (data) setDraft({ levels: data.authority.levels, sourcing: data.authority.sourcing.map((b) => ({ ...b, minQuotes: Math.max(data.locked.minQuotes, b.minQuotes) })), approval: data.authority.approval, controls: data.authority.controls });
     }, [data]);
 
     if (loading && !data) return <Spinner />;

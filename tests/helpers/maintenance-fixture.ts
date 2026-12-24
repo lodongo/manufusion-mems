@@ -60,6 +60,7 @@ function matches(d: Doc, where: any): boolean {
     const f = where.fieldFilter,
         a = d.data[f.field.fieldPath],
         b = value(f.value);
+    if (f.op === 'ARRAY_CONTAINS') return Array.isArray(a) && a.includes(b);
     return f.op === 'IN' ? Array.isArray(b) && b.includes(a) : a === b;
 }
 export async function runQuery(q: any, parent = '') {

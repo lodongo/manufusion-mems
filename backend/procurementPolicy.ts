@@ -70,7 +70,7 @@ export async function buyingPolicy(orgId: string): Promise<BuyingPolicy> {
 // ----- Chart of authority tiers -----
 
 export const METHODS = [
-    { code: 'direct', label: 'Direct purchase', note: 'One price is enough. No competition is needed.' },
+    { code: 'direct', label: 'Direct purchase', note: 'Compare prices without a formal request. The minimum number of quotes still applies.' },
     { code: 'single_source', label: 'Single or sole source', note: 'Negotiate with the one capable supplier. A written justification is required.' },
     { code: 'rfq', label: 'Request for quotation (RFQ)', note: 'Invite priced quotations for a clearly specified item.' },
     { code: 'rfp', label: 'Request for proposal (RFP)', note: 'Invite proposals where the solution or method is part of the evaluation, usually services.' },
@@ -136,7 +136,7 @@ const DEFAULT_LEVELS: Level[] = [
     { code: 'L6', title: 'Board', positionCode: '' },
 ];
 const DEFAULT_SOURCING: Sourcing[] = [
-    { from: 0, to: 10_000, method: 'direct', minQuotes: 1, minEvaluators: 1, justification: false },
+    { from: 0, to: 10_000, method: 'direct', minQuotes: 3, minEvaluators: 1, justification: false },
     { from: 10_000, to: 100_000, method: 'rfq', minQuotes: 3, minEvaluators: 2, justification: false },
     { from: 100_000, to: 1_000_000, method: 'rft', minQuotes: 3, minEvaluators: 3, justification: false },
     { from: 1_000_000, to: null, method: 'open_tender', minQuotes: 3, minEvaluators: 5, justification: false },

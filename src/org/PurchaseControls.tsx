@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Check, ChevronRight, Paperclip, Plus, Trash2 } from 'lucide-react';
+import { Check, ChevronRight, Clock, Paperclip, Plus, Trash2 } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
 import { Alert, Field, SelectField, TextArea } from '../components/ui';
@@ -40,7 +40,7 @@ interface Full extends Row {
 const toneOf = (t: string) => (t === 'success' ? 'brand' : t === 'danger' ? 'danger' : t === 'warning' ? 'warn' : 'muted') as 'brand' | 'danger' | 'warn' | 'muted';
 const num = (s: string) => Number(s) || 0;
 const digits = (v: string) => v.replace(/[^\d.]/g, '');
-const Missing = ({ items }: { items: string[] }) => (items.length ? <p className='text-xs text-amber-400'>Still needed: {items.join('; ')}</p> : null);
+const Missing = ({ items }: { items: string[] }) => (items.length ? <p className='text-xs text-soft'>Still needed: {items.join('; ')}</p> : null);
 
 const COLS: Array<Column<Row>> = [
     { key: 'title', label: 'What', value: (r) => r.title, render: (r) => <span className='font-semibold text-ink'>{r.title}</span> },
@@ -167,7 +167,7 @@ function Funds() {
                     </div>
                 </Section>
             )}
-            <ul className='grid gap-2 lg:grid-cols-2'>
+            <ul className='grid grid-cols-1 gap-2 lg:grid-cols-2'>
                 {o.funds.map((x) => (
                     <li key={x.id} className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
                         <div className='flex justify-between gap-2'><p className='min-w-0 truncate text-sm font-semibold text-ink'>{x.name}</p><Badge tone={x.status === 'active' ? 'brand' : 'muted'}>{x.status === 'active' ? 'Active' : 'Closed'}</Badge></div>
@@ -380,7 +380,7 @@ function View({ area, id }: { area: Area; id: string }) {
             {d.lines.length > 0 && !may('inspect') && <Section title='Items'><ul className='divide-y divide-line text-sm'>{d.lines.map((l) => <li key={l.no} className='py-2'><div className='flex justify-between gap-3'><span className='min-w-0 flex-1 text-ink'>{l.item}</span><span className='shrink-0 text-muted'>{l.qty} {l.unit}</span></div>{l.total ? <p className='text-xs text-muted'>{money(l.total, d.currency)}</p> : null}{typeof l.accepted === 'number' && <p className='text-xs text-muted'>{l.accepted} accepted, {l.rejected} refused{l.note ? `: ${l.note}` : ''}</p>}</li>)}</ul></Section>}
             {d.files.length > 0 && <Section title='Documents'><div className='flex flex-wrap gap-2'>{d.files.map((f) => <Button key={f.id} variant='secondary' onClick={() => void openStored(`${API}/control/file`, { kind, id, fileId: f.id }).catch((e) => setNotice(e instanceof Error ? e.message : 'Could not open it.'))}><Paperclip className='h-4 w-4' /> <span className='max-w-48 truncate'>{f.name}</span></Button>)}</div></Section>}
             {d.applied.length > 0 && <Section title='Set against'><ul className='space-y-1 text-sm'>{d.applied.map((a) => <li key={a.id + a.at} className='flex justify-between'><button type='button' className='min-h-11 text-brand' onClick={() => navigate(`organization_home/fin_ap/invoices/${a.id}`)}>{a.id}</button><span className='self-center text-ink'>{money(a.amount, d.currency)}</span></li>)}</ul></Section>}
-            {d.steps.length > 0 && <Section title='Approval'><ol className='space-y-2 text-sm'>{d.steps.map((s) => <li key={s.level} className='flex items-start gap-2'><Check className={`mt-0.5 h-4 w-4 shrink-0 ${s.status === 'approved' ? 'text-emerald-400' : 'text-muted'}`} /><span className='min-w-0'><span className='text-ink'>{s.level} {s.positionTitle}</span><span className='block text-xs text-muted'>{s.status === 'approved' ? `${s.byName}, ${fmtDate(s.at)}` : s.escalatedTo ? 'Waited too long: the next level may decide too' : 'Waiting'}{s.delegates?.length ? ` · delegate ${s.delegates.map((x) => x.name).join(', ')}` : ''}</span></span></li>)}</ol></Section>}
+            {d.steps.length > 0 && <Section title='Approval'><ol className='space-y-2 text-sm'>{d.steps.map((s) => <li key={s.level} className='flex items-start gap-2'>{s.status === 'approved' ? <Check className='mt-0.5 h-4 w-4 shrink-0 text-emerald-400' /> : <Clock className='mt-0.5 h-4 w-4 shrink-0 text-muted' />}<span className='min-w-0'><span className='text-ink'>{s.level} {s.positionTitle}</span><span className='block text-xs text-muted'>{s.status === 'approved' ? `${s.byName}, ${fmtDate(s.at)}` : s.escalatedTo ? 'Waited too long: the next level may decide too' : 'Waiting'}{s.delegates?.length ? ` · delegate ${s.delegates.map((x) => x.name).join(', ')}` : ''}</span></span></li>)}</ol></Section>}
             <Section title='What happened'><ol className='space-y-2 border-l border-line pl-3'>{d.history.map((h, i) => <li key={h.at + i} className='text-sm'><p className='text-ink'>{h.action}</p><p className='text-xs text-muted'>{fmtDate(h.at)} · {h.byName}</p>{h.note && <p className='break-words text-xs text-soft'>{h.note}</p>}</li>)}</ol></Section>
             {confirm.sheet}
         </Screen>
@@ -414,7 +414,7 @@ export default function PurchaseControls({ area, id }: { area: Area; id?: string
 
 /** Goods delivered in another unit than ordered. MEMS converts a known unit; a new conversion is sent to a second person. */
 export interface OtherUnit { unit: string; qty: string }
-export function UnitAtReceipt({ poId, no, orderedUnit, value, onChange }: { poId: string; no: number; orderedUnit: string; value: OtherUnit | undefined; onChange: (v: OtherUnit | undefined) => void }) {
+export function UnitAtReceipt({ poId, no, item, orderedUnit, value, onChange }: { poId: string; no: number; item: string; orderedUnit: string; value: OtherUnit | undefined; onChange: (v: OtherUnit | undefined) => void }) {
     const { data } = useLoad(() => (value ? callBackend<{ units: Array<{ value: string; label: string }> }>(`${API}/units/options`) : Promise.resolve({ units: [] })), [!!value]);
     const [factor, setFactor] = useState('');
     const [why, setWhy] = useState('');
@@ -428,6 +428,7 @@ export function UnitAtReceipt({ poId, no, orderedUnit, value, onChange }: { poId
     };
     return (
         <div className='space-y-2 rounded-xl border border-line p-3'>
+            <p className='text-sm text-ink'>Line {no} · {item}</p>
             <div className='grid grid-cols-2 gap-2'>
                 <SelectField label='Delivered unit *' value={value.unit} onChange={(e) => onChange({ ...value, unit: e.target.value })}><option value=''>Choose</option>{(data?.units ?? []).map((u) => <option key={u.label} value={u.value}>{u.label}</option>)}</SelectField>
                 <Field label='Delivered quantity *' inputMode='decimal' value={value.qty} onChange={(e) => onChange({ ...value, qty: digits(e.target.value) })} />

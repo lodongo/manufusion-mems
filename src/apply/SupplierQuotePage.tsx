@@ -121,7 +121,7 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
             <footer className='shrink-0 border-t border-line bg-page p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]'>
                 <div className='mx-auto max-w-3xl space-y-2'>
                     {problem && <Alert tone='error'>{problem}</Alert>}
-                    {missing.length > 0 && <p className='line-clamp-2 text-xs text-amber-400'>Still needed: {missing.join('; ')}</p>}
+                    {missing.length > 0 && <p className='line-clamp-2 text-xs text-soft'>Still needed: {missing.join('; ')}</p>}
                     <div className='flex items-center justify-between gap-3'><div><p className='text-xs text-muted'>Total</p><p className='text-base font-semibold text-ink'>{fmt(goods + extra, f.currency)}</p></div><Button busy={busy} disabled={!!missing.length || !sure} onClick={() => void save()}>{q ? 'Send the change' : 'Submit quotation'}</Button></div>
                 </div>
             </footer>

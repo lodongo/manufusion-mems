@@ -121,7 +121,7 @@ function Receive({ d, onDone, onClose }: { d: Detail; onDone: (m: string) => voi
             {open.map((l) => (
                 <div key={l.no} className='space-y-1'>
                     {!other[l.no] && <Field id={`ip-q-${l.no}`} label={`Line ${l.no} · ${l.item} (outstanding ${l.outstanding} ${l.unit}) · ${l.kind === 'stock' ? `stock ${l.warehouseCode}` : l.kind === 'asset' ? 'asset' : `direct to ${l.costCenterCode}`}`} inputMode='decimal' value={qty[l.no] ?? ''} error={(Number(qty[l.no]) || 0) > l.outstanding ? `Only ${l.outstanding} is outstanding.` : ''} onChange={(e) => setQty({ ...qty, [l.no]: e.target.value.replace(/[^\d.]/g, '') })} />}
-                    <UnitAtReceipt poId={d.poId} no={l.no} orderedUnit={l.unit} value={other[l.no]} onChange={(u) => setOther({ ...other, [l.no]: u })} />
+                    <UnitAtReceipt poId={d.poId} no={l.no} item={l.item + ` (outstanding ${l.outstanding} ${l.unit})`} orderedUnit={l.unit} value={other[l.no]} onChange={(u) => setOther({ ...other, [l.no]: u })} />
                     {l.kind === 'stock' && (l.materialId ? (
                         <p className='text-xs text-muted'>Into stock as {l.materialNumber} {l.materialName}</p>
                     ) : (
