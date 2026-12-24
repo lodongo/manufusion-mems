@@ -91,7 +91,8 @@ const vendors: Adapter = {
     ref: (id) => id, title: (id, d) => `Vendor ${id} · ${str(d.name) || str(d.legalName)}`,
     by: lastBy,
     async stage(env, id, d) {
-        const { flags } = await import('./vendors');
+        const { flags, bankVerified } = await import('./vendors');
+        if (str(d.status) === 'pending_approval' && !bankVerified(d)) return stage(`bank|${str(d.submittedAt) || str(d.updatedAt)}`, 'Verify the bank details with the supplier', rule(env, (p) => (flags(p.ctx, d) as { bankVerify?: boolean }).bankVerify === true));
         if (str(d.status) === 'pending_approval') return stage(`approve|${str(d.submittedAt) || str(d.updatedAt)}`, 'Approve, return or reject the vendor', rule(env, (p) => flags(p.ctx, d).decide));
         return stage(`returned|${short(str(d.returnReason) || str(d.updatedAt))}`, 'Correct the returned vendor and submit it again', only(env, str(d.createdBy)));
     },
@@ -157,9 +158,46 @@ const apDoc = (key: string, coll: string, label: string, perm: string): Adapter 
         const { decider } = await import('./accountsPayable');
         const step = pendingStep(o(d.approval).steps);
         if (!step) return null;
-        return stage(`level|${str(step.level)}|${str(d.submittedAt) || str(d.createdAt)}`, `Approve level ${str(step.level)} (${str(step.positionTitle)})`, rule(env, (p) => decider(p.ctx, d, perm).ok), { details: [{ label: 'Value', value: money(d) }] });
+        return stage(`level|${str(step.level)}|${str(d.submittedAt) || str(d.createdAt)}${str(step.escalatedTo) ? `|${str(step.escalatedTo)}` : ''}`, `Approve level ${str(step.level)} (${str(step.positionTitle)})`, rule(env, (p) => decider(p.ctx, d, perm).ok), { details: [{ label: 'Value', value: money(d) }] });
     },
 });
+
+/** Controlled purchase documents: chart-of-authority approvals and the steps a second person must do. */
+const purchaseDoc = (kind: 'emergency' | 'budget' | 'inspection' | 'unit' | 'return' | 'credit' | 'advance' | 'voucher' | 'topup', key: string, coll: string, label: string, link: string, linkLabel: string, live: string[], steps: Record<string, string> = {}): Adapter => ({
+    key, module: 'Procurement', label,
+    collection: (org) => `${root(org)}/${coll}`, statuses: live,
+    routes: /^org\.(procurement\.(control|emergency|budget|petty|inspections|units|returns|orders)|fin\.ap)\b/,
+    link, linkLabel, ref: (id) => id, title: (id, d) => `${label} ${id}${str(d.title) ? ` · ${str(d.title)}` : ''}`.slice(0, 160), by: lastBy,
+    async stage(env, id, d) {
+        const { summary } = await import('./purchaseDocs');
+        const s = str(d.status), step = pendingStep(o(d.approval).steps);
+        const need = s === 'pending_approval' ? 'decide' : steps[s]?.split('|')[0];
+        if (!need || (s === 'pending_approval' && !step)) return null;
+        const says = s === 'pending_approval' ? `${kind === 'emergency' ? 'Ratify' : 'Approve'} level ${str(step!.level)} (${str(step!.positionTitle)})` : steps[s].split('|')[1];
+        return stage(s === 'pending_approval' ? `level|${str(step!.level)}|${str(step!.escalatedTo)}|${str(o(d.approval).startedAt)}` : `${s}|${objs(d.history).length}`, says, rule(env, (p) => summary({ ...p.ctx, testMode: false }, kind, id, d).actions.includes(need)), { details: [...(money(d) ? [{ label: 'Value', value: money(d) }] : []), ...(str(d.ratifyBy) ? [{ label: 'Ratify by', value: str(d.ratifyBy) }] : [])] });
+    },
+});
+const quotationSteps: Adapter = {
+    key: 'prc.quotation', module: 'Procurement', label: 'Quotation',
+    collection: (org) => `${root(org)}/procurement_quotations`, statuses: ['sourcing', 'recommended'],
+    routes: /^org\.procurement\.(quotes|quotations)/,
+    link: 'procurement_quotations', linkLabel: 'Procurement › Quotations', ref: (id, d) => str(d.number) || id, title: (id, d) => `Quotation ${str(d.number) || id}${str(d.requirementTitle) ? ` · ${str(d.requirementTitle)}` : ''}`.slice(0, 160), by: lastBy,
+    async stage(env, id, d) {
+        const q = await import('./quotations');
+        const { can } = await import('./procurementSetup');
+        const { holdsStep } = await import('./purchaseOrders');
+        const review = o(d.review), opening = o(d.opening), waiver = o(o(d.recommendation).waiver);
+        const involved = [str(d.createdBy), str(review.reviewedBy), ...objs(d.invites).map((i) => str(i.invitedByUid)), ...objs(d.signs).map((x) => str(x.uid)), ...objs(opening.confirmations).map((x) => str(x.uid)), ...objs(d.conflicts).map((x) => str(x.uid))];
+        if (str(d.status) === 'recommended') {
+            const step = str(waiver.status) === 'pending' ? pendingStep(waiver.steps) : null;
+            if (!step) return null;
+            return stage(`waiver|${str(step.level)}|${str(step.escalatedTo)}|${str(waiver.requestedAt)}`, `Decide the fewer-quotes waiver, level ${str(step.level)} (${str(step.positionTitle)})`, rule(env, (p) => can(p.ctx, 'PRC.quotes.waiver') && holdsStep(p.ctx, step as never, Number(waiver.value) || 0) && !involved.includes(p.uid) && p.uid !== str(waiver.requestedBy)));
+        }
+        if (q.isSealed(d)) return q.closingPassed(d) ? stage(`open|${str(review.closingAt)}|${objs(opening.confirmations).length}`, 'Open the sealed prices together with the other officers', rule(env, (p) => can(p.ctx, 'PRC.quotes.open') && !involved.includes(p.uid))) : null;
+        const entered = objs(d.quotes).filter((x) => str(x.source) === 'buyer' && !str(o(x.verified).at) && objs(x.attachments).length);
+        return entered.length ? stage(`verify|${entered.map((x) => str(x.id)).join(',')}`, `Verify ${entered.length} quotation(s) the buyer entered`, rule(env, (p) => can(p.ctx, 'PRC.quotes.verify') && !entered.some((x) => [str(x.enteredBy), str(x.createdBy)].includes(p.uid)))) : null;
+    },
+};
 
 const finRequests: Adapter = {
     key: 'fin.request', module: 'Finance', label: 'Finance change request',
@@ -753,6 +791,16 @@ export const ADAPTERS: Adapter[] = [
     apDoc('fin.ap_invoice', 'ap_invoices', 'Supplier invoice', 'FIN.ap.approve'),
     apDoc('fin.ap_payment', 'ap_payments', 'Supplier payment', 'FIN.ap.payapprove'),
     apDoc('fin.receipt_adjustment', 'receipt_adjustments', 'Receipt adjustment', 'FIN.receipt.approve'),
+    quotationSteps,
+    purchaseDoc('emergency', 'prc.emergency', 'emergency_purchases', 'Emergency purchase', 'emergency_purchases', 'Procurement › Emergency purchases', ['pending_approval']),
+    purchaseDoc('budget', 'prc.budget_request', 'purchase_budget_requests', 'Budget request', 'purchase_budgets', 'Procurement › Budget requests', ['pending_approval']),
+    purchaseDoc('inspection', 'prc.inspection', 'goods_inspections', 'Goods inspection', 'goods_checks', 'Procurement › Goods checks', ['waiting'], { waiting: 'inspect|Inspect the goods in quarantine' }),
+    purchaseDoc('unit', 'prc.unit_conversion', 'unit_conversions', 'Unit conversion', 'goods_checks', 'Procurement › Goods checks', ['waiting'], { waiting: 'approveUnit|Approve or reject the unit conversion' }),
+    purchaseDoc('return', 'prc.supplier_return', 'supplier_returns', 'Return to supplier', 'supplier_returns', 'Procurement › Returns', ['pending_approval', 'returned'], { returned: 'credit|Record the credit note of the supplier' }),
+    purchaseDoc('credit', 'fin.supplier_credit', 'supplier_credits', 'Supplier credit note', 'fin_advances', 'Finance › Advances and credit notes', ['pending_approval']),
+    purchaseDoc('advance', 'fin.supplier_advance', 'supplier_advances', 'Supplier advance', 'fin_advances', 'Finance › Advances and credit notes', ['pending_approval', 'approved'], { approved: 'payAdvance|Pay the approved advance' }),
+    purchaseDoc('voucher', 'prc.petty_cash', 'petty_cash_vouchers', 'Petty cash request', 'petty_cash', 'Procurement › Petty cash', ['pending_approval', 'approved', 'paid_out', 'receipts'], { approved: 'payCash|Give the approved cash', paid_out: 'settle|Hand in the receipts', receipts: 'checkReceipts|Check the receipts' }),
+    purchaseDoc('topup', 'prc.petty_topup', 'petty_cash_topups', 'Petty cash top-up', 'petty_cash', 'Procurement › Petty cash', ['pending_approval']),
     finRequests,
     materialFlow('inv.material_creation', 'materials', 'Material creation'),
     materialFlow('inv.material_extension', 'material_extensions', 'Material extension'),

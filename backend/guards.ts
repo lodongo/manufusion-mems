@@ -287,6 +287,9 @@ export async function effectiveAccess(orgId: string, role: string, user: Doc, ad
         // Linking records in email, chat and actions is a baseline for active members; every result is still filtered by
         // the person's own access in each module (recordSearch.ts).
         ...(expired ? [] : ['ADM.records.search']),
+        // Following a purchase (My purchases) is a baseline too: each person sees only purchases and documents they take
+        // part in, must act on, or already may read (purchaseHub.ts, purchaseDocs.ts).
+        ...(expired ? [] : ['PRC.case.view']),
     ]));
     const name = extras.length ? `${loaded.name} + ${extras.map((x) => x.name).join(', ')}` : loaded.name;
     return { workGroupPolicy, roleName: expired ? `${name} (expired)` : name, directPermissions, grants, permissions, expired, roleIds: [role, ...extraIds] };

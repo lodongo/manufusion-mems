@@ -211,6 +211,14 @@ import { forecastingRoutes } from './forecasting';
 import { forecastRecommendationRoutes } from './forecastRecommendations';
 import { materialAuditRoutes } from './materialAudit';
 import { apRoutes } from './accountsPayable';
+import { procurementRuleRoutes } from './procurementRules';
+import { approvalCoverRoutes } from './approvalCover';
+import { supplierQuoteRoutes } from './supplierQuote';
+import { purchaseDocRoutes } from './purchaseDocs';
+import { goodsControlRoutes } from './goodsControl';
+import { supplierBalanceRoutes } from './supplierBalances';
+import { purchaseExceptionRoutes } from './purchaseExceptions';
+import { purchaseHubRoutes } from './purchaseHub';
 import { storesReleaseRoutes } from './storesRelease';
 import { requirementAnalyticsRoutes } from './requirementAnalytics';
 import { shortcutRoutes } from './shortcuts';
@@ -1801,6 +1809,14 @@ export const handler = router(recordWiredRoutes({
     ...forecastRecommendationRoutes,
     ...materialAuditRoutes,
     ...apRoutes,
+    ...procurementRuleRoutes,
+    ...approvalCoverRoutes,
+    ...supplierQuoteRoutes,
+    ...purchaseDocRoutes,
+    ...goodsControlRoutes,
+    ...supplierBalanceRoutes,
+    ...purchaseExceptionRoutes,
+    ...purchaseHubRoutes,
     ...storesReleaseRoutes,
     ...requirementAnalyticsRoutes,
     ...shortcutRoutes,

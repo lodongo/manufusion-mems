@@ -1,5 +1,7 @@
+import { createHash } from 'node:crypto';
 import { HttpError, deleteDoc, getDoc, isObj, listDocs, nowIso, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
+import { bypass } from './testModeCore';
 import { record } from './org';
 import { nextOrgCounter } from './positions';
 import { KIND_LABEL, LINE_KINDS, adopted, can, requireProcurement, type LineKind } from './procurementSetup';
@@ -94,7 +96,7 @@ function pick(list: Meta[], code: string, what: string): Meta | null {
 
 // ----- Access -----
 
-const canView = (ctx: OrgContext) => can(ctx, 'PRC.vendors.view') || can(ctx, 'PRC.vendors.manage') || can(ctx, 'PRC.vendors.approve');
+const canView = (ctx: OrgContext) => can(ctx, 'PRC.vendors.view') || can(ctx, 'PRC.vendors.manage') || can(ctx, 'PRC.vendors.approve') || can(ctx, 'PRC.vendors.bankverify');
 function requireView(ctx: OrgContext) {
     requireProcurement(ctx);
     if (!canView(ctx)) throw new HttpError(403, 'You do not have permission to view vendors.');
@@ -108,6 +110,7 @@ function visible(ctx: OrgContext, d: Obj): boolean {
     if (status === 'draft' && can(ctx, 'PRC.vendors.override')) return true;
     if (status === 'draft' || status === 'cancelled') return false;
     if (can(ctx, 'PRC.vendors.manage') || can(ctx, 'PRC.vendors.approve')) return true;
+    if (status === 'pending_approval' && can(ctx, 'PRC.vendors.bankverify')) return true;
     return canView(ctx) && ['approved', 'suspended'].includes(status);
 }
 
@@ -128,9 +131,19 @@ export function flags(ctx: OrgContext, d: Obj) {
         reinstate: status === 'suspended' && approve,
         reopen: ['approved', 'suspended'].includes(status) && manage,
         seeBank: creator || manage || approve,
+        /** Never registered or edited this vendor. */
+        stranger: !touched,
+        bankVerify: ['pending_approval', 'approved'].includes(status) && can(ctx, 'PRC.vendors.bankverify') && (!touched || ctx.testMode === true) && !bankVerified(d),
         override: can(ctx, 'PRC.vendors.override') && ['draft', 'returned'].includes(status) && !touched,
     };
 }
+
+/** Fingerprint of the bank details that were verified. Any change to them makes the verification lapse. */
+export const bankKey = (bank: unknown) => {
+    const b = o(bank);
+    return createHash('sha256').update(['bankName', 'branch', 'accountName', 'accountNumber', 'swift'].map((k) => normalize(b[k])).join('|')).digest('hex').slice(0, 32);
+};
+export const bankVerified = (d: Obj) => !!normalize(o(d.bank).accountNumber) && str(o(d.bankVerification).key) === bankKey(d.bank);
 
 const maskAccount = (n: string) => (n.length <= 4 ? '••••' : `${'•'.repeat(Math.min(n.length - 4, 12))}${n.slice(-4)}`);
 
@@ -476,7 +489,9 @@ export const vendorRoutes = {
                 paymentTermsLabel: str(d.paymentTermsLabel),
                 incotermCode: str(d.incotermCode),
                 incotermLabel: str(d.incotermLabel),
-                bank: { bankName: str(bank.bankName), branch: str(bank.branch), accountName: str(bank.accountName), accountNumber: f.seeBank ? str(bank.accountNumber) : maskAccount(str(bank.accountNumber)), swift: str(bank.swift) },
+                bank: { bankName: str(bank.bankName), branch: str(bank.branch), accountName: str(bank.accountName), accountNumber: f.seeBank ? str(bank.accountNumber) : f.bankVerify ? 'Hidden: ask the supplier' : maskAccount(str(bank.accountNumber)), swift: str(bank.swift) },
+                bankVerified: bankVerified(d),
+                bankVerification: { byName: str(o(d.bankVerification).byName), at: str(o(d.bankVerification).at), method: str(o(d.bankVerification).method), contact: str(o(d.bankVerification).contact) },
                 conflict: str(d.conflict),
                 conflictNotes: str(d.conflictNotes),
                 srmScore: typeof d.srmScore === 'number' ? d.srmScore : null,
@@ -782,8 +797,27 @@ export const vendorRoutes = {
             return change(ctx, id, 'approve', (f) => f.decide, 'You cannot approve this vendor. Someone who did not create or edit it must approve it.', async (d) => {
                 const gaps = gapsOf(d, m).filter((g) => g.startsWith('Document expired') || g.startsWith('Document:'));
                 if (gaps.length) throw new HttpError(409, `${gaps.join('; ')}. Return the vendor for a current document.`);
+                if (!bankVerified(d)) throw new HttpError(409, 'The bank details are not verified. The Supplier Bank Verifier confirms them with the supplier first.');
+                if (str(o(d.bankVerification).by) === ctx.uid && !bypass(ctx, 'prc.vendors.bank_verifier_independence')) throw new HttpError(403, 'You verified the bank details, so someone else must approve this vendor.');
                 if (overridesOf(d).some((x) => x.resolved !== true) && ctx.body.acknowledgeOverrides !== true) throw new HttpError(409, 'This vendor has a temporary document override. Confirm that you accept it.');
                 return { patch: { status: 'approved', approvedAt: nowIso(), approvedBy: ctx.uid, approvedByName: nameOfUser(ctx.me), returnReason: '' }, event: 'approved', label: 'Vendor approved', note };
+            });
+        }),
+    ],
+
+    // A second person confirms the bank details with the supplier, by a channel other than the one they came in on.
+    'POST /api/org/procurement/vendors/bank/verify': [
+        orgRoute('org.procurement.vendors.bank.verify', 'PRC.vendors.bankverify', async (ctx) => {
+            const id = str(ctx.body.id);
+            const method = str(ctx.body.method), contact = oneLine(ctx.body.contact, 120), evidence = oneLine(ctx.body.evidence, 300);
+            if (!['call_back', 'bank_letter', 'visit'].includes(method)) throw new HttpError(400, 'Choose how you verified the bank details.');
+            if (contact.length < 3 || evidence.length < 10) throw new HttpError(400, 'Enter who confirmed them and what you checked (at least 10 characters).');
+            if (ctx.body.confirm !== true) throw new HttpError(400, 'Confirm that the account belongs to this supplier.');
+            return change(ctx, id, 'bank.verify', (f, d) => ['pending_approval', 'approved'].includes(str(d.status)) && (f.stranger || ctx.testMode === true), 'Whoever registered or edited this vendor cannot verify its bank details, and it must be submitted first.', async (d) => {
+                if (str(ctx.body.last4) !== normalize(o(d.bank).accountNumber).slice(-4)) throw new HttpError(400, 'The last four characters of the account number do not match. Check them with the supplier again.');
+                if (bankVerified(d)) throw new HttpError(409, 'These bank details are already verified.');
+                const at = nowIso();
+                return { patch: { bankVerification: { key: bankKey(d.bank), at, by: ctx.uid, byName: nameOfUser(ctx.me), method, contact, evidence } }, event: 'bank details verified', label: 'Bank details verified', note: `${method.replace('_', ' ')} with ${contact}: ${evidence}`.slice(0, 380) };
             });
         }),
     ],

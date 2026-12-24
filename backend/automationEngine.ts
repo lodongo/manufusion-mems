@@ -401,6 +401,25 @@ async function executeAgreementDates(mode: 'scheduled' | 'manual', deadline: num
     }
 }
 
+// ===== Procurement approval cover =====
+// Puts delegates on waiting approvals and lets the next authority level act after the configured hours. Never approves.
+
+const COVER_JOB_ID = 'prc.approval-cover';
+const COVER_STATE = 'system/procurement_cover_state';
+async function executeApprovalCover(mode: 'scheduled' | 'manual', deadline: number) {
+    const startedAt = nowIso(), prior = (await getDoc(COVER_STATE))?.data ?? {}, { refreshCover } = await import('./approvalCover');
+    const orgs = (await listDocs('organizations')).filter((o) => !['suspended', 'pending_approval', 'rejected'].includes(str(o.data.status))).map((o) => o.id).sort();
+    const cursor = str(prior.cursor), result = { organizations: 0, checked: 0, escalated: 0, delegated: 0, failed: 0, resumeFrom: '' };
+    for (const org of orgs.filter((x) => !cursor || x >= cursor)) {
+        if (Date.now() > deadline - 5000) { result.resumeFrom = org; break; }
+        try { const r = await refreshCover(org, deadline - 3000); result.organizations++; result.checked += r.checked; result.escalated += r.escalated; result.delegated += r.delegated; } catch (e) { result.failed++; console.warn('Approval cover failed', org, e); }
+    }
+    const completedAt = nowIso();
+    await writeDoc(COVER_STATE, { ...prior, lastStartedAt: startedAt, cursor: result.resumeFrom, ...(result.resumeFrom ? {} : { lastCompletedAt: completedAt }), lastResult: result, lastError: result.failed ? 'Some organizations failed; retry on the next run.' : '', lastErrorAt: result.failed ? completedAt : '' });
+    if (result.escalated || result.delegated || result.failed) await writeDoc(`${RUNS_COL}/${startedAt.replace(/[^0-9]/g, '')}_${randomId(4)}`, { jobId: COVER_JOB_ID, mode, status: result.failed ? 'failed' : 'success', startedAt, completedAt, ...result, summary: `${result.escalated} approval(s) escalated, ${result.delegated} delegate change(s)` }, { exists: false });
+    return result;
+}
+
 // ===== Job registry =====
 // One shared, OIDC-verified heartbeat drives every job. Each job decides whether it is due, runs under its own lock for
 // the tick, keeps its own state and history, and fails on its own without stopping the others.
@@ -472,6 +491,11 @@ const JOBS: Job[] = [
             return workflowSweepDue(str(st.lastCompletedAt), str(st.cursor), at);
         },
         run: (mode, deadline) => executeWorkflowSweep(mode, deadline),
+    },
+    {
+        id: COVER_JOB_ID,
+        due: async (at) => { const st = (await getDoc(COVER_STATE))?.data ?? {}; return !!str(st.cursor) || at.getTime() - (Date.parse(str(st.lastCompletedAt)) || 0) >= 15 * 60_000; },
+        run: (mode, deadline) => executeApprovalCover(mode, deadline),
     },
     {
         id: PA_JOB_ID,
