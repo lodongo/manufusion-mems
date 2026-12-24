@@ -93,6 +93,68 @@ const requisitions: Adapter = {
     },
 };
 
+const screenings: Adapter = {
+    key: 'prc.screening', module: 'Procurement', label: 'Supplier screening',
+    collection: (org) => `${root(org)}/supplier_screenings`, live: (d) => ['review', 'blocked'].includes(str(d.state)),
+    routes: /^org\.procurement\.(screening|vendors)/,
+    link: 'supplier_screening', linkLabel: 'Procurement › Supplier screening',
+    ref: (id) => id, title: (id, d) => `Possible match with an official list · ${str(d.vendorName) || id}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const { mayDecide } = await import('./supplierScreening'), vendor = (await getDoc(`${root(env.orgId)}/vendors/${id}`))?.data ?? {}, hits = objs(d.hits);
+        const wait = hits.filter((h) => ['open', 'clearing'].includes(str(h.status)));
+        if (wait.length) return stage(`decide|${short(wait.map((h) => `${str(h.key)}${str(h.status)}`).join(','))}`, `Decide ${wait.length} possible match(es)`, rule(env, (p) => wait.some((h) => mayDecide(p.ctx, vendor, h) === '')));
+        const left = ids(d.openOrders).filter((x) => !str(o(o(d.orders)[x]).decision));
+        if (str(d.state) !== 'blocked' || !left.length) return null;
+        return stage(`orders|${short(left.join(','))}`, `Decide what happens to ${left.length} open order(s)`, rule(env, (p) => env.holds(p, 'PRC.screening.senior') && !hits.some((h) => str(h.by) === p.uid)));
+    },
+};
+const conduct: Adapter = {
+    key: 'prc.conduct', module: 'Procurement', label: 'Supplier conduct',
+    collection: (org) => `${root(org)}/supplier_conduct`, live: (d) => isObj(d.paper) || str(d.answersStatus) === 'answered',
+    routes: /^org\.procurement\.conduct/,
+    link: 'supplier_conduct', linkLabel: 'Procurement › Supplier conduct',
+    ref: (id) => id, title: (id, d) => `Supplier conduct · ${str(d.vendorName) || id}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const v = (await getDoc(`${root(env.orgId)}/vendors/${id}`))?.data ?? {}, no = [str(v.createdBy), ...ids(v.editors)], paper = o(d.paper);
+        if (str(paper.at)) return stage(`paper|${str(paper.at)}`, 'Accept or refuse the paper signature', rule(env, async (p) => !no.includes(p.uid) && p.uid !== str(paper.by) && (await env.holds(p, 'PRC.conduct.review'))));
+        return stage(`answers|${str(d.answeredAt)}`, 'Review the answers of a high-risk supplier', rule(env, async (p) => !no.includes(p.uid) && (await env.holds(p, 'PRC.conduct.review'))));
+    },
+};
+const tenders: Adapter = {
+    key: 'prc.tender', module: 'Procurement', label: 'Open tender',
+    collection: (org) => `${root(org)}/procurement_quotations`, live: (d) => str(d.status) === 'sourcing' && str(o(d.review).mode) === 'open_tender' && !str(o(d.tender).noticeId) && Number(o(o(d.rules).limits).tenderDays) > 0,
+    routes: /^org\.procurement\.(tenders|quotes)/,
+    link: 'tenders', linkLabel: 'Procurement › Tenders',
+    ref: (id, d) => str(d.number) || id, title: (id, d) => `Tender to publish · ${str(d.number) || id}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const { involvedIn } = await import('./publicTenders'), no = involvedIn(d);
+        return stage(`publish|${str(o(d.review).at)}`, 'Check and publish the tender', rule(env, async (p) => !no.includes(p.uid) && (await env.holds(p, 'PRC.tender.publish'))));
+    },
+};
+const tenderInterests: Adapter = {
+    key: 'prc.tender_interest', module: 'Procurement', label: 'Company asks to take part',
+    collection: (org) => `${root(org)}/tender_interests`, statuses: ['asked'],
+    routes: /^org\.procurement\.tenders/,
+    link: 'tenders', linkLabel: 'Procurement › Tenders',
+    ref: (id, d) => str(d.number) || id, title: (id, d) => `${str(d.company)} asks to take part in ${str(d.number)}`,
+    by: lastBy,
+    async stage(env, id, d) { return stage(`answer|${str(d.askedAt)}`, 'Invite or refuse the company', only(env, str(d.ownerUid))); },
+};
+const complaints: Adapter = {
+    key: 'prc.tender_complaint', module: 'Procurement', label: 'Supplier complaint',
+    collection: (org) => `${root(org)}/tender_complaints`, statuses: ['open'],
+    routes: /^org\.procurement\.tenders/,
+    link: 'tenders', linkLabel: 'Procurement › Tenders',
+    ref: (id) => id, title: (id, d) => `Complaint ${id} · ${str(d.number)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const { involvedIn } = await import('./publicTenders'), no = involvedIn((await getDoc(`${root(env.orgId)}/procurement_quotations/${str(d.caseId)}`))?.data ?? {});
+        return stage(`decide|${str(d.receivedAt)}`, 'Decide the complaint', rule(env, async (p) => !no.includes(p.uid) && (await env.holds(p, 'PRC.complaint.decide'))), { details: [{ label: 'Answer before', value: str(d.dueAt).slice(0, 10) }, { label: 'Contract', value: d.holds === true ? 'On hold until decided' : 'Not on hold' }] });
+    },
+};
 const vendors: Adapter = {
     key: 'prc.vendor', module: 'Procurement', label: 'Vendor registration',
     collection: (org) => `${root(org)}/vendors`, statuses: ['pending_approval', 'returned'],
@@ -801,7 +863,7 @@ const hrRules: Adapter = {
 };
 
 export const ADAPTERS: Adapter[] = [
-    requirements, orders, requisitions, vendors, agreements, supplierEvaluations,
+    requirements, orders, requisitions, vendors, screenings, conduct, tenders, tenderInterests, complaints, agreements, supplierEvaluations,
     apDoc('fin.ap_invoice', 'ap_invoices', 'Supplier invoice', 'FIN.ap.approve'),
     apDoc('fin.ap_payment', 'ap_payments', 'Supplier payment', 'FIN.ap.payapprove'),
     apDoc('fin.receipt_adjustment', 'receipt_adjustments', 'Receipt adjustment', 'FIN.receipt.approve'),

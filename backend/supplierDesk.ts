@@ -9,6 +9,8 @@ import { daysUntil, pricesEnd, versionDiff } from '../src/shared/purchaseTiming'
 import { baseOf, casesPath, cleanText, esc, loadPo, mailerReady, mutate, nameOfUser, oneLine, ordersPath, purchaseOrderRoutes, recallForPrice, reqsPath, versionsOf, verOf } from './purchaseOrders';
 import { vendorsPath } from './vendors';
 import { sendSupplierEmail } from './supplierQuote';
+import { conductPath, saveAnswers, signCode, signedNow } from './supplierConduct';
+import { CONDUCT, QUESTIONS } from '../src/shared/supplierConduct';
 import { issueCode, linkOf, maskEmail, needSession, newToken, openSession, publicBase } from './supplierAccess';
 
 // ---------------------------------------------------------------------------
@@ -37,7 +39,7 @@ const LIVE = ['open', 'sent', 'partial', 'full'];
 
 // ----- Links -----
 
-async function makeLink(orgId: string, vendorId: string, what: { kind: 'order'; base: string } | { kind: 'price'; caseId: string }, by: string): Promise<{ id: string; url: string }> {
+async function makeLink(orgId: string, vendorId: string, what: { kind: 'order'; base: string } | { kind: 'price'; caseId: string } | { kind: 'conduct' }, by: string): Promise<{ id: string; url: string }> {
     const base = publicBase();
     if (!base) throw new HttpError(409, 'The public address of MEMS is not configured on the server, so links cannot be sent.');
     const { token, id } = newToken();
@@ -48,6 +50,17 @@ async function makeLink(orgId: string, vendorId: string, what: { kind: 'order'; 
 export async function orderLink(orgId: string, order: Obj, id: string, by: string) {
     const link = await makeLink(orgId, str(order.vendorId), { kind: 'order', base: baseOf(id) }, by);
     return { ...link, html: button(link.url, 'Open and confirm the order'), drop: () => deleteDoc(`${LINKS}/${link.id}`) };
+}
+/** The page where a supplier signs the code of conduct and answers the questions asked for its risk. */
+export async function sendConductLink(org: Doc, vendor: Doc, by: string, ask: boolean, old: string): Promise<{ id: string; to: string }> {
+    const to = str(o(vendor.data.contact).email);
+    if (!to) throw new HttpError(409, 'The supplier has no contact email on record. Record a signed paper copy instead.');
+    const link = await makeLink(org.id, vendor.id, { kind: 'conduct' }, by);
+    try {
+        await sendSupplierEmail(to, `Supplier code of conduct of ${orgName(org)}`, page(`<p>Dear ${esc(str(vendor.data.legalName))},</p><p>${esc(orgName(org))} buys only from suppliers that sign its code of conduct${ask ? ', and asks you to answer a few questions about how you work' : ''}. It takes ${ask ? 'about fifteen' : 'about three'} minutes.</p>${button(link.url, 'Read and sign')}`));
+    } catch (e) { await deleteDoc(`${LINKS}/${link.id}`); throw e; }
+    if (old) await deleteDoc(`${LINKS}/${old}`);
+    return { id: link.id, to: maskEmail(to) };
 }
 /** Tells a supplier that already has the order that it is cancelled. Never blocks the cancellation itself. */
 export async function tellCancelled(org: Doc, order: Obj, id: string): Promise<string> {
@@ -176,7 +189,7 @@ async function desk(token: unknown, meta: RequestMeta): Promise<Desk> {
     if (!org || !vendor || !['active', ''].includes(str(org.data.status) || 'active') || ['blocked', 'rejected', 'cancelled'].includes(str(vendor.data.status))) throw new HttpError(404, DEAD);
     return { link, orgId, org, vendor, kind: str(link.data.kind) };
 }
-const subject = (x: Desk) => str(x.link.data.base) || str(x.link.data.caseId);
+const subject = (x: Desk) => str(x.link.data.base) || str(x.link.data.caseId) || 'the code of conduct';
 async function log(x: Desk, meta: RequestMeta, action: string, details: string, outcome: 'success' | 'denied' = 'success') {
     await audit([{ category: 'procurement', action: `supplier.${x.kind}.${action}`, outcome, orgId: x.orgId, meta, actor: { uid: `supplier:${x.vendor.id}`, email: str(o(x.vendor.data.contact).email) }, target: { type: x.kind === 'order' ? 'purchase_order' : 'quotation', id: subject(x), label: str(x.vendor.data.legalName) }, details: details.slice(0, 400) }]);
 }
@@ -219,6 +232,10 @@ export const supplierDeskRoutes = {
     'POST /api/supplier/desk/load': [
         publicRoute(async (body, meta) => {
             const x = await signedIn(body, meta), head = { kind: x.kind, buyer: orgName(x.org), supplier: str(x.vendor.data.legalName), number: subject(x), today: today() };
+            if (x.kind === 'conduct') {
+                const d = (await getDoc(`${conductPath(x.orgId)}/${x.vendor.id}`))?.data;
+                return { ...head, conduct: { signed: signedNow(d), signedAt: str(o(d?.code).signedAt), clauses: CONDUCT, answers: str(d?.answersStatus), questions: ['asked', 'returned'].includes(str(d?.answersStatus)) ? QUESTIONS : [], given: objs(d?.answers), files: objs(d?.files), returnReason: str(d?.returnReason) } };
+            }
             if (x.kind === 'price') {
                 const use = await priceUse(x.orgId, str(x.link.data.caseId)), check = o(use.kase.data.priceCheck);
                 return { ...head, price: { currency: use.currency, until: use.until, wish: str(check.wish), status: str(check.linkId) === x.link.id ? str(check.status) : 'closed', lines: use.lines, sent: use.sent, answered: str(check.answeredAt) } };
@@ -247,6 +264,13 @@ export const supplierDeskRoutes = {
             if (name.length < 3) throw new HttpError(400, 'Enter your name.');
             if (body.confirm !== true) throw new HttpError(400, 'Confirm that you may answer for your company.');
             const company = str(x.vendor.data.legalName), by: By = { uid: `supplier:${x.vendor.id}`, name: `${name}, ${company}`.slice(0, 160) };
+            if (x.kind === 'conduct') {
+                if (action === 'sign') await signCode(x.orgId, x.vendor, name, oneLine(body.title, 80), 'secure page');
+                else if (action === 'answers') await saveAnswers(x.orgId, x.vendor, name, body.answers);
+                else throw new HttpError(400, 'Choose an answer.');
+                await log(x, meta, action, by.name);
+                return { ok: true };
+            }
             if (x.kind === 'price') {
                 const caseId = str(x.link.data.caseId), use = await priceUse(x.orgId, caseId), check = o(use.kase.data.priceCheck);
                 if (str(check.linkId) !== x.link.id || str(check.status) !== 'asked') throw new HttpError(409, 'This request was already answered or replaced.');

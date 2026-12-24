@@ -1,3 +1,4 @@
+import { SignedCopyButton } from './SignedCopy';
 import {SkillFit,CoachingPicker,coachable,TaskChecks,RiskDownload} from './MntTaskChecks';
 import {riskDescriptions,riskFactors,riskRatings as values,riskScore as score} from '../shared/workOrderRisk';
 import {workRolePlan} from '../shared/workOrderRoles';
@@ -1043,6 +1044,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                     <h1 className="mt-1 text-2xl font-semibold">{wo.title}</h1>
                     <PlaceSummary place={placeOf(wo)} variant="line" className="mt-1"/>
                 </div>
+                <SignedCopyButton kind='work_order' id={wo.code} label='Signed copy' />
                 {wo.wrCode&&<Button variant="secondary" onClick={()=>navigate('organization_admin/work_requests/'+wo.wrCode)}>{wo.wrCode}</Button>}{wo.parentWoCode&&<Button variant="secondary" onClick={()=>navigate('organization_admin/work_orders/'+wo.parentWoCode)}>Parent {wo.parentWoCode}</Button>}{!windowFree&&<Button variant="secondary" busy={busy} disabled={!data.windowReady} onClick={openWindows}>
                     <CalendarClock size={17} />
                     Maintenance windows

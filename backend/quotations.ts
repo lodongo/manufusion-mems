@@ -1,3 +1,7 @@
+import { needClear, standing } from './supplierScreening';
+import { conductScores } from './supplierConduct';
+import { rebook, settle } from './purchaseBudget';
+import { earliestClosing, noteClosing, tenderGaps } from './publicTenders';
 import { HttpError, deleteDoc, getDoc, isObj, listDocs, nowIso, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { bypass } from './testModeCore';
@@ -10,7 +14,7 @@ import { metaList, vendorsPath } from './vendors';
 import { chargesTotal, readCharges } from '../src/shared/procurementCharges';
 import { approvalRoute, holdsStep, lastPricesFor, myPositions, type Step } from './purchaseOrders';
 import { entityOfLines, rulesForLines } from './procurementRules';
-import { STANDARD, type Limits } from '../src/shared/procurementStandard';
+import { STANDARD, TENDER_STANDSTILL, type Limits } from '../src/shared/procurementStandard';
 
 // ---------------------------------------------------------------------------
 // Quotations (QTN + 9 digits): procurement works an acknowledged purchase requirement towards an award.
@@ -56,6 +60,8 @@ const evalPath = (orgId: string) => `organizations/${orgId}/procurement_setup/ev
 export const isSealed = (d: Obj) => o(d.review).sealed === true && !str(o(d.opening).openedAt);
 export const closingPassed = (d: Obj, now = Date.now()) => { const t = Date.parse(str(o(d.review).closingAt)); return Number.isFinite(t) && now > t; };
 /** The limits this purchase started under (the locked standard for older cases). */
+/** The wait between the award notice and the contract: the law, and at least ten days for a published tender. */
+export const standstillOf = (d: Obj) => Math.max(caseLimits(d).standstillDays, str(o(d.tender).noticeId) ? TENDER_STANDSTILL : 0);
 export const caseLimits = (d: Obj): Limits => ({ ...STANDARD.private, ...(o(o(d.rules).limits) as unknown as Partial<Limits>) });
 const conflicted = (d: Obj, uid: string) => objs(d.conflicts).some((x) => str(x.uid) === uid);
 const objs = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter(isObj) : []);
@@ -95,12 +101,13 @@ export interface EvalConfig {
     updatedBy: string;
 }
 const DEFAULT_CRITERIA: Criterion[] = [
-    { code: 'price', label: 'Price', note: 'Net total of the quote after discounts. The lowest price scores 100.', enabled: true, weight: 40, whenMissing: 'zero' },
+    { code: 'price', label: 'Price', note: 'Net total of the quote after discounts. The lowest price scores 100.', enabled: true, weight: 35, whenMissing: 'zero' },
     { code: 'technical', label: 'Technical team preference', note: 'The technical team marks a quote preferred (100), acceptable (60) or not acceptable (excluded).', enabled: true, weight: 20, whenMissing: 'skip' },
     { code: 'vendorClass', label: 'Vendor class', note: 'Higher in the class order scores higher: OEM first, then OCM, then the rest. Not used when every item is a service.', enabled: true, weight: 10, whenMissing: 'zero' },
     { code: 'warranty', label: 'Warranty', note: 'Months of warranty offered. The longest scores 100.', enabled: true, weight: 10, whenMissing: 'zero' },
     { code: 'leadTime', label: 'Lead time', note: 'Days to deliver. The shortest scores 100.', enabled: true, weight: 10, whenMissing: 'zero' },
     { code: 'discount', label: 'Discount rate', note: 'Overall discount offered. The highest scores 100.', enabled: true, weight: 5, whenMissing: 'zero' },
+    { code: 'sustainability', label: 'Responsible sourcing', note: 'The reviewed score of a high-risk supplier on ethics, labour, safety and environment. A high-risk supplier without a valid review scores zero; others are not scored on this.', enabled: true, weight: 5, whenMissing: 'skip' },
     { code: 'srm', label: 'Last SRM score', note: 'The vendor\'s last supplier relationship score (0 to 100). A vendor with no score is not scored on this.', enabled: true, weight: 5, whenMissing: 'skip' },
 ];
 /** OEM, OCM, authorised distributor, manufacturer, importer, stockist, general supplier, then the service classes. */
@@ -212,8 +219,18 @@ interface Ranked {
     flags: string[];
 }
 
+type Assured = Map<string, { blocked: string; score: number | null }>;
+/** What screening and the code of conduct say about the suppliers that quoted. */
+async function assure(orgId: string, quotes: Obj[], vendors: Map<string, Doc>): Promise<Assured> {
+    const list = Array.from(new Set(quotes.map((q) => str(q.vendorId)))).map((id) => vendors.get(id)).filter((v): v is Doc => !!v), conduct = await conductScores(orgId, list), out: Assured = new Map();
+    for (const v of list) {
+        const s = await standing(orgId, v), c = conduct.get(v.id)!;
+        out.set(v.id, { blocked: s.state !== 'clear' ? (s.state === 'blocked' ? 'Supplier is on a sanctions or exclusion list' : s.state === 'review' ? 'Supplier screening waits for a decision' : 'Supplier is not screened yet') : c.signed ? '' : 'Code of conduct is not signed', score: c.score });
+    }
+    return out;
+}
 /** Scores the quotes with the configured metrics. Only complete, valid, fully covering quotes are ranked. */
-function analyse(c: Obj, quotes: Obj[], vendors: Map<string, Doc>, cfg: EvalConfig, classCount: number, orgCurrency: string): Ranked[] {
+function analyse(c: Obj, quotes: Obj[], vendors: Map<string, Doc>, cfg: EvalConfig, classCount: number, orgCurrency: string, assured: Assured): Ranked[] {
     const caseLines = objs(c.lines);
     const goods = caseLines.some((l) => str(l.type) !== 'service');
     const t = today();
@@ -228,6 +245,8 @@ function analyse(c: Obj, quotes: Obj[], vendors: Map<string, Doc>, cfg: EvalConf
         if (str(q.validUntil) && str(q.validUntil) < t) flags.push(`Validity ended ${str(q.validUntil)}`);
         if (str(o(q.tech).preference) === 'not_acceptable') flags.push('Technical team does not accept this quote');
         if (!v || str(v.data.status) !== 'approved') flags.push('Vendor is not an approved vendor');
+        const a = assured.get(str(q.vendorId));
+        if (a?.blocked) flags.push(a.blocked);
         const tot = totalsOf(q, orgCurrency);
         return { q, v, tot, flags, eligible: flags.length === 0 && tot.base !== null };
     });
@@ -268,6 +287,7 @@ function analyse(c: Obj, quotes: Obj[], vendors: Map<string, Doc>, cfg: EvalConf
             const dsc = num(q.discountPct);
             raw.discount = dsc === null || Number.isNaN(dsc) ? null : maxDiscount > 0 ? round((dsc / maxDiscount) * 100, 1) : 0;
             const srm = num(r.v?.data.srmScore);
+            raw.sustainability = assured.get(str(q.vendorId))?.score ?? null;
             raw.srm = srm === null || Number.isNaN(srm) ? null : Math.max(0, Math.min(100, srm));
         }
         const used: string[] = [];
@@ -656,6 +676,7 @@ export const quotationRoutes = {
             if (lines.some((l) => taken.has(String(Number(l.no))))) throw new HttpError(409, 'Some of those items are already in another quotation.');
             const owners = await ownersOf(ctx.orgId);
             const groupNames = Array.from(new Set(lines.map((l) => owners.get(lineKeyOf(l))?.name).filter((x): x is string => !!x))).join(', ');
+            await rebook(ctx.orgId, reqId, str(ctx.org.data.currencyCode));
             const n = await nextOrgCounter(ctx.orgId, 'quotationSeq');
             if (n > 999_999_999) throw new HttpError(500, 'The quotation number range is exhausted.');
             const id = `QTN${String(n).padStart(9, '0')}`;
@@ -698,7 +719,7 @@ export const quotationRoutes = {
             const quotes = objs(d.quotes);
             const estimate = estimateOf(d);
             const suggested = estimate !== null ? resolveAuthority(authority, estimate) : null;
-            const ranked = analyse(d, quotes, vendors, cfg, classes.length, orgCurrency);
+            const ranked = analyse(d, quotes, vendors, cfg, classes.length, orgCurrency, await assure(ctx.orgId, quotes, vendors));
             const rec = o(d.recommendation);
             const recQuote = ranked.find((r) => r.quoteId === str(rec.quoteId));
             const award = recQuote?.base ?? null;
@@ -774,7 +795,7 @@ export const quotationRoutes = {
                 },
                 lastWaiver: d.lastWaiver ?? null,
                 sealed: { on: o(d.review).sealed === true, open: !sealed, closingAt: str(o(d.review).closingAt), closed: closingPassed(d), received: sealedReceived, needed: limits.openers, independent: limits.independentOpener, confirmations: objs(o(d.opening).confirmations).map((x) => ({ name: str(x.name), at: str(x.at) })), openedAt: str(o(d.opening).openedAt) },
-                rules: { locked: str(o(d.rules).locked), notes: objs(o(d.rules).additions).map((a) => ({ title: str(a.title), source: str(a.source), kind: str(a.kind) })), standstillDays: limits.standstillDays, evaluationDays: limits.evaluationDays },
+                rules: { locked: str(o(d.rules).locked), notes: objs(o(d.rules).additions).map((a) => ({ title: str(a.title), source: str(a.source), kind: str(a.kind) })), standstillDays: standstillOf(d), evaluationDays: limits.evaluationDays },
                 awardNotice: o(d.awardNotice),
                 emailReady: await mailerReady(),
                 actions: {
@@ -782,7 +803,7 @@ export const quotationRoutes = {
                     buyerEntry: writable && status === 'sourcing' && reviewReady.sealed !== true && !closingPassed(d),
                     open: status === 'sourcing' && sealed && closingPassed(d) && can(ctx, 'PRC.quotes.open') && !conflicted(d, ctx.uid) && !objs(o(d.opening).confirmations).some((x) => str(x.uid) === ctx.uid),
                     verify: status === 'sourcing' && can(ctx, 'PRC.quotes.verify'),
-                    notify: can(ctx, 'PRC.quotes.manage') && status === 'recommended' && limits.standstillDays > 0 && !str(o(d.awardNotice).at),
+                    notify: can(ctx, 'PRC.quotes.manage') && status === 'recommended' && standstillOf(d) > 0 && !str(o(d.awardNotice).at),
                 },
             };
         }),
@@ -832,6 +853,11 @@ export const quotationRoutes = {
                 // Prices are sealed at the value set in the chart of authority and for every tender. Once sealed, always sealed.
                 const sealed = o(d.review).sealed === true || (!objs(d.quotes).length && (sug.requires.sealed || ['rft', 'open_tender'].includes(mode)));
                 if (sealed && !closingAt) throw new HttpError(400, 'Prices are sealed for this value, so enter the closing date and time.');
+                const notice = str(o(d.tender).noticeId);
+                if (notice && mode !== 'open_tender') throw new HttpError(409, 'This tender is published, so its method cannot change. Cancel it to buy another way.');
+                if (notice && moved && (!closingAt || given < earliestClosing(d) || given < Date.parse(prevClosing))) throw new HttpError(409, 'The closing time of a published tender can only move later.');
+                if (mode === 'open_tender' && !notice && !(given >= Date.now() + rules.limits.tenderDays * 86_400_000 - 3_600_000)) throw new HttpError(400, `An open tender stays open for at least ${rules.limits.tenderDays} days after it is published. Choose a later closing time.`);
+                if (notice && moved) await noteClosing(ctx.orgId, notice, prevClosing, closingAt);
                 const minQuotes = Math.max(rules.limits.minQuotes, sug.sourcing.minQuotes);
                 return {
                     patch: {
@@ -874,6 +900,7 @@ export const quotationRoutes = {
                 if (!vendor) throw new HttpError(404, 'Vendor not found.');
                 if (closingPassed(d)) throw new HttpError(409, 'Quotations have closed.');
                 if (str(vendor.data.status) !== 'approved') throw new HttpError(409, 'Only approved vendors can be invited.');
+                await needClear(ctx.orgId, vendor);
                 const invites = objs(d.invites);
                 if (invites.some((i) => str(i.vendorId) === vendor.id)) throw new HttpError(409, 'That vendor is already invited.');
                 if (invites.length >= MAX_INVITES) throw new HttpError(400, `Invite up to ${MAX_INVITES} vendors.`);
@@ -1053,13 +1080,15 @@ export const quotationRoutes = {
                 if (str(d.status) !== 'sourcing') throw new HttpError(409, 'Only a quotation that is collecting quotes can be recommended.');
                 if (isSealed(d)) throw new HttpError(409, 'The sealed prices are not open yet.');
                 if (conflicted(d, ctx.uid)) throw new HttpError(403, 'You declared a conflict of interest on this purchase, so you no longer take part in it.');
+                const open = await tenderGaps(ctx.orgId, str(ctx.body.id), d);
+                if (open) throw new HttpError(409, open);
                 const review = o(d.review);
                 const limits = caseLimits(d);
                 const closedAt = Date.parse(str(review.closingAt));
                 if (limits.evaluationDays && Number.isFinite(closedAt) && Date.now() > closedAt + limits.evaluationDays * 86_400_000) throw new HttpError(409, `The evaluation had to finish within ${limits.evaluationDays} days of closing. Cancel this quotation and source again.`);
                 const [cfg, vendors, authority, classes] = await Promise.all([evaluationConfig(ctx.orgId), vendorMap(ctx.orgId), entityOfLines(ctx.orgId, objs(d.lines)).then((le) => getAuthority(ctx.orgId, le)), metaList('vendorClasses')]);
                 const orgCurrency = str(ctx.org.data.currencyCode);
-                const ranked = analyse(d, objs(d.quotes), vendors, cfg, classes.length, orgCurrency);
+                const ranked = analyse(d, objs(d.quotes), vendors, cfg, classes.length, orgCurrency, await assure(ctx.orgId, objs(d.quotes), vendors));
                 const chosen = ranked.find((r) => r.quoteId === str(ctx.body.quoteId));
                 if (!chosen) throw new HttpError(404, 'Quote not found.');
                 if (!chosen.eligible) throw new HttpError(409, `That quote cannot be recommended: ${chosen.flags.join('; ')}.`);
@@ -1118,7 +1147,7 @@ export const quotationRoutes = {
                 const at = nowIso();
                 const byName = nameOfUser(ctx.me);
                 if (action === 'reject')
-                    return { patch: { status: 'sourcing', recommendation: null, rev: (Number(d.rev) || 0) + 1, lastWaiver: { ...w, status: 'rejected', rejectedBy: ctx.uid, rejectedByName: byName, rejectedAt: at, rejectReason: note } }, event: 'waiver rejected', note, label: 'Fewer-quotes waiver rejected: quotation reopened' };
+                    return { patch: { status: 'sourcing', recommendation: null, awardNotice: null, rev: (Number(d.rev) || 0) + 1, lastWaiver: { ...w, status: 'rejected', rejectedBy: ctx.uid, rejectedByName: byName, rejectedAt: at, rejectReason: note } }, event: 'waiver rejected', note, label: 'Fewer-quotes waiver rejected: quotation reopened' };
                 const steps = objs(w.steps).map((x) => ({ ...x }));
                 const step = steps.find((x) => str(x.status) === 'pending');
                 if (step) Object.assign(step, { status: 'approved', by: ctx.uid, byName, at, note });
@@ -1153,7 +1182,7 @@ export const quotationRoutes = {
                 if (str(d.status) !== 'recommended') throw new HttpError(409, 'Recommend a quotation first.');
                 if (str(o(d.awardNotice).at)) throw new HttpError(409, 'The suppliers were already told.');
                 if (ctx.body.confirm !== true) throw new HttpError(400, 'Confirm that every supplier that quoted was told the outcome in writing.');
-                const at = nowIso(), wait = caseLimits(d).standstillDays;
+                const at = nowIso(), wait = standstillOf(d);
                 return { patch: { awardNotice: { at, by: ctx.uid, byName: nameOfUser(ctx.me), suppliers: objs(d.quotes).map((q) => str(q.vendorName)) } }, event: 'suppliers told the outcome', note: wait ? `The contract can follow after ${wait} days` : '', label: 'Award notice recorded' };
             })
         ),
@@ -1164,7 +1193,7 @@ export const quotationRoutes = {
             const reason = reasonOf(ctx.body);
             return change(ctx, ctx.body, 'reopen', true, async (d) => {
                 if (str(d.status) !== 'recommended') throw new HttpError(409, 'Only a recommended quotation can be reopened.');
-                return { patch: { status: 'sourcing', recommendation: null, rev: (Number(d.rev) || 0) + 1 }, event: 'reopened', note: reason, label: 'Reopened for changes' };
+                return { patch: { status: 'sourcing', recommendation: null, awardNotice: null, rev: (Number(d.rev) || 0) + 1 }, event: 'reopened', note: reason, label: 'Reopened for changes' };
             });
         }),
     ],
@@ -1172,10 +1201,14 @@ export const quotationRoutes = {
     'POST /api/org/procurement/quotes/cancel': [
         orgRoute('org.procurement.quotes.cancel', 'PRC.quotes.manage', async (ctx) => {
             const reason = reasonOf(ctx.body);
-            return change(ctx, ctx.body, 'cancel', true, async (d) => {
+            let requirement = '';
+            const out = await change(ctx, ctx.body, 'cancel', true, async (d) => {
                 if (!OPEN.includes(str(d.status))) throw new HttpError(409, 'This quotation is already closed.');
+                requirement = str(d.requirementId);
                 return { patch: { status: 'cancelled', cancelReason: reason }, event: 'cancelled', note: reason, label: 'Cancelled' };
             });
+            await settle(ctx.orgId, str(ctx.org.data.currencyCode), [requirement]);
+            return out;
         }),
     ],
 

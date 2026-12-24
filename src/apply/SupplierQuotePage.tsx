@@ -5,6 +5,7 @@ import { Alert, Field, SelectField, TextArea } from '../components/ui';
 import { Button, Spinner, Toggle } from '../admin/kit';
 import { messageOf } from '../components/screen';
 import { FilePick } from '../org/PoExtras';
+import { ConductText } from './SecureGate';
 import type { Upload } from '../org/fileTools';
 
 // Public page: a supplier enters its own quotation through the secure link in the invitation. No MEMS account.
@@ -19,7 +20,7 @@ interface Intro { buyer: string; supplier: string; number: string; email: string
 interface Opt { code: string; label: string }
 interface QLine { no: number; bid?: boolean; unitPrice?: number; quantity?: number; leadTimeDays?: number | null; compliance?: string; note?: string }
 interface Saved { ref: string; date: string; validUntil: string; currency: string; paymentTermsCode: string; incotermCode: string; leadTimeDays: number | null; warrantyMonths: number | null; vatIncluded: boolean | null; notes: string; charges: Array<{ code: string; basis: string; value: number; note: string }>; lines: QLine[]; attachments: Array<{ id: string; name: string }>; submission: number }
-interface Loaded { validityDays?: number; buyer: string; supplier: string; number: string; closingAt: string; closed: boolean; sealed: boolean; currencies: Array<{ code: string; name: string }>; currency: string; paymentTerms: Opt[]; incoterms: Opt[]; chargeTypes: Array<{ code: string; label: string; kind: string }>; maxFiles: number; lines: Array<{ no: number; item: string; description: string; quantity: number; unit: string; dateRequired: string }>; quote: Saved | null }
+interface Loaded { conduct?: Array<{ title: string; text: string }> | null; declined?: boolean; validityDays?: number; buyer: string; supplier: string; number: string; closingAt: string; closed: boolean; sealed: boolean; currencies: Array<{ code: string; name: string }>; currency: string; paymentTerms: Opt[]; incoterms: Opt[]; chargeTypes: Array<{ code: string; label: string; kind: string }>; maxFiles: number; lines: Array<{ no: number; item: string; description: string; quantity: number; unit: string; dateRequired: string }>; quote: Saved | null }
 
 function Closing({ at }: { at: string }) {
     const [, tick] = useState(0);
@@ -40,6 +41,10 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
     const [keep, setKeep] = useState((q?.attachments ?? []).map((a) => a.id));
     const [files, setFiles] = useState<Array<Upload | null>>([null]);
     const [sure, setSure] = useState(false);
+    const [agree, setAgree] = useState(false);
+    const [signer, setSigner] = useState('');
+    const [out, setOut] = useState<'' | 'ask' | 'done'>(d.declined ? 'done' : '');
+    const [why, setWhy] = useState('');
     const [busy, setBusy] = useState(false);
     const [problem, setProblem] = useState('');
     const set = (p: Partial<typeof f>) => setF({ ...f, ...p });
@@ -50,16 +55,20 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
         !f.ref.trim() ? 'Your quotation number' : '', !f.date || f.date > today() ? 'Quotation date' : '', !f.validUntil || f.validUntil < f.date ? 'Valid until' : '', !f.paymentTermsCode ? 'Payment terms' : '', f.leadTimeDays === '' ? 'Delivery time' : '',
         !lines.some((l) => l.bid) ? 'A price for at least one item' : '', lines.some((l) => l.bid && (!num(l.unitPrice) || !num(l.quantity))) ? 'Price and quantity of every item you quote' : '', charges.some((c) => !c.code || !num(c.value)) ? 'Kind and amount of every tax or charge' : '',
         f.vat === 'yes' && charges.some((c) => c.code === 'VAT') ? 'VAT only once: it is already in your prices' : '', !keep.length && !given.length ? 'Your quotation document' : '',
+        d.conduct && (!agree || signer.trim().length < 3) ? 'The code of conduct with your name' : '',
     ].filter(Boolean);
+    const decline = async () => { setBusy(true); setProblem(''); try { await publicPost(`${API}/decline`, { token, session, name: signer, reason: why }); setOut('done'); } catch (e) { setProblem(messageOf(e)); } finally { setBusy(false); } };
     const save = async () => {
         setBusy(true); setProblem('');
         try {
-            onSaved(await publicPost(`${API}/save`, { token, session, ...f, vatIncluded: f.vat === '' ? null : f.vat === 'yes', leadTimeDays: num(f.leadTimeDays), warrantyMonths: f.warrantyMonths ? num(f.warrantyMonths) : null, accurate: true, keepFiles: keep, files: given, charges: charges.map((c) => ({ ...c, value: num(c.value) })), lines: lines.map((l) => (l.bid ? { ...l, unitPrice: num(l.unitPrice), quantity: num(l.quantity) } : { no: l.no, bid: false })) }));
+            onSaved(await publicPost(`${API}/save`, { token, session, ...f, vatIncluded: f.vat === '' ? null : f.vat === 'yes', leadTimeDays: num(f.leadTimeDays), warrantyMonths: f.warrantyMonths ? num(f.warrantyMonths) : null, accurate: true, conduct: agree, signer, keepFiles: keep, files: given, charges: charges.map((c) => ({ ...c, value: num(c.value) })), lines: lines.map((l) => (l.bid ? { ...l, unitPrice: num(l.unitPrice), quantity: num(l.quantity) } : { no: l.no, bid: false })) }));
         } catch (e) {
             const m = messageOf(e);
             if (/session has ended/i.test(m)) onExpired(); else setProblem(m);
         } finally { setBusy(false); }
     };
+    if (out === 'done') return <main className='mx-auto w-full max-w-md flex-1 space-y-3 overflow-y-auto p-6 text-center'><CheckCircle2 className='mx-auto h-12 w-12 text-emerald-500' /><h2 className='text-base font-semibold'>The buyer knows that you will not quote</h2><p className='text-sm text-soft'>You can still quote with this link until closing.</p><Button className='w-full' variant='secondary' onClick={() => setOut('')}>Quote after all</Button></main>;
+    if (out === 'ask') return <main className='mx-auto w-full max-w-md flex-1 space-y-4 overflow-y-auto p-6'>{problem && <Alert tone='error'>{problem}</Alert>}<h2 className='text-base font-semibold'>We will not quote</h2><Field label='Your name *' value={signer} maxLength={80} onChange={(e) => setSigner(e.target.value)} /><TextArea label='Why not? *' value={why} maxLength={300} onChange={(e) => setWhy(e.target.value)} /><div className='flex gap-2'><Button className='flex-1' busy={busy} disabled={signer.trim().length < 3 || why.trim().length < 5} onClick={() => void decline()}>Tell the buyer</Button><Button variant='secondary' onClick={() => setOut('')}>Back</Button></div></main>;
     return (
         <>
             <main className='min-h-0 flex-1 overflow-y-auto overscroll-contain'>
@@ -117,11 +126,19 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
                         {files.map((x, i) => <FilePick key={i} label={`Document ${i + 1}`} value={x} onPick={(u) => setFiles(files.map((y, k) => (k === i ? u : y)))} onError={setProblem} />)}
                         {files.length + keep.length < d.maxFiles && <Button variant='secondary' onClick={() => setFiles([...files, null])}><Plus className='h-4 w-4' /> Another document</Button>}
                     </section>
+                    {d.conduct && <section className='space-y-3 rounded-2xl border border-line bg-panel p-4'>
+                        <h2 className='text-sm font-semibold text-ink'>Supplier code of conduct *</h2>
+                        <p className='text-sm text-soft'>{d.buyer} buys only from suppliers that sign it. You sign once.</p>
+                        <ConductText clauses={d.conduct} />
+                        <Field label='Your name *' autoComplete='name' value={signer} maxLength={80} onChange={(e) => setSigner(e.target.value)} />
+                        <div className='flex min-h-11 items-center gap-3 text-sm text-ink'><Toggle label='We accept the code of conduct' checked={agree} onChange={setAgree} /><span>We accept it, and I may sign for {d.supplier}.</span></div>
+                    </section>}
                     <div className='flex min-h-11 items-center gap-3 text-sm text-ink'><Toggle label='The prices are accurate' checked={sure} onChange={setSure} /><span>The prices are accurate and I may submit them for {d.supplier}.</span></div>
                 </div>
             </main>
             <footer className='shrink-0 border-t border-line bg-page p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]'>
                 <div className='mx-auto max-w-3xl space-y-2'>
+                    {!q && !out && <button type='button' className='min-h-11 text-sm text-brand' onClick={() => setOut('ask')}>We will not quote</button>}
                     {problem && <Alert tone='error'>{problem}</Alert>}
                     {missing.length > 0 && <p className='line-clamp-2 text-xs text-soft'>Still needed: {missing.join('; ')}</p>}
                     <div className='flex items-center justify-between gap-3'><div><p className='text-xs text-muted'>Total</p><p className='text-base font-semibold text-ink'>{fmt(goods + extra, f.currency)}</p></div><Button busy={busy} disabled={!!missing.length || !sure} onClick={() => void save()}>{q ? 'Send the change' : 'Submit quotation'}</Button></div>

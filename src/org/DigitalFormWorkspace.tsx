@@ -3,6 +3,7 @@ import {callBackend} from '../lib/backend';
 import {Card,useLoad} from '../admin/kit';
 import {jsPDF} from 'jspdf';
 import FormEvidenceLinks from './FormEvidenceLinks';
+import {SignedCopyButton} from './SignedCopy';
 type Field={code:string;label:string;type:string;required:boolean;options?:string[];section?:string;visibleWhen?:{fieldCode:string;equals:string|boolean}};
 type SignPosition={page:number;xPercent:number;yPercent:number;widthPercent:number};
 type FormSigner={signerUid:string;label:string;position:SignPosition};
@@ -190,7 +191,7 @@ export default function DigitalFormWorkspace({locations}:{locations:Array<{id:st
     </div>)}
    </div>}
    {locked&&<p className='mb-2 text-xs text-amber-300'>Record status: {selectedRecord?.status}. Locked against further editing; not approved or published.</p>}
-   {template&&<div className='flex flex-wrap gap-2'><button type='button' disabled={busy||locked||(!recordId&&!!template?.successorId)} onClick={()=>void save()} className='min-h-11 rounded-lg bg-blue-600 px-3 text-sm text-white'>Save unapproved draft</button><button type='button' onClick={exportDraft} className='min-h-11 rounded-lg border border-amber-600 px-3 text-sm text-amber-200'>Export draft PDF</button>{recordId&&!locked&&<button type='button' disabled={busy} onClick={()=>void submit()} className='min-h-11 rounded-lg border border-blue-500 px-3 text-sm text-blue-200 disabled:opacity-50'>Submit for review (not approval)</button>}</div>}
+   {template&&<div className='flex flex-wrap gap-2'><button type='button' disabled={busy||locked||(!recordId&&!!template?.successorId)} onClick={()=>void save()} className='min-h-11 rounded-lg bg-blue-600 px-3 text-sm text-white'>Save unapproved draft</button><button type='button' onClick={exportDraft} className='min-h-11 rounded-lg border border-amber-600 px-3 text-sm text-amber-200'>Export draft PDF</button>{recordId&&<SignedCopyButton kind='form_record' id={recordId} label='Signed copy'/>}{recordId&&!locked&&<button type='button' disabled={busy} onClick={()=>void submit()} className='min-h-11 rounded-lg border border-blue-500 px-3 text-sm text-blue-200 disabled:opacity-50'>Submit for review (not approval)</button>}</div>}
    {selectedRecord&&<div className='mt-3 space-y-2 rounded-lg border border-slate-700 p-3'>
     <h3 className='text-sm font-semibold text-white'>Record history · {selectedRecord.status.replaceAll('_',' ')}</h3>
     {history.error&&<p role='alert' className='text-xs text-red-300'>{history.error}</p>}

@@ -1,3 +1,5 @@
+import { CONDUCT } from '../src/shared/supplierConduct';
+import { conductPath, signCode, signedNow } from './supplierConduct';
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
 import { HttpError, deleteDoc, getDoc, isObj, listDocs, nowIso, rateLimit, str, writeDoc, type Doc, type RequestMeta } from './core';
 import { orgRoute, publicRoute, type OrgContext } from './guards';
@@ -177,6 +179,7 @@ export const supplierQuoteRoutes = {
                 currencies: rates.list.length ? rates.list : [{ code: str(x.org.data.currencyCode), name: '' }], currency: str(x.vendor.data.currencyCode) || str(x.org.data.currencyCode), validityDays: await validityAsked(x.orgId),
                 paymentTerms: terms.map((t) => ({ code: t.code, label: t.label })), incoterms: incoterms.map((t) => ({ code: t.code, label: t.label })), chargeTypes: CHARGE_TYPES, maxFiles: MAX_FILES,
                 // Only what the supplier needs to price: never budgets, cost centers, last prices or other suppliers.
+                conduct: signedNow((await getDoc(`${conductPath(x.orgId)}/${x.vendorId}`))?.data) ? null : CONDUCT, declined: str(objs(d.invites).find((i) => str(i.vendorId) === x.vendorId)?.status) === 'declined',
                 lines: objs(d.lines).map((l) => ({ no: Number(l.no), item: str(l.itemName) || str(l.requirement), description: str(l.requirement), quantity: Number(l.quantity) || 0, unit: str(l.unit), dateRequired: str(l.dateRequired), service: str(l.type) === 'service' })),
                 quote: saved ? { ...saved, attachments: objs(saved.attachments).map((a) => ({ id: str(a.id), name: str(a.name) })) } : null,
             };
@@ -189,6 +192,13 @@ export const supplierQuoteRoutes = {
             await rateLimit('supplier-quote-save', first.id, 40, 3600);
             if (body.accurate !== true) throw new HttpError(400, 'Confirm that the prices are accurate and that you may submit them for your company.');
             const orgCurrency = str(first.org.data.currencyCode);
+            // The code of conduct is signed with the first quotation, so nothing waits for it later.
+            if (!signedNow((await getDoc(`${conductPath(first.orgId)}/${first.vendorId}`))?.data)) {
+                const signer = line(body.signer, 80);
+                if (body.conduct !== true || signer.length < 3) throw new HttpError(400, 'Read the code of conduct, enter your name and accept it.');
+                await signCode(first.orgId, first.vendor, signer, '', 'with a quotation');
+                await log(first, meta, 'conduct', `Code of conduct signed by ${signer}`);
+            }
             return lockCase(first.orgId, first.caseId, async () => {
                 const x = await session(body, meta);
                 await notClosed(x, meta);
@@ -227,6 +237,24 @@ export const supplierQuoteRoutes = {
                 }
                 await log(x, meta, 'submit', `Submission ${quote.submission}${sealed ? ', sealed' : ''}, digest ${hash(plain).slice(0, 16)}`);
                 return { ok: true, submission: quote.submission, at, receipt: hash(plain).slice(0, 16).toUpperCase() };
+            });
+        }),
+    ],
+
+    // The supplier says it will not quote. It can still quote until closing.
+    'POST /api/supplier/quote/decline': [
+        publicRoute(async (body, meta) => {
+            const first = await session(body, meta), reason = line(body.reason, 300), name = line(body.name, 80);
+            await notClosed(first, meta);
+            await rateLimit('supplier-quote-save', first.id, 40, 3600);
+            if (name.length < 3 || reason.length < 5) throw new HttpError(400, 'Enter your name and a short reason.');
+            return lockCase(first.orgId, first.caseId, async () => {
+                const x = await session(body, meta), d = x.kase.data;
+                if (await mine(x)) throw new HttpError(409, 'You already sent a quotation. Contact the buyer to withdraw it.');
+                const at = nowIso(), company = str(x.vendor.data.legalName);
+                await writeDoc(`${casesPath(x.orgId)}/${x.caseId}`, { ...d, invites: objs(d.invites).map((i) => (str(i.vendorId) === x.vendorId ? { ...i, status: 'declined', note: reason, answeredAt: at, answeredBy: name } : i)), version: (Number(d.version) || 1) + 1, updatedAt: at, history: [...objs(d.history), { at, by: `supplier:${x.vendorId}`, byName: `${name}, ${company}`, action: 'supplier declined', note: `${company}: ${reason}`, from: str(d.status), to: str(d.status) }] }, x.kase.updateTime ? { updateTime: x.kase.updateTime } : undefined);
+                await log(x, meta, 'decline', `${name}: ${reason}`);
+                return { ok: true };
             });
         }),
     ],

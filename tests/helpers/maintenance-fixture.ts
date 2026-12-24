@@ -1,5 +1,7 @@
 /** In-memory Firestore REST adapter. Only installed by the test subprocess loader. */
 export * from '../../backend/core.ts?actual';
+import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 import { encodeFields, toDoc, HttpError, type Doc } from '../../backend/core.ts?actual';
 const documents = new Map<string, Doc>();
 let sequence = 0;
@@ -115,3 +117,15 @@ export async function googleRequest(url: string, method: string, body: any) {
     }
     throw Error('Unexpected network request in maintenance integration test: ' + method + ' ' + url);
 }
+
+/** A small official list, so that suppliers can be compared without the network. The names are invented. */
+export function seedLists(entries: unknown[] = [['T1', 'C', ['Blackriver Arms Trading', 'BRAT Export'], 'Test list'], ['T2', 'P', ['Orlan Vessko Draymir'], 'Test list'], ['T3', 'C', ['Quillmark Minerals'], 'Test list']], extra: Record<string, unknown> = {}) {
+    const plain = JSON.stringify(entries), version = createHash('sha256').update(plain).digest('hex').slice(0, 12), now = new Date().toISOString();
+    seed('screening_lists/un_a0', { data: gzipSync(plain).toString('base64') });
+    seed('screening_lists/state', { un: { version, slot: 'a', parts: 1, count: entries.length, loadedAt: now, triedAt: now, error: '', ...extra } });
+}
+/** The signed code of conduct of a supplier that a test does not look at. */
+export function seedConduct(orgId: string, ...vendorIds: string[]) {
+    for (const id of vendorIds) seed(`organizations/${orgId}/supplier_conduct/${id}`, { vendorId: id, code: { version: 1, signedAt: '2026-01-01T00:00:00.000Z', name: 'Test', title: '', how: 'secure page' } });
+}
+seedLists();

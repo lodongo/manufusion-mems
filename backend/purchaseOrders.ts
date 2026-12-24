@@ -1,3 +1,7 @@
+import { needClear, needClearId, needDeliverable } from './supplierScreening';
+import { needConduct } from './supplierConduct';
+import { orderReserve, settle } from './purchaseBudget';
+import { needNoComplaint } from './publicTenders';
 import { secrets } from './platform/sdk';
 import { HttpError, deleteDoc, getDoc, isObj, listDocs, nowIso, str, writeDoc, type Doc } from './core';
 import { effectiveAccess, hasPerm, normalizeOrgRole, orgRoute, type OrgContext } from './guards';
@@ -967,6 +971,7 @@ async function alignPosting(ctx: OrgContext, po: Obj, given: Array<{ no: number;
  * realigns posting). The receipt is also written to the receipts register for Inventory, Accounts Payable and audit.
  */
 export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 'procurement' | 'inventory', onlyLines?: Set<number>) {
+    await needDeliverable(ctx.orgId, str(doc.data.vendorId), baseOf(doc.id));
     if ((str(doc.data.poType) || poTypeOf(objs(doc.data.lines))) === 'service') throw new HttpError(409, 'Services are received by the requester and accepted by the cost center owner, not as a delivery.');
     if ((await versionsOf(ctx.orgId, baseOf(doc.id))).some((p) => p.id !== doc.id && str(p.data.status) === 'pending_approval')) throw new HttpError(409, 'An amendment of this order is in approval. Deliveries wait for its decision.');
     // The supplier may still be delivering against the version before: the receiver compares the goods with this one.
@@ -1325,7 +1330,8 @@ export const purchaseOrderRoutes = {
             if (str(d.status) !== 'recommended') throw new HttpError(409, 'Only a recommended quotation can become a requisition.');
             const blocked = waiverBlock(d);
             if (blocked) throw new HttpError(409, blocked);
-            const wait = Number(o(o(d.rules).limits).standstillDays) || 0;
+            await needNoComplaint(ctx.orgId, [qid]);
+            const wait = (await import('./quotations')).standstillOf(d);
             if (wait > 0) {
                 const told = Date.parse(str(o(d.awardNotice).at));
                 if (!Number.isFinite(told)) throw new HttpError(409, 'Tell every supplier that quoted about the outcome first (Quotations, Analysis).');
@@ -1337,6 +1343,8 @@ export const purchaseOrderRoutes = {
             if (str(quote.validUntil) && str(quote.validUntil) < today()) throw new HttpError(409, `The recommended quote expired on ${str(quote.validUntil)}. Ask the supplier for a new quote before raising requisitions.`);
             const vendor = await getDoc(`${vendorsPath(ctx.orgId)}/${str(quote.vendorId)}`);
             if (!vendor || str(vendor.data.status) !== 'approved') throw new HttpError(409, 'The recommended vendor is not an approved vendor.');
+            await needClear(ctx.orgId, vendor);
+            await needConduct(ctx.orgId, vendor);
             const req = await getDoc(`${requirementsPath(ctx.orgId)}/${str(d.requirementId)}`);
             if (!req) throw new HttpError(409, 'The purchase requirement could not be found.');
             const owners = await ownersOf(ctx.orgId);
@@ -1788,6 +1796,7 @@ export const purchaseOrderRoutes = {
             if (str(rqDoc.data.validUntil) && str(rqDoc.data.validUntil) < today()) throw new HttpError(409, `The quote expired on ${str(rqDoc.data.validUntil)}. Suspend the requisition and revise it with a current price first.`);
             const vendor = await getDoc(`${vendorsPath(ctx.orgId)}/${str(rqDoc.data.vendorId)}`);
             if (!vendor || str(vendor.data.status) !== 'approved') throw new HttpError(409, 'The vendor is not an approved vendor.');
+            await needClear(ctx.orgId, vendor);
 
             let bypassNote = '';
             const attach = async (poId: string, build: (rq: Obj) => Obj) =>
@@ -1951,6 +1960,8 @@ export const purchaseOrderRoutes = {
             if (!picked.length || picked.length > 30) throw new HttpError(400, 'Choose 1 to 30 categories or subcategories.');
             const [vendor, scope] = await Promise.all([getDoc(`${vendorsPath(ctx.orgId)}/${vendorId}`), deskScope(ctx)]);
             if (!vendor || str(vendor.data.status) !== 'approved') throw new HttpError(409, 'Choose an approved vendor.');
+            await needClear(ctx.orgId, vendor);
+            await needConduct(ctx.orgId, vendor);
             const registered = objs(vendor.data.scopes);
             const scopes = picked.map((p) => {
                 const hit = registered.find((x) => str(x.kind) === str(p.kind) && str(x.categoryCode) === str(p.categoryCode) && str(x.subcategoryCode) === str(p.subcategoryCode));
@@ -2268,6 +2279,8 @@ export const purchaseOrderRoutes = {
                 const chk = approverCheck(ctx, d);
                 if (!chk.ok) throw new HttpError(403, chk.why || 'You cannot approve this order now.');
                 needLivePrices(ctx, d, 'approved');
+                await needClearId(ctx.orgId, str(d.vendorId));
+                await needNoComplaint(ctx.orgId, objs(d.lines).map((l) => str(l.quotationId)));
                 if (chk.testMode) bypass(ctx, 'prc.po.approver_authority');
                 const cur = currentStep(d)!;
                 const at = nowIso();
@@ -2298,7 +2311,8 @@ export const purchaseOrderRoutes = {
                 }
                 const budget=done?await preparePoApprovalBudget(ctx,doc.id,d,at):null;
                 if(budget)Object.assign(patch,budget.summary);
-                return { patch,atomicWrites:budget?.writes,event: `approved ${cur.level} (${cur.positionTitle})`, note: `${note ? note + ' · ' : ''}Responsibility notice v${RESPONSIBILITY_VERSION} accepted`.slice(0, 300), label: done ? 'Fully approved' : `Approved level ${cur.level}`, result: { done } };
+                const reserved = done && !budget ? await orderReserve(ctx.orgId, doc.id, { ...d, ...patch }, str(ctx.org.data.currencyCode)) : null;
+                return { patch,atomicWrites:budget?.writes ?? (reserved?.writes.length ? reserved.writes : undefined),event: `approved ${cur.level} (${cur.positionTitle})`, note: `${note ? note + ' · ' : ''}Responsibility notice v${RESPONSIBILITY_VERSION} accepted`.slice(0, 300), label: done ? 'Fully approved' : `Approved level ${cur.level}`, result: { done } };
             });
             if (result.done === true) {
                 if (prevId) {
@@ -2371,6 +2385,7 @@ export const purchaseOrderRoutes = {
                 return { patch: { status: 'cancelled', cancelReason: reason,...(request.at?{maintenanceCancellationAcknowledgement:{at:nowIso(),by:ctx.uid,byName:nameOfUser(ctx.me),reason,supplierNotProcessedConfirmed:ctx.body.supplierNotProcessedConfirmed===true}}:{}),...(budget?.summary||{}) },atomicWrites:budget?.writes,event: 'cancelled', note: reason, label: 'Cancelled' };
             });
             await releaseRequisitions(ctx, doc.data, doc.id, 'order cancelled');
+            await settle(ctx.orgId, str(ctx.org.data.currencyCode), objs(doc.data.lines).map((l) => str(l.requirementId)), doc.id);
             const untold = await (await import('./supplierDesk')).tellCancelled(ctx.org, doc.data, doc.id);
             if (untold) await mutate(ctx, 'po', doc.id, 'cancel.notice', async () => ({ patch: { sendError: untold }, event: 'supplier not told of the cancellation', note: untold, label: untold })).catch(() => undefined);
             const cancelled=await getDoc(ordersPath(ctx.orgId)+'/'+doc.id);
@@ -2387,6 +2402,8 @@ export const purchaseOrderRoutes = {
             const method = str(ctx.body.method);
             if (!['email', 'print'].includes(method)) throw new HttpError(400, 'Choose email or print.');
             if (method === 'print' && ctx.body.acknowledge !== true) throw new HttpError(400, 'Confirm that you have printed the order and sent it to the supplier.');
+            await needClearId(ctx.orgId, str(doc.data.vendorId));
+            await needNoComplaint(ctx.orgId, objs(doc.data.lines).map((l) => str(l.quotationId)));
             return sendOrder(ctx, doc.id, method as 'email' | 'print', false);
         }),
     ],

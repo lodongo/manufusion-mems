@@ -1,3 +1,4 @@
+import { SignedCopyButton } from '../SignedCopy';
 import { useMemo, useState } from 'react';
 import { ArrowRight, Plus } from 'lucide-react';
 import { Alert, Field, SelectField } from '../../components/ui';
@@ -107,7 +108,7 @@ function TransferDetail({ r, code, onBack }: { r: Ref; code: string; onBack: () 
         try { setSession(await call('scan-session', { code })); } catch (e) { setSerr(e instanceof Error ? e.message : 'Could not open the scanner.'); }
     };
     return <div className='space-y-3'>
-        <button type='button' onClick={onBack} className='min-h-11 text-sm text-soft'>← Transfers</button>
+        <div className='flex items-center justify-between gap-2'><button type='button' onClick={onBack} className='min-h-11 text-sm text-soft'>← Transfers</button><SignedCopyButton kind='asset_transfer' id={d.code} label='Signed copy' /></div>
         <Panel title={`${d.code} · ${r.types[d.type] ?? d.type}`} note={`Requested by ${d.createdByName} · ${fmtDate(d.createdAt)} · planned ${d.plannedDate}${d.returnDate ? ` · back by ${d.returnDate}` : ''}`} action={<Badge tone={st[1]}>{st[0]}</Badge>}>
             <p className='flex flex-wrap items-center gap-2 text-sm text-ink'>{d.fromLabel}<ArrowRight aria-hidden className='h-4 w-4 text-muted' />{d.toLabel}{d.toLocationDetail ? ` (${d.toLocationDetail})` : ''}</p>
             <p className='whitespace-pre-line text-sm text-soft'>{d.note}</p>

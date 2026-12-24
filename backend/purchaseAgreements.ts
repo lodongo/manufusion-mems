@@ -1,3 +1,5 @@
+import { needClear } from './supplierScreening';
+import { needConduct } from './supplierConduct';
 import { createHash } from 'node:crypto';
 import { secrets, storage } from './platform/sdk';
 import { HttpError, deleteDoc, getDoc, isObj, listDocs, nowIso, randomId, rateLimit, str, writeDoc, type Doc } from './core';
@@ -192,6 +194,8 @@ async function approvedVendor(ctx: OrgContext, id: string): Promise<Doc> {
     if (!/^VND\d{6}$/.test(id)) throw new HttpError(400, 'Choose an approved supplier.');
     const v = await getDoc(`${vendorsPath(ctx.orgId)}/${id}`);
     if (!v || str(v.data.status) !== 'approved') throw new HttpError(409, 'The supplier must be approved in Procurement › Vendors.');
+    await needClear(ctx.orgId, v);
+    await needConduct(ctx.orgId, v);
     return v;
 }
 const published = (m: Doc | null) => !!m && !!str(m.data.materialNumber) && ['approved', 'active'].includes(str(m.data.status).toLowerCase());

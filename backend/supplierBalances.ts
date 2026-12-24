@@ -1,3 +1,4 @@
+import { needClear } from './supplierScreening';
 import { HttpError, getDoc, listDocs, nowIso, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { bypass } from './testModeCore';
@@ -176,6 +177,7 @@ export const supplierBalanceRoutes = {
                 if (involved.includes(ctx.uid) && !bypass(ctx, 'ap.advance_independence')) throw new HttpError(403, 'You asked for or approved this advance, so someone else must pay it.');
                 const [vendor, po] = await Promise.all([getDoc(`${vendorsPath(ctx.orgId)}/${str(d.vendorId)}`), loadOrder(ctx.orgId, str(d.poId))]);
                 if (!vendor || str(vendor.data.status) !== 'approved' || !bankVerified(vendor.data)) throw new HttpError(409, 'The supplier must be approved and its bank details verified before anything is paid.');
+                await needClear(ctx.orgId, vendor);
                 if (str(o(d.security).expiry) <= day()) throw new HttpError(409, 'The security has expired, so the advance cannot be paid.');
                 if (!['open', 'sent', 'partial'].includes(str(po.data.status))) throw new HttpError(409, `The order is ${str(po.data.status)}, so the advance is not paid.`);
                 if ((await financeState(ctx.orgId, leId)) !== 'live') throw new HttpError(409, 'Finance is not live for this legal entity, so an advance cannot be paid from MEMS.');

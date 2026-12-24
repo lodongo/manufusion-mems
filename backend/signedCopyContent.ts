@@ -1,4 +1,4 @@
-import { HttpError, getDoc, isObj, str as textOf, type Doc } from './core';
+import { HttpError, getDoc, isObj, listDocs, str as textOf, type Doc } from './core';
 import { runAs, type OrgContext } from './guards';
 import type { Paper, PaperApproval, PaperSection } from './paperPdf';
 
@@ -9,6 +9,7 @@ import type { Paper, PaperApproval, PaperSection } from './paperPdf';
 type Obj = Record<string, unknown>;
 /** Numbers are printed too: line numbers, days and scores are not text in the records. */
 const str = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? String(v) : textOf(v));
+const strs = (v: unknown) => (Array.isArray(v) ? v.map(str).filter(Boolean).join(', ') : '');
 const o = (v: unknown): Obj => (isObj(v) ? v : {});
 const objs = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter(isObj) : []);
 const n = (v: unknown) => Number(v) || 0;
@@ -21,7 +22,7 @@ type State = { state: Paper['state']; mark: string };
 const FINAL: State = { state: 'final', mark: '' };
 const judge = (status: string, final: string[], dead: Record<string, string>, waiting = 'Not approved'): State => (final.includes(status) ? FINAL : status in dead ? { state: 'void', mark: dead[status] } : { state: 'pending', mark: waiting });
 
-interface KindDef { label: string; path: (orgId: string, id: string) => string; judge: (d: Obj, id: string) => State; read: (ctx: OrgContext, id: string) => Promise<Omit<Paper, 'state' | 'mark' | 'kindLabel'>>; status: (d: Obj) => Promise<string> }
+interface KindDef { label: string; path: (orgId: string, id: string) => string; judge: (d: Obj, id: string) => State; read: (ctx: OrgContext, id: string) => Promise<Omit<Paper, 'state' | 'mark' | 'kindLabel'>>; status: (d: Obj) => Promise<string>; /** For records whose state is spread over several documents. */ live?: (orgId: string, id: string) => Promise<State & { statusLabel: string }> }
 const root = (orgId: string) => `organizations/${orgId}`;
 
 const orderJudge = (d: Obj): State => (str(d.status) === 'superseded' ? { state: 'void', mark: `Replaced by ${str(d.supersededBy).match(/V\d+$/)?.[0] ?? 'a newer version'}` } : judge(str(d.status), ['open', 'sent', 'partial', 'full'], { cancelled: 'Cancelled', rejected: 'Rejected', returned: 'Returned, not valid' }));
@@ -212,6 +213,100 @@ const DEFS: Record<string, KindDef> = {
     },
 };
 
+type Routes = Record<string, Array<(ctx: never) => Promise<unknown>>>;
+/** Reads through the route of a large module without pulling that module into the web type check. */
+const throughRoute = async (ctx: OrgContext, file: string, table: string, route: string, body: Obj) => ((await runAs(ctx, ((await import(file)) as Record<string, Routes>)[table][`POST /api/org/${route}`] as never, body)) as Obj);
+const nameIn = async (uid: string) => { const u = uid ? await getDoc(`users/${uid}`) : null; return u ? [str(u.data.firstName), str(u.data.lastName)].filter(Boolean).join(' ') || str(u.data.email) : ''; };
+const yes = (v: unknown) => (v === true ? 'Yes' : 'No');
+Object.assign(DEFS, {
+    asset_transfer: {
+        label: 'Asset transfer', path: (org, id) => `${root(org)}/ast_transfers/${id}`,
+        judge: (d) => judge(str(d.status), ['approved', 'in_transit', 'on_loan', 'returning', 'completed'], { rejected: 'Rejected', cancelled: 'Cancelled' }),
+        status: async (d) => { const { TRANSFER_STATUS } = await import('./astControlModel'); return TRANSFER_STATUS[str(d.status)]?.[0] ?? str(d.status); },
+        read: async (ctx, id) => {
+            const v = await throughRoute(ctx, './astTransfers', 'astTransferRoutes', 'ast/transfers/get', { code: id });
+            const given = ([['Released', 'At the source', o(v.release)], ['Accepted', 'At the destination', o(v.acceptance)]] as Array<[string, string, Obj]>).filter(([, , x]) => str(x.at)).map(([level, role, x]) => ({ level, role, name: str(x.byName), at: str(x.at) })), approvals = [...given, ...steps(o(v.approval).steps)];
+            return {
+                number: id, title: `${str(v.fromLabel)} to ${str(v.toLabel)}`, party: '', statusLabel: await DEFS.asset_transfer.status(v), approvals, finalApproval: last(approvals),
+                sections: [
+                    { heading: 'Transfer', facts: [['Kind', ({ move: 'Permanent move', loan: 'Loan', repair: 'Repair' } as Record<string, string>)[str(v.kind)] ?? str(v.kind)], ['From', str(v.fromLabel)], ['To', str(v.toLabel)], ['New custodian', await nameIn(str(v.toCustodian))], ['Planned date', str(v.plannedDate)], ['Return date', str(v.returnDate)], ['Asked by', `${str(v.createdByName)}, ${when(v.createdAt)}`], ['Reason', str(v.note)], ...(n(v.value) ? [['Carrying amount', money(v.value)] as [string, string]] : [])] },
+                    { heading: 'Assets', table: { head: ['Asset', 'Name', 'Serial number'], widths: [90, 290, 130], body: objs(v.assets).map((a) => [str(a.tag), str(a.name), str(a.serial) || str(a.serialNumber)]) } },
+                    { heading: 'Record', table: { head: ['When (UTC)', 'Who', 'What', 'Note'], widths: [95, 115, 80, 220], body: objs(v.history).map((h) => [when(h.at), str(h.byName), str(h.action), str(h.note)]) } },
+                ],
+            };
+        },
+    },
+    work_order: {
+        label: 'Maintenance work order', path: (org, id) => `${root(org)}/work_orders/${id}`,
+        judge: (d) => judge(str(d.status), ['verified', 'closed'], { cancelled: 'Cancelled' }, 'Work not verified'), status: async (d) => ({ planning: 'In planning', plan_ready: 'Plan ready for release', released: 'Ready, waiting for a window', scheduled: 'Scheduled', in_progress: 'In progress', completed: 'Completed, to be verified', verified: 'Verified', closed: 'Closed', cancelled: 'Cancelled' })[str(d.status)] ?? str(d.status),
+        read: async (ctx, id) => {
+            const v = await throughRoute(ctx, './maintenance', 'maintenanceRoutes', 'mnt/wo/get', { code: id }), s = o(v.safety), c = o(v.completion), f = o(v.verification);
+            const approvals = [{ level: 'Released', role: 'Maintenance', name: str(v.releasedByName), at: str(v.releasedAt) }, { level: 'Completed', role: 'Performed by', name: str(c.completedByName), at: str(c.completedAt) }, { level: 'Verified', role: str(f.typeLabel) || 'Verifier', name: str(f.byName), at: str(f.at) }].filter((a) => a.at);
+            const checked = approvals.find((a) => a.level === 'Verified');
+            return {
+                number: id, title: str(v.title), party: str(v.equipmentName) || str(v.assetName) || str(v.locationName), statusLabel: str(v.statusLabel) || str(v.status), approvals, finalApproval: checked ? { name: checked.name, role: checked.role, at: checked.at } : null,
+                sections: [
+                    { heading: 'Work', facts: [['Request', str(v.wrCode)], ['Type', str(v.workTypeLabel) || str(v.maintenanceTypeLabel)], ['Priority', str(v.priorityLabel)], ['Planned by', str(v.plannedByName)], ['Supervisor', str(v.supervisorName)], ['Assigned to', objs(v.assignees).map((a) => str(a.name)).join(', ')], ['Started', when(v.startedAt)], ['Description', str(v.description)]] },
+                    { heading: 'Safety', facts: [['Risk', str(s.riskLabel)], ['Isolation needed', yes(s.isolation)], ['Hazards', strs(s.hazards)], ['Permits', strs(s.permits)], ['Protective equipment', strs(s.ppe)], ['Controls', str(s.controls)], ['Assessed by', str(s.assessedByName) ? `${str(s.assessedByName)}, ${when(s.assessedAt)}` : '']] },
+                    { heading: 'Tasks', table: { head: ['No', 'Task', 'Discipline', 'Hours'], widths: [28, 330, 100, 52], right: [3], body: (objs(v.tasks).length ? objs(v.tasks) : objs(v.assessmentTasks)).map((t, i) => [String(i + 1), str(t.description) || str(t.name), str(t.disciplineLabel), n(t.hours) || n(t.estimatedHours) ? num(t.hours ?? t.estimatedHours, 2) : '']) } },
+                    { heading: 'Parts used', table: { head: ['Part', 'Quantity', 'Unit'], widths: [360, 80, 70], right: [1], body: objs(v.sparesUsed).map((x) => [str(x.description) || str(x.name), num(x.qty), str(x.uom)]) } },
+                    { heading: 'Result', facts: [['Findings', str(c.findings)], ['Cause', str(c.rootCauseLabel)], ['Solution', str(c.solutionLabel)], ['Outcome', str(c.outcomeLabel)], ['Downtime', n(c.actualDowntimeHours) ? `${num(c.actualDowntimeHours, 2)} h` : ''], ['Verification note', str(f.note)], ['Closing note', str(v.closeNote)]] },
+                ],
+            };
+        },
+    },
+    safety_plan: {
+        label: 'Equipment task safety plan', path: (org, id) => `${root(org)}/structure/${id}`, judge: () => FINAL, status: async () => '',
+        live: async (orgId, id) => {
+            const t = (await listDocs(`${root(orgId)}/equipment_task_register/${id}/tasks`)).filter((d) => d.data.active !== false), open = t.filter((d) => str(d.data.verificationStatus) !== 'verified' || n(d.data.verifiedRevision) !== n(d.data.version)).length;
+            return t.length && !open ? { ...FINAL, statusLabel: `All ${t.length} tasks verified` } : { state: 'pending', mark: 'Not fully verified', statusLabel: t.length ? `${open} of ${t.length} tasks not verified` : 'No task recorded' };
+        },
+        read: async (ctx, id) => {
+            const v = await throughRoute(ctx, './safEquipment', 'safEquipmentRoutes', 'saf/equipment-tasks/read', { workCenterId: id }), tasks = objs(v.tasks), hazards = new Map(objs(v.hazards).map((h) => [str(h.code), str(h.label)]));
+            const approvals = (await Promise.all(tasks.filter((t) => str(t.verificationStatus) === 'verified').map(async (t) => ({ level: str(t.displayCode) || str(t.taskId), role: 'Safety verifier', name: await nameIn(str(t.assessmentVerifiedBy)), at: str(t.assessmentVerifiedAt) })))).filter((a) => a.at);
+            return {
+                number: id, title: str(v.equipmentName), party: '', statusLabel: (await DEFS.safety_plan.live!(ctx.orgId, id)).statusLabel, approvals, finalApproval: last(approvals),
+                sections: [
+                    { heading: 'Tasks', table: { head: ['Task', 'Activity class', 'Permits', 'Assessed', 'Verified'], widths: [200, 80, 90, 70, 70], body: tasks.map((t) => [`${str(t.displayCode) || str(t.taskId)} ${str(t.name)}`, strs(t.classCodes), strs(t.permitCodes), when(t.assessmentCompletedAt).slice(0, 10), str(t.verificationStatus) === 'verified' ? when(t.assessmentVerifiedAt).slice(0, 10) : 'No']) } },
+                    ...tasks.filter((t) => objs(t.rows).length).map((t) => ({ heading: `${str(t.displayCode) || str(t.taskId)} ${str(t.name)}`, table: { head: ['Hazard', 'Risk before', 'Controls', 'Risk after'], widths: [140, 70, 230, 70], body: objs(t.rows).map((r) => [hazards.get(str(r.hazard)) || str(r.hazard), str(o(r.before).band) || str(o(r.before).tolerability), Array.isArray(r.controls) ? (r.controls as unknown[]).map((x) => (typeof x === 'string' ? x : str(o(x).label) || str(o(x).code))).join(', ') : '', str(o(r.after).band) || str(o(r.after).tolerability)]) } })),
+                ],
+            };
+        },
+    },
+    lockout: {
+        label: 'Lockout program', path: (org, id) => `${root(org)}/structure/${id}`, judge: () => FINAL, status: async () => '',
+        // The register is recorded by the assessor and has no separate approval, so a copy never claims one.
+        live: async (orgId, id) => { const d = (await getDoc(`${root(orgId)}/equipment_energy_sources/${id}`))?.data; return { state: 'pending', mark: 'Recorded, not separately approved', statusLabel: d ? `Register version ${n(d.version)}, ${when(d.updatedAt)}` : 'Nothing recorded' }; },
+        read: async (ctx, id) => {
+            const v = await throughRoute(ctx, './safEquipment', 'safEquipmentRoutes', 'saf/equipment-energy/read', { workCenterId: id });
+            return {
+                number: id, title: str(v.equipmentName), party: '', statusLabel: (await DEFS.lockout.live!(ctx.orgId, id)).statusLabel, approvals: [], finalApproval: null,
+                sections: [
+                    { heading: 'Energy points', table: { head: ['Tag', 'Energy', 'State', 'Still missing'], widths: [90, 160, 80, 180], body: objs(v.items).map((x) => [str(x.tag) || 'Not tagged', str(x.label), str(x.status), Array.isArray(x.issues) ? x.issues.map(str).join('; ') : '']) } },
+                    ...objs(v.items).filter((x) => Array.isArray(x.procedureSteps) && x.procedureSteps.length).map((x) => ({ heading: `${str(x.tag)} ${str(x.label)}`.trim(), text: [...(x.procedureSteps as unknown[]).map((q, i) => `${i + 1}. ${str(q)}`), str(x.verification) ? `Check zero energy: ${str(x.verification)}` : ''].filter(Boolean).join('\n') })),
+                ],
+            };
+        },
+    },
+    form_record: {
+        label: 'Digital form', path: (org, id) => `${root(org)}/drkms_form_records/${id}`, judge: () => FINAL, status: async () => '',
+        live: async (orgId, id) => {
+            const p = `${root(orgId)}/drkms_form_records/${id}`, d = (await getDoc(p))?.data, s = await listDocs(`${p}/signatures`), left = s.filter((x) => str(x.data.status) !== 'signed').length, reviewed = str(d?.status) === 'technical_reviewed';
+            return reviewed && s.length && !left ? { ...FINAL, statusLabel: `Reviewed and signed by ${s.length}` } : { state: 'pending', mark: reviewed ? 'Signatures missing' : 'Not reviewed', statusLabel: reviewed ? `${left || 'No'} signature(s) ${left ? 'missing' : 'asked for'}` : 'Draft or in review' };
+        },
+        read: async (ctx, id) => {
+            const h = await throughRoute(ctx, './drkmsForms', 'drkmsFormRoutes', 'drkms/forms/records/history', { recordId: id }), d = (await getDoc(`${root(ctx.orgId)}/drkms_form_records/${id}`))?.data ?? {}, t = (await getDoc(`${root(ctx.orgId)}/drkms_form_templates/${str(d.templateId)}`))?.data ?? {};
+            const values = o(d.values), approvals: PaperApproval[] = [];
+            if (str(d.status) === 'technical_reviewed') approvals.push({ level: 'Reviewed', role: 'Technical reviewer', name: await nameIn(str(d.reviewedBy)), at: str(d.reviewedAt) });
+            for (const s of objs(h.signatures)) if (str(s.status) === 'signed') approvals.push({ level: 'Signed', role: str(s.label), name: await nameIn(str(s.signerUid)), at: str(s.signedAt) });
+            return {
+                number: id, title: str(d.templateTitle) || str(t.title), party: '', statusLabel: (await DEFS.form_record.live!(ctx.orgId, id)).statusLabel, approvals, finalApproval: last(approvals),
+                sections: [{ heading: 'Form', facts: [['Filled in by', await nameIn(str(d.createdBy))], ['Submitted', when(d.submittedAt)], ...objs(t.fields).filter((f) => { const w = o(f.visibleWhen); return !str(w.fieldCode) || values[str(w.fieldCode)] === w.equals; }).map((f): [string, string] => [str(f.label), values[str(f.code)] === true ? 'Yes' : values[str(f.code)] === false ? 'No' : str(values[str(f.code)]) || '(not completed)'])] }],
+            };
+        },
+    },
+} satisfies Record<string, KindDef>);
+
 /** The controlled purchase documents share one shape, so one definition serves all nine. */
 async function controlDef(kind: string): Promise<KindDef | null> {
     const { KINDS, kindPath } = await import('./purchaseDocs');
@@ -251,8 +346,8 @@ export async function readPaper(ctx: OrgContext, kind: string, id: string): Prom
     let doc = await getDoc(def.path(ctx.orgId, id));
     if (!doc && kind === 'order') { const { resolvePo } = await import('./purchaseOrders'); doc = await resolvePo(ctx.orgId, id); }
     if (!doc) throw new HttpError(404, 'Document not found.');
-    const st = def.judge(doc.data, doc.id);
-    return { ...view, kindLabel: def.label, ...(st.state === 'final' && !view.finalApproval ? { state: 'pending', mark: 'No approval on record' } : st) };
+    const st: State = def.live ? await def.live(ctx.orgId, doc.id) : def.judge(doc.data, doc.id);
+    return { ...view, kindLabel: def.label, ...(st.state === 'final' && !view.finalApproval ? { state: 'pending', mark: 'No approval on record' } : { state: st.state, mark: st.mark }) };
 }
 /** The order as its supplier may see it: no internal approver names beyond the final approval, budgets or cost centers. */
 export function supplierPaper(order: Doc, orgCurrency: string): Paper {
@@ -263,5 +358,6 @@ export function supplierPaper(order: Doc, orgCurrency: string): Paper {
 export async function liveState(orgId: string, kind: string, id: string): Promise<{ statusLabel: string; state: string; mark: string; replacedBy: string }> {
     const def = await defOf(kind), doc = def ? await getDoc(def.path(orgId, id)) : null;
     if (!def || !doc) return { statusLabel: 'Not found any more', state: 'void', mark: 'Not found', replacedBy: '' };
+    if (def.live) return { replacedBy: '', ...(await def.live(orgId, id)) };
     return { statusLabel: await def.status(doc.data), ...def.judge(doc.data, id), replacedBy: str(doc.data.supersededBy) || str(doc.data.nextVersion) };
 }

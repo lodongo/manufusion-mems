@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { approvalDays, escalateHours, pricesEnd, pricesExpired, supplierSync, versionDiff, versionUnconfirmed } from '../src/shared/purchaseTiming';
-import { printable } from './paperPdf';
+import { printable } from './paperFonts';
 
 const line = { no: 1, itemName: 'Pump', quantity: 2, unit: 'EA', netUnitPrice: 100, quoteValidUntil: '2026-06-10' };
 
@@ -42,4 +42,4 @@ test('differences between versions name every added, removed and changed line', 
     assert.deepEqual(d.map((x) => [x.no, x.what]), [[1, 'changed'], [2, 'removed'], [3, 'added']]);
     assert.deepEqual(d[0].changes, [{ label: 'Quantity', from: '2 EA', to: '1 EA' }, { label: 'Price', from: 'KES 100', to: 'KES 90' }]);
 });
-test('names keep their letters in the PDF or lose only the accent', () => assert.equal(printable('Ngũgĩ Ọlá – Ñandú 5\u202f000'), 'Ngugi Olá – Ñandú 5 000'));
+test('names keep their letters in the PDF', () => assert.equal(printable('Ngũgĩ Ọlá 5\u202f000 \u{1F600}'), 'Ngũgĩ Ọlá 5 000 ?'));
