@@ -367,7 +367,7 @@ export function gateChecks(p: Obj, all: Entry[], lists: PrjLists, today: string)
         add('team', 'Sponsor and project manager assigned', !!s(obj(p.sponsor).uid) && !!s(obj(p.manager).uid));
         add('wbs', 'Work breakdown structure with budgets', wbs.length > 0 && wbs.some((w) => n(w.budget) > 0));
     }
-    if (phase === 'sourcing') add('sourced', 'Tender recommended or awarded, or a contract submitted', all.some((e) => (e.type === 'tender' && ['recommended', 'pending_approval', 'awarded'].includes(e.status)) || (e.type === 'contract' && ['pending_approval', 'active'].includes(e.status))));
+    if (phase === 'sourcing') add('sourced', 'A purchase recommended for award, or a contract signed', p.sourced === true || all.some((e) => (e.type === 'tender' && ['recommended', 'pending_approval', 'awarded'].includes(e.status)) || (e.type === 'contract' && ['pending_approval', 'active'].includes(e.status))));
     if (phase === 'award') {
         add('contract', 'At least one contract signed and active', has('contract', ['active']));
         const mains = all.filter((e) => e.type === 'contract' && e.status === 'active' && n(e.data.perfSecurityPct) > 0);

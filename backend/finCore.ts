@@ -591,6 +591,7 @@ export const ROLES: Array<{ code: string; label: string; statement: 'BS' | 'PL';
     { code: 'CONSUMPTION', label: 'Material consumption', statement: 'PL', required: true, note: 'Debited when stock is issued to a cost center.' },
     { code: 'MAINT_CONSUMPTION', label: 'Maintenance spares consumption', statement: 'PL', required: false, note: 'Debited when stock is issued to a work order. Falls back to material consumption.' },
     { code: 'ASSET_CLEARING', label: 'Assets received (clearing)', statement: 'BS', required: true, note: 'Debited when an asset is received, until Asset Finance capitalises it.' },
+    { code: 'FIXED_ASSET', label: 'Fixed assets (cost)', statement: 'BS', required: false, note: 'Debited when received assets are capitalized. Use an account rule for each asset category that has its own account.' },
     { code: 'OPENING_BALANCE', label: 'Opening balance clearing', statement: 'BS', required: true, note: 'Credited when stock that existed at go-live is valued.' },
     { code: 'STOCK_DIFF', label: 'Stock count differences', statement: 'PL', required: true, note: 'Stock take losses and gains.' },
     { code: 'RECON_DIFF', label: 'Reconciliation differences', statement: 'PL', required: true, note: 'Approved differences found by period-end reconciliation.' },
@@ -611,6 +612,7 @@ export const TXNS: Array<{ code: string; label: string; debit: string; credit: s
     { code: 'GR_STOCK', label: 'Goods receipt into a warehouse', debit: 'INVENTORY', credit: 'GRIR', live: true, taxStage: 'purchase', source: 'Purchase order delivery' },
     { code: 'GR_DIRECT', label: 'Goods receipt direct to a cost center', debit: 'Line GL account', credit: 'GRIR', live: true, taxStage: 'purchase', source: 'Purchase order delivery' },
     { code: 'GR_ASSET', label: 'Asset receipt', debit: 'ASSET_CLEARING', credit: 'GRIR', live: true, taxStage: 'purchase', source: 'Purchase order delivery' },
+    { code: 'AST_CAPITALIZE', label: 'Asset capitalization', debit: 'FIXED_ASSET', credit: 'ASSET_CLEARING', live: true, taxStage: '', source: 'Approved capitalization of received assets' },
     { code: 'SVC_ACCEPT', label: 'Service accepted by the cost center owner', debit: 'Line GL account', credit: 'GRIR', live: true, taxStage: 'purchase', source: 'Service receipt' },
     { code: 'GI_CC', label: 'Goods issue to a cost center', debit: 'CONSUMPTION', credit: 'INVENTORY', live: true, taxStage: '', source: 'Goods issue' },
     { code: 'GI_WO', label: 'Goods issue to a work order', debit: 'MAINT_CONSUMPTION', credit: 'INVENTORY', live: true, taxStage: '', source: 'Goods issue' },
@@ -880,6 +882,12 @@ async function glTxnRemovals(orgId: string, leId: string): Promise<(account: str
 
 /** Validates and posts one journal entry with its balances (and stock valuation) in a single atomic commit. */
 export async function post(ctx: OrgContext, input: PostInput): Promise<Posted> {
+    // A test purchase never reaches the ledger or the stock: only its own record is updated.
+    if (ctx.testRecord === true) {
+        const id = `TEST-${hashKey(input.sourceKey).slice(0, 12)}`;
+        if (input.extraForJournal) await commit(await input.extraForJournal(id));
+        return { id, reused: false, fy: 0, period: 0 };
+    }
     const keyId = hashKey(`${input.sourceKey}`);
     for (let attempt = 0; attempt < 3; attempt++) {
         const existing = await getDoc(P(ctx.orgId).postkey(keyId));

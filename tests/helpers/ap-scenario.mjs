@@ -22,7 +22,10 @@ seed(r + '/procurement_orders/PO00000001', {
     charges: [], deliveries: [], history: [],
 });
 const pdf = { name: 'dn.pdf', type: 'application/pdf', data: 'data:application/pdf;base64,JVBERi0xLjQK' };
-const ctx = (uid, body, extra = {}) => ({ uid, orgId: org, role: 'org_super_admin', org: snapshot(r), me: { id: uid, data: { firstName: uid } }, permissions: ['*'], directPermissions: ['*'], grants: [], actor: { uid, email: uid + '@x.test', role: 'org_super_admin', orgId: org }, meta: { ip: 't', userAgent: 't' }, body, claims: { email: uid + '@x.test' }, bypassed: [], ...extra });
+// Real purchases are approved by the people the chart of authority names; test mode cannot stand in for them.
+seed(r + '/positions/ROL_CLERK', { title: 'Clerk', parentCode: 'ROL_MGR' }); seed(r + '/positions/ROL_MGR', { title: 'Finance manager' });
+for (const [u, positionCode] of [['SPEC', 'ROL_CLERK'], ['CONTROLLER', 'ROL_MGR']]) seed('users/' + u, { orgId: org, firstName: u, status: 'active', assignments: [{ type: 'primary', positionCode }] });
+const ctx = (uid, body, extra = {}) => ({ uid, orgId: org, role: 'org_super_admin', org: snapshot(r), me: snapshot('users/' + uid) ?? { id: uid, data: { firstName: uid } }, permissions: ['*'], directPermissions: ['*'], grants: [], actor: { uid, email: uid + '@x.test', role: 'org_super_admin', orgId: org }, meta: { ip: 't', userAgent: 't' }, body, claims: { email: uid + '@x.test' }, bypassed: [], ...extra });
 const call = (path, uid, body, extra) => apRoutes['POST ' + path][0](ctx(uid, body, extra));
 
 const pending = await call('/api/org/inventory/receipts/pending', 'STORE', {});
@@ -64,10 +67,10 @@ po = snapshot(r + '/procurement_orders/PO00000001').data;
 assert.equal(po.deliveries[0].invoiceId, '');
 assert.equal(po.lines[0].invoicedQty, 0);
 
-const adj = await call('/api/org/fin/ap/adjust/request', 'SPEC', { poId: 'PO00000001', deliveryId: po.deliveries[0].id, kind: 'reverse', lines: [{ no: 10, qty: 1 }], reason: 'One bearing was found damaged on unpacking' }, { testMode: true });
+const adj = await call('/api/org/fin/ap/adjust/request', 'SPEC', { poId: 'PO00000001', deliveryId: po.deliveries[0].id, kind: 'reverse', lines: [{ no: 10, qty: 1 }], reason: 'One bearing was found damaged on unpacking' });
 assert.match(adj.id, /^RAD_\d{8}$/);
 await assert.rejects(() => call('/api/org/fin/ap/adjust/decide', 'SPEC', { id: adj.id, action: 'approve' }), /approved by|someone else/i);
-const done = await call('/api/org/fin/ap/adjust/decide', 'CONTROLLER', { id: adj.id, action: 'approve' }, { testMode: true });
+const done = await call('/api/org/fin/ap/adjust/decide', 'CONTROLLER', { id: adj.id, action: 'approve' });
 assert.equal(done.status, 'done');
 po = snapshot(r + '/procurement_orders/PO00000001').data;
 assert.equal(po.lines[0].receivedQty, 3);

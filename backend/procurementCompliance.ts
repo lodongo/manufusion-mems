@@ -9,6 +9,10 @@ import { screeningsPath } from './supplierScreening';
 import { conductPath, highRisk, signedNow } from './supplierConduct';
 import { complaintsPath } from './publicTenders';
 import { bankVerified } from './vendors';
+import { isTest } from './testRecords';
+import { withKinds } from './purchaseKinds';
+import { classOf } from '../src/shared/purchaseKinds';
+import { receiptFacts } from './investmentPurchases';
 
 // ---------------------------------------------------------------------------
 // Requirement, control, evidence. Every figure is counted from the live records of the organization when the page opens,
@@ -23,7 +27,7 @@ export interface Fact { mark: Mark; text: string; count: number; gaps: number }
 const fact = (count: number, gaps: number, text: string, empty = 'No record yet'): Fact => ({ mark: gaps ? 'attention' : count ? 'ok' : 'none', text: count || gaps ? text : empty, count, gaps });
 
 export async function evidence(orgId: string): Promise<Record<Evidence, Fact>> {
-    const root = `organizations/${orgId}`, at = (c: string) => listDocs(`${root}/${c}`);
+    const root = `organizations/${orgId}`, at = (c: string) => listDocs(`${root}/${c}`).then((d) => d.filter((x) => !isTest(x.data)));
     const [vendors, evals, screens, lists, conduct, insp, rets, orders, cases, notices, complaints, rules, copies, commits, reqs, entities] = await Promise.all([at('vendors'), at('srm_evaluations'), listDocs(screeningsPath(orgId)), listState(), listDocs(conductPath(orgId)), at('goods_inspections'), at('supplier_returns'), at('procurement_orders'), at('procurement_quotations'), at('tender_notices'), listDocs(complaintsPath(orgId)), at('procurement_rules'), at('signed_copies'), at('corp_budget_commitments'), at('procurement_requirements'), at('structure')]);
     const live = vendors.filter((v) => str(v.data.status) === 'approved'), by = (d: Doc[]) => new Map(d.map((x) => [x.id, x.data])), sc = by(screens), co = by(conduct), today = new Date().toISOString().slice(0, 10);
     const is = (d: Doc[], ...s: string[]) => d.filter((x) => s.includes(str(x.data.status))).length;
@@ -35,7 +39,10 @@ export async function evidence(orgId: string): Promise<Record<Evidence, Fact>> {
     const sealed = cases.filter((c) => o(c.data.review).sealed === true), opened = sealed.filter((c) => objs(o(c.data.opening).confirmations).length).length, told = cases.filter((c) => str(o(c.data.awardNotice).at)).length;
     const open = is(complaints, 'open'), held = reqs.filter((r) => ['approved', 'acknowledged'].includes(str(r.data.status))), none = held.filter((r) => Array.isArray(o(r.data.budgetReserve).missing) && (o(r.data.budgetReserve).missing as unknown[]).length).length, reserved = commits.filter((c) => str(c.data.status) === 'reserved').length;
     const les = entities.filter((e) => str(e.data.level) === 'legal_entity' && str(e.data.status) !== 'inactive').length, verified = rules.filter((r) => Number(r.data.version) > 0).length;
+    const full = cases.filter((c) => isObj(c.data.rfp)), scoredOffers = full.filter((c) => str(o(c.data.rfp).techDoneAt)).length, got = await receiptFacts(orgId), untyped = (await withKinds(orgId, placed)).filter((p) => !classOf(p.data).typeLabel).length;
     return {
+        proposals: fact(full.length, 0, `${full.length} full proposal(s), ${scoredOffers} scored before the prices`), assets: fact(got.units, got.units - got.registered, `${got.registered} of ${got.units} units received have an asset record, ${got.capitalized} are in fixed assets`),
+        types: fact(placed.length, untyped, untyped ? `${untyped} of ${placed.length} orders in force without a type` : `All ${placed.length} orders in force have a type and a source`),
         vendors: fact(live.length, expired, `${live.length} approved, ${expired} with an expired document`), evaluations: fact(scored.size, 0, `${scored.size} of ${live.length} approved suppliers evaluated`),
         screening: fact(live.length, bad, bad ? `${live.length - bad} clear, ${bad} waiting, blocked or not compared` : `All ${live.length} approved suppliers are clear`), lists: fact(lists.sources.filter((s) => s.version).length, lists.sources.filter((s) => s.stale).length, `${lists.sources.filter((s) => !s.stale).length} of ${lists.sources.length} lists loaded in the last 3 days`),
         conduct: fact(signed, live.length - signed, `${signed} of ${live.length} approved suppliers signed`), questionnaire: fact(high.length, high.length - reviewed, `${reviewed} of ${high.length} high-risk suppliers reviewed`, 'No high-risk supplier'),

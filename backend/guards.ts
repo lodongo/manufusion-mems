@@ -468,6 +468,8 @@ export interface OrgContext extends SecureContext {
     testMode?: boolean;
     /** Controls relaxed in this request (audited after success). */
     bypassed?: string[];
+    /** Set once this request works on a test purchase (backend/testRecords.ts). */
+    testRecord?: boolean;
 }
 
 /**

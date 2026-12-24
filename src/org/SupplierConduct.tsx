@@ -24,6 +24,7 @@ interface ListData { rows: Row[]; can: { send: boolean; review: boolean } }
 interface Detail extends Omit<Row, 'email' | 'signedAt' | 'sentAt'> {
     version: number; clauses: Array<{ title: string; text: string }>; questions: Question[]; codeBy: { name: string; title: string; at: string; how: string }; paper: { byName: string; at: string; signer: string; fileId: string } | null;
     answersGiven: Array<{ id: string; answer: Answer; note: string; fileId: string }>; files: Array<{ id: string; name: string }>; answeredBy: string; answeredAt: string; refused: string[]; missed: string[]; reviewNote: string; returnReason: string; history: Array<{ at: string; byName: string; action: string; note: string }>;
+    ownersDeclared: Array<{ name: string; role: string; kind: string; country: string; share: number | null }>; ownersBy: string;
     can: { send: boolean; paper: boolean; acceptPaper: boolean; review: boolean }; why: string;
 }
 const COLS: Array<Column<Row>> = [
@@ -61,6 +62,7 @@ function DetailView({ id }: { id: string }) {
     const [refused, setRefused] = useState<string[]>([]);
     const [note, setNote] = useState('');
     const [paper, setPaper] = useState(false);
+    const confirm = useConfirm();
     const [busy, setBusy] = useState(false);
     const [notice, setNotice] = useState('');
     const [problem, setProblem] = useState('');
@@ -103,6 +105,12 @@ function DetailView({ id }: { id: string }) {
                 </div>
             </Section>}
             {d.history.length > 0 && <Section title='History'><ul className='space-y-2 text-sm'>{d.history.map((h, i) => <li key={i}><p className='text-ink'>{h.action}, {h.byName}</p><p className='text-xs text-muted'>{new Date(h.at).toLocaleString()}{h.note ? `. ${h.note}` : ''}</p></li>)}</ul></Section>}
+            {d.ownersDeclared.length > 0 && <Section title='Owners and directors declared' right={<Badge tone='warn'>To check</Badge>}>
+                <p className='text-sm text-soft'>Declared by {d.ownersBy}. Compare them with the company documents. MEMS screens every name once you accept them.</p>
+                <ul className='divide-y divide-line text-sm'>{d.ownersDeclared.map((x, i) => <li key={i} className='py-2 text-ink'>{x.name}<span className='block text-xs text-muted'>{x.role === 'director' ? 'Director' : `Owner${x.share ? `, ${x.share}%` : ''}`}{x.kind === 'company' ? ', company' : ''}{x.country ? `, ${x.country}` : ''}</span></li>)}</ul>
+                {d.can.send && <Button onClick={() => confirm.ask({ title: 'Accept the owners and directors', message: 'They replace the ones on record.', confirmLabel: 'Accept', acknowledge: 'I compared the names with the company documents.' }, async () => { await callBackend(`${API}/owners`, { vendorId: id, confirm: true }); setNotice('Accepted. MEMS compares the names with the official lists.'); reload(); })}>Accept</Button>}
+            </Section>}
+            {confirm.sheet}
             {paper && <Paper id={id} onClose={() => setPaper(false)} onDone={(m) => { setNotice(m); setPaper(false); reload(); }} />}
         </Screen>
     );

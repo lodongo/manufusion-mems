@@ -1,3 +1,5 @@
+import AssetsReceived from './AssetsReceived';
+import SetupAssistant from './SetupAssistant';
 import { NavigationIcon, moduleVisual, submoduleVisual } from '../components/NavigationIcon';
 import SubmoduleHeader from '../components/SubmoduleHeader';
 import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
@@ -192,6 +194,7 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Journals', path: 'fin_journal', everyone: true },
         { label: 'Buyer groups', path: 'procurement_buyers', permission: 'PRC.buyers.manage' },
         { label: 'Warehouses', path: 'warehouse_overview', everyone: true },
+        { label: 'Setup assistant', path: 'procurement_assistant', permission: 'PRC.setup.view', hint: 'What is still missing, prepared for you to confirm' },
         { label: 'Setup', path: 'procurement_setup', permission: 'PRC.setup.view' },
     ],
     INV: [{ label: 'Requirements', path: 'inventory_requirements', permission: 'INV.req.view' }, { label: 'Pending POs', path: 'inventory_pending_pos', permission: 'INV.receive' }, { label: 'Goods issue', path: 'goods_issue', permission: 'INV.issue' }, { label: 'Replenishment', path: 'replenishment', permission: 'INV.replenishment.view' }],
@@ -495,6 +498,8 @@ export default function OrgHomePage({
     // Old detail links remain valid; the former list is reachable only as a legacy queue within Work Orders.
     else if (activeMenu?.module.code==='MNT' && section === 'work_assessments') content = id&&/^WO\d{8}(?:_[1-9]\d{0,8})?$/.test(id)?<WorkOrders id={id} sub={sub}/>:id?<WorkRequests id={id} sub={sub} area='assessments' />:<WorkOrders id='legacy_assessments'/>;
     else if (activeMenu && section === 'work_orders') content = <WorkOrders id={id} sub={sub} />;
+    else if (activeMenu?.module.code === 'AST' && section === 'asset_received') content = <AssetsReceived key={id || 'list'} id={id} />;
+    else if (activeMenu && section === 'procurement_assistant') content = <SetupAssistant />;
     else if (activeMenu?.module.code === 'AST' && (legacyLifecycleAccess || isAssetWorkspace(section))) content = <AssetLifecycleFoundation mode='asset' submodule={section} selected={id} permissions={data.permissions} />;
     else if (legacyAssetAccess && section === 'assets') content = <AssetRegister view='register' id={id} tab={sub} />;
     else if (legacyAssetAccess && section === 'asset_approvals') content = <AssetRegister view='approvals' id={id} />;

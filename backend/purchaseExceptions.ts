@@ -1,3 +1,5 @@
+import { needRealSupplier, testMark } from './testRecords';
+import { stampOf } from './purchaseKinds';
 import { needClear } from './supplierScreening';
 import { HttpError, getDoc, listDocs, nowIso, randomId, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
@@ -75,15 +77,17 @@ export const purchaseExceptionRoutes = {
             if (!cat) throw new HttpError(400, 'Choose the category.');
             const gl = await checkChosenGl(ctx.orgId, ccId, str(b.glCode));
             if (kind === 'material' && (await getDoc(`organizations/${ctx.orgId}/warehouses/${ccId}`))) throw new HttpError(400, 'An emergency is bought for the cost center that needs it, not into warehouse stock.');
+            const kindStamp = await stampOf(ctx.orgId, null, 'Declared emergency', 'emergency');
             const lines = objs(b.lines).slice(0, 20).map((l, i) => {
                 const name = oneLine(l.name, 160), quantity = Number(l.quantity), price = r2(Number(l.unitPrice)), unit = str(l.unit).slice(0, 40);
                 if (name.length < 3 || !(quantity > 0) || quantity > 1e9 || !(price > 0) || !unit) throw new HttpError(400, `Item ${i + 1}: enter what it is, the quantity, unit and price.`);
-                return { no: (i + 1) * 10, type: kind, itemCode: '', itemName: name, requirement: name, categoryCode: cat.code, categoryName: cat.name, subcategoryCode: '', subcategoryName: '', quantity, unit, unitPrice: price, discountPct: 0, netUnitPrice: price, total: r2(quantity * price), costCenterId: ccId, costCenterCode: u.code, costCenterName: u.name, glCode: gl.code, glName: gl.name, dateRequired: day(), budget: null, reqQuantity: quantity, quotePrice: price, requisitionId: '', quotationId: '', requirementId: '', receivedQty: 0 };
+                return { no: (i + 1) * 10, ...kindStamp, type: kind, itemCode: '', itemName: name, requirement: name, categoryCode: cat.code, categoryName: cat.name, subcategoryCode: '', subcategoryName: '', quantity, unit, unitPrice: price, discountPct: 0, netUnitPrice: price, total: r2(quantity * price), costCenterId: ccId, costCenterCode: u.code, costCenterName: u.name, glCode: gl.code, glName: gl.name, dateRequired: day(), budget: null, reqQuantity: quantity, quotePrice: price, requisitionId: '', quotationId: '', requirementId: '', receivedQty: 0 };
             });
             if (!lines.length) throw new HttpError(400, 'Add at least one item.');
             const vendor = await getDoc(`${vendorsPath(ctx.orgId)}/${/^[A-Za-z0-9_-]{1,120}$/.test(str(b.vendorId)) ? str(b.vendorId) : '_'}`);
             if (!vendor || str(vendor.data.status) !== 'approved' || !bankVerified(vendor.data)) throw new HttpError(409, 'An emergency is bought only from an approved supplier with verified bank details.');
             await needClear(ctx.orgId, vendor);
+            if (ctx.testMode !== true) needRealSupplier(null, vendor.data);
             const rules = await rulesForLines(ctx.orgId, lines);
             if (rules.locked) throw new HttpError(409, rules.locked);
             return withLock(ctx.orgId, `emergency_${ccId}`, async () => {
@@ -105,7 +109,7 @@ export const purchaseExceptionRoutes = {
                     facts: [{ label: 'Cost center', value: `${u.code} ${u.name}` }, { label: 'If it waits', value: danger }, { label: 'Ratify by', value: ratifyBy }, { label: 'Order', value: poId }],
                 }, `${str(vendor.data.legalName)} ${currency} ${fmt(grand)} for ${u.code}. ${reason}`);
                 const opened = await writeDoc(`${ordersPath(ctx.orgId)}/${poId}`, {
-                    number: poId, baseNumber: poBase, ver: 1, poType: kind, status: 'open', emergency: { id, declaredBy: ctx.uid }, vendorId: vendor.id, vendorName: str(vendor.data.legalName), vendorEmail: str(o(vendor.data.contact).email), currency, paymentTermsCode: str(vendor.data.paymentTermsCode), paymentTermsLabel: str(vendor.data.paymentTermsLabel), groupKey: '', groupLabel: '', contractRef: '', notes: `Emergency ${id}: ${reason}`.slice(0, 600),
+                    number: poId, baseNumber: poBase, ver: 1, ...testMark(ctx, true), poType: kind, status: 'open', emergency: { id, declaredBy: ctx.uid }, vendorId: vendor.id, vendorName: str(vendor.data.legalName), vendorEmail: str(o(vendor.data.contact).email), currency, paymentTermsCode: str(vendor.data.paymentTermsCode), paymentTermsLabel: str(vendor.data.paymentTermsLabel), groupKey: '', groupLabel: '', contractRef: '', notes: `Emergency ${id}: ${reason}`.slice(0, 600),
                     lines, total, charges, chargesTotal: tax, grandTotal: grand, grossGoods: total, baseTotal: base, rev: 1, deliveries: [], deliverySeq: 0, requesterUids: [ctx.uid], ownerUid: ctx.uid, ownerName: nameOfUser(ctx.me), createdBy: ctx.uid, createdByName: nameOfUser(ctx.me), createdAt: at, originAt: at, approvedAt: at, updatedAt: at, version: 1,
                     history: [{ at, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'opened under a declared emergency', note: id, from: '', to: 'open' }],
                 }, { exists: false });

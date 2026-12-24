@@ -1,3 +1,4 @@
+import type { Bought } from '../InvestmentBuying';
 import { callBackend } from '../../lib/backend';
 import type { HistoryRow } from '../astPlanning/common';
 
@@ -39,6 +40,7 @@ export interface Project {
     id: string; projectNumber?: string; version: number; name: string; stage: string; status: string; nodeId: string; nodeCode: string; nodeName: string; nodePath?: string; assetGroup: string; assetCategory: string; assetTypeLabel: string;
     projectType: string; projectTypeLabel: string; impact: string; impactLabel: string; description: string; estimate: number; desiredYear: number; replacesAsset: string; notes: string; currency: string;
     createdBy: string; createdByName: string; createdAt: string; returnReason?: string; benefits: Benefit[]; screening?: Screening; assessment?: Assessment; costEstimate?: CostEstimate; businessCase?: BusinessCase;
+    purchasePlan?: { lines: Array<Record<string, unknown>>; byName: string } | null; purchaseProblem?: string;
     prjId?: string; prjPhase?: string; prjStatus?: string; budget?: { rough: number; technical: number; approved: number; line?: string }; stageDates?: Record<string, { start?: string; end?: string }>; costEntries?: CostEntry[];
     gate?: { from: string; to: string; requestedByName: string; requestedAt: string; note: string; amount?: number; finance?: { byName: string; at: string; outcome: string; line?: string; note: string; override?: boolean }; steps?: Step[]; authorityVersion?: number } | null;
     gates?: Array<{ from: string; to: string; decidedByName: string; decidedAt: string; note: string; override?: boolean }>;
@@ -48,11 +50,12 @@ export interface Project {
 export interface Deliverable { code: string; label: string; auto: boolean; done: boolean; byName: string; at: string; note: string }
 export interface Budget { rough: number; technical: number; approved: number; committed: number; actual: number; remaining: number; consumedPct: number; byCategory: Record<string, { committed: number; actual: number }> }
 export interface Flags {
-    editIdea: boolean; submitIdea: boolean; editBenefits: boolean; verifyBenefits: boolean; editScreening: boolean; editAssessment: boolean; editEstimate: boolean; editBusinessCase: boolean; tick: boolean; costEntry: boolean;
+    editIdea: boolean; submitIdea: boolean; editBenefits: boolean; verifyBenefits: boolean; editScreening: boolean; editAssessment: boolean; editEstimate: boolean; editBusinessCase: boolean; planPurchase?: boolean; raisePurchase?: boolean; tick: boolean; costEntry: boolean;
     requestGate: boolean; withdrawGate: boolean; decideGate: boolean; finance: boolean; hold: boolean; resume: boolean; cancel: boolean;
     requestRestore: boolean; decideRestore: boolean; withdrawRestore: boolean; decideWhy: string; override: Record<string, boolean>;
 }
 export interface Detail {
+    purchases: Bought | null;
     project: Project; deliverables: Deliverable[]; budget: Budget;
     analysis: null | { capex: number; contingency: number; budget: number; analysis: Array<{ code: string; lcc: number; npv: number; eac: number; paybackYears: number | null; riskAfter: number }> };
     prj: null | { id: string; phase: string; status: string; manager: string; score: number | null; scoreAt: string };

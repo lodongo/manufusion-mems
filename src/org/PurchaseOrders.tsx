@@ -1,3 +1,5 @@
+import { ChangeBuyType } from './BuyTypes';
+import type { BuyClass } from '../shared/purchaseKinds';
 import {RefreshCw} from 'lucide-react';
 import {WorkspaceViewPicker} from '../components/WorkspaceViewPicker';
 import { useMemo, useState, type ReactNode } from 'react';
@@ -57,6 +59,8 @@ interface RqRow {
     orderNumber: string;
     poType: string;
     poTypeLabel: string;
+    test?: boolean;
+    buy: BuyClass;
     rqRev: number;
     validUntil: string;
     expired: boolean;
@@ -159,6 +163,8 @@ interface PoRow {
     ver: number;
     poType: string;
     poTypeLabel: string;
+    test?: boolean;
+    buy: BuyClass;
     ownerName: string;
     acknowledged: boolean;
     acknowledgedAt: string;
@@ -641,6 +647,10 @@ const PO_COLUMNS: Array<Column<PoRow>> = [
     { key: 'prices', label: 'Prices end', type: 'date', value: (r) => r.pricesEnd, render: (r) => (r.pricesEnd ? <span className={r.expired ? 'font-semibold text-red-400' : ''}>{r.pricesEnd}</span> : '') },
     { key: 'ack', label: 'Supplier acknowledged', value: (r) => (r.acknowledged ? 'Yes' : ['sent', 'partial'].includes(r.status) ? 'Not yet' : ''), render: (r) => (r.acknowledged ? <Badge tone='brand'>Acknowledged</Badge> : ['sent', 'partial'].includes(r.status) ? <Badge tone='warn'>Not yet</Badge> : '') },
     { key: 'kind', label: 'Kind', value: (r) => r.poTypeLabel },
+    { key: 'type', label: 'Procurement type', value: (r) => r.buy.typeLabel },
+    { key: 'source', label: 'Source of the need', value: (r) => r.buy.sourceLabel },
+    { key: 'method', label: 'Bought by', value: (r) => r.buy.method, hidden: true },
+    { key: 'test', label: 'Test', value: (r) => (r.test ? 'TEST' : ''), render: (r) => (r.test ? <Badge tone='danger'>TEST</Badge> : ''), hidden: true },
     { key: 'vendor', label: 'Vendor', value: (r) => r.vendorName },
     { key: 'total', label: 'Value', type: 'number', value: (r) => r.total, render: (r) => money(r.total, r.currency) },
     { key: 'base', label: 'Value (org currency)', type: 'number', value: (r) => r.baseTotal },
@@ -1132,6 +1142,7 @@ function Milestones({ poId, line, onDone }: { poId: string; line: Line; onDone: 
 function OrderDetail({ id }: { id: string }) {
     const { data, error, loading, reload } = useLoad(() => callBackend<PoFull>(`${API}/orders/get`, { id }), [id]);
     const [tab, setTab] = useState<Tab>(() => restoredTableTab<Tab>(['overview','consolidate','validation','approval','deliveries','deliverydash','quotes','trace','history'], 'overview'));
+    const [buyType, setBuyType] = useState(false);
     const [notice, setNotice] = useState('');
     const [problem, setProblem] = useState('');
     const [busy, setBusy] = useState(false);
@@ -1274,6 +1285,8 @@ function OrderDetail({ id }: { id: string }) {
             <div className='flex flex-wrap items-center gap-2'>
                 <Badge tone={poTone(po.status)}>{po.statusLabel}</Badge>
                 <Badge tone='muted'>{po.poTypeLabel}</Badge>
+                {po.buy.typeLabel && <Badge tone='brand'>{po.buy.typeLabel}</Badge>}
+                {po.test && <Badge tone='danger'>TEST</Badge>}
                 {agreements.length > 0 && <Badge tone='brand'>Purchase agreement {agreements.join(', ')}</Badge>}
                 {po.supplier.label && <Badge tone={po.supplier.state === 'confirmed' ? 'brand' : po.supplier.state === 'behind' ? 'danger' : 'warn'}>{po.supplier.label}</Badge>}
                 {po.pricesEnd && !po.expired && <Badge tone={daysTo(po.pricesEnd) <= 5 ? 'warn' : 'muted'}>Prices: {leftText(daysTo(po.pricesEnd))}</Badge>}
@@ -1318,6 +1331,7 @@ function OrderDetail({ id }: { id: string }) {
             {c.approve && <Alert tone='info'>This order is waiting for your approval at {po.waitingFor}. Review the lines and the Validation tab first.</Alert>}
             {!c.approve && po.approveWhy && <p className='text-xs text-muted'>{po.approveWhy}</p>}
 
+            {buyType && <ChangeBuyType orderId={po.id} current={po.buy.typeCode} onClose={() => setBuyType(false)} onDone={(m) => { setBuyType(false); done(m); }} />}
             {tab === 'overview' && (
                 <>
                     {po.pricesEnd && <PriceValidity key={po.updatedAt} orderId={po.id} onDone={done} />}
@@ -1331,6 +1345,9 @@ function OrderDetail({ id }: { id: string }) {
                                 ['Buyer group', po.groups],
                                 ['Order number', `${po.baseNumber} · version V${po.ver}`],
                                 ['Kind of purchase', po.poTypeLabel],
+                                ['Procurement type', <span key='bt' className='inline-flex flex-wrap items-center gap-2'>{po.buy.typeLabel || 'Not set'}{c.edit && <button type='button' className='min-h-11 text-brand' onClick={() => setBuyType(true)}>Change</button>}</span>],
+                                ['Source of the need', po.buy.sourceLabel],
+                                ['Bought by', po.buy.method],
                                 ['Owner', po.ownerName],
                                 ['Prepared by', po.createdByName],
                                 ['Age', `${po.ageDays} days${po.dueOn ? `; due ${po.dueOn}` : ''}`],

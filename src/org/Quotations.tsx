@@ -1,3 +1,4 @@
+import { CriteriaEditor, OffersPanel, QuestionsPanel, type RfpView } from './RfpPanel';
 import { useMemo, useState } from 'react';
 import { Check, ChevronDown, ChevronRight, Download, Paperclip, Pencil, Plus, Trash2, X, Lock } from 'lucide-react';
 import { callBackend } from '../lib/backend';
@@ -7,7 +8,7 @@ import { SignedCopyButton } from './SignedCopy';
 import PriceValidity from './PriceValidity';
 import { Alert, Field, SelectField, TextArea, SearchField } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
-import { Badge, Button, Spinner, useLoad } from '../admin/kit';
+import { Toggle, Badge, Button, Spinner, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
 import { Screen, Segmented, messageOf, useConfirm } from '../components/screen';
 import { CHARGE_TYPES, type Charge } from '../shared/procurementCharges';
@@ -245,6 +246,8 @@ interface Sign {
     counts: boolean;
 }
 interface CaseOut extends Row {
+    test?: boolean;
+    rfp: RfpView | null;
     lines: CaseLine[];
     review: { mode?: string; note?: string; estimateTotal?: number | null; suggestedMethod?: string; minQuotes?: number; deviationReason?: string; closingDate?: string; byName?: string; at?: string };
     invites: Invite[];
@@ -741,7 +744,7 @@ function QuoteForm({ c, vendorId, options, onClose, onSaved }: { c: CaseOut; ven
 
 // ----- A case -----
 
-type Tab = 'review' | 'vendors' | 'quotes' | 'analysis' | 'history';
+type Tab = 'review' | 'vendors' | 'quotes' | 'analysis' | 'history' | 'questions' | 'offers';
 
 function Case({ id }: { id: string }) {
     const options = useLoad(() => callBackend<Options>(`${API}/options`));
@@ -795,7 +798,9 @@ function Case({ id }: { id: string }) {
     const tabs: Array<{ value: Tab; label: string; count?: number }> = [
         { value: 'review', label: 'Review' },
         { value: 'vendors', label: 'Vendors', count: c.invited },
-        { value: 'quotes', label: 'Quotes', count: c.received },
+        { value: 'questions', label: 'Questions' },
+        ...(c.rfp && c.rfp.stage !== 'technical' ? [{ value: 'offers' as Tab, label: 'Technical offers', count: c.rfp.offers.length }] : []),
+        { value: 'quotes', label: c.rfp ? 'Prices' : 'Quotes', count: c.received },
         { value: 'analysis', label: 'Analysis' },
         { value: 'history', label: 'History' },
     ];
@@ -818,6 +823,8 @@ function Case({ id }: { id: string }) {
                 <div className='flex flex-wrap items-center gap-2'>
                     <Badge tone={tone(c.status)}>{c.statusLabel}</Badge>
                     {c.modeLabel && <Badge tone='muted'>{c.modeLabel}</Badge>}
+                    {c.rfp && <Badge tone='brand'>Two envelopes</Badge>}
+                    {c.test && <Badge tone='danger'>TEST</Badge>}
                 </div>
                 <div className='grid grid-cols-3 gap-2 text-center'>
                     <div className='rounded-xl border border-line p-2'>
@@ -839,6 +846,8 @@ function Case({ id }: { id: string }) {
             <SealCard c={c} confirm={guard} />
             {tab === 'review' && <ReviewTab c={c} o={o} confirm={guard} />}
             {tab === 'vendors' && <VendorsTab c={c} confirm={guard} onRecord={(v) => { setTab('quotes'); setEditing(v); }} />}
+            {tab === 'questions' && <QuestionsPanel id={c.id} rfp={c.rfp} open={c.status === 'sourcing' && !c.sealed.closed} />}
+            {tab === 'offers' && c.rfp && <OffersPanel key={c.updatedAt} id={c.id} rfp={c.rfp} ask={confirm.ask} onDone={(m) => { setNotice(m); reload(); }} />}
             {tab === 'quotes' && <QuotesTab c={c} run={run} confirm={guard} onEdit={(v) => setEditing(v)} setProblem={setProblem} />}
             {tab === 'analysis' && <AnalysisTab c={c} o={o} confirm={guard} />}
             {tab === 'history' && (
@@ -880,10 +889,10 @@ function SealCard({ c, confirm }: { c: CaseOut; confirm: Confirm }) {
     const when = s.closingAt ? new Date(s.closingAt).toLocaleString() : '';
     return (
         <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
-            <div className='flex items-center justify-between gap-2'><h2 className='flex items-center gap-2 text-sm font-semibold text-ink'>{s.on && <Lock className='h-4 w-4 text-brand' />}{s.on ? (s.open ? 'Sealed prices, opened' : 'Prices are sealed') : 'Closing'}</h2>{when && <span className='text-xs text-muted'>{s.closed ? 'Closed' : 'Closes'} {when}</span>}</div>
+            <div className='flex items-center justify-between gap-2'><h2 className='flex items-center gap-2 text-sm font-semibold text-ink'>{s.on && <Lock className='h-4 w-4 text-brand' />}{s.on ? (s.open ? 'Sealed prices, opened' : c.rfp?.stage === 'technical' ? 'Both envelopes are sealed' : 'Prices are sealed') : 'Closing'}</h2>{when && <span className='text-xs text-muted'>{s.closed ? 'Closed' : 'Closes'} {when}</span>}</div>
             {s.on && !s.open && <p className='text-sm text-soft'>{s.received} quotation(s) received. Nobody can see a price{s.closed ? ` until ${s.needed} authorized people open them together${s.independent ? ', one of them independent' : ''}.` : ' before closing.'}</p>}
             {s.on && s.confirmations.length > 0 && <p className='text-xs text-muted'>{s.open ? 'Opened by' : 'Confirmed by'} {s.confirmations.map((x) => x.name).join(', ')}{s.openedAt ? `, ${fmtDate(s.openedAt)}` : ` (${s.confirmations.length} of ${s.needed})`}</p>}
-            {c.actions.open && <Button onClick={() => confirm.ask({ title: 'Open the sealed prices', message: `${s.needed} people confirm before the prices show. The record of the opening is never changed.`, confirmLabel: 'Confirm', acknowledge: 'I attend this opening and have no interest in any of the suppliers.' }, async () => { await callBackend(`${API}/opening/confirm`, { id: c.id, confirm: true }); })}>Confirm the opening</Button>}
+            {c.actions.open && <Button onClick={() => confirm.ask({ title: c.rfp?.stage === 'technical' ? 'Open the technical envelopes' : 'Open the sealed prices', message: `${s.needed} people confirm before ${c.rfp?.stage === 'technical' ? 'the technical offers show. Prices stay sealed' : 'the prices show'}. The record of the opening is never changed.`, confirmLabel: 'Confirm', acknowledge: 'I attend this opening and have no interest in any of the suppliers.' }, async () => { await callBackend(`${API}/opening/confirm`, { id: c.id, confirm: true }); })}>Confirm the opening</Button>}
             {c.rules.notes.filter((n) => n.kind === 'note').map((n) => <p key={n.title} className='text-xs text-soft'>Legal requirement: {n.title} ({n.source})</p>)}
         </section>
     );
@@ -896,6 +905,9 @@ function ReviewTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confirm
     const [deviation, setDeviation] = useState(c.review.deviationReason ?? '');
     const localOf = (iso: string) => { const t = new Date(iso); return Number.isFinite(t.getTime()) ? new Date(t.getTime() - t.getTimezoneOffset() * 60_000).toISOString().slice(0, 16) : ''; };
     const [closing, setClosing] = useState(localOf(c.sealed.closingAt));
+    const [full, setFull] = useState(false);
+    const [critical, setCritical] = useState(c.lines.some((l) => (l as { critical?: boolean }).critical === true));
+    const [criteria, setCriteria] = useState(c.rfp?.criteria ?? null);
     const sug = c.authority.suggested;
     const budgetSum = c.lines.reduce((sum, l) => sum + (l.budget ?? 0), 0);
     const research = mode === 'research' || mode === 'consult';
@@ -917,7 +929,7 @@ function ReviewTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confirm
                 confirmLabel: 'Save review',
             },
             async () => {
-                await callBackend(`${API}/review`, { id: c.id, mode, note, estimateTotal: estimate, deviationReason: deviation, closingDate: closingIso.slice(0, 10), closingAt: closingIso });
+                await callBackend(`${API}/review`, { id: c.id, mode, note, estimateTotal: estimate, deviationReason: deviation, closingDate: closingIso.slice(0, 10), closingAt: closingIso, fullRfp: full, critical, ...(criteria ? { criteria } : {}) });
             }
         );
 
@@ -960,6 +972,9 @@ function ReviewTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confirm
                                 <>
                                     <Field id='rv-est' label={`Estimated value (${c.currency})${budgetSum > 0 ? '' : ' *'}`} type='number' inputMode='decimal' min='0' step='any' value={estimate} onChange={(e) => setEstimate(e.target.value)} hint={budgetSum > 0 ? `Left empty, the budgets on the items are used: ${money(budgetSum, c.currency)}` : 'No budget was given on the items, so enter the estimate.'} />
                                     <Field id='rv-close' label='Quotations close on' type='datetime-local' min={`${today}T00:00`} hint='Suppliers can send and change their quotation until then. It is required when prices are sealed.' value={closing} error={closingErr} onChange={(e) => setClosing(e.target.value)} />
+                                    {c.rfp ? <Alert tone='info'>Full process: {c.rfp.why.join('. ')}. Technical offers open and are scored before any price.</Alert> : <div className='flex min-h-11 items-center gap-3 text-sm text-ink'><Toggle label='Full proposal process' checked={full} onChange={setFull} /><span>Score technical offers before any price opens. MEMS asks for this by itself when your rules need it.</span></div>}
+                                    {!c.rfp && c.lines.some((l) => (l as { type?: string }).type === 'asset') && <div className='flex min-h-11 items-center gap-3 text-sm text-ink'><Toggle label='Critical asset' checked={critical} onChange={setCritical} /><span>A critical asset is bought</span></div>}
+                                    {criteria && c.rfp?.stage === 'technical' && <CriteriaEditor value={criteria} onChange={setCriteria} />}
                                     <TextArea label='Notes on the review' id='rv-note2' value={note} maxLength={600} rows={2} onChange={(e) => setNote(e.target.value)}/>
                                     <TextArea label='Reason for choosing less competition than the chart asks for, or for single source' id='rv-dev' value={deviation} maxLength={600} rows={2} onChange={(e) => setDeviation(e.target.value)}/>
                                 </>

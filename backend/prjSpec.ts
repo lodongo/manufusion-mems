@@ -97,7 +97,7 @@ export const REGISTERS: RegisterSpec[] = [
         ],
         statuses: { draft: ['Draft', 'muted'], ...COA_STATUSES, active: ['Signed and active', 'brand'], taken_over: ['Taken over', 'brand'], performance_certified: ['Performance certified', 'brand'], closed: ['Closed', 'muted'], terminated: ['Terminated', 'danger'] },
         actions: [
-            submit('active', 'commercial', 'Submit award for approval'),
+            submit('active', 'commercial', 'Submit for approval'),
             { key: 'terminate', label: 'Terminate', from: ['active'], to: 'terminated', perm: 'approve', reason: 'required', confirm: 'Termination follows the contract notice procedure.', variant: 'danger', independent: yes },
             { key: 'close', label: 'Close contract', from: ['performance_certified'], to: 'closed', perm: 'commercial', confirm: 'Final payment certificate is paid and retention released.' },
         ],

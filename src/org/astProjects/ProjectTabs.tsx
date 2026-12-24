@@ -64,7 +64,7 @@ export function BenefitsTab({ d, refData, reload }: { d: Detail; refData: Refere
 
 export function CostTab({ d, refData, reload }: { d: Detail; refData: Reference; reload: () => void }) {
     const p = d.project, b = d.budget, cur = p.currency || refData.currency, L = refData.lists;
-    const [entry, setEntry] = useState({ kind: 'commitment', category: '', amount: '', date: new Date().toISOString().slice(0, 10), reference: '', description: '' });
+    const [entry, setEntry] = useState({ kind: 'actual', category: '', amount: '', date: new Date().toISOString().slice(0, 10), reference: '', description: '' });
     const [adding, setAdding] = useState(false);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
@@ -100,10 +100,10 @@ export function CostTab({ d, refData, reload }: { d: Detail; refData: Reference;
                 {b.approved > 0 && <div className='col-span-2'><dt className='text-xs text-muted'>Remaining</dt><dd className={b.remaining < 0 ? 'font-semibold text-danger' : 'text-ink'}>{money(b.remaining, cur)} ({b.consumedPct}% used)</dd></div>}
             </dl>
         </Panel>
-        {d.can.costEntry && <Panel title='Record commitment or actual' action={!adding ? <Button variant='secondary' onClick={() => setAdding(true)}><Plus className='h-4 w-4' />Entry</Button> : undefined}>
+        {d.can.costEntry && <Panel title='Record a cost that was not bought' action={!adding ? <Button variant='secondary' onClick={() => setAdding(true)}><Plus className='h-4 w-4' />Entry</Button> : undefined}>
             {adding && <div className='space-y-2'>
                 <div className='grid grid-cols-2 gap-2'>
-                    <SelectField id='ce-kind' label='Kind' value={entry.kind} onChange={(ev) => setEntry({ ...entry, kind: ev.target.value })}><option value='commitment'>Commitment (PO)</option><option value='actual'>Actual (invoice, payment)</option></SelectField>
+                    <SelectField id='ce-kind' label='Kind' value={entry.kind} onChange={(ev) => setEntry({ ...entry, kind: ev.target.value })}><option value='actual'>Actual (own work, payment)</option></SelectField>
                     <SelectField id='ce-cat' label='Cost category' value={entry.category} onChange={(ev) => setEntry({ ...entry, category: ev.target.value })}>
                         <option value=''>Choose…</option>{usable(L.projectCostCategories).map((c) => <option key={c.code} value={c.code}>{c.code} · {c.label}</option>)}
                     </SelectField>

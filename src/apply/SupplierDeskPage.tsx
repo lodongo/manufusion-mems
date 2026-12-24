@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, Download } from 'lucide-react';
 import { publicPost } from '../lib/backend';
-import { Alert, Field, TextArea } from '../components/ui';
+import { SelectField, Alert, Field, TextArea } from '../components/ui';
 import { Badge, Button, Spinner, Toggle } from '../admin/kit';
 import { messageOf } from '../components/screen';
 import { AccessCode, savePdf, type Issued } from '../org/SignedCopy';
@@ -19,7 +19,7 @@ interface Loaded extends Omit<Intro, 'email'> {
     order?: { id: string; ver: number; sentAt: string; currency: string; total: number; charges: Array<{ label: string; amount: number }>; grandTotal: number; paymentTerms: string; notes: string; delivered: boolean; lines: OLine[]; ack: { at: string; byName: string } | null; query: { at: string; note: string } | null; replaces: number; reason: string; changes: Array<{ no: number; item: string; what: string; changes: Array<{ label: string; from: string; to: string }> }> } | null;
     coming?: { ver: number; approved: boolean } | null;
     versions?: Array<{ id: string; ver: number; sentAt: string; current: boolean; label: string }>;
-    conduct?: { signed: boolean; signedAt: string; clauses: Array<{ title: string; text: string }>; answers: string; questions: Array<{ id: string; subject: string; text: string; proof: boolean }>; given: Array<{ id: string; answer: string; note: string; fileId?: string }>; returnReason: string };
+    conduct?: { needOwners?: boolean; signed: boolean; signedAt: string; clauses: Array<{ title: string; text: string }>; answers: string; questions: Array<{ id: string; subject: string; text: string; proof: boolean }>; given: Array<{ id: string; answer: string; note: string; fileId?: string }>; returnReason: string };
     price?: { currency: string; until: string; wish: string; status: string; sent: boolean; answered: string; lines: Array<{ no: number; item: string; quantity: number; unit: string; price: number }> };
 }
 const fmt = (n: number, cur = '') => `${cur ? `${cur} ` : ''}${n.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
@@ -112,15 +112,17 @@ function ConductView({ d, send, problem, busy, onError }: { d: Loaded; send: Sen
     const [sure, setSure] = useState(false);
     const [given, setGiven] = useState<Record<string, Given>>(() => Object.fromEntries(c.questions.map((q) => { const g = c.given.find((x) => x.id === q.id); return [q.id, { answer: g?.answer ?? '', note: g?.note ?? '', file: null, fileId: g?.fileId ?? '' }]; })));
     const put = (id: string, p: Partial<Given>) => setGiven({ ...given, [id]: { ...given[id], ...p } });
-    const signing = !c.signed, asking = c.signed && c.questions.length > 0;
+    const [owners, setOwners] = useState([{ name: '', role: 'owner', kind: 'person', country: '', share: '' }]);
+    const [complete, setComplete] = useState(false);
+    const listing = !!c.needOwners && (!c.signed || c.questions.length === 0), signing = !c.signed, asking = c.signed && c.questions.length > 0;
     const open = asking ? c.questions.filter((q) => { const g = given[q.id]; return !g.answer || (q.proof && g.answer === 'yes' && !g.file && !g.fileId) || (g.answer !== 'yes' && g.note.trim().length < 5); }).length : 0;
-    const missing = [open ? `${open} question(s)` : '', name.trim().length < 3 ? 'Your name' : '', !sure ? 'Your confirmation' : ''].filter(Boolean);
-    const go = () => { void send(signing ? { action: 'sign', name, title, confirm: sure } : { action: 'answers', name, confirm: sure, answers: c.questions.map((q) => ({ id: q.id, answer: given[q.id].answer, note: given[q.id].note, fileId: given[q.id].fileId, ...(given[q.id].file ? { file: given[q.id].file } : {}) })) }).then(() => setSure(false)); };
-    if (!signing && !asking) return <SecureFrame issuer={d.buyer} title='Supplier code of conduct'><div className='space-y-2 text-center'><CheckCircle2 className='mx-auto h-12 w-12 text-emerald-500' /><p className='text-base font-semibold'>Thank you. Nothing else is needed.</p><p className='text-sm text-soft'>Signed on {day(c.signedAt)}.{c.answers === 'answered' ? ` ${d.buyer} reviews your answers.` : ''}</p></div><ConductText clauses={c.clauses} /></SecureFrame>;
+    const missing = [open ? `${open} question(s)` : '', listing && (owners.some((x) => x.name.trim().length < 3) || !complete) ? 'Every owner and director' : '', name.trim().length < 3 ? 'Your name' : '', !sure ? 'Your confirmation' : ''].filter(Boolean);
+    const go = () => { const own = listing ? { owners, ownersComplete: complete } : {}; void send(signing ? { action: 'sign', name, title, confirm: sure, ...own } : !asking ? { action: 'owners', name, confirm: sure, ...own } : { action: 'answers', name, confirm: sure, answers: c.questions.map((q) => ({ id: q.id, answer: given[q.id].answer, note: given[q.id].note, fileId: given[q.id].fileId, ...(given[q.id].file ? { file: given[q.id].file } : {}) })) }).then(() => setSure(false)); };
+    if (!signing && !asking && !listing) return <SecureFrame issuer={d.buyer} title='Supplier code of conduct'><div className='space-y-2 text-center'><CheckCircle2 className='mx-auto h-12 w-12 text-emerald-500' /><p className='text-base font-semibold'>Thank you. Nothing else is needed.</p><p className='text-sm text-soft'>Signed on {day(c.signedAt)}.{c.answers === 'answered' ? ` ${d.buyer} reviews your answers.` : ''}</p></div><ConductText clauses={c.clauses} /></SecureFrame>;
     return (
-        <SecureFrame issuer={d.buyer} title={signing ? 'Supplier code of conduct' : 'How you work'} note={d.supplier}
-            footer={<>{problem && <Alert tone='error'>{problem}</Alert>}{missing.length > 0 && <p className='text-xs text-soft'>Still needed: {missing.join('; ')}</p>}<Button className='w-full' busy={busy} disabled={!!missing.length} onClick={go}>{signing ? 'Sign' : 'Send the answers'}</Button></>}>
-            {signing ? <section className='rounded-2xl border border-line bg-panel p-4'><ConductText clauses={c.clauses} open /></section> : <>
+        <SecureFrame issuer={d.buyer} title={signing ? 'Supplier code of conduct' : asking ? 'How you work' : 'Owners and directors'} note={d.supplier}
+            footer={<>{problem && <Alert tone='error'>{problem}</Alert>}{missing.length > 0 && <p className='text-xs text-soft'>Still needed: {missing.join('; ')}</p>}<Button className='w-full' busy={busy} disabled={!!missing.length} onClick={go}>{signing ? 'Sign' : asking ? 'Send the answers' : 'Send'}</Button></>}>
+            {signing ? <section className='rounded-2xl border border-line bg-panel p-4'><ConductText clauses={c.clauses} open /></section> : asking && <>
                 {c.returnReason && <Alert tone='warn'>{d.buyer} asks you to correct this: {c.returnReason}</Alert>}
                 <p className='text-sm text-soft'>{c.questions.length} questions. Attach proof where asked, up to 450 KB for each file.</p>
                 {c.questions.map((q, i) => { const g = given[q.id]; return (
@@ -132,6 +134,23 @@ function ConductView({ d, send, problem, busy, onError }: { d: Loaded; send: Sen
                     </section>
                 ); })}
             </>}
+            {listing && <section className='space-y-3 rounded-2xl border border-line bg-panel p-4'>
+                <h2 className='text-sm font-semibold text-ink'>Owners and directors *</h2>
+                <p className='text-sm text-soft'>List everyone who owns 25% or more, also through other companies, and every director. Write names in Latin letters, as in the passport or company register.</p>
+                {owners.map((x, i) => { const put1 = (p: Partial<typeof x>) => setOwners(owners.map((y, k) => (k === i ? { ...y, ...p } : y))); return (
+                    <div key={i} className='space-y-2 rounded-xl border border-line p-3'>
+                        <div className='flex items-end gap-2'><div className='min-w-0 flex-1'><Field label='Full name *' value={x.name} maxLength={120} onChange={(e) => put1({ name: e.target.value })} /></div>{owners.length > 1 && <Button variant='secondary' onClick={() => setOwners(owners.filter((_, k) => k !== i))}>Remove</Button>}</div>
+                        <div className='grid grid-cols-2 gap-2'>
+                            <SelectField label='Role' value={x.role} onChange={(e) => put1({ role: e.target.value })}><option value='owner'>Owner</option><option value='director'>Director</option></SelectField>
+                            <SelectField label='Is a' value={x.kind} onChange={(e) => put1({ kind: e.target.value })}><option value='person'>Person</option><option value='company'>Company</option></SelectField>
+                            <Field label='Country' value={x.country} maxLength={60} onChange={(e) => put1({ country: e.target.value })} />
+                            {x.role === 'owner' && <Field label='Share, %' inputMode='decimal' value={x.share} onChange={(e) => put1({ share: e.target.value.replace(/[^\d.]/g, '') })} />}
+                        </div>
+                    </div>
+                ); })}
+                <Button variant='secondary' disabled={owners.length >= 40} onClick={() => setOwners([...owners, { name: '', role: 'director', kind: 'person', country: '', share: '' }])}>Add a person or company</Button>
+                <div className='flex min-h-11 items-center gap-3 text-sm text-ink'><Toggle label='The list is complete' checked={complete} onChange={setComplete} /><span>The list is complete.</span></div>
+            </section>}
             <section className='space-y-3 rounded-2xl border border-line bg-panel p-4'>
                 {signing && <Field label='Your job title' value={title} maxLength={80} onChange={(e) => setTitle(e.target.value)} />}
                 <Who d={d} name={name} setName={setName} sure={sure} setSure={setSure} says={signing ? 'We accept this code, and I may sign' : 'The answers are true, and I may answer'} />

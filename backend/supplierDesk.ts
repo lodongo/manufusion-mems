@@ -1,3 +1,4 @@
+import { isTest, mailTo } from './testRecords';
 import { randomBytes } from 'node:crypto';
 import { HttpError, deleteDoc, getDoc, isObj, listDocs, nowIso, rateLimit, str, writeDoc, type Doc, type RequestMeta } from './core';
 import { orgRoute, publicRoute, runAs, type OrgContext } from './guards';
@@ -39,16 +40,16 @@ const LIVE = ['open', 'sent', 'partial', 'full'];
 
 // ----- Links -----
 
-async function makeLink(orgId: string, vendorId: string, what: { kind: 'order'; base: string } | { kind: 'price'; caseId: string } | { kind: 'conduct' }, by: string): Promise<{ id: string; url: string }> {
+async function makeLink(orgId: string, vendorId: string, what: { kind: 'order'; base: string } | { kind: 'price'; caseId: string } | { kind: 'conduct' }, by: string, testTo = ''): Promise<{ id: string; url: string }> {
     const base = publicBase();
     if (!base) throw new HttpError(409, 'The public address of MEMS is not configured on the server, so links cannot be sent.');
     const { token, id } = newToken();
-    if (!(await writeDoc(`${LINKS}/${id}`, { orgId, vendorId, ...what, status: 'active', createdBy: by, createdAt: nowIso() }, { exists: false }))) throw new HttpError(409, 'Try again in a moment.');
+    if (!(await writeDoc(`${LINKS}/${id}`, { orgId, vendorId, ...what, status: 'active', ...(testTo ? { testTo } : {}), createdBy: by, createdAt: nowIso() }, { exists: false }))) throw new HttpError(409, 'Try again in a moment.');
     return { id, url: `${base}#/supplier/${token}` };
 }
 /** The secure order link for an email; the caller deletes it when the email could not be sent. */
 export async function orderLink(orgId: string, order: Obj, id: string, by: string) {
-    const link = await makeLink(orgId, str(order.vendorId), { kind: 'order', base: baseOf(id) }, by);
+    const link = await makeLink(orgId, str(order.vendorId), { kind: 'order', base: baseOf(id) }, by, isTest(order) ? str(order.testTo) : '');
     return { ...link, html: button(link.url, 'Open and confirm the order'), drop: () => deleteDoc(`${LINKS}/${link.id}`) };
 }
 /** The page where a supplier signs the code of conduct and answers the questions asked for its risk. */
@@ -66,7 +67,7 @@ export async function sendConductLink(org: Doc, vendor: Doc, by: string, ask: bo
 export async function tellCancelled(org: Doc, order: Obj, id: string): Promise<string> {
     if (!str(order.sentAt) && !(Number(order.supplierHas) > 0)) return '';
     if (!(await mailerReady())) return 'The supplier was not told by email: no email service is connected.';
-    const vendor = await getDoc(`${vendorsPath(org.id)}/${str(order.vendorId)}`), to = str(o(vendor?.data.contact).email);
+    const vendor = await getDoc(`${vendorsPath(org.id)}/${str(order.vendorId)}`), to = mailTo(order, str(o(vendor?.data.contact).email));
     if (!to) return 'The supplier was not told: no email address is on record.';
     try {
         await sendSupplierEmail(to, `Purchase order ${baseOf(id)} is cancelled`, page(`<p>Dear ${esc(str(vendor?.data.legalName))},</p><p>${esc(orgName(org))} has cancelled purchase order <strong>${esc(id)}</strong>. Please do not deliver or invoice it.</p>`));
@@ -131,12 +132,12 @@ async function keepPrices(orgId: string, caseId: string, until: string, by: By, 
 async function askPrices(org: Doc, caseId: string, until: string, by: By): Promise<{ to: string; until: string }> {
     const orgId = org.id, use = await priceUse(orgId, caseId);
     if (use.sent) throw new HttpError(409, 'The order was already sent, so its prices are fixed.');
-    const vendor = await getDoc(`${vendorsPath(orgId)}/${use.vendorId}`), to = str(o(vendor?.data.contact).email);
+    const vendor = await getDoc(`${vendorsPath(orgId)}/${use.vendorId}`), to = mailTo(use.kase.data, str(o(vendor?.data.contact).email));
     if (!vendor || str(vendor.data.status) !== 'approved') throw new HttpError(409, 'The supplier is not approved.');
     if (!to) throw new HttpError(409, 'The supplier has no contact email on record.');
     const wish = isDay(until) ? until : plus(use.until > today() ? use.until : today(), 30);
     if (wish <= use.until || wish < today() || daysUntil(wish, today()) > 365) throw new HttpError(400, `Ask for a date after ${use.until || today()} and within one year.`);
-    const old = str(o(use.kase.data.priceCheck).linkId), link = await makeLink(orgId, use.vendorId, { kind: 'price', caseId }, by.uid);
+    const old = str(o(use.kase.data.priceCheck).linkId), link = await makeLink(orgId, use.vendorId, { kind: 'price', caseId }, by.uid, isTest(use.kase.data) ? str(use.kase.data.testTo) : '');
     try {
         await sendSupplierEmail(to, `Please confirm your prices for ${str(use.kase.data.number) || caseId}`, page(`<p>Dear ${esc(use.vendorName)},</p><p>${esc(orgName(org))} is completing the approval of your quotation <strong>${esc(str(use.kase.data.number) || caseId)}</strong>. Your prices ${use.until < today() ? 'ended' : 'end'} on <strong>${esc(use.until)}</strong>.</p><p>Can you keep the same prices until <strong>${esc(wish)}</strong>? One step on the secure page is enough.</p>${button(link.url, 'Confirm the prices')}`));
     } catch (e) { await deleteDoc(`${LINKS}/${link.id}`); throw e; }
@@ -208,12 +209,12 @@ export const supplierDeskRoutes = {
         publicRoute(async (body, meta) => {
             const x = await desk(body.token, meta);
             await log(x, meta, 'open', 'Link opened');
-            return { kind: x.kind, buyer: orgName(x.org), supplier: str(x.vendor.data.legalName), number: subject(x), email: maskEmail(str(o(x.vendor.data.contact).email)) };
+            return { kind: x.kind, buyer: orgName(x.org), supplier: str(x.vendor.data.legalName), number: subject(x), email: maskEmail(str(x.link.data.testTo) || str(o(x.vendor.data.contact).email)) };
         }),
     ],
     'POST /api/supplier/desk/code': [
         publicRoute(async (body, meta) => {
-            const x = await desk(body.token, meta), to = str(o(x.vendor.data.contact).email);
+            const x = await desk(body.token, meta), to = str(x.link.data.testTo) || str(o(x.vendor.data.contact).email);
             if (!to) throw new HttpError(409, 'No email address is on record. Contact the buyer.');
             const code = await issueCode(LINKS, x.link);
             await sendSupplierEmail(to, `Your code for ${subject(x)}`, page(`<p>Your one-time code is</p><p style="font-size:28px;font-weight:700;letter-spacing:6px">${code}</p><p>It works for 10 minutes. ${esc(orgName(x.org))} will never ask you for this code by phone or email.</p>`));
@@ -234,7 +235,7 @@ export const supplierDeskRoutes = {
             const x = await signedIn(body, meta), head = { kind: x.kind, buyer: orgName(x.org), supplier: str(x.vendor.data.legalName), number: subject(x), today: today() };
             if (x.kind === 'conduct') {
                 const d = (await getDoc(`${conductPath(x.orgId)}/${x.vendor.id}`))?.data;
-                return { ...head, conduct: { signed: signedNow(d), signedAt: str(o(d?.code).signedAt), clauses: CONDUCT, answers: str(d?.answersStatus), questions: ['asked', 'returned'].includes(str(d?.answersStatus)) ? QUESTIONS : [], given: objs(d?.answers), files: objs(d?.files), returnReason: str(d?.returnReason) } };
+                return { ...head, conduct: { signed: signedNow(d), signedAt: str(o(d?.code).signedAt), clauses: CONDUCT, answers: str(d?.answersStatus), questions: ['asked', 'returned'].includes(str(d?.answersStatus)) ? QUESTIONS : [], needOwners: !(objs(x.vendor.data.owners).length && x.vendor.data.ownersComplete === true) && !str(o(d?.ownersDeclared).at), given: objs(d?.answers), files: objs(d?.files), returnReason: str(d?.returnReason) } };
             }
             if (x.kind === 'price') {
                 const use = await priceUse(x.orgId, str(x.link.data.caseId)), check = o(use.kase.data.priceCheck);
@@ -265,9 +266,13 @@ export const supplierDeskRoutes = {
             if (body.confirm !== true) throw new HttpError(400, 'Confirm that you may answer for your company.');
             const company = str(x.vendor.data.legalName), by: By = { uid: `supplier:${x.vendor.id}`, name: `${name}, ${company}`.slice(0, 160) };
             if (x.kind === 'conduct') {
+                const cp = `${conductPath(x.orgId)}/${x.vendor.id}`, declared = action === 'owners' || (action === 'sign' && Array.isArray(body.owners) && body.owners.length > 0) ? (await import('./vendors')).readOwners(body.owners) : null;
+                if (declared && (!declared.length || body.ownersComplete !== true)) throw new HttpError(400, 'List every owner of 25% or more and every director, and confirm that the list is complete.');
                 if (action === 'sign') await signCode(x.orgId, x.vendor, name, oneLine(body.title, 80), 'secure page');
+                else if (action === 'owners') { /* saved below */ }
                 else if (action === 'answers') await saveAnswers(x.orgId, x.vendor, name, body.answers);
                 else throw new HttpError(400, 'Choose an answer.');
+                if (declared) { const cd = await getDoc(cp); await writeDoc(cp, { ...(cd?.data ?? { vendorId: x.vendor.id, vendorName: company }), ownersDeclared: { list: declared, at: nowIso(), name } }); }
                 await log(x, meta, action, by.name);
                 return { ok: true };
             }

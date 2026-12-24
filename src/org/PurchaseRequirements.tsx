@@ -362,7 +362,7 @@ function CostCenterPicker({ tree, value, onChange }: { tree: TreeNode[]; value: 
 
 // ----- GL account picker: type to search, or browse by class and category -----
 
-function GlPicker({ costCenterId, code, name, onChange }: { costCenterId: string; code: string; name: string; onChange: (code: string, name: string) => void }) {
+export function GlPicker({ costCenterId, code, name, onChange }: { costCenterId: string; code: string; name: string; onChange: (code: string, name: string) => void }) {
     const [browse, setBrowse] = useState(false);
     const [tree, setTree] = useState<Cat[]>([]);
     useEffect(() => {
