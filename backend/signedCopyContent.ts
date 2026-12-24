@@ -1,3 +1,4 @@
+import { classOf } from '../src/shared/purchaseKinds';
 import { HttpError, getDoc, isObj, listDocs, str as textOf, type Doc } from './core';
 import { runAs, type OrgContext } from './guards';
 import type { Paper, PaperApproval, PaperSection } from './paperPdf';
@@ -29,7 +30,7 @@ const orderJudge = (d: Obj): State => (str(d.status) === 'superseded' ? { state:
 function orderSections(p: Obj, prices: boolean, orgCurrency: string): PaperSection[] {
     const cur = str(p.currency), ack = o(p.ack);
     return [
-        { heading: 'Order', facts: [['Supplier', str(p.vendorName)], ['Order version', `V${/-V(\d+)$/.exec(str(p.number))?.[1] ?? 1}${str(p.amendOf) ? `, replaces ${str(p.amendOf)}: ${str(p.amendReason)}` : ''}`], ['Payment terms', str(p.paymentTermsLabel)], ['Contract reference', str(p.contractRef)], ['Approved on', when(p.approvedAt)], ['Sent to the supplier', when(p.sentAt)], ['Confirmed by the supplier', str(ack.at) ? `${str(ack.byName)}, ${when(ack.at)}${str(ack.ref) ? `, reference ${str(ack.ref)}` : ''}` : 'Not yet']] },
+        { heading: 'Order', facts: [['Supplier', str(p.vendorName)], ['Procurement type', str(o(p.buy).typeLabel) || classOf(p).typeLabel], ['Source of the need', str(o(p.buy).sourceLabel) || classOf(p).sourceLabel], ['Bought by', str(o(p.buy).method) || classOf(p).method], ['Order version', `V${/-V(\d+)$/.exec(str(p.number))?.[1] ?? 1}${str(p.amendOf) ? `, replaces ${str(p.amendOf)}: ${str(p.amendReason)}` : ''}`], ['Payment terms', str(p.paymentTermsLabel)], ['Contract reference', str(p.contractRef)], ['Approved on', when(p.approvedAt)], ['Sent to the supplier', when(p.sentAt)], ['Confirmed by the supplier', str(ack.at) ? `${str(ack.byName)}, ${when(ack.at)}${str(ack.ref) ? `, reference ${str(ack.ref)}` : ''}` : 'Not yet']] },
         { heading: 'Lines', table: prices
             ? { head: ['No', 'Item', 'Quantity', 'Unit price', 'Total', 'Needed by'], widths: [28, 210, 75, 75, 80, 62], right: [3, 4], body: objs(p.lines).map((l) => [str(l.no), str(l.itemName) || str(l.requirement), `${num(l.quantity)} ${str(l.unit)}`, money(l.netUnitPrice), money(l.total), str(l.dateRequired)]) }
             : { head: ['No', 'Item', 'Quantity', 'Needed by'], widths: [28, 300, 90, 80], body: objs(p.lines).map((l) => [str(l.no), str(l.itemName) || str(l.requirement), `${num(l.quantity)} ${str(l.unit)}`, str(l.dateRequired)]) } },
@@ -347,6 +348,7 @@ export async function readPaper(ctx: OrgContext, kind: string, id: string): Prom
     if (!doc && kind === 'order') { const { resolvePo } = await import('./purchaseOrders'); doc = await resolvePo(ctx.orgId, id); }
     if (!doc) throw new HttpError(404, 'Document not found.');
     const st: State = def.live ? await def.live(ctx.orgId, doc.id) : def.judge(doc.data, doc.id);
+    if (doc.data.testRecord === true) return { ...view, kindLabel: def.label, state: 'pending', mark: 'TEST: not a real purchase' };
     return { ...view, kindLabel: def.label, ...(st.state === 'final' && !view.finalApproval ? { state: 'pending', mark: 'No approval on record' } : { state: st.state, mark: st.mark }) };
 }
 /** The order as its supplier may see it: no internal approver names beyond the final approval, budgets or cost centers. */

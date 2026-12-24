@@ -3,8 +3,8 @@ import { seed, snapshot, listDocs } from './maintenance-fixture.ts';
 import { apRoutes } from '../../backend/accountsPayable.ts';
 import { bankKey } from '../../backend/vendors.ts';
 
-// Finance live: a warehouse receipt posts GR/IR, the invoice is matched, approved under the chart of authority (test
-// mode) and only then posted to payables; the payment is approved and posts Dr payables, Cr bank and withholding tax.
+// Finance live: a warehouse receipt posts GR/IR, the invoice is matched, approved under the chart of authority 
+// and only then posted to payables; the payment is approved and posts Dr payables, Cr bank and withholding tax.
 const org = 'ap_live', r = 'organizations/' + org;
 const now = new Date().toISOString().slice(0, 10);
 const fy = Number(now.slice(0, 4));
@@ -34,7 +34,10 @@ seed(r + '/procurement_orders/PO00000001', {
 seed(r + '/purchase_agreements/PA00000001', { number: 'PA00000001', status: 'active', vendorId: 'V1', vendorName: 'Krones', currency: 'KES', startDate: fy + '-01-01', endDate: fy + '-12-31',
     items: [{ no: 10, materialId: 'MAT1', warehouseId: 'WH01', materialNumber: 'M0001', name: 'Bearing', expectedQty: 50, applied: true, quote: { unitPrice: 100, currency: 'KES' }, standard: { unitPrice: 120, currency: 'KES' } }] });
 const pdf = { name: 'x.pdf', type: 'application/pdf', data: 'data:application/pdf;base64,JVBERi0xLjQK' };
-const ctx = (uid, body) => ({ uid, orgId: org, role: 'org_super_admin', testMode: true, org: snapshot(r), me: { id: uid, data: { firstName: uid } }, permissions: ['*'], directPermissions: ['*'], grants: [], actor: { uid, email: uid + '@x.test', role: 'org_super_admin', orgId: org }, meta: { ip: 't', userAgent: 't' }, body, claims: { email: uid + '@x.test' }, bypassed: [] });
+// Real purchases are approved by the people the chart of authority names; test mode cannot stand in for them.
+seed(r + '/positions/ROL_CLERK', { title: 'Clerk', parentCode: 'ROL_MGR' }); seed(r + '/positions/ROL_MGR', { title: 'Finance manager' });
+for (const [u, positionCode] of [['CLERK', 'ROL_CLERK'], ['PAYOFFICER', 'ROL_CLERK'], ['SPEC', 'ROL_CLERK'], ['CONTROLLER', 'ROL_MGR'], ['APPROVER0', 'ROL_MGR'], ['PAYAPPROVER0', 'ROL_MGR']]) seed('users/' + u, { orgId: org, firstName: u, status: 'active', assignments: [{ type: 'primary', positionCode }] });
+const ctx = (uid, body, testMode = false) => ({ uid, orgId: org, role: 'org_super_admin', testMode, bypassed: [], org: snapshot(r), me: snapshot('users/' + uid) ?? { id: uid, data: { firstName: uid } }, permissions: ['*'], directPermissions: ['*'], grants: [], actor: { uid, email: uid + '@x.test', role: 'org_super_admin', orgId: org }, meta: { ip: 't', userAgent: 't' }, body, claims: { email: uid + '@x.test' }, bypassed: [] });
 const call = (path, uid, body) => apRoutes['POST ' + path][0](ctx(uid, body));
 const journals = async () => (await listDocs(r + '/fin_journal')).map((d) => d.data);
 

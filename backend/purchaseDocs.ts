@@ -1,3 +1,4 @@
+import { testMark } from './testRecords';
 import { HttpError, getDoc, isObj, listDocs, nowIso, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { record } from './org';
@@ -70,7 +71,9 @@ export const step = (ctx: OrgContext, d: Obj, action: string, note = ''): Obj =>
 };
 export async function saveNew(ctx: OrgContext, k: KindKey, d: Obj, note: string): Promise<string> {
     const id = await nextNo(ctx.orgId, k);
-    if (!(await writeDoc(kindPath(ctx.orgId, k, id), { id, ...d, ...born(ctx, note) }, { exists: false }))) throw new HttpError(409, 'That number is already in use. Try again.');
+    // Returns, credit notes and advances belong to an order and share its nature.
+    const parent = str(d.poId) ? await getDoc(`organizations/${ctx.orgId}/procurement_orders/${str(d.poId)}`) : null;
+    if (!(await writeDoc(kindPath(ctx.orgId, k, id), { id, ...d, ...testMark(ctx, true, parent?.data), ...born(ctx, note) }, { exists: false }))) throw new HttpError(409, 'That number is already in use. Try again.');
     await record(ctx, `org.procurement.${k}.create`, id, note.slice(0, 400));
     return id;
 }

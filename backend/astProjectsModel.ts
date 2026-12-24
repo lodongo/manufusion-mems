@@ -400,7 +400,9 @@ export function costTotals(entries: CostEntry[]) {
 export function budgetOf(p: Obj) {
     const b = obj(p.budget);
     const n = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
-    const totals = costTotals(arr(p.costEntries) as unknown as CostEntry[]);
+    // Purchases are read from the orders and invoices; entries by hand are only costs that were not bought.
+    const bought = obj(p.purchaseCosts), totals = costTotals(arr(p.costEntries) as unknown as CostEntry[]);
+    totals.committed = r2(totals.committed + n(bought.committed)); totals.actual = r2(totals.actual + n(bought.invoiced));
     const approved = n(b.approved);
     const exposure = Math.max(totals.committed, totals.actual);
     return { rough: n(b.rough), technical: n(b.technical), approved, committed: totals.committed, actual: totals.actual, remaining: r2(approved - exposure), consumedPct: approved > 0 ? Math.round((exposure / approved) * 1000) / 10 : 0, byCategory: totals.byCategory };

@@ -1,3 +1,4 @@
+import { isTest } from './testRecords';
 // ---------------------------------------------------------------------------
 // Project Management (PRJ) routes.
 //
@@ -35,6 +36,9 @@ import {
     qualityStats, retentionAmount, scoreProject, tenderEvaluation, type Bid, type Entry, type Lookups, type PrjLists,
 } from './prjModel';
 import { closureStats, costView, progressSnapshot, projectKpis } from './prjKpi';
+import { needClear } from './supplierScreening';
+import { needConduct } from './supplierConduct';
+import { bankVerified } from './vendors';
 
 type Obj = Record<string, unknown>;
 const o = (v: unknown): Obj => (isObj(v) ? v : {});
@@ -293,7 +297,8 @@ async function projectView(ctx: OrgContext, doc: Doc, baselineCode = '') {
         const data = e.type === 'tender' && !open.includes(e.status) ? { ...e.data, bids: objs(e.data.bids).map((b) => ({ ...b, price: null })) } : e.data;
         return { ...e, data, history: (e.history ?? []).slice(-30), computed: computed(e, all, lists, st.contractorWeights), ...flags };
     });
-    const checks = gateChecks(d, all, lists, t);
+    const sourced = str(d.phase) === 'sourcing' && (await (await import('./investmentPurchases')).boughtFor(ctx.orgId, 'project', doc.id)).quotations.some((q) => !!q.recommended);
+    const checks = gateChecks({ ...d, sourced }, all, lists, t);
     const s = str(d.status);
     const gate = projectGateCheck(ctx, d, rt.approve), fin = projectFinanceCheck(ctx, d), rst = projectRestoreCheck(ctx, d, rt.approve);
     const test = ctx.testMode === true;
@@ -337,6 +342,24 @@ async function startApproval(ctx: OrgContext, p: Obj, e: Entry, a: ActionSpec, a
     return { steps: route.steps, authorityVersion: route.authorityVersion, amount, to: a.to, from: e.status, requestedBy: ctx.uid, requestedByName: nameOf(ctx), requestedAt: nowIso() } as Obj;
 }
 
+const MONEY = ['contract', 'variation', 'claim', 'ipc', 'retention'];
+/**
+ * A project deals with a supplier under the same rules as every other purchase: not on a sanctions or exclusion list,
+ * verified bank details, and for a new contract a signed code of conduct. Nothing switches these off, not even testing.
+ */
+async function needSupplier(ctx: OrgContext, e: Entry, all: Entry[]) {
+    if (!MONEY.includes(e.type) || (e.type === 'claim' && str(e.data.party) !== 'contractor')) return;
+    const con = e.type === 'contract' ? e : all.find((x) => x.type === 'contract' && x.code === str(e.data.contract));
+    const vendor = str(con?.data.vendor) ? await getDoc(`${root(ctx.orgId)}/vendors/${str(con!.data.vendor)}`) : null;
+    if (!vendor) throw new HttpError(409, 'The supplier of this contract is not in the supplier register, so nothing can be committed or paid.');
+    await needClear(ctx.orgId, vendor);
+    if (['contract', 'variation'].includes(e.type)) {
+        if (str(vendor.data.status) !== 'approved') throw new HttpError(409, `${str(vendor.data.legalName)} is not an approved supplier.`);
+        await needConduct(ctx.orgId, vendor);
+    }
+    if (!bankVerified(vendor.data)) throw new HttpError(409, `The bank details of ${str(vendor.data.legalName)} are not verified by a second person yet.`);
+}
+
 /** Side effects once an entry reaches a status: contract taking-over from certificates, contract from an awarded tender. */
 async function afterStatus(ctx: OrgContext, pid: string, e: Entry, all: Entry[], lists: PrjLists) {
     if (e.type === 'certificate' && e.status === 'issued' && str(e.data.contract)) {
@@ -355,6 +378,29 @@ async function afterStatus(ctx: OrgContext, pid: string, e: Entry, all: Entry[],
         const now = nowIso();
         await writeEntry(ctx, pid, { id: '', projectId: pid, type: 'contract', code, status: 'active', data, createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: now, updatedBy: ctx.uid, updatedAt: now, approval: { ...o(e.approval), via: e.code } },
             null, 'created', `awarded through tender ${e.code}; contract terms default to FIDIC values — review them`);
+    }
+}
+
+/** Main contracts come from the one tender process in Procurement. Only a subcontract, made by the contractor, is written here. */
+const needsOrder = (e: Entry) => e.type === 'contract' && str(e.data.kind) !== 'subcontract' && !str(e.data.order) && !str(e.data.tender);
+const viaProcurement = 'Main contracts and tenders run in Procurement. Send the package from this project; its contract appears here when the order is approved.';
+
+/** Writes or updates the contract of a project from its approved order. Running it twice changes nothing. */
+export async function contractFromOrder(ctx: OrgContext, poId: string): Promise<void> {
+    const po = await getDoc(`${root(ctx.orgId)}/procurement_orders/${poId}`), base = poId.replace(/-V\d+$/, '');
+    if (!po || isTest(po.data)) return;
+    const lines = objs(po.data.lines).filter((l) => str(o(l.investment).kind) === 'project'), goods = objs(po.data.lines).reduce((s, l) => s + n(l.total), 0) || 1, rate = n(po.data.baseTotal) / goods, groups = new Map<string, Obj[]>();
+    for (const l of lines) { const k = `${str(o(l.investment).id)}|${str(o(l.investment).wbs)}`; groups.set(k, [...(groups.get(k) ?? []), l]); }
+    for (const [k, own] of groups) {
+        const [pid, wbs] = k.split('|');
+        if (!PRJ_ID.test(pid)) continue;
+        const all = await entriesOf(ctx.orgId, pid), inv = o(own[0].investment), sum = Math.round(own.reduce((s, l) => s + n(l.total), 0) * rate * 100) / 100, now = nowIso();
+        const prior = all.find((x) => x.type === 'contract' && str(x.data.order) === base && str(x.data.wbs) === wbs) as (Entry & { updateTime: string }) | undefined;
+        if (prior) { if (n(prior.data.sum) !== sum || str(prior.data.orderId) !== poId) await writeEntry(ctx, pid, { ...prior, data: { ...prior.data, sum, orderId: poId } }, prior, 'updated from the order', `${poId}: ${sum}`); continue; }
+        const completion = str(inv.completion) || str(own[0].dateRequired) || today();
+        await writeEntry(ctx, pid, { id: '', projectId: pid, type: 'contract', code: await newCode(ctx.orgId, pid, 'CON'), status: 'active', createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: now, updatedBy: ctx.uid, updatedAt: now, approval: { via: poId },
+            data: { title: str(inv.name) || str(own[0].itemName) || str(own[0].requirement), kind: 'main', parent: '', vendor: str(po.data.vendorId), form: str(inv.form), method: str(inv.method), wbs, sum, start: today(), completion, retentionPct: 5, retentionLimitPct: 5, perfSecurityPct: 10, advancePct: 0, advanceRecoveryPct: 25, ldPerDay: 0, ldCapPct: 10, dnpDays: 365, noticeDays: 28, paymentDays: 56,
+                scope: own.map((l) => str(l.requirement)).join('; ').slice(0, 4000), order: base, orderId: poId } }, null, 'created', `from order ${poId}; review the contract terms`);
     }
 }
 
@@ -655,6 +701,7 @@ export const prjRoutes = {
                 if (override) bypass(ctx, 'prj.entry.approver');
                 if (key === 'approve_step') {
                     confirmed(ctx.body, 'Confirm you reviewed the amount, the documents and the budget.');
+                    await needSupplier(ctx, e, all);
                     note = str(ctx.body.reason).slice(0, 300);
                     const step = pendingStep(ap)!;
                     const steps = objs(ap.steps).map((s) => (s === step ? { ...s, status: 'approved', by: ctx.uid, byName: nameOf(ctx), at: now, note, override } : s));
@@ -677,6 +724,8 @@ export const prjRoutes = {
                 }
                 if (a.independent && [e.createdBy, e.updatedBy].includes(ctx.uid)) bypass(ctx, `prj.${e.type}.${key}.independent`);
                 if (a.coa) {
+                    if (needsOrder(next)) throw new HttpError(409, viaProcurement);
+                    await needSupplier(ctx, next, all);
                     const amount = amountOf(spec, next, all, lists, st.contractorWeights);
                     if ((e.type === 'contract' || (e.type === 'variation' && n(next.data.cost) > 0) || (e.type === 'claim' && str(next.data.party) === 'contractor')) && !e.data.tender) {
                         const add = e.type === 'contract' ? n(next.data.sum) : e.type === 'variation' ? n(next.data.cost) : n(next.data.agreedAmount);
@@ -685,12 +734,38 @@ export const prjRoutes = {
                     }
                     if (e.type === 'ipc') { const con = all.find((x) => x.code === str(e.data.contract))!; next.data.calc = ipcCalc(con, next.data, all.filter((x) => x.type === 'ipc' && x.code !== e.code)); }
                     next = { ...next, status: 'pending_approval', approval: await startApproval(ctx, p, e, a, e.type === 'ipc' ? Math.abs(n(o(next.data.calc).netDue)) : amount) };
-                } else next = { ...next, status: a.to };
+                } else { if (['paid', 'released', 'agreed', 'approved'].includes(a.to)) await needSupplier(ctx, next, all); next = { ...next, status: a.to }; }
             }
             await writeEntry(ctx, doc.id, next, e as Entry & { updateTime: string }, key, note, override);
             if (next.status !== e.status) await afterStatus(ctx, doc.id, next, all, lists);
             if (next.status !== e.status && ['ipc', 'cost', 'contract', 'variation'].includes(e.type)) await logProgress(ctx, doc.id, all.map((x) => (x.code === next.code ? next : x)));
             return { ok: true, status: next.status };
+        }),
+    ],
+
+    // ----- Packages: what the project buys. They go to Procurement as approved requirements within the project budget -----
+    'POST /api/org/prj/package': [
+        orgRoute('org.prj.package', 'PRJ.view', async (ctx) => {
+            requirePrj(ctx);
+            const { doc } = await loadProject(ctx, str(ctx.body.id)), p = doc.data, rt = await rights(ctx, p), b = ctx.body, [lists, all] = await Promise.all([prjLists(), entriesOf(ctx.orgId, doc.id)]);
+            const { boughtFor, planLines, raiseForInvestment } = await import('./investmentPurchases'), had = await boughtFor(ctx.orgId, 'project', doc.id);
+            if (b.view === true) return { purchases: had, canSend: rt.commercial && str(p.status) === 'active', currency: str(p.currency) };
+            if (!rt.commercial && !bypass(ctx, 'prj.package.commercial')) throw new HttpError(403, 'Packages are sent to Procurement by the Commercial Manager.');
+            if (str(p.status) !== 'active') throw new HttpError(409, 'Packages are sent while the project is active.');
+            const name = str(b.name).trim().slice(0, 120), wbs = str(b.wbs), form = str(b.form), method = str(b.method), completion = str(b.completion);
+            if (name.length < 5) throw new HttpError(400, 'Name the package (at least 5 characters).');
+            if (!objs(p.wbs).some((w) => str(w.code) === wbs)) throw new HttpError(400, 'Choose the WBS element.');
+            if (!lists.prjContractForms.some((x) => x.code === form && x.selectable)) throw new HttpError(400, 'Choose the contract form.');
+            if (!lists.prjProcurementMethods.some((x) => x.code === method && x.selectable)) throw new HttpError(400, 'Choose the procurement method.');
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(completion) || completion < today()) throw new HttpError(400, 'Give the time for completion.');
+            confirmed(b, 'Confirm the scope, the specification and the budget of this package.');
+            const lines = await planLines(ctx, b.lines, str(p.nodeId), 1e13, ['service', 'asset', 'material']), add = lines.reduce((s, l) => s + n(l.budget), 0);
+            // Packages still on their way to an order already use the budget.
+            const waiting = had.requirements.filter((r) => !r.ordered).reduce((s, r) => s + r.budget, 0), why = commitmentCheck(p, all, add + waiting);
+            if (why) throw new HttpError(409, why);
+            const id = await raiseForInvestment(ctx, { kind: 'project', id: doc.id, name, wbs, form, method, completion }, lines, ctx.me, { uid: str(o(p.sponsor).uid) || 'project-budget', name: `the approved budget of ${doc.id}` });
+            await record(ctx, 'package', `${doc.id} ${name}`, `${id}, ${wbs}, ${add}`);
+            return { ok: true, id };
         }),
     ],
 
@@ -706,6 +781,7 @@ export const prjRoutes = {
             const test = ctx.testMode === true;
             const need = (ok: boolean, what: string) => { if (!ok) { if (test) { bypass(ctx, `prj.tender.${act}`); return true; } throw new HttpError(403, what); } return false; };
             const now = nowIso();
+            if (['save', 'issue', 'bid'].includes(act)) throw new HttpError(409, viaProcurement);
             if (act === 'save') {
                 let t;
                 try { t = cleanTender(ctx.body.tender, lists, new Set(objs(p.wbs).map((w) => str(w.code)))); } catch (e) { return bad(e); }

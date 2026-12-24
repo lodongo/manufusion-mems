@@ -5,7 +5,7 @@ import { Badge, Button, Spinner, SubTabs, useLoad } from '../../admin/kit';
 import { Decision, History, Panel, fmtDate, money, type DecisionAction } from '../astPlanning/common';
 import { GROUPS, PROJECT_STATUSES, SCORECARD_STATUSES, SCORE_KINDS } from '../../../backend/prjSpec';
 import { GROUP_TYPES, RegisterGroup } from './Registers';
-import Tenders from './Tender';
+import Packages from './Packages';
 import { ClosureTrackers, CostDashboard, KpiDashboard, ProgressDashboard, RiskPanel } from './Dashboards';
 import { Charter, PhaseChecklist, SchedulePanel, WbsEditor } from './Plan';
 import { loadProject, phaseName, prjCall, type Detail, type Entry, type Reference } from './types';
@@ -29,7 +29,7 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
     const tabs: Array<{ key: Tab; label: string }> = [
         { key: 'overview', label: 'Dashboard, KPIs & gates' }, { key: 'progress', label: 'Progress dashboard' }, { key: 'cost', label: 'Cost dashboard' },
         { key: 'closure', label: 'Closure trackers' }, { key: 'actions', label: `Action tracker (${count(['action'])})` }, { key: 'risk', label: 'Risk breakdown' },
-        { key: 'charter', label: 'Charter & team' }, { key: 'wbs', label: `WBS & sub-projects (${p.wbs.length})` }, { key: 'schedule', label: 'Schedule & Gantt' }, { key: 'tenders', label: `Tenders (${count(['tender'])})` },
+        { key: 'charter', label: 'Charter & team' }, { key: 'wbs', label: `WBS & sub-projects (${p.wbs.length})` }, { key: 'schedule', label: 'Schedule & Gantt' }, { key: 'tenders', label: 'Buying & tenders' },
         ...(['commercial', 'hse', 'quality', 'legal', 'control', 'closeout'] as const).map((g) => ({ key: g as Tab, label: `${GROUPS[g]} (${count(GROUP_TYPES(g))})` })),
         { key: 'performance', label: 'Performance & scorecards' }, { key: 'versions', label: `Versions (v${p.version})` }, { key: 'history', label: 'History' },
     ];
@@ -50,7 +50,7 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
         {tab === 'closure' && <ClosureTrackers d={d} />}
         {tab === 'actions' && <RegisterGroup key='actions' types={['action']} refData={refData} d={d} reload={reload} />}
         {tab === 'risk' && <RiskPanel d={d} />}
-        {tab === 'tenders' && <Tenders refData={refData} d={d} reload={reload} />}
+        {tab === 'tenders' && <Packages refData={refData} d={d} reload={reload} />}
         {(['commercial', 'hse', 'quality', 'legal', 'control', 'closeout'] as const).includes(tab as 'hse') && <RegisterGroup key={tab} types={GROUP_TYPES(tab).filter((t) => t !== 'action')} refData={refData} d={d} reload={reload} intro={tab === 'hse' ? <HseStrip d={d} /> : tab === 'quality' ? <QualityStrip d={d} /> : undefined} />}
         {tab === 'performance' && <Performance refData={refData} d={d} reload={reload} />}
         {tab === 'versions' && <Versions refData={refData} d={d} reload={reload} />}

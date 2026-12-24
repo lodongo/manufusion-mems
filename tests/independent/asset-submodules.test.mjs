@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { ASSET_SUBMODULES, canOpenAssetSubmodule, isAssetWorkspace, isRetiredAssetPath, retiredAssetTarget } from '../../src/org/assetSubmodules.ts';
 
 test('every Asset Management menu item is its own submodule and the grouped submodules are gone', () => {
-    assert.equal(ASSET_SUBMODULES.length, 11);
-    assert.equal(new Set(ASSET_SUBMODULES.map(s => s.path)).size, 11);
+    assert.equal(ASSET_SUBMODULES.length, 12);
+    assert.equal(new Set(ASSET_SUBMODULES.map(s => s.path)).size, 12);
     for (const old of ['asset_plan_acquire','asset_register_operate','asset_value_review','asset_retire_dispose','asset_governance'])
         assert.ok(!ASSET_SUBMODULES.some(s => s.path === old), old+' must not be a submodule');
-    assert.deepEqual(ASSET_SUBMODULES.slice(0,4).map(s => s.label), ['Asset Lifecycle Dashboard','Asset Strategy & Planning','Asset Acquisition','Installation & Commissioning']);
+    assert.deepEqual(ASSET_SUBMODULES.slice(0,5).map(s => s.label), ['Asset Lifecycle Dashboard','Asset Strategy & Planning','Asset Acquisition','Assets Received','Installation & Commissioning']);
 });
 
 test('existing register screens keep their routes; planned workspaces are separate', () => {

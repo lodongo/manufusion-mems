@@ -1,3 +1,4 @@
+import { testMark } from './testRecords';
 import { needClear } from './supplierScreening';
 import { HttpError, getDoc, listDocs, nowIso, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
@@ -171,6 +172,7 @@ export const supplierBalanceRoutes = {
             return withLock(ctx.orgId, `balance_${id}`, async () => {
                 const doc = await loadKind(ctx, 'advance', id);
                 const d = doc.data, leId = str(d.legalEntityId);
+                testMark(ctx, false, d, (await loadOrder(ctx.orgId, str(d.poId))).data);
                 if (str(d.status) !== 'approved') throw new HttpError(409, 'Only an approved advance is paid.');
                 if (!(await leAllowed(ctx, 'FIN.ap.pay', leId))) throw new HttpError(403, 'You do not prepare payments for this legal entity.');
                 const involved = [str(d.createdBy), ...objs(o(d.approval).steps).map((s) => str(s.by))];

@@ -26,6 +26,7 @@ import { getAuthority } from './procurementPolicy';
 import { approvalRoute, myPositions, type Step } from './purchaseOrders';
 import { orgUsers } from './org';
 import { activeDictionary } from './assets';
+import { boughtFor, planLines, raiseForInvestment, type Bought } from './investmentPurchases';
 import { requireAst, scopeOf } from './astLifecycle';
 import { planningSettings } from './astPlanning';
 import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
@@ -136,6 +137,13 @@ export function projectRestoreCheck(ctx: OrgContext, d: Obj, approveHere: boolea
 
 // ----- Deliverables -----
 
+/** What was bought, read from the purchasing records themselves. */
+const bought = (d: Obj, k: string) => Number(o(d.purchaseCosts)[k]) || 0;
+async function withPurchases(orgId: string, id: string, d: Obj): Promise<{ d: Obj; purchases: Bought }> {
+    const b = await boughtFor(orgId, 'asset', id);
+    return { purchases: b, d: { ...d, purchaseCosts: { committed: b.committed, received: b.received, invoiced: b.invoiced, planned: b.planned, requirements: b.requirements.length, offers: b.quotations.reduce((s, q) => s + q.offers, 0), recommended: b.quotations.filter((q) => q.recommended).length, orders: b.orders.length, receipts: b.receipts, registered: b.registered } } };
+}
+
 const AUTO: Record<string, (d: Obj, lists: Lists) => boolean> = {
     'PDL-01-01': (d) => !!(str(d.name) && str(d.nodeId) && str(d.projectType) && str(d.impact) && (str(d.assetGroup) || str(d.assetCategory))),
     'PDL-01-02': (d) => objs(d.benefits).length > 0,
@@ -152,6 +160,13 @@ const AUTO: Record<string, (d: Obj, lists: Lists) => boolean> = {
     'PDL-05-02': (d) => !!str(o(d.businessCase).route) && str(o(d.businessCase).routeReason).length >= 30,
     'PDL-05-03': (d) => !!str(o(d.businessCase).fundingSource),
     'PDL-06-01': (d) => !!str(o(d.budget).line),
+    'PDL-07-01': (d) => bought(d, 'requirements') > 0,
+    'PDL-07-02': (d) => bought(d, 'offers') > 0,
+    'PDL-07-03': (d) => bought(d, 'recommended') > 0,
+    'PDL-08-01': (d) => bought(d, 'orders') > 0,
+    'PDL-09-01': (d) => bought(d, 'received') > 0 && bought(d, 'received') >= bought(d, 'committed') - 0.01,
+    'PDL-10-02': (d) => bought(d, 'receipts') > 0 && bought(d, 'registered') >= bought(d, 'receipts'),
+    'PDL-11-01': (d) => bought(d, 'invoiced') > 0 && bought(d, 'invoiced') >= bought(d, 'committed') - 0.01,
     'PDL-08-02': (d) => budgetOf(d).committed > 0,
     'PDL-11-02': (d) => { const b = budgetOf(d); return b.actual > 0 && b.actual >= b.committed - 0.01; },
 };
@@ -192,6 +207,8 @@ async function flagsFor(ctx: OrgContext, d: Obj) {
         editEstimate: review && active && stage === 'estimate',
         editBusinessCase: manage && active && stage === 'business_case',
         tick: manage && active && (si < stageIndex(APPROVAL_STAGE) || direct),
+        planPurchase: manage && active && direct && (stage === 'business_case' || (stage === 'sourcing' && !(Number(o(d.purchaseCosts).requirements) > 0))),
+        raisePurchase: manage && active && direct && stage === 'sourcing' && objs(o(d.purchasePlan).lines).length > 0 && !(Number(o(d.purchaseCosts).requirements) > 0),
         costEntry: finance && live && direct && si >= stageIndex('sourcing'),
         requestGate: active && progress && stage !== 'idea',
         withdrawGate: GATES.includes(s) && str(o(d.gate).requestedBy) === ctx.uid,
@@ -213,7 +230,8 @@ async function load(ctx: OrgContext, id: string) {
     const p = `${col(ctx.orgId)}/${id}`;
     const raw = await getDoc(p);
     if (!raw) throw new HttpError(404, 'Not found.');
-    const doc: Doc = { ...raw, data: normalize(raw.data) as Fields };
+    const base = normalize(raw.data) as Obj, live = routeKind(base) === 'direct' && Number(o(base.budget).approved) > 0;
+    const doc: Doc = { ...raw, data: (live ? (await withPurchases(ctx.orgId, id, base)).d : base) as Fields };
     return { p, doc };
 }
 async function viewScope(ctx: OrgContext): Promise<Set<string> | 'all'> {
@@ -258,6 +276,22 @@ export async function mirrorFromProject(ctx: OrgContext, astId: string, patch: {
     if (patch.status) next.status = patch.status;
     if (patch.status === 'closed') next.closedAt = nowIso();
     await commit(ctx, p, doc, next, `project ${str(d.prjId)}: ${patch.note}`);
+}
+
+/** Raises the requirement of an approved direct acquisition. A problem never undoes the approval: it is shown, and can be tried again. */
+async function raisePlanned(ctx: OrgContext, id: string): Promise<{ id: string; problem: string }> {
+    const { p, doc } = await load(ctx, id), d = doc.data, lines = objs(o(d.purchasePlan).lines);
+    let made = '', problem = '';
+    if (!lines.length) problem = 'No purchase plan was saved, so no requirement was raised. Add what to buy.';
+    else if (Number(o(d.purchaseCosts).requirements) > 0) return { id: '', problem: 'The requirement was raised already.' };
+    else try {
+        const users = await orgUsers(ctx.orgId), who = users.find((u) => u.id === str(o(d.purchasePlan).by)) ?? users.find((u) => u.id === str(d.createdBy)) ?? ctx.me, last = objs(d.gates).filter((g) => str(g.to) === 'sourcing').pop();
+        const total = lines.reduce((s, l) => s + (Number(l.budget) || 0), 0), approved = Number(o(d.budget).approved) || 0;
+        if (total > approved + 0.005) throw new HttpError(409, `The plan (${total}) is over the approved budget (${approved}).`);
+        made = await raiseForInvestment(ctx, { kind: 'asset', id, name: str(d.name) }, lines, who, { uid: str(last?.decidedBy), name: str(last?.decidedByName) });
+    } catch (e) { if (!(e instanceof HttpError)) console.error('Investment purchase failed', id, e); problem = e instanceof HttpError ? e.message : 'The requirement could not be raised. Try again.'; }
+    await commit(ctx, p, doc, { ...d, purchaseProblem: problem, ...(made ? { purchaseRequirementId: made } : {}) }, made ? `purchase requirement ${made} raised` : 'purchase requirement not raised', problem);
+    return { id: made, problem };
 }
 
 // ----- Routes -----
@@ -318,7 +352,7 @@ export const astProjectRoutes = {
             }
             return {
                 project: { id: doc.id, ...d, history: objs(d.history).slice(-100) },
-                deliverables: deliverables(d, lists), budget: budgetOf(d), prj,
+                deliverables: deliverables(d, lists), budget: budgetOf(d), prj, purchases: routeKind(d) === 'direct' && Number(o(d.budget).approved) > 0 ? await boughtFor(ctx.orgId, 'asset', doc.id) : null,
                 analysis: objs(est.options).length ? estimateBudget(est as unknown as Estimate, Number(est.discountRatePct) || settings.discountRatePct) : null,
                 can: await flagsFor(ctx, d), myUid: ctx.uid,
             };
@@ -512,8 +546,9 @@ export const astProjectRoutes = {
                 let clean;
                 try { clean = cleanCostEntry(ctx.body.entry, await projectLists(), list); } catch (e) { return bad(e); }
                 if (list.length >= 2000) throw new HttpError(400, 'Up to 2,000 cost entries.');
+                if (clean.kind === 'commitment') throw new HttpError(409, 'Commitments come from the purchase orders of this acquisition. Record here only costs that were not bought, such as internal work.');
                 const b = budgetOf(doc.data);
-                if (clean.kind === 'commitment' && b.committed + clean.amount > b.approved + 0.005 && !bypass(ctx, 'ast.acquisition.over_budget')) throw new HttpError(409, `This commitment would exceed the approved budget (${b.approved}). A higher budget needs a new approval.`);
+                if (b.actual + clean.amount > b.approved + 0.005 && b.committed + clean.amount > b.approved + 0.005 && !bypass(ctx, 'ast.acquisition.over_budget')) throw new HttpError(409, `This commitment would exceed the approved budget (${b.approved}). A higher budget needs a new approval.`);
                 const nc = `CE-${String(list.length + 1).padStart(4, '0')}`;
                 next = [...list, { ...clean, code: nc, byName: nameOf(ctx), at: now, reversedBy: '' }];
                 note = `${nc} ${clean.kind} ${clean.amount} ${clean.reference}`;
@@ -521,6 +556,31 @@ export const astProjectRoutes = {
             await commit(ctx, p, doc, { ...doc.data, costEntries: next as unknown as Plain }, `cost: ${note}`);
             await record(ctx, 'cost-entry', `${doc.id} ${str(doc.data.name)}`, note);
             return { ok: true };
+        }),
+    ],
+    // What will be bought once the investment is approved. MEMS raises the requirement from it, with no second approval.
+    'POST /api/org/ast/projects/purchase-plan': [
+        orgRoute('org.ast.projects.purchase-plan', 'AST.projects.manage', async (ctx) => {
+            requireAst(ctx);
+            const { p, doc } = await load(ctx, str(ctx.body.id)), d = doc.data;
+            if (!(await flagsFor(ctx, d)).planPurchase) throw new HttpError(403, 'The purchase plan is prepared with the business case, or at sourcing while nothing was raised yet.');
+            const limit = Number(o(d.budget).approved) || Number(o(d.budget).technical) || 0;
+            if (!(limit > 0)) throw new HttpError(409, 'Prepare the cost estimate first.');
+            const old = str(d.replacesAsset) ? await getDoc(`organizations/${ctx.orgId}/assets/${str(d.replacesAsset)}`) : null, critical = str(o(old?.data.criticality).cls) === 'A';
+            const lines = (await planLines(ctx, ctx.body.lines, str(d.nodeId), limit, ['asset', 'service', 'material'])).map((l) => ({ ...l, critical: str(l.type) === 'asset' && (l.critical === true || critical) }));
+            await commit(ctx, p, doc, { ...d, purchasePlan: { lines, at: nowIso(), by: ctx.uid, byName: nameOf(ctx) } as Plain, purchaseProblem: '' }, 'purchase plan saved', `${lines.length} item(s)`);
+            await record(ctx, 'purchase-plan', `${doc.id} ${str(d.name)}`, `${lines.length} item(s)`);
+            return { ok: true };
+        }),
+    ],
+    'POST /api/org/ast/projects/raise-purchase': [
+        orgRoute('org.ast.projects.raise-purchase', 'AST.projects.manage', async (ctx) => {
+            requireAst(ctx);
+            const { doc } = await load(ctx, str(ctx.body.id));
+            if (!(await flagsFor(ctx, doc.data)).raisePurchase) throw new HttpError(409, 'There is nothing to raise: the plan is missing, or its requirement exists already.');
+            const out = await raisePlanned(ctx, doc.id);
+            if (out.problem) throw new HttpError(409, out.problem);
+            return { ok: true, requirementId: out.id };
         }),
     ],
     'POST /api/org/ast/projects/tick': [
@@ -644,7 +704,12 @@ export const astProjectRoutes = {
                             const { createProjectFromAcquisition } = await import('./prj');
                             const prjId = await createProjectFromAcquisition(ctx, doc.id, { ...d, budget });
                             await save({ ...base, status: 'in_project', prjId, projectNumber: prjId, prjPhase: 'initiation', prjStatus: 'active' }, `investment approved; project ${prjId} created in Project Management`, note);
-                        } else await save({ ...base, status: 'active' }, 'investment approved; direct acquisition goes to sourcing', note);
+                        } else {
+                            await save({ ...base, status: 'active' }, 'investment approved; direct acquisition goes to sourcing', note);
+                            await record(ctx, 'investment.approved', label, note, override);
+                            const out = await raisePlanned(ctx, doc.id);
+                            return { ok: true, requirementId: out.id, purchaseProblem: out.problem };
+                        }
                     } else if (to === 'closed') await save({ status: 'closed', gate: null, gates: [...objs(d.gates), passed], stageDates: { ...stageDates, [stage]: { ...o(stageDates[stage]), end: today() } }, closedAt: now, returnReason: '' }, 'closed after commercial acceptance', note);
                     else await save({ stage: to, status: 'active', gate: null, gates: [...objs(d.gates), passed], returnReason: '', stageDates: into(to) }, `gate passed: now ${stageLabel(lists, to)}`, note);
                 }

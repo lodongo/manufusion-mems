@@ -1,3 +1,6 @@
+import { isTest, mailSubject, mailTo, needRealSupplier, testMark } from './testRecords';
+import { stampOf, withKinds } from './purchaseKinds';
+import { classOf } from '../src/shared/purchaseKinds';
 import { needClear, needClearId, needDeliverable } from './supplierScreening';
 import { needConduct } from './supplierConduct';
 import { orderReserve, settle } from './purchaseBudget';
@@ -409,6 +412,7 @@ export async function mutate(ctx: OrgContext, col: 'req' | 'po', id: string, act
         const fresh = await getDoc(path);
         if (!fresh) throw new HttpError(404, col === 'req' ? 'Requisition not found.' : 'Purchase order not found.');
         const d = fresh.data;
+        testMark(ctx, false, d);
         if(col==='po'&&['confirm','approve','send'].includes(action)){
             if(o(d.maintenanceCancellationRequest).at)throw new HttpError(409,'Maintenance has requested cancellation. Do not release or send this order.');
             const ids=[...new Set([str(d.requirementId),...(Array.isArray(d.requirementIds)?d.requirementIds.map(str):[]),...objs(d.lines).map(l=>str(l.requirementId))].filter(Boolean))];
@@ -424,7 +428,7 @@ export async function mutate(ctx: OrgContext, col: 'req' | 'po', id: string, act
         }
         const c = await run(d);
         const at = nowIso();
-        const next: Obj = { ...d, ...c.patch, updatedAt: at, version: (Number(d.version) || 1) + 1 };
+        const next: Obj = { ...d, ...c.patch, ...testMark(ctx, false, d), updatedAt: at, version: (Number(d.version) || 1) + 1 };
         if (c.event) next.history = [...objs(d.history), { at, by: ctx.uid, byName: nameOfUser(ctx.me), action: c.event, note: c.note ?? '', from: str(d.status), to: str(next.status) }];
         if(c.atomicJournal){
             if(col!=='po'||c.atomicWrites)throw new HttpError(500,'Unsupported mixed source commit method.');
@@ -579,6 +583,8 @@ function poRow(d: Obj, id: string, ctx: OrgContext, acc?: Access, priceOk = true
         ver: verOf(id),
         poType: str(d.poType) || poTypeOf(lines),
         poTypeLabel: TYPE_LABEL[str(d.poType) || poTypeOf(lines)] ?? 'Mixed',
+        buy: classOf(d),
+        test: isTest(d),
         status: str(d.status),
         statusLabel: PO_STATUS[str(d.status)] ?? str(d.status),
         vendorName: str(d.vendorName),
@@ -785,6 +791,16 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
         if (combined > own) routeAmount = round(baseTotal + recentBase);
         add('Cost', 'cost.split', 'Not a split order', combined > own ? 'warn' : 'pass', `${recent.length} other order(s) to this supplier in the last ${c.splitOrderDays} days total ${orgCurrency} ${fmt(recentBase)}. ${combined > own ? `Together they need ${combined} approver(s) instead of ${own}, so this order is approved on the combined value of ${orgCurrency} ${fmt(baseTotal + recentBase)}.` : 'The approval band does not change.'}`);
     } else add('Cost', 'cost.split', 'Not a split order', 'pass', `No other order to this supplier in the last ${c.splitOrderDays} days.`);
+    // The same need shared out between suppliers. Planned, stock and maintenance purchases repeat for good reasons; what people ask for on demand does not.
+    const onDemand = (d: Obj) => classOf(d).source === 'demand', kinds2 = (await withKinds(ctx.orgId, [{ id, data: po } as unknown as Doc]))[0].data;
+    if (c.splitOrderDays > 0 && onDemand(kinds2)) {
+        const from = addDays(today(), -c.splitOrderDays), ccs = new Set(lines.map(ccOf)), latest = new Map<string, Doc>();
+        for (const p of orders) if (str(p.data.vendorId) !== str(po.vendorId) && isTest(p.data) === isTest(po) && ['pending_approval', 'approved', ...PLACED].includes(str(p.data.status)) && (str(p.data.originAt) || str(p.data.createdAt)).slice(0, 10) >= from && objs(p.data.lines).some((l) => str(l.categoryCode) === cats[0] && ccs.has(ccOf(l)))) latest.set(baseOf(p.id), p);
+        const near = (await withKinds(ctx.orgId, Array.from(latest.values()))).filter((p) => onDemand(p.data)), nearBase = near.reduce((s, p) => s + (Number(p.data.baseTotal) || 0), 0);
+        const own = resolveAuthority(authority, baseTotal).approval.approvers, combined = resolveAuthority(authority, baseTotal + nearBase).approval.approvers;
+        if (combined > own) routeAmount = Math.max(routeAmount, round(baseTotal + nearBase));
+        add('Cost', 'cost.split_need', 'Same need not shared between suppliers', combined > own ? 'warn' : 'pass', near.length ? `${near.length} other on-demand order(s) of this category for the same cost center in the last ${c.splitOrderDays} days, with other suppliers, total ${orgCurrency} ${fmt(nearBase)}. ${combined > own ? `Together they need ${combined} approver(s) instead of ${own}, so this order is approved on the combined value.` : 'The approval band does not change.'}` : 'No similar on-demand order with another supplier.');
+    }
 
     // ----- Service level agreements -----
     const today0 = today();
@@ -868,7 +884,7 @@ async function emailOrder(ctx: OrgContext, d: Obj, id: string): Promise<void> {
     const [key, from] = await Promise.all([secret('RESEND_API_KEY'), secret('PO_FROM_EMAIL')]);
     if (!key || !from) throw new HttpError(409, 'Automatic email is not set up. Print the order and send it, or ask the administrator to connect an email service.');
     const vendor = await getDoc(`${vendorsPath(ctx.orgId)}/${str(d.vendorId)}`);
-    const to = str(o(vendor?.data.contact).email);
+    const to = mailTo(d, str(o(vendor?.data.contact).email));
     if (!to) throw new HttpError(409, 'The supplier has no contact email on record.');
     const orgName = str(ctx.org.data.name) || str(ctx.org.data.legalName) || 'Our organization';
     const rows = objs(d.lines)
@@ -885,7 +901,7 @@ async function emailOrder(ctx: OrgContext, d: Obj, id: string): Promise<void> {
         const res = await fetch('https://api.resend.com/emails', {
             method: 'POST',
             headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ from, to: [to], subject: replaces ? `Changed purchase order ${str(d.number)} from ${orgName}, replaces V${replaces}` : `Purchase order ${str(d.number)} from ${orgName}`, html, reply_to: str(ctx.me.data.email) || undefined }),
+            body: JSON.stringify({ from, to: [to], subject: mailSubject(d, replaces ? `Changed purchase order ${str(d.number)} from ${orgName}, replaces V${replaces}` : `Purchase order ${str(d.number)} from ${orgName}`), html, reply_to: str(ctx.me.data.email) || undefined }),
         });
         sent = res.ok;
         if (!res.ok) throw new HttpError(502, `The email service refused the message (${res.status}). The order stays open; print it or try again.`);
@@ -1345,9 +1361,11 @@ export const purchaseOrderRoutes = {
             if (!vendor || str(vendor.data.status) !== 'approved') throw new HttpError(409, 'The recommended vendor is not an approved vendor.');
             await needClear(ctx.orgId, vendor);
             await needConduct(ctx.orgId, vendor);
+            needRealSupplier(d, vendor.data);
             const req = await getDoc(`${requirementsPath(ctx.orgId)}/${str(d.requirementId)}`);
             if (!req) throw new HttpError(409, 'The purchase requirement could not be found.');
             const owners = await ownersOf(ctx.orgId);
+            const kindStamp = await stampOf(ctx.orgId, req.data, str(o(d.review).mode));
             const caseLines = objs(d.lines);
             const kinds = Array.from(new Set(caseLines.map((l) => str(l.type)))).filter((k) => TYPE_LABEL[k]);
             if (!kinds.length || kinds.length !== Array.from(new Set(caseLines.map((l) => str(l.type)))).length) throw new HttpError(409, 'Every item must be a material, a service or an asset.');
@@ -1377,6 +1395,7 @@ export const purchaseOrderRoutes = {
                     if (!ql || !(net > 0) || !(qty > 0)) throw new HttpError(409, `The recommended quote has no price for item ${Number(cl.no)}.`);
                     return {
                         ...cl,
+                        ...kindStamp,
                         requirementLineNo: Number(cl.no),
                         quantity: qty,
                         reqQuantity: qty,
@@ -1432,6 +1451,7 @@ export const purchaseOrderRoutes = {
                     groupLabel: groups.map((g) => g.name).join(', '),
                     lines,
                     total: sumTotal(lines),
+                    ...testMark(ctx, true, d),
                     createdBy: ctx.uid,
                     createdByName: nameOfUser(ctx.me),
                     createdAt: at,
@@ -1647,7 +1667,7 @@ export const purchaseOrderRoutes = {
             const owned = ownedCostCenters(units, ctx.me);
             const newest = new Map<string, number>();
             for (const p of all) newest.set(baseOf(p.id), Math.max(newest.get(baseOf(p.id)) ?? 0, verOf(p.id)));
-            const withAcc = all.map((p) => ({ p, acc: accessFlags(ctx, p.data, scope, owned) })).filter((x) => x.acc.any);
+            const withAcc = (await withKinds(ctx.orgId, all)).map((p) => ({ p, acc: accessFlags(ctx, p.data, scope, owned) })).filter((x) => x.acc.any);
             const showAll = ctx.body.versions === true;
             const docs = withAcc.filter((x) => showAll || !['superseded', 'returned'].includes(str(x.p.data.status)) || verOf(x.p.id) === newest.get(baseOf(x.p.id)));
             const views: Record<string, typeof docs> = {
@@ -1704,7 +1724,7 @@ export const purchaseOrderRoutes = {
             const ack = o(d.ack);
             const myOwn = ownedCostCenters(await unitsOf(ctx.orgId), ctx.me);
             return {
-                ...poRow(d, doc.id, ctx, acc, priceOk),
+                ...poRow((await withKinds(ctx.orgId, [doc]))[0].data, doc.id, ctx, acc, priceOk),
                 vendorId: str(d.vendorId),
                 vendorEmail: str(d.vendorEmail),
                 paymentTermsLabel: str(d.paymentTermsLabel),
@@ -1858,6 +1878,7 @@ export const purchaseOrderRoutes = {
                         rev: 1,
                         deliveries: [],
                         deliverySeq: 0,
+                        ...testMark(ctx, true, rq),
                         requesterUids: [str(rq.requesterUid)],
                         ownerUid: ctx.uid,
                         ownerName: nameOfUser(ctx.me),
@@ -1962,6 +1983,7 @@ export const purchaseOrderRoutes = {
             if (!vendor || str(vendor.data.status) !== 'approved') throw new HttpError(409, 'Choose an approved vendor.');
             await needClear(ctx.orgId, vendor);
             await needConduct(ctx.orgId, vendor);
+            if (ctx.testMode !== true) needRealSupplier(null, vendor.data);
             const registered = objs(vendor.data.scopes);
             const scopes = picked.map((p) => {
                 const hit = registered.find((x) => str(x.kind) === str(p.kind) && str(x.categoryCode) === str(p.categoryCode) && str(x.subcategoryCode) === str(p.subcategoryCode));
@@ -2003,6 +2025,7 @@ export const purchaseOrderRoutes = {
                 rev: 1,
                 deliveries: [],
                 deliverySeq: 0,
+                ...testMark(ctx, true),
                 requesterUids: [],
                 ownerUid: ctx.uid,
                 ownerName: byName,
@@ -2311,10 +2334,12 @@ export const purchaseOrderRoutes = {
                 }
                 const budget=done?await preparePoApprovalBudget(ctx,doc.id,d,at):null;
                 if(budget)Object.assign(patch,budget.summary);
-                const reserved = done && !budget ? await orderReserve(ctx.orgId, doc.id, { ...d, ...patch }, str(ctx.org.data.currencyCode)) : null;
+                const reserved = done && !budget && !isTest(d) ? await orderReserve(ctx.orgId, doc.id, { ...d, ...patch }, str(ctx.org.data.currencyCode)) : null;
                 return { patch,atomicWrites:budget?.writes ?? (reserved?.writes.length ? reserved.writes : undefined),event: `approved ${cur.level} (${cur.positionTitle})`, note: `${note ? note + ' · ' : ''}Responsibility notice v${RESPONSIBILITY_VERSION} accepted`.slice(0, 300), label: done ? 'Fully approved' : `Approved level ${cur.level}`, result: { done } };
             });
             if (result.done === true) {
+                // The commitment and the contract of a managed project follow the approved order by themselves.
+                if (objs(doc.data.lines).some((l) => str(o(l.investment).kind) === 'project')) try { await (await import('./prj')).contractFromOrder(ctx, doc.id); } catch (e) { console.error('Project contract from order failed', doc.id, e); }
                 if (prevId) {
                     await mutate(ctx, 'po', prevId, 'supersede', async () => ({ patch: { status: 'superseded', supersededBy: doc.id }, event: 'superseded', note: `Replaced by ${doc.id}`, label: `Superseded by ${doc.id}` })).catch(() => undefined);
                 }
@@ -2613,6 +2638,7 @@ async function releaseRequisitions(ctx: OrgContext, po: Obj, poId: string, why: 
 
 /** A requisition matches an order when vendor, currency, payment terms, buyer group and categories agree. */
 function matches(po: Obj, rq: Obj, keys: string[]): boolean {
+    if (isTest(po) !== isTest(rq)) return false;
     const pt = str(po.poType) || poTypeOf(objs(po.lines));
     if (pt && str(rq.poType) && pt !== str(rq.poType)) return false;
     // One category per order: the requisition is in one category, the same as the order's.

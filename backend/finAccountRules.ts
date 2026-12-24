@@ -7,6 +7,7 @@ export const DETERMINATION_EVENTS = [
   {code:'GR_STOCK',label:'Stock goods receipt',roles:['INVENTORY','GRIR'],implemented:true},
   {code:'GR_DIRECT',label:'Direct goods receipt',roles:['GRIR'],implemented:true},
   {code:'GR_ASSET',label:'Asset receipt',roles:['ASSET_CLEARING','GRIR'],implemented:true},
+  {code:'AST_CAPITALIZE',label:'Asset capitalization',roles:['FIXED_ASSET','ASSET_CLEARING'],implemented:true},
   {code:'SVC_ACCEPT',label:'Service acceptance',roles:['GRIR'],implemented:true},
   {code:'GI_CC',label:'Goods issue to cost center',roles:['INVENTORY','CONSUMPTION'],implemented:true},
   {code:'GI_WO',label:'Goods issue to maintenance work order',roles:['INVENTORY','MAINT_CONSUMPTION'],implemented:true},

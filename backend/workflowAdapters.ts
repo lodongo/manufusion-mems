@@ -109,9 +109,30 @@ const screenings: Adapter = {
         return stage(`orders|${short(left.join(','))}`, `Decide what happens to ${left.length} open order(s)`, rule(env, (p) => env.holds(p, 'PRC.screening.senior') && !hits.some((h) => str(h.by) === p.uid)));
     },
 };
+const investmentBuying: Adapter = {
+    key: 'ast.investment_buying', module: 'Assets', label: 'Purchase of an approved investment', link: 'asset_acquisition', linkLabel: 'Assets › Asset Acquisition',
+    collection: (org) => `${root(org)}/ast_projects`, statuses: ['active'], live: (d) => str(d.status) === 'active' && !!str(d.purchaseProblem),
+    routes: /^org\.ast\.projects/,
+    ref: (id) => id, title: (id, d) => `Nothing was ordered yet for ${str(d.name)}`,
+    by: lastBy,
+    async stage(env, id, d) { return stage(`raise|${short(str(d.purchaseProblem))}`, `Correct the purchase plan: ${str(d.purchaseProblem)}`.slice(0, 200), rule(env, (p) => env.at(p, 'AST.projects.manage', str(d.nodeId)))); },
+};
+const assetReceipts: Adapter = {
+    key: 'ast.asset_receipt', module: 'Assets', label: 'Capitalization of received assets', link: 'asset_received', linkLabel: 'Assets › Assets received',
+    collection: (org) => `${root(org)}/asset_receipts`, live: (d) => ['pending_approval', 'returned'].includes(str(o(d.capital).status)),
+    routes: /^org\.ast\.received/,
+    ref: (id) => id, title: (id, d) => `${str(d.item)}, receipt ${str(d.recNo)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const cap = o(d.capital), { capitalTurn } = await import('./investmentPurchases');
+        if (str(cap.status) === 'returned') return stage(`returned|${short(str(cap.returnReason))}`, 'Correct the capitalization and send it again', only(env, str(cap.preparedBy)));
+        const step = pendingStep(cap.steps);
+        return stage(`level|${str(step?.level)}|${str(cap.preparedAt)}`, `Approve the capitalization${step ? `, level ${str(step.level)} (${str(step.positionTitle)})` : ''}`, rule(env, (p) => capitalTurn(p.ctx, cap).ok));
+    },
+};
 const conduct: Adapter = {
     key: 'prc.conduct', module: 'Procurement', label: 'Supplier conduct',
-    collection: (org) => `${root(org)}/supplier_conduct`, live: (d) => isObj(d.paper) || str(d.answersStatus) === 'answered',
+    collection: (org) => `${root(org)}/supplier_conduct`, live: (d) => isObj(d.paper) || str(d.answersStatus) === 'answered' || objs(o(d.ownersDeclared).list).length > 0,
     routes: /^org\.procurement\.conduct/,
     link: 'supplier_conduct', linkLabel: 'Procurement › Supplier conduct',
     ref: (id) => id, title: (id, d) => `Supplier conduct · ${str(d.vendorName) || id}`,
@@ -119,6 +140,7 @@ const conduct: Adapter = {
     async stage(env, id, d) {
         const v = (await getDoc(`${root(env.orgId)}/vendors/${id}`))?.data ?? {}, no = [str(v.createdBy), ...ids(v.editors)], paper = o(d.paper);
         if (str(paper.at)) return stage(`paper|${str(paper.at)}`, 'Accept or refuse the paper signature', rule(env, async (p) => !no.includes(p.uid) && p.uid !== str(paper.by) && (await env.holds(p, 'PRC.conduct.review'))));
+        if (str(d.answersStatus) !== 'answered') return stage(`owners|${str(o(d.ownersDeclared).at)}`, 'Check and accept the owners the supplier declared', rule(env, (p) => env.holds(p, 'PRC.vendors.manage')));
         return stage(`answers|${str(d.answeredAt)}`, 'Review the answers of a high-risk supplier', rule(env, async (p) => !no.includes(p.uid) && (await env.holds(p, 'PRC.conduct.review'))));
     },
 };
@@ -259,7 +281,7 @@ const quotationSteps: Adapter = {
         const { can } = await import('./procurementSetup');
         const { holdsStep } = await import('./purchaseOrders');
         const review = o(d.review), opening = o(d.opening), waiver = o(o(d.recommendation).waiver);
-        const involved = [str(d.createdBy), str(review.reviewedBy), ...objs(d.invites).map((i) => str(i.invitedByUid)), ...objs(d.signs).map((x) => str(x.uid)), ...objs(opening.confirmations).map((x) => str(x.uid)), ...objs(d.conflicts).map((x) => str(x.uid))];
+        const involved = [...objs(o(d.rfp).scores).map((x) => str(x.uid)), str(d.createdBy), str(review.reviewedBy), ...objs(d.invites).map((i) => str(i.invitedByUid)), ...objs(d.signs).map((x) => str(x.uid)), ...objs(opening.confirmations).map((x) => str(x.uid)), ...objs(d.conflicts).map((x) => str(x.uid))];
         if (str(d.status) === 'recommended') {
             const step = str(waiver.status) === 'pending' ? pendingStep(waiver.steps) : null;
             const price = o(d.priceCheck), key = `${str(price.status)}|${str(price.answeredAt) || str(price.recordedAt)}`;
@@ -269,6 +291,9 @@ const quotationSteps: Adapter = {
             if (!step) return null;
             return stage(`waiver|${str(step.level)}|${str(step.escalatedTo)}|${str(waiver.requestedAt)}`, `Decide the fewer-quotes waiver, level ${str(step.level)} (${str(step.positionTitle)})`, rule(env, (p) => can(p.ctx, 'PRC.quotes.waiver') && holdsStep(p.ctx, step as never, Number(waiver.value) || 0) && !involved.includes(p.uid) && p.uid !== str(waiver.requestedBy)));
         }
+        const { envelopeOf } = await import('./rfp'), rfp = o(d.rfp), minScorers = Math.max(2, Number(review.minEvaluators) || 0), scored = objs(rfp.scores).map((x) => str(x.uid)), runs = [str(d.createdBy), str(review.reviewedBy)];
+        if (Number(d.openQuestions) > 0) return stage(`questions|${Number(d.openQuestions)}`, `Answer ${Number(d.openQuestions)} supplier question(s)`, rule(env, (p) => can(p.ctx, 'PRC.quotes.manage') && (runs.includes(p.uid) || !runs.some(Boolean))));
+        if (envelopeOf(d) === 'scoring') return scored.length < minScorers ? stage(`score|${scored.length}`, 'Score the technical offers', rule(env, (p) => can(p.ctx, 'PRC.quotes.evaluate') && !scored.includes(p.uid) && !runs.includes(p.uid) && !objs(d.conflicts).some((x) => str(x.uid) === p.uid))) : stage(`finish|${scored.length}`, 'Finish the technical evaluation', rule(env, (p) => can(p.ctx, 'PRC.quotes.manage') && runs.includes(p.uid)));
         if (q.isSealed(d)) return q.closingPassed(d) ? stage(`open|${str(review.closingAt)}|${objs(opening.confirmations).length}`, 'Open the sealed prices together with the other officers', rule(env, (p) => can(p.ctx, 'PRC.quotes.open') && !involved.includes(p.uid))) : null;
         const entered = objs(d.quotes).filter((x) => str(x.source) === 'buyer' && !str(o(x.verified).at) && objs(x.attachments).length);
         return entered.length ? stage(`verify|${entered.map((x) => str(x.id)).join(',')}`, `Verify ${entered.length} quotation(s) the buyer entered`, rule(env, (p) => can(p.ctx, 'PRC.quotes.verify') && !entered.some((x) => [str(x.enteredBy), str(x.createdBy)].includes(p.uid)))) : null;
@@ -863,7 +888,7 @@ const hrRules: Adapter = {
 };
 
 export const ADAPTERS: Adapter[] = [
-    requirements, orders, requisitions, vendors, screenings, conduct, tenders, tenderInterests, complaints, agreements, supplierEvaluations,
+    requirements, orders, requisitions, vendors, screenings, conduct, investmentBuying, assetReceipts, tenders, tenderInterests, complaints, agreements, supplierEvaluations,
     apDoc('fin.ap_invoice', 'ap_invoices', 'Supplier invoice', 'FIN.ap.approve'),
     apDoc('fin.ap_payment', 'ap_payments', 'Supplier payment', 'FIN.ap.payapprove'),
     apDoc('fin.receipt_adjustment', 'receipt_adjustments', 'Receipt adjustment', 'FIN.receipt.approve'),

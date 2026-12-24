@@ -150,5 +150,5 @@ export default function Tenders({ refData, d, reload }: { refData: Reference; d:
     if (mode.k === 'view') { const e = rows.find((r) => r.code === mode.code); return <div className='space-y-3'>{e && <TenderDetail e={e} refData={refData} d={d} reload={reload} onEdit={() => setMode({ k: 'edit', code: e.code })} />}<Button variant='secondary' onClick={back}>Back to tenders</Button></div>; }
     const live = ['active', 'gate_review', 'on_hold'].includes(d.project.status);
     return <div className='h-[72dvh]'><RichTable id='prj.tenders' title='Tenders' fileName={`MEMS_${d.project.id}_tenders`} columns={cols} rows={rows} rowKey={(e) => e.code} height='h-full' mobileRecordFields={['code', 'title', 'status']} empty='No tenders yet.'
-        onRowClick={(e) => setMode({ k: 'view', code: e.code })} actions={live && (d.rights.commercial || d.testMode) ? <Button testOverride={!d.rights.commercial} onClick={() => setMode({ k: 'new' })}><Plus className='h-4 w-4' />New tender</Button> : null} /></div>;
+        onRowClick={(e) => setMode({ k: 'view', code: e.code })} actions={false as boolean && live && (d.rights.commercial || d.testMode) ? <Button testOverride={!d.rights.commercial} onClick={() => setMode({ k: 'new' })}><Plus className='h-4 w-4' />New tender</Button> : null} /></div>;
 }

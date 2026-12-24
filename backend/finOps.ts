@@ -209,7 +209,7 @@ export async function receiveGoods(ctx: OrgContext, a: { po: Obj; poId: string; 
     for (const [leId, list] of byLe) {
         const info = list[0].le;
         if (info.state === 'not_live') {
-            for (const [i, it] of list.entries()) if (it.material) await writeDoc(mjPath(ctx.orgId, mj(it, i).id), { ...mj(it, i).data, journalId: '', financeNote: 'Finance not live: not posted' } as unknown as Fields, { exists: false });
+            if (ctx.testRecord !== true) for (const [i, it] of list.entries()) if (it.material) await writeDoc(mjPath(ctx.orgId, mj(it, i).id), { ...mj(it, i).data, journalId: '', financeNote: 'Finance not live: not posted' } as unknown as Fields, { exists: false });
             notLive.push(info.le.code);
             for (const it of list) postedLines.push({ no: Number(it.l.no), leId, costCenterId: it.cc, glCode: str(it.l.glCode), type: str(it.l.type), warehouse: it.wh, materialId: it.material?.id ?? '', qty: it.qty, value: 0, docValue: it.docValue, landed: it.landed });
             continue;

@@ -1,3 +1,4 @@
+import { isTest, testMark } from './testRecords';
 import { HttpError, deleteDoc, getDoc, isObj, listDocs, nowIso, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { bypass } from './testModeCore';
@@ -316,7 +317,7 @@ function readAttrs(spec: ItemSpec, raw: unknown): { values: Obj; view: Array<{ c
 }
 
 /** What an item still needs before the requirement can be submitted. */
-function missingOf(line: Obj): string[] {
+export function missingOf(line: Obj): string[] {
     const out: string[] = [];
     if (str(line.source) === 'catalogue' && !str(line.itemCode)) out.push('Catalogue entry (or switch to Description)');
     if (str(line.source) === 'warehouse' && !str(line.materialId)) out.push('Material from a warehouse (or switch to Description)');
@@ -373,7 +374,7 @@ async function refsOf(ctx: OrgContext) {
     };
 }
 
-async function prepareItem(ctx: OrgContext, l: Obj, no: number, options: { deferMissingReplenishmentGl?: boolean; workOrder?:boolean } = {}): Promise<Obj> {
+export async function prepareItem(ctx: OrgContext, l: Obj, no: number, options: { deferMissingReplenishmentGl?: boolean; workOrder?:boolean } = {}): Promise<Obj> {
     const at = `Item ${no}: `;
     const refs = await refsOf(ctx);
     const type = str(l.type) as LineKind;
@@ -573,6 +574,7 @@ function reasonOf(body: Obj): string {
 
 /** Saves a requirement together with the budget change its new status asks for, all or nothing. */
 async function saveWithBudget(ctx: OrgContext, id: string, path: string, fresh: Doc, next: Obj): Promise<void> {
+    if (isTest(next)) { await writeDoc(path, next); return; }
     const held = (s: unknown) => ['approved', 'acknowledged'].includes(str(s));
     if (held(fresh.data.status) === held(next.status)) { await writeDoc(path, next); return; }
     const r = await requirementReserve(ctx.orgId, id, next, str(ctx.org.data.currencyCode));
@@ -591,7 +593,7 @@ async function transition(ctx: OrgContext, body: Obj, action: string, run: (d: O
         const d = fresh.data;
         const { patch, note, label } = run(d, id);
         const at = nowIso();
-        const next: Obj = { ...d, ...patch, history: [...history(d), { at, by: ctx.uid, byName: nameOfUser(ctx.me), action, note, from: str(d.status), to: str(patch.status ?? d.status) }], updatedAt: at, version: (Number(d.version) || 1) + 1 };
+        const next: Obj = { ...d, ...patch, ...testMark(ctx, false, d), history: [...history(d), { at, by: ctx.uid, byName: nameOfUser(ctx.me), action, note, from: str(d.status), to: str(patch.status ?? d.status) }], updatedAt: at, version: (Number(d.version) || 1) + 1 };
         await saveWithBudget(ctx, id, path, fresh, next);
         await record(ctx, `org.procurement.req.${action}`, id, `${label}${note ? `. ${note}` : ''}`.slice(0, 400));
         try{const {syncProcurementOrderStates}=await import('./maintenanceOperations');await syncProcurementOrderStates(ctx,[id],'procurement.requirement.'+action);}catch(e){console.error('Maintenance status observation failed',id,e);}
@@ -620,7 +622,7 @@ async function mutate(ctx: OrgContext, body: Obj, action: string, statuses: stri
         if (!statuses.includes(str(d.status))) throw new HttpError(409, 'This requirement can no longer be changed in its current status.');
         const c = await run(d, id);
         const at = nowIso();
-        const next: Obj = { ...d, ...c.patch, updatedAt: at, version: (Number(d.version) || 1) + 1 };
+        const next: Obj = { ...d, ...c.patch, ...testMark(ctx, false, d), updatedAt: at, version: (Number(d.version) || 1) + 1 };
         if (c.event) next.history = [...history(d), { at, by: ctx.uid, byName: nameOfUser(ctx.me), action: c.event, note: c.note ?? '', from: str(d.status), to: str(next.status) }];
         await saveWithBudget(ctx, id, path, fresh, next);
         await record(ctx, `org.procurement.req.${action}`, id, `${c.label}${c.note ? `. ${c.note}` : ''}`.slice(0, 400));
@@ -663,7 +665,7 @@ export async function createMaintenanceRequirement(ctx: OrgContext, input: Obj, 
         number:id,title:requiredMaintenanceTitle(source),status:'pending_approval',source:'maintenance',
         requesterUid:ctx.uid,requesterName:nameOfUser(ctx.me),requesterEmail:str(ctx.me.data.email),
         requesterPosition:approver.position,approverPosition:approver.managerPosition,approverTitle:approver.managerTitle,
-        lines:[{...line,maintenanceSource:source}],attachments:[],attachmentSeq:0,
+        lines:[{...line,maintenanceSource:source}],attachments:[],attachmentSeq:0,...testMark(ctx,true),
         maintenanceSourceKey:source.key,maintenanceSource:source,submittedAt:at,createdAt:at,updatedAt:at,version:1,
         history:[{at,by:ctx.uid,byName:nameOfUser(ctx.me),action:'submitted',note:'Maintenance sourcing; standard manager approval required',from:'',to:'pending_approval'}],
     }, {exists:false})) throw new HttpError(409, 'Purchase requirement number already exists.');
@@ -898,7 +900,7 @@ export async function raisePlannedRequirement(ctx: OrgContext, input: { setId: s
         requesterUid: ctx.uid, requesterName: nameOfUser(ctx.me), requesterEmail: str(ctx.me.data.email), requesterPosition: approver.position,
         approverPosition: approver.managerPosition, approverTitle: approver.managerTitle,
         lines, attachments: [], attachmentSeq: 0, planningSource: { setId: input.setId, siteId: input.siteId, warehouseId: input.warehouseId },
-        submittedAt: at, createdAt: at, updatedAt: at, version: 1,
+        submittedAt: at, createdAt: at, updatedAt: at, version: 1, ...testMark(ctx, true),
         history: [{ at, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'created', note, from: '', to: 'pending_approval' }],
     }, { exists: false });
     if (!ok) throw new HttpError(409, 'Purchase requirement number already exists. Try again.');
@@ -1106,6 +1108,7 @@ export const purchaseRequirementRoutes = {
                 lines: [],
                 attachments: [],
                 attachmentSeq: 0,
+                ...testMark(ctx, true),
                 history: [{ at, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'drafted', note: '', from: '', to: 'draft' }],
                 createdAt: at,
                 updatedAt: at,

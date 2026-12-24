@@ -1,3 +1,4 @@
+import { AcquisitionBuying } from '../InvestmentBuying';
 import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Circle } from 'lucide-react';
 import { Alert, Field, SelectField } from '../../components/ui';
@@ -14,7 +15,7 @@ import { labelOf, loadProject, projectCall, stageName, stageNo, type Detail, typ
 // cost estimate and cost-benefit analysis, business case and delivery route, budget, versions and history. A managed
 // project is run in Project Management; here its stages mirror the project phases.
 
-type Tab = 'overview' | 'benefits' | 'screening' | 'technical' | 'estimate' | 'business' | 'cost' | 'versions' | 'history';
+type Tab = 'overview' | 'benefits' | 'screening' | 'technical' | 'estimate' | 'business' | 'cost' | 'buying' | 'versions' | 'history';
 type Edit = '' | 'idea' | 'screening' | 'technical' | 'estimate' | 'business';
 
 export default function ProjectDetail({ id, refData, onClose }: { id: string; refData: Reference; onClose: () => void }) {
@@ -37,7 +38,7 @@ export default function ProjectDetail({ id, refData, onClose }: { id: string; re
         ...(p.assessment || can.editAssessment ? [{ key: 'technical' as Tab, label: 'Technical assessment' }] : []),
         ...(p.costEstimate || can.editEstimate ? [{ key: 'estimate' as Tab, label: 'Cost estimate & CBA' }] : []),
         ...(p.businessCase || can.editBusinessCase ? [{ key: 'business' as Tab, label: 'Business case & route' }] : []),
-        { key: 'cost', label: 'Budget & costs' }, { key: 'versions', label: `Versions (v${p.version})` }, { key: 'history', label: 'History' },
+        ...(p.businessCase?.routeKind === 'direct' ? [{ key: 'buying' as Tab, label: 'Purchasing' }] : []), { key: 'cost', label: 'Budget & costs' }, { key: 'versions', label: `Versions (v${p.version})` }, { key: 'history', label: 'History' },
     ];
     return <div className='space-y-3'>
         <div className='rounded-xl border border-line bg-panel p-3'>
@@ -56,6 +57,7 @@ export default function ProjectDetail({ id, refData, onClose }: { id: string; re
         {tab === 'technical' && <AssessmentView d={d} refData={refData} onEdit={() => setEdit('technical')} />}
         {tab === 'estimate' && <EstimateView d={d} refData={refData} onEdit={() => setEdit('estimate')} />}
         {tab === 'business' && <BusinessView d={d} refData={refData} onEdit={() => setEdit('business')} />}
+        {tab === 'buying' && <AcquisitionBuying p={p} purchases={d.purchases} can={can} currency={p.currency || refData.currency} limit={d.budget.approved || p.budget?.technical || 0} reload={reload} />}
         {tab === 'cost' && <CostTab d={d} refData={refData} reload={reload} />}
         {tab === 'versions' && <Versions d={d} refData={refData} reload={reload} />}
         {tab === 'history' && <Panel title='History'><History rows={p.history.map((h) => ({ ...h, action: `${h.version ? `v${h.version} · ` : ''}${h.override ? '[override] ' : ''}${h.action}` })).slice().reverse()} /></Panel>}

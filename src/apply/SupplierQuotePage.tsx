@@ -16,11 +16,12 @@ const today = () => new Date().toISOString().slice(0, 10);
 const num = (s: string) => Number(s) || 0;
 const digits = (v: string) => v.replace(/[^\d.]/g, '');
 const fmt = (n: number, cur: string) => `${cur} ${n.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
-interface Intro { buyer: string; supplier: string; number: string; email: string; closingAt: string; closed: boolean }
+interface Intro { buyer: string; supplier: string; number: string; email: string; closingAt: string; closed: boolean; clarify?: boolean }
 interface Opt { code: string; label: string }
 interface QLine { no: number; bid?: boolean; unitPrice?: number; quantity?: number; leadTimeDays?: number | null; compliance?: string; note?: string }
 interface Saved { ref: string; date: string; validUntil: string; currency: string; paymentTermsCode: string; incotermCode: string; leadTimeDays: number | null; warrantyMonths: number | null; vatIncluded: boolean | null; notes: string; charges: Array<{ code: string; basis: string; value: number; note: string }>; lines: QLine[]; attachments: Array<{ id: string; name: string }>; submission: number }
-interface Loaded { conduct?: Array<{ title: string; text: string }> | null; declined?: boolean; validityDays?: number; buyer: string; supplier: string; number: string; closingAt: string; closed: boolean; sealed: boolean; currencies: Array<{ code: string; name: string }>; currency: string; paymentTerms: Opt[]; incoterms: Opt[]; chargeTypes: Array<{ code: string; label: string; kind: string }>; maxFiles: number; lines: Array<{ no: number; item: string; description: string; quantity: number; unit: string; dateRequired: string }>; quote: Saved | null }
+interface Msg { id: string; kind: string; text: string; at: string; answer: string; answeredAt: string; mine: boolean }
+interface Loaded { messages: Msg[]; questionsUntil: string; rfp: { criteria: Array<{ code: string; label: string; weight: number }>; techWeight: number; passMark: number; technical: { answers: Record<string, string>; files: Array<{ id: string; name: string }> } | null } | null; conduct?: Array<{ title: string; text: string }> | null; declined?: boolean; validityDays?: number; buyer: string; supplier: string; number: string; closingAt: string; closed: boolean; sealed: boolean; currencies: Array<{ code: string; name: string }>; currency: string; paymentTerms: Opt[]; incoterms: Opt[]; chargeTypes: Array<{ code: string; label: string; kind: string }>; maxFiles: number; lines: Array<{ no: number; item: string; description: string; quantity: number; unit: string; dateRequired: string }>; quote: Saved | null }
 
 function Closing({ at }: { at: string }) {
     const [, tick] = useState(0);
@@ -29,6 +30,36 @@ function Closing({ at }: { at: string }) {
     if (!Number.isFinite(left)) return null;
     const h = Math.floor(left / 3_600_000), m = Math.max(0, Math.floor((left % 3_600_000) / 60_000));
     return <p className={`text-xs ${left < 3_600_000 ? 'text-amber-400' : 'text-muted'}`}>{left <= 0 ? 'Closed' : `Closes ${new Date(at).toLocaleString()} (${h >= 48 ? `${Math.floor(h / 24)} days` : `${h} h ${m} min`} left)`}</p>;
+}
+
+/** Shared questions and answers, and what the buyer asks this supplier privately. */
+function Questions({ d, token, session }: { d: Loaded; token: string; session: string }) {
+    const [list, setList] = useState(d.messages);
+    const [text, setText] = useState('');
+    const [answer, setAnswer] = useState<Record<string, string>>({});
+    const [busy, setBusy] = useState(false);
+    const [note, setNote] = useState('');
+    const open = !d.closed && Date.now() < Date.parse(d.questionsUntil);
+    const act = async (path: string, body: Record<string, unknown>, done: string) => { setBusy(true); setNote(''); try { await publicPost(`${API}/${path}`, { token, session, ...body }); setList((await publicPost<Loaded>(`${API}/load`, { token, session })).messages); setText(''); setNote(done); } catch (e) { setNote(messageOf(e)); } finally { setBusy(false); } };
+    if (!open && !list.length) return null;
+    return (
+        <section className='space-y-3 rounded-2xl border border-line bg-panel p-4'>
+            <h2 className='text-sm font-semibold text-ink'>Questions and changes</h2>
+            {list.map((m) => <div key={m.id} className='space-y-1 border-b border-line pb-3 text-sm'>
+                <p className='text-xs text-muted'>{m.kind === 'notice' ? `Change from ${d.buyer}` : m.kind === 'clarification' ? `${d.buyer} asks you` : m.mine ? 'Your question' : 'A supplier asked'}</p>
+                <p className='whitespace-pre-line break-words text-ink'>{m.text}</p>
+                {m.answeredAt ? <p className='whitespace-pre-line break-words border-l-2 border-brand pl-3 text-soft'>{m.answer}</p> : m.kind === 'question' ? <p className='text-xs text-muted'>Waiting for an answer</p> : m.kind === 'clarification' && <>
+                    <TextArea label='Your answer, without prices' rows={3} maxLength={2000} value={answer[m.id] ?? ''} onChange={(e) => setAnswer({ ...answer, [m.id]: e.target.value })} />
+                    <Button busy={busy} disabled={(answer[m.id] ?? '').trim().length < 5} onClick={() => void act('reply', { messageId: m.id, answer: answer[m.id] }, 'Your answer is sent.')}>Send the answer</Button>
+                </>}
+            </div>)}
+            {note && <p className='text-sm text-ink' role='status'>{note}</p>}
+            {open && <>
+                <TextArea label='Ask a question' rows={2} maxLength={1000} hint={`Until ${new Date(d.questionsUntil).toLocaleString()}. Every supplier sees the answer, nobody sees who asked.`} value={text} onChange={(e) => setText(e.target.value)} />
+                <Button variant='secondary' busy={busy} disabled={text.trim().length < 10} onClick={() => void act('ask', { text }, 'Your question is sent.')}>Send the question</Button>
+            </>}
+        </section>
+    );
 }
 
 function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: string; session: string; onSaved: (r: { submission: number; receipt: string; at: string }) => void; onExpired: () => void }) {
@@ -40,6 +71,10 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
     const [charges, setCharges] = useState((q?.charges ?? []).map((c) => ({ code: c.code, basis: c.basis, value: String(c.value), note: c.note ?? '' })));
     const [keep, setKeep] = useState((q?.attachments ?? []).map((a) => a.id));
     const [files, setFiles] = useState<Array<Upload | null>>([null]);
+    const [tech, setTech] = useState<Record<string, string>>(() => ({ ...(d.rfp?.technical?.answers ?? {}) }));
+    const [techKeep, setTechKeep] = useState((d.rfp?.technical?.files ?? []).map((a) => a.id));
+    const [techFiles, setTechFiles] = useState<Array<Upload | null>>([null]);
+    const [noPrices, setNoPrices] = useState(false);
     const [sure, setSure] = useState(false);
     const [agree, setAgree] = useState(false);
     const [signer, setSigner] = useState('');
@@ -52,6 +87,7 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
     const extra = charges.reduce((s, c) => s + (c.basis === 'percent' ? (goods * num(c.value)) / 100 : num(c.value)), 0);
     const given = files.filter((x): x is Upload => !!x);
     const missing = [
+        d.rfp && d.rfp.criteria.some((c) => (tech[c.code] ?? '').trim().length < 20) ? 'Every technical answer (20 characters or more)' : '', d.rfp && !noPrices ? 'Your confirmation that the technical part has no price' : '',
         !f.ref.trim() ? 'Your quotation number' : '', !f.date || f.date > today() ? 'Quotation date' : '', !f.validUntil || f.validUntil < f.date ? 'Valid until' : '', !f.paymentTermsCode ? 'Payment terms' : '', f.leadTimeDays === '' ? 'Delivery time' : '',
         !lines.some((l) => l.bid) ? 'A price for at least one item' : '', lines.some((l) => l.bid && (!num(l.unitPrice) || !num(l.quantity))) ? 'Price and quantity of every item you quote' : '', charges.some((c) => !c.code || !num(c.value)) ? 'Kind and amount of every tax or charge' : '',
         f.vat === 'yes' && charges.some((c) => c.code === 'VAT') ? 'VAT only once: it is already in your prices' : '', !keep.length && !given.length ? 'Your quotation document' : '',
@@ -61,7 +97,7 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
     const save = async () => {
         setBusy(true); setProblem('');
         try {
-            onSaved(await publicPost(`${API}/save`, { token, session, ...f, vatIncluded: f.vat === '' ? null : f.vat === 'yes', leadTimeDays: num(f.leadTimeDays), warrantyMonths: f.warrantyMonths ? num(f.warrantyMonths) : null, accurate: true, conduct: agree, signer, keepFiles: keep, files: given, charges: charges.map((c) => ({ ...c, value: num(c.value) })), lines: lines.map((l) => (l.bid ? { ...l, unitPrice: num(l.unitPrice), quantity: num(l.quantity) } : { no: l.no, bid: false })) }));
+            onSaved(await publicPost(`${API}/save`, { token, session, ...f, vatIncluded: f.vat === '' ? null : f.vat === 'yes', leadTimeDays: num(f.leadTimeDays), warrantyMonths: f.warrantyMonths ? num(f.warrantyMonths) : null, accurate: true, conduct: agree, signer, ...(d.rfp ? { technical: { answers: tech, keepFiles: techKeep, files: techFiles.filter((x): x is Upload => !!x), noPrices } } : {}), keepFiles: keep, files: given, charges: charges.map((c) => ({ ...c, value: num(c.value) })), lines: lines.map((l) => (l.bid ? { ...l, unitPrice: num(l.unitPrice), quantity: num(l.quantity) } : { no: l.no, bid: false })) }));
         } catch (e) {
             const m = messageOf(e);
             if (/session has ended/i.test(m)) onExpired(); else setProblem(m);
@@ -71,10 +107,21 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
     if (out === 'ask') return <main className='mx-auto w-full max-w-md flex-1 space-y-4 overflow-y-auto p-6'>{problem && <Alert tone='error'>{problem}</Alert>}<h2 className='text-base font-semibold'>We will not quote</h2><Field label='Your name *' value={signer} maxLength={80} onChange={(e) => setSigner(e.target.value)} /><TextArea label='Why not? *' value={why} maxLength={300} onChange={(e) => setWhy(e.target.value)} /><div className='flex gap-2'><Button className='flex-1' busy={busy} disabled={signer.trim().length < 3 || why.trim().length < 5} onClick={() => void decline()}>Tell the buyer</Button><Button variant='secondary' onClick={() => setOut('')}>Back</Button></div></main>;
     return (
         <>
-            <main className='min-h-0 flex-1 overflow-y-auto overscroll-contain'>
+            <main className='relative min-h-0 flex-1 overflow-y-auto overscroll-contain'>
                 <div className='mx-auto max-w-3xl space-y-4 p-4'>
                     {d.sealed && <Alert tone='info'>Your prices are locked. Nobody at {d.buyer} can see them until quotations close and authorized people open them together.</Alert>}
                     {q && <Alert tone='success'>Submission {q.submission} is received. You can change it until closing.</Alert>}
+                    <Questions d={d} token={token} session={session} />
+                    {d.rfp && <section className='space-y-3 rounded-2xl border border-line bg-panel p-4'>
+                        <h2 className='text-sm font-semibold text-ink'>1. Technical offer</h2>
+                        <p className='text-sm text-soft'>{d.buyer} reads and scores this part first. Prices of offers below {d.rfp.passMark} of 100 are never opened. Technical {d.rfp.techWeight}%, price {100 - d.rfp.techWeight}%.</p>
+                        {d.rfp.criteria.map((c) => <TextArea key={c.code} label={`${c.label} (${c.weight}) *`} rows={4} maxLength={4000} value={tech[c.code] ?? ''} onChange={(e) => setTech({ ...tech, [c.code]: e.target.value })} />)}
+                        {(d.rfp.technical?.files ?? []).filter((a) => techKeep.includes(a.id)).map((a) => <div key={a.id} className='flex items-center justify-between text-sm text-ink'><span className='min-w-0 truncate'>{a.name}</span><button type='button' aria-label={`Remove ${a.name}`} onClick={() => setTechKeep(techKeep.filter((x) => x !== a.id))} className='flex h-11 w-11 items-center justify-center text-muted'><Trash2 className='h-4 w-4' /></button></div>)}
+                        {techFiles.map((x, i) => <FilePick key={i} label={`Technical document ${i + 1}, no prices`} value={x} onPick={(u) => setTechFiles(techFiles.map((y, k) => (k === i ? u : y)))} onError={setProblem} />)}
+                        {techFiles.length + techKeep.length < d.maxFiles && <Button variant='secondary' onClick={() => setTechFiles([...techFiles, null])}><Plus className='h-4 w-4' /> Another document</Button>}
+                        <div className='flex min-h-11 items-center gap-3 text-sm text-ink'><Toggle label='No prices in the technical part' checked={noPrices} onChange={setNoPrices} /><span>This part and its documents mention no price.</span></div>
+                    </section>}
+                    {d.rfp && <h2 className='pt-2 text-sm font-semibold text-ink'>2. Price offer</h2>}
                     {d.lines.map((l, i) => {
                         const x = lines[i], put = (p: Partial<typeof x>) => setLines(lines.map((y, k) => (k === i ? { ...y, ...p } : y)));
                         return (
@@ -163,7 +210,7 @@ export default function SupplierQuotePage({ token }: { token: string }) {
     const load = (s: string) => publicPost<Loaded>(`${API}/load`, { token, session: s }).then(setData);
     const head = data ?? intro;
     return (
-        <div className='flex h-[100dvh] flex-col bg-page text-ink'>
+        <div className='relative flex h-[100dvh] flex-col overflow-hidden bg-page text-ink'>
             <header className='shrink-0 border-b border-line p-4'>
                 <div className='mx-auto max-w-3xl'>
                     <p className='truncate text-xs text-brandsoft'>{head?.buyer ?? 'Request for quotation'}</p>
@@ -181,15 +228,15 @@ export default function SupplierQuotePage({ token }: { token: string }) {
                     <Button className='w-full' onClick={() => void act(async () => { await load(session); setReceipt(null); })}>Look at it again</Button>
                 </main>
             ) : data && session ? (
-                data.closed ? <main className='mx-auto max-w-md p-6'><Alert tone='warn'>Quotations have closed.{data.quote ? ` Your submission ${data.quote.submission} was received.` : ''}</Alert></main>
+                data.closed ? <main className='mx-auto w-full max-w-md flex-1 space-y-4 overflow-y-auto p-6'><Questions d={data} token={token} session={session} /><Alert tone='warn'>Quotations have closed.{data.quote ? ` Your submission ${data.quote.submission} was received.` : ''}</Alert></main>
                     : <Form key={data.quote?.submission ?? 0} d={data} token={token} session={session} onSaved={setReceipt} onExpired={() => { setSession(''); setData(null); setSent(false); setCode(''); setError('Your session has ended. Ask for a new code; your last submission is safe.'); }} />
             ) : (
                 <main className='mx-auto w-full max-w-md flex-1 space-y-4 overflow-y-auto p-6'>
                     {error && <Alert tone='error'>{error}</Alert>}
-                    {!intro ? !error && <Spinner /> : intro.closed ? <Alert tone='warn'>Quotations have closed. Late quotations are not accepted.</Alert> : (
+                    {!intro ? !error && <Spinner /> : intro.closed && !intro.clarify ? <Alert tone='warn'>Quotations have closed. Late quotations are not accepted.</Alert> : (
                         <>
                             <ShieldCheck className='h-10 w-10 text-brand' />
-                            <div><h2 className='text-base font-semibold'>{intro.supplier}</h2><p className='text-sm text-soft'>{intro.buyer} invites you to quote. We send a one-time code to {intro.email} to make sure it is you.</p></div>
+                            <div><h2 className='text-base font-semibold'>{intro.supplier}</h2><p className='text-sm text-soft'>{intro.clarify ? `${intro.buyer} asks you to clarify your offer.` : `${intro.buyer} invites you to quote.`} We send a one-time code to {intro.email} to make sure it is you.</p></div>
                             {!sent ? <Button className='w-full' busy={busy} onClick={() => void act(async () => { await publicPost(`${API}/code`, { token }); setSent(true); })}>Send me the code</Button> : (
                                 <>
                                     <Field label='Code from the email' inputMode='numeric' autoComplete='one-time-code' maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} />

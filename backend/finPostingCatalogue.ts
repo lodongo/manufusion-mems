@@ -190,7 +190,7 @@ export const POSTING_EVENTS: PostingEvent[] = [
     { event: 'INV_WRITEOFF', label: 'Stock write-off or scrap', codes: ['INV-WOF-PS', 'INV-OBS-DS'], debit: ['STOCK_WRITE_OFF'], credit: ['INVENTORY'], state: 'planned', source: 'Approved write-off' },
     { event: 'MFG_ISSUE', label: 'Material issued to production', codes: ['MFG-CON-PS'], debit: ['WIP'], credit: ['INVENTORY'], state: 'planned', source: 'Production consumption' },
     { event: 'MFG_OUTPUT', label: 'Production output to stock', codes: ['MFG-OUT-PS'], debit: ['INVENTORY'], credit: ['WIP'], state: 'planned', source: 'Production output' },
-    { event: 'AST_CAPITALIZE', label: 'Asset capitalisation', codes: ['AST-CAP-PS'], debit: ['FIXED_ASSET'], credit: ['ASSET_CLEARING'], state: 'planned', source: 'Capitalisation of received assets' },
+    { event: 'AST_CAPITALIZE', label: 'Asset capitalisation', codes: ['AST-CAP-PS'], debit: ['FIXED_ASSET'], credit: ['ASSET_CLEARING'], state: 'live', source: 'Received assets after chart of authority approval', via: ['/api/org/ast/received/decide'] },
     { event: 'DEPRECIATION', label: 'Depreciation run', codes: ['FIN-FAS-DP', 'AST-DEP-PS'], debit: ['DEPRECIATION_EXPENSE'], credit: ['ACCUM_DEPRECIATION'], state: 'planned', source: 'Monthly depreciation' },
     { event: 'AST_DISPOSAL', label: 'Asset disposal', codes: ['FIN-FAS-DS', 'AST-DSP-PS'], debit: ['ACCUM_DEPRECIATION', 'ASSET_DISPOSAL'], credit: ['FIXED_ASSET'], state: 'planned', source: 'Disposal at net book value' },
     { event: 'EXP_CLAIM', label: 'Approved expense claim', codes: ['FIN-EXP-AP'], debit: ['EXPENSE', 'VAT_INPUT'], credit: ['EMPLOYEE_PAYABLE'], state: 'planned', source: 'Expense claims' },

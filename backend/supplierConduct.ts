@@ -106,6 +106,7 @@ export const supplierConductRoutes = {
             await record(ctx, 'org.procurement.conduct.view', v.id, '');
             return {
                 id: v.id, name: str(v.data.legalName), risk: str(v.data.riskLabel), ...s, version: CONDUCT_VERSION, clauses: CONDUCT, questions: QUESTIONS, codeBy: { name: str(o(d.code).name), title: str(o(d.code).title), at: str(o(d.code).signedAt), how: str(o(d.code).how) },
+                ownersDeclared: objs(o(d.ownersDeclared).list).map((x) => ({ name: str(x.name), role: str(x.role), kind: str(x.kind), country: str(x.country), share: x.share === null ? null : Number(x.share) })), ownersBy: str(o(d.ownersDeclared).name),
                 paper: str(paper.at) ? { byName: str(paper.byName), at: str(paper.at), signer: str(paper.name), fileId: str(paper.fileId) } : null, answersGiven: objs(d.answers), files: objs(d.files), answeredBy: str(d.answeredBy), answeredAt: str(d.answeredAt), refused: strs(d.refused), missed: strs(d.missed), reviewNote: str(d.reviewNote), returnReason: str(d.returnReason), history: objs(d.history).slice().reverse(),
                 can: { send: can(ctx, 'PRC.vendors.manage'), paper: can(ctx, 'PRC.vendors.manage') && s.code !== 'signed', acceptPaper: review && s.code === 'paper' && str(paper.by) !== ctx.uid, review: review && str(d.answersStatus) === 'answered' },
                 why: can(ctx, 'PRC.conduct.review') && tied(ctx, v.data) ? 'You registered or edited this supplier, so someone else reviews it.' : '',
@@ -123,7 +124,7 @@ export const supplierConductRoutes = {
                 try {
                     const { v, d } = await load(ctx, id), s = standing(v.data, d), ask = s.high && ['needed', 'ended', 'asked', 'returned'].includes(s.answers);
                     if (!['approved', 'pending_approval'].includes(str(v.data.status))) throw new HttpError(409, 'The supplier is not registered.');
-                    if (s.code === 'signed' && !ask) throw new HttpError(409, 'Nothing is waiting for this supplier.');
+                    if (s.code === 'signed' && !ask && !(ctx.body.askOwners === true && !(objs(v.data.owners).length && v.data.ownersComplete === true))) throw new HttpError(409, 'Nothing is waiting for this supplier.');
                     const link = await sendConductLink(ctx.org, v, ctx.uid, ask, str(d.linkId));
                     await change(ctx.orgId, id, me(ctx), 'sent to the supplier', ask ? 'Code of conduct and questions' : 'Code of conduct', (x) => ({ vendorName: str(v.data.legalName), sentAt: nowIso(), linkId: link.id, ...(ask && str(x.answersStatus) !== 'returned' ? { answersStatus: 'asked' } : {}) }));
                     await record(ctx, 'org.procurement.conduct.send', id, link.to); sent.push(id);

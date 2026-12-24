@@ -93,9 +93,35 @@ export function readBanks(records: Obj[], today = nowIso().slice(0, 10)): ListEn
     });
     return out;
 }
+/** Reads the EU file one entry at a time as it arrives: it is over 30 MB. */
+export async function readEu(chunks: AsyncIterable<string>): Promise<ListEntry[]> {
+    const out: ListEntry[] = [], end = '</sanctionEntity>';
+    let buf = '';
+    const attr = (t: string, k: string) => xml(t.match(new RegExp(`\\b${k}="([^"]*)"`))?.[1] ?? '');
+    for await (const c of chunks) {
+        buf += c;
+        for (let i = buf.indexOf(end); i >= 0; i = buf.indexOf(end)) {
+            const from = buf.indexOf('<sanctionEntity '), e = from >= 0 && from < i ? buf.slice(from, i) : '';
+            buf = buf.slice(i + end.length);
+            if (!e) continue;
+            const head = e.slice(0, e.indexOf('>') + 1), names = unique(Array.from(e.matchAll(/<nameAlias\b[^>]*>/g)).map((m) => attr(m[0], 'wholeName')));
+            if (names.length) out.push([attr(head, 'euReferenceNumber') || attr(head, 'logicalId'), /<subjectType\b[^>]*code="person"/.test(e) ? 'P' : 'C', names, attr(e.match(/<regulation\b[^>]*>/)?.[0] ?? '', 'programme').slice(0, 80)]);
+        }
+    }
+    return out;
+}
+/** The address comes from the EU open-data record each time, so a changed address is followed by itself. */
+async function eu(): Promise<ListEntry[]> {
+    const rec = o((await (await open('https://data.europa.eu/api/hub/search/datasets/consolidated-list-of-persons-groups-and-entities-subject-to-eu-financial-sanctions')).json() as Obj).result);
+    const urls = (Array.isArray(rec.distributions) ? rec.distributions : []).flatMap((d) => { const u = o(d).download_url; return Array.isArray(u) ? u.map(str) : [str(u)]; });
+    const url = urls.find((u) => u.startsWith('https://webgate.ec.europa.eu/') && u.includes('xmlFullSanctionsList_1_1'));
+    if (!url) throw new Error('has no published address at the moment');
+    return readEu(textOf(await open(url)));
+}
 export const SOURCES: Source[] = [
     { key: 'un', name: 'United Nations Security Council list', publisher: 'United Nations', page: 'https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list', credit: '', load: async () => readUn(await (await open('https://scsanctions.un.org/resources/xml/en/consolidated.xml')).text()) },
     { key: 'ofac', name: 'OFAC specially designated nationals', publisher: 'US Department of the Treasury', page: 'https://sanctionslist.ofac.treas.gov/', credit: '', load: ofac },
+    { key: 'eu', name: 'EU consolidated financial sanctions list', publisher: 'European Commission', page: 'https://data.europa.eu/data/datasets/consolidated-list-of-persons-groups-and-entities-subject-to-eu-financial-sanctions', credit: 'Source: European Commission, Financial Sanctions Files.', load: eu },
     { key: 'uk', name: 'UK sanctions list', publisher: 'UK Foreign, Commonwealth and Development Office', page: 'https://www.gov.uk/government/publications/the-uk-sanctions-list', credit: 'Contains public sector information licensed under the Open Government Licence v3.0.', load: async () => readUk(csvRows(textOf(await open('https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv')))) },
     { key: 'banks', name: 'Development bank exclusions', publisher: 'World Bank, ADB, AfDB, EBRD and IDB, through IDB Open Data', page: 'https://data.iadb.org/dataset/dataset-of-sanctioned-firms-and-individuals', credit: 'Source: Inter-American Development Bank, Open Data LAC, licensed under CC BY 4.0. MEMS keeps only the names in force.', load: async () => {
         const j = await (await open('https://data.iadb.org/api/action/datastore_search?resource_id=cd0bd9ac-18c6-44bc-8592-9be468c2efd9&limit=5000')).json() as Obj, res = o(j.result), rows = Array.isArray(res.records) ? (res.records as unknown[]).filter(isObj) : [];

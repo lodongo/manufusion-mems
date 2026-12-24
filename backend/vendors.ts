@@ -1,3 +1,4 @@
+import { isTest, testMark } from './testRecords';
 import { createHash } from 'node:crypto';
 import { HttpError, deleteDoc, getDoc, isObj, listDocs, nowIso, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
@@ -255,7 +256,7 @@ async function readVendor(ctx: OrgContext, b: Obj, m: AllMeta): Promise<Obj> {
 }
 
 /** Owners holding 25% or more (through any chain of companies) and every director. */
-function readOwners(raw: unknown): Obj[] {
+export function readOwners(raw: unknown): Obj[] {
     const list = objs(raw).filter((x) => oneLine(x.name, 120)), seen = new Set<string>();
     if (list.length > 40) throw new HttpError(400, 'List up to 40 owners and directors.');
     return list.map((x, i) => {
@@ -380,7 +381,9 @@ async function change(ctx: OrgContext, id: string, action: string, allowed: (f: 
         if (!allowed(flags(ctx, d), d)) throw new HttpError(403, deny);
         const c = await run(d);
         const at = nowIso();
-        const next: Obj = { ...d, ...c.patch, updatedAt: at, version: (Number(d.version) || 1) + 1 };
+        // A supplier approved by skipping a control serves test purchases only. One already in real use is never decided that way.
+        if (ctx.testMode === true && ctx.bypassed?.length && str(d.approvedAt) && !isTest(d)) throw new HttpError(409, 'This supplier is in real use, so a second person must do this. Test mode cannot replace that person.');
+        const next: Obj = { ...d, ...c.patch, ...testMark(ctx, false, d), updatedAt: at, version: (Number(d.version) || 1) + 1 };
         if (c.event) next.history = [...history(d), { at, by: ctx.uid, byName: nameOfUser(ctx.me), action: c.event, note: c.note ?? '', from: str(d.status), to: str(next.status) }];
         const editors = editorsOf(d);
         if (['save', 'document.add', 'document.remove', 'submit', 'reopen'].includes(action) && !editors.includes(ctx.uid)) next.editors = [...editors, ctx.uid].slice(-EDITORS_MAX);

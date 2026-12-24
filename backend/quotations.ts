@@ -1,4 +1,7 @@
+import { isTest, mailSubject, mailTo, needRealSupplier, testMark } from './testRecords';
 import { needClear, standing } from './supplierScreening';
+import { envelopeOf, planRfp, techScoreOf } from './rfp';
+import { combinedScore } from '../src/shared/rfp';
 import { conductScores } from './supplierConduct';
 import { rebook, settle } from './purchaseBudget';
 import { earliestClosing, noteClosing, tenderGaps } from './publicTenders';
@@ -290,6 +293,9 @@ function analyse(c: Obj, quotes: Obj[], vendors: Map<string, Doc>, cfg: EvalConf
             raw.sustainability = assured.get(str(q.vendorId))?.score ?? null;
             raw.srm = srm === null || Number.isNaN(srm) ? null : Math.max(0, Math.min(100, srm));
         }
+        // Two envelopes: the technical score fixed before the prices opened, and the price. Nothing else is added afterwards.
+        const two = !!str(o(c.rfp).techDoneAt), tech = two ? techScoreOf(c, str(q.vendorId)) : null;
+        if (two) raw.technical = tech;
         const used: string[] = [];
         const skipped: string[] = [];
         let sum = 0;
@@ -321,9 +327,9 @@ function analyse(c: Obj, quotes: Obj[], vendors: Map<string, Doc>, cfg: EvalConf
             total: r.tot.total,
             base: r.tot.base,
             scores: raw,
-            used,
-            skipped,
-            score: r.eligible && weights > 0 ? round(sum / weights, 1) : 0,
+            used: two ? ['price', 'technical'] : used,
+            skipped: two ? [] : skipped,
+            score: !r.eligible ? 0 : two ? combinedScore(tech ?? 0, raw.price ?? 0, Number(o(c.rfp).techWeight) || 0) : weights > 0 ? round(sum / weights, 1) : 0,
             rank: null,
             eligible: r.eligible,
             flags: r.flags,
@@ -375,6 +381,9 @@ async function load(ctx: OrgContext, body: Obj, forWrite = false): Promise<{ id:
     return { id, doc, scope };
 }
 
+/** For modules that read a purchase under the same visibility rules. */
+export const loadCase = (ctx: OrgContext, body: Obj) => load(ctx, body);
+
 interface Change {
     patch: Obj;
     label: string;
@@ -393,7 +402,7 @@ export async function change(ctx: OrgContext, body: Obj, action: string, write: 
         const d = fresh.data;
         const c = await run(d, id);
         const at = nowIso();
-        const next: Obj = { ...d, ...c.patch, updatedAt: at, version: (Number(d.version) || 1) + 1 };
+        const next: Obj = { ...d, ...c.patch, ...testMark(ctx, false, d), updatedAt: at, version: (Number(d.version) || 1) + 1 };
         if (c.event) next.history = [...objs(d.history), { at, by: ctx.uid, byName: nameOfUser(ctx.me), action: c.event, note: c.note ?? '', from: str(d.status), to: str(next.status) }];
         await writeDoc(path, next);
         await record(ctx, `org.procurement.quote.${action}`, id, `${c.label}${c.note ? `. ${c.note}` : ''}`.slice(0, 400));
@@ -466,6 +475,7 @@ function row(d: Obj, id: string) {
         modeLabel: METHODS.find((m) => m.code === str(o(d.review).mode))?.label ?? (str(o(d.review).mode) === 'research' ? 'Research' : str(o(d.review).mode) === 'consult' ? 'Consult' : ''),
         groups: str(d.groupNames),
         items: lines.length,
+        test: isTest(d),
         invited: objs(d.invites).length,
         received: quotes.length,
         estimate: estimateOf(d),
@@ -495,6 +505,8 @@ function snapshotLine(l: Obj): Obj {
         unit: str(l.unit),
         dateRequired: str(l.dateRequired),
         urgency: str(l.urgency),
+        critical: l.critical === true,
+        investment: o(l.investment),
         budget: typeof l.budget === 'number' ? l.budget : null,
         costCenterCode: str(l.costCenterCode),
         costCenterName: str(l.costCenterName),
@@ -605,6 +617,19 @@ async function vendorMap(orgId: string): Promise<Map<string, Doc>> {
     return new Map((await listDocs(vendorsPath(orgId))).map((v): [string, Doc] => [v.id, v]));
 }
 
+/** The two-envelope process as this person may see it: nobody sees another evaluator's marks before the evaluation ends. */
+function rfpView(ctx: OrgContext, d: Obj) {
+    const r = o(d.rfp);
+    if (!objs(r.criteria).length) return null;
+    const done = !!str(r.techDoneAt), mine = objs(r.scores).find((x) => str(x.uid) === ctx.uid) ?? null, stage = envelopeOf(d);
+    return {
+        why: Array.isArray(r.why) ? r.why.map(str) : [], criteria: objs(r.criteria), techWeight: Number(r.techWeight) || 0, passMark: Number(r.passMark) || 0, questionDays: Number(r.questionDays) || 0, stage, openedAt: str(r.techOpenedAt), doneAt: str(r.techDoneAt),
+        offers: objs(r.offers), results: done ? objs(r.results) : [], scoredBy: objs(r.scores).map((x) => ({ name: str(x.name), at: str(x.at) })), mine: mine ? { marks: o(mine.marks), notes: o(mine.notes) } : null, scores: done ? objs(r.scores).map((x) => ({ name: str(x.name), marks: o(x.marks), notes: o(x.notes) })) : [],
+        needed: Math.max(2, Number(o(d.review).minEvaluators) || 0), unopened: objs(r.unopened),
+        can: { score: str(d.status) === 'sourcing' && stage === 'scoring' && can(ctx, 'PRC.quotes.evaluate') && !conflicted(d, ctx.uid) && (ctx.testMode === true || ![str(d.createdBy), str(o(d.review).reviewedBy)].includes(ctx.uid)), finish: str(d.status) === 'sourcing' && stage === 'scoring' && can(ctx, 'PRC.quotes.manage'), clarify: str(d.status) === 'sourcing' && stage === 'scoring' && (can(ctx, 'PRC.quotes.manage') || can(ctx, 'PRC.quotes.evaluate')) },
+    };
+}
+
 export const quotationRoutes = {
     // What the screens need: permissions, methods, lists for terms, and the evaluation metrics.
     'POST /api/org/procurement/quotes/options': [
@@ -696,6 +721,7 @@ export const quotationRoutes = {
                 rev: 0,
                 fileSeq: 0,
                 quoteSeq: 0,
+                ...testMark(ctx, true, req.data),
                 createdBy: ctx.uid,
                 createdByName: nameOfUser(ctx.me),
                 createdAt: at,
@@ -794,6 +820,7 @@ export const quotationRoutes = {
                     requisition: can(ctx, 'PRC.prq.manage') && status === 'recommended' && (quotes.length >= Math.max(minQuotes, Number(o(d.review).minQuotes) || 0) || str(o(rec.waiver).status) === 'approved'),
                 },
                 lastWaiver: d.lastWaiver ?? null,
+                rfp: rfpView(ctx, d),
                 sealed: { on: o(d.review).sealed === true, open: !sealed, closingAt: str(o(d.review).closingAt), closed: closingPassed(d), received: sealedReceived, needed: limits.openers, independent: limits.independentOpener, confirmations: objs(o(d.opening).confirmations).map((x) => ({ name: str(x.name), at: str(x.at) })), openedAt: str(o(d.opening).openedAt) },
                 rules: { locked: str(o(d.rules).locked), notes: objs(o(d.rules).additions).map((a) => ({ title: str(a.title), source: str(a.source), kind: str(a.kind) })), standstillDays: standstillOf(d), evaluationDays: limits.evaluationDays },
                 awardNotice: o(d.awardNotice),
@@ -801,7 +828,7 @@ export const quotationRoutes = {
                 actions: {
                     links: writable && status === 'sourcing' && !closingPassed(d) && !!str(reviewReady.closingAt),
                     buyerEntry: writable && status === 'sourcing' && reviewReady.sealed !== true && !closingPassed(d),
-                    open: status === 'sourcing' && sealed && closingPassed(d) && can(ctx, 'PRC.quotes.open') && !conflicted(d, ctx.uid) && !objs(o(d.opening).confirmations).some((x) => str(x.uid) === ctx.uid),
+                    open: status === 'sourcing' && sealed && closingPassed(d) && envelopeOf(d) !== 'scoring' && can(ctx, 'PRC.quotes.open') && !conflicted(d, ctx.uid) && !objs(o(d.opening).confirmations).some((x) => str(x.uid) === ctx.uid),
                     verify: status === 'sourcing' && can(ctx, 'PRC.quotes.verify'),
                     notify: can(ctx, 'PRC.quotes.manage') && status === 'recommended' && standstillOf(d) > 0 && !str(o(d.awardNotice).at),
                 },
@@ -839,7 +866,9 @@ export const quotationRoutes = {
                 const authority = await getAuthority(ctx.orgId, await entityOfLines(ctx.orgId, objs(d.lines)));
                 const sug = resolveAuthority(authority, estimate);
                 const reason = cleanText(ctx.body.deviationReason).slice(0, 600);
-                if ((COMPETITION[mode] ?? 0) < (COMPETITION[sug.sourcing.method] ?? 0) && reason.length < 20)
+                const rfp = await planRfp(ctx.orgId, d, await entityOfLines(ctx.orgId, objs(d.lines)), estimate, mode, ctx.body);
+                // Sealed, scored in two envelopes and opened by several people, a full proposal is as strict as an invited tender.
+                if ((rfp && mode === 'rfp' ? 2 : COMPETITION[mode] ?? 0) < (COMPETITION[sug.sourcing.method] ?? 0) && reason.length < 20)
                     throw new HttpError(400, `For ${estimate.toLocaleString()} the chart of authority asks for ${sug.sourcing.methodLabel}. Choosing less competition needs a written reason of at least 20 characters.`);
                 if (mode === 'single_source' && reason.length < 20) throw new HttpError(400, 'Single or sole source buying needs a written justification of at least 20 characters.');
                 const closing = str(ctx.body.closingDate);
@@ -851,7 +880,8 @@ export const quotationRoutes = {
                 if (closingAt && moved && given <= Date.now()) throw new HttpError(400, 'The closing time cannot be in the past.');
                 if (moved && prevClosing && closingPassed(d) && (objs(d.quotes).length || (await listDocs(`${casesPath(ctx.orgId)}/${str(d.number)}/sealed`)).length)) throw new HttpError(409, 'Quotations have closed and some were received, so the closing time cannot be moved.');
                 // Prices are sealed at the value set in the chart of authority and for every tender. Once sealed, always sealed.
-                const sealed = o(d.review).sealed === true || (!objs(d.quotes).length && (sug.requires.sealed || ['rft', 'open_tender'].includes(mode)));
+                if (rfp && objs(d.quotes).length && o(d.review).sealed !== true) throw new HttpError(409, 'Quotations were already recorded openly, so the two-envelope process cannot start. Cancel and source again.');
+                const sealed = o(d.review).sealed === true || !!rfp || (!objs(d.quotes).length && (sug.requires.sealed || ['rft', 'open_tender'].includes(mode)));
                 if (sealed && !closingAt) throw new HttpError(400, 'Prices are sealed for this value, so enter the closing date and time.');
                 const notice = str(o(d.tender).noticeId);
                 if (notice && mode !== 'open_tender') throw new HttpError(409, 'This tender is published, so its method cannot change. Cancel it to buy another way.');
@@ -862,6 +892,7 @@ export const quotationRoutes = {
                 return {
                     patch: {
                         status: 'sourcing',
+                        rfp,
                         rules: { limits: rules.limits as unknown as Obj, entities: rules.entities, standard: rules.standard, additions: rules.additions as unknown as Obj[], at },
                         review: { sealed, closingAt, mode, note, estimateTotal: typed !== null ? round(typed) : null, suggestedMethod: sug.sourcing.method, minQuotes, minEvaluators: sug.sourcing.minEvaluators, deviationReason: reason, closingDate: closing, authorityVersion: authority.version, reviewedBy: ctx.uid, byName, at },
                     },
@@ -898,6 +929,7 @@ export const quotationRoutes = {
                 if (str(d.status) !== 'sourcing') throw new HttpError(409, 'Decide the mode of procurement first.');
                 const vendor = await getDoc(`${vendorsPath(ctx.orgId)}/${str(ctx.body.vendorId)}`);
                 if (!vendor) throw new HttpError(404, 'Vendor not found.');
+                needRealSupplier(d, vendor.data);
                 if (closingPassed(d)) throw new HttpError(409, 'Quotations have closed.');
                 if (str(vendor.data.status) !== 'approved') throw new HttpError(409, 'Only approved vendors can be invited.');
                 await needClear(ctx.orgId, vendor);
@@ -1028,7 +1060,7 @@ export const quotationRoutes = {
         orgRoute('org.procurement.quotes.quote.file', null, async (ctx) => {
             const { id, doc } = await load(ctx, ctx.body);
             const fileId = str(ctx.body.fileId);
-            if (!objs(doc.data.quotes).some((q) => objs(q.attachments).some((a) => str(a.id) === fileId))) throw new HttpError(404, 'File not found.');
+            if (![...objs(doc.data.quotes).flatMap((q) => objs(q.attachments)), ...objs(o(doc.data.rfp).offers).flatMap((x) => objs(x.files))].some((a) => str(a.id) === fileId)) throw new HttpError(404, 'File not found.');
             const file = await getDoc(`${casesPath(ctx.orgId)}/${id}/files/${fileId}`);
             if (!file) throw new HttpError(404, 'File not found.');
             await record(ctx, 'org.procurement.quote.file.view', id, str(file.data.name));
@@ -1182,8 +1214,12 @@ export const quotationRoutes = {
                 if (str(d.status) !== 'recommended') throw new HttpError(409, 'Recommend a quotation first.');
                 if (str(o(d.awardNotice).at)) throw new HttpError(409, 'The suppliers were already told.');
                 if (ctx.body.confirm !== true) throw new HttpError(400, 'Confirm that every supplier that quoted was told the outcome in writing.');
-                const at = nowIso(), wait = standstillOf(d);
-                return { patch: { awardNotice: { at, by: ctx.uid, byName: nameOfUser(ctx.me), suppliers: objs(d.quotes).map((q) => str(q.vendorName)) } }, event: 'suppliers told the outcome', note: wait ? `The contract can follow after ${wait} days` : '', label: 'Award notice recorded' };
+                const at = nowIso(), wait = standstillOf(d), emailed: string[] = [], win = str(o(d.recommendation).vendorId), { esc } = await import('./purchaseOrders'), { sendSupplierEmail } = await import('./supplierQuote');
+                for (const v of new Map([...objs(d.quotes), ...objs(o(d.rfp).unopened)].map((q) => [str(q.vendorId), str(q.vendorName)]))) {
+                    const to = mailTo(d, str(o((await getDoc(`${vendorsPath(ctx.orgId)}/${v[0]}`))?.data.contact).email));
+                    if (to) try { await sendSupplierEmail(to, mailSubject(d, `Outcome of ${str(d.number)}`), `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#111;max-width:560px"><p>Dear ${esc(v[1])},</p><p>${v[0] === win ? 'Your offer is recommended for award. This is not an order yet: wait for the signed purchase order.' : `Thank you for your offer. ${esc(str(o(d.recommendation).vendorName))} is recommended for award.`}</p>${wait ? `<p>No contract is made for ${wait} days, so that you can ask for reasons or complain.</p>` : ''}</div>`); emailed.push(v[1]); } catch { /* the notice still counts as given in writing by the buyer */ }
+                }
+                return { patch: { awardNotice: { at, by: ctx.uid, byName: nameOfUser(ctx.me), emailed, suppliers: objs(d.quotes).map((q) => str(q.vendorName)) } }, event: 'suppliers told the outcome', note: wait ? `The contract can follow after ${wait} days` : '', label: 'Award notice recorded' };
             })
         ),
     ],

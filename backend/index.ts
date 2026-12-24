@@ -219,6 +219,10 @@ import { supplierScreeningRoutes } from './supplierScreening';
 import { supplierConductRoutes } from './supplierConduct';
 import { publicTenderRoutes } from './publicTenders';
 import { purchaseBudgetRoutes } from './purchaseBudget';
+import { purchaseKindRoutes } from './purchaseKinds';
+import { rfpRoutes } from './rfp';
+import { investmentRoutes } from './investmentPurchases';
+import { setupAssistantRoutes } from './setupAssistant';
 import { complianceRoutes } from './procurementCompliance';
 import { signedCopyRoutes } from './signedCopies';
 import { purchaseDocRoutes } from './purchaseDocs';
@@ -1824,6 +1828,10 @@ export const handler = router(recordWiredRoutes({
     ...supplierConductRoutes,
     ...publicTenderRoutes,
     ...purchaseBudgetRoutes,
+    ...purchaseKindRoutes,
+    ...rfpRoutes,
+    ...investmentRoutes,
+    ...setupAssistantRoutes,
     ...complianceRoutes,
     ...signedCopyRoutes,
     ...purchaseDocRoutes,
