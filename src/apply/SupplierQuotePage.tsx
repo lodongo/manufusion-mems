@@ -1,0 +1,188 @@
+import { useEffect, useMemo, useState } from 'react';
+import { CheckCircle2, Lock, Plus, ShieldCheck, Trash2 } from 'lucide-react';
+import { publicPost } from '../lib/backend';
+import { Alert, Field, SelectField, TextArea } from '../components/ui';
+import { Button, Spinner, Toggle } from '../admin/kit';
+import { messageOf } from '../components/screen';
+import { FilePick } from '../org/PoExtras';
+import type { Upload } from '../org/fileTools';
+
+// Public page: a supplier enters its own quotation through the secure link in the invitation. No MEMS account.
+// The link opens nothing by itself; a one-time code goes to the supplier's email on record.
+
+const API = '/api/supplier/quote';
+const today = () => new Date().toISOString().slice(0, 10);
+const num = (s: string) => Number(s) || 0;
+const digits = (v: string) => v.replace(/[^\d.]/g, '');
+const fmt = (n: number, cur: string) => `${cur} ${n.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+interface Intro { buyer: string; supplier: string; number: string; email: string; closingAt: string; closed: boolean }
+interface Opt { code: string; label: string }
+interface QLine { no: number; bid?: boolean; unitPrice?: number; quantity?: number; leadTimeDays?: number | null; compliance?: string; note?: string }
+interface Saved { ref: string; date: string; validUntil: string; currency: string; paymentTermsCode: string; incotermCode: string; leadTimeDays: number | null; warrantyMonths: number | null; vatIncluded: boolean | null; notes: string; charges: Array<{ code: string; basis: string; value: number; note: string }>; lines: QLine[]; attachments: Array<{ id: string; name: string }>; submission: number }
+interface Loaded { buyer: string; supplier: string; number: string; closingAt: string; closed: boolean; sealed: boolean; currencies: Array<{ code: string; name: string }>; currency: string; paymentTerms: Opt[]; incoterms: Opt[]; chargeTypes: Array<{ code: string; label: string; kind: string }>; maxFiles: number; lines: Array<{ no: number; item: string; description: string; quantity: number; unit: string; dateRequired: string }>; quote: Saved | null }
+
+function Closing({ at }: { at: string }) {
+    const [, tick] = useState(0);
+    useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 30_000); return () => clearInterval(t); }, []);
+    const left = Date.parse(at) - Date.now();
+    if (!Number.isFinite(left)) return null;
+    const h = Math.floor(left / 3_600_000), m = Math.max(0, Math.floor((left % 3_600_000) / 60_000));
+    return <p className={`text-xs ${left < 3_600_000 ? 'text-amber-400' : 'text-muted'}`}>{left <= 0 ? 'Closed' : `Closes ${new Date(at).toLocaleString()} (${h >= 48 ? `${Math.floor(h / 24)} days` : `${h} h ${m} min`} left)`}</p>;
+}
+
+function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: string; session: string; onSaved: (r: { submission: number; receipt: string; at: string }) => void; onExpired: () => void }) {
+    const q = d.quote;
+    const [f, setF] = useState({ ref: q?.ref ?? '', date: q?.date || today(), validUntil: q?.validUntil ?? '', currency: q?.currency || d.currency, paymentTermsCode: q?.paymentTermsCode ?? '', incotermCode: q?.incotermCode ?? '', leadTimeDays: q?.leadTimeDays === null || q?.leadTimeDays === undefined ? '' : String(q.leadTimeDays), warrantyMonths: q?.warrantyMonths ? String(q.warrantyMonths) : '', vat: q?.vatIncluded === true ? 'yes' : q?.vatIncluded === false ? 'no' : '', notes: q?.notes ?? '' });
+    const [lines, setLines] = useState(d.lines.map((l) => { const x = q?.lines.find((y) => y.no === l.no); return { no: l.no, bid: x ? x.bid !== false : true, unitPrice: x?.unitPrice ? String(x.unitPrice) : '', quantity: String(x?.quantity ?? l.quantity), compliance: x?.compliance ?? '', note: x?.note ?? '' }; }));
+    const [charges, setCharges] = useState((q?.charges ?? []).map((c) => ({ code: c.code, basis: c.basis, value: String(c.value), note: c.note ?? '' })));
+    const [keep, setKeep] = useState((q?.attachments ?? []).map((a) => a.id));
+    const [files, setFiles] = useState<Array<Upload | null>>([null]);
+    const [sure, setSure] = useState(false);
+    const [busy, setBusy] = useState(false);
+    const [problem, setProblem] = useState('');
+    const set = (p: Partial<typeof f>) => setF({ ...f, ...p });
+    const goods = useMemo(() => lines.filter((l) => l.bid).reduce((s, l) => s + num(l.quantity) * num(l.unitPrice), 0), [lines]);
+    const extra = charges.reduce((s, c) => s + (c.basis === 'percent' ? (goods * num(c.value)) / 100 : num(c.value)), 0);
+    const given = files.filter((x): x is Upload => !!x);
+    const missing = [
+        !f.ref.trim() ? 'Your quotation number' : '', !f.date || f.date > today() ? 'Quotation date' : '', !f.validUntil || f.validUntil < f.date ? 'Valid until' : '', !f.paymentTermsCode ? 'Payment terms' : '', f.leadTimeDays === '' ? 'Delivery time' : '',
+        !lines.some((l) => l.bid) ? 'A price for at least one item' : '', lines.some((l) => l.bid && (!num(l.unitPrice) || !num(l.quantity))) ? 'Price and quantity of every item you quote' : '', charges.some((c) => !c.code || !num(c.value)) ? 'Kind and amount of every tax or charge' : '',
+        f.vat === 'yes' && charges.some((c) => c.code === 'VAT') ? 'VAT only once: it is already in your prices' : '', !keep.length && !given.length ? 'Your quotation document' : '',
+    ].filter(Boolean);
+    const save = async () => {
+        setBusy(true); setProblem('');
+        try {
+            onSaved(await publicPost(`${API}/save`, { token, session, ...f, vatIncluded: f.vat === '' ? null : f.vat === 'yes', leadTimeDays: num(f.leadTimeDays), warrantyMonths: f.warrantyMonths ? num(f.warrantyMonths) : null, accurate: true, keepFiles: keep, files: given, charges: charges.map((c) => ({ ...c, value: num(c.value) })), lines: lines.map((l) => (l.bid ? { ...l, unitPrice: num(l.unitPrice), quantity: num(l.quantity) } : { no: l.no, bid: false })) }));
+        } catch (e) {
+            const m = messageOf(e);
+            if (/session has ended/i.test(m)) onExpired(); else setProblem(m);
+        } finally { setBusy(false); }
+    };
+    return (
+        <>
+            <main className='min-h-0 flex-1 overflow-y-auto overscroll-contain'>
+                <div className='mx-auto max-w-3xl space-y-4 p-4'>
+                    {d.sealed && <Alert tone='info'>Your prices are locked. Nobody at {d.buyer} can see them until quotations close and authorized people open them together.</Alert>}
+                    {q && <Alert tone='success'>Submission {q.submission} is received. You can change it until closing.</Alert>}
+                    {d.lines.map((l, i) => {
+                        const x = lines[i], put = (p: Partial<typeof x>) => setLines(lines.map((y, k) => (k === i ? { ...y, ...p } : y)));
+                        return (
+                            <section key={l.no} className='space-y-3 rounded-2xl border border-line bg-panel p-4'>
+                                <div className='flex items-start justify-between gap-3'>
+                                    <div className='min-w-0'><h2 className='break-words text-sm font-semibold text-ink'>{l.item}</h2>{l.description && l.description !== l.item && <p className='break-words text-xs text-soft'>{l.description}</p>}<p className='text-xs text-muted'>{l.quantity} {l.unit}{l.dateRequired ? `, needed by ${l.dateRequired}` : ''}</p></div>
+                                    <div className='flex min-h-11 shrink-0 items-center gap-2 text-xs text-soft'>Quote <Toggle label={`Quote for ${l.item}`} checked={x.bid} onChange={(bid) => put({ bid })} /></div>
+                                </div>
+                                {x.bid && <>
+                                    <div className='grid grid-cols-2 gap-3'>
+                                        <Field label={`Unit price (${f.currency}) *`} inputMode='decimal' value={x.unitPrice} onChange={(e) => put({ unitPrice: digits(e.target.value) })} />
+                                        <Field label={`Quantity (${l.unit}) *`} inputMode='decimal' value={x.quantity} onChange={(e) => put({ quantity: digits(e.target.value) })} />
+                                    </div>
+                                    <SelectField label='Does it meet the description?' value={x.compliance} onChange={(e) => put({ compliance: e.target.value })}><option value=''>Not stated</option><option value='full'>Fully</option><option value='partial'>Partly</option><option value='none'>No, an alternative</option></SelectField>
+                                    <Field label='Note, optional' value={x.note} maxLength={200} onChange={(e) => put({ note: e.target.value })} />
+                                    <p className='text-right text-xs text-muted'>{fmt(num(x.unitPrice) * num(x.quantity), f.currency)}</p>
+                                </>}
+                            </section>
+                        );
+                    })}
+                    <section className='space-y-3 rounded-2xl border border-line bg-panel p-4'>
+                        <div className='flex items-center justify-between'><h2 className='text-sm font-semibold text-ink'>Taxes, freight and other charges</h2><Button variant='secondary' disabled={charges.length >= 15} onClick={() => setCharges([...charges, { code: '', basis: 'amount', value: '', note: '' }])}><Plus className='h-4 w-4' /> Add</Button></div>
+                        <SelectField label='Do your prices include VAT?' value={f.vat} onChange={(e) => set({ vat: e.target.value })}><option value=''>Not stated</option><option value='yes'>Yes</option><option value='no'>No</option></SelectField>
+                        {charges.map((c, i) => { const put = (p: Partial<typeof c>) => setCharges(charges.map((y, k) => (k === i ? { ...y, ...p } : y))); return (
+                            <div key={i} className='space-y-2 rounded-xl border border-line p-3'>
+                                <div className='flex items-end gap-2'><SelectField className='flex-1' label='Kind *' value={c.code} onChange={(e) => put({ code: e.target.value })}><option value=''>Choose</option>{d.chargeTypes.map((t) => <option key={t.code} value={t.code}>{t.label}</option>)}</SelectField><button type='button' aria-label='Remove this charge' onClick={() => setCharges(charges.filter((_, k) => k !== i))} className='flex h-12 w-11 items-center justify-center text-muted'><Trash2 className='h-4 w-4' /></button></div>
+                                <div className='grid grid-cols-2 gap-2'><SelectField label='As' value={c.basis} onChange={(e) => put({ basis: e.target.value })}><option value='amount'>Amount</option><option value='percent'>% of the goods</option></SelectField><Field label={c.basis === 'percent' ? 'Rate, % *' : 'Amount *'} inputMode='decimal' value={c.value} onChange={(e) => put({ value: digits(e.target.value) })} /></div>
+                                {c.code.startsWith('OTHER_') && <Field label='Describe it *' value={c.note} maxLength={120} onChange={(e) => put({ note: e.target.value })} />}
+                            </div>
+                        ); })}
+                    </section>
+                    <section className='space-y-3 rounded-2xl border border-line bg-panel p-4'>
+                        <h2 className='text-sm font-semibold text-ink'>Terms</h2>
+                        <div className='grid gap-3 sm:grid-cols-2'>
+                            <Field label='Your quotation number *' value={f.ref} maxLength={40} onChange={(e) => set({ ref: e.target.value })} />
+                            <SelectField label='Currency *' value={f.currency} onChange={(e) => set({ currency: e.target.value })}>{d.currencies.map((c) => <option key={c.code} value={c.code}>{c.code}{c.name ? ` ${c.name}` : ''}</option>)}</SelectField>
+                            <Field label='Quotation date *' type='date' max={today()} value={f.date} onChange={(e) => set({ date: e.target.value })} />
+                            <Field label='Valid until *' type='date' min={f.date} value={f.validUntil} onChange={(e) => set({ validUntil: e.target.value })} />
+                            <Field label='Delivery time in days *' inputMode='numeric' value={f.leadTimeDays} onChange={(e) => set({ leadTimeDays: e.target.value.replace(/\D/g, '') })} />
+                            <Field label='Warranty in months' inputMode='numeric' value={f.warrantyMonths} onChange={(e) => set({ warrantyMonths: e.target.value.replace(/\D/g, '') })} />
+                            <SelectField label='Payment terms *' value={f.paymentTermsCode} onChange={(e) => set({ paymentTermsCode: e.target.value })}><option value=''>Choose</option>{d.paymentTerms.map((t) => <option key={t.code} value={t.code}>{t.label}</option>)}</SelectField>
+                            <SelectField label='Incoterm' value={f.incotermCode} onChange={(e) => set({ incotermCode: e.target.value })}><option value=''>Not stated</option>{d.incoterms.map((t) => <option key={t.code} value={t.code}>{t.label}</option>)}</SelectField>
+                        </div>
+                        <TextArea label='Notes, optional' value={f.notes} maxLength={600} onChange={(e) => set({ notes: e.target.value })} />
+                    </section>
+                    <section className='space-y-2 rounded-2xl border border-line bg-panel p-4'>
+                        <h2 className='text-sm font-semibold text-ink'>Your quotation document *</h2>
+                        {(q?.attachments ?? []).filter((a) => keep.includes(a.id)).map((a) => <div key={a.id} className='flex items-center justify-between text-sm text-ink'><span className='min-w-0 truncate'>{a.name}</span><button type='button' aria-label={`Remove ${a.name}`} onClick={() => setKeep(keep.filter((x) => x !== a.id))} className='flex h-11 w-11 items-center justify-center text-muted'><Trash2 className='h-4 w-4' /></button></div>)}
+                        {files.map((x, i) => <FilePick key={i} label={`Document ${i + 1}`} value={x} onPick={(u) => setFiles(files.map((y, k) => (k === i ? u : y)))} onError={setProblem} />)}
+                        {files.length + keep.length < d.maxFiles && <Button variant='secondary' onClick={() => setFiles([...files, null])}><Plus className='h-4 w-4' /> Another document</Button>}
+                    </section>
+                    <div className='flex min-h-11 items-center gap-3 text-sm text-ink'><Toggle label='The prices are accurate' checked={sure} onChange={setSure} /><span>The prices are accurate and I may submit them for {d.supplier}.</span></div>
+                </div>
+            </main>
+            <footer className='shrink-0 border-t border-line bg-page p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]'>
+                <div className='mx-auto max-w-3xl space-y-2'>
+                    {problem && <Alert tone='error'>{problem}</Alert>}
+                    {missing.length > 0 && <p className='line-clamp-2 text-xs text-amber-400'>Still needed: {missing.join('; ')}</p>}
+                    <div className='flex items-center justify-between gap-3'><div><p className='text-xs text-muted'>Total</p><p className='text-base font-semibold text-ink'>{fmt(goods + extra, f.currency)}</p></div><Button busy={busy} disabled={!!missing.length || !sure} onClick={() => void save()}>{q ? 'Send the change' : 'Submit quotation'}</Button></div>
+                </div>
+            </footer>
+        </>
+    );
+}
+
+export default function SupplierQuotePage({ token }: { token: string }) {
+    const [intro, setIntro] = useState<Intro | null>(null);
+    const [error, setError] = useState('');
+    const [sent, setSent] = useState(false);
+    const [code, setCode] = useState('');
+    const [busy, setBusy] = useState(false);
+    // The session lives in memory only: closing the page ends it.
+    const [session, setSession] = useState('');
+    const [data, setData] = useState<Loaded | null>(null);
+    const [receipt, setReceipt] = useState<{ submission: number; receipt: string; at: string } | null>(null);
+    useEffect(() => { publicPost<Intro>(`${API}/open`, { token }).then(setIntro).catch((e) => setError(messageOf(e))); }, [token]);
+    const act = async (fn: () => Promise<void>) => { setBusy(true); setError(''); try { await fn(); } catch (e) { setError(messageOf(e)); } finally { setBusy(false); } };
+    const load = (s: string) => publicPost<Loaded>(`${API}/load`, { token, session: s }).then(setData);
+    const head = data ?? intro;
+    return (
+        <div className='flex h-[100dvh] flex-col bg-page text-ink'>
+            <header className='shrink-0 border-b border-line p-4'>
+                <div className='mx-auto max-w-3xl'>
+                    <p className='truncate text-xs text-brandsoft'>{head?.buyer ?? 'Request for quotation'}</p>
+                    <h1 className='truncate text-lg font-semibold'>{head ? `Quotation ${head.number}` : 'Request for quotation'}</h1>
+                    {head && <Closing at={head.closingAt} />}
+                </div>
+            </header>
+            {receipt ? (
+                <main className='mx-auto w-full max-w-md flex-1 space-y-3 overflow-y-auto p-6 text-center'>
+                    <CheckCircle2 className='mx-auto h-12 w-12 text-emerald-400' />
+                    <h2 className='text-base font-semibold'>Your quotation is received</h2>
+                    <p className='text-sm text-soft'>Submission {receipt.submission}, {new Date(receipt.at).toLocaleString()}</p>
+                    <p className='rounded-xl border border-line p-3 font-mono text-sm'>Receipt {receipt.receipt}</p>
+                    <p className='text-xs text-muted'>Keep this receipt. You can come back with the same link and change your quotation until closing.</p>
+                    <Button className='w-full' onClick={() => void act(async () => { await load(session); setReceipt(null); })}>Look at it again</Button>
+                </main>
+            ) : data && session ? (
+                data.closed ? <main className='mx-auto max-w-md p-6'><Alert tone='warn'>Quotations have closed.{data.quote ? ` Your submission ${data.quote.submission} was received.` : ''}</Alert></main>
+                    : <Form key={data.quote?.submission ?? 0} d={data} token={token} session={session} onSaved={setReceipt} onExpired={() => { setSession(''); setData(null); setSent(false); setCode(''); setError('Your session has ended. Ask for a new code; your last submission is safe.'); }} />
+            ) : (
+                <main className='mx-auto w-full max-w-md flex-1 space-y-4 overflow-y-auto p-6'>
+                    {error && <Alert tone='error'>{error}</Alert>}
+                    {!intro ? !error && <Spinner /> : intro.closed ? <Alert tone='warn'>Quotations have closed. Late quotations are not accepted.</Alert> : (
+                        <>
+                            <ShieldCheck className='h-10 w-10 text-brand' />
+                            <div><h2 className='text-base font-semibold'>{intro.supplier}</h2><p className='text-sm text-soft'>{intro.buyer} invites you to quote. We send a one-time code to {intro.email} to make sure it is you.</p></div>
+                            {!sent ? <Button className='w-full' busy={busy} onClick={() => void act(async () => { await publicPost(`${API}/code`, { token }); setSent(true); })}>Send me the code</Button> : (
+                                <>
+                                    <Field label='Code from the email' inputMode='numeric' autoComplete='one-time-code' maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} />
+                                    <Button className='w-full' busy={busy} disabled={code.length !== 6} onClick={() => void act(async () => { const r = await publicPost<{ session: string }>(`${API}/verify`, { token, code }); await load(r.session); setSession(r.session); })}>Continue</Button>
+                                    <Button className='w-full' variant='secondary' disabled={busy} onClick={() => void act(async () => { setCode(''); await publicPost(`${API}/code`, { token }); })}>Send a new code</Button>
+                                </>
+                            )}
+                            <p className='flex items-center gap-2 text-xs text-muted'><Lock className='h-4 w-4 shrink-0' /> This link is for your company only. Do not forward it.</p>
+                        </>
+                    )}
+                </main>
+            )}
+        </div>
+    );
+}

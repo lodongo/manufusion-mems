@@ -59,6 +59,10 @@ interface InvFull extends InvRow {
     lines: Array<{ no: number; qty: number; value: number }>;
     expectedDetail: { goods: number; charges: number; tax: number; total: number };
     varianceReason: string;
+    taxInvoiceNo?: string;
+    taxExemption?: string;
+    credited?: number;
+    applied?: Array<{ id: string; amount: number }>;
     note: string;
     file: { id?: string; name?: string };
     checks: Array<{ code: string; label: string; result: string; detail: string }>;
@@ -94,6 +98,7 @@ function InvoiceDetail({ id }: { id: string }) {
     const [notice, setNotice] = useState('');
     const [problem, setProblem] = useState('');
     const [why, setWhy] = useState('');
+    const [taxNo, setTaxNo] = useState('');
     const confirm = useConfirm();
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Invoice not found.'}</Alert>;
@@ -133,6 +138,8 @@ function InvoiceDetail({ id }: { id: string }) {
                         ['Journal', d.journalId || 'Not posted'],
                         ['Recorded by', `${d.createdByName}, ${fmtDate(d.createdAt)}`],
                         ['Variance reason', d.varianceReason || '-'],
+                        ...(d.taxInvoiceNo || d.taxExemption ? [['Tax invoice', d.taxInvoiceNo || `Exempt: ${d.taxExemption}`]] : []),
+                        ...(d.applied?.length ? [['Advances and credit notes', d.applied.map((x) => `${x.id} ${money(x.amount, d.currency)}`).join(', ')]] : []),
                     ].map(([k, v]) => (
                         <div key={k} className='flex gap-2'>
                             <dt className='w-32 shrink-0 text-muted'>{k}</dt>
@@ -176,8 +183,9 @@ function InvoiceDetail({ id }: { id: string }) {
                 )}
                 {d.can.recheck && (
                     <div className='w-full space-y-2'>
-                        {d.checks.some((c) => c.code === 'match.price' && c.result === 'fail') && <Field id='rc-why' label='Reason for the price difference (20+ characters)' value={why} maxLength={300} onChange={(e) => setWhy(e.target.value)} />}
-                        <Button variant='secondary' onClick={() => act('Check again', 'The invoice is matched again; if everything passes it goes for approval.', `${AP}/invoices/recheck`, { varianceReason: why }, 'Checked again.')}>
+                        {d.checks.some((c) => ['match.price', 'match.tax'].includes(c.code) && c.result === 'fail') && <Field id='rc-why' label='Reason for the difference (20+ characters)' value={why} maxLength={300} onChange={(e) => setWhy(e.target.value)} />}
+                        {d.checks.some((c) => c.code === 'match.taxinvoice' && c.result === 'fail') && <Field id='rc-tin' label='Electronic tax invoice number' value={taxNo} maxLength={60} onChange={(e) => setTaxNo(e.target.value)} />}
+                        <Button variant='secondary' onClick={() => act('Check again', 'The invoice is matched again; if everything passes it goes for approval.', `${AP}/invoices/recheck`, { varianceReason: why, taxInvoiceNo: taxNo }, 'Checked again.')}>
                             <RefreshCw className='mr-1 h-4 w-4' /> Check again
                         </Button>
                     </div>

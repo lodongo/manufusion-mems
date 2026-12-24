@@ -26,6 +26,7 @@ import { PostingCheck, ReceiptPostingCheck, VERIFY_ACK, poKey, postingOf, receip
 //   confirmed, approved level by level as the chart of authority asks, then sent to the supplier and delivered against.
 // The server decides who may do what and checks everything again; this screen shows what it is told is allowed.
 
+import { UnitAtReceipt, AdvanceForm, ReturnForm, type OtherUnit } from './PurchaseControls';
 const RQ_ID = /^PRQ\d{9}$/;
 const PO_ID = /^PO(\d{8}|\d{9})(-V\d{1,3})?$/;
 
@@ -242,7 +243,8 @@ interface PoFull extends Omit<PoRow, never> {
     seesPrices: boolean;
     spec: { scopes: Array<{ kind: string; categoryName: string; subcategoryName: string }>; byName: string; at: string } | null;
     ownsCostCenter: boolean;
-    can: { edit: boolean; validate: boolean; confirm: boolean; reopen: boolean; approve: boolean; send: boolean; receive: boolean; cancel: boolean; amend: boolean; reassign: boolean; acknowledge: boolean; renderService: boolean; acceptService: boolean };
+    can: { edit: boolean; validate: boolean; confirm: boolean; reopen: boolean; approve: boolean; send: boolean; receive: boolean; cancel: boolean; amend: boolean; reassign: boolean; acknowledge: boolean; renderService: boolean; acceptService: boolean; budget?: boolean; advance?: boolean; returnGoods?: boolean; milestones?: boolean };
+    emergencyId?: string;
 }
 interface Trace {
     chain: { requirements: Array<{ id: string; title: string }>; quotations: Array<{ id: string; number: string }>; requisitions: Array<{ id: string; number: string }> };
@@ -918,6 +920,8 @@ function GlPick({ id, costCenterId, value, onChange }: { id: string; costCenterI
 function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }) {
     const plan = useLoad(() => callBackend<ReceivePlan>(`${API}/orders/receive/prepare`, { id: po.id }), [po.id]);
     const [mat, setMat] = useState<Record<number, string>>({});
+    const [other, setOther] = useState<Record<number, OtherUnit | undefined>>({});
+    const moved = (no: number) => { const u = other[no]; return u && u.unit && Number(u.qty) > 0 ? { qty: 0, deliveredUnit: u.unit, deliveredQty: Number(u.qty) } : null; };
     const [ref, setRef] = useState('');
     const [date, setDate] = useState(todayIso());
     const [note, setNote] = useState('');
@@ -934,9 +938,9 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
             const p = pl(l.no);
             const a = post[l.no];
             const changed = !!p && !!a && (a.cc !== p.costCenterId || a.gl !== p.glCode);
-            return { no: l.no, qty: Number(qty[l.no]) || 0, materialId: mat[l.no] ?? '', ...(changed ? { costCenterId: a.cc, glCode: a.gl } : {}) };
+            return { no: l.no, qty: other[l.no] ? 0 : Number(qty[l.no]) || 0, materialId: mat[l.no] ?? '', ...(moved(l.no) ?? {}), ...(changed ? { costCenterId: a.cc, glCode: a.gl } : {}) };
         })
-        .filter((x) => x.qty > 0);
+        .filter((x) => x.qty > 0 || 'deliveredUnit' in x);
     const realigned = given.filter((g) => 'costCenterId' in g);
     const over = open.filter((l) => (Number(qty[l.no]) || 0) > (l.outstanding ?? 0));
     const problems: string[] = [];
@@ -970,7 +974,7 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
                 acknowledge: 'The quantities are what was physically received and counted, and the attached delivery note is the supplier’s. I verified the cost center and GL account each line posts to.',
             },
             async () => {
-                await callBackend(`${API}/orders/receive`, {
+                const out = await callBackend<{ inspectionId?: string }>(`${API}/orders/receive`, {
                     id: po.id,
                     ref,
                     date,
@@ -986,7 +990,8 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
                 setDn(null);
                 setPost({});
                 setPostReason('');
-                onDone('Delivery recorded. Open it in the history to add the invoice.');
+                setOther({});
+                onDone(out.inspectionId ? `Delivery recorded. The goods are in quarantine until ${out.inspectionId} is done.` : 'Delivery recorded. Open it in the history to add the invoice.');
             }
         );
     return (
@@ -1003,14 +1008,15 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
                 const alignable = !!p && !p.warehouse && !!plan.data?.canAlign && (Number(qty[l.no]) || 0) > 0;
                 return (
                 <div key={l.no} className='space-y-1'>
-                <Field
+                {!other[l.no] && <Field
                     id={`rc-q-${l.no}`}
                     label={`Line ${l.no} · ${l.itemName || l.requirement} (outstanding ${l.outstanding} ${l.unit})`}
                     inputMode='decimal'
                     value={qty[l.no] ?? ''}
                     error={(Number(qty[l.no]) || 0) > (l.outstanding ?? 0) ? `Only ${l.outstanding} ${l.unit} is outstanding.` : ''}
                     onChange={(e) => setQty({ ...qty, [l.no]: e.target.value.replace(/[^\d.]/g, '') })}
-                />
+                />}
+                <UnitAtReceipt poId={po.id} no={l.no} orderedUnit={l.unit} value={other[l.no]} onChange={(u) => setOther({ ...other, [l.no]: u })} />
                 {p?.warehouse && (p.materialId ? (
                     <p className='text-xs text-muted'>Received into stock as {p.materialNumber} {p.materialName}</p>
                 ) : (
@@ -1102,12 +1108,37 @@ async function printOrder(po: PoFull) {
 
 type Tab = 'overview' | 'consolidate' | 'validation' | 'approval' | 'deliveries' | 'deliverydash' | 'quotes' | 'trace' | 'history';
 
+/** Milestones of a service line, agreed before approval. The service is then received milestone by milestone. */
+function Milestones({ poId, line, onDone }: { poId: string; line: Line; onDone: (m: string) => void }) {
+    const saved = (line as Line & { milestones?: Array<{ name: string; pct: number }> }).milestones ?? [];
+    const [rows, setRows] = useState<Array<{ name: string; pct: string }> | null>(null);
+    const confirm = useConfirm();
+    const sum = (rows ?? []).reduce((s, r) => s + (Number(r.pct) || 0), 0), ok = !!rows?.length && Math.abs(sum - 100) < 0.005 && rows.every((r) => r.name.trim().length >= 3 && Number(r.pct) > 0);
+    return (
+        <Section title={`Milestones of line ${line.no}`} right={!rows ? <Button variant='secondary' onClick={() => setRows(saved.length ? saved.map((m) => ({ name: m.name, pct: String(m.pct) })) : [{ name: '', pct: '' }])}>{saved.length ? 'Change' : 'Set'}</Button> : undefined}>
+            {!rows && <p className='text-sm text-soft'>{saved.length ? saved.map((m) => `${m.name} ${m.pct}%`).join(', ') : 'None. The service can be received by quantity, amount or percentage.'}</p>}
+            {rows && <>
+                {rows.map((r, i) => <div key={i} className='grid grid-cols-[1fr_6rem] gap-2'><Field label={`Milestone ${i + 1} *`} value={r.name} maxLength={100} onChange={(e) => setRows(rows.map((x, k) => (k === i ? { ...x, name: e.target.value } : x)))} /><Field label='% *' inputMode='decimal' value={r.pct} onChange={(e) => setRows(rows.map((x, k) => (k === i ? { ...x, pct: e.target.value.replace(/[^\d.]/g, '') } : x)))} /></div>)}
+                <p className={`text-xs ${Math.abs(sum - 100) < 0.005 ? 'text-muted' : 'text-amber-400'}`}>Together {Math.round(sum * 100) / 100}%, they must make 100%.</p>
+                <div className='flex flex-wrap gap-2'>
+                    <Button variant='secondary' disabled={rows.length >= 20} onClick={() => setRows([...rows, { name: '', pct: '' }])}>Add</Button>
+                    <Button variant='secondary' onClick={() => setRows(null)}>Cancel</Button>
+                    {saved.length > 0 && <Button variant='danger' onClick={() => confirm.ask({ title: 'Remove the milestones', message: 'The service is then received by quantity, amount or percentage.', confirmLabel: 'Remove', tone: 'danger' }, async () => { await callBackend(`${API}/orders/service/milestones`, { id: poId, no: line.no, clear: true }); setRows(null); onDone('Milestones removed. Validate the order again.'); })}>Remove</Button>}
+                    <Button disabled={!ok} onClick={() => confirm.ask({ title: 'Save the milestones', message: 'They become part of what is approved. The order is validated again.', confirmLabel: 'Save' }, async () => { await callBackend(`${API}/orders/service/milestones`, { id: poId, no: line.no, milestones: rows.map((r) => ({ name: r.name, pct: Number(r.pct) })) }); setRows(null); onDone('Milestones saved. Validate the order again.'); })}>Save</Button>
+                </div>
+            </>}
+            {confirm.sheet}
+        </Section>
+    );
+}
+
 function OrderDetail({ id }: { id: string }) {
     const { data, error, loading, reload } = useLoad(() => callBackend<PoFull>(`${API}/orders/get`, { id }), [id]);
     const [tab, setTab] = useState<Tab>(() => restoredTableTab<Tab>(['overview','consolidate','validation','approval','deliveries','deliverydash','quotes','trace','history'], 'overview'));
     const [notice, setNotice] = useState('');
     const [problem, setProblem] = useState('');
     const [busy, setBusy] = useState(false);
+    const [extra, setExtra] = useState<'' | 'advance' | 'return'>('');
     const [contractRef, setContractRef] = useState<string | null>(null);
     const [notes, setNotes] = useState<string | null>(null);
     const confirm = useConfirm();
@@ -1328,6 +1359,18 @@ function OrderDetail({ id }: { id: string }) {
                     <Section title={`Lines (${lines.length})`}>
                         <RichTable id='prc.order.lines' tabKey='overview' columns={LINE_COLUMNS(po.currency, ['open', 'sent', 'partial', 'full'].includes(po.status))} rows={lines} rowKey={(l) => String(l.no)} empty='No lines.' fileName={`${po.number}-lines`} height='h-96' rowClassName={(l) => (l.quoteValidUntil && l.quoteValidUntil < todayIso() ? 'bg-red-500/10' : l.agreementNumber ? 'bg-blue-500/10' : '')} />
                     </Section>
+                    {po.emergencyId && <Alert tone='warn'>Bought under a declared emergency. Nothing is paid until it is ratified. <button type='button' className='min-h-11 text-brand' onClick={() => navigate(`organization_home/emergency_purchases/${po.emergencyId}`)}>Open {po.emergencyId}</button></Alert>}
+                    {c.milestones && lines.filter((l) => l.no).map((l) => <Milestones key={l.no} poId={po.id} line={l} onDone={done} />)}
+                    {(c.advance || c.returnGoods) && (
+                        <Section title='Advance and returns'>
+                            <div className='flex flex-wrap gap-2'>
+                                {c.advance && <Button variant='secondary' aria-expanded={extra === 'advance'} onClick={() => setExtra(extra === 'advance' ? '' : 'advance')}>Supplier advance</Button>}
+                                {c.returnGoods && <Button variant='secondary' aria-expanded={extra === 'return'} onClick={() => setExtra(extra === 'return' ? '' : 'return')}>Return goods</Button>}
+                            </div>
+                            {extra === 'advance' && <AdvanceForm poId={po.id} onDone={(_x, m) => { setExtra(''); done(m); }} />}
+                            {extra === 'return' && <ReturnForm poId={po.id} onDone={(_x, m) => { setExtra(''); done(m); }} />}
+                        </Section>
+                    )}
                     {c.edit && (
                         <Section title='Details'>
                             <Field id='po-contract' label='Contract reference, optional' value={contractRef ?? po.contractRef} maxLength={60} onChange={(e) => setContractRef(e.target.value)} />
@@ -1385,6 +1428,12 @@ function OrderDetail({ id }: { id: string }) {
                         )}
                     </div>
                 </>
+            )}
+            {tab === 'validation' && c.budget && (
+                <Section title='More budget is needed'>
+                    <p className='text-sm text-soft'>This order is over its budget or has none. It waits until the budget is approved under the chart of authority.</p>
+                    <Button onClick={() => confirm.ask({ title: 'Ask for budget', message: `${money(po.baseTotal, po.orgCurrency)} for ${po.number}.`, confirmLabel: 'Send for approval', reason: { label: 'Why must the budget cover it?', minLength: 20 } }, async (reason) => { const r = await callBackend<{ id: string }>(`${API}/budget/request`, { poId: po.id, reason }); done(`${r.id} sent for approval. Validate again once it is approved.`); })}>Ask for budget</Button>
+                </Section>
             )}
             {tab === 'validation' && <ValidationView po={po} />}
             {tab === 'approval' && <ApprovalView po={po} />}
