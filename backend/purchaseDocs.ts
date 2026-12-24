@@ -92,6 +92,7 @@ function actionsFor(ctx: OrgContext, k: KindKey, d: Obj): { list: string[]; why:
         why = who.why;
         if (mine && ['budget', 'return', 'advance', 'voucher'].includes(k)) out.push('withdraw');
     }
+    if (k === 'emergency' && s === 'rejected' && (mine || test)) out.push('resubmit');
     if (k === 'inspection' && s === 'waiting' && can(ctx, 'PRC.inspect') && (test || !strings(d.conflictUids).includes(ctx.uid))) out.push('inspect');
     if (k === 'inspection' && s === 'done' && objs(d.lines).some((l) => Number(l.rejected) > 0) && can(ctx, 'PRC.return.request')) out.push('return');
     if (k === 'unit' && s === 'waiting' && can(ctx, 'PRC.unit.approve') && (test || !mine)) out.push('approveUnit');

@@ -152,8 +152,9 @@ export const supplierQuoteRoutes = {
             await rateLimit('supplier-quote-verify', x.id, 20, 3600);
             const c = o(x.link.data.code), tries = Number(c.tries) || 0;
             if (!str(c.hash) || !(Date.parse(str(c.until)) > Date.now()) || tries >= CODE_TRIES) throw new HttpError(401, 'This code has expired. Ask for a new one.');
+            // The attempt is counted before the code is compared, so parallel guesses cannot go past the limit.
+            if (!(await writeDoc(linkPath(x.id), { ...x.link.data, code: { ...c, tries: tries + 1 } }, x.link.updateTime ? { updateTime: x.link.updateTime } : undefined))) throw new HttpError(409, 'Try again in a moment.');
             if (!same(str(c.hash), hash(`${x.id}|${str(body.code).replace(/\D/g, '')}`))) {
-                await writeDoc(linkPath(x.id), { ...x.link.data, code: { ...c, tries: tries + 1 } });
                 await log(x, meta, 'code_wrong', `Wrong code, attempt ${tries + 1}`, 'denied');
                 throw new HttpError(401, `That code is not right. ${CODE_TRIES - tries - 1} attempt(s) left.`);
             }

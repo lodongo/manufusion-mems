@@ -96,16 +96,18 @@ export const purchaseExceptionRoutes = {
                 if (base > authority.controls.emergencyCeiling) throw new HttpError(409, `An emergency is capped at ${str(ctx.org.data.currencyCode)} ${fmt(authority.controls.emergencyCeiling)}. This one is ${fmt(base)}; use the normal purchase.`);
                 const approval = await startApproval(ctx, base, le.id), at = nowIso(), ratifyBy = addDays(day(), authority.controls.emergencyRatifyDays);
                 const n = await nextOrgCounter(ctx.orgId, 'orderSeq'), poBase = `PO${String(n).padStart(8, '0')}`, poId = `${poBase}-V1`;
+                if (await getDoc(`${ordersPath(ctx.orgId)}/${poId}`)) throw new HttpError(409, 'That order number is already in use. Declare it again.');
                 const id = await saveNew(ctx, 'emergency', {
                     status: 'pending_approval', approval, title: lines[0].itemName + (lines.length > 1 ? ` and ${lines.length - 1} more` : ''), poId, vendorId: vendor.id, vendorName: str(vendor.data.legalName), currency, amount: grand, amountBase: base, legalEntityId: le.id, costCenterId: ccId, reason, danger, ratifyBy, conflictUids: [],
                     lines: lines.map((l) => ({ no: l.no, item: l.itemName, qty: l.quantity, unit: l.unit, unitPrice: l.unitPrice, total: l.total })),
                     facts: [{ label: 'Cost center', value: `${u.code} ${u.name}` }, { label: 'If it waits', value: danger }, { label: 'Ratify by', value: ratifyBy }, { label: 'Order', value: poId }],
                 }, `${str(vendor.data.legalName)} ${currency} ${fmt(grand)} for ${u.code}. ${reason}`);
-                await writeDoc(`${ordersPath(ctx.orgId)}/${poId}`, {
+                const opened = await writeDoc(`${ordersPath(ctx.orgId)}/${poId}`, {
                     number: poId, baseNumber: poBase, ver: 1, poType: kind, status: 'open', emergency: { id, declaredBy: ctx.uid }, vendorId: vendor.id, vendorName: str(vendor.data.legalName), vendorEmail: str(o(vendor.data.contact).email), currency, paymentTermsCode: str(vendor.data.paymentTermsCode), paymentTermsLabel: str(vendor.data.paymentTermsLabel), groupKey: '', groupLabel: '', contractRef: '', notes: `Emergency ${id}: ${reason}`.slice(0, 600),
                     lines, total, charges, chargesTotal: tax, grandTotal: grand, grossGoods: total, baseTotal: base, rev: 1, deliveries: [], deliverySeq: 0, requesterUids: [ctx.uid], ownerUid: ctx.uid, ownerName: nameOfUser(ctx.me), createdBy: ctx.uid, createdByName: nameOfUser(ctx.me), createdAt: at, originAt: at, approvedAt: at, updatedAt: at, version: 1,
                     history: [{ at, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'opened under a declared emergency', note: id, from: '', to: 'open' }],
                 }, { exists: false });
+                if (!opened) throw new HttpError(409, 'The order could not be opened. Declare the emergency again.');
                 await record(ctx, 'org.procurement.order.create', poId, `Declared emergency ${id}`);
                 return { ok: true, id, poId, ratifyBy };
             });
@@ -117,6 +119,22 @@ export const purchaseExceptionRoutes = {
             const id = str(ctx.body.id);
             await loadKind(ctx, 'emergency', id);
             return decide(ctx, kindPath(ctx.orgId, 'emergency', id), 'PRC.emergency.ratify', async (d) => ({ status: 'ratified', ratifiedAt: nowIso(), late: day() > str(d.ratifyBy) }), async () => ({}), 'Emergency');
+        }),
+    ],
+
+    // An emergency that was refused is explained again and goes through the chart of authority from the start.
+    'POST /api/org/procurement/emergency/resubmit': [
+        orgRoute('org.procurement.emergency.resubmit', 'PRC.emergency.declare', async (ctx) => {
+            requireProcurement(ctx);
+            const id = str(ctx.body.id), reason = reasonText(ctx.body.reason, 30, 'Explain what was missing');
+            return withLock(ctx.orgId, kindPath(ctx.orgId, 'emergency', id).replace(/\//g, '_'), async () => {
+                const doc = await loadKind(ctx, 'emergency', id), d = doc.data;
+                if (str(d.status) !== 'rejected') throw new HttpError(409, 'Only a refused emergency is explained again.');
+                if (str(d.createdBy) !== ctx.uid && !bypass(ctx, 'prc.emergency.declarer')) throw new HttpError(403, 'Only the person who declared it explains it again.');
+                await writeDoc(kindPath(ctx.orgId, 'emergency', id), { ...d, status: 'pending_approval', rejectReason: '', approval: await startApproval(ctx, Number(d.amountBase) || 0, str(d.legalEntityId)), reason: `${str(d.reason)}\n${reason}`.slice(0, 1200), ...step(ctx, d, 'explained again', reason) });
+                await record(ctx, 'org.procurement.emergency.resubmit', id, reason);
+                return { ok: true, id, status: 'pending_approval' };
+            });
         }),
     ],
 

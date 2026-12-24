@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { seed, snapshot, listDocs } from './maintenance-fixture.ts';
 import { apRoutes } from '../../backend/accountsPayable.ts';
+import { bankKey } from '../../backend/vendors.ts';
 
 // Finance live: a warehouse receipt posts GR/IR, the invoice is matched, approved under the chart of authority (test
 // mode) and only then posted to payables; the payment is approved and posts Dr payables, Cr bank and withholding tax.
@@ -12,7 +13,8 @@ seed(r + '/structure/LE01', { level: 'legal_entity', code: 'LE01', name: 'Entity
 seed(r + '/structure/WH01', { level: 'cost_center', code: 'WH01', name: 'Main stores', parentId: 'LE01', attributes: { costType: 'INV' } });
 seed(r + '/warehouses/WH01', { name: 'Main stores', materialCategoryCodes: ['MEC'] });
 seed(r + '/materials/MAT1', { materialNumber: 'M0001', name: 'Bearing', status: 'approved', warehouseIds: ['WH01'], categoryCode: 'MEC' });
-seed(r + '/vendors/V1', { name: 'Krones', status: 'approved' });
+const bank = { bankName: 'Test Bank', branch: 'Main', accountName: 'Krones', accountNumber: '000111222', swift: '' };
+seed(r + '/vendors/V1', { name: 'Krones', status: 'approved', bank, bankVerification: { key: bankKey(bank), byName: 'Checker', at: now } });
 seed(r + '/procurement_requirements/REQ1', { status: 'approved' });
 seed(r + '/procurement_requisitions/PRQ000000001', { status: 'converted' });
 seed(r + '/fin_entities/LE01', { status: 'active', functionalCurrency: 'KES' });
