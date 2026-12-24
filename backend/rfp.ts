@@ -148,14 +148,14 @@ export const rfpRoutes = {
         }),
     ],
     'POST /api/org/procurement/quotes/messages': [
-        orgRoute('org.procurement.quotes.messages', null, async (ctx) => {
+        orgRoute('org.procurement.quotes.messages', 'PRC.quotes.view', async (ctx) => {
             const { loadCase } = await import('./quotations'), { id, doc } = await loadCase(ctx, ctx.body), names = new Map(objs(doc.data.invites).map((i) => [str(i.vendorId), str(i.vendorName)]));
             return { messages: (await messagesOf(ctx.orgId, id)).map((m) => ({ id: m.id, kind: m.kind, text: m.text, at: m.at, answer: m.answer, answeredAt: m.answeredAt, byName: m.byName, to: m.kind === 'clarification' ? names.get(m.vendorId) ?? '' : '' })), canWrite: can(ctx, 'PRC.quotes.manage') && str(doc.data.status) === 'sourcing' };
         }),
     ],
     // A notice to all, or a private clarification of one offer after the technical envelopes opened.
     'POST /api/org/procurement/quotes/messages/send': [
-        orgRoute('org.procurement.quotes.messages.send', null, async (ctx) => {
+        orgRoute('org.procurement.quotes.messages.send', 'PRC.quotes.view', async (ctx) => {
             const { change, closingPassed } = await import('./quotations'), kind = str(ctx.body.kind), body = text(ctx.body.text, 2000), vendorId = str(ctx.body.vendorId);
             if (!can(ctx, 'PRC.quotes.manage') && !(kind === 'clarification' && can(ctx, 'PRC.quotes.evaluate'))) throw new HttpError(403, 'You do not have permission to write to suppliers.');
             if (body.length < 10) throw new HttpError(400, 'Write at least 10 characters.');
