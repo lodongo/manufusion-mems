@@ -1,0 +1,138 @@
+import { useEffect, useState } from 'react';
+import { CheckCircle2, Download } from 'lucide-react';
+import { publicPost } from '../lib/backend';
+import { Alert, Field, TextArea } from '../components/ui';
+import { Badge, Button, Spinner, Toggle } from '../admin/kit';
+import { messageOf } from '../components/screen';
+import { AccessCode, savePdf, type Issued } from '../org/SignedCopy';
+import { GateIntro, OnlyYou, SecureFrame } from './SecureGate';
+
+// Public page of a supplier: its purchase order, always in the version in force, or a request to keep its prices.
+
+const API = '/api/supplier/desk';
+interface Intro { kind: string; buyer: string; supplier: string; number: string; email: string }
+interface OLine { no: number; item: string; quantity: number; unit: string; price: number; total: number; dateRequired: string; received: number }
+interface Loaded extends Omit<Intro, 'email'> {
+    today: string;
+    order?: { id: string; ver: number; sentAt: string; currency: string; total: number; charges: Array<{ label: string; amount: number }>; grandTotal: number; paymentTerms: string; notes: string; delivered: boolean; lines: OLine[]; ack: { at: string; byName: string } | null; query: { at: string; note: string } | null; replaces: number; reason: string; changes: Array<{ no: number; item: string; what: string; changes: Array<{ label: string; from: string; to: string }> }> } | null;
+    coming?: { ver: number; approved: boolean } | null;
+    versions?: Array<{ id: string; ver: number; sentAt: string; current: boolean; label: string }>;
+    price?: { currency: string; until: string; wish: string; status: string; sent: boolean; answered: string; lines: Array<{ no: number; item: string; quantity: number; unit: string; price: number }> };
+}
+const fmt = (n: number, cur = '') => `${cur ? `${cur} ` : ''}${n.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+const day = (v: string) => (v ? new Date(v).toLocaleDateString() : '');
+type Send = (body: Record<string, unknown>) => Promise<void>;
+
+function Who({ d, name, setName, sure, setSure, says }: { d: Loaded; name: string; setName: (v: string) => void; sure: boolean; setSure: (v: boolean) => void; says: string }) {
+    return <><Field label='Your name *' value={name} maxLength={80} autoComplete='name' onChange={(e) => setName(e.target.value)} /><div className='flex min-h-11 items-center gap-3 text-sm text-ink'><Toggle label={says} checked={sure} onChange={setSure} /><span>{says} for {d.supplier}.</span></div></>;
+}
+
+function OrderView({ d, send, copy, problem, busy }: { d: Loaded; send: Send; copy: (version: string) => void; problem: string; busy: boolean }) {
+    const [name, setName] = useState('');
+    const [sure, setSure] = useState(false);
+    const [asking, setAsking] = useState(false);
+    const [note, setNote] = useState('');
+    const p = d.order, missing = [name.trim().length < 3 ? 'Your name' : '', asking && note.trim().length < 10 ? 'What must change (10+ characters)' : '', !sure ? 'Your confirmation' : ''].filter(Boolean);
+    const versions = d.versions ?? [];
+    return (
+        <SecureFrame issuer={d.buyer} title={p ? `Purchase order ${p.id}` : `Purchase order ${d.number}`} note={p ? `Version V${p.ver}, sent ${day(p.sentAt)}` : undefined}
+            footer={p && !p.ack ? <>
+                {problem && <Alert tone='error'>{problem}</Alert>}
+                {missing.length > 0 && <p className='text-xs text-soft'>Still needed: {missing.join('; ')}</p>}
+                <div className='flex gap-2'>
+                    <Button className='flex-1' busy={busy} disabled={!!missing.length} onClick={() => void send({ action: asking ? 'question' : 'confirm', version: p.id, name, note, confirm: sure })}>{asking ? 'Send the question' : `Confirm V${p.ver}`}</Button>
+                    <Button variant='secondary' onClick={() => setAsking(!asking)}>{asking ? 'Back' : 'Ask for a change'}</Button>
+                </div>
+            </> : undefined}>
+            {d.coming && <Alert tone='warn'>{p ? `${d.buyer} is preparing a change (V${d.coming.ver}). V${p.ver} stays in force until you get the new version here.` : `V${d.coming.ver} replaces the version you have. ${d.coming.approved ? 'It is approved and will be sent to you shortly.' : 'It is being prepared.'} Do not deliver against an earlier version.`}</Alert>}
+            {!p && !d.coming && <Alert tone='error'>This order is not in force any more. Do not deliver or invoice it.</Alert>}
+            {p && <>
+                {p.ack && <Alert tone='success'>Confirmed by {p.ack.byName} on {day(p.ack.at)}.</Alert>}
+                {p.query && !p.ack && <Alert tone='info'>You asked for a change on {day(p.query.at)}: {p.query.note} {d.buyer} will answer you.</Alert>}
+                {p.replaces > 0 && <section className='space-y-2 rounded-2xl border border-amber-500/50 bg-panel p-4'>
+                    <h2 className='text-sm font-semibold text-ink'>V{p.ver} replaces V{p.replaces}</h2>
+                    {p.reason && <p className='text-sm text-soft'>{p.reason}</p>}
+                    {p.changes.length ? <ul className='space-y-2 text-sm'>{p.changes.map((c) => <li key={c.no}><p className='text-ink'>{c.item}{c.what === 'removed' ? ': removed' : c.what === 'added' ? ': added' : ''}</p>{c.changes.map((x) => <p key={x.label} className='text-xs text-soft'>{x.label}: {x.from && <><s className='text-muted'>{x.from}</s> </>}<b className='text-ink'>{x.to}</b></p>)}</li>)}</ul> : <p className='text-sm text-soft'>Items, quantities, prices and dates did not change.</p>}
+                </section>}
+                <section className='space-y-3 rounded-2xl border border-line bg-panel p-4'>
+                    <h2 className='text-sm font-semibold text-ink'>Lines</h2>
+                    <ul className='divide-y divide-line'>{p.lines.map((l) => <li key={l.no} className='flex justify-between gap-3 py-2 text-sm'><div className='min-w-0'><p className='break-words text-ink'>{l.item}</p><p className='text-xs text-muted'>{fmt(l.quantity)} {l.unit} at {fmt(l.price)}{l.dateRequired ? `, by ${l.dateRequired}` : ''}{l.received ? `, ${fmt(l.received)} received` : ''}</p></div><p className='shrink-0 text-ink'>{fmt(l.total)}</p></li>)}</ul>
+                    <dl className='space-y-1 border-t border-line pt-2 text-sm'>{p.charges.map((c, i) => <div key={i} className='flex justify-between'><dt className='text-muted'>{c.label}</dt><dd>{fmt(c.amount)}</dd></div>)}<div className='flex justify-between font-semibold'><dt>Total</dt><dd>{fmt(p.grandTotal, p.currency)}</dd></div></dl>
+                    {p.paymentTerms && <p className='text-xs text-muted'>Payment terms: {p.paymentTerms}</p>}
+                    {p.notes && <p className='whitespace-pre-line text-sm text-soft'>{p.notes}</p>}
+                </section>
+                {!p.ack && <section className='space-y-3 rounded-2xl border border-line bg-panel p-4'>
+                    <h2 className='text-sm font-semibold text-ink'>{asking ? 'Ask for a change' : `Confirm V${p.ver}`}</h2>
+                    {asking && <TextArea label='What must change? *' value={note} maxLength={600} onChange={(e) => setNote(e.target.value)} />}
+                    <Who d={d} name={name} setName={setName} sure={sure} setSure={setSure} says={asking ? 'I may answer' : 'I accept items, quantities, prices and dates'} />
+                </section>}
+            </>}
+            {versions.length > 0 && <section className='space-y-2 rounded-2xl border border-line bg-panel p-4'>
+                <h2 className='text-sm font-semibold text-ink'>Versions you received</h2>
+                <ul className='divide-y divide-line'>{versions.map((v) => <li key={v.id} className='flex items-center justify-between gap-3 py-2'><div className='min-w-0 text-sm'><p className='text-ink'>V{v.ver} <Badge tone={v.current ? 'brand' : 'muted'}>{v.label}</Badge></p><p className='text-xs text-muted'>Sent {day(v.sentAt)}</p></div><Button variant='secondary' disabled={busy} aria-label={`Signed PDF of V${v.ver}`} onClick={() => copy(v.id)}><Download className='h-4 w-4' /> PDF</Button></li>)}</ul>
+            </section>}
+        </SecureFrame>
+    );
+}
+
+function PriceView({ d, send, problem, busy }: { d: Loaded; send: Send; problem: string; busy: boolean }) {
+    const p = d.price!, ended = p.until < d.today;
+    const [answer, setAnswer] = useState<'keep' | 'change' | 'decline'>('keep');
+    const [until, setUntil] = useState(p.wish);
+    const [name, setName] = useState('');
+    const [note, setNote] = useState('');
+    const [sure, setSure] = useState(false);
+    const [prices, setPrices] = useState(p.lines.map((l) => String(l.price)));
+    if (p.status !== 'asked' || p.sent) return <SecureFrame issuer={d.buyer} title={`Prices for ${d.number}`}>{p.status === 'kept' ? <div className='space-y-2 text-center'><CheckCircle2 className='mx-auto h-12 w-12 text-emerald-400' /><p className='text-base font-semibold'>Your prices hold until {p.until}</p><p className='text-sm text-soft'>Thank you. {d.buyer} can now finish its approval.</p></div> : <Alert tone='info'>{p.status === 'changed' || p.status === 'declined' ? 'Your answer is received. The buyer will contact you.' : 'This request is closed.'}</Alert>}</SecureFrame>;
+    const missing = [answer !== 'decline' && (!until || until < d.today || (answer === 'keep' && until <= p.until)) ? 'A later date' : '', answer === 'change' && prices.some((x) => !(Number(x) > 0)) ? 'Every price' : '', answer !== 'keep' && note.trim().length < 10 ? 'The reason (10+ characters)' : '', name.trim().length < 3 ? 'Your name' : '', !sure ? 'Your confirmation' : ''].filter(Boolean);
+    const pick = (v: typeof answer, label: string) => <button type='button' aria-pressed={answer === v} onClick={() => setAnswer(v)} className={`min-h-11 flex-1 rounded-xl border px-3 text-sm ${answer === v ? 'border-brand bg-brand/10 text-ink' : 'border-line text-soft'}`}>{label}</button>;
+    return (
+        <SecureFrame issuer={d.buyer} title={`Prices for ${d.number}`} note={`Your prices ${ended ? 'ended' : 'end'} on ${p.until}`}
+            footer={<>{problem && <Alert tone='error'>{problem}</Alert>}{missing.length > 0 && <p className='text-xs text-soft'>Still needed: {missing.join('; ')}</p>}<Button className='w-full' busy={busy} disabled={!!missing.length} onClick={() => void send({ action: answer, until, name, note, confirm: sure, lines: p.lines.map((l, i) => ({ no: l.no, price: Number(prices[i]) })) })}>{answer === 'keep' ? `Keep the prices until ${until || '...'}` : answer === 'change' ? 'Send the new prices' : 'Send'}</Button></>}>
+            <div className='flex flex-wrap gap-2'>{pick('keep', 'Keep the prices')}{pick('change', 'New prices')}{pick('decline', 'No longer offered')}</div>
+            <section className='space-y-3 rounded-2xl border border-line bg-panel p-4'>
+                <ul className='divide-y divide-line'>{p.lines.map((l, i) => <li key={l.no} className='flex items-end justify-between gap-3 py-2 text-sm'><div className='min-w-0'><p className='break-words text-ink'>{l.item}</p><p className='text-xs text-muted'>{fmt(l.quantity)} {l.unit}</p></div>{answer === 'change' ? <Field className='w-36 shrink-0' label={`Price (${p.currency}) *`} inputMode='decimal' value={prices[i]} onChange={(e) => setPrices(prices.map((x, k) => (k === i ? e.target.value.replace(/[^\d.]/g, '') : x)))} /> : <p className='shrink-0 text-ink'>{fmt(l.price, p.currency)}</p>}</li>)}</ul>
+                {answer !== 'decline' && <Field label='Valid until *' type='date' min={d.today} value={until} onChange={(e) => setUntil(e.target.value)} />}
+                {answer !== 'keep' && <TextArea label='Reason *' value={note} maxLength={600} onChange={(e) => setNote(e.target.value)} />}
+                {answer === 'change' && <p className='text-xs text-muted'>New prices need a new approval, which takes longer.</p>}
+                <Who d={d} name={name} setName={setName} sure={sure} setSure={setSure} says='I may answer' />
+            </section>
+        </SecureFrame>
+    );
+}
+
+export default function SupplierDeskPage({ token }: { token: string }) {
+    const [intro, setIntro] = useState<Intro | null>(null);
+    const [error, setError] = useState('');
+    const [sent, setSent] = useState(false);
+    const [code, setCode] = useState('');
+    const [busy, setBusy] = useState(false);
+    // Kept in memory only: closing the page ends the session.
+    const [session, setSession] = useState('');
+    const [data, setData] = useState<Loaded | null>(null);
+    const [copied, setCopied] = useState<Issued | null>(null);
+    useEffect(() => { publicPost<Intro>(`${API}/open`, { token }).then(setIntro).catch((e) => setError(messageOf(e))); }, [token]);
+    const act = async (fn: () => Promise<void>) => {
+        setBusy(true); setError('');
+        try { await fn(); } catch (e) { const m = messageOf(e); setError(m); if (/session has ended/i.test(m)) { setSession(''); setData(null); setSent(false); setCode(''); } } finally { setBusy(false); }
+    };
+    const load = async (s: string) => setData(await publicPost<Loaded>(`${API}/load`, { token, session: s }));
+    const send: Send = (body) => act(async () => { try { await publicPost(`${API}/answer`, { token, session, ...body }); } finally { await load(session); } });
+    const copy = (version: string) => void act(async () => { const c = await publicPost<Issued>(`${API}/copy`, { token, session, version }); setCopied(c); await savePdf(c.data, c.name); });
+    if (copied) return <SecureFrame issuer={data?.buyer ?? ''} title={`Signed copy ${copied.printId}`} footer={<Button className='w-full' onClick={() => setCopied(null)}>Back to the order</Button>}>{copied.state !== 'final' && <Alert tone='warn'>Every page is marked: {copied.mark}.</Alert>}<AccessCode code={copied.code} /><p className='text-sm text-soft'>Anyone who scans the QR code on the copy needs this code.</p></SecureFrame>;
+    if (data && session) return data.kind === 'order' ? <OrderView key={`${data.order?.id}|${data.order?.ack?.at}|${data.order?.query?.at}`} d={data} send={send} copy={copy} problem={error} busy={busy} /> : <PriceView key={data.price?.status} d={data} send={send} problem={error} busy={busy} />;
+    return (
+        <SecureFrame issuer={intro?.buyer ?? 'MEMS'} title={!intro ? 'Secure page' : intro.kind === 'order' ? `Purchase order ${intro.number}` : `Prices for ${intro.number}`}>
+            {error && <Alert tone='error'>{error}</Alert>}
+            {!intro ? !error && <Spinner /> : <>
+                <GateIntro heading={intro.supplier}>{intro.kind === 'order' ? 'Here you see the order in the version in force, and confirm it.' : `${intro.buyer} asks if you can keep your prices.`} We send a one-time code to {intro.email} to make sure it is you.</GateIntro>
+                {!sent ? <Button className='w-full' busy={busy} onClick={() => void act(async () => { await publicPost(`${API}/code`, { token }); setSent(true); })}>Send me the code</Button> : <>
+                    <Field label='Code from the email' inputMode='numeric' autoComplete='one-time-code' maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} />
+                    <Button className='w-full' busy={busy} disabled={code.length !== 6} onClick={() => void act(async () => { const r = await publicPost<{ session: string }>(`${API}/verify`, { token, code }); await load(r.session); setSession(r.session); })}>Continue</Button>
+                    <Button className='w-full' variant='secondary' disabled={busy} onClick={() => void act(async () => { setCode(''); await publicPost(`${API}/code`, { token }); })}>Send a new code</Button>
+                </>}
+                <OnlyYou>This link is for your company only. Do not forward it.</OnlyYou>
+            </>}
+        </SecureFrame>
+    );
+}

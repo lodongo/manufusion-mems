@@ -96,6 +96,8 @@ export interface MatchInput {
     emergencyProblem?: string;
     emergencyId?: string;
     taxInvoice?: { required: boolean; label: string; number: string; exemption: string };
+    /** The version in force replaced another one and the supplier never confirmed it. */
+    versionNote?: string;
 }
 
 /**
@@ -111,6 +113,7 @@ export function matchChecks(m: MatchInput): Check[] {
     const badRq = m.requisitions.filter((r) => r.status !== 'converted');
     add('match.requisition', 'Purchase requisition', !m.requisitions.length ? (m.emergencyId ? 'pass' : 'warn') : badRq.length ? 'fail' : 'pass', !m.requisitions.length ? (m.emergencyId ? `Bought under the declared emergency ${m.emergencyId}.` : 'No requisition is linked to these lines.') : badRq.length ? `Requisition ${badRq.map((r) => r.id).join(', ')} is not on the order any more.` : `${m.requisitions.length} requisition(s) on the order.`);
     add('match.order', 'Purchase order', ['open', 'sent', 'partial', 'full'].includes(m.poStatus) ? 'pass' : 'fail', `${m.poNumber} is ${m.poStatus}.`);
+    if (m.versionNote) add('match.version', 'Order version', 'warn', m.versionNote);
     const dead = m.receipts.filter((r) => !r.live);
     const taken = m.receipts.filter((r) => r.otherInvoice);
     add('match.receipt', 'Goods or service receipt', !m.receipts.length || dead.length || taken.length ? 'fail' : 'pass', !m.receipts.length ? 'No receipt is selected.' : dead.length ? `${dead.map((r) => r.recNo).join(', ')} is reversed.` : taken.length ? `${taken.map((r) => `${r.recNo} (${r.otherInvoice})`).join(', ')} is already on another invoice.` : `${m.receipts.map((r) => r.recNo).join(', ')}.`);

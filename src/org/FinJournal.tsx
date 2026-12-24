@@ -1,3 +1,4 @@
+import { SignedCopyButton } from './SignedCopy';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Loader2, Table2, Rows3 } from 'lucide-react';
 import { callBackend } from '../lib/backend';
@@ -205,7 +206,7 @@ function DetailView({ id }: { id: string }) {
         </button>
     );
     return (
-        <Screen title={d.id} subtitle={`${d.typeLabel} · ${d.leCode}`} onBack={() => go('fin_journal')}>
+        <Screen title={d.id} subtitle={`${d.typeLabel} · ${d.leCode}`} onBack={() => go('fin_journal')} actions={<SignedCopyButton kind='journal' id={d.id} compact />}>
             <Card title={d.typeLabel} right={<span className='font-mono text-sm text-ink'>{d.currency} {fmt(d.totalDebit)}</span>}>
                 <Facts rows={[['Legal entity', `${d.leCode} ${d.leName}`], ['Posting date', d.postingDate], ['Period', `FY ${d.fy} ${d.periodName}`], ['Narrative', d.narrative], ['Document currency', d.docCurrency !== d.currency ? `${d.docCurrency} at ${d.fxRate}` : d.currency], ['Posted', `${fmtDate(d.postedAt)} by ${d.postedByName} (system posting)`], ['Mapping version', String(d.mappingVersion)]]} />
                 <p className='text-xs text-muted'>A journal entry is never changed or deleted. A mistake is corrected only by a new, approved system posting.</p>

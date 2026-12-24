@@ -9,6 +9,7 @@ import { fmtDate } from '../admin/format';
 import { Screen, Segmented, useConfirm } from '../components/screen';
 import { Facts, FilePick, Section, money, todayIso } from './PoExtras';
 import { openStored, type Upload } from './fileTools';
+import { SignedCopyButton } from './SignedCopy';
 import { ACCOUNTS_ACK, AccountsCheck, accountsOf, type PostingAccount } from './PostingCheck';
 
 // The controlled documents around a purchase (emergencies, budget, goods checks, returns, advances, credit notes and
@@ -362,7 +363,7 @@ function View({ area, id }: { area: Area; id: string }) {
     if (may('return') && !returning) buttons.push(<Button key='rt' onClick={() => setReturning(true)}>Return to supplier</Button>);
     if (may('withdraw')) buttons.push(<Button key='w' variant='secondary' onClick={() => ask('Withdraw', 'Nobody has to decide it any more.', 'Withdraw', `${API}/control/withdraw`, { kind }, 'Withdrawn.', { tone: 'danger', reason: { label: 'Reason', minLength: 10 } })}>Withdraw</Button>);
     return (
-        <Screen title={d.title} eyebrow={`${d.name} · ${d.id}`} subtitle={d.party} onBack={() => navigate(`organization_home/${area}`)} actions={buttons.length ? <>{buttons}</> : undefined}>
+        <Screen title={d.title} eyebrow={`${d.name} · ${d.id}`} subtitle={d.party} onBack={() => navigate(`organization_home/${area}`)} actions={<>{buttons}<SignedCopyButton kind={d.kind} id={d.id} compact /></>}>
             {notice && <Alert tone='success'>{notice}</Alert>}
             <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
                 <div className='flex items-center justify-between gap-2'>{d.amount > 0 ? <p className='text-lg font-semibold text-ink'>{money(d.amount, d.currency)}</p> : <span />}<Badge tone={toneOf(d.tone)}>{d.statusLabel}</Badge></div>

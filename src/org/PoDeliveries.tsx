@@ -1,3 +1,4 @@
+import { SignedCopyButton } from './SignedCopy';
 import { useState, type ReactNode } from 'react';
 import { ChevronDown, ChevronRight, Paperclip, Plus, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
@@ -357,6 +358,7 @@ function ReceiptEvent({ po, r, onDone }: { po: DPo; r: DReceipt; onDone: (m: str
                     />
                     {r.realigned.length > 0 && <p className='text-xs text-sky-300'>Posting aligned at receipt: {r.realigned.join('; ')}{r.postingReason ? ` (${r.postingReason})` : ''}</p>}
                     <div className='flex flex-wrap gap-2'>
+                        {/^REC_\d{8}$/.test(r.recNo) && <SignedCopyButton kind='receipt' id={r.recNo} label='Receipt' />}
                         {r.files.map((f) => (
                             <Button key={f.id} variant='secondary' onClick={() => void openStored(`${API}/orders/file`, { fileId: f.id }).catch((e) => setProblem(messageOf(e)))}>
                                 <Paperclip className='mr-1 h-4 w-4' /> {f.kind === 'invoice' ? 'Invoice' : f.kind === 'delivery_note' ? 'Delivery note' : f.name}

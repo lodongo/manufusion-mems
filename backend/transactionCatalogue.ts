@@ -59,7 +59,10 @@ type Rule = [RegExp, string, string, string?];
 const PATH_RULES: Rule[] = [
     // ----- Procurement -----
     [/^org\/procurement\/(rules|delegations)\//, 'PRC', 'AUT'],
-    [/^org\/procurement\/(control|purchases)\//, 'PRC', 'RPT'],
+    [/^org\/procurement\/(control|purchases|copies)\//, 'PRC', 'RPT'],
+    [/^copy\//, 'PRC', 'RPT'],
+    [/^org\/procurement\/prices\//, 'PRC', 'RFQ'],
+    [/^supplier\/desk\//, 'PRC', 'PUR'],
     [/^org\/procurement\/emergency\//, 'PRC', 'PUR'],
     [/^org\/procurement\/budget\//, 'FIN', 'BUD'],
     [/^org\/procurement\/petty\//, 'FIN', 'PTC'],

@@ -8,6 +8,7 @@ import Sheet from '../components/Sheet';
 import { Badge, Button, Spinner, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
 import { downloadReportPdf } from '../lib/report';
+import { SignedCopyButton } from './SignedCopy';
 import { Screen, Segmented, messageOf, useConfirm } from '../components/screen';
 import Scorecard, { type ScorecardData } from './AgreementScorecard';
 
@@ -223,7 +224,7 @@ function AgreementDetail({ id }: { id: string }) {
     if (can.activate) actions.push({ key: 'activate', label: 'Activate', run: () => ask({ title: `Activate ${a.number}?`, message: a.startDate > today() ? `It starts on ${a.startDate}. From then, its parameters replace the materials' procurement parameters (shown in blue) until ${a.endDate}.` : `From now until ${a.endDate}, its parameters replace the materials' procurement parameters (shown in blue). The materials' own values are kept and come back when it ends.`, confirmLabel: 'Activate', acknowledge: 'The agreement parameters replace the materials\' procurement parameters while it is active.' }, () => call('activate', { acknowledge: true }, 'Activated.')) });
     if (can.terminate) actions.push({ key: 'terminate', label: 'Terminate', danger: true, run: () => ask({ title: 'Terminate the agreement?', message: 'The materials go back to their own procurement parameters at once. This cannot be undone.', confirmLabel: 'Terminate', tone: 'danger', reason: { label: 'Reason', minLength: 20 }, phrase: 'TERMINATE', acknowledge: 'The materials go back to their own procurement parameters.' }, (reason) => call('terminate', { reason, acknowledge: true }, 'Terminated.')) });
     if (can.cancel) actions.push({ key: 'cancel', label: 'Cancel the agreement', danger: true, run: () => ask({ title: 'Cancel the agreement?', message: 'A cancelled agreement cannot be reopened.', confirmLabel: 'Cancel agreement', tone: 'danger', reason: { label: 'Reason', minLength: 10 } }, (reason) => call('cancel', { reason }, 'Cancelled.')) });
-    actions.push({ key: 'pdf', label: 'Download RFQ / agreement PDF', run: () => void agreementPdf(a, String(a.rfq.dueDate || ''), '', data) });
+    if (can.rfq) actions.push({ key: 'pdf', label: 'Download the RFQ to fill in', run: () => void agreementPdf(a, String(a.rfq.dueDate || ''), '', data) });
     const primary = actions.find((x) => ['approve', 'submit', 'activate', 'rfq'].includes(x.key));
 
     return (
@@ -234,6 +235,7 @@ function AgreementDetail({ id }: { id: string }) {
             onBack={() => navigate(BASE)}
             actions={
                 <>
+                    <SignedCopyButton kind='agreement' id={a.id} compact />
                     {primary && <Button onClick={primary.run}>{primary.key === 'rfq' ? <Send className='h-4 w-4' /> : null}{primary.label.split(' ')[0]}</Button>}
                     <button type='button' aria-label='Actions' onClick={() => setMenu(true)} className='flex h-11 w-11 items-center justify-center rounded-xl border border-line text-soft active:bg-panel'>
                         <MoreVertical className='h-5 w-5' />

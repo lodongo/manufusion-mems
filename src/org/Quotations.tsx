@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
-import { Check, ChevronDown, ChevronRight, Download, FileText, Paperclip, Pencil, Plus, Trash2, X, Lock } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, Download, Paperclip, Pencil, Plus, Trash2, X, Lock } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
 import { downloadDataUrl } from '../lib/xlsx';
-import { downloadReportPdf } from '../lib/report';
+import { SignedCopyButton } from './SignedCopy';
+import PriceValidity from './PriceValidity';
 import { Alert, Field, SelectField, TextArea, SearchField } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
 import { Badge, Button, Spinner, useLoad } from '../admin/kit';
@@ -791,50 +792,6 @@ function Case({ id }: { id: string }) {
             }),
     };
 
-    const pdf = () =>
-        void run(
-            () =>
-                downloadReportPdf({
-                    title: `${c.number} ${c.requirementTitle}`,
-                    subtitle: `Requirement ${c.requirementId} · ${c.statusLabel}`,
-                    fileName: c.number,
-                    sections: [
-                        {
-                            heading: 'Summary',
-                            facts: [
-                                ['Mode of procurement', c.modeLabel || 'Not decided'],
-                                ['Estimated value', money(c.authority.estimate, c.currency)],
-                                ['Chart of authority suggests', c.authority.suggested ? `${c.authority.suggested.sourcing.methodLabel}, ${c.authority.minQuotes} quote(s), ${c.authority.minEvaluators} evaluator(s)` : '-'],
-                                ['Quotes asked / received', `${c.invited} / ${c.received}`],
-                                ['Buyer group', c.groups || '-'],
-                                ['Recommended', c.recommendation ? `${c.recommendation.vendorName}, ${money(c.recommendation.total, c.currency)}, score ${c.recommendation.score}` : '-'],
-                            ],
-                        },
-                        { heading: 'Items', table: { head: ['No', 'Item', 'Quantity', 'Needed by', 'Budget'], body: c.lines.map((l) => [String(l.no), l.requirement, `${l.quantity} ${l.unit}`, l.dateRequired, l.budget ? money(l.budget) : '-']) } },
-                        {
-                            heading: 'Vendors invited',
-                            table: { head: ['Vendor', 'Class', 'Status', 'SRM score'], body: c.invites.map((i) => [`${i.vendorNumber} ${i.vendorName}`, i.classLabel, i.status, i.srmScore === null ? 'none' : String(i.srmScore)]) },
-                        },
-                        {
-                            heading: 'Quotes',
-                            table: {
-                                head: ['Vendor', 'Ref', 'Date', 'Total', 'Payment', 'Lead (days)', 'Technical'],
-                                body: c.quotes.map((q) => [q.vendorName, q.ref, q.date, `${money(q.total, q.currency)}${q.currency !== c.currency && q.latestBase !== null ? ` (about ${money(q.latestBase, c.currency)} at the latest rate)` : ''}`, q.paymentTermsLabel, s(q.leadTimeDays), TECH_LABEL[q.tech.preference ?? ''] ?? '-']),
-                            },
-                        },
-                        {
-                            heading: 'Analysis',
-                            table: {
-                                head: ['Rank', 'Vendor', 'Total', 'Score', 'Notes'],
-                                body: c.ranking.map((r) => [r.rank ? String(r.rank) : '-', r.vendorName, money(r.total), r.eligible ? String(r.score) : '-', r.flags.join('; ') || (r.skipped.length ? `Not scored on: ${r.skipped.join(', ')}` : '')]),
-                            },
-                        },
-                        { heading: 'History', table: { head: ['When', 'Who', 'What'], body: c.history.map((h) => [fmtDate(h.at), h.byName, `${h.action}${h.note ? `: ${h.note}` : ''}`]) } },
-                    ],
-                }),
-            ''
-        );
-
     const tabs: Array<{ value: Tab; label: string; count?: number }> = [
         { value: 'review', label: 'Review' },
         { value: 'vendors', label: 'Vendors', count: c.invited },
@@ -850,14 +807,13 @@ function Case({ id }: { id: string }) {
             subtitle={c.requirementTitle}
             onBack={() => navigate(BASE)}
             actions={
-                <Button variant='secondary' onClick={pdf}>
-                    <FileText className='mr-1 h-4 w-4' /> PDF
-                </Button>
+                <SignedCopyButton kind='quotation' id={c.id} />
             }
             toolbar={<Segmented label='Quotation sections' value={tab} options={tabs} onChange={setTab} />}
         >
             {notice && <Alert tone='success'>{notice}</Alert>}
             {problem && <Alert tone='error'>{problem}</Alert>}
+            {c.status === 'recommended' && <PriceValidity caseId={c.id} onDone={(m) => { setNotice(m); reload(); }} />}
             <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
                 <div className='flex flex-wrap items-center gap-2'>
                     <Badge tone={tone(c.status)}>{c.statusLabel}</Badge>

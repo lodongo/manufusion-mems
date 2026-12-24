@@ -8,7 +8,7 @@ import { Badge, Button, Spinner, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
 import { Screen, Segmented, messageOf, useConfirm } from '../components/screen';
 import { downloadDataUrl } from '../lib/xlsx';
-import { downloadReportPdf } from '../lib/report';
+import { SignedCopyButton } from './SignedCopy';
 import { OpenItems, OptionCard, ReviewSection, StepProgress, StepSection, type WizardStep } from './materialCreateUi';
 
 // Purchase requirements (REQ + 9 digits). Anyone in the organization raises one. The requirement starts as a private
@@ -1247,45 +1247,6 @@ function Detail({ id }: { id: string }) {
         setNotice(done);
         reload();
     };
-    const pdf = async () => {
-        setProblem('');
-        try {
-            const sum = data.lines.reduce((n, l) => n + (l.budget ?? 0), 0);
-            await downloadReportPdf({
-                title: `${data.id} ${data.title}`,
-                subtitle: `Purchase requirement · ${data.statusLabel}`,
-                fileName: data.id,
-                sections: [
-                    {
-                        heading: 'Summary',
-                        facts: [
-                            ['Raised by', data.requester],
-                            ['Submitted', data.submittedAt ? fmtDate(data.submittedAt) : 'Not yet'],
-                            ['Approver', data.approverTitle || '-'],
-                            ['Waiting on', data.waitingOn || '-'],
-                            ['Total budget', sum > 0 ? money(sum, data.currency) : '-'],
-                        ],
-                    },
-                    {
-                        heading: 'Items',
-                        table: {
-                            head: ['No', 'Item', 'Quantity', 'Needed by', 'Urgency', 'Budget', 'Cost center', 'GL'],
-                            body: data.lines.map((l) => [String(l.no), l.requirement, `${l.quantity} ${l.unit}`, l.dateRequired, URGENCY_LABEL[l.urgency] ?? l.urgency, l.budget ? money(l.budget, data.currency) : '-', `${l.costCenterCode} ${l.costCenterName}`.trim(), `${l.glCode} ${l.glName}`.trim()]),
-                        },
-                    },
-                    ...data.lines
-                        .filter((l) => l.technical || (l.attributeView && l.attributeView.length))
-                        .map((l) => ({
-                            heading: `Item ${l.no} specification`,
-                            text: [l.technical, ...(l.attributeView ?? []).map((a) => `${a.name}: ${a.value}${a.unit ? ` ${a.unit}` : ''}`)].filter(Boolean).join('\n'),
-                        })),
-                    { heading: 'History', table: { head: ['When', 'Who', 'What'], body: data.history.map((h) => [fmtDate(h.at), h.byName, `${h.action}${h.note ? `: ${h.note}` : ''}`]) } },
-                ],
-            });
-        } catch (e) {
-            setProblem(messageOf(e));
-        }
-    };
     const download = async (attId: string) => {
         setProblem('');
         try {
@@ -1389,9 +1350,7 @@ function Detail({ id }: { id: string }) {
             onBack={() => navigate(BASE)}
             actions={
                 <>
-                    <Button variant='secondary' aria-label='Download PDF' onClick={() => void pdf()}>
-                        <FileText className='h-4 w-4 sm:mr-1' /> <span className='hidden sm:inline'>PDF</span>
-                    </Button>
+                    <SignedCopyButton kind='requirement' id={data.id} compact />
                     {c.edit ? (
                     <>
                         <Button variant='secondary' disabled={data.lines.length >= (o?.limits.lines ?? 50)} onClick={() => navigate(`${BASE}/${id}/item/new`)}>

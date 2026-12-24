@@ -52,19 +52,29 @@ const requirements: Adapter = {
 
 const orders: Adapter = {
     key: 'prc.order', module: 'Procurement', label: 'Purchase order',
-    collection: (org) => `${root(org)}/procurement_orders`, statuses: ['pending_approval', 'returned'],
-    routes: /^org\.procurement\.(orders|requisitions|quotations)/,
+    collection: (org) => `${root(org)}/procurement_orders`, statuses: ['pending_approval', 'returned', 'open', 'sent', 'partial'],
+    routes: /^org\.procurement\.(orders|prices|requisitions|quotations)/,
     link: 'procurement_orders', linkLabel: 'Procurement › Purchase orders',
     ref: (id, d) => str(d.number) || id, title: (id, d) => `Purchase order ${str(d.number) || id}${str(d.vendorName) ? ` · ${str(d.vendorName)}` : ''}`,
     by: lastBy,
     async stage(env, id, d) {
         const { approverCheck, ownerOf } = await import('./purchaseOrders');
         const { can } = await import('./procurementSetup');
+        const { daysUntil, pricesEnd, supplierSync } = await import('../src/shared/purchaseTiming');
+        const now = new Date().toISOString().slice(0, 10), end = pricesEnd(d), left = end ? daysUntil(end, now) : null;
         const details = [{ label: 'Supplier', value: str(d.vendorName) }, { label: 'Value', value: money(d) || (Number(d.baseTotal) ? String(d.baseTotal) : '') }];
         if (str(d.status) === 'pending_approval') {
             const step = pendingStep(o(d.approval).steps);
             if (!step) return null;
-            return stage(`level|${str(step.level)}|${str(o(d.approval).startedAt)}`, `Approve level ${str(step.level)} (${str(step.positionTitle)})`, rule(env, (p) => can(p.ctx, 'PRC.po.approve') && approverCheck(p.ctx, d).ok), { details });
+            if (left !== null && left < 0) return stage(`prices|${end}`, `The supplier's prices ended on ${end}. Ask the supplier to keep them`, only(env, ownerOf(d)), { details });
+            const soon = left !== null && left <= 5;
+            return stage(`level|${str(step.level)}|${str(step.escalatedTo)}|${str(o(d.approval).startedAt)}${soon ? '|soon' : ''}`, `Approve level ${str(step.level)} (${str(step.positionTitle)})${soon ? `. Prices end ${left === 0 ? 'today' : `in ${left} day${left === 1 ? '' : 's'}`}` : ''}`, rule(env, (p) => can(p.ctx, 'PRC.po.approve') && approverCheck(p.ctx, d).ok), { details: end ? [...details, { label: 'Prices end', value: end }] : details });
+        }
+        if (['open', 'sent', 'partial'].includes(str(d.status))) {
+            const ver = Number(/-V(\d+)$/.exec(id)?.[1]) || 1, sync = supplierSync(d, ver);
+            if (sync.state === 'question') return stage(`question|${str(o(d.supplierQuery).at)}`, 'Answer the supplier, who asks for a change', only(env, ownerOf(d)), { details: [...details, { label: 'Supplier says', value: str(o(d.supplierQuery).note) }] });
+            if (sync.state === 'behind') return stage(`behind|${ver}`, `Send V${ver}. The supplier still works with V${Number(d.supplierHas)}`, only(env, ownerOf(d)), { details });
+            return null;
         }
         if (str(d.status) === 'returned' && !str(d.nextVersion)) return stage(`returned|${short(str(d.returnReason))}`, 'Correct the returned order', only(env, ownerOf(d)), { details: [...details, { label: 'Reason', value: str(d.returnReason) }] });
         return null;
@@ -180,7 +190,7 @@ const purchaseDoc = (kind: 'emergency' | 'budget' | 'inspection' | 'unit' | 'ret
 const quotationSteps: Adapter = {
     key: 'prc.quotation', module: 'Procurement', label: 'Quotation',
     collection: (org) => `${root(org)}/procurement_quotations`, statuses: ['sourcing', 'recommended'],
-    routes: /^org\.procurement\.(quotes|quotations)/,
+    routes: /^org\.procurement\.(quotes|prices|quotations)/,
     link: 'procurement_quotations', linkLabel: 'Procurement › Quotations', ref: (id, d) => str(d.number) || id, title: (id, d) => `Quotation ${str(d.number) || id}${str(d.requirementTitle) ? ` · ${str(d.requirementTitle)}` : ''}`.slice(0, 160), by: lastBy,
     async stage(env, id, d) {
         const q = await import('./quotations');
@@ -190,6 +200,10 @@ const quotationSteps: Adapter = {
         const involved = [str(d.createdBy), str(review.reviewedBy), ...objs(d.invites).map((i) => str(i.invitedByUid)), ...objs(d.signs).map((x) => str(x.uid)), ...objs(opening.confirmations).map((x) => str(x.uid)), ...objs(d.conflicts).map((x) => str(x.uid))];
         if (str(d.status) === 'recommended') {
             const step = str(waiver.status) === 'pending' ? pendingStep(waiver.steps) : null;
+            const price = o(d.priceCheck), key = `${str(price.status)}|${str(price.answeredAt) || str(price.recordedAt)}`;
+            if (!step && str(price.status) === 'to_verify') return stage(`price|${key}`, 'Verify the supplier letter that keeps the prices', rule(env, (p) => can(p.ctx, 'PRC.quotes.verify') && p.uid !== str(price.recordedBy)));
+            if (!step && str(price.status) === 'changed') return stage(`price|${key}`, 'The supplier changed its prices. Use the new prices or source again', rule(env, (p) => can(p.ctx, 'PRC.prq.manage')));
+            if (!step && str(price.status) === 'declined') return stage(`price|${key}`, 'The supplier no longer offers its prices. Reopen the quotation', rule(env, (p) => can(p.ctx, 'PRC.quotes.manage')));
             if (!step) return null;
             return stage(`waiver|${str(step.level)}|${str(step.escalatedTo)}|${str(waiver.requestedAt)}`, `Decide the fewer-quotes waiver, level ${str(step.level)} (${str(step.positionTitle)})`, rule(env, (p) => can(p.ctx, 'PRC.quotes.waiver') && holdsStep(p.ctx, step as never, Number(waiver.value) || 0) && !involved.includes(p.uid) && p.uid !== str(waiver.requestedBy)));
         }

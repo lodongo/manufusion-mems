@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { Check, Paperclip, Plus, RefreshCw, X } from 'lucide-react';
+import { SignedCopyButton } from './SignedCopy';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
 import { Alert, Field, SelectField } from '../components/ui';
@@ -116,11 +117,14 @@ function InvoiceDetail({ id }: { id: string }) {
             subtitle={`${d.statusLabel} · ${money(d.amount, d.currency)}`}
             onBack={() => navigate(`${BASE}/invoices`)}
             actions={
-                d.file.id ? (
+                <>
+                    {d.file.id && (
                     <Button variant='secondary' aria-label='Open the invoice document' onClick={() => void openStored(`${AP}/file`, { fileId: d.file.id }).catch((e) => setProblem(messageOf(e)))}>
                         <Paperclip className='h-4 w-4' />
                     </Button>
-                ) : undefined
+                    )}
+                    <SignedCopyButton kind='invoice' id={d.id} compact />
+                </>
             }
         >
             {notice && <Alert tone='success'>{notice}</Alert>}
@@ -408,6 +412,7 @@ function Payments({ canPay }: { canPay: boolean }) {
                         {sel.method} {sel.reference} · invoices {sel.invoices} · withholding {money(sel.wht, sel.currency)} · prepared by {sel.createdByName}
                     </p>
                     <Steps steps={sel.steps} />
+                    <SignedCopyButton key={sel.id} kind='payment' id={sel.id} label='Print a signed copy' />
                     {!sel.canDecide && sel.why && <p className='text-xs text-muted'>{sel.why}</p>}
                     {sel.canDecide && (
                         <div className='flex gap-2'>

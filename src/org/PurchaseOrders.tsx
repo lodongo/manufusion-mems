@@ -1,12 +1,13 @@
 import {RefreshCw} from 'lucide-react';
 import {WorkspaceViewPicker} from '../components/WorkspaceViewPicker';
 import { useMemo, useState, type ReactNode } from 'react';
-import { CheckCircle2, FileDown, Paperclip, Info, Plus, Printer, Send, Settings, ShieldAlert, XCircle, AlertTriangle, BarChart3, BookOpen } from 'lucide-react';
+import { CheckCircle2, Paperclip, Info, Plus, Send, Settings, ShieldAlert, XCircle, AlertTriangle, BarChart3, BookOpen } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
-import { downloadReportPdf } from '../lib/report';
+import { SignedCopyButton } from './SignedCopy';
+import PriceValidity, { leftText } from './PriceValidity';
 import { Alert, Field, SelectField } from '../components/ui';
-import { API, PO_BASE, RQ_BASE, money, todayIso, Facts, Section, AckPanel, ServicePanel, ReassignPanel, LinesEditor, QuotesView, VisibilitySettings, FinanceSettings, FilePick, type Receipt } from './PoExtras';
+import { API, PO_BASE, RQ_BASE, money, todayIso, Facts, Section, AckPanel, ServicePanel, ReassignPanel, LinesEditor, QuotesView, VisibilitySettings, FinanceSettings, FilePick, type Receipt , VersionCheck } from './PoExtras';
 import { type Upload } from './fileTools';
 import { DeliveriesTab, DeliveryDashboard, type DPo, type DReceipt } from './PoDeliveries';
 import type { Charge } from '../shared/procurementCharges';
@@ -176,6 +177,8 @@ interface PoRow {
     approvedAt: string;
     sentAt: string;
     updatedAt: string;
+    pricesEnd: string;
+    supplier: { state: string; label: string };
 }
 interface PoList {
     rows: PoRow[];
@@ -245,6 +248,10 @@ interface PoFull extends Omit<PoRow, never> {
     ownsCostCenter: boolean;
     can: { edit: boolean; validate: boolean; confirm: boolean; reopen: boolean; approve: boolean; send: boolean; receive: boolean; cancel: boolean; amend: boolean; reassign: boolean; acknowledge: boolean; renderService: boolean; acceptService: boolean; budget?: boolean; advance?: boolean; returnGoods?: boolean; milestones?: boolean };
     emergencyId?: string;
+    changes: Array<{ no: number; item: string; what: string; changes: Array<{ label: string; from: string; to: string }> }>;
+    supplierQuery: { at: string; byName: string; note: string } | null;
+    versionUnconfirmed: boolean;
+    supplierHas: number;
 }
 interface Trace {
     chain: { requirements: Array<{ id: string; title: string }>; quotations: Array<{ id: string; number: string }>; requisitions: Array<{ id: string; number: string }> };
@@ -259,12 +266,16 @@ interface Options {
     currency: string;
     autoSend: boolean;
     consolidationWindowDays: number;
+    quoteValidityDays: number;
+    askPriceDays: number;
     emailReady: boolean;
     payableGlCode: string;
     can: { manage: boolean; approve: boolean; receive: boolean; settings: boolean; reassign: boolean; journals: boolean };
 }
 
 // ----- Small pieces -----
+
+const daysTo = (day: string) => Math.round((Date.parse(`${day}T00:00:00Z`) - Date.parse(`${todayIso()}T00:00:00Z`)) / 86_400_000);
 
 function HistoryList({ items }: { items: Hist[] }) {
     if (!items.length) return <p className='text-sm text-muted'>Nothing recorded yet.</p>;
@@ -454,7 +465,7 @@ function RequisitionDetail({ id }: { id: string }) {
     ) : undefined;
 
     return (
-        <Screen title={r.number} subtitle={r.requirementTitle} onBack={() => navigate(RQ_BASE)} actions={primary}>
+        <Screen title={r.number} subtitle={r.requirementTitle} onBack={() => navigate(RQ_BASE)} actions={<>{primary}<SignedCopyButton kind='requisition' id={r.id} compact /></>}>
             {notice && <Alert tone='success'>{notice}</Alert>}
             <div className='flex flex-wrap items-center gap-2'>
                 <Badge tone={rqTone(r.status)}>{r.statusLabel}</Badge>
@@ -466,7 +477,7 @@ function RequisitionDetail({ id }: { id: string }) {
             </div>
             {r.returnReason && <Alert tone='warn'>Returned: {r.returnReason}</Alert>}
             {r.suspendReason && r.status === 'suspended' && <Alert tone='warn'>Suspended: {r.suspendReason}. Revise it with the supplier’s current price and validity; the requester then confirms it again and the order approval starts afresh.</Alert>}
-            {r.expired && <Alert tone='error'>The quote expired on {r.validUntil}. An order cannot be raised or submitted on an expired price. Suspend this requisition and revise it.</Alert>}
+            {['draft', 'confirmed'].includes(r.status) && <PriceValidity key={r.updatedAt} requisitionId={r.id} onDone={done} />}
             {r.can.confirm && <Alert tone='info'>You raised this requirement. Check the items, quantities, vendor and price, then confirm or return it with a reason.</Alert>}
             <Section title='Requisition'>
                 <Facts
@@ -626,6 +637,8 @@ function Consolidate({ id, lines, onDone }: { id: string; lines: Line[]; onDone:
 const PO_COLUMNS: Array<Column<PoRow>> = [
     { key: 'number', label: 'Order', value: (r) => r.number, render: (r) => <span className='font-mono text-xs'>{r.number}</span> },
     { key: 'status', label: 'Status', value: (r) => r.statusLabel, render: (r) => <Badge tone={poTone(r.status)}>{r.statusLabel}</Badge> },
+    { key: 'sync', label: 'Supplier has', value: (r) => r.supplier.label, render: (r) => (r.supplier.label ? <Badge tone={r.supplier.state === 'confirmed' ? 'brand' : r.supplier.state === 'behind' ? 'danger' : 'warn'}>{r.supplier.label}</Badge> : '') },
+    { key: 'prices', label: 'Prices end', type: 'date', value: (r) => r.pricesEnd, render: (r) => (r.pricesEnd ? <span className={r.expired ? 'font-semibold text-red-400' : ''}>{r.pricesEnd}</span> : '') },
     { key: 'ack', label: 'Supplier acknowledged', value: (r) => (r.acknowledged ? 'Yes' : ['sent', 'partial'].includes(r.status) ? 'Not yet' : ''), render: (r) => (r.acknowledged ? <Badge tone='brand'>Acknowledged</Badge> : ['sent', 'partial'].includes(r.status) ? <Badge tone='warn'>Not yet</Badge> : '') },
     { key: 'kind', label: 'Kind', value: (r) => r.poTypeLabel },
     { key: 'vendor', label: 'Vendor', value: (r) => r.vendorName },
@@ -647,6 +660,9 @@ const PO_COLUMNS: Array<Column<PoRow>> = [
 
 function OrderSettings({ options, onDone }: { options: Options; onDone: (m: string) => void }) {
     const confirm = useConfirm();
+    const [hold, setHold] = useState(String(options.quoteValidityDays));
+    const [ask, setAsk] = useState(String(options.askPriceDays));
+    const changed = hold !== '' && ask !== '' && Number(hold) <= 365 && Number(ask) <= 30 && (Number(hold) !== options.quoteValidityDays || Number(ask) !== options.askPriceDays);
     const change = (on: boolean) =>
         confirm.ask(
             {
@@ -661,11 +677,16 @@ function OrderSettings({ options, onDone }: { options: Options; onDone: (m: stri
             }
         );
     return (
-        <Section title='Sending approved orders'>
+        <Section title='Sending orders and holding prices'>
             <div className='flex items-center gap-3'>
                 <Toggle label='Send approved orders automatically' checked={options.autoSend} disabled={!options.emailReady && !options.autoSend} onChange={change} />
                 <p className='text-sm text-ink'>Email approved orders to the supplier automatically</p>
             </div>
+            <div className='grid gap-3 border-t border-line pt-3 sm:grid-cols-2'>
+                <Field label='Ask suppliers to hold prices for (days)' hint='Shown to suppliers when they quote. 0 switches it off.' inputMode='numeric' value={hold} onChange={(e) => setHold(e.target.value.replace(/\D/g, '').slice(0, 3))} />
+                <Field label='Ask to keep prices before they end (days)' hint='MEMS emails the supplier while the order still waits for approval. 0 leaves it to the buyer.' inputMode='numeric' value={ask} onChange={(e) => setAsk(e.target.value.replace(/\D/g, '').slice(0, 2))} />
+            </div>
+            <Button variant='secondary' disabled={!changed} onClick={() => confirm.ask({ title: 'Save the price settings', message: Number(ask) ? `Suppliers are emailed ${ask} day(s) before their prices end.` : 'Only a buyer asks suppliers to keep prices.', confirmLabel: 'Save', reason: { label: 'Reason for this change', minLength: 10 } }, async (reason) => { await callBackend(`${API}/orders/settings`, { quoteValidityDays: Number(hold), askPriceDays: Number(ask), reason }); onDone('Price settings saved.'); })}>Save price settings</Button>
             {!options.emailReady && <p className='text-xs text-amber-300'>No email service is connected yet, so orders are printed and sent by hand. The MEMS administrator connects one by adding the RESEND_API_KEY and PO_FROM_EMAIL secrets.</p>}
             {confirm.sheet}
         </Section>
@@ -930,6 +951,7 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
     const [post, setPost] = useState<Record<number, { cc: string; gl: string }>>({});
     const [postReason, setPostReason] = useState('');
     const [problem, setProblem] = useState('');
+    const [compared, setCompared] = useState(false);
     const confirm = useConfirm();
     const open = po.lines.filter((l) => (l.outstanding ?? 0) > 0);
     const pl = (no: number) => plan.data?.lines.find((x) => x.no === no);
@@ -950,6 +972,7 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
     if (!given.length) problems.push('A quantity received for at least one line');
     if (over.length) problems.push(`Quantities within what is outstanding (line ${over.map((l) => l.no).join(', ')})`);
     const needMat = given.filter((g) => { const p = pl(g.no); return !!p && p.warehouse && !p.materialId && !g.materialId; });
+    if (po.versionUnconfirmed && !compared) problems.push(`That you compared the goods with V${po.ver}`);
     if (needMat.length) problems.push(`The warehouse material received on line ${needMat.map((g) => g.no).join(', ')}`);
     if (realigned.some((g) => !g.glCode)) problems.push('A GL account for each line posting elsewhere');
     if (realigned.length && postReason.trim().length < 10) problems.push('The reason for changing the posting (10+ characters)');
@@ -981,6 +1004,7 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
                     note,
                     lines: given,
                     deliveryNote: { kind: 'delivery_note', ...dn },
+                    versionChecked: compared,
                     ...(realigned.length ? { postingReason: postReason } : {}),
                     ...receiptPostingOf(postingLines),
                 });
@@ -996,6 +1020,7 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
         );
     return (
         <Section title='Record a delivery'>
+            {po.versionUnconfirmed && <VersionCheck ver={po.ver} had={po.supplierHas} checked={compared} onChange={setCompared} />}
             <Field id='rc-ref' label='Delivery note number *' value={ref} maxLength={40} onChange={(e) => setRef(e.target.value)} />
             <Field id='rc-date' label='Delivery date *' type='date' max={todayIso()} value={date} onChange={(e) => setDate(e.target.value)} />
             <FilePick label='Delivery note document *' value={dn} onPick={setDn} onError={setProblem} />
@@ -1074,34 +1099,6 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
             {confirm.sheet}
         </Section>
     );
-}
-
-// ----- Printable order -----
-
-async function printOrder(po: PoFull) {
-    await downloadReportPdf({
-        title: `Purchase order ${po.number}`,
-        subtitle: `${po.vendorName} · ${po.statusLabel}`,
-        fileName: po.number,
-        sections: [
-            {
-                heading: 'Order',
-                facts: [
-                    ['Supplier', po.vendorName],
-                    ['Currency', po.currency],
-                    ['Payment terms', po.paymentTermsLabel || '-'],
-                    ['Contract reference', po.contractRef || '-'],
-                    ['Goods or services', money(po.total, po.currency)],
-                    ...(po.charges ?? []).map((c) => [c.label, money(c.amount, po.currency)] as [string, string]),
-                    ['Order total', money(po.grandTotal ?? po.total, po.currency)],
-                    ['Approved', po.approvedAt ? fmtDate(po.approvedAt) : 'Not yet'],
-                ],
-            },
-            { heading: 'Lines', table: { head: ['No', 'Item', 'Quantity', 'Net price', 'Total', 'Needed by', 'Agreement'], body: po.lines.map((l) => [String(l.no), l.itemName || l.requirement || '', `${l.quantity} ${l.unit}`, money(l.netUnitPrice), money(l.total), l.dateRequired, l.agreementNumber || '']) } },
-            { heading: 'Approval', table: { head: ['Level', 'Job role', 'Approved by', 'Date'], body: po.approval.steps.map((s) => [s.level, s.positionTitle, s.byName || '-', s.at ? fmtDate(s.at) : '-']) } },
-            ...(po.notes ? [{ heading: 'Notes', text: po.notes }] : []),
-        ],
-    });
 }
 
 // ----- One order -----
@@ -1234,7 +1231,6 @@ function OrderDetail({ id }: { id: string }) {
     ) : undefined;
 
     const isService = po.poType === 'service';
-    const expiredLines = lines.filter((l) => l.quoteValidUntil && l.quoteValidUntil < todayIso());
     const agreements = [...new Set(lines.map((l) => l.agreementNumber).filter((n): n is string => !!n))];
     const newest = po.versions.reduce((m, v) => Math.max(m, v.ver), 0);
     const tabs = [
@@ -1258,9 +1254,7 @@ function OrderDetail({ id }: { id: string }) {
                 <>
                     {primary}
                     {secondaryConfirm}
-                    <Button variant='secondary' aria-label='Download PDF' onClick={() => void printOrder(po).catch((e) => setProblem(messageOf(e)))}>
-                        <FileDown className='h-4 w-4' />
-                    </Button>
+                    <SignedCopyButton kind='order' id={po.id} compact />
                 </>
             }
             toolbar={<Segmented label='Order sections' value={tab} options={tabs} onChange={setTab} />}
@@ -1281,9 +1275,9 @@ function OrderDetail({ id }: { id: string }) {
                 <Badge tone={poTone(po.status)}>{po.statusLabel}</Badge>
                 <Badge tone='muted'>{po.poTypeLabel}</Badge>
                 {agreements.length > 0 && <Badge tone='brand'>Purchase agreement {agreements.join(', ')}</Badge>}
-                {po.acknowledged && <Badge tone='brand'>Acknowledged by the supplier</Badge>}
-                {['sent', 'partial'].includes(po.status) && !po.acknowledged && <Badge tone='warn'>Not acknowledged yet</Badge>}
-                {expiredLines.length > 0 && <Badge tone='danger'>Quote expired</Badge>}
+                {po.supplier.label && <Badge tone={po.supplier.state === 'confirmed' ? 'brand' : po.supplier.state === 'behind' ? 'danger' : 'warn'}>{po.supplier.label}</Badge>}
+                {po.pricesEnd && !po.expired && <Badge tone={daysTo(po.pricesEnd) <= 5 ? 'warn' : 'muted'}>Prices: {leftText(daysTo(po.pricesEnd))}</Badge>}
+                {po.expired && <Badge tone='danger'>Prices ended</Badge>}
                 {po.overdue && <Badge tone='danger'>Overdue</Badge>}
                 {po.waitingFor && <Badge tone='warn'>Waiting for {po.waitingFor}</Badge>}
                 {po.validation.at && po.status !== 'pending_approval' && <Badge tone={po.validation.fails ? 'danger' : po.validation.warns ? 'warn' : 'brand'}>{po.validation.fails ? `${po.validation.fails} failed` : po.validation.warns ? `${po.validation.warns} warning(s)` : 'Validated'}</Badge>}
@@ -1298,10 +1292,18 @@ function OrderDetail({ id }: { id: string }) {
             {po.status === 'superseded' && <Alert tone='info'>A newer version has replaced this one. <button type='button' className='min-h-11 text-brand' onClick={() => navigate(`${PO_BASE}/${po.baseNumber}`)}>Open the newest version</button></Alert>}
             {po.returnReason && po.status === 'draft' && <Alert tone='warn'>Returned by an approver: {po.returnReason}</Alert>}
             {po.amendOf && ['draft', 'validated', 'pending_approval'].includes(po.status) && <Alert tone='info'>This is an amendment of {po.amendOf}: {po.amendReason}. The earlier version stays in force until this one is fully approved.</Alert>}
-            {expiredLines.length > 0 && ['draft', 'validated'].includes(po.status) && (
-                <Alert tone='error'>
-                    The quote expired for line {expiredLines.map((l) => l.no).join(', ')}. An order cannot be submitted on an expired price. Suspend the requisition ({Array.from(new Set(expiredLines.map((l) => l.requisitionId))).join(', ')}), revise it with the supplier’s new price and validity, and the requester confirms it again.
+            {po.expired && <Alert tone='error'>The supplier's prices ended on {po.pricesEnd}. The order waits until the supplier keeps them. Approvals already given stay valid when the prices do not change.</Alert>}
+            {po.supplierQuery && (
+                <Alert tone='warn'>
+                    {po.supplierQuery.byName} asks for a change: {po.supplierQuery.note}
+                    {po.mine && <button type='button' className='block min-h-11 text-brand' onClick={() => confirm.ask({ title: 'Answer the supplier', message: 'Record what you agreed. If the order must change, start an amendment afterwards.', confirmLabel: 'Record', reason: { label: 'What was agreed', minLength: 10 } }, async (answer) => { await callBackend(`${API}/orders/question/close`, { id, answer }); done('Recorded.'); })}>Record the answer</button>}
                 </Alert>
+            )}
+            {po.changes.length > 0 && (
+                <details className='rounded-2xl border border-line bg-panel p-3' open={['pending_approval', 'open'].includes(po.status)}>
+                    <summary className='min-h-11 cursor-pointer py-2 text-sm font-semibold text-ink'>What changed from {po.amendOf.replace(/^.*-/, '')} ({po.changes.length})</summary>
+                    <ul className='space-y-2 pb-1 text-sm'>{po.changes.map((x) => <li key={x.no}><p className='text-ink'>{x.item}{x.what === 'removed' ? ': removed' : x.what === 'added' ? ': added' : ''}</p>{x.changes.map((y) => <p key={y.label} className='text-xs text-soft'>{y.label}: {y.from && <><s className='text-muted'>{y.from}</s> </>}<b className='text-ink'>{y.to}</b></p>)}</li>)}</ul>
+                </details>
             )}
             {!po.mine && ['draft', 'validated', 'open', 'sent', 'partial'].includes(po.status) && !po.ownsCostCenter && <p className='text-xs text-muted'>This order belongs to {po.ownerName}. Only the owner can change, send, acknowledge or amend it.</p>}
             {po.spec && ['draft', 'validated'].includes(po.status) && (
@@ -1312,12 +1314,13 @@ function OrderDetail({ id }: { id: string }) {
                 </Alert>
             )}
             {po.rejectReason && <Alert tone='error'>Rejected: {po.rejectReason}</Alert>}
-            {po.sendError && <Alert tone='error'>The automatic email failed: {po.sendError}. Print the order and send it, or try again.</Alert>}
+            {po.sendError && <Alert tone='error'>{po.status === 'cancelled' ? po.sendError : `The automatic email failed: ${po.sendError} Try again, or print the order and send it.`}</Alert>}
             {c.approve && <Alert tone='info'>This order is waiting for your approval at {po.waitingFor}. Review the lines and the Validation tab first.</Alert>}
             {!c.approve && po.approveWhy && <p className='text-xs text-muted'>{po.approveWhy}</p>}
 
             {tab === 'overview' && (
                 <>
+                    {po.pricesEnd && <PriceValidity key={po.updatedAt} orderId={po.id} onDone={done} />}
                     <Section title='Order'>
                         <Facts
                             rows={[
@@ -1357,7 +1360,7 @@ function OrderDetail({ id }: { id: string }) {
                         />
                     </Section>
                     <Section title={`Lines (${lines.length})`}>
-                        <RichTable id='prc.order.lines' tabKey='overview' columns={LINE_COLUMNS(po.currency, ['open', 'sent', 'partial', 'full'].includes(po.status))} rows={lines} rowKey={(l) => String(l.no)} empty='No lines.' fileName={`${po.number}-lines`} height='h-96' rowClassName={(l) => (l.quoteValidUntil && l.quoteValidUntil < todayIso() ? 'bg-red-500/10' : l.agreementNumber ? 'bg-blue-500/10' : '')} />
+                        <RichTable id='prc.order.lines' tabKey='overview' columns={LINE_COLUMNS(po.currency, ['open', 'sent', 'partial', 'full'].includes(po.status))} rows={lines} rowKey={(l) => String(l.no)} empty='No lines.' fileName={`${po.number}-lines`} height='h-96' rowClassName={(l) => (po.expired && l.quoteValidUntil && l.quoteValidUntil < todayIso() ? 'bg-red-500/10' : l.agreementNumber ? 'bg-blue-500/10' : '')} />
                     </Section>
                     {po.emergencyId && <Alert tone='warn'>Bought under a declared emergency. Nothing is paid until it is ratified. <button type='button' className='min-h-11 text-brand' onClick={() => navigate(`organization_home/emergency_purchases/${po.emergencyId}`)}>Open {po.emergencyId}</button></Alert>}
                     {c.milestones && lines.filter((l) => l.no).map((l) => <Milestones key={l.no} poId={po.id} line={l} onDone={done} />)}
@@ -1387,9 +1390,7 @@ function OrderDetail({ id }: { id: string }) {
                                 <Button disabled={!po.emailReady} onClick={sendEmail}>
                                     <Send className='mr-1 h-4 w-4' /> Email to supplier
                                 </Button>
-                                <Button variant='secondary' onClick={() => void printOrder(po).catch((e) => setProblem(messageOf(e)))}>
-                                    <Printer className='mr-1 h-4 w-4' /> Print
-                                </Button>
+                                <SignedCopyButton kind='order' id={po.id} label='Print' />
                                 <Button variant='secondary' onClick={markPrinted}>
                                     I printed and sent it
                                 </Button>

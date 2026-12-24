@@ -220,6 +220,7 @@ export const BUILT_PERMISSIONS: Record<string, PermDef[]> = {
         p('PRC.petty.approve', 'Petty cash: approve requests and top-ups at your chart-of-authority level', true),
         p('PRC.petty.custody', 'Petty cash: hold a fund, give approved cash and ask for top-ups', true),
         p('PRC.petty.check', 'Petty cash: check receipts and post the expense', true),
+        p('PRC.copies.manage', 'Signed copies: see every signed print, give a new access code and withdraw a copy', true),
         p('PRC.petty.setup', 'Petty cash: create funds and name their custodians', true),
     ],
     SAF: [
@@ -618,6 +619,7 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
     T('prc_petty_approver', 'PRC', 'Petty Cash Approver', 'Approves petty cash requests and top-ups at the chart-of-authority level of their job role.', ['PRC.view', 'PRC.petty.approve', 'PRC.approval.delegate']),
     T('prc_petty_custodian', 'PRC', 'Petty Cash Custodian', 'Holds a petty cash fund, gives approved cash and asks for top-ups. Cannot approve or check receipts.', ['PRC.view', 'PRC.petty.custody']),
     T('prc_petty_checker', 'PRC', 'Petty Cash Checker', 'Checks petty cash receipts and posts the expense. Cannot hold cash.', ['PRC.view', 'PRC.petty.check']),
+    T('prc_copies_officer', 'PRC', 'Signed Copies Officer', 'Sees every signed copy that was printed, gives new access codes and withdraws copies. Prints only documents this person may already open.', ['PRC.view', 'PRC.copies.manage']),
     T('prc_petty_admin', 'PRC', 'Petty Cash Administrator', 'Creates petty cash funds and names their custodians. Cannot hold cash.', ['PRC.view', 'PRC.petty.setup']),
     T('fin_advance_approver', 'FIN', 'Supplier Advance Approver', 'Approves secured supplier advances at the chart-of-authority level of their job role. Cannot ask for or pay them.', ['FIN.view', 'FIN.ap.view', 'FIN.advance.approve', 'PRC.approval.delegate']),
     T('prc_vendor_sla', 'PRC', 'Vendor SLA Officer', 'Records and ends service level agreements with approved suppliers. Cannot prepare orders.', ['PRC.view', 'PRC.vendors.view', 'PRC.vendors.sla']),

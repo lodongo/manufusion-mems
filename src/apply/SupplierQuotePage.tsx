@@ -19,7 +19,7 @@ interface Intro { buyer: string; supplier: string; number: string; email: string
 interface Opt { code: string; label: string }
 interface QLine { no: number; bid?: boolean; unitPrice?: number; quantity?: number; leadTimeDays?: number | null; compliance?: string; note?: string }
 interface Saved { ref: string; date: string; validUntil: string; currency: string; paymentTermsCode: string; incotermCode: string; leadTimeDays: number | null; warrantyMonths: number | null; vatIncluded: boolean | null; notes: string; charges: Array<{ code: string; basis: string; value: number; note: string }>; lines: QLine[]; attachments: Array<{ id: string; name: string }>; submission: number }
-interface Loaded { buyer: string; supplier: string; number: string; closingAt: string; closed: boolean; sealed: boolean; currencies: Array<{ code: string; name: string }>; currency: string; paymentTerms: Opt[]; incoterms: Opt[]; chargeTypes: Array<{ code: string; label: string; kind: string }>; maxFiles: number; lines: Array<{ no: number; item: string; description: string; quantity: number; unit: string; dateRequired: string }>; quote: Saved | null }
+interface Loaded { validityDays?: number; buyer: string; supplier: string; number: string; closingAt: string; closed: boolean; sealed: boolean; currencies: Array<{ code: string; name: string }>; currency: string; paymentTerms: Opt[]; incoterms: Opt[]; chargeTypes: Array<{ code: string; label: string; kind: string }>; maxFiles: number; lines: Array<{ no: number; item: string; description: string; quantity: number; unit: string; dateRequired: string }>; quote: Saved | null }
 
 function Closing({ at }: { at: string }) {
     const [, tick] = useState(0);
@@ -32,7 +32,9 @@ function Closing({ at }: { at: string }) {
 
 function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: string; session: string; onSaved: (r: { submission: number; receipt: string; at: string }) => void; onExpired: () => void }) {
     const q = d.quote;
-    const [f, setF] = useState({ ref: q?.ref ?? '', date: q?.date || today(), validUntil: q?.validUntil ?? '', currency: q?.currency || d.currency, paymentTermsCode: q?.paymentTermsCode ?? '', incotermCode: q?.incotermCode ?? '', leadTimeDays: q?.leadTimeDays === null || q?.leadTimeDays === undefined ? '' : String(q.leadTimeDays), warrantyMonths: q?.warrantyMonths ? String(q.warrantyMonths) : '', vat: q?.vatIncluded === true ? 'yes' : q?.vatIncluded === false ? 'no' : '', notes: q?.notes ?? '' });
+    // The buyer asks for prices that outlast its approval; a shorter date is accepted but shown.
+    const holdUntil = new Date(Math.max(Date.now(), Date.parse(d.closingAt) || 0) + (d.validityDays ?? 0) * 86_400_000).toISOString().slice(0, 10);
+    const [f, setF] = useState({ ref: q?.ref ?? '', date: q?.date || today(), validUntil: q?.validUntil || (d.validityDays ? holdUntil : ''), currency: q?.currency || d.currency, paymentTermsCode: q?.paymentTermsCode ?? '', incotermCode: q?.incotermCode ?? '', leadTimeDays: q?.leadTimeDays === null || q?.leadTimeDays === undefined ? '' : String(q.leadTimeDays), warrantyMonths: q?.warrantyMonths ? String(q.warrantyMonths) : '', vat: q?.vatIncluded === true ? 'yes' : q?.vatIncluded === false ? 'no' : '', notes: q?.notes ?? '' });
     const [lines, setLines] = useState(d.lines.map((l) => { const x = q?.lines.find((y) => y.no === l.no); return { no: l.no, bid: x ? x.bid !== false : true, unitPrice: x?.unitPrice ? String(x.unitPrice) : '', quantity: String(x?.quantity ?? l.quantity), compliance: x?.compliance ?? '', note: x?.note ?? '' }; }));
     const [charges, setCharges] = useState((q?.charges ?? []).map((c) => ({ code: c.code, basis: c.basis, value: String(c.value), note: c.note ?? '' })));
     const [keep, setKeep] = useState((q?.attachments ?? []).map((a) => a.id));
@@ -101,7 +103,7 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
                             <Field label='Your quotation number *' value={f.ref} maxLength={40} onChange={(e) => set({ ref: e.target.value })} />
                             <SelectField label='Currency *' value={f.currency} onChange={(e) => set({ currency: e.target.value })}>{d.currencies.map((c) => <option key={c.code} value={c.code}>{c.code}{c.name ? ` ${c.name}` : ''}</option>)}</SelectField>
                             <Field label='Quotation date *' type='date' max={today()} value={f.date} onChange={(e) => set({ date: e.target.value })} />
-                            <Field label='Valid until *' type='date' min={f.date} value={f.validUntil} onChange={(e) => set({ validUntil: e.target.value })} />
+                            <Field label='Valid until *' type='date' min={f.date} hint={d.validityDays ? (f.validUntil && f.validUntil < holdUntil ? `Shorter than asked: ${d.buyer} asks for ${holdUntil}` : `Asked: at least ${holdUntil}`) : undefined} value={f.validUntil} onChange={(e) => set({ validUntil: e.target.value })} />
                             <Field label='Delivery time in days *' inputMode='numeric' value={f.leadTimeDays} onChange={(e) => set({ leadTimeDays: e.target.value.replace(/\D/g, '') })} />
                             <Field label='Warranty in months' inputMode='numeric' value={f.warrantyMonths} onChange={(e) => set({ warrantyMonths: e.target.value.replace(/\D/g, '') })} />
                             <SelectField label='Payment terms *' value={f.paymentTermsCode} onChange={(e) => set({ paymentTermsCode: e.target.value })}><option value=''>Choose</option>{d.paymentTerms.map((t) => <option key={t.code} value={t.code}>{t.label}</option>)}</SelectField>

@@ -5,7 +5,9 @@ import { bypass } from './testModeCore';
 import { getAuthority } from './procurementPolicy';
 import {
     approvalRoute, baseOf, ccOf, cleanText, DELIVERING, holdsStep, invoiceStatusOf, mutate, nameOfUser, o, objs, oneLine, ordersPath, outstanding, PLACED, recordDelivery, reqsPath, resolvePo, round, steps as stepsOf, today, type Step,
+    verOf,
 } from './purchaseOrders';
+import { versionUnconfirmed } from '../src/shared/purchaseTiming';
 import { chartOf, checkChosenGl, entityOf, financeState, fxRate, leOf, mappingOf, nextCounter, permAt, post, roleAccount, scopeOf, unitsOf, withLock, type PostLine, type Unit } from './finCore';
 import { chargesTotal } from '../src/shared/procurementCharges';
 import { recoverableTax } from '../src/shared/procurementStandard';
@@ -273,6 +275,7 @@ async function draftInvoice(ctx: OrgContext, po: Doc, v: { scope: string; delive
         financeProblem,
         maxTolerancePct: rules.limits.maxTolerancePct,
         inspectionProblem: chosen.map((x) => inspectionProblem(x)).filter(Boolean).join(' '),
+        versionNote: Number(po.data.supplierHas) > 0 && !str(o(po.data.ack).at) ? `The supplier has not confirmed V${verOf(po.id)}, which replaced V${Number(po.data.supplierHas)}. Check that the invoice follows V${verOf(po.id)}.` : '',
         emergencyId,
         emergencyProblem: emergencyId && str(emergency?.data.status) !== 'ratified' ? `${emergencyId} is not ratified yet, so nothing can be paid on it.` : '',
         taxInvoice: { required: rules.limits.taxInvoice && v.tax >= 0, label: rules.limits.taxInvoiceLabel, number: v.taxInvoiceNo ?? '', exemption: v.taxExemption ?? '' },
@@ -511,7 +514,7 @@ export const apRoutes = {
                 .filter((x) => objs(x.lines).some((y) => nos.has(Number(y.no))))
                 .map((x) => ({ id: str(x.id), recNo: recNoOf(x), date: str(x.date), ref: str(x.ref), byName: str(x.byName), status: receiptLive(x) ? 'posted' : 'reversed', via: str(x.via), lines: objs(x.lines).filter((y) => nos.has(Number(y.no))).map((y) => ({ no: Number(y.no), qty: Number(y.qty) || 0, reversedQty: Number(y.reversedQty) || 0 })) }));
             await record(ctx, 'org.inventory.receipts.view', doc.id, `${lines.length} line(s) for the warehouse`);
-            return { poId: doc.id, poNumber: str(doc.data.number) || doc.id, vendorName: str(doc.data.vendorName), status: str(doc.data.status), receivable: DELIVERING.includes(str(doc.data.status)), lines, receipts, progress: deliveryProgress(objs(doc.data.lines).filter((l) => nos.has(Number(l.no)))) };
+            return { versionNotice: versionUnconfirmed(doc.data) ? { ver: verOf(doc.id), had: Number(doc.data.supplierHas) } : null, poId: doc.id, poNumber: str(doc.data.number) || doc.id, vendorName: str(doc.data.vendorName), status: str(doc.data.status), receivable: DELIVERING.includes(str(doc.data.status)), lines, receipts, progress: deliveryProgress(objs(doc.data.lines).filter((l) => nos.has(Number(l.no)))) };
         }),
     ],
     'POST /api/org/inventory/receipts/receive': [

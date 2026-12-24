@@ -96,6 +96,7 @@ const ProductionFoundation = lazy(() => import('./ProductionFoundation'));
 const Purchases = lazy(() => import('./Purchases'));
 const PurchaseControls = lazy(() => import('./PurchaseControls'));
 const ApprovalDelegates = lazy(() => import('./ApprovalDelegates'));
+const SignedCopies = lazy(() => import('./SignedCopy'));
 const ProjectManagement = lazy(() => import('./prj/ProjectManagement'));
 
 type Module = OrgContextData['modules'][number];
@@ -178,6 +179,7 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Petty cash', path: 'petty_cash', anyPermission: ['PRC.petty.request', 'PRC.petty.approve', 'PRC.petty.custody', 'PRC.petty.check', 'PRC.petty.setup'] },
         { label: 'Budget requests', path: 'purchase_budgets', anyPermission: ['PRC.budget.approve', 'PRC.po.manage'] },
         { label: 'Approval delegates', path: 'approval_delegates', permission: 'PRC.approval.delegate' },
+        { label: 'Signed copies', path: 'signed_copies', everyone: true, hint: 'Every signed print, its access code and checks' },
         { label: 'Procurement dashboard', path: 'procurement_dashboard', everyone: true },
         { label: 'Journals', path: 'fin_journal', everyone: true },
         { label: 'Buyer groups', path: 'procurement_buyers', permission: 'PRC.buyers.manage' },
@@ -495,6 +497,7 @@ export default function OrgHomePage({
     else if (activeMenu && section === 'purchases') content = <Purchases id={id} />;
     else if (activeMenu && (['goods_checks', 'supplier_returns', 'emergency_purchases', 'petty_cash', 'purchase_budgets', 'fin_advances'] as const).some((x) => x === section)) content = <PurchaseControls key={`${section}/${id ?? ''}`} area={section as 'goods_checks'} id={id} />;
     else if (activeMenu && section === 'approval_delegates') content = <ApprovalDelegates />;
+    else if (activeMenu && section === 'signed_copies') content = <SignedCopies />;
     else if (activeMenu && section === 'procurement_setup') content = <ProcurementSetup back='organization_home' />;
     else if (activeMenu && section === 'procurement_vendors') content = <Vendors id={id} sub={sub} />;
     else if (activeMenu && section === 'procurement_quotations') content = <Quotations id={id} />;
