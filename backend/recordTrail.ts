@@ -17,11 +17,11 @@ const base = (id: string) => id.replace(/-V\d+$/, '');
 const verOf = (id: string) => Number(/-V(\d+)$/.exec(id)?.[1] ?? 1);
 const MAX = 80;
 /** The order in which a purchase travels; the screen groups the thread by it. */
-export const PHASES = ['Need', 'Requirement', 'Sourcing', 'Order', 'Received', 'Invoice and payment', 'Asset'] as const;
-const PHASE: Record<string, (typeof PHASES)[number]> = { WR: 'Need', WA: 'Need', WO: 'Need', CMR: 'Need', SOP: 'Need', ACQ: 'Need', PRJ: 'Need', EMG: 'Need', MAT: 'Need', PR: 'Requirement', PBR: 'Requirement', QTN: 'Sourcing', TND: 'Sourcing', CMP: 'Sourcing', PRQ: 'Order', PO: 'Order', PA: 'Order', QIN: 'Received', UCN: 'Received', RTV: 'Received', INV: 'Invoice and payment', SCN: 'Invoice and payment', ADV: 'Invoice and payment', PAY: 'Invoice and payment', AST: 'Asset' };
+export const PHASES = ['Need', 'Production', 'Transfer', 'Requirement', 'Sourcing', 'Order', 'Received', 'Invoice and payment', 'Asset'] as const;
+const PHASE: Record<string, (typeof PHASES)[number]> = { MO: 'Production', TRF: 'Transfer', WR: 'Need', WA: 'Need', WO: 'Need', CMR: 'Need', SOP: 'Need', ACQ: 'Need', PRJ: 'Need', EMG: 'Need', MAT: 'Need', PR: 'Requirement', PBR: 'Requirement', QTN: 'Sourcing', TND: 'Sourcing', CMP: 'Sourcing', PRQ: 'Order', PO: 'Order', PA: 'Order', QIN: 'Received', UCN: 'Received', RTV: 'Received', INV: 'Invoice and payment', SCN: 'Invoice and payment', ADV: 'Invoice and payment', PAY: 'Invoice and payment', AST: 'Asset' };
 
 /** Screens that open one record by its number. */
-const OPENS = new Set(['PR', 'QTN', 'PRQ', 'PO', 'PA', 'QIN', 'RTV', 'EMG', 'WO', 'WR', 'ACQ', 'PRJ', 'ADV', 'SCN', 'AST', 'VEN']);
+const OPENS = new Set(['PR', 'QTN', 'PRQ', 'PO', 'PA', 'QIN', 'RTV', 'EMG', 'WO', 'WR', 'ACQ', 'PRJ', 'MO', 'TRF', 'ADV', 'SCN', 'AST', 'VEN']);
 const pathOf = (type: string, link: string, id: string) => (type === 'INV' ? `fin_ap/invoices/${id}` : OPENS.has(type) ? `${link}/${id}` : link);
 /** Until sealed offers are opened, the log says nothing about who answered. */
 const sealedNow = (type: string, d: Obj) => type === 'QTN' && o(d.review).sealed === true && !str(o(d.opening).openedAt) && str(d.status) === 'sourcing';
@@ -52,6 +52,8 @@ export async function threadOf(s: Store, type: string, id: string): Promise<Map<
     if (type === 'PO') order(id);
     if (['INV', 'QIN', 'RTV', 'ADV', 'SCN', 'UCN'].includes(type)) order(str(d.poBase) || str(d.poId));
     if (type === 'PAY') for (const i of objs(d.invoices)) { const inv = await s.get('INV', str(i.id)); add('INV', inv); order(str(inv?.data.poBase) || str(inv?.data.poId)); }
+    // The plan an order was made for, and the orders made for a plan.
+    if (type === 'MO' && str(o(d.source).setId)) { const set = str(o(d.source).setId); add('CMR', await s.get('CMR', set)); for (const r of await s.list('PR')) if (str(o(r.data.planningSource).setId) === set) reqs.add(r.id); }
     if (type === 'AST') order(str(o(d.purchase).orderId));
     if (orders.size) for (const p of (await s.list('PO')).filter((x) => orders.has(base(x.id)))) reqsOf(p.data).forEach((r) => reqs.add(r));
     if (['WO', 'WR', 'CMR', 'ACQ', 'PRJ', 'MAT'].includes(type)) {
@@ -73,6 +75,7 @@ export async function threadOf(s: Store, type: string, id: string): Promise<Map<
         if (str(inv.id)) add(str(inv.kind) === 'project' ? 'PRJ' : 'ACQ', await s.get(str(inv.kind) === 'project' ? 'PRJ' : 'ACQ', str(inv.id)));
         if (set) add('CMR', await s.get('CMR', set));
     }
+    for (const c of Array.from(out.values()).filter((x) => x.type === 'CMR')) for (const p of await s.list('MO')) if (str(o(p.data.source).setId) === c.doc.id) add('MO', p);
     // Down from the requirements.
     if (reqs.size || orders.size) {
         const [cases, rqs, pos] = await Promise.all([s.list('QTN'), s.list('PRQ'), s.list('PO')]);

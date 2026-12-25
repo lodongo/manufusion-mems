@@ -140,6 +140,38 @@ const assetReceipts: Adapter = {
         return stage(`level|${str(step?.level)}|${str(cap.preparedAt)}`, `Approve the capitalization${step ? `, level ${str(step.level)} (${str(step.positionTitle)})` : ''}`, rule(env, (p) => capitalTurn(p.ctx, cap).ok));
     },
 };
+type UnitMap = Awaited<ReturnType<typeof import('./finCore').unitsOf>>;
+async function unitsFor(env: Env): Promise<UnitMap> {
+    if (!env.memo.has('fin.units')) env.memo.set('fin.units', import('./finCore').then((m) => m.unitsOf(env.orgId)));
+    return (await env.memo.get('fin.units')) as UnitMap;
+}
+/** Transfers between warehouses and production orders: each step waits for the people who may take it. */
+const stockTransfers: Adapter = {
+    key: 'inv.transfer', module: 'Inventory', label: 'Stock transfer', link: 'stock_transfers', linkLabel: 'Inventory › Transfers',
+    collection: (org) => `${root(org)}/stock_transfers`, statuses: ['pending_approval', 'returned', 'approved', 'in_transit', 'short'],
+    routes: /^org\.inv\.transfers/, ref: (id) => id, title: (id, d) => `Transfer ${id}, ${str(d.title)}`, by: lastBy,
+    async stage(env, id, d) {
+        const { transferCan, transferEye } = await import('./stockTransfers'), s = str(d.status), may = (what: 'decide' | 'dispatch' | 'receive') => rule(env, async (p) => { const c = { ...p.ctx, testMode: false }; return transferCan(c, await transferEye(c, await unitsFor(env)), d)[what]; });
+        if (s === 'returned') return stage(`returned|${short(str(d.returnReason))}`, 'Correct the transfer and send it again', only(env, str(d.createdBy)), { details: [{ label: 'Reason', value: str(d.returnReason) }] });
+        if (s === 'approved') return stage(`send|${str(d.approvedAt)}`, `Send the goods, needed on ${str(d.neededOn)}`, may('dispatch'));
+        if (s === 'in_transit') return stage(`receive|${objs(d.receipts).length}`, 'Count and receive the goods', may('receive'));
+        const lost = s === 'short', step = pendingStep(lost ? o(d.shortage).steps : d.steps);
+        return stage(`${s}|${str(step?.level)}|${str(lost ? o(d.shortage).at : d.submittedAt)}`, `${lost ? 'Decide on the missing goods' : 'Approve the transfer'}${step ? `, level ${str(step.level)} (${str(step.positionTitle)})` : ''}`, may('decide'));
+    },
+};
+const productionOrders: Adapter = {
+    key: 'pln.order', module: 'Production planning', label: 'Production order', link: 'production_orders', linkLabel: 'Production planning › Production orders',
+    collection: (org) => `${root(org)}/production_orders`, statuses: ['pending_approval', 'returned', 'released', 'in_progress', 'cost_review'],
+    routes: /^org\.pln\.orders/, ref: (id) => id, title: (id, d) => `Production order ${id}, ${str(d.title)}`, by: lastBy,
+    async stage(env, id, d) {
+        const { orderCan, productionEye } = await import('./productionOrderRights'), s = str(d.status), may = (what: 'decide' | 'issue' | 'close') => rule(env, async (p) => { const c = { ...p.ctx, testMode: false }; return orderCan(c, await productionEye(c, await unitsFor(env)), d)[what]; });
+        if (s === 'returned') return stage(`returned|${short(str(d.returnReason))}`, 'Correct the production order and send it again', only(env, str(d.createdBy)), { details: [{ label: 'Reason', value: str(d.returnReason) }] });
+        if (s === 'released') return stage(`issue|${str(d.approvedAt)}`, `Issue the material, production starts on ${str(d.start)}`, may('issue'));
+        if (s === 'in_progress') return Number(d.done) >= Number(d.qty) ? stage('close', 'Everything is made. Close the order', may('close')) : null;
+        const cost = s === 'cost_review', step = pendingStep(cost ? o(d.closing).steps : d.steps);
+        return stage(`${s}|${str(step?.level)}|${str(cost ? o(d.closing).at : d.submittedAt)}`, `${cost ? 'Approve the cost difference' : 'Release the order'}${step ? `, level ${str(step.level)} (${str(step.positionTitle)})` : ''}`, may('decide'));
+    },
+};
 const conduct: Adapter = {
     key: 'prc.conduct', module: 'Procurement', label: 'Supplier conduct',
     collection: (org) => `${root(org)}/supplier_conduct`, live: (d) => isObj(d.paper) || str(d.answersStatus) === 'answered' || objs(o(d.ownersDeclared).list).length > 0,
@@ -915,7 +947,7 @@ export const ADAPTERS: Adapter[] = [
     finRequests,
     materialFlow('inv.material_creation', 'materials', 'Material creation'),
     materialFlow('inv.material_extension', 'material_extensions', 'Material extension'),
-    stockAdjustments, genericRequests, stockTake, forecastProposals, criticality,
+    stockAdjustments, stockTransfers, productionOrders, genericRequests, stockTake, forecastProposals, criticality,
     plnDemand, mfgMaster('boms'), mfgMaster('routings'), plnPlans, plnRequirements,
     maintenance('wr'), maintenance('wo'),
     assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, astProjects, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules,

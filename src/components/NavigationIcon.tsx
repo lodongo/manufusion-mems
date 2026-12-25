@@ -25,7 +25,7 @@ const routes: Record<string, Entry> = {
  procurement_quotations:[Receipt,'amber'], procurement_agreements:[FileText,'violet'], procurement_srm:[BadgeCheck,'green'],
  procurement_requisitions:[ClipboardCheck,'teal'], procurement_orders:[ShoppingCart,'amber'], procurement_dashboard:[LayoutDashboard,'brand'],
  procurement_buyers:[Users,'blue'], warehouse_overview:[Boxes,'teal'], procurement_setup:[Settings,'blue'],
- inventory_requirements:[ClipboardList,'blue'], inventory_pending_pos:[Truck,'amber'], goods_issue:[PackageCheck,'teal'],
+ inventory_requirements:[ClipboardList,'blue'], inventory_pending_pos:[Truck,'amber'], goods_issue:[PackageCheck,'teal'], stock_transfers:[Truck,'blue'], production_issue:[PackageCheck,'amber'], production_orders:[ClipboardList,'teal'],
  replenishment:[PackagePlus,'green'], inventory_on_hand:[Boxes,'teal'],
  saf_risk_assessments:[ShieldCheck,'amber'], saf_adoption:[ClipboardCheck,'green'], saf_permits:[FileCheck,'blue'], saf_loto:[LockKeyhole,'brand'], saf_configuration:[SlidersHorizontal,'violet'],
  doc_register:[FolderOpen,'violet'], doc_my_signatures:[FileCheck,'green'], doc_engineering:[Wrench,'blue'], doc_sds:[ShieldCheck,'amber'],

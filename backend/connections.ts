@@ -10,6 +10,7 @@ import { expectedDates } from './maintenanceExpectedDates';
 import { checkTrail } from './auditSeal';
 import { accessState } from './accessCoverage';
 import { isTest } from './testRecords';
+import { moveRules } from './stockMovement';
 
 // ---------------------------------------------------------------------------
 // Every place where one module hands a purchase to another, checked against the live records. A handover that lost its
@@ -79,18 +80,21 @@ export async function runChecks(orgId: string): Promise<Check[]> {
     const entities = Array.from(units.values()).filter((u) => u.level === 'legal_entity' && u.status !== 'inactive'), roles = ['INVENTORY', 'GRIR', 'ASSET_CLEARING', 'FIXED_ASSET', 'SUPPLIER_PAYABLE', 'BANK', 'VAT_INPUT', 'PRICE_VARIANCE', 'WHT_PAYABLE', 'SUPPLIER_ADVANCE', 'FX_GAIN_LOSS', 'PETTY_CASH'], gaps: Issue[] = [], cats: Issue[] = [];
     const bought = new Map<string, { name: string; ccs: Set<string> }>();
     for (const l of [...placed, ...open].flatMap((x) => objs(x.data.lines))) if (str(l.categoryCode)) { const c = bought.get(str(l.categoryCode)) ?? { name: str(l.categoryName), ccs: new Set<string>() }; c.ccs.add(str(l.costCenterId)); bought.set(str(l.categoryCode), c); }
-    let live = 0;
+    let live = 0; const stockRoles = ['IN_TRANSIT', 'WIP', 'PRODUCTION_VARIANCE', 'STOCK_DIFF'], stockGaps: Issue[] = [];
     for (const e of mods.FIN ? entities : []) {
         const [ent, map] = await Promise.all([entityOf(orgId, e.id), mappingOf(orgId, e.id)]);
         if (ent.status !== 'active') continue;
         live++;
         const missing = roles.filter((r) => !map.roles[r] && !map.rules.some((x) => x.enabled && x.role === r)).map((r) => ROLES.find((x) => x.code === r)?.label ?? r);
         if (missing.length) gaps.push({ ref: e.code, title: e.name, why: `No account for: ${missing.join(', ')}.`, link: 'fin_gl/mapping' });
+        const lacking = mods.INV || mods.PLN ? stockRoles.filter((r) => !map.roles[r] && !map.rules.some((x) => x.enabled && x.role === r)).map((r) => ROLES.find((x) => x.code === r)?.label ?? r) : [];
+        if (lacking.length) stockGaps.push({ ref: e.code, title: e.name, why: `No account for: ${lacking.join(', ')}.`, link: 'fin_gl/mapping' });
         const none = Array.from(bought).filter(([code, c]) => Array.from(c.ccs).some((cc) => leOf(units, cc)?.id === e.id && !financeAccount(map, code, cc))).map(([code, c]) => c.name || code);
         if (none.length) cats.push({ ref: e.code, title: e.name, why: `${none.length} category(ies) bought without an account set by Finance: ${none.slice(0, 6).join(', ')}.`, link: 'fin_gl/mapping' });
     }
     add({ id: 'mapping', from: 'Finance', to: 'Procurement', name: 'Every posting of a purchase has its account', who: 'Finance', perm: 'FIN.mapping.manage', link: 'fin_gl/mapping' }, live, gaps);
     add({ id: 'purchase_accounts', from: 'Finance', to: 'Procurement', name: 'Finance set an account for each category bought', who: 'Finance', perm: 'FIN.mapping.manage', link: 'fin_gl/mapping' }, live, cats);
+    add({ id: 'stock_accounts', from: 'Finance', to: 'Inventory and production', name: 'Transfers and production have their accounts', who: 'Finance', perm: 'FIN.mapping.manage', link: 'fin_gl/mapping' }, live, stockGaps);
     const known = ratesFrom(rates?.data.items), used = placed.filter((p) => str(p.data.currency));
     add({ id: 'no_rate', from: 'Finance', to: 'Procurement', name: 'Every order currency has an exchange rate', who: 'Finance', perm: 'FIN.setup.manage', link: 'procurement_orders' }, used.length, used.filter((p) => !(known[str(p.data.currency)] > 0)).map((p) => po(p, `There is no rate for ${str(p.data.currency)}, so it cannot be received or paid.`)));
     // Assets and projects
@@ -100,6 +104,12 @@ export async function runChecks(orgId: string): Promise<Check[]> {
     add({ id: 'investment', from: 'Asset management', to: 'Procurement', name: 'Approved investments are being bought', who: 'Asset project managers', perm: 'AST.projects.manage', link: 'asset_acquisition' }, invest.length, invest.filter((a) => str(a.data.purchaseProblem) || (str(a.data.purchaseRequirementId) && DEAD.includes(str(by.get(str(a.data.purchaseRequirementId))?.status)))).map((a) => ({ ref: a.id, title: str(a.data.name), why: str(a.data.purchaseProblem) || `${str(a.data.purchaseRequirementId)} was stopped. Send the list to Procurement again.`, link: `asset_acquisition/${a.id}` })));
     const works = placed.filter((p) => objs(p.data.lines).some((l) => str(o(l.investment).kind) === 'project')), signed = new Set(contracts.filter((c) => str(c.data.type) === 'contract').map((c) => str(o(c.data.data).order)));
     add({ id: 'contract', from: 'Procurement', to: 'Project management', name: 'Project orders have their contract', who: 'Commercial managers', perm: 'PRJ.commercial', link: 'prj_projects' }, works.length, works.filter((p) => !signed.has(base(p.id))).map((p) => po(p, 'The project has no contract from this order yet.')));
+    // Production and stock on the move
+    const [moves, making, rules] = await Promise.all([at('stock_transfers'), at('production_orders'), moveRules(orgId)]), way = real(moves).filter((t) => ['in_transit', 'short'].includes(str(t.data.status))), made = real(making), running = made.filter((m) => ['released', 'in_progress', 'cost_review'].includes(str(m.data.status)));
+    add({ id: 'transfer_late', from: 'Inventory', to: 'Inventory', name: 'Transfers arrive in time', who: 'Stores', perm: 'INV.transfer.approve', link: 'stock_transfers' }, way.length, way.filter((t) => age(str(o(t.data.dispatch).at)) >= rules.transitDays).map((t) => ({ ref: t.id, title: str(t.data.title), why: str(t.data.status) === 'short' ? 'Goods are missing and nobody decided yet.' : `On the way for ${age(str(o(t.data.dispatch).at))} days.`, link: `stock_transfers/${t.id}` })));
+    add({ id: 'production_late', from: 'Production planning', to: 'Finance', name: 'Production orders are closed in time', who: 'Production cost controllers', perm: 'PLN.orders.close', link: 'production_orders' }, running.length, running.filter((m) => str(m.data.end) < day()).map((m) => ({ ref: m.id, title: str(m.data.title), why: `Planned to finish on ${str(m.data.end)}. Its cost still stands in work in progress.`, link: `production_orders/${m.id}` })));
+    const soon = new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10), due = sets.filter((s) => ['firmed', 'purchase_review', 'approved', 'pushed'].includes(str(s.data.status))).flatMap((s) => objs(s.data.lines).map((l) => ({ s, l })));
+    add({ id: 'plan_no_order', from: 'Production planning', to: 'Production planning', name: 'Firm customer needs have a production order', who: 'Production planners', perm: 'PLN.orders.plan', link: 'production_orders' }, due.length, due.filter(({ s, l }) => str(l.needDate) >= day() && str(l.needDate) <= soon && !made.some((m) => str(o(m.data.source).setId) === s.id && str(m.data.skuId) === str(l.skuId) && str(m.data.status) !== 'cancelled')).map(({ s, l }) => ({ ref: s.id, title: str(s.data.title), why: `Needed on ${str(l.needDate)}, but no production order was made.`, link: 'production_orders' })));
     // Control
     const seals = await checkTrail(orgId, new Date(Date.now() - 3 * 86_400_000).toISOString().slice(0, 10), day()), access = await accessState(orgId, limits.reviewDays);
     add({ id: 'audit', from: 'All modules', to: 'Audit trail', name: 'The audit trail is untouched', who: 'Auditors', perm: 'ADM.audit', link: 'control_center/audit' }, seals.length, seals.filter((s) => s.state === 'altered').map((s) => ({ ref: s.day, title: 'Audit trail', why: s.note, link: 'control_center/audit' })));

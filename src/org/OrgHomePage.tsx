@@ -1,5 +1,7 @@
 import RecordTrailButton from '../components/RecordTrail';
 import AssetsReceived from './AssetsReceived';
+import StockTransfers from './StockTransfers';
+import ProductionOrders from './ProductionOrders';
 import SetupAssistant from './SetupAssistant';
 import { NavigationIcon, moduleVisual, submoduleVisual } from '../components/NavigationIcon';
 import SubmoduleHeader from '../components/SubmoduleHeader';
@@ -116,7 +118,7 @@ const toHome = (path = '') => navigate(path ? `${ROUTE}/${path}` : ROUTE);
 
 const MODULE_LINKS: Record<string, LinkItem[]> = {
     MFG: [{label:'Materials, BOMs & routings',path:'mfg_foundation',permission:'MFG.view'}],
-    PLN: PLN_SUBMODULES.map((s) => ({ label: s.label, path: s.path, anyPermission: s.anyPermission, hint: s.hint })),
+    PLN: PLN_SUBMODULES.map((s) => ({ label: s.label, path: s.path, anyPermission: s.anyPermission, hint: s.hint })).concat({ label: 'Production orders', path: 'production_orders', anyPermission: ['PLN.orders.view'], hint: 'From the recipe to finished stock, with its cost' }),
     HRM: [
         { label: 'My HR Portal', path: 'hr/HR01', permission: 'HRM.shell.view' },
         { label: 'Employee Records & Administration', path: 'hr/HR02', permission: 'HRM.shell.view' },
@@ -200,7 +202,7 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Setup assistant', path: 'procurement_assistant', permission: 'PRC.setup.view', hint: 'What is still missing, prepared for you to confirm' },
         { label: 'Setup', path: 'procurement_setup', permission: 'PRC.setup.view' },
     ],
-    INV: [{ label: 'Requirements', path: 'inventory_requirements', permission: 'INV.req.view' }, { label: 'Pending POs', path: 'inventory_pending_pos', permission: 'INV.receive' }, { label: 'Goods issue', path: 'goods_issue', permission: 'INV.issue' }, { label: 'Replenishment', path: 'replenishment', permission: 'INV.replenishment.view' }],
+    INV: [{ label: 'Requirements', path: 'inventory_requirements', permission: 'INV.req.view' }, { label: 'Pending POs', path: 'inventory_pending_pos', permission: 'INV.receive' }, { label: 'Goods issue', path: 'goods_issue', permission: 'INV.issue' }, { label: 'Transfers', path: 'stock_transfers', permission: 'INV.transfer.view', hint: 'Stock between warehouses' }, { label: 'Issue to production', path: 'production_issue', permission: 'INV.production.issue' }, { label: 'Replenishment', path: 'replenishment', permission: 'INV.replenishment.view' }],
     FIN: [
         { label: 'GL Accounts', path: 'fin_gl', prefix: 'FIN.' },
         { label: 'Cost Centers', path: 'fin_cc', prefix: 'FIN.' },
@@ -545,6 +547,9 @@ export default function OrgHomePage({
     else if (activeMenu && section === 'inventory_pending_pos') content = <InventoryPendingPos id={id} />;
     else if (activeMenu && section === 'inventory_requirements') content = <InventoryRequirements id={id} />;
     else if (activeMenu && section === 'fin_assets') content = <AssetLifecycleFoundation mode='finance' selected={id} permissions={data.permissions} />;
+    else if (activeMenu && section === 'stock_transfers') content = <StockTransfers id={id} />;
+    else if (activeMenu && section === 'production_orders') content = <ProductionOrders id={id} />;
+    else if (activeMenu && section === 'production_issue') content = <ProductionOrders id={id} store />;
     else if (activeMenu && section === 'goods_issue') content = <GoodsIssue />;
     else if (activeMenu && (section === 'replenishment' || section === 'mrp_requests')) content = <ReplenishmentRequests id={id} />;
     else if (section === 'my_access') content = <MyAccess back='organization_home' />;

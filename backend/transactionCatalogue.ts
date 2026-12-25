@@ -122,6 +122,10 @@ const PATH_RULES: Rule[] = [
     [/^org\/inventory\/(on-hand|dashboard)/, 'INV', 'STK'],
     [/^org\/inventory\/operations/, 'INV', 'MOV'],
     [/^org\/inv\/issue\//, 'INV', 'GIS'],
+    [/^org\/inv\/transfers\//, 'INV', 'TRF'],
+    [/^org\/pln\/orders\/issue/, 'MFG', 'CON'],
+    [/^org\/pln\/orders\/output/, 'MFG', 'OUT'],
+    [/^org\/pln\/orders\//, 'MFG', 'POD'],
     [/^org\/warehouse\/(cluster|bin)\//, 'WHS', 'BIN'],
     [/^org\/warehouse\//, 'WHS', 'WHM'],
     // ----- Maintenance, assets, safety -----

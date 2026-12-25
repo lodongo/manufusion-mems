@@ -364,5 +364,5 @@ export function openQuantity(kind: 'req' | 'prq' | 'po', line: Record<string, un
 }
 
 /** Journal entry types that consume stock (for usage-based methods). Returns reduce consumption. */
-export const CONSUMPTION_TYPES = ['GOODS_ISSUE', 'GI_WO', 'GI_CC', 'MAINTENANCE_RESERVATION_ISSUE', 'MATERIAL_ISSUE'];
-export const RETURN_TYPES = ['MATERIAL_RETURN', 'GOODS_RETURN', 'WO_RETURN', 'RETURN_TO_STOCK', 'MAINTENANCE_RETURN'];
+export const CONSUMPTION_TYPES = ['GOODS_ISSUE', 'GI_WO', 'GI_CC', 'MAINTENANCE_RESERVATION_ISSUE', 'MATERIAL_ISSUE', 'PRODUCTION_ISSUE', 'TRANSFER_OUT'];
+export const RETURN_TYPES = ['MATERIAL_RETURN', 'GOODS_RETURN', 'WO_RETURN', 'RETURN_TO_STOCK', 'MAINTENANCE_RETURN', 'PRODUCTION_RETURN', 'TRANSFER_BACK'];

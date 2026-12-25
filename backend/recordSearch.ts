@@ -147,6 +147,16 @@ export const SOURCES: Source[] = [
         visible: (h, id, d) => h.involved('MAT', id, d) || (['approved', 'active', 'extended'].includes(str(d.status)) && h.holds('INV.view', 'PRC.view', 'MNT.view')),
     },
     {
+        type: 'TRF', label: 'Stock transfer', module: 'Inventory', coll: 'stock_transfers', link: 'stock_transfers', linkLabel: 'Transfers', adapters: ['inv.transfer'],
+        ref: (id) => id, title: (_id, d) => first(d.title, 'Transfer'), sub: (d) => first(d.reason), status: (d) => str(d.status), when: (d) => first(d.updatedAt, d.createdAt),
+        visible: async (h, id, d) => h.involved('TRF', id, d) || (await h.at(['INV.transfer.view'], str(d.fromId))) || h.at(['INV.transfer.view'], str(d.toId)),
+    },
+    {
+        type: 'MO', label: 'Production order', module: 'Production planning', coll: 'production_orders', link: 'production_orders', linkLabel: 'Production orders', adapters: ['pln.order'],
+        ref: (id) => id, title: (_id, d) => first(d.title, 'Production order'), sub: (d) => first(d.centreName), status: (d) => str(d.status), when: (d) => first(d.updatedAt, d.createdAt),
+        visible: atSite('PLN.orders.view', 'centreId'),
+    },
+    {
         type: 'PI', label: 'Stock take', module: 'Inventory', coll: 'stock_take_sessions', link: 'module/INV/feature/3', linkLabel: 'Stock take', adapters: ['inv.stock_take'],
         ref: (id) => id, title: (id, d) => first(d.title, d.warehouseName, 'Stock take'), sub: (d) => first(d.warehouseName, d.scopeLabel), status: (d) => str(d.status), when: (d) => first(d.updatedAt, d.createdAt),
         visible: atSite('INV.view', 'warehouseId'),

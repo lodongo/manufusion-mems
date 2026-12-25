@@ -21,6 +21,8 @@ function owner(v:GlTransactionVariant):Assignment {
  if(v.event==='SVC_ACCEPT')return {module:'PRC',submodule:'Service acceptance',inputs:[...base,'serviceId','purchaseOrderId']};
  if(v.event==='GI_CC')return {module:'INV',submodule:'Goods issues',inputs:[...base,'materialId','warehouseId','quantity']};
  if(v.event==='GI_WO')return {module:'MNT',submodule:'Work order materials',inputs:[...base,'workOrderId','materialId','quantity']};
+ if(v.event.startsWith('TRF_'))return {module:'INV',submodule:'Transfers between warehouses',inputs:[...base,'transferId','materialId','quantity']};
+ if(v.event.startsWith('MFG_'))return {module:'MFG',submodule:'Production orders',inputs:[...base,'productionOrderId','materialId','quantity']};
  if(v.event==='ST_ADJ')return {module:'INV',submodule:'Stock counts',inputs:[...base,'stockCountId','materialId','quantityDifference']};
  if(v.event==='STK_OPEN')return {module:'INV',submodule:'Opening stock',inputs:[...base,'materialId','warehouseId','quantity','unitCost']};
  if(v.event==='INV_RECON')return {module:'INV',submodule:'Inventory reconciliation',inputs:[...base,'reconciliationId']};

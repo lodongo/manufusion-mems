@@ -152,7 +152,7 @@ const brief = (s: Obj, id: string) => {
 // ----- Units: names, never registry codes -----
 
 const UNITS = PROCUREMENT_UNITS.filter((u) => u.active);
-function unitInfo(v: string): { label: string; symbol: string } {
+export function unitInfo(v: string): { label: string; symbol: string } {
     const k = v.trim();
     const u = UNITS.find((x) => x.code === k) ?? UNITS.find((x) => x.symbol === k) ?? UNITS.find((x) => x.label.toLowerCase() === k.toLowerCase()) ?? UNITS.find((x) => x.symbol.toLowerCase() === k.toLowerCase());
     return u ? { label: u.label, symbol: u.symbol } : { label: k, symbol: k };
@@ -185,7 +185,7 @@ function unitsIn(value: unknown, out: Record<string, { label: string; symbol: st
 // ----- Work back -----
 
 /** Stock, open supply, price, lead time and lot rules of every warehouse material the explosion can reach. */
-async function positionsOf(orgId: string, keys: Array<{ materialId: string; warehouseId: string }>, currency: string) {
+export async function positionsOf(orgId: string, keys: Array<{ materialId: string; warehouseId: string }>, currency: string) {
     const repl = await import('./replenishment');
     const [supply,resolveCost] = await Promise.all([repl.supplyIndex(orgId).catch(() => null),standardCostContext()]);
     const out = new Map<string, MaterialPositionU>();

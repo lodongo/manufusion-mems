@@ -16,7 +16,7 @@ export interface GlTransactionVariant{
  status:'configurable'|'template_only';reason:string;
 }
 type Pattern={re:RegExp;event:string;role:string;scenario:string};
-const bsRoles=new Set(['INVENTORY','GRIR','ASSET_CLEARING','OPENING_BALANCE','RETAINED_EARNINGS','SUPPLIER_PAYABLE','BANK','VAT_INPUT','WHT_PAYABLE']);
+const bsRoles=new Set(['INVENTORY','GRIR','ASSET_CLEARING','OPENING_BALANCE','RETAINED_EARNINGS','SUPPLIER_PAYABLE','BANK','VAT_INPUT','WHT_PAYABLE','IN_TRANSIT','WIP']);
 const patterns:Pattern[]=[
  {re:/trade payables?|trade creditors|accounts payable|supplier payable/i,event:'AP_INVOICE',role:'SUPPLIER_PAYABLE',scenario:'Supplier invoice payable'},
  {re:/trade payables?|trade creditors|accounts payable|supplier payable/i,event:'AP_PAYMENT',role:'SUPPLIER_PAYABLE',scenario:'Supplier payment clearing'},
@@ -35,6 +35,8 @@ const patterns:Pattern[]=[
  {re:/opening balanc|opening clearing/i,event:'STK_OPEN',role:'OPENING_BALANCE',scenario:'Opening inventory valuation'},
  {re:/stock difference|inventory variance|stock loss|stock gain|inventory shrink/i,event:'ST_ADJ',role:'STOCK_DIFF',scenario:'Inventory count variance'},
  {re:/reconciliation difference|recon variance/i,event:'INV_RECON',role:'RECON_DIFF',scenario:'Inventory reconciliation difference'},
+ {re:/in.transit/i,event:'TRF_OUT',role:'IN_TRANSIT',scenario:'Stock on the way between warehouses'},
+ {re:/production (cost )?(variance|differen)|manufacturing variance/i,event:'MFG_VAR',role:'PRODUCTION_VARIANCE',scenario:'Production cost difference at closing'},
  {re:/retained earning|accumulated profit/i,event:'YE_CLOSE',role:'RETAINED_EARNINGS',scenario:'Year-end closing transfer'},
 ];
 const planned=[{re:/payroll|salar|wages|employee benefit/i,scenario:'Payroll allocation'},

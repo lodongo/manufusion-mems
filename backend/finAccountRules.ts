@@ -24,6 +24,13 @@ export const DETERMINATION_EVENTS = [
   {code:'SADV_CLEAR',label:'Supplier advance set against an invoice',roles:['SUPPLIER_PAYABLE','SUPPLIER_ADVANCE','FX_GAIN_LOSS'],implemented:true},
   {code:'PTC_SPEND',label:'Petty cash expense',roles:['PETTY_CASH'],implemented:true},
   {code:'PTC_TOPUP',label:'Petty cash top-up',roles:['PETTY_CASH','BANK'],implemented:true},
+  {code:'TRF_OUT',label:'Stock transfer sent',roles:['INVENTORY','IN_TRANSIT'],implemented:true},
+  {code:'TRF_IN',label:'Stock transfer received',roles:['INVENTORY','IN_TRANSIT'],implemented:true},
+  {code:'TRF_BACK',label:'Stock transfer back in the sending warehouse',roles:['INVENTORY','IN_TRANSIT'],implemented:true},
+  {code:'TRF_LOSS',label:'Stock lost on a transfer',roles:['STOCK_DIFF','IN_TRANSIT'],implemented:true},
+  {code:'MFG_ISSUE',label:'Material issued to production',roles:['INVENTORY','WIP'],implemented:true},
+  {code:'MFG_OUTPUT',label:'Production output to stock',roles:['INVENTORY','WIP'],implemented:true},
+  {code:'MFG_VAR',label:'Production cost difference',roles:['WIP','PRODUCTION_VARIANCE'],implemented:true},
   {code:'PUR_LINE',label:'Purchase line: account charged for a category',roles:['PURCHASE'],implemented:true},
   {code:'AR_INVOICE',label:'Customer invoice',roles:['VAT_OUTPUT'],implemented:false},
 ] as const;
