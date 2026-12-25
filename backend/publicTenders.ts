@@ -1,4 +1,6 @@
 import { createHash } from 'node:crypto';
+import { bypass } from './testModeCore';
+import { isTest, solo } from './testRecords';
 import { HttpError, getDoc, isObj, listDocs, nowIso, rateLimit, str, writeDoc, type Doc, type RequestMeta } from './core';
 import { orgRoute, publicRoute, runAs, type OrgContext } from './guards';
 import { audit } from './audit';
@@ -132,7 +134,7 @@ export const publicTenderRoutes = {
         publicRoute(async (body, meta) => {
             const p = await portalOf(body.portal, meta), notices = (await listDocs(noticesPath(p.orgId))).sort((a, b) => b.id.localeCompare(a.id)).slice(0, 300);
             const cases = await Promise.all(notices.map((n) => getDoc(casePath(p.orgId, str(n.data.caseId)))));
-            return { buyer: orgName(p.org), rows: notices.flatMap((n, i) => (cases[i] ? [publicView(n, cases[i]!.data, false)] : [])) };
+            return { buyer: orgName(p.org), rows: notices.flatMap((n, i) => (cases[i] && !isTest(cases[i]!.data) ? [publicView(n, cases[i]!.data, false)] : [])) };
         }),
     ],
     'POST /api/tenders/get': [
@@ -233,9 +235,9 @@ export const publicTenderRoutes = {
             await change(ctx, { id: kase.id }, 'tender.publish', false, async (d) => {
                 if (str(d.status) !== 'sourcing' || str(o(d.review).mode) !== 'open_tender') throw new HttpError(409, 'Only an open tender that collects offers is published.');
                 if (str(o(d.tender).noticeId)) throw new HttpError(409, 'This tender is already published.');
-                if (involvedIn(d).includes(ctx.uid) && ctx.testMode !== true) throw new HttpError(403, 'You prepare or evaluate this tender, so someone else must publish it.');
+                if (involvedIn(d).includes(ctx.uid) && !bypass(ctx, 'prc.tender.publisher_independence')) throw new HttpError(403, 'You prepare or evaluate this tender, so someone else must publish it.');
                 const days = Number(o(o(d.rules).limits).tenderDays) || 0, closing = Date.parse(str(o(d.review).closingAt));
-                if (!(closing >= Date.now() + days * DAY - 3_600_000)) throw new HttpError(409, `An open tender stays open for at least ${days} days. The buyer must set a later closing time first.`);
+                if (!(closing >= Date.now() + days * DAY - 3_600_000) && !(solo(ctx, d) && closing > Date.now() && bypass(ctx, 'prc.tender.open_days'))) throw new HttpError(409, `An open tender stays open for at least ${days} days. The buyer must set a later closing time first.`);
                 await writeDoc(`${noticesPath(ctx.orgId)}/${id}`, { caseId: kase.id, number: str(d.number) || kase.id, title, scope, eligibility, terms, criteria: cfg.criteria.filter((c) => c.enabled && c.weight > 0).map((c) => ({ label: c.label, weight: c.weight })), publishedAt: at, publishedBy: ctx.uid, publishedByName: nameOf(ctx.me?.data ?? {}), changes: [] }, { exists: false });
                 return { patch: { tender: { noticeId: id, publishedAt: at, publishedBy: ctx.uid } }, event: 'tender published', note: `${id}, open until ${str(o(d.review).closingAt)}`, label: 'Tender published' };
             });
@@ -272,7 +274,7 @@ export const publicTenderRoutes = {
             const c = /^CMP_\d{8}$/.test(str(ctx.body.id)) ? await getDoc(`${complaintsPath(ctx.orgId)}/${str(ctx.body.id)}`) : null, k = c ? await getDoc(casePath(ctx.orgId, str(c.data.caseId))) : null;
             if (!c || !k) throw new HttpError(404, 'Complaint not found.');
             await record(ctx, 'org.procurement.tenders.complaint.view', c.id, '');
-            const involved = involvedIn(k.data).includes(ctx.uid);
+            const involved = involvedIn(k.data).includes(ctx.uid) && !solo(ctx, k.data);
             return { id: c.id, ...Object.fromEntries(['number', 'title', 'caseId', 'company', 'name', 'email', 'about', 'grounds', 'remedy', 'status', 'receivedAt', 'dueAt', 'decidedAt', 'decidedByName', 'decision', 'publicSummary'].map((x) => [x, str(c.data[x])])), entitled: c.data.entitled === true, late: c.data.late === true, holds: holds(c.data, k.data), files: objs(c.data.files), history: objs(c.data.history).slice().reverse(), can: { decide: can(ctx, 'PRC.complaint.decide') && !involved && str(c.data.status) === 'open' }, why: can(ctx, 'PRC.complaint.decide') && involved ? 'You took part in this purchase, so someone else must decide.' : '' };
         }),
     ],
@@ -282,7 +284,7 @@ export const publicTenderRoutes = {
             const path = `${complaintsPath(ctx.orgId)}/${str(ctx.body.id)}`, c = /^CMP_\d{8}$/.test(str(ctx.body.id)) ? await getDoc(path) : null, k = c ? await getDoc(casePath(ctx.orgId, str(c.data.caseId))) : null, action = str(ctx.body.action), decision = text(ctx.body.decision, 3000), summary = text(ctx.body.publicSummary, 600);
             if (!c || !k) throw new HttpError(404, 'Complaint not found.');
             if (str(c.data.status) !== 'open') throw new HttpError(409, 'This complaint is already decided.');
-            if (involvedIn(k.data).includes(ctx.uid)) throw new HttpError(403, 'You took part in this purchase, so someone else must decide.');
+            if (involvedIn(k.data).includes(ctx.uid) && !(solo(ctx, k.data) && bypass(ctx, 'prc.tender.complaint_independence'))) throw new HttpError(403, 'You took part in this purchase, so someone else must decide.');
             const at = nowIso(), byName = nameOf(ctx.me?.data ?? {});
             let next: Obj;
             if (action === 'hold') {

@@ -1,7 +1,8 @@
 import { onRecord } from './recordLock';
 import { adviseAccount } from './accountAdvice';
 import { plannedPurchaseStopped } from './purchaseEvents';
-import { isTest, testMark } from './testRecords';
+import { isTest, solo, testMark } from './testRecords';
+import { testSwitch } from './testPurchase';
 import { HttpError, deleteDoc, getDoc, isObj, listDocs, nowIso, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { bypass } from './testModeCore';
@@ -158,7 +159,7 @@ function visible(ctx: OrgContext, d: Obj): boolean {
 
 export function flags(ctx: OrgContext, d: Obj) {
     const status = str(d.status);
-    const mine = str(d.requesterUid) === ctx.uid;
+    const mine = str(d.requesterUid) === ctx.uid || solo(ctx, d);
     const desk = can(ctx, 'PRC.req.acknowledge') && ((!mine && !approvedByMe(ctx, d)) || ctx.testMode === true);
     return {
         edit: mine && EDITABLE.includes(status),
@@ -168,7 +169,7 @@ export function flags(ctx: OrgContext, d: Obj) {
         approve: status === 'pending_approval' && isManager(ctx, d),
         reject: status === 'pending_approval' && isManager(ctx, d),
         returnManager: (status === 'pending_approval' || underReview(d)) && isManager(ctx, d),
-        acknowledge: status === 'approved' && desk && !storesGate(d) && !(underReview(d) && isManagerStrict(ctx, d)),
+        acknowledge: status === 'approved' && desk && (!storesGate(d) || solo(ctx, d)) && (!(underReview(d) && isManagerStrict(ctx, d)) || solo(ctx, d)),
         returnDesk: ['approved', 'acknowledged'].includes(status) && desk,
     };
 }
@@ -534,6 +535,13 @@ export async function prepareItem(ctx: OrgContext, l: Obj, no: number, options: 
     };
 }
 
+/** Items of an acknowledged requirement that are in this buyer's groups and in no quotation yet. */
+async function openItems(ctx: OrgContext, d: Obj, id: string): Promise<number[]> {
+    const [scope, cases] = await Promise.all([deskScope(ctx), listDocs(`organizations/${ctx.orgId}/procurement_quotations`)]);
+    const taken = new Set(cases.filter((c) => str(c.data.requirementId) === id && str(c.data.status) !== 'cancelled').flatMap((c) => objs(c.data.lines).map((l) => Number(l.no))));
+    return objs(d.lines).filter((l) => !taken.has(Number(l.no)) && covers(scope, [l])).map((l) => Number(l.no));
+}
+
 // ----- Writes -----
 
 async function lock<T>(ctx: OrgContext, id: string, fn: () => Promise<T>): Promise<T> {
@@ -638,7 +646,7 @@ interface Change {
 /** A requester's change to an editable requirement, under a lock, audited. */
 async function mutate(ctx: OrgContext, body: Obj, action: string, statuses: string[], run: (d: Obj, id: string) => Promise<Change>) {
     const { id, doc } = await load(ctx, body);
-    if (str(doc.data.requesterUid) !== ctx.uid) throw new HttpError(403, 'Only the requester can change this requirement.');
+    if (str(doc.data.requesterUid) !== ctx.uid && !(solo(ctx, doc.data) && bypass(ctx, 'prc.requirement.requester'))) throw new HttpError(403, 'Only the requester can change this requirement.');
     return lock(ctx, id, async () => {
         const path = `${requirementsPath(ctx.orgId)}/${id}`;
         const fresh = await getDoc(path);
@@ -1321,6 +1329,9 @@ export const purchaseRequirementRoutes = {
                 currency: str(ctx.org.data.currencyCode),
                 version: Number(d.version) || 1,
                 can: f,
+                toSource: str(d.status) === 'acknowledged' && can(ctx, 'PRC.quotes.manage') ? await openItems(ctx, d, id) : [],
+                test: isTest(d),
+                testSwitch: testSwitch(ctx, d),
                 storesGate: ['approved', 'pending_approval', 'unverified'].includes(str(d.status)) ? storesGate(d) : '',
                 glResolutionRequired: requiresGlResolution(objs(d.lines)),
                 storesRelease: isObj(d.storesRelease) ? { status: str(d.storesRelease.status), byName: str(d.storesRelease.byName), at: str(d.storesRelease.at), note: str(d.storesRelease.note) } : null,
@@ -1411,7 +1422,7 @@ export const purchaseRequirementRoutes = {
             requireProcurement(ctx);
             const reason = reasonOf(ctx.body);
             return transition(ctx, ctx.body, 'cancelled', (d) => {
-                if (str(d.requesterUid) !== ctx.uid) throw new HttpError(403, 'Only the requester can cancel this requirement.');
+                if (str(d.requesterUid) !== ctx.uid && !(solo(ctx, d) && bypass(ctx, 'prc.requirement.requester'))) throw new HttpError(403, 'Only the requester can cancel this requirement.');
                 if (!['pending_approval', 'returned_user'].includes(str(d.status))) throw new HttpError(409, 'It is too late to cancel: procurement has already received this requirement. Ask procurement to return it.');
                 return { patch: { status: 'cancelled', cancelReason: reason }, note: reason, label: 'Cancelled by the requester' };
             });

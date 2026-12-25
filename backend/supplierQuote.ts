@@ -1,5 +1,5 @@
 import { takeLock } from './recordLock';
-import { mailSubject, mailTo } from './testRecords';
+import { isTest, mailSubject, mailTo, solo } from './testRecords';
 import { CONDUCT } from '../src/shared/supplierConduct';
 import { conductPath, signCode, signedNow } from './supplierConduct';
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
@@ -191,7 +191,7 @@ export const supplierQuoteRoutes = {
                 messages: forSupplier(await messagesOf(x.orgId, x.caseId), x.vendorId), questionsUntil: new Date((Date.parse(str(review.closingAt)) || 0) - (Number(o(d.rfp).questionDays) || 0) * 86_400_000).toISOString(),
                 rfp: objs(o(d.rfp).criteria).length ? { criteria: objs(o(d.rfp).criteria).map((c) => ({ code: str(c.code), label: str(c.label), weight: Number(c.weight) || 0 })), techWeight: Number(o(d.rfp).techWeight) || 0, passMark: Number(o(d.rfp).passMark) || 0, technical: await technicalOf(x) } : null,
                 // Only what the supplier needs to price: never budgets, cost centers, last prices or other suppliers.
-                conduct: signedNow((await getDoc(`${conductPath(x.orgId)}/${x.vendorId}`))?.data) ? null : CONDUCT, declined: str(objs(d.invites).find((i) => str(i.vendorId) === x.vendorId)?.status) === 'declined',
+                conduct: isTest(d) || signedNow((await getDoc(`${conductPath(x.orgId)}/${x.vendorId}`))?.data) ? null : CONDUCT, declined: str(objs(d.invites).find((i) => str(i.vendorId) === x.vendorId)?.status) === 'declined',
                 lines: objs(d.lines).map((l) => ({ no: Number(l.no), item: str(l.itemName) || str(l.requirement), description: str(l.requirement), quantity: Number(l.quantity) || 0, unit: str(l.unit), dateRequired: str(l.dateRequired), service: str(l.type) === 'service' })),
                 quote: saved ? { ...saved, attachments: objs(saved.attachments).map((a) => ({ id: str(a.id), name: str(a.name) })) } : null,
             };
@@ -205,7 +205,8 @@ export const supplierQuoteRoutes = {
             if (body.accurate !== true) throw new HttpError(400, 'Confirm that the prices are accurate and that you may submit them for your company.');
             const orgCurrency = str(first.org.data.currencyCode);
             // The code of conduct is signed with the first quotation, so nothing waits for it later.
-            if (!signedNow((await getDoc(`${conductPath(first.orgId)}/${first.vendorId}`))?.data)) {
+            // A test signs nothing in the supplier's name.
+            if (!isTest(first.kase.data) && !signedNow((await getDoc(`${conductPath(first.orgId)}/${first.vendorId}`))?.data)) {
                 const signer = line(body.signer, 80);
                 if (body.conduct !== true || signer.length < 3) throw new HttpError(400, 'Read the code of conduct, enter your name and accept it.');
                 await signCode(first.orgId, first.vendor, signer, '', 'with a quotation');
@@ -340,6 +341,27 @@ export const supplierQuoteRoutes = {
         }),
     ],
 
+    // In a test the super admin also plays the supplier. The page opens signed in, so no email is needed.
+    'POST /api/org/procurement/quotes/link/test': [
+        orgRoute('org.procurement.quotes.link.test', 'PRC.quotes.manage', async (ctx) => {
+            const vendorId = str(ctx.body.vendorId), token = randomBytes(32).toString('base64url'), key = randomBytes(32).toString('base64url'), id = hash(token);
+            let old = '';
+            await change(ctx, ctx.body, 'link.test', true, async (d, caseId) => {
+                if (!solo(ctx, d)) throw new HttpError(403, 'Only a test purchase can be answered for the supplier, by the organization super admin while test mode is on.');
+                if (str(d.status) !== 'sourcing' || !str(o(d.review).closingAt)) throw new HttpError(409, 'Set the closing date and time first (Review).');
+                const inv = objs(d.invites).find((i) => str(i.vendorId) === vendorId), vendor = inv ? await getDoc(`${vendorsPath(ctx.orgId)}/${vendorId}`) : null;
+                if (!inv || str(vendor?.data.status) !== 'approved') throw new HttpError(409, 'Invite an approved supplier first.');
+                bypass(ctx, 'prc.quotes.supplier_side');
+                const at = nowIso();
+                await writeDoc(linkPath(id), { orgId: ctx.orgId, caseId, vendorId, status: 'active', createdBy: ctx.uid, createdAt: at, closingAt: str(o(d.review).closingAt), session: { hash: hash(key), until: new Date(Date.now() + SESSION_MINUTES * 60_000).toISOString() } }, { exists: false });
+                old = str(inv.linkId);
+                return { patch: { invites: objs(d.invites).map((i) => (i === inv ? { ...i, linkId: id } : i)) }, event: 'answered for the supplier (test)', note: str(inv.vendorName), label: `Supplier side opened for the test: ${str(inv.vendorName)}` };
+            });
+            if (old) await deleteDoc(linkPath(old));
+            return { token, session: key };
+        }),
+    ],
+
     // Sealed prices open only after closing, when the required people confirmed. The opening record is never edited.
     'POST /api/org/procurement/quotes/opening/confirm': [
         orgRoute('org.procurement.quotes.opening.confirm', 'PRC.quotes.open', async (ctx) =>
@@ -352,7 +374,7 @@ export const supplierQuoteRoutes = {
                 if (unanswered) throw new HttpError(409, `${unanswered} supplier question(s) have no answer yet (Quotations, Questions).`);
                 if (ctx.body.confirm !== true) throw new HttpError(400, 'Confirm that you attend this opening and have no interest in any supplier.');
                 const people = objs(o(d.opening).confirmations);
-                const test = ctx.testMode === true;
+                const test = solo(ctx, d);
                 if (people.some((x) => str(x.uid) === ctx.uid) && !test) throw new HttpError(409, 'You already confirmed. Another authorized person must confirm too.');
                 const involved = [...objs(o(d.rfp).scores).map((s) => str(s.uid)), str(d.createdBy), str(o(d.review).reviewedBy), ...objs(d.invites).map((i) => str(i.invitedByUid)), ...objs(d.signs).map((s) => str(s.uid)), ...objs(d.conflicts).map((s) => str(s.uid))];
                 if (involved.includes(ctx.uid) && !bypass(ctx, 'prc.quotes.opener_independence')) throw new HttpError(403, 'You buy, evaluate or declared a conflict on this purchase, so someone else must open the prices.');
@@ -361,7 +383,7 @@ export const supplierQuoteRoutes = {
                 const next = [...people, { uid: ctx.uid, name: nameOf(ctx.me), at, independent }];
                 const missing = limits.independentOpener && !next.some((x) => (x as Obj).independent === true) && !test;
                 if (next.length < limits.openers || missing) {
-                    if (!(next.length >= limits.openers - 1 && test && bypass(ctx, 'prc.quotes.openers'))) return { patch: { opening: { ...o(d.opening), confirmations: next } }, event: 'opening confirmed', note: `${next.length} of ${limits.openers}${missing ? '; an independent person is still needed' : ''}`, label: `Opening confirmed by ${nameOf(ctx.me)}`, result: { opened: false } };
+                    if (!(test && bypass(ctx, 'prc.quotes.openers'))) return { patch: { opening: { ...o(d.opening), confirmations: next } }, event: 'opening confirmed', note: `${next.length} of ${limits.openers}${missing ? '; an independent person is still needed' : ''}`, label: `Opening confirmed by ${nameOf(ctx.me)}`, result: { opened: false } };
                 }
                 const dir = `${casesPath(ctx.orgId)}/${caseId}`;
                 const openFiles = async (key: Buffer, by: string, files: Obj[]) => {
