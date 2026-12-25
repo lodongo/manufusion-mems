@@ -8,6 +8,21 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
     <meta name="format-detection" content="telephone=no" />
+    <script id="canonical-mems-url">
+      // Drop attribution parameters before the app or its router initializes.
+      (() => {
+        const url = new URL(window.location.href);
+        const parts = url.search.slice(1).split('&');
+        const retained = parts.filter((part) => {
+          const key = new URLSearchParams(part).keys().next().value;
+          return !key || !key.toLowerCase().startsWith('utm_');
+        });
+        if (retained.length === parts.length) return;
+        // Preserve the original encoding, order, functional parameters and hash.
+        url.search = retained.filter(Boolean).join('&');
+        window.history.replaceState(window.history.state, '', url.href);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
