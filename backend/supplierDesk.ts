@@ -40,7 +40,7 @@ const LIVE = ['open', 'sent', 'partial', 'full'];
 
 // ----- Links -----
 
-async function makeLink(orgId: string, vendorId: string, what: { kind: 'order'; base: string } | { kind: 'price'; caseId: string } | { kind: 'conduct' }, by: string, testTo = ''): Promise<{ id: string; url: string }> {
+async function makeLink(orgId: string, vendorId: string, what: { kind: 'order'; base: string } | { kind: 'price'; caseId: string } | { kind: 'conduct' | 'onboard' | 'renew' }, by: string, testTo = ''): Promise<{ id: string; url: string }> {
     const base = publicBase();
     if (!base) throw new HttpError(409, 'The public address of MEMS is not configured on the server, so links cannot be sent.');
     const { token, id } = newToken();
@@ -51,6 +51,17 @@ async function makeLink(orgId: string, vendorId: string, what: { kind: 'order'; 
 export async function orderLink(orgId: string, order: Obj, id: string, by: string) {
     const link = await makeLink(orgId, str(order.vendorId), { kind: 'order', base: baseOf(id) }, by, isTest(order) ? str(order.testTo) : '');
     return { ...link, html: button(link.url, 'Open and confirm the order'), drop: () => deleteDoc(`${LINKS}/${link.id}`) };
+}
+/** A link of any other kind, emailed at once. `to` fixes the address that gets the one-time code. */
+export async function sendDeskLink(org: Doc, vendor: Doc, kind: 'onboard' | 'renew', by: string, m: { to?: string; expiresAt?: string; subject: string; text: string; label: string }): Promise<{ id: string; to: string; expiresAt: string }> {
+    const to = m.to || mailTo(vendor.data, str(o(vendor.data.contact).email));
+    if (!to) throw new HttpError(409, 'The supplier has no contact email on record.');
+    const link = await makeLink(org.id, vendor.id, { kind }, by, to), expiresAt = m.expiresAt ?? new Date(Date.now() + 45 * 86_400_000).toISOString();
+    try {
+        await writeDoc(`${LINKS}/${link.id}`, { ...(await getDoc(`${LINKS}/${link.id}`))!.data, expiresAt });
+        await sendSupplierEmail(to, `${m.subject}, ${orgName(org)}`, page(`<p>Dear ${esc(str(o(vendor.data.contact).name) || str(vendor.data.legalName))},</p><p>${esc(orgName(org))} ${esc(m.text)}</p>${button(link.url, m.label)}`));
+    } catch (e) { await deleteDoc(`${LINKS}/${link.id}`); throw e; }
+    return { id: link.id, to: maskEmail(to), expiresAt };
 }
 /** The page where a supplier signs the code of conduct and answers the questions asked for its risk. */
 export async function sendConductLink(org: Doc, vendor: Doc, by: string, ask: boolean, old: string): Promise<{ id: string; to: string }> {
@@ -186,13 +197,14 @@ async function oneCase(ctx: OrgContext): Promise<string> {
 interface Desk { link: Doc; orgId: string; org: Doc; vendor: Doc; kind: string }
 async function desk(token: unknown, meta: RequestMeta): Promise<Desk> {
     const link = await linkOf(LINKS, token, meta, DEAD), orgId = str(link.data.orgId);
+    if (str(link.data.expiresAt) && str(link.data.expiresAt) < nowIso()) throw new HttpError(404, DEAD);
     const [org, vendor] = await Promise.all([getDoc(`organizations/${orgId}`), getDoc(`${vendorsPath(orgId)}/${str(link.data.vendorId)}`)]);
     if (!org || !vendor || !['active', ''].includes(str(org.data.status) || 'active') || ['blocked', 'rejected', 'cancelled'].includes(str(vendor.data.status))) throw new HttpError(404, DEAD);
     return { link, orgId, org, vendor, kind: str(link.data.kind) };
 }
-const subject = (x: Desk) => str(x.link.data.base) || str(x.link.data.caseId) || 'the code of conduct';
+const subject = (x: Desk) => str(x.link.data.base) || str(x.link.data.caseId) || (str(x.link.data.kind) === 'onboard' ? 'your registration' : str(x.link.data.kind) === 'renew' ? 'your documents' : 'the code of conduct');
 async function log(x: Desk, meta: RequestMeta, action: string, details: string, outcome: 'success' | 'denied' = 'success') {
-    await audit([{ category: 'procurement', action: `supplier.${x.kind}.${action}`, outcome, orgId: x.orgId, meta, actor: { uid: `supplier:${x.vendor.id}`, email: str(o(x.vendor.data.contact).email) }, target: { type: x.kind === 'order' ? 'purchase_order' : 'quotation', id: subject(x), label: str(x.vendor.data.legalName) }, details: details.slice(0, 400) }]);
+    await audit([{ category: 'procurement', action: `supplier.${x.kind}.${action}`, outcome, orgId: x.orgId, meta, actor: { uid: `supplier:${x.vendor.id}`, email: str(o(x.vendor.data.contact).email) }, target: { type: x.kind === 'order' ? 'purchase_order' : ['onboard', 'renew', 'conduct'].includes(x.kind) ? 'vendor' : 'quotation', id: ['onboard', 'renew', 'conduct'].includes(x.kind) ? x.vendor.id : subject(x), label: str(x.vendor.data.legalName) }, details: details.slice(0, 400) }]);
 }
 async function signedIn(body: Obj, meta: RequestMeta): Promise<Desk> { const x = await desk(body.token, meta); needSession(x.link, body.session); return x; }
 /** The versions this supplier received, newest first, and the one in force. */
@@ -202,6 +214,32 @@ async function versionsSeen(x: Desk) {
     const current = seen.find((p) => LIVE.includes(str(p.data.status))) ?? null;
     const newer = all.find((p) => !str(p.data.sentAt) && (!current || verOf(p.id) > verOf(current.id)) && ['draft', 'validated', 'pending_approval', 'open', 'partial'].includes(str(p.data.status)));
     return { all, seen, current, newer };
+}
+
+/** Jobs and hours of an order on a rate card, as the supplier sees them. */
+async function workView(x: Desk, po: Doc) {
+    const { planOf, workOf, jobOut, sheetOut, receiptSheets, zoneOf } = await import('./serviceOrders'), p = planOf(po.data);
+    if (!p) return null;
+    const w = await workOf(x.orgId, baseOf(po.id)), zone = zoneOf(x.org), paid = receiptSheets(po.data);
+    return {
+        entry: p.entry, start: p.start, end: p.end, kind: p.kind, terms: p.terms, zone,
+        jobs: w.jobs.filter((j) => str(j.data.vendorId) === x.vendor.id).map((j) => { const { limitValue, limitHours, used, usedHours, excuse, ...r } = jobOut(j, p, w.sheets, zone); void excuse; return { ...r, limitValue, limitHours, used, usedHours }; }).sort((a, b) => b.id.localeCompare(a.id)),
+        sheets: w.sheets.filter((t) => str(t.data.vendorId) === x.vendor.id).map((t) => { const { files, ...r } = sheetOut(t); return { ...r, files: files.length, invoiced: paid.has(t.id) }; }).sort((a, b) => b.id.localeCompare(a.id)),
+    };
+}
+async function jobAnswer(x: Desk, meta: RequestMeta, po: Doc, action: string, body: Obj, by: By, note: string) {
+    const s = await import('./serviceOrders'), job = await s.jobAt(x.orgId, str(body.jobId));
+    if (str(job.data.poBase) !== baseOf(po.id) || str(job.data.vendorId) !== x.vendor.id) throw new HttpError(404, 'Job not found.');
+    if (action === 'preview') return s.previewSheet(x.orgId, job.id, body);
+    if (action !== 'hours') { await s.stampJob(x.org, job.id, action, nowIso(), by, 'supplier', note); await log(x, meta, `job_${action}`, `${job.id}, ${by.name}`); return { ok: true }; }
+    const { cleanFile } = await import('./poFinance'), given = objs(body.files).slice(0, 5).map((f) => cleanFile({ ...f, kind: 'timesheet' }, ['timesheet']));
+    const out = await s.submitSheet(x.org, job.id, body, by, 'supplier', (d) => (isTest(d) ? { testRecord: d.testRecord, testTo: str(d.testTo) } : {}), async (id) => {
+        const list: Obj[] = [];
+        for (const [i, f] of given.entries()) { const fid = `${id}_F${i + 1}`; await writeDoc(`organizations/${x.orgId}/procurement_files/${fid}`, { ...f, poId: po.id, ref: id, uploadedBy: by.uid, uploadedByName: by.name, at: nowIso() } as Doc['data'], { exists: false }); list.push({ id: fid, kind: 'timesheet', name: f.name, type: f.type }); }
+        return list;
+    });
+    await log(x, meta, 'hours', `${out.id} on ${job.id}, ${out.total}, ${by.name}`);
+    return out;
 }
 
 export const supplierDeskRoutes = {
@@ -237,14 +275,17 @@ export const supplierDeskRoutes = {
                 const d = (await getDoc(`${conductPath(x.orgId)}/${x.vendor.id}`))?.data;
                 return { ...head, conduct: { signed: signedNow(d), signedAt: str(o(d?.code).signedAt), clauses: CONDUCT, answers: str(d?.answersStatus), questions: ['asked', 'returned'].includes(str(d?.answersStatus)) ? QUESTIONS : [], needOwners: !(objs(x.vendor.data.owners).length && x.vendor.data.ownersComplete === true) && !str(o(d?.ownersDeclared).at), given: objs(d?.answers), files: objs(d?.files), returnReason: str(d?.returnReason) } };
             }
+            if (x.kind === 'onboard') return { ...head, onboard: await (await import('./vendorOnboarding')).onboardView(x.orgId, x.vendor) };
+            if (x.kind === 'renew') return { ...head, renew: (await import('./vendorOnboarding')).renewView(x.vendor) };
             if (x.kind === 'price') {
                 const use = await priceUse(x.orgId, str(x.link.data.caseId)), check = o(use.kase.data.priceCheck);
                 return { ...head, price: { currency: use.currency, until: use.until, wish: str(check.wish), status: str(check.linkId) === x.link.id ? str(check.status) : 'closed', lines: use.lines, sent: use.sent, answered: str(check.answeredAt) } };
             }
             const v = await versionsSeen(x), cur = v.current?.data ?? null;
             const before = v.current && str(cur!.amendOf) ? v.all.find((p) => p.id === str(cur!.amendOf)) : null;
+            const work = v.current ? await workView(x, v.current) : null;
             return {
-                ...head,
+                ...head, work,
                 order: v.current ? {
                     id: v.current.id, ver: verOf(v.current.id), sentAt: str(cur!.sentAt), currency: str(cur!.currency), total: Number(cur!.total) || 0, charges: objs(cur!.charges).map((c) => ({ label: str(c.label) || str(c.code), amount: Number(c.amount) || 0 })), grandTotal: Number(cur!.grandTotal) || Number(cur!.total) || 0,
                     paymentTerms: str(cur!.paymentTermsLabel), notes: str(cur!.notes), delivered: str(cur!.status) === 'full',
@@ -276,6 +317,11 @@ export const supplierDeskRoutes = {
                 await log(x, meta, action, by.name);
                 return { ok: true };
             }
+            if (x.kind === 'onboard' || x.kind === 'renew') {
+                const on = await import('./vendorOnboarding');
+                await log(x, meta, action || x.kind, `${by.name}: ${x.kind === 'onboard' ? await on.onboardAnswer(x.org, x.vendor, action, body, by, oneLine(body.title, 80)) : await on.renewAnswer(x.org, x.vendor, body, by)}`);
+                return { ok: true };
+            }
             if (x.kind === 'price') {
                 const caseId = str(x.link.data.caseId), use = await priceUse(x.orgId, caseId), check = o(use.kase.data.priceCheck);
                 if (str(check.linkId) !== x.link.id || str(check.status) !== 'asked') throw new HttpError(409, 'This request was already answered or replaced.');
@@ -297,6 +343,7 @@ export const supplierDeskRoutes = {
             }
             const v = await versionsSeen(x);
             if (!v.current) throw new HttpError(409, 'This order is not in force.');
+            if (['respond', 'arrive', 'finish', 'hours', 'preview'].includes(action)) return jobAnswer(x, meta, v.current, action, body, by, note);
             if (str(body.version) !== v.current.id) throw new HttpError(409, `V${verOf(v.current.id)} is in force now. Read it before you answer.`);
             if (!['confirm', 'question'].includes(action)) throw new HttpError(400, 'Choose an answer.');
             if (action === 'question' && note.length < 10) throw new HttpError(400, 'Say what must change (at least 10 characters).');

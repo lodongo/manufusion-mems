@@ -103,6 +103,21 @@ export const SOURCES: Source[] = [
         visible: (h, id, d) => h.involved('PA', id, d) || h.holds('PRC.agreements.view', 'PRC.agreements.manage', 'PRC.agreements.approve'),
     },
     {
+        type: 'STM', label: 'Service terms', module: 'Procurement', coll: 'service_terms', link: 'service_terms', linkLabel: 'Service terms', adapters: ['prc.service_terms'],
+        ref: (id) => id, title: (_id, d) => first(d.title, 'Service terms'), sub: (d) => first(d.vendorName), status: (d) => str(d.status), when: (d) => first(d.updatedAt, d.createdAt),
+        visible: (h, id, d) => h.involved('STM', id, d) || h.holds('PRC.vendors.sla', 'PRC.terms.approve', 'PRC.po.view', 'PRC.po.manage', 'PRC.po.approve'),
+    },
+    {
+        type: 'SJB', label: 'Service job', module: 'Procurement', coll: 'service_jobs', link: 'service_jobs', linkLabel: 'Service jobs', adapters: ['prc.service_job'],
+        ref: (id) => id, title: (_id, d) => first(d.title, 'Service job'), sub: (d) => [str(d.vendorName), str(d.site)].filter(Boolean).join(' · '), status: (d) => str(d.status), when: (d) => first(d.updatedAt, d.createdAt),
+        visible: (h, id, d) => str(d.supervisorUid) === h.ctx.uid || h.involved('SJB', id, d) || h.holds('PRC.po.view'),
+    },
+    {
+        type: 'TMS', label: 'Service hours', module: 'Procurement', coll: 'service_timesheets', link: 'service_jobs', linkLabel: 'Service jobs', adapters: ['prc.service_hours'],
+        ref: (id) => id, title: (_id, d) => first(d.jobTitle, 'Service hours'), sub: (d) => [str(d.vendorName), str(d.periodFrom)].filter(Boolean).join(' · '), status: (d) => str(d.status), when: (d) => first(d.updatedAt, d.createdAt),
+        visible: (h, id, d) => str(d.supervisorUid) === h.ctx.uid || h.involved('TMS', id, d) || h.holds('PRC.po.view'),
+    },
+    {
         type: 'INV', label: 'Supplier invoice', module: 'Finance', coll: 'ap_invoices', link: 'fin_ap', linkLabel: 'Accounts payable', adapters: ['fin.ap_invoice'],
         ref: (id, d) => first(d.supplierInvoiceNo, id), title: (id, d) => first(d.vendorName, 'Supplier invoice'), sub: (d) => [str(d.currency), str(d.amount)].filter(Boolean).join(' '), status: (d) => str(d.status), when: (d) => first(d.updatedAt, d.createdAt),
         visible: (h, id, d) => h.involved('INV', id, d) || h.holds('FIN.ap.view'),

@@ -74,6 +74,9 @@ const PurchaseRequirements = lazy(() => import('./PurchaseRequirements'));
 const ProcurementSetup = lazy(() => import('./ProcurementSetup'));
 const PurchaseOrders = lazy(() => import('./PurchaseOrders'));
 const PurchaseAgreements = lazy(() => import('./PurchaseAgreements'));
+const ServiceTerms = lazy(() => import('./ServiceTerms'));
+const ServiceJobs = lazy(() => import('./ServiceJobs'));
+const SupplierPerformance = lazy(() => import('./SupplierPerformance'));
 const SupplierEvaluation = lazy(() => import('./SupplierEvaluation'));
 const ProcurementDashboard = lazy(() => import('./ProcurementDashboard'));
 const Journals = lazy(() => import('./Journals'));
@@ -179,6 +182,8 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Purchase orders', path: 'procurement_orders', everyone: true, hint: 'Step 4: approve and order' },
         { label: 'Goods checks', path: 'goods_checks', anyPermission: ['PRC.inspect', 'PRC.unit.approve', 'PRC.po.receive', 'INV.receive', 'PRC.po.view'], hint: 'Step 5: inspection, quarantine and units' },
         { label: 'Returns to suppliers', path: 'supplier_returns', anyPermission: ['PRC.return.request', 'PRC.return.approve', 'PRC.po.view', 'FIN.ap.view'] },
+        { label: 'Service jobs', path: 'service_jobs', everyone: true, hint: 'Jobs, hours and framework orders' },
+        { label: 'Service terms', path: 'service_terms', anyPermission: ['PRC.vendors.sla', 'PRC.terms.approve', 'PRC.po.view', 'PRC.po.manage', 'PRC.po.approve'], hint: 'Rate cards, overtime and service levels' },
         { label: 'Purchase agreements', path: 'procurement_agreements', permission: 'PRC.agreements.view' },
         { label: 'Emergency purchases', path: 'emergency_purchases', anyPermission: ['PRC.emergency.declare', 'PRC.emergency.ratify', 'PRC.po.view'] },
         { label: 'Petty cash', path: 'petty_cash', anyPermission: ['PRC.petty.request', 'PRC.petty.approve', 'PRC.petty.custody', 'PRC.petty.check', 'PRC.petty.setup'] },
@@ -186,6 +191,7 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Vendors', path: 'procurement_vendors', permission: 'PRC.vendors.view' },
         { label: 'Supplier screening', path: 'supplier_screening', anyPermission: ['PRC.screening.decide', 'PRC.screening.senior', 'PRC.vendors.view'], hint: 'Sanctions and exclusion lists' },
         { label: 'Supplier conduct', path: 'supplier_conduct', anyPermission: ['PRC.conduct.review', 'PRC.vendors.view'], hint: 'Code of conduct and high-risk questions' },
+        { label: 'Supplier performance', path: 'supplier_performance', permission: 'PRC.vendors.view', hint: 'Delivery, service levels, quality and response' },
         { label: 'Supplier evaluation', path: 'procurement_srm', permission: 'PRC.srm.view' },
         { label: 'Materials Master', path: 'material_catalog', permission: 'PRC.view' },
         { label: 'Maintenance material candidates', path: 'mnt_material_candidates', permission: 'PRC.materials.manage' },
@@ -525,6 +531,9 @@ export default function OrgHomePage({
     else if (activeMenu && section === 'procurement_vendors') content = <Vendors id={id} sub={sub} />;
     else if (activeMenu && section === 'procurement_quotations') content = <Quotations id={id} />;
     else if (activeMenu && section === 'procurement_agreements') content = <PurchaseAgreements id={id} />;
+    else if (activeMenu && section === 'service_terms') content = <ServiceTerms key={`${id}${sub}`} id={id} sub={sub} />;
+    else if (activeMenu && section === 'service_jobs') content = <ServiceJobs key={id || 'list'} id={id} />;
+    else if (activeMenu && section === 'supplier_performance') content = <SupplierPerformance />;
     else if (activeMenu && section === 'procurement_srm') content = <SupplierEvaluation id={id} />;
     else if (activeMenu && section === 'procurement_buyers') content = <BuyerGroups back='organization_home' />;
     else if (activeMenu && section === 'warehouse_overview') content = <WarehouseOverview back='organization_home' />;

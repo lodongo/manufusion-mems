@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Download, FileText, Paperclip, Pencil, Plus, Trash2, X } from 'lucide-react';
+import { Download, FileText, Mail, Paperclip, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { SupplierRelationshipDashboard } from './SupplierEvaluation';
 import { VendorOrders } from './VendorOrders';
 import { VendorAgreements } from './VendorAgreements';
+import { InviteCard, InvitePage, RenewCard, type OnboardingState, type Renewal } from './VendorInvite';
+import { VendorHistory, VendorPerformance } from './SupplierPerformance';
+import { TermsList } from './ServiceTerms';
 import { navigate } from '../lib/route';
 import { Alert, Field, SelectField, TextArea } from '../components/ui';
 import { SCREEN_BASE, STATE_LABEL, stateTone, type ScreenState } from './SupplierScreening';
@@ -52,6 +55,7 @@ interface Options {
     limits: { documents: number; fileKb: number };
 }
 interface Row {
+    invitation?: string; renewalsToCheck?: number;
     id: string;
     number: string;
     legalName: string;
@@ -92,6 +96,8 @@ interface VDoc {
 }
 interface Flags {
     bankVerify?: boolean;
+    invite?: { resend: boolean; withdraw: boolean; correct: boolean } | null;
+    renew?: boolean;
     edit: boolean;
     submit: boolean;
     discard: boolean;
@@ -122,6 +128,8 @@ interface Sla {
     endReason: string;
 }
 interface Full extends Row {
+    onboarding?: OnboardingState | null;
+    renewals?: Renewal[];
     bankVerified: boolean;
     bankVerification: { byName: string; at: string; method: string; contact: string };
     srmScore: number | null;
@@ -370,6 +378,8 @@ const COLUMNS: Array<Column<Row>> = [
     { key: 'name', label: 'Legal name', value: (r) => r.legalName },
     { key: 'trade', label: 'Trade name', value: (r) => r.tradeName, hidden: true },
     { key: 'status', label: 'Status', value: (r) => r.statusLabel, render: (r) => <Badge tone={tone(r.status)}>{r.statusLabel}</Badge> },
+    { key: 'invitation', label: 'Invitation', value: (r) => r.invitation ?? '' },
+    { key: 'renewals', label: 'New documents to check', type: 'number', value: (r) => r.renewalsToCheck ?? 0, hidden: true },
     { key: 'class', label: 'Class', value: (r) => r.classLabel },
     { key: 'sourcing', label: 'Sourcing channel', value: (r) => r.sourcingLabel },
     { key: 'kinds', label: 'Supplies', value: (r) => r.kinds },
@@ -810,9 +820,11 @@ interface OrdersOut {
 
 const TABS = [
     { value: 'overview', label: 'Overview' },
+    { value: 'performance', label: 'Performance' },
+    { value: 'history', label: 'History' },
     { value: 'orders', label: 'Purchase orders' },
     { value: 'agreements', label: 'Purchase agreements' },
-    { value: 'sla', label: 'SLAs' },
+    { value: 'sla', label: 'Terms and service levels' },
     { value: 'srm', label: 'Supplier evaluation' },
 ];
 const amount = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 2 });
@@ -943,14 +955,14 @@ function SlaPanel({ v, onDone }: { v: Full; onDone: (message: string) => void })
             {error && <Alert tone='error'>{error}</Alert>}
             <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
                 <div className='flex items-center justify-between gap-2'>
-                    <h2 className='text-sm font-semibold text-ink'>Service level agreements ({v.slas.length})</h2>
+                    <h2 className='text-sm font-semibold text-ink'>Delivery terms for goods ({v.slas.length})</h2>
                     {v.canSla && !open && (
                         <Button onClick={() => setOpen(true)}>
                             <Plus className='mr-1 h-4 w-4' /> Add
                         </Button>
                     )}
                 </div>
-                {!v.slas.length && <p className='text-sm text-muted'>No agreements on file. Purchase orders for this supplier are validated without a service level comparison.</p>}
+                {!v.slas.length && <p className='text-sm text-muted'>None yet. Orders for goods are then checked without a longest lead time or shortest warranty.</p>}
                 {v.slas.map((s) => (
                     <div key={s.id} className='space-y-1 rounded-xl border border-line p-3'>
                         <div className='flex flex-wrap items-center gap-2'>
@@ -1089,12 +1101,12 @@ function BankCheck({ v, onDone }: { v: Full; onDone: (m: string) => void }) {
     );
 }
 
-function Detail({ id }: { id: string }) {
+function Detail({ id, start }: { id: string; start?: string }) {
     const { data, error, loading, reload } = useLoad(() => callBackend<Full>(`${API}/get`, { id }), [id]);
     const [notice, setNotice] = useState('');
     const [problem, setProblem] = useState('');
     const confirm = useConfirm();
-    const [tab, setTab] = useState('overview');
+    const [tab, setTab] = useState(TABS.some((t) => t.value === start) ? start! : 'overview');
 
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Vendor not found.'}</Alert>;
@@ -1142,10 +1154,15 @@ function Detail({ id }: { id: string }) {
             {tab === 'overview' && c.bankVerify && <BankCheck v={v} onDone={(m) => { setNotice(m); reload(); }} />}
             {v.screening && v.screening.state !== 'clear' && <Alert tone={v.screening.state === 'blocked' ? 'error' : 'warn'}>{v.screening.why} <button type='button' className='min-h-11 underline' onClick={() => navigate(`${SCREEN_BASE}/${v.id}`)}>Open the screening</button></Alert>}
             {v.returnReason && <Alert tone='warn'>{v.returnReason}</Alert>}
+            {tab === 'overview' && v.onboarding && ['draft', 'returned'].includes(v.status) && <InviteCard id={v.id} on={v.onboarding} can={c.invite ?? null} onDone={(m) => { setNotice(m); reload(); }} />}
+            {tab === 'overview' && ['approved', 'suspended'].includes(v.status) && <RenewCard id={v.id} renewals={v.renewals ?? []} documents={v.documents} can={!!c.renew} onDone={(m) => { setNotice(m); reload(); }} />}
             {v.suspendReason && <Alert tone='error'>Suspended: {v.suspendReason}</Alert>}
             {c.blocked && <Alert tone='info'>{c.blocked}</Alert>}
+            {tab === 'performance' && <VendorPerformance vendorId={v.id} />}
+            {tab === 'history' && <VendorHistory vendorId={v.id} />}
             {tab === 'orders' && <VendorOrders vendorId={v.id} payments={<Orders id={v.id} />} />}
             {tab === 'agreements' && <VendorAgreements vendorId={v.id} />}
+            {tab === 'sla' && <TermsList vendorId={v.id} height='h-[45dvh] min-h-[260px]' />}
             {tab === 'sla' && <SlaPanel v={v} onDone={(m) => { setNotice(m); reload(); }} />}
             {tab === 'srm' && <SupplierRelationshipDashboard vendorId={v.id} />}
             {tab === 'overview' && (
@@ -1326,9 +1343,10 @@ function List() {
             onBack={() => navigate('organization_home')}
             actions={
                 can?.manage ? (
-                    <Button onClick={() => navigate(`${BASE}/new`)}>
-                        <Plus className='mr-1 h-4 w-4' /> Add vendor
-                    </Button>
+                    <><Button onClick={() => navigate(`${BASE}/invite`)}><Mail className='mr-1 h-4 w-4' /> Invite</Button>
+                    <Button variant='secondary' onClick={() => navigate(`${BASE}/new`)} aria-label='Add a vendor yourself'>
+                        <Plus className='h-4 w-4' /><span className='hidden sm:ml-1 sm:inline'>Add vendor</span>
+                    </Button></>
                 ) : undefined
             }
             toolbar={<Segmented label='Views' value={view} options={tabs} onChange={setView} />}
@@ -1347,7 +1365,7 @@ function List() {
                     rows={list.data?.rows ?? []}
                     rowKey={(r) => r.id}
                     onRowClick={(r) => navigate(`${BASE}/${r.id}`)}
-                    empty={view === 'approvals' ? 'No vendor is waiting for your approval.' : can?.manage ? 'No vendors here yet. Use Add vendor to register one.' : 'No vendors here yet.'}
+                    empty={view === 'approvals' ? 'No vendor is waiting for your approval.' : can?.manage ? 'No vendors here yet. Invite a supplier to register itself.' : 'No vendors here yet.'}
                     fileName={`vendors-${view}`}
                     height='h-[calc(100dvh-17rem)]'
                 />
@@ -1418,6 +1436,7 @@ function OnboardingRequests({ approved }: { approved: Row[] }) {
                                             </option>
                                         ))}
                                     </SelectField>
+                                    <Button variant='secondary' onClick={() => navigate(`${BASE}/invite/${encodeURIComponent(r.suggestedName)}`)}>Invite {r.suggestedName}</Button>
                                     <Field id={'onb-n-' + r.id} label='Outcome note' value={note} maxLength={600} onChange={(e) => setNote(e.target.value)} />
                                     {problem && <Alert tone='error'>{problem}</Alert>}
                                     <div className='flex flex-wrap gap-2'>
@@ -1437,10 +1456,11 @@ function OnboardingRequests({ approved }: { approved: Row[] }) {
 }
 
 export default function Vendors({ id, sub }: { id?: string; sub?: string }) {
+    if (id === 'invite') return <InvitePage name={sub ? decodeURIComponent(sub) : ''} />;
     if (id === 'new') return <VendorForm key='new' id='new' />;
     if (id && VENDOR_ID.test(id)) {
         if (sub === 'edit') return <VendorForm key={id} id={id} />;
-        return <Detail id={id} />;
+        return <Detail key={id} id={id} start={sub} />;
     }
     return <List />;
 }

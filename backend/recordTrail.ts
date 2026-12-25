@@ -18,10 +18,10 @@ const verOf = (id: string) => Number(/-V(\d+)$/.exec(id)?.[1] ?? 1);
 const MAX = 80;
 /** The order in which a purchase travels; the screen groups the thread by it. */
 export const PHASES = ['Need', 'Production', 'Transfer', 'Requirement', 'Sourcing', 'Order', 'Received', 'Invoice and payment', 'Asset'] as const;
-const PHASE: Record<string, (typeof PHASES)[number]> = { MO: 'Production', TRF: 'Transfer', WR: 'Need', WA: 'Need', WO: 'Need', CMR: 'Need', SOP: 'Need', ACQ: 'Need', PRJ: 'Need', EMG: 'Need', MAT: 'Need', PR: 'Requirement', PBR: 'Requirement', QTN: 'Sourcing', TND: 'Sourcing', CMP: 'Sourcing', PRQ: 'Order', PO: 'Order', PA: 'Order', QIN: 'Received', UCN: 'Received', RTV: 'Received', INV: 'Invoice and payment', SCN: 'Invoice and payment', ADV: 'Invoice and payment', PAY: 'Invoice and payment', AST: 'Asset' };
+const PHASE: Record<string, (typeof PHASES)[number]> = { MO: 'Production', TRF: 'Transfer', WR: 'Need', WA: 'Need', WO: 'Need', CMR: 'Need', SOP: 'Need', ACQ: 'Need', PRJ: 'Need', EMG: 'Need', MAT: 'Need', PR: 'Requirement', PBR: 'Requirement', QTN: 'Sourcing', TND: 'Sourcing', CMP: 'Sourcing', PRQ: 'Order', PO: 'Order', PA: 'Order', STM: 'Order', SJB: 'Received', TMS: 'Received', QIN: 'Received', UCN: 'Received', RTV: 'Received', INV: 'Invoice and payment', SCN: 'Invoice and payment', ADV: 'Invoice and payment', PAY: 'Invoice and payment', AST: 'Asset' };
 
 /** Screens that open one record by its number. */
-const OPENS = new Set(['PR', 'QTN', 'PRQ', 'PO', 'PA', 'QIN', 'RTV', 'EMG', 'WO', 'WR', 'ACQ', 'PRJ', 'MO', 'TRF', 'ADV', 'SCN', 'AST', 'VEN']);
+const OPENS = new Set(['PR', 'QTN', 'PRQ', 'PO', 'PA', 'QIN', 'RTV', 'EMG', 'WO', 'WR', 'ACQ', 'PRJ', 'MO', 'TRF', 'ADV', 'SCN', 'AST', 'VEN', 'STM', 'SJB']);
 const pathOf = (type: string, link: string, id: string) => (type === 'INV' ? `fin_ap/invoices/${id}` : OPENS.has(type) ? `${link}/${id}` : link);
 /** Until sealed offers are opened, the log says nothing about who answered. */
 const sealedNow = (type: string, d: Obj) => type === 'QTN' && o(d.review).sealed === true && !str(o(d.opening).openedAt) && str(d.status) === 'sourcing';
@@ -50,7 +50,7 @@ export async function threadOf(s: Store, type: string, id: string): Promise<Map<
     if (['QTN', 'PRQ', 'EMG'].includes(type)) reqsOf(d).forEach((r) => reqs.add(r));
     if (type === 'PRQ') order(str(d.orderId));
     if (type === 'PO') order(id);
-    if (['INV', 'QIN', 'RTV', 'ADV', 'SCN', 'UCN'].includes(type)) order(str(d.poBase) || str(d.poId));
+    if (['INV', 'QIN', 'RTV', 'ADV', 'SCN', 'UCN', 'SJB', 'TMS'].includes(type)) order(str(d.poBase) || str(d.poId));
     if (type === 'PAY') for (const i of objs(d.invoices)) { const inv = await s.get('INV', str(i.id)); add('INV', inv); order(str(inv?.data.poBase) || str(inv?.data.poId)); }
     // The plan an order was made for, and the orders made for a plan.
     if (type === 'MO' && str(o(d.source).setId)) { const set = str(o(d.source).setId); add('CMR', await s.get('CMR', set)); for (const r of await s.list('PR')) if (str(o(r.data.planningSource).setId) === set) reqs.add(r.id); }
@@ -87,6 +87,7 @@ export async function threadOf(s: Store, type: string, id: string): Promise<Map<
         const of = (x: Doc) => orders.has(base(str(x.data.poBase) || str(x.data.poId) || str(o(x.data.purchase).orderId) || '-'));
         const [ins, rtv, scn, adv, inv, pay, recs] = await Promise.all([s.list('QIN'), s.list('RTV'), s.list('SCN'), s.list('ADV'), s.list('INV'), s.list('PAY'), s.receipts()]);
         for (const [t, docs] of [['QIN', ins], ['RTV', rtv], ['SCN', scn], ['ADV', adv], ['INV', inv]] as Array<[string, Doc[]]>) for (const x of docs) if (of(x)) add(t, x);
+        for (const p of Array.from(out.values()).filter((x) => x.type === 'PO')) if (str(o(p.doc.data.servicePlan).termsId)) { add('STM', await s.get('STM', str(o(p.doc.data.servicePlan).termsId))); for (const t of ['SJB', 'TMS']) for (const x of await s.list(t)) if (of(x)) add(t, x); }
         const mine = new Set(Array.from(out.values()).filter((x) => x.type === 'INV').map((x) => x.doc.id));
         for (const p of pay) if (objs(p.data.invoices).some((i) => mine.has(str(i.id)))) add('PAY', p);
         for (const r of recs.filter(of)) for (const t of objs(r.data.tags)) if (str(t.tag)) add('AST', await s.get('AST', str(t.tag)));

@@ -234,6 +234,53 @@ const vendors: Adapter = {
     },
 };
 
+/** Rates and service levels wait for a second person. */
+const serviceTerms: Adapter = {
+    key: 'prc.service_terms', module: 'Procurement', label: 'Service terms',
+    collection: (org) => `${root(org)}/service_terms`, statuses: ['pending_approval', 'returned'],
+    routes: /^org\.procurement\.terms/, link: 'service_terms', linkLabel: 'Procurement › Service terms',
+    ref: (id) => id, title: (id, d) => `Service terms ${id} · ${str(d.vendorName)}`, by: lastBy,
+    async stage(env, id, d) {
+        const { termsCan } = await import('./serviceTerms'), details = [{ label: 'Supplier', value: str(d.vendorName) }, { label: 'Period', value: `${str(d.validFrom)} to ${str(d.validTo)}` }];
+        if (str(d.status) === 'pending_approval') return stage(`approve|${str(d.submittedAt)}`, 'Compare the rates with the signed agreement and approve or return them', rule(env, (p) => termsCan(p.ctx, d).decide), { details });
+        return stage(`returned|${short(str(d.returnReason))}`, 'Correct the returned service terms and send them again', only(env, str(d.createdBy)), { details: [...details, { label: 'Reason', value: str(d.returnReason) }] });
+    },
+};
+const serviceJobs: Adapter = {
+    key: 'prc.service_job', module: 'Procurement', label: 'Service job',
+    collection: (org) => `${root(org)}/service_jobs`, statuses: ['finished'],
+    routes: /^org\.procurement\.service\.jobs/, link: 'service_jobs', linkLabel: 'Procurement › Service jobs',
+    ref: (id) => id, title: (id, d) => `Service job ${id} · ${str(d.title)}`, by: lastBy,
+    async stage(env, _id, d) { return stage(`finished|${str(o(d.times).finishedAt)}`, 'Check the finished work and close the job', only(env, str(d.supervisorUid)), { details: [{ label: 'Supplier', value: str(d.vendorName) }, { label: 'Place', value: str(d.site) }] }); },
+};
+const serviceHours: Adapter = {
+    key: 'prc.service_hours', module: 'Procurement', label: 'Service hours',
+    collection: (org) => `${root(org)}/service_timesheets`, statuses: ['submitted'],
+    routes: /^org\.procurement\.service\.time/, link: 'service_jobs', linkLabel: 'Procurement › Service jobs',
+    ref: (id) => id, title: (id, d) => `Hours ${id} · ${str(d.jobTitle)}`, by: lastBy,
+    async stage(env, id, d) {
+        const { hoursDeciders } = await import('./serviceOrders'), people = await hoursDeciders(env.orgId, d);
+        return stage(`confirm|${id}`, 'Confirm, correct or return the hours', rule(env, (p) => people.has(p.ctx.uid)), { details: [{ label: 'Supplier', value: str(d.vendorName) }, { label: 'Value', value: `${str(d.currency)} ${Number(o(d.priced).total).toLocaleString('en-US', { maximumFractionDigits: 2 })}` }] });
+    },
+};
+const renewals: Adapter = {
+    key: 'prc.vendor_document', module: 'Procurement', label: 'New supplier document',
+    collection: (org) => `${root(org)}/vendors`, statuses: ['approved', 'suspended'],
+    routes: /^org\.procurement\.vendors\.renew/, link: 'procurement_vendors', linkLabel: 'Procurement › Vendors',
+    ref: (id) => id, title: (id, d) => `New document of ${str(d.legalName)} (${id})`, by: lastBy,
+    async stage(env, _id, d) {
+        const { can } = await import('./procurementSetup'), got = objs(d.renewals).filter((x) => str(x.status) === 'received');
+        return got.length ? stage(`check|${got.map((x) => str(x.id)).join(',')}`, `Check ${got.map((x) => str(x.typeName)).join(', ')}`, rule(env, (p) => can(p.ctx, 'PRC.vendors.manage'))) : null;
+    },
+};
+const invited: Adapter = {
+    key: 'prc.vendor_invited', module: 'Procurement', label: 'Supplier registration',
+    collection: (org) => `${root(org)}/vendors`, statuses: ['draft'],
+    routes: /^org\.procurement\.vendors\.invite/, link: 'procurement_vendors', linkLabel: 'Procurement › Vendors',
+    ref: (id) => id, title: (id, d) => `${str(d.legalName)} (${id})`, by: lastBy,
+    async stage(env, _id, d) { return str(o(d.onboarding).status) === 'sent' ? stage(`complete|${str(o(d.onboarding).sentAt)}`, 'Check what the supplier sent, complete it and submit it', only(env, str(d.createdBy))) : null; },
+};
+
 const agreements: Adapter = {
     key: 'prc.agreement', module: 'Procurement', label: 'Purchase agreement',
     collection: (org) => `${root(org)}/purchase_agreements`, statuses: ['pending_approval', 'returned'],
@@ -930,7 +977,7 @@ const hrRules: Adapter = {
 };
 
 export const ADAPTERS: Adapter[] = [
-    requirements, orders, requisitions, vendors, screenings, conduct, investmentBuying, connections, assetReceipts, tenders, tenderInterests, complaints, agreements, supplierEvaluations,
+    requirements, orders, requisitions, vendors, screenings, conduct, investmentBuying, connections, assetReceipts, tenders, tenderInterests, complaints, agreements, serviceTerms, serviceJobs, serviceHours, renewals, invited, supplierEvaluations,
     apDoc('fin.ap_invoice', 'ap_invoices', 'Supplier invoice', 'FIN.ap.approve'),
     apDoc('fin.ap_payment', 'ap_payments', 'Supplier payment', 'FIN.ap.payapprove'),
     apDoc('fin.receipt_adjustment', 'receipt_adjustments', 'Receipt adjustment', 'FIN.receipt.approve'),

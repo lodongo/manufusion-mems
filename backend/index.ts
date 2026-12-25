@@ -155,6 +155,10 @@ import { glTransactionRoutes } from './glTransactionRoutes';
 import { finLedgerRoutes } from './finLedger';
 import { finOpsRoutes } from './finOps';
 import { vendorRoutes } from './vendors';
+import { serviceTermRoutes } from './serviceTerms';
+import { serviceOrderRoutes } from './serviceOrders';
+import { vendorOnboardingRoutes } from './vendorOnboarding';
+import { vendorPerformanceRoutes } from './vendorPerformance';
 import { purchaseAgreementRoutes } from './purchaseAgreements';
 import { agreementBenefitRoutes } from './agreementBenefits';
 import { vendorInsightRoutes } from './vendorInsights';
@@ -1773,6 +1777,10 @@ export const handler = router(recordWiredRoutes({
     ...finLedgerRoutes,
     ...finOpsRoutes,
     ...vendorRoutes,
+    ...serviceTermRoutes,
+    ...serviceOrderRoutes,
+    ...vendorOnboardingRoutes,
+    ...vendorPerformanceRoutes,
     ...purchaseAgreementRoutes,
     ...agreementBenefitRoutes,
     ...vendorInsightRoutes,

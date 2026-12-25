@@ -1,4 +1,5 @@
 import { classOf } from '../src/shared/purchaseKinds';
+import { CLASS_LABEL, UNIT_LABEL, WEEK_DAYS, type Terms } from '../src/shared/serviceRates';
 import { HttpError, getDoc, isObj, listDocs, str as textOf, type Doc } from './core';
 import { runAs, type OrgContext } from './guards';
 import type { Paper, PaperApproval, PaperSection } from './paperPdf';
@@ -27,6 +28,18 @@ interface KindDef { label: string; path: (orgId: string, id: string) => string; 
 const root = (orgId: string) => `organizations/${orgId}`;
 
 const orderJudge = (d: Obj): State => (str(d.status) === 'superseded' ? { state: 'void', mark: `Replaced by ${str(d.supersededBy).match(/V\d+$/)?.[0] ?? 'a newer version'}` } : judge(str(d.status), ['open', 'sent', 'partial', 'full'], { cancelled: 'Cancelled', rejected: 'Rejected', returned: 'Returned, not valid' }));
+/** Rates, overtime rules and service levels in words, the same on the terms and on the order that froze them. */
+function termSections(raw: unknown): PaperSection[] {
+    const t = o(raw) as unknown as Terms;
+    if (!Array.isArray(t.rates)) return [];
+    const w = t.work, h = (x: number) => (x ? `${x} h` : '-');
+    return [
+        { heading: `Rates in ${t.currency}`, table: { head: ['Paid for', 'Counted by', 'Normal', 'Overtime', 'Double overtime', 'Least hours'], widths: [170, 80, 65, 65, 80, 60], right: [2, 3, 4], body: t.rates.map((r) => [r.name, UNIT_LABEL[r.unit], money(r.normal), r.unit === 'hour' ? money(r.overtime) : '', r.unit === 'hour' ? money(r.double) : '', r.minHours ? `${r.minHours} h` : '']) } },
+        { heading: 'Working time', facts: [['Normal day', `${w.from} to ${w.to}, up to ${w.dayHours} h`], ['Overtime', `The next ${w.overtimeHours} h a day${w.weekHours ? `, and above ${w.weekHours} h a week` : ''}${w.outsideIsOvertime ? ', and all work outside the normal day' : ''}`], ['Double overtime', 'All further hours of the day'], ['Rest days', w.restDays.length ? `${w.restDays.map((d) => WEEK_DAYS[d]).join(', ')}: ${CLASS_LABEL[w.restClass].toLowerCase()} rate` : 'None'], ['Public holidays', w.holidays.length ? `${CLASS_LABEL[w.holidayClass]} rate on ${w.holidays.join(', ')}` : 'None listed'], ['Time is rounded to', `${w.roundMin} min`], ['Added on materials', `${t.materialPct}%`]] },
+        { heading: 'Service levels', table: { head: ['Level', 'Respond within', 'Arrive within', 'Finish within'], widths: [200, 100, 100, 100], body: t.levels.map((l) => [l.name, h(l.respond), h(l.arrive), h(l.finish)]) } },
+        { heading: 'How it is measured', text: `${t.clock === 'working' ? 'Only normal working time counts.' : 'Every hour counts, day and night.'} The supplier keeps at least ${t.targetPct}% of the agreed times. A missed time counts in the supplier's performance; it changes no price.` },
+    ];
+}
 function orderSections(p: Obj, prices: boolean, orgCurrency: string): PaperSection[] {
     const cur = str(p.currency), ack = o(p.ack);
     return [
@@ -35,6 +48,7 @@ function orderSections(p: Obj, prices: boolean, orgCurrency: string): PaperSecti
             ? { head: ['No', 'Item', 'Quantity', 'Unit price', 'Total', 'Needed by'], widths: [28, 210, 75, 75, 80, 62], right: [3, 4], body: objs(p.lines).map((l) => [str(l.no), str(l.itemName) || str(l.requirement), `${num(l.quantity)} ${str(l.unit)}`, money(l.netUnitPrice), money(l.total), str(l.dateRequired)]) }
             : { head: ['No', 'Item', 'Quantity', 'Needed by'], widths: [28, 300, 90, 80], body: objs(p.lines).map((l) => [str(l.no), str(l.itemName) || str(l.requirement), `${num(l.quantity)} ${str(l.unit)}`, str(l.dateRequired)]) } },
         ...(prices ? [{ heading: 'Value', facts: [['Goods or services', money(p.total, cur)], ...objs(p.charges).map((c): [string, string] => [str(c.label) || str(c.code), money(c.amount, cur)]), ['Order total', money(p.grandTotal ?? p.total, cur)], ...(cur !== orgCurrency && n(p.baseTotal) ? [[`Value in ${orgCurrency}`, money(p.baseTotal, orgCurrency)] as [string, string]] : [])] as Array<[string, string]> }] : []),
+        ...(str(o(p.servicePlan).termsId) ? [{ heading: str(o(p.servicePlan).kind) === 'framework' ? 'Framework order' : 'Paid by rate card', facts: [['Period', `${str(o(p.servicePlan).start)} to ${str(o(p.servicePlan).end)}`], ['Service terms', `${str(o(p.servicePlan).termsId)}, ${str(o(p.servicePlan).termsTitle)}`], ['Value', 'The order value is the most that can be spent. Work starts only when a job is released, and only confirmed work is paid.']] as Array<[string, string]> }, ...(prices ? termSections(o(p.servicePlan).terms) : [])] : []),
         ...(str(p.notes) ? [{ heading: 'Notes', text: str(p.notes) }] : []),
     ];
 }
@@ -127,6 +141,16 @@ const DEFS: Record<string, KindDef> = {
                     ...(str(v.notes) ? [{ heading: 'Notes', text: str(v.notes) }] : []),
                 ],
             };
+        },
+    },
+    service_terms: {
+        label: 'Service terms', path: (org, id) => `${root(org)}/service_terms/${id}`,
+        judge: (d) => (str(d.status) === 'approved' && str(d.validTo) < new Date().toISOString().slice(0, 10) ? { state: 'void', mark: 'Expired' } : judge(str(d.status), ['approved'], { ended: 'Ended', returned: 'Returned, not valid' })),
+        status: async (d) => str(d.status).replace(/_/g, ' '),
+        read: async (ctx, id) => {
+            const { serviceTermRoutes } = await import('./serviceTerms');
+            const v = o(await runAs(ctx, serviceTermRoutes['POST /api/org/procurement/terms/get'], { id })), approvals: PaperApproval[] = [{ level: '1', role: 'Service terms approver', name: str(v.approvedAt) ? str(v.approvedByName) : '', at: str(v.approvedAt) }];
+            return { number: id, title: str(v.title), party: str(v.vendorName), statusLabel: str(v.stateLabel), approvals, finalApproval: last(approvals), sections: [{ heading: 'Agreement', facts: [['Supplier', str(v.vendorName)], ['Reference', str(v.ref)], ['Valid', `${str(v.validFrom)} to ${str(v.validTo)}`], ['Payment terms', str(v.paymentTermsLabel)]] }, ...termSections(v.terms), ...(str(v.notes) ? [{ heading: 'Notes', text: str(v.notes) }] : [])] };
         },
     },
     receipt: {
