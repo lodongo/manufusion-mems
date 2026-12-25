@@ -1,3 +1,4 @@
+import { PurchaseStrip } from './PurchaseSteps';
 import { ChangeBuyType } from './BuyTypes';
 import type { BuyClass } from '../shared/purchaseKinds';
 import {RefreshCw} from 'lucide-react';
@@ -473,6 +474,7 @@ function RequisitionDetail({ id }: { id: string }) {
     return (
         <Screen title={r.number} subtitle={r.requirementTitle} onBack={() => navigate(RQ_BASE)} actions={<>{primary}<SignedCopyButton kind='requisition' id={r.id} compact /></>}>
             {notice && <Alert tone='success'>{notice}</Alert>}
+            <PurchaseStrip step={3} refId={r.id} />
             <div className='flex flex-wrap items-center gap-2'>
                 <Badge tone={rqTone(r.status)}>{r.statusLabel}</Badge>
                 {r.orderId && (
@@ -1272,6 +1274,7 @@ function OrderDetail({ id }: { id: string }) {
         >
             {notice && <Alert tone='success'>{notice}</Alert>}
             {problem && <Alert tone='error'>{problem}</Alert>}
+            <PurchaseStrip step={['open', 'sent', 'partial', 'full'].includes(po.status) && po.status !== 'open' ? 5 : 4} refId={po.id} />
             {po.versions.length > 1 && (
                 <div className='flex flex-wrap items-center gap-2'>
                     <span className='text-xs text-muted'>Versions</span>

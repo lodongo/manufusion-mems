@@ -1,3 +1,4 @@
+import { judgesOf, orderHands } from './purchaseHands';
 import { getDoc, isObj, listDocs, str, type Doc } from './core';
 import { orgRoute } from './guards';
 import { record } from './org';
@@ -42,7 +43,11 @@ export async function evidence(orgId: string): Promise<Record<Evidence, Fact>> {
     const full = cases.filter((c) => isObj(c.data.rfp)), scoredOffers = full.filter((c) => str(o(c.data.rfp).techDoneAt)).length, got = await receiptFacts(orgId), untyped = (await withKinds(orgId, placed)).filter((p) => !classOf(p.data).typeLabel).length;
     const [{ checkTrail }, { accessState }, { limitsOf }, alerts] = await Promise.all([import('./auditSeal'), import('./accessCoverage'), import('./connections'), at('connection_alerts')]), from = new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10);
     const trail = await checkTrail(orgId, from, today), broken = trail.filter((d) => d.state === 'altered').length, whole = trail.filter((d) => d.state === 'intact').length, rights = (await accessState(orgId, (await limitsOf(orgId)).reviewDays)).roles, kept = rights.filter((r) => r.state === 'confirmed').length, openLinks = is(alerts, 'open');
+    // Orders where one person stood on two sides, read from the records: received by the buyer or an approver, or approved by someone who judged the offers.
+    const judged = new Map(cases.map((c) => [c.id, judgesOf(c.data)])), twice = placed.filter((p) => { const hands = orderHands(p.data), judges = objs(p.data.lines).flatMap((l) => judged.get(str(l.quotationId)) ?? []); return objs(p.data.deliveries).some((x) => hands.includes(str(x.by))) || objs(o(p.data.approval).steps).some((s) => str(s.by) && judges.includes(str(s.by))); }).length;
+    const excepted = cases.map((c) => str(o(o(c.data.recommendation).waiver).status)).filter(Boolean), pendingEx = excepted.filter((x) => x === 'pending').length;
     return {
+        exceptions: fact(cases.length, 0, `${excepted.length - pendingEx} exception(s) approved, ${pendingEx} waiting, in ${cases.length} quotations`), separate: fact(placed.length, twice, twice ? `${twice} of ${placed.length} orders in force had one person on two sides` : `No person on two sides in ${placed.length} orders in force`),
         audit: fact(whole, broken, broken ? `${broken} day(s) of the last week were altered` : `${whole} day(s) of the last week sealed and unchanged`, 'First seal tonight'), links: fact(1, openLinks, openLinks ? `${openLinks} connection(s) need attention` : 'No open connection'), reviewed: fact(kept, rights.length - kept, `${kept} of ${rights.length} security roles confirmed`),
         proposals: fact(full.length, 0, `${full.length} full proposal(s), ${scoredOffers} scored before the prices`), assets: fact(got.units, got.units - got.registered, `${got.registered} of ${got.units} units received have an asset record, ${got.capitalized} are in fixed assets`),
         types: fact(placed.length, untyped, untyped ? `${untyped} of ${placed.length} orders in force without a type` : `All ${placed.length} orders in force have a type and a source`),

@@ -65,6 +65,7 @@ interface Detail {
     vendorName: string;
     status: string;
     receivable: boolean;
+    receiveWhy?: string;
     lines: Line[];
     receipts: Array<{ id: string; recNo: string; date: string; ref: string; byName: string; status: string; via: string; lines: Array<{ no: number; qty: number; reversedQty: number }> }>;
     progress: { pct: number };
@@ -175,6 +176,7 @@ function PoView({ id }: { id: string }) {
             actions={data.receivable && pending ? <Button aria-label='Record a delivery' onClick={() => setAdding(!adding)}>{adding ? <X className='h-4 w-4' /> : <Plus className='h-4 w-4' />}</Button> : undefined}
         >
             {notice && <Alert tone='success'>{notice}</Alert>}
+            {data.receiveWhy && pending && <Alert tone='info'>{data.receiveWhy}</Alert>}
             {adding && <Receive d={data} onClose={() => setAdding(false)} onDone={(m) => { setAdding(false); setNotice(m); reload(); }} />}
             <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
                 <h2 className='text-sm font-semibold text-ink'>Lines for your warehouses</h2>

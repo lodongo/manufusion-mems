@@ -1,3 +1,4 @@
+import { takeLock } from './recordLock';
 import { mailSubject, mailTo } from './testRecords';
 import { CONDUCT } from '../src/shared/supplierConduct';
 import { conductPath, signCode, signedNow } from './supplierConduct';
@@ -114,11 +115,9 @@ async function notClosed(x: Open, meta: RequestMeta) {
     throw new HttpError(409, 'Quotations have closed. Late quotations are not accepted.');
 }
 async function lockCase<T>(orgId: string, id: string, fn: () => Promise<T>): Promise<T> {
-    const path = `organizations/${orgId}/procurement_quotation_locks/${id}`;
     for (let i = 0; i < 5; i++) {
-        if (await writeDoc(path, { by: 'supplier', at: nowIso() }, { exists: false })) {
-            try { return await fn(); } finally { await deleteDoc(path); }
-        }
+        const release = await takeLock(`organizations/${orgId}/procurement_quotation_locks/${id}`, 'supplier');
+        if (release) try { return await fn(); } finally { await release(); }
         await new Promise((r) => setTimeout(r, 400));
     }
     throw new HttpError(409, 'The buyer is updating this request. Try again in a moment.');

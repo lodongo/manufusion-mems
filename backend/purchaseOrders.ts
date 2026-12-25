@@ -1,3 +1,5 @@
+import { judgesOf, orderHands, supplierGaps } from './purchaseHands';
+import { onRecord } from './recordLock';
 import { awayFromFinance } from './accountAdvice';
 import { isTest, mailSubject, mailTo, needRealSupplier, testMark } from './testRecords';
 import { stampOf, withKinds } from './purchaseKinds';
@@ -65,7 +67,7 @@ export function waiverBlock(q: Obj): string {
     if (!str(rec.shortfallReason)) return '';
     const w = o(rec.waiver);
     if (str(w.status) === 'approved') return '';
-    return isObj(rec.waiver) ? 'The waiver for going ahead with fewer quotes is waiting for approval on the quotation.' : 'This quotation has fewer quotes than the chart of authority asks for: request the waiver on the quotation and have it approved first.';
+    return isObj(rec.waiver) ? 'The exception for less competition is waiting for approval on the quotation.' : 'This quotation has less competition than the chart of authority asks for: request the exception on the quotation and have it approved first.';
 }
 const settingsPath = (orgId: string) => `organizations/${orgId}/procurement_setup/orders`;
 const visibilityPath = (orgId: string) => `organizations/${orgId}/procurement_setup/po_visibility`;
@@ -112,7 +114,6 @@ export const RQ_STATUS: Record<string, string> = {
 export const PLACED = ['open', 'sent', 'partial', 'full'];
 export const DELIVERING = ['open', 'sent', 'partial'];
 export const TYPE_LABEL: Record<string, string> = { material: 'Materials', service: 'Services', asset: 'Assets' };
-const COMPETITION: Record<string, number> = { direct: 0, single_source: 0, rfq: 1, rfp: 1, rft: 2, open_tender: 3 };
 
 // ----- Rates, prices and items -----
 
@@ -386,13 +387,7 @@ export async function versionsOf(orgId: string, base: string): Promise<Doc[]> {
 }
 
 export async function lock<T>(ctx: OrgContext, id: string, fn: () => Promise<T>): Promise<T> {
-    const path = `organizations/${ctx.orgId}/procurement_order_locks/${id}`;
-    if (!(await writeDoc(path, { by: ctx.uid, at: nowIso() }, { exists: false }))) throw new HttpError(409, 'This record is being updated by someone else. Try again in a moment.');
-    try {
-        return await fn();
-    } finally {
-        await deleteDoc(path);
-    }
+    return onRecord(`organizations/${ctx.orgId}/procurement_order_locks/${id}`, ctx.uid, 'This record', fn);
 }
 
 export interface Change {
@@ -536,11 +531,28 @@ export function approverCheck(ctx: OrgContext, d: Obj): { ok: boolean; why: stri
 function approverIdentity(ctx: OrgContext, d: Obj, step: Step): { ok: boolean; why: string } {
     if (!holdsStep(ctx, step, Number(o(d.approval).amount) || 0)) return { ok: false, why: `Level ${step.level} is approved by ${step.positionTitle}.` };
     if (ctx.uid === str(d.createdBy) || ctx.uid === str(d.confirmedBy) || ctx.uid === ownerOf(d)) return { ok: false, why: 'You prepared or confirmed this order, so someone else must approve it.' };
+    if ((Array.isArray(d.judgeUids) ? d.judgeUids.map(str) : []).includes(ctx.uid)) return { ok: false, why: 'You evaluated or recommended the quotation behind this order, or declared a conflict of interest, so someone else must approve it.' };
     const requesters = Array.isArray(d.requesterUids) ? (d.requesterUids as unknown[]).map(str) : [];
     if (requesters.includes(ctx.uid)) return { ok: false, why: 'You raised a requirement in this order, so someone else must approve it.' };
     if (steps(d).some((s) => s.status === 'approved' && s.by === ctx.uid)) return { ok: false, why: 'You approved an earlier level, so a different person must approve this one.' };
     return { ok: true, why: '' };
 }
+
+/** The supplier as it is today, not as it was when the order was checked. */
+async function needSupplier(ctx: OrgContext, d: Obj) {
+    const v = await getDoc(`${vendorsPath(ctx.orgId)}/${str(d.vendorId)}`), gap = supplierGaps(v?.data, !!v && bankVerified(v.data), today());
+    if (gap) throw new HttpError(409, gap);
+}
+/** Read again from the quotations: whoever judged the offers never approves the order. */
+async function needIndependent(ctx: OrgContext, d: Obj) {
+    const ids = Array.from(new Set(objs(d.lines).map((l) => str(l.quotationId)).filter(Boolean)));
+    for (const id of ids) {
+        const c = await getDoc(`${casesPath(ctx.orgId)}/${id}`);
+        if (c && judgesOf(c.data).includes(ctx.uid) && !bypass(ctx, 'prc.po.evaluator_independence')) throw new HttpError(403, `You evaluated or recommended ${str(c.data.number) || id}, or declared a conflict of interest, so someone else must approve this order.`);
+    }
+}
+/** Goods are received by people who neither bought nor approved them. */
+export const mayReceive = (ctx: OrgContext, d: Obj) => ctx.testMode === true || !orderHands(d).includes(ctx.uid);
 
 /** Who may see the quotes behind an order and its prices. The cost center owner always sees everything. */
 export interface Visibility {
@@ -766,6 +778,8 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
     else add('Cost', 'cost.budget', 'Within budget', over.length ? 'fail' : 'pass', over.length ? 'Request more budget for this order; it stays blocked until the budget is approved. ' + (over.length ? `Above the item budget (tolerance ${c.matchTolerancePct}%): line ${over.map((l) => l.no).join(', ')}.` : '') : 'Every line is within its budget.');
     const sourcing = resolveAuthority(authority, baseTotal);
     const shorts: string[] = [];
+    const { COMPETITION, strengthOf } = await import('./competition');
+    const unwaived: string[] = [];
     const lessCompetition: string[] = [];
     const waived: string[] = [];
     const waiverFails: string[] = [];
@@ -775,14 +789,14 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
         if (received < sourcing.sourcing.minQuotes && !isObj(o(d.data.recommendation).waiver) && !str(o(d.data.recommendation).shortfallReason)) shorts.push(`${str(d.data.number)} has ${received} quote(s)`);
         const waiver = o(o(d.data.recommendation).waiver);
         if (waiverBlock(d.data)) waiverFails.push(`${str(d.data.number)}: ${waiverBlock(d.data)}`);
-        else if (str(waiver.status) === 'approved') waived.push(`${str(d.data.number)} went ahead with ${Number(waiver.received) || received} of ${Number(waiver.required) || sourcing.sourcing.minQuotes} quote(s) on a waiver approved by ${str(waiver.approvedByName) || 'the chart of authority'}`);
+        else if (str(waiver.status) === 'approved') waived.push(`${str(d.data.number)} went ahead (${Array.isArray(waiver.gaps) && waiver.gaps.length ? waiver.gaps.map(str).join('; ') : `${Number(waiver.received) || received} of ${Number(waiver.required) || sourcing.sourcing.minQuotes} quotes`}) on an exception approved by ${str(waiver.approvedByName) || 'the chart of authority'}`);
         const mode = str(o(d.data.review).mode);
-        if ((COMPETITION[mode] ?? 0) < (COMPETITION[sourcing.sourcing.method] ?? 0)) lessCompetition.push(`${str(d.data.number)} was sourced by ${METHODS.find((m) => m.code === mode)?.label ?? mode}`);
+        if (strengthOf(d.data) < (COMPETITION[sourcing.sourcing.method] ?? 0)) { lessCompetition.push(`${str(d.data.number)} was sourced by ${METHODS.find((m) => m.code === mode)?.label ?? mode}`); if (str(waiver.status) !== 'approved') unwaived.push(str(d.data.number)); }
     }
-    if (shorts.length) waiverFails.push(`${shorts.join('; ')}. The standard asks for ${sourcing.sourcing.minQuotes}; request the fewer-quotes waiver on the quotation`);
-    if (waiverFails.length) add('Cost', 'cost.waiver', 'Fewer quotes approved', 'fail', `${waiverFails.join('; ')}.`);
-    else if (waived.length) add('Cost', 'cost.waiver', 'Fewer quotes approved', 'warn', `${waived.join('; ')}.`);
-    add('Cost', 'cost.sourcing', 'Sourcing follows the chart of authority', lessCompetition.length ? 'warn' : 'pass', lessCompetition.length ? `For ${orgCurrency} ${fmt(baseTotal)} the chart asks for ${sourcing.sourcing.methodLabel} and ${sourcing.sourcing.minQuotes} quote(s). ${lessCompetition.join('; ')}.` : `${sourcing.sourcing.methodLabel} with ${sourcing.sourcing.minQuotes} quote(s) is met.`);
+    if (shorts.length) waiverFails.push(`${shorts.join('; ')}. The standard asks for ${sourcing.sourcing.minQuotes}; request the exception on the quotation`);
+    if (waiverFails.length) add('Cost', 'cost.waiver', 'Exception to the chart of authority', 'fail', `${waiverFails.join('; ')}.`);
+    else if (waived.length) add('Cost', 'cost.waiver', 'Exception to the chart of authority', 'warn', `${waived.join('; ')}.`);
+    add('Cost', 'cost.sourcing', 'Sourcing follows the chart of authority', lessCompetition.length ? (unwaived.length ? 'fail' : 'warn') : 'pass', lessCompetition.length ? `For ${orgCurrency} ${fmt(baseTotal)} the chart asks for ${sourcing.sourcing.methodLabel} and ${sourcing.sourcing.minQuotes} quote(s). ${lessCompetition.join('; ')}.${unwaived.length ? ` Request the exception on ${unwaived.join(', ')} and have it approved first.` : ''}` : `${sourcing.sourcing.methodLabel} with ${sourcing.sourcing.minQuotes} quote(s) is met.`);
     if (baseTotal >= c.contractThreshold) add('Cost', 'cost.contract', 'Written contract', str(po.contractRef) ? 'pass' : 'fail', str(po.contractRef) ? `Contract reference ${str(po.contractRef)}.` : `Orders from ${orgCurrency} ${fmt(c.contractThreshold)} need a written contract. Enter its reference on the order.`);
     const since = addDays(today(), -c.splitOrderDays);
     const recent = orders.filter((p) => p.id !== id && str(p.data.vendorId) === str(po.vendorId) && ['pending_approval', ...PLACED].includes(str(p.data.status)) && (str(p.data.createdAt).slice(0, 10) >= since));
@@ -863,10 +877,15 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
     const creator = users.find((u) => u.id === str(po.createdBy)) ?? null;
     const route = baseTotal > 0 ? await approvalRoute(ctx.orgId, creator, routeAmount, authority, ctx.testMode === true) : null;
     if (route) add('Approval', 'approval.route', 'Approval route exists', route.problems.length ? (ctx.testMode === true ? 'warn' : 'fail') : 'pass', route.problems.length ? `${ctx.testMode === true ? 'Test mode: the organization super admin approves the unresolved levels. ' : ''}${route.problems.join(' ')}` : `${route.steps.map((s) => `${s.level} ${s.positionTitle}`).join(' then ')} will approve ${orgCurrency} ${fmt(baseTotal)}${routeAmount > baseTotal ? `, at the level of the combined ${orgCurrency} ${fmt(routeAmount)}` : ''}.`);
+    // Someone besides the people who bought, asked for or judged the offers must hold every approval level.
+    const taken = new Set([...caseDocs.flatMap((c) => (c ? judgesOf(c.data) : [])), str(po.createdBy), ownerOf(po), ...requesterIds(po)]);
+    const stuck = (route?.steps ?? []).filter((s) => s.positionCode !== 'TEST_MODE' && !(s.delegates ?? []).some((x) => !taken.has(x.uid)) && !users.some((u) => str(u.data.status) !== 'disabled' && !taken.has(u.id) && myPositions(u).includes(s.positionCode)));
+    if (stuck.length) add('Approval', 'approval.independent', 'An independent approver at every level', 'warn', `Everyone who holds ${stuck.map((s) => `${s.positionTitle} (level ${s.level})`).join(', ')} evaluated the offers, asked for or prepared this purchase. Appoint a delegate for that level, or it moves up when the time to approve runs out.`);
+    else if (route) add('Approval', 'approval.independent', 'An independent approver at every level', 'pass', 'Every level can be approved by someone who took no part in the purchase.');
     const unconfirmed = Array.from(new Set(lines.map((l) => str(l.requisitionId)))).length;
     add('Approval', 'approval.requisitions', 'Requisitions confirmed by their requesters', 'pass', `${unconfirmed} requisition(s), each confirmed by the person who raised the requirement.`);
 
-    return { checks, total, baseTotal, routeAmount, budgetGap: budgetGap && !covered, rules: { standard: rules.standard, entities: rules.entities }, fxRate, fxAsOf: fx.asOf, quoteBase, chargesTotal: overheads, grandTotal, grossGoods };
+    return { checks, judges: Array.from(new Set(caseDocs.flatMap((c) => (c ? judgesOf(c.data) : [])))), total, baseTotal, routeAmount, budgetGap: budgetGap && !covered, rules: { standard: rules.standard, entities: rules.entities }, fxRate, fxAsOf: fx.asOf, quoteBase, chargesTotal: overheads, grandTotal, grossGoods };
 }
 
 // ----- Sending -----
@@ -917,6 +936,7 @@ async function sendOrder(ctx: OrgContext, id: string, method: 'email' | 'print',
     return mutate(ctx, 'po', id, 'send', async (d) => {
         if (!(str(d.status) === 'open' || (str(d.status) === 'partial' && !!str(d.amendOf) && !str(d.sentAt)))) throw new HttpError(409, 'Only an approved order that has not been sent can be sent.');
         needLivePrices(ctx, d, 'sent');
+        await needSupplier(ctx, d);
         if (method === 'email') await emailOrder(ctx, d, id);
         const at = nowIso();
         return {
@@ -992,6 +1012,7 @@ async function alignPosting(ctx: OrgContext, po: Obj, given: Array<{ no: number;
  */
 export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 'procurement' | 'inventory', onlyLines?: Set<number>) {
     await needDeliverable(ctx.orgId, str(doc.data.vendorId), baseOf(doc.id));
+    if (orderHands(doc.data).includes(ctx.uid) && !bypass(ctx, 'prc.po.receiver_independence')) throw new HttpError(403, 'You bought or approved this order, so someone else must receive the goods.');
     if ((str(doc.data.poType) || poTypeOf(objs(doc.data.lines))) === 'service') throw new HttpError(409, 'Services are received by the requester and accepted by the cost center owner, not as a delivery.');
     if ((await versionsOf(ctx.orgId, baseOf(doc.id))).some((p) => p.id !== doc.id && str(p.data.status) === 'pending_approval')) throw new HttpError(409, 'An amendment of this order is in approval. Deliveries wait for its decision.');
     // The supplier may still be delivering against the version before: the receiver compares the goods with this one.
@@ -1787,7 +1808,7 @@ export const purchaseOrderRoutes = {
                     reopen: mgr && status === 'validated',
                     approve: ap.ok,
                     send: mgr && !o(d.maintenanceCancellationRequest).at && (status === 'open' || (status === 'partial' && !!str(d.amendOf) && !str(d.sentAt))),
-                    receive: can(ctx, 'PRC.po.receive') && DELIVERING.includes(status) && poType !== 'service' && !locked,
+                    receive: can(ctx, 'PRC.po.receive') && DELIVERING.includes(status) && poType !== 'service' && !locked && mayReceive(ctx, d),
                     cancel: (mgr && ['draft', 'validated', 'rejected'].includes(status)) || (can(ctx, 'PRC.po.approve') && ['open', 'sent'].includes(status) && !deliveries.length && !acc.owner && !newerInForce),
                     amend: mgr && ['open', 'sent', 'partial'].includes(status) && !newerInForce && !objs(d.receipts).some((r) => str(r.status) === 'submitted'),
                     reassign: (acc.owner || can(ctx, 'PRC.po.reassign')) && inForce(status) && !newerInForce,
@@ -2214,6 +2235,7 @@ export const purchaseOrderRoutes = {
                 result = await mutate(ctx, 'po', p.id, 'reassign', async (d) => {
                     if (!isOwner(ctx, d) && !can(ctx, 'PRC.po.reassign')) throw new HttpError(403, 'You cannot reassign this order.');
                     if (ownerOf(d) === toUid) throw new HttpError(409, 'That person is already responsible for this order.');
+                    if (objs(d.deliveries).some((x) => str(x.by) === toUid)) throw new HttpError(409, 'That person received goods of this order, so cannot also be responsible for it.');
                     if (steps(d).some((s) => s.status === 'approved' && s.by === toUid)) throw new HttpError(409, 'That person has approved this order, so cannot also be responsible for it.');
                     return { patch: { ownerUid: toUid, ownerName: nameOfUser(target) }, event: 'reassigned', note: `${str(d.ownerName) || str(d.createdByName)} to ${nameOfUser(target)}: ${reason}`.slice(0, 380), label: `Reassigned to ${nameOfUser(target)}` };
                 });
@@ -2282,6 +2304,7 @@ export const purchaseOrderRoutes = {
                         confirmedAt: at,
                         confirmedBy: ctx.uid,
                         confirmedByName: nameOfUser(ctx.me),
+                        judgeUids: again.judges,
                         validation: { ...val, ackReason: reason },
                         postingVerification: { at, by: ctx.uid, byName: nameOfUser(ctx.me), lines: objs(d.lines).map((l) => ({ no: Number(l.no), costCenterId: str(l.costCenterId), costCenterCode: str(l.costCenterCode), glCode: str(l.glCode) })) },
                         approval: { amount: base, steps: route.steps, authorityVersion: route.authorityVersion, startedAt: at },
@@ -2306,6 +2329,8 @@ export const purchaseOrderRoutes = {
                 const chk = approverCheck(ctx, d);
                 if (!chk.ok) throw new HttpError(403, chk.why || 'You cannot approve this order now.');
                 needLivePrices(ctx, d, 'approved');
+                await needSupplier(ctx, d);
+                await needIndependent(ctx, d);
                 await needClearId(ctx.orgId, str(d.vendorId));
                 await needNoComplaint(ctx.orgId, objs(d.lines).map((l) => str(l.quotationId)));
                 if (chk.testMode) bypass(ctx, 'prc.po.approver_authority');

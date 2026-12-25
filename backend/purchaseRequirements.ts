@@ -1,3 +1,4 @@
+import { onRecord } from './recordLock';
 import { adviseAccount } from './accountAdvice';
 import { plannedPurchaseStopped } from './purchaseEvents';
 import { isTest, testMark } from './testRecords';
@@ -22,7 +23,7 @@ import { KIND_LABEL, LINE_KINDS, OPEN_STATUSES, adopted, can, isSuper, kindOf, m
 
 // ---------------------------------------------------------------------------
 // Purchase requirements (REQ + 9 digits). Raised by any user, approved by the immediate manager, acknowledged by
-// procurement for offline quotation. No prices or quotes are held here; an item may carry an indicative budget.
+// procurement for the quotation. No prices or quotes are held here; an item may carry an indicative budget.
 //
 //   organizations/{org}/procurement_requirements/{REQ000000001}                the requirement, its items and history
 //   organizations/{org}/procurement_requirements/{id}/attachments/{attId}      one file each (PDF, JPEG, PNG, 450 KB)
@@ -185,7 +186,7 @@ function waitingOn(d: Obj): string {
         case 'approved':
             return 'Procurement';
         case 'acknowledged':
-            return 'Procurement (offline quotation)';
+            return 'Procurement';
         case 'returned_user':
             return str(d.requesterName) || 'Requester';
         default:
@@ -524,13 +525,7 @@ export async function prepareItem(ctx: OrgContext, l: Obj, no: number, options: 
 // ----- Writes -----
 
 async function lock<T>(ctx: OrgContext, id: string, fn: () => Promise<T>): Promise<T> {
-    const path = `organizations/${ctx.orgId}/procurement_requirement_locks/${id}`;
-    if (!(await writeDoc(path, { by: ctx.uid, at: nowIso() }, { exists: false }))) throw new HttpError(409, 'This requirement is being updated by someone else. Try again in a moment.');
-    try {
-        return await fn();
-    } finally {
-        await deleteDoc(path);
-    }
+    return onRecord(`organizations/${ctx.orgId}/procurement_requirement_locks/${id}`, ctx.uid, 'This requirement', fn);
 }
 
 async function load(ctx: OrgContext, body: Obj): Promise<{ id: string; doc: Doc }> {
@@ -1394,7 +1389,7 @@ export const purchaseRequirementRoutes = {
                 // Stock for a warehouse goes to procurement only after the stores have reviewed and released it.
                 const gate = storesGate(d);
                 if (gate && !bypass(ctx, 'prc.requirement.stores_release')) throw new HttpError(409, gate);
-                return { patch: { status: 'acknowledged', acknowledgedBy: ctx.uid, acknowledgedAt: nowIso() }, note: '', label: 'Acknowledged: offline quotation started' };
+                return { patch: { status: 'acknowledged', acknowledgedBy: ctx.uid, acknowledgedAt: nowIso() }, note: '', label: 'Acknowledged: the quotation started' };
             });
         }),
     ],

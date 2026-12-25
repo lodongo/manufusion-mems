@@ -1,3 +1,4 @@
+import { bankKey } from '../../backend/vendors.ts';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { PDFDocument } from 'pdf-lib';
@@ -21,7 +22,8 @@ seed(r, { status: 'active', name: 'Buyer company', currencyCode: 'KES', modules:
 seed(r + '/structure/LE01', { level: 'legal_entity', code: 'LE01', name: 'Entity', parentId: '', attributes: { currencyCode: 'KES' } });
 seed(r + '/structure/CC01', { level: 'cost_center', code: 'CC01', name: 'Packing', parentId: 'LE01', attributes: {} });
 seed('reference/currencies', { items: [{ code: 'KES', name: 'Shilling', unitsPerUsd: 100 }] });
-seed(r + '/vendors/V1', { legalName: 'Supplier One', status: 'approved', currencyCode: 'KES', contact: { email: 'sales@s.test' } });
+const bank = { bankName: 'Test Bank', branch: 'Main', accountName: 'Supplier One', accountNumber: '000111222', swift: '' };
+seed(r + '/vendors/V1', { legalName: 'Supplier One', status: 'approved', currencyCode: 'KES', contact: { email: 'sales@s.test' }, bank, bankVerification: { key: bankKey(bank), by: 'BANKER' } });
 for (const c of ['ROL_MGR', 'ROL_DIR']) seed(r + '/positions/' + c, { code: c, title: c, status: 'active' });
 const { getAuthority } = await import('../../backend/procurementPolicy.ts');
 const base = await getAuthority(org), levels = base.levels.map((l, i) => ({ ...l, positionCode: i % 2 ? 'ROL_DIR' : 'ROL_MGR' }));
@@ -113,7 +115,7 @@ assert.match(mails.at(-1).subject, /replaces V1/); assert.match(mails.at(-1).htm
 view = await pub('supplier/desk/load', { token: t3, session: s });
 assert.deepEqual([view.order.id, view.order.replaces, view.order.changes[0].changes[0].to, view.versions[1].label], [B, 1, '1 EA', 'Replaced by V2'], 'the first link shows the new version');
 assert.equal((await pub('supplier/desk/answer', { token: t3, session: s, ...me, action: 'confirm', version: A })).code, 409, 'a replaced version cannot be confirmed');
-await assert.rejects(() => (async () => { const { recordDelivery } = await import('../../backend/purchaseOrders.ts'); await recordDelivery(ctx('BUYER', {}), snapshot(r + '/procurement_orders/' + B), {}, 'procurement'); })(), /has not confirmed V2/);
+await assert.rejects(() => (async () => { const { recordDelivery } = await import('../../backend/purchaseOrders.ts'); await recordDelivery(ctx('OTHER', {}), snapshot(r + '/procurement_orders/' + B), {}, 'procurement'); })(), /has not confirmed V2/);
 assert.equal((await pub('supplier/desk/answer', { token: t3, session: s, ...me, action: 'confirm', version: B })).code, 200);
 assert.match((await call('orders/get', 'BUYER', { id: B })).supplier.label, /confirmed V2/);
 
