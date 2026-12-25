@@ -22,7 +22,7 @@ export const CATALOGUE_POSTING_CROSSWALK:readonly CataloguePostingLink[]=[
  row('materials','NON_STOCK_PURCHASE',['GR_DIRECT'],'LIVE','RETAIN','Direct to a cost centre under an approved PO line GL; do not invent an inventory receipt.'),
  row('materials','STOCK_ISSUE',['GI_CC','GI_WO'],'CONDITIONAL','REASSIGN','GI_WO uses approved WO maintenanceTypeCode including MAI-006 breakdown, task and cost nature; GI_CC is the non-WO route.'),
  row('materials','GOODS_RECEIPT_INVOICE_CLEARING',['AP_INVOICE'],'LIVE','RETAIN','The approved supplier invoice clears GR/IR for the receipts it covers and credits supplier payables.'),
- row('materials','CONSIGNMENT_OR_IN_TRANSIT',['TRF_OUT','TRF_IN'],'REVIEW_GAP','ADD_HANDLER','Warehouse transfer handlers are planned; supplier-owned consignment must not be recognised merely because stock moved.'),
+ row('materials','CONSIGNMENT_OR_IN_TRANSIT',['TRF_OUT','TRF_IN'],'CONDITIONAL','RETAIN','Transfers between own warehouses post through stock in transit; supplier-owned consignment must not be recognised merely because stock moved.'),
  row('materials','INVENTORY_WRITE_DOWN',['INV_WRITEOFF'],'PLANNED','ADD_HANDLER','Permanent write-down versus stock-count adjustments need distinct approved accounting treatments.'),
  row('materials','INVENTORY_ALLOWANCE',[],'REVIEW_GAP','ADD_HANDLER','Inventory provisions/allowances are not equivalent to an actual stock write-off.'),
  row('materials','PURCHASE_PRICE_VARIANCE',['AP_INVOICE'],'LIVE','RETAIN','Matched supplier invoice posts the difference against the approved purchase price variance GL; no second separate material posting.'),

@@ -226,6 +226,9 @@ import { setupAssistantRoutes } from './setupAssistant';
 import { accountAdviceRoutes } from './accountAdvice';
 import { currencyViewRoutes } from './currencyView';
 import { connectionRoutes } from './connections';
+import { movementRuleRoutes } from './stockMovement';
+import { stockTransferRoutes } from './stockTransfers';
+import { productionOrderRoutes } from './productionOrders';
 import { accessCoverageRoutes } from './accessCoverage';
 import { auditSealRoutes } from './auditSeal';
 import { recordTrailRoutes } from './recordTrail';
@@ -1841,6 +1844,9 @@ export const handler = router(recordWiredRoutes({
     ...accountAdviceRoutes,
     ...currencyViewRoutes,
     ...connectionRoutes,
+    ...movementRuleRoutes,
+    ...stockTransferRoutes,
+    ...productionOrderRoutes,
     ...accessCoverageRoutes,
     ...auditSealRoutes,
     ...recordTrailRoutes,

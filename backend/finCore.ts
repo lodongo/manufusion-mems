@@ -606,6 +606,9 @@ export const ROLES: Array<{ code: string; label: string; statement: 'BS' | 'PL';
     { code: 'PETTY_CASH', label: 'Petty cash', statement: 'BS', required: false, note: 'Debited by an approved top-up, credited by checked petty cash receipts.' },
     { code: 'MAINT_LABOUR', label: 'Maintenance labour (internal)', statement: 'PL', required: false, note: 'Debited at work order closure with its internal labour (actual hours × approved costing rate), on the work order cost center.' },
     { code: 'MAINT_LABOUR_APPLIED', label: 'Maintenance labour applied (recovery)', statement: 'PL', required: false, note: 'Credited at work order closure: internal labour charged to work orders, offsetting the payroll cost it came from.' },
+    { code: 'IN_TRANSIT', label: 'Stock in transit', statement: 'BS', required: false, note: 'Debited when a transfer leaves a warehouse, credited when it arrives, is lost or comes back.' },
+    { code: 'WIP', label: 'Work in progress', statement: 'BS', required: false, note: 'Debited with the material issued to production, credited with the output at planned cost. Closing an order clears its balance.' },
+    { code: 'PRODUCTION_VARIANCE', label: 'Production cost difference', statement: 'PL', required: false, note: 'The balance of a production order when it is closed: material price, material use and rejected units.' },
     { code: 'PRICE_VARIANCE', label: 'Purchase price and charges variance', statement: 'PL', required: false, note: 'Difference between an approved supplier invoice (excluding VAT) and the goods received at the order price: freight, duty, clearing and price differences.' },
 ];
 export const TXNS: Array<{ code: string; label: string; debit: string; credit: string; live: boolean; taxStage: string; source: string }> = [
@@ -630,6 +633,13 @@ export const TXNS: Array<{ code: string; label: string; debit: string; credit: s
     { code: 'SADV_CLEAR', label: 'Supplier advance set against an invoice', debit: 'Supplier payable', credit: 'SUPPLIER_ADVANCE ± FX_GAIN_LOSS', live: true, taxStage: '', source: 'Supplier invoice posting' },
     { code: 'PTC_SPEND', label: 'Petty cash expense', debit: 'Voucher GL account', credit: 'PETTY_CASH', live: true, taxStage: '', source: 'Checked petty cash receipts' },
     { code: 'PTC_TOPUP', label: 'Petty cash top-up', debit: 'PETTY_CASH', credit: 'BANK', live: true, taxStage: '', source: 'Approved petty cash top-up' },
+    { code: 'TRF_OUT', label: 'Stock transfer sent', debit: 'IN_TRANSIT', credit: 'INVENTORY', live: true, taxStage: '', source: 'Approved transfer between warehouses' },
+    { code: 'TRF_IN', label: 'Stock transfer received', debit: 'INVENTORY', credit: 'IN_TRANSIT', live: true, taxStage: '', source: 'Receipt of a transfer' },
+    { code: 'TRF_BACK', label: 'Stock transfer back in the sending warehouse', debit: 'INVENTORY', credit: 'IN_TRANSIT', live: true, taxStage: '', source: 'Approved decision on missing goods' },
+    { code: 'TRF_LOSS', label: 'Stock lost on a transfer', debit: 'STOCK_DIFF', credit: 'IN_TRANSIT', live: true, taxStage: '', source: 'Approved decision on missing goods' },
+    { code: 'MFG_ISSUE', label: 'Material issued to production (and its returns)', debit: 'WIP', credit: 'INVENTORY', live: true, taxStage: '', source: 'Released production order' },
+    { code: 'MFG_OUTPUT', label: 'Production output to stock', debit: 'INVENTORY', credit: 'WIP', live: true, taxStage: '', source: 'Production order output' },
+    { code: 'MFG_VAR', label: 'Production cost difference', debit: 'PRODUCTION_VARIANCE (loss) / WIP (gain)', credit: 'WIP (loss) / PRODUCTION_VARIANCE (gain)', live: true, taxStage: '', source: 'Closing a production order' },
     { code: 'AR_INVOICE', label: 'Customer invoice (Accounts Receivable)', debit: 'Customer receivable', credit: 'Revenue + VAT_OUTPUT', live: false, taxStage: 'sale', source: 'Accounts Receivable (not built yet)' },
 ];
 export const TXN_LABEL: Record<string, string> = Object.fromEntries(TXNS.map((t) => [t.code, t.label]));

@@ -46,7 +46,7 @@ export interface Instance {
     note?: string;
 }
 
-export const RECEIPT_TYPES = ['GOODS_RECEIPT', 'GR_STOCK', 'PO_RECEIPT', 'STOCK_RECEIPT', 'TRANSFER_IN', 'STOCK_TRANSFER_IN'];
+export const RECEIPT_TYPES = ['GOODS_RECEIPT', 'GR_STOCK', 'PO_RECEIPT', 'STOCK_RECEIPT', 'TRANSFER_IN', 'STOCK_TRANSFER_IN', 'PRODUCTION_OUTPUT'];
 
 /** Movement kind of a posted journal entry (quantity is the change in physical stock), or null if it is not demand-related. */
 export function classify(type: string, qty: number): Kind | null {
