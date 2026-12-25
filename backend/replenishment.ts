@@ -355,7 +355,7 @@ export async function planMaterial(orgId: string, materialId: string, warehouseI
         if (!mods.prc) return finish('skipped', 'Procurement must be adopted to raise purchase requirements for replenishment.', numbers);
         const line = lineFor(material, wh, warehouseId, result, params, method, channel, stock.available, open.qty);
         // The account Finance set for this category; the planner sees it when verifying.
-        const account = await adviseAccount(orgId, { costCenterId: warehouseId, categoryCode: str(line.categoryCode), previous: false }).catch(() => null);
+        const account = await adviseAccount(orgId, { costCenterId: warehouseId, categoryCode: str(line.categoryCode), type: 'material', previous: false }).catch(() => null);
         if (account?.code) Object.assign(line, { glCode: account.code, glName: account.name, glBasis: account.basis });
         if (openId) {
             const path = `${requirementsPath(orgId)}/${openId}`;

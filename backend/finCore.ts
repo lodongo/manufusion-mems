@@ -748,7 +748,23 @@ export async function linkedWorkOrderGl(orgId:string,line:Obj){
     return !!prior&&str(prior.glCode)===str(line.glCode)&&!!str(ref.taskId)&&str(ref.woCode)===str(o(req.data.maintenanceSource).woCode)&&/^WO[0-9]{8}(_[1-9][0-9]*)?$/.test(str(ref.woCode));
 }
 
-export async function choosableAccounts(orgId: string, ccId: string): Promise<{ le: Unit; accounts: Account[] }> {
+/**
+ * The account a receipt will post to whatever anybody chooses: the stock account of a warehouse, or assets received.
+ * Empty when Finance has not mapped it, or when the line is charged to the account on the line itself.
+ */
+export async function receiptAccount(orgId: string, line: { costCenterId: string; type: string; categoryCode: string }, map: Mapping): Promise<string> {
+    const at = { costCenterId: line.costCenterId };
+    try {
+        if (line.type === 'asset') return roleAccount(map, 'ASSET_CLEARING', '', { ...at, event: 'GR_ASSET' });
+        if (line.type === 'material' && (await getDoc(`organizations/${orgId}/warehouses/${line.costCenterId}`))) return roleAccount(map, 'INVENTORY', line.categoryCode, { ...at, event: 'GR_STOCK' });
+    } catch { /* Finance has not mapped it yet */ }
+    return '';
+}
+/** Accounts Finance approved for purchase lines on a cost center (transaction "Purchase line"), for one category or all. */
+export const purchaseRuleAccounts = (m: Mapping, ccId: string, categoryCode?: string): Set<string> =>
+    new Set((m.rules ?? []).filter((r) => r.enabled && r.event === 'PUR_LINE' && (!r.costCenterId || r.costCenterId === ccId) && (categoryCode === undefined || !r.categoryCode || r.categoryCode === categoryCode)).map((r) => r.account));
+
+export async function choosableAccounts(orgId: string, ccId: string, categoryCode = ''): Promise<{ le: Unit; accounts: Account[]; map: Mapping }> {
     const units = await unitsOf(orgId);
     const cc = units.get(ccId);
     if (!cc || cc.level !== 'cost_center') throw new HttpError(400, 'Choose a cost center first.');
@@ -764,17 +780,20 @@ export async function choosableAccounts(orgId: string, ccId: string): Promise<{ 
     const integratedEligibility = !!master?.accounts.length && master.accounts.every(a => typeof a.usedInProcurement === 'boolean');
     const selectableFromMaster = new Set((master?.accounts ?? []).filter(a => a.usedInProcurement === true && a.pendingFinanceApproval !== true).map(a => a.code));
     const orgCodes=new Set((await orgGlCatalogue(orgId,master)).accounts.map(a=>str(a.code)));
+    // An account Finance approved for this category here is open for it, also when the cost center has no list of its own.
+    const byRule = categoryCode ? purchaseRuleAccounts(map, ccId, categoryCode) : new Set<string>();
     const accounts = Array.from(chart.values()).filter((a) => a.status === 'active' && a.postable && !sys.has(a.code) && orgCodes.has(a.code)
-        && (!integratedEligibility || selectableFromMaster.has(a.code))
-        && ccAllowsUserGl(fin.glConfigured,fin.allowedGl,a.code,a.statement));
-    return { le, accounts: accounts.sort((a, b) => a.code.localeCompare(b.code)) };
+        && (byRule.has(a.code) || ((!integratedEligibility || selectableFromMaster.has(a.code))
+        && ccAllowsUserGl(fin.glConfigured,fin.allowedGl,a.code,a.statement))));
+    return { map, le, accounts: accounts.sort((a, b) => a.code.localeCompare(b.code)) };
 }
 /** Throws with a plain reason unless the GL account may be used on this cost center. */
-export async function checkChosenGl(orgId: string, ccId: string, glCode: string, at = ''): Promise<{ code: string; name: string; leId: string }> {
-    const { le, accounts } = await choosableAccounts(orgId, ccId);
+export async function checkChosenGl(orgId: string, ccId: string, glCode: string, at = '', line?: { type: string; categoryCode: string }): Promise<{ code: string; name: string; leId: string }> {
+    const { le, accounts, map } = await choosableAccounts(orgId, ccId, line?.categoryCode);
+    if (line && glCode && glCode === (await receiptAccount(orgId, { ...line, costCenterId: ccId }, map))) return { code: glCode, name: (await chartOf(orgId, le.id)).get(glCode)?.name ?? '', leId: le.id };
     const a = accounts.find((x) => x.code === glCode);
     if (a) return { code: a.code, name: a.name, leId: le.id };
-    if (!accounts.length) throw new HttpError(409, `${at}${le.code} ${le.name} has no GL accounts available: the MEMS GL account master may not be loaded yet. Ask MEMS support.`);
+    if (!accounts.length) throw new HttpError(409, `${at}Finance has not opened a GL account for this cost center and category yet.`);
     throw new HttpError(400, `${at}GL account ${glCode || '(none)'} is not an approved, open account for this cost center in ${le.code}. Choose one from the list.`);
 }
 
@@ -952,7 +971,8 @@ export async function preparePosting(ctx: OrgContext, input: PostInput): Promise
     if (!input.lines.length || input.lines.length > 300) throw new HttpError(400, 'A journal entry needs 1 to 300 lines.');
     const [map, glTxn] = await Promise.all([mappingOf(orgId, input.leId), glTxnRemovals(orgId, input.leId)]);
     const sys = systemAccounts(map);
-    const ccCache = new Map<string, CcFin>();
+    const ccCache = new Map<string, CcFin>(), ruleCache = new Map<string, Set<string>>();
+    const ruleAccounts = (cc: string) => { let s = ruleCache.get(cc); if (!s) ruleCache.set(cc, s = purchaseRuleAccounts(map, cc)); return s; };
     // Transactions that may post this entry (from the posting catalogue). An account or cost center that has had all of
     // them explicitly removed or switched off (approved changes) refuses the line. Unknown types are not restricted.
     const txnCodes = POSTING_EVENTS.find((x) => x.event === input.type)?.codes ?? [];
@@ -980,7 +1000,7 @@ export async function preparePosting(ctx: OrgContext, input: PostInput): Promise
             const f = ccCache.get(cc.id) ?? (await ccFinOf(orgId, cc.id));
             ccCache.set(cc.id, f);
             if (f.status !== 'open') throw new HttpError(409, `Cost center ${cc.code} ${cc.name} is ${CC_STATUS[f.status] ?? f.status}.`);
-            if (!l[workOrderAccount] && !sys.has(acc.code) && !ccAllowsUserGl(f.glConfigured,f.allowedGl,acc.code,acc.statement)) throw new HttpError(409, `GL account ${acc.code} is not allowed on cost center ${cc.code}.`);
+            if (!l[workOrderAccount] && !sys.has(acc.code) && !ccAllowsUserGl(f.glConfigured,f.allowedGl,acc.code,acc.statement) && !ruleAccounts(cc.id).has(acc.code)) throw new HttpError(409, `GL account ${acc.code} is not allowed on cost center ${cc.code}.`);
             if (txnCodes.length && txnCodes.every((c) => f.txnOff.includes(c))) throw new HttpError(409, `${txnCodes.join(' / ')} is switched off for cost center ${cc.code} ${cc.name}.`);
             ccCode = cc.code;
             ccName = cc.name;

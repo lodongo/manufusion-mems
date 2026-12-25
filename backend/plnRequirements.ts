@@ -492,7 +492,7 @@ export const plnRequirementRoutes = {
                     // Without a choice every line takes the account Finance set for its category.
                     const accounts = new Set<string>(), without: string[] = [], byCategory = new Map<string, Awaited<ReturnType<typeof adviseAccount>> | null | undefined>();
                     if (!code) for (const l of lines) {
-                        const m = await getDoc(`${root(ctx.orgId)}/materials/${l.materialId}`), cat = str(m?.data.categoryCode), a = byCategory.has(cat) ? byCategory.get(cat) : await adviseAccount(ctx.orgId, { costCenterId: warehouseId, categoryCode: cat }).catch(() => null);
+                        const m = await getDoc(`${root(ctx.orgId)}/materials/${l.materialId}`), cat = str(m?.data.categoryCode), a = byCategory.has(cat) ? byCategory.get(cat) : await adviseAccount(ctx.orgId, { costCenterId: warehouseId, categoryCode: cat, type: 'material' }).catch(() => null);
                         byCategory.set(cat, a);
                         if (a?.code) accounts.add(a.code); else without.push(l.number);
                     }

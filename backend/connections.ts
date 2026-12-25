@@ -79,7 +79,9 @@ export async function runChecks(orgId: string): Promise<Check[]> {
     add({ id: 'on_hold', from: 'Accounts payable', to: 'Procurement', name: 'Invoices do not stay on hold', who: 'Accounts payable', perm: 'FIN.ap.capture', link: 'fin_ap/invoices' }, held.length, held.filter((i) => age(str(i.data.createdAt)) >= limits.holdDays).map((i) => ({ ref: i.id, title: str(i.data.vendorName), why: `On hold for ${age(str(i.data.createdAt))} days.`, link: `fin_ap/invoices/${i.id}` })));
     const entities = Array.from(units.values()).filter((u) => u.level === 'legal_entity' && u.status !== 'inactive'), roles = ['INVENTORY', 'GRIR', 'ASSET_CLEARING', 'FIXED_ASSET', 'SUPPLIER_PAYABLE', 'BANK', 'VAT_INPUT', 'PRICE_VARIANCE', 'WHT_PAYABLE', 'SUPPLIER_ADVANCE', 'FX_GAIN_LOSS', 'PETTY_CASH'], gaps: Issue[] = [], cats: Issue[] = [];
     const bought = new Map<string, { name: string; ccs: Set<string> }>();
-    for (const l of [...placed, ...open].flatMap((x) => objs(x.data.lines))) if (str(l.categoryCode)) { const c = bought.get(str(l.categoryCode)) ?? { name: str(l.categoryName), ccs: new Set<string>() }; c.ccs.add(str(l.costCenterId)); bought.set(str(l.categoryCode), c); }
+    // Stock and assets use the stock and clearing accounts, which are checked above.
+    const stores = new Set((await at('warehouses')).map((w) => w.id)), ownAccount = (l: Obj) => str(l.type) !== 'asset' && !(str(l.type) === 'material' && stores.has(str(l.costCenterId)));
+    for (const l of [...placed, ...open].flatMap((x) => objs(x.data.lines))) if (str(l.categoryCode) && ownAccount(l)) { const c = bought.get(str(l.categoryCode)) ?? { name: str(l.categoryName), ccs: new Set<string>() }; c.ccs.add(str(l.costCenterId)); bought.set(str(l.categoryCode), c); }
     let live = 0; const stockRoles = ['IN_TRANSIT', 'WIP', 'PRODUCTION_VARIANCE', 'STOCK_DIFF'], stockGaps: Issue[] = [];
     for (const e of mods.FIN ? entities : []) {
         const [ent, map] = await Promise.all([entityOf(orgId, e.id), mappingOf(orgId, e.id)]);

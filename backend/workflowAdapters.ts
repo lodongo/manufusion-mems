@@ -50,6 +50,25 @@ const requirements: Adapter = {
     },
 };
 
+/** A purchase waits for an account only Finance can set. Finance sees the category and cost center, not the private draft. */
+const requirementAccounts: Adapter = {
+    key: 'prc.requirement_account', module: 'Finance', label: 'Account for a purchase',
+    collection: (org) => `${root(org)}/procurement_requirements`, statuses: ['draft', 'returned_user'],
+    routes: /^org\.(procurement\.req|fin\.(mapping|cc|requests?|approvals?))/,
+    link: 'fin_gl/mapping', linkLabel: 'Finance › GL accounts › Mapping',
+    ref: (id) => id, title: (id) => `GL account needed for ${id}`, by: lastBy,
+    async stage(env, id, d) {
+        const waiting = objs(d.lines).filter((l) => !str(l.glCode) && !o(l.maintenanceSource).woCode && l.glResolutionRequired !== true);
+        if (!waiting.length) return null;
+        const { adviseAccount } = await import('./accountAdvice');
+        const left: Obj[] = [];
+        for (const l of waiting) { const a = await adviseAccount(env.orgId, { costCenterId: str(l.costCenterId), categoryCode: str(l.categoryCode), type: str(l.type) }).catch(() => null); if (!a?.code && !a?.open) left.push(l); }
+        if (!left.length) return stage(`ready|${waiting.map((l) => str(l.no)).join(',')}`, 'The GL account is open. Complete and submit the requirement', only(env, str(d.requesterUid)), { link: 'purchase_requirements', linkLabel: 'Procurement › Purchase requirements' });
+        const of = (l: Obj) => `${str(l.categoryName)} on ${str(l.costCenterCode)} ${str(l.costCenterName)}`.trim();
+        return stage(`set|${Array.from(new Set(left.map((l) => `${str(l.categoryCode)}@${str(l.costCenterId)}`))).sort().join(',')}`.slice(0, 200), 'Set the account for this category, or open accounts for the cost center', async () => (await Promise.all(left.slice(0, 1).map((l) => env.who((p) => env.at(p, 'FIN.mapping.manage', str(l.costCenterId))))))[0], { details: Array.from(new Set(left.map(of))).slice(0, 6).map((value) => ({ label: 'Needed for', value })) });
+    },
+};
+
 const orders: Adapter = {
     key: 'prc.order', module: 'Procurement', label: 'Purchase order',
     collection: (org) => `${root(org)}/procurement_orders`, statuses: ['pending_approval', 'returned', 'open', 'sent', 'partial'],
@@ -977,7 +996,7 @@ const hrRules: Adapter = {
 };
 
 export const ADAPTERS: Adapter[] = [
-    requirements, orders, requisitions, vendors, screenings, conduct, investmentBuying, connections, assetReceipts, tenders, tenderInterests, complaints, agreements, serviceTerms, serviceJobs, serviceHours, renewals, invited, supplierEvaluations,
+    requirements, requirementAccounts, orders, requisitions, vendors, screenings, conduct, investmentBuying, connections, assetReceipts, tenders, tenderInterests, complaints, agreements, serviceTerms, serviceJobs, serviceHours, renewals, invited, supplierEvaluations,
     apDoc('fin.ap_invoice', 'ap_invoices', 'Supplier invoice', 'FIN.ap.approve'),
     apDoc('fin.ap_payment', 'ap_payments', 'Supplier payment', 'FIN.ap.payapprove'),
     apDoc('fin.receipt_adjustment', 'receipt_adjustments', 'Receipt adjustment', 'FIN.receipt.approve'),

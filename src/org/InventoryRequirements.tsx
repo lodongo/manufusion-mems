@@ -403,12 +403,12 @@ function DetailView({ id }: { id: string }) {
     const toolbar = <Segmented label='Requirement view' value={tab} onChange={setTab} options={[{ value: 'review', label: 'Review' }, { value: 'trace', label: 'Trace' }, { value: 'dashboard', label: 'Dashboard' }]} />;
     if (tab !== 'review')
         return (
-            <Screen title={data.number} eyebrow={`Requirements · ${data.sourceLabel}`} subtitle={`${data.statusLabel}${data.woCode ? ` · ${data.woCode}` : ''}`} onBack={() => navigate(BASE)} toolbar={toolbar}>
+            <Screen number title={data.number} subtitle={`${data.sourceLabel} · ${data.statusLabel}${data.woCode ? ` · ${data.woCode}` : ''}`} onBack={() => navigate(BASE)} toolbar={toolbar}>
                 <RequirementTrace id={id} view={tab} />
             </Screen>
         );
     return (
-        <Screen title={data.number} eyebrow={`Requirements · ${data.sourceLabel}`} subtitle={`${data.statusLabel}${data.woCode ? ` · ${data.woCode}` : ''}`} onBack={() => navigate(BASE)} toolbar={toolbar}>
+        <Screen number title={data.number} subtitle={`${data.sourceLabel} · ${data.statusLabel}${data.woCode ? ` · ${data.woCode}` : ''}`} onBack={() => navigate(BASE)} toolbar={toolbar}>
             {notice && <Alert tone='success'>{notice}</Alert>}
             {data.queue === 'released' && <Alert tone='success'>Released by {data.releasedBy || 'the stores'}{data.releasedAt ? `, ${fmtDate(data.releasedAt)}` : ''}.</Alert>}
             {data.positions.map((p) => (

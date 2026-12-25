@@ -113,7 +113,7 @@ async function approverFor(ctx: OrgContext, user: Doc | null | undefined): Promi
     const route = await approverRoute(ctx, user);
     // Platform testing override: the organization super admin stands in for a missing manager.
     if (route.problem && bypass(ctx, 'prc.requirement.manager_route')) {
-        return { ...route, managerPosition: route.managerPosition || 'TEST_MODE', managerTitle: `${route.managerTitle || 'Manager'} (test mode: organization super admin)`, holders: Math.max(route.holders, 1), problem: '' };
+        return { ...route, managerPosition: route.managerPosition || 'TEST_MODE', managerTitle: route.managerTitle || 'Manager', holders: Math.max(route.holders, 1), problem: '' };
     }
     return route;
 }
@@ -330,8 +330,18 @@ export function missingOf(line: Obj): string[] {
         if (v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0)) out.push(str(a.name));
     }
     if (cleanText(line.technical).length < 10) out.push('Technical notes');
+    if (!str(line.glCode) && line.glResolutionRequired !== true) out.push('GL account from Finance');
     if (str(line.dateRequired) < today()) out.push('Date required (it has passed)');
     return out;
+}
+
+/** Items saved before Finance set their account get it as soon as it exists. */
+async function withAccounts(orgId: string, lines: Obj[]): Promise<Obj[]> {
+    return Promise.all(lines.map(async (l) => {
+        if (str(l.glCode) || isObj(l.maintenanceSource)) return l;
+        const a = await adviseAccount(orgId, { costCenterId: str(l.costCenterId), categoryCode: str(l.categoryCode), type: str(l.type) }).catch(() => null);
+        return a?.code ? { ...l, glCode: a.code, glName: a.name, glBasis: a.basis } : l;
+    }));
 }
 
 // ----- Validation of one item -----
@@ -377,7 +387,7 @@ async function refsOf(ctx: OrgContext) {
     };
 }
 
-export async function prepareItem(ctx: OrgContext, l: Obj, no: number, options: { deferMissingReplenishmentGl?: boolean; workOrder?:boolean } = {}): Promise<Obj> {
+export async function prepareItem(ctx: OrgContext, l: Obj, no: number, options: { deferMissingReplenishmentGl?: boolean; workOrder?:boolean; /** A draft may wait for the account Finance must set; it cannot be submitted without one. */ draft?: boolean } = {}): Promise<Obj> {
     const at = `Item ${no}: `;
     const refs = await refsOf(ctx);
     const type = str(l.type) as LineKind;
@@ -424,14 +434,16 @@ export async function prepareItem(ctx: OrgContext, l: Obj, no: number, options: 
     }
     if (!cc) throw new HttpError(400, `${at}choose a cost center that you have access to.`);
     // Without a choice, the account Finance set for the category is used, then the one last approved for it.
-    const advice = await adviseAccount(ctx.orgId, { costCenterId: cc.id, categoryCode, workOrder: options.workOrder, previous: !str(l.glCode) }).catch((e) => { if (str(l.glCode) || options.deferMissingReplenishmentGl) return null; throw e; });
-    const glCode = str(l.glCode) || (advice?.code ?? '');
-    if (!glCode && !options.deferMissingReplenishmentGl) throw new HttpError(400, `${at}choose the GL account. ${advice?.why ?? ''}`.trim());
+    const advice = await adviseAccount(ctx.orgId, { costCenterId: cc.id, categoryCode, type, workOrder: options.workOrder, previous: !str(l.glCode) }).catch((e) => { if (str(l.glCode) || options.deferMissingReplenishmentGl) return null; throw e; });
+    // Stock and assets always carry the account their receipt posts to, so the requirement, the order and the ledger agree.
+    const waits = options.draft === true && !!advice && !advice.code && !advice.open;
+    const glCode = waits ? '' : advice?.fixed ? advice.code : str(l.glCode) || (advice?.code ?? '');
+    if (!glCode && !waits && !options.deferMissingReplenishmentGl) throw new HttpError(400, `${at}choose the GL account. ${advice?.why ?? ''}`.trim());
     const glRule = advice?.basis === 'finance' ? advice.code : '';
     if (glRule && glRule !== glCode && !options.workOrder && refs.policy.accountRule === 'require') throw new HttpError(400, `${at}Finance set account ${glRule} (${advice!.name}) for this category. Use it, or ask Finance to change the rule.`);
     // Only accounts approved in the chart of the cost center's legal entity, open, and allowed for the cost center.
     const glDeferred = options.deferMissingReplenishmentGl === true && mayDeferReplenishmentGl(ctx, glCode);
-    const glOk = glDeferred ? null : options.workOrder ? await checkWorkOrderGl(ctx.orgId,cc.id,glCode,at) : await checkChosenGl(ctx.orgId, cc.id, glCode, at);
+    const glOk = glDeferred || waits ? null : options.workOrder ? await checkWorkOrderGl(ctx.orgId,cc.id,glCode,at) : await checkChosenGl(ctx.orgId, cc.id, glCode, at, { type, categoryCode });
 
     // Family and catalogue entry (dropdowns down to the technical attributes).
     const asked = str(l.source);
@@ -1082,7 +1094,7 @@ export const purchaseRequirementRoutes = {
             // Only accounts approved in the chart of the chosen cost center's legal entity (and its account list). Type to search or browse.
             const ccId = str(ctx.body.costCenterId);
             if (!ccId) return { items: [], tree: [], needCostCenter: true };
-            const { accounts } = await choosableAccounts(ctx.orgId, ccId);
+            const { accounts } = await choosableAccounts(ctx.orgId, ccId, str(ctx.body.purchaseCategory).slice(0, 60));
             const cat = str(ctx.body.categoryCode).slice(0, 60);
             const sub = str(ctx.body.subcategoryCode).slice(0, 60);
             if (ctx.body.tree === true) {
@@ -1155,7 +1167,7 @@ export const purchaseRequirementRoutes = {
                     const top = lines.reduce((m, l) => Math.max(m, Number(l.no) || 0), 0);
                     no = Math.floor(top / ITEM_STEP) * ITEM_STEP + ITEM_STEP;
                 }
-                const line = await prepareItem(ctx, ctx.body, no);
+                const line = await prepareItem(ctx, ctx.body, no, { draft: true });
                 const previous=lines.find(l=>Number(l.no)===given);
                 if(isObj(previous?.maintenanceSource)){const keys=['type','source','requirement','technical','categoryCode','subcategoryCode','familyCode','materialId','warehouseId','quantity','uomCode','attributes'];for(const key of keys)if(JSON.stringify(previous[key]??null)!==JSON.stringify(line[key]??null))throw new HttpError(409,'Maintenance technical scope must be changed by controlled reassessment of the originating task.');line.maintenanceSource=previous.maintenanceSource;}
                 const next = [...lines.filter((l) => Number(l.no) !== no), line].sort((a, b) => Number(a.no) - Number(b.no));
@@ -1224,7 +1236,7 @@ export const purchaseRequirementRoutes = {
             if (approver.problem) throw new HttpError(409, approver.problem);
             const policy = await buyingPolicy(ctx.orgId);
             return mutate(ctx, ctx.body, 'submit', EDITABLE, async (d) => {
-                const lines = objs(d.lines);
+                const lines = await withAccounts(ctx.orgId, objs(d.lines));
                 if (!lines.length) throw new HttpError(400, 'Add at least one item before submitting.');
                 const gaps = lines.map((l) => ({ no: Number(l.no), missing: missingOf(l) })).filter((x) => x.missing.length);
                 if (gaps.length)
@@ -1234,7 +1246,7 @@ export const purchaseRequirementRoutes = {
                 const verify = verificationProblems(lines.map((l) => ({ key: String(Number(l.no)), costCenterId: str(l.costCenterId), glCode: str(l.glCode) })), ctx.body.posting);
                 if (verify.length) throw new HttpError(409, verify.join(' '));
                 const at = nowIso();
-                const routing = { requesterPosition: approver.position, approverPosition: approver.managerPosition, approverTitle: approver.managerTitle, submittedAt: at, policyVersion: policy.version,
+                const routing = { lines, requesterPosition: approver.position, approverPosition: approver.managerPosition, approverTitle: approver.managerTitle, submittedAt: at, policyVersion: policy.version,
                     postingVerification: { at, by: ctx.uid, lines: lines.map((l) => ({ no: Number(l.no), costCenterId: str(l.costCenterId), costCenterCode: str(l.costCenterCode), glCode: str(l.glCode) })) } };
                 const event = str(d.status) === 'draft' ? 'submitted' : 'resubmitted';
                 if (!requirementNeedsApproval(policy.requirementApproval, lines.map((l) => numOf(l.budget)))) {
@@ -1297,7 +1309,7 @@ export const purchaseRequirementRoutes = {
             const f = flags(ctx, d);
             return {
                 ...row(d, id),
-                lines: objs(d.lines)
+                lines: (f.edit ? await withAccounts(ctx.orgId, objs(d.lines)) : objs(d.lines))
                     .map((l): Obj => ({ ...l, urgency: urgencyOf(str(l.urgency)), ...(f.edit ? { missing: missingOf(l), complete: missingOf(l).length === 0 } : {}) }))
                     .sort((a, b) => Number(a.no) - Number(b.no)),
                 attachments: objs(d.attachments).map((a) => ({ id: str(a.id), name: str(a.name), type: str(a.type), lineNo: a.lineNo ?? null, size: Number(a.size) || 0, uploadedAt: str(a.uploadedAt), uploadedBy: str(a.uploadedBy) })),
