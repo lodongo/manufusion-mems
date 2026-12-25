@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Download } from 'lucide-react';
 import { publicPost } from '../lib/backend';
 import { SelectField, Alert, Field, TextArea } from '../components/ui';
@@ -10,6 +10,7 @@ import { FilePick } from '../org/PoExtras';
 import { SupplierWork, type WorkData } from './SupplierWork';
 import { OnboardView, RenewView, type OnboardData, type RenewItem } from './SupplierOnboard';
 import type { Upload } from '../org/fileTools';
+import { heldSession, keepSession } from '../lib/supplierSession';
 
 // Public page of a supplier: its purchase order, always in the version in force, or a request to keep its prices.
 
@@ -168,8 +169,9 @@ function ConductView({ d, send, problem, busy, onError }: { d: Loaded; send: Sen
 export default function SupplierDeskPage({ token }: { token: string }) {
     const [intro, setIntro] = useState<Intro | null>(null);
     const [error, setError] = useState('');
-    const [sent, setSent] = useState(false);
-    const [code, setCode] = useState('');
+    const from = useMemo(() => heldSession(token), [token]);
+    const [sent, setSent] = useState(!!from);
+    const [code, setCode] = useState(from?.code ?? '');
     const [busy, setBusy] = useState(false);
     // Kept in memory only: closing the page ends the session.
     const [session, setSession] = useState('');
@@ -181,6 +183,7 @@ export default function SupplierDeskPage({ token }: { token: string }) {
         try { await fn(); } catch (e) { const m = messageOf(e); setError(m); if (/session has ended/i.test(m)) { setSession(''); setData(null); setSent(false); setCode(''); } } finally { setBusy(false); }
     };
     const load = async (s: string) => setData(await publicPost<Loaded>(`${API}/load`, { token, session: s }));
+    useEffect(() => { if (from?.session) void act(async () => { await load(from.session); setSession(from.session); }); }, [from]);
     const send: Send = (body) => act(async () => { try { await publicPost(`${API}/answer`, { token, session, ...body }); } finally { await load(session); } });
     const post: Post = (body) => publicPost(`${API}/answer`, { token, session, ...body }), reload = () => load(session);
     const copy = (version: string) => void act(async () => { const c = await publicPost<Issued>(`${API}/copy`, { token, session, version }); setCopied(c); await savePdf(c.data, c.name); });
@@ -193,10 +196,10 @@ export default function SupplierDeskPage({ token }: { token: string }) {
             {error && <Alert tone='error'>{error}</Alert>}
             {!intro ? !error && <Spinner /> : <>
                 <GateIntro heading={intro.supplier}>{intro.kind === 'onboard' ? `${intro.buyer} invites you to register. Have your registration, tax and bank details ready.` : intro.kind === 'renew' ? `${intro.buyer} needs a current document from you.` : intro.kind === 'conduct' ? `${intro.buyer} asks its suppliers to sign its code of conduct.` : intro.kind === 'order' ? 'Here you see the order in the version in force, and confirm it.' : `${intro.buyer} asks if you can keep your prices.`} We send a one-time code to {intro.email} to make sure it is you.</GateIntro>
-                {!sent ? <Button className='w-full' busy={busy} onClick={() => void act(async () => { await publicPost(`${API}/code`, { token }); setSent(true); })}>Send me the code</Button> : <>
+                {!sent ? <Button className='w-full' busy={busy} onClick={() => void act(async () => { const r = await publicPost<{ code?: string }>(`${API}/code`, { token }); setSent(true); setCode(r.code ?? ''); })}>Send me the code</Button> : <>
                     <Field label='Code from the email' inputMode='numeric' autoComplete='one-time-code' maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} />
-                    <Button className='w-full' busy={busy} disabled={code.length !== 6} onClick={() => void act(async () => { const r = await publicPost<{ session: string }>(`${API}/verify`, { token, code }); await load(r.session); setSession(r.session); })}>Continue</Button>
-                    <Button className='w-full' variant='secondary' disabled={busy} onClick={() => void act(async () => { setCode(''); await publicPost(`${API}/code`, { token }); })}>Send a new code</Button>
+                    <Button className='w-full' busy={busy} disabled={code.length !== 6} onClick={() => void act(async () => { const r = await publicPost<{ session: string }>(`${API}/verify`, { token, code }); await load(r.session); keepSession(token, r.session); setSession(r.session); })}>Continue</Button>
+                    <Button className='w-full' variant='secondary' disabled={busy} onClick={() => void act(async () => { setCode(''); const r = await publicPost<{ code?: string }>(`${API}/code`, { token }); setCode(r.code ?? ''); })}>Send a new code</Button>
                 </>}
                 <OnlyYou>This link is for your company only. Do not forward it.</OnlyYou>
             </>}

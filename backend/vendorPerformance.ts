@@ -34,7 +34,7 @@ const need = (ctx: OrgContext) => { if (!can(ctx, 'PRC.vendors.view') && !can(ct
 export async function rulesOf(orgId: string): Promise<ScoreRules> { return readRules((await getDoc(settingsPath(orgId)))?.data); }
 
 interface Books { orders: Doc[]; cases: Doc[]; invoices: Doc[]; returns: Doc[]; evals: Doc[]; jobs: Doc[]; sheets: Doc[] }
-async function booksOf(orgId: string): Promise<Books> {
+export async function booksOf(orgId: string): Promise<Books> {
     const at = (c: string) => listDocs(`organizations/${orgId}/${c}`), real = (l: Doc[]) => l.filter((d) => d.data.testRecord !== true);
     const [orders, cases, invoices, returns, evals, jobs, sheets] = await Promise.all([at('procurement_orders'), at('procurement_quotations'), at('ap_invoices'), at('supplier_returns'), at('srm_evaluations'), listDocs(jobsPath(orgId)), listDocs(sheetsPath(orgId))]);
     return { orders: real(orders), cases: real(cases), invoices: real(invoices), returns: real(returns), evals, jobs: real(jobs), sheets: real(sheets) };
@@ -78,7 +78,7 @@ export function measuresOf(b: Books, from: string, to: string, r: ScoreRules, da
     for (const [id, e] of last) addMeasure(of(id).evaluation, num(e.data.finalScore), 100);
     return out;
 }
-const none = () => Object.fromEntries(KPI_KEYS.map((k) => [k, { good: 0, of: 0, count: 0 }])) as Record<KpiKey, Measure>;
+export const noMeasures = () => Object.fromEntries(KPI_KEYS.map((k) => [k, { good: 0, of: 0, count: 0 }])) as Record<KpiKey, Measure>;
 function periodIn(ctx: OrgContext) { const p = periodOf(str(ctx.body.period) || '365d', str(ctx.body.from), str(ctx.body.to), today()); if ('error' in p) throw new HttpError(400, p.error); return p; }
 async function vendorAt(ctx: OrgContext) { need(ctx); const v = /^VND\d{6}$/.test(str(ctx.body.id)) ? await getDoc(`${vendorsPath(ctx.orgId)}/${str(ctx.body.id)}`) : null; if (!v || ['draft', 'cancelled'].includes(str(v.data.status))) throw new HttpError(404, 'Supplier not found.'); return v; }
 
@@ -88,9 +88,9 @@ export const vendorPerformanceRoutes = {
     'POST /api/org/procurement/vendors/performance': [
         orgRoute('org.procurement.vendors.performance', 'PRC.vendors.view', async (ctx) => {
             const v = await vendorAt(ctx), p = periodIn(ctx), r = await rulesOf(ctx.orgId), b = await booksOf(ctx.orgId), day = today();
-            const now = scoreOf(measuresOf(b, p.from, p.to, r, day).get(v.id) ?? none(), r), before = p.prevFrom ? scoreOf(measuresOf(b, p.prevFrom, p.prevTo, r, p.prevTo).get(v.id) ?? none(), r) : null;
+            const now = scoreOf(measuresOf(b, p.from, p.to, r, day).get(v.id) ?? noMeasures(), r), before = p.prevFrom ? scoreOf(measuresOf(b, p.prevFrom, p.prevTo, r, p.prevTo).get(v.id) ?? noMeasures(), r) : null;
             // Six steps back, each as long as a month, to show the direction.
-            const trend = Array.from({ length: 6 }, (_, i) => { const at = new Date(`${day.slice(0, 7)}-01T00:00:00Z`); at.setUTCMonth(at.getUTCMonth() - (5 - i)); const from = at.toISOString().slice(0, 10), end = new Date(at); end.setUTCMonth(end.getUTCMonth() + 1); end.setUTCDate(0); const to = end.toISOString().slice(0, 10) > day ? day : end.toISOString().slice(0, 10); return { month: from.slice(0, 7), score: scoreOf(measuresOf(b, from, to, r, to).get(v.id) ?? none(), r).score }; });
+            const trend = Array.from({ length: 6 }, (_, i) => { const at = new Date(`${day.slice(0, 7)}-01T00:00:00Z`); at.setUTCMonth(at.getUTCMonth() - (5 - i)); const from = at.toISOString().slice(0, 10), end = new Date(at); end.setUTCMonth(end.getUTCMonth() + 1); end.setUTCDate(0); const to = end.toISOString().slice(0, 10) > day ? day : end.toISOString().slice(0, 10); return { month: from.slice(0, 7), score: scoreOf(measuresOf(b, from, to, r, to).get(v.id) ?? noMeasures(), r).score }; });
             await record(ctx, 'org.procurement.vendor.performance.view', v.id, p.label);
             return { period: p, score: now, before: before ? { score: before.score, kpis: Object.fromEntries(before.kpis.map((k) => [k.key, k.pct])) } : null, trend, bands: { good: r.good, watch: r.watch }, confirmDays: r.confirmDays };
         }),
@@ -101,7 +101,7 @@ export const vendorPerformanceRoutes = {
             const p = periodIn(ctx), r = await rulesOf(ctx.orgId), [b, vendors, lens] = await Promise.all([booksOf(ctx.orgId), listDocs(vendorsPath(ctx.orgId)), lensOf(ctx)]), day = today(), own = str(ctx.org.data.currencyCode), m = measuresOf(b, p.from, p.to, r, day), prev = p.prevFrom ? measuresOf(b, p.prevFrom, p.prevTo, r, p.prevTo) : null;
             const money = can(ctx, 'PRC.po.view') || can(ctx, 'PRC.po.manage') || can(ctx, 'PRC.po.approve');
             const items = vendors.filter((v) => ['approved', 'suspended'].includes(str(v.data.status)) && v.data.testRecord !== true).map((v) => {
-                const s = scoreOf(m.get(v.id) ?? none(), r), was = prev ? scoreOf(prev.get(v.id) ?? none(), r).score : null, mine = b.orders.filter((x) => str(x.data.vendorId) === v.id && PLACED.includes(str(x.data.status)) && (!p.from || orderDateOf(x.data) >= p.from) && (!p.to || orderDateOf(x.data) <= p.to));
+                const s = scoreOf(m.get(v.id) ?? noMeasures(), r), was = prev ? scoreOf(prev.get(v.id) ?? noMeasures(), r).score : null, mine = b.orders.filter((x) => str(x.data.vendorId) === v.id && PLACED.includes(str(x.data.status)) && (!p.from || orderDateOf(x.data) >= p.from) && (!p.to || orderDateOf(x.data) <= p.to));
                 return { id: v.id, name: str(v.data.legalName), status: str(v.data.status), classLabel: str(v.data.classLabel), riskLabel: str(v.data.riskLabel), score: s.score, band: s.band, measured: s.measured, before: was, change: s.score !== null && was !== null ? Math.round((s.score - was) * 10) / 10 : null, ...Object.fromEntries(s.kpis.map((k) => [k.key, k.pct])), orders: mine.length, value: money ? Math.round(mine.reduce((t, x) => t + (lens.to(num(x.data.grandTotal) || num(x.data.total), str(x.data.currency) || own, orderDateOf(x.data)) ?? 0), 0)) : null };
             }).sort((a, x) => (x.score ?? -1) - (a.score ?? -1));
             await record(ctx, 'org.procurement.vendor.performance.list', '', `${items.length} supplier(s), ${p.label}`);

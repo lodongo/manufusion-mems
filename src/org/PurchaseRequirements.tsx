@@ -1302,13 +1302,14 @@ function Detail({ id }: { id: string }) {
         },
         {
             label: 'Acknowledge',
-            show: c.acknowledge,
+            show: c.acknowledge && !data.toSource?.length,
             run: () => confirm.ask({ title: `Acknowledge ${id}`, message: 'You confirm that procurement has taken this requirement over.', confirmLabel: 'Acknowledge' }, act(`${API}/acknowledge`, {}, 'Acknowledged.')),
         },
         {
             label: 'Start quotation',
             show: !!data.toSource?.length,
-            run: () => confirm.ask({ title: `Start a quotation for ${id}`, message: `${data.toSource?.length} item(s) go into a new quotation.`, confirmLabel: 'Start quotation' }, async () => {
+            run: () => confirm.ask({ title: `Start a quotation for ${id}`, message: `${c.acknowledge ? 'You take it over for procurement. ' : ''}${data.toSource?.length} item(s) go into a new quotation.`, confirmLabel: 'Start quotation' }, async () => {
+                if (c.acknowledge) await callBackend(`${API}/acknowledge`, { id, expectedVersion: data.version });
                 const out = await callBackend<{ id: string }>('/api/org/procurement/quotes/create', { requirementId: id, lineNos: data.toSource });
                 navigate(`organization_home/procurement_quotations/${out.id}`);
             }),

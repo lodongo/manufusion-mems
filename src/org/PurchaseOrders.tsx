@@ -3,7 +3,7 @@ import { ChangeBuyType } from './BuyTypes';
 import type { BuyClass } from '../shared/purchaseKinds';
 import {RefreshCw} from 'lucide-react';
 import {WorkspaceViewPicker} from '../components/WorkspaceViewPicker';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CheckCircle2, Paperclip, Info, Plus, Send, Settings, ShieldAlert, XCircle, AlertTriangle, BarChart3, BookOpen } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
@@ -1158,6 +1158,9 @@ function OrderDetail({ id }: { id: string }) {
     const [notes, setNotes] = useState<string | null>(null);
     const confirm = useConfirm();
     const lines = useMemo(() => data?.lines ?? [], [data]);
+    // One tap: the checks run, and when nothing fails the order goes on to confirmation.
+    const [submitNext, setSubmitNext] = useState(false), onward = useRef<() => void>(() => undefined);
+    useEffect(() => { if (submitNext && data?.can.confirm) { setSubmitNext(false); onward.current(); } }, [submitNext, data]);
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Order not found.'}</Alert>;
     const po = data;
@@ -1178,6 +1181,7 @@ function OrderDetail({ id }: { id: string }) {
         try {
             const out = await callBackend<{ fails: number; warns: number }>(`${API}/orders/validate`, { id });
             setTab('validation');
+            setSubmitNext(!out.fails);
             done(out.fails ? `Validation found ${out.fails} failure(s). Fix them, then validate again.` : `Validated with ${out.warns} warning(s).`);
         } catch (e) {
             setProblem(messageOf(e));
@@ -1197,6 +1201,7 @@ function OrderDetail({ id }: { id: string }) {
             },
             async (reason) => call('confirm', { acknowledge: true, reason, ...postingOf(po.lines, poKey) }, 'Confirmed and sent for approval.')
         );
+    onward.current = confirmOrder;
     const approve = () =>
         confirm.ask(
             {
@@ -1237,7 +1242,7 @@ function OrderDetail({ id }: { id: string }) {
 
     const primary = c.validate ? (
         <Button busy={busy} onClick={() => void validate()}>
-            Validate
+            Check and submit
         </Button>
     ) : c.confirm ? (
         <Button onClick={confirmOrder}>Confirm</Button>

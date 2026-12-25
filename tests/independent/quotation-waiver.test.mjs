@@ -35,5 +35,5 @@ test('UI: waiver card with approve/reject and the step to make requisitions', ()
     assert.match(ui, /function WaiverCard/);
     assert.match(ui, /Request approval/);
     assert.match(ui, /I accept the risk of buying with less competition/);
-    assert.match(ui, /requisitions\/create', \{ quotationId: c\.id \}/);
+    assert.match(ui, /makeRequisition\(c\.id\)/);
 });

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Plus, Save, Trash2 } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { Alert, Field, SelectField } from '../components/ui';
-import { Badge, Button, Spinner, useLoad } from '../admin/kit';
+import { Toggle, Badge, Button, Spinner, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
 import { messageOf, useConfirm } from '../components/screen';
 import StepNav from '../components/StepNav';
@@ -169,6 +169,8 @@ interface Sourcing {
     minQuotes: number;
     minEvaluators: number;
     justification: boolean;
+    document: boolean;
+    secondCheck: boolean;
 }
 interface Approval {
     from: number;
@@ -348,6 +350,8 @@ export function AuthorityTiers() {
                                 <Field id={`s-q-${i}`} label='Quotes or bids needed' type='number' inputMode='numeric' min={data.locked.minQuotes} max='20' hint={`Never fewer than ${data.locked.minQuotes} without an approved waiver.`} disabled={!canManage} value={String(b.minQuotes)} onChange={(e) => patchSourcing(i, { minQuotes: num(e.target.value) })} />
                                 <Field id={`s-e-${i}`} label='People who evaluate' type='number' inputMode='numeric' min='1' max='20' disabled={!canManage} value={String(b.minEvaluators)} onChange={(e) => patchSourcing(i, { minEvaluators: num(e.target.value) })} />
                             </div>
+                            <div className='flex min-h-11 items-center justify-between gap-3 text-sm text-ink'><span>A second person checks figures the buyer enters</span><Toggle label='A second person checks figures the buyer enters' disabled={!canManage} checked={b.secondCheck} onChange={(secondCheck) => patchSourcing(i, { secondCheck })} /></div>
+                            <div className='flex min-h-11 items-center justify-between gap-3 text-sm text-ink'><span>The supplier&apos;s document must be attached</span><Toggle label="The supplier's document must be attached" disabled={!canManage} checked={b.document} onChange={(document) => patchSourcing(i, { document })} /></div>
                             {b.method === 'single_source' && <p className='text-xs text-muted'>A written justification is required for single or sole source buying.</p>}
                         </section>
                     ))}

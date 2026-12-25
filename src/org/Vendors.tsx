@@ -5,6 +5,7 @@ import { SupplierRelationshipDashboard } from './SupplierEvaluation';
 import { VendorOrders } from './VendorOrders';
 import { VendorAgreements } from './VendorAgreements';
 import { InviteCard, InvitePage, RenewCard, type OnboardingState, type Renewal } from './VendorInvite';
+import { AccessCard } from './SupplierAccess';
 import { VendorHistory, VendorPerformance } from './SupplierPerformance';
 import { TermsList } from './ServiceTerms';
 import { navigate } from '../lib/route';
@@ -1156,6 +1157,7 @@ function Detail({ id, start }: { id: string; start?: string }) {
             {v.returnReason && <Alert tone='warn'>{v.returnReason}</Alert>}
             {tab === 'overview' && v.onboarding && ['draft', 'returned'].includes(v.status) && <InviteCard id={v.id} on={v.onboarding} can={c.invite ?? null} onDone={(m) => { setNotice(m); reload(); }} />}
             {tab === 'overview' && ['approved', 'suspended'].includes(v.status) && <RenewCard id={v.id} renewals={v.renewals ?? []} documents={v.documents} can={!!c.renew} onDone={(m) => { setNotice(m); reload(); }} />}
+            {tab === 'overview' && ['approved', 'suspended'].includes(v.status) && <AccessCard vendorId={v.id} />}
             {v.suspendReason && <Alert tone='error'>Suspended: {v.suspendReason}</Alert>}
             {c.blocked && <Alert tone='info'>{c.blocked}</Alert>}
             {tab === 'performance' && <VendorPerformance vendorId={v.id} />}

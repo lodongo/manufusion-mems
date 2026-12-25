@@ -7,7 +7,7 @@ import { messageOf } from '../components/screen';
 import { FilePick } from '../org/PoExtras';
 import { ConductText } from './SecureGate';
 import type { Upload } from '../org/fileTools';
-import { heldSession } from '../lib/supplierSession';
+import { heldSession, keepSession } from '../lib/supplierSession';
 import { navigate } from '../lib/route';
 
 // Public page: a supplier enters its own quotation through the secure link in the invitation. No MEMS account.
@@ -23,7 +23,7 @@ interface Opt { code: string; label: string }
 interface QLine { no: number; bid?: boolean; unitPrice?: number; quantity?: number; leadTimeDays?: number | null; compliance?: string; note?: string }
 interface Saved { ref: string; date: string; validUntil: string; currency: string; paymentTermsCode: string; incotermCode: string; leadTimeDays: number | null; warrantyMonths: number | null; vatIncluded: boolean | null; notes: string; charges: Array<{ code: string; basis: string; value: number; note: string }>; lines: QLine[]; attachments: Array<{ id: string; name: string }>; submission: number }
 interface Msg { id: string; kind: string; text: string; at: string; answer: string; answeredAt: string; mine: boolean }
-interface Loaded { messages: Msg[]; questionsUntil: string; rfp: { criteria: Array<{ code: string; label: string; weight: number }>; techWeight: number; passMark: number; technical: { answers: Record<string, string>; files: Array<{ id: string; name: string }> } | null } | null; conduct?: Array<{ title: string; text: string }> | null; declined?: boolean; validityDays?: number; buyer: string; supplier: string; number: string; closingAt: string; closed: boolean; sealed: boolean; currencies: Array<{ code: string; name: string }>; currency: string; paymentTerms: Opt[]; incoterms: Opt[]; chargeTypes: Array<{ code: string; label: string; kind: string }>; maxFiles: number; lines: Array<{ no: number; item: string; description: string; quantity: number; unit: string; dateRequired: string }>; quote: Saved | null }
+interface Loaded { documentNeeded?: boolean; messages: Msg[]; questionsUntil: string; rfp: { criteria: Array<{ code: string; label: string; weight: number }>; techWeight: number; passMark: number; technical: { answers: Record<string, string>; files: Array<{ id: string; name: string }> } | null } | null; conduct?: Array<{ title: string; text: string }> | null; declined?: boolean; validityDays?: number; buyer: string; supplier: string; number: string; closingAt: string; closed: boolean; sealed: boolean; currencies: Array<{ code: string; name: string }>; currency: string; paymentTerms: Opt[]; incoterms: Opt[]; chargeTypes: Array<{ code: string; label: string; kind: string }>; maxFiles: number; lines: Array<{ no: number; item: string; description: string; quantity: number; unit: string; dateRequired: string }>; quote: Saved | null }
 
 function Closing({ at }: { at: string }) {
     const [, tick] = useState(0);
@@ -92,7 +92,7 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
         d.rfp && d.rfp.criteria.some((c) => (tech[c.code] ?? '').trim().length < 20) ? 'Every technical answer (20 characters or more)' : '', d.rfp && !noPrices ? 'Your confirmation that the technical part has no price' : '',
         !f.ref.trim() ? 'Your quotation number' : '', !f.date || f.date > today() ? 'Quotation date' : '', !f.validUntil || f.validUntil < f.date ? 'Valid until' : '', !f.paymentTermsCode ? 'Payment terms' : '', f.leadTimeDays === '' ? 'Delivery time' : '',
         !lines.some((l) => l.bid) ? 'A price for at least one item' : '', lines.some((l) => l.bid && (!num(l.unitPrice) || !num(l.quantity))) ? 'Price and quantity of every item you quote' : '', charges.some((c) => !c.code || !num(c.value)) ? 'Kind and amount of every tax or charge' : '',
-        f.vat === 'yes' && charges.some((c) => c.code === 'VAT') ? 'VAT only once: it is already in your prices' : '', !keep.length && !given.length ? 'Your quotation document' : '',
+        f.vat === 'yes' && charges.some((c) => c.code === 'VAT') ? 'VAT only once: it is already in your prices' : '', d.documentNeeded && !keep.length && !given.length ? 'Your quotation document' : '',
         d.conduct && (!agree || signer.trim().length < 3) ? 'The code of conduct with your name' : '',
     ].filter(Boolean);
     const decline = async () => { setBusy(true); setProblem(''); try { await publicPost(`${API}/decline`, { token, session, name: signer, reason: why }); setOut('done'); } catch (e) { setProblem(messageOf(e)); } finally { setBusy(false); } };
@@ -170,7 +170,7 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
                         <TextArea label='Notes, optional' value={f.notes} maxLength={600} onChange={(e) => set({ notes: e.target.value })} />
                     </section>
                     <section className='space-y-2 rounded-2xl border border-line bg-panel p-4'>
-                        <h2 className='text-sm font-semibold text-ink'>Your quotation document *</h2>
+                        <h2 className='text-sm font-semibold text-ink'>{d.documentNeeded ? 'Your quotation document *' : 'Your quotation document, optional'}</h2>
                         {(q?.attachments ?? []).filter((a) => keep.includes(a.id)).map((a) => <div key={a.id} className='flex items-center justify-between text-sm text-ink'><span className='min-w-0 truncate'>{a.name}</span><button type='button' aria-label={`Remove ${a.name}`} onClick={() => setKeep(keep.filter((x) => x !== a.id))} className='flex h-11 w-11 items-center justify-center text-muted'><Trash2 className='h-4 w-4' /></button></div>)}
                         {files.map((x, i) => <FilePick key={i} label={`Document ${i + 1}`} value={x} onPick={(u) => setFiles(files.map((y, k) => (k === i ? u : y)))} onError={setProblem} />)}
                         {files.length + keep.length < d.maxFiles && <Button variant='secondary' onClick={() => setFiles([...files, null])}><Plus className='h-4 w-4' /> Another document</Button>}
@@ -200,8 +200,9 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
 export default function SupplierQuotePage({ token }: { token: string }) {
     const [intro, setIntro] = useState<Intro | null>(null);
     const [error, setError] = useState('');
-    const [sent, setSent] = useState(false);
-    const [code, setCode] = useState('');
+    const test = useMemo(() => heldSession(token), [token]);
+    const [sent, setSent] = useState(!!test);
+    const [code, setCode] = useState(test?.code ?? '');
     const [busy, setBusy] = useState(false);
     // The session lives in memory only: closing the page ends it.
     const [session, setSession] = useState('');
@@ -210,9 +211,8 @@ export default function SupplierQuotePage({ token }: { token: string }) {
     useEffect(() => { publicPost<Intro>(`${API}/open`, { token }).then(setIntro).catch((e) => setError(messageOf(e))); }, [token]);
     const act = async (fn: () => Promise<void>) => { setBusy(true); setError(''); try { await fn(); } catch (e) { setError(messageOf(e)); } finally { setBusy(false); } };
     const load = (s: string) => publicPost<Loaded>(`${API}/load`, { token, session: s }).then(setData);
-    // Opened from a test purchase: already signed in, with a way back to it.
-    const test = useMemo(() => heldSession(token), [token]);
-    useEffect(() => { if (test) void act(async () => { await load(test.session); setSession(test.session); }); }, [test]);
+    // Opened from the portal or from a test purchase: the code is on its way or already given, with a way back.
+    useEffect(() => { if (test?.session) void act(async () => { await load(test.session); setSession(test.session); }); }, [test]);
     const head = data ?? intro;
     return (
         <div className='relative flex h-[100dvh] flex-col overflow-hidden bg-page text-ink'>
@@ -221,7 +221,7 @@ export default function SupplierQuotePage({ token }: { token: string }) {
                     <p className='truncate text-xs text-brandsoft'>{head?.buyer ?? 'Request for quotation'}</p>
                     <h1 className='truncate text-lg font-semibold'>{head ? `Quotation ${head.number}` : 'Request for quotation'}</h1>
                     {head && <Closing at={head.closingAt} />}
-                    {test && <Button className='mt-2' variant='secondary' onClick={() => navigate(test.back)}>Back to the quotation</Button>}
+                    {test && <Button className='mt-2' variant='secondary' onClick={() => navigate(test.back)}>{test.backLabel}</Button>}
                 </div>
             </header>
             {receipt ? (
@@ -230,7 +230,7 @@ export default function SupplierQuotePage({ token }: { token: string }) {
                     <h2 className='text-base font-semibold'>Your quotation is received</h2>
                     <p className='text-sm text-soft'>Submission {receipt.submission}, {new Date(receipt.at).toLocaleString()}</p>
                     <p className='rounded-xl border border-line p-3 font-mono text-sm'>Receipt {receipt.receipt}</p>
-                    <p className='text-xs text-muted'>Keep this receipt. You can come back with the same link and change your quotation until closing.</p>
+                    <p className='text-xs text-muted'>Keep this receipt. You can change your quotation until closing.</p>
                     <Button className='w-full' onClick={() => void act(async () => { await load(session); setReceipt(null); })}>Look at it again</Button>
                 </main>
             ) : data && session ? (
@@ -242,12 +242,12 @@ export default function SupplierQuotePage({ token }: { token: string }) {
                     {!intro ? !error && <Spinner /> : intro.closed && !intro.clarify ? <Alert tone='warn'>Quotations have closed. Late quotations are not accepted.</Alert> : (
                         <>
                             <ShieldCheck className='h-10 w-10 text-brand' />
-                            <div><h2 className='text-base font-semibold'>{intro.supplier}</h2><p className='text-sm text-soft'>{intro.clarify ? `${intro.buyer} asks you to clarify your offer.` : `${intro.buyer} invites you to quote.`} We send a one-time code to {intro.email} to make sure it is you.</p></div>
-                            {!sent ? <Button className='w-full' busy={busy} onClick={() => void act(async () => { await publicPost(`${API}/code`, { token }); setSent(true); })}>Send me the code</Button> : (
+                            <div><h2 className='text-base font-semibold'>{intro.supplier}</h2><p className='text-sm text-soft'>{intro.clarify ? `${intro.buyer} asks you to clarify your offer.` : `${intro.buyer} invites you to quote.`} {sent ? 'The code went to' : 'We send a one-time code to'} {test?.sentTo ?? intro.email}{sent ? '. It works for 10 minutes.' : ' to make sure it is you.'}</p></div>
+                            {!sent ? <Button className='w-full' busy={busy} onClick={() => void act(async () => { const r = await publicPost<{ code?: string }>(`${API}/code`, { token }); setSent(true); setCode(r.code ?? ''); })}>Send me the code</Button> : (
                                 <>
                                     <Field label='Code from the email' inputMode='numeric' autoComplete='one-time-code' maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} />
-                                    <Button className='w-full' busy={busy} disabled={code.length !== 6} onClick={() => void act(async () => { const r = await publicPost<{ session: string }>(`${API}/verify`, { token, code }); await load(r.session); setSession(r.session); })}>Continue</Button>
-                                    <Button className='w-full' variant='secondary' disabled={busy} onClick={() => void act(async () => { setCode(''); await publicPost(`${API}/code`, { token }); })}>Send a new code</Button>
+                                    <Button className='w-full' busy={busy} disabled={code.length !== 6} onClick={() => void act(async () => { const r = await publicPost<{ session: string }>(`${API}/verify`, { token, code }); await load(r.session); keepSession(token, r.session); setSession(r.session); })}>Continue</Button>
+                                    <Button className='w-full' variant='secondary' disabled={busy} onClick={() => void act(async () => { setCode(''); const r = await publicPost<{ code?: string }>(`${API}/code`, { token }); setCode(r.code ?? ''); })}>Send a new code</Button>
                                 </>
                             )}
                             <p className='flex items-center gap-2 text-xs text-muted'><Lock className='h-4 w-4 shrink-0' /> This link is for your company only. Do not forward it.</p>

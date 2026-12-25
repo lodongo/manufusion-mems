@@ -8,6 +8,8 @@ import { downloadDataUrl } from '../lib/xlsx';
 import { SignedCopyButton } from './SignedCopy';
 import TestPurchase from './TestPurchase';
 import { holdSession } from '../lib/supplierSession';
+import Sheet from '../components/Sheet';
+import { CodeBig, CopyLine } from './SupplierAccess';
 import PriceValidity from './PriceValidity';
 import { Alert, Field, SelectField, TextArea, SearchField } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
@@ -199,6 +201,8 @@ interface Quote {
     lines: QuoteLine[];
     tech: { preference?: string; note?: string; byName?: string };
     attachments: FileMeta[];
+    rule?: { document: boolean; secondCheck: boolean };
+    mayVerify?: boolean;
     total: number;
     base: number | null;
     gross?: number;
@@ -600,7 +604,7 @@ function QuoteForm({ c, vendorId, options, onClose, onSaved }: { c: CaseOut; ven
             }
         >
             {problem && <Alert tone='error'>{problem}</Alert>}
-            <Alert tone='info'>{options.fieldsNote} You can save a part-filled quote. It is only ranked once every mandatory field is filled and the vendor document is attached.</Alert>
+            <Alert tone='info'>{options.fieldsNote} You can save a part-filled quote. It is only ranked once every mandatory field is filled.</Alert>
             {existing && <Alert tone='warn'>Saving a change makes earlier evaluator sign-offs lapse. Evaluators sign again on the new figures.</Alert>}
             <Field id='q-why' label='Why do you enter it instead of the supplier? *' maxLength={200} value={entryReason} onChange={(e) => setEntryReason(e.target.value)} hint='The supplier normally uses the secure link. A second person compares what you enter with the document.' />
             <section className='space-y-3 rounded-2xl border border-line bg-panel p-3'>
@@ -755,12 +759,12 @@ function QuoteForm({ c, vendorId, options, onClose, onSaved }: { c: CaseOut; ven
 
 // ----- A case -----
 
-type Tab = 'review' | 'vendors' | 'quotes' | 'analysis' | 'history' | 'questions' | 'offers';
+type Tab = 'review' | 'vendors' | 'analysis' | 'history' | 'offers';
 
 function Case({ id }: { id: string }) {
     const options = useLoad(() => callBackend<Options>(`${API}/options`));
     const { data, error, loading, reload } = useLoad(() => callBackend<CaseOut>(`${API}/get`, { id }), [id]);
-    const [tab, setTab] = useState<Tab>('review');
+    const [picked, setTab] = useState<Tab | null>(null);
     const [editing, setEditing] = useState<string | null>(null);
     const [notice, setNotice] = useState('');
     const [problem, setProblem] = useState('');
@@ -806,13 +810,13 @@ function Case({ id }: { id: string }) {
             }),
     };
 
+    // The page opens where the next step is; the person can look elsewhere.
+    const next = nextStep(c), tab: Tab = picked ?? next.tab;
     const tabs: Array<{ value: Tab; label: string; count?: number }> = [
-        { value: 'review', label: 'Review' },
-        { value: 'vendors', label: 'Vendors', count: c.invited },
-        { value: 'questions', label: 'Questions' },
+        { value: 'review', label: 'Plan' },
+        { value: 'vendors', label: 'Suppliers', count: c.invited },
         ...(c.rfp && c.rfp.stage !== 'technical' ? [{ value: 'offers' as Tab, label: 'Technical offers', count: c.rfp.offers.length }] : []),
-        { value: 'quotes', label: c.rfp ? 'Prices' : 'Quotes', count: c.received },
-        { value: 'analysis', label: 'Analysis' },
+        { value: 'analysis', label: 'Decide', count: c.received },
         { value: 'history', label: 'History' },
     ];
 
@@ -855,13 +859,14 @@ function Case({ id }: { id: string }) {
                 <p className='text-xs text-muted'>From {c.requirementId} · requested by {c.requester}{c.groups ? ` · ${c.groups}` : ''}</p>
             </section>
 
+            {next.text && <NextCard text={next.text} go={tab !== next.tab ? () => setTab(next.tab) : undefined} />}
             <SealCard c={c} confirm={guard} />
             {tab === 'review' && <ReviewTab c={c} o={o} confirm={guard} />}
-            {tab === 'vendors' && <VendorsTab c={c} confirm={guard} onRecord={(v) => { setTab('quotes'); setEditing(v); }} />}
-            {tab === 'questions' && <QuestionsPanel id={c.id} rfp={c.rfp} open={c.status === 'sourcing' && !c.sealed.closed} />}
+            {tab === 'vendors' && <VendorsTab c={c} confirm={guard} onRecord={(v) => { setTab('vendors'); setEditing(v); }} />}
             {tab === 'offers' && c.rfp && <OffersPanel key={c.updatedAt} id={c.id} rfp={c.rfp} ask={confirm.ask} onDone={(m) => { setNotice(m); reload(); }} />}
-            {tab === 'quotes' && <QuotesTab c={c} run={run} confirm={guard} onEdit={(v) => setEditing(v)} setProblem={setProblem} />}
-            {tab === 'analysis' && <AnalysisTab c={c} o={o} confirm={guard} />}
+            {tab === 'vendors' && c.quotes.length > 0 && <QuotesTab c={c} run={run} confirm={guard} onEdit={(v) => setEditing(v)} setProblem={setProblem} />}
+            {tab === 'vendors' && c.invited > 0 && c.status !== 'reviewing' && <QuestionsPanel id={c.id} rfp={c.rfp} open={c.status === 'sourcing' && !c.sealed.closed} />}
+            {tab === 'analysis' && <AnalysisTab c={c} o={o} confirm={guard} run={run} setProblem={setProblem} />}
             {tab === 'history' && (
                 <section className='rounded-2xl border border-line bg-panel p-3'>
                     <ol className='space-y-3'>
@@ -889,6 +894,23 @@ function Case({ id }: { id: string }) {
         </Screen>
     );
 }
+
+/** The one thing to do now, in the order the process runs. */
+function nextStep(c: CaseOut): { tab: Tab; text: string } {
+    const s = c.sealed, w = c.recommendation?.waiver, unchecked = c.quotes.filter((q) => q.rule?.secondCheck && q.source === 'buyer' && !q.verified?.at);
+    if (c.status === 'cancelled') return { tab: 'history', text: '' };
+    if (c.status === 'recommended') return w?.status === 'pending' ? { tab: 'analysis', text: c.can.waiverDecide ? 'Approve or reject the exception.' : 'The exception waits for approval.' } : c.actions.notify ? { tab: 'analysis', text: 'Tell the suppliers the outcome.' } : c.can.requisition ? { tab: 'analysis', text: 'Make the requisition.' } : { tab: 'analysis', text: '' };
+    if (c.status !== 'sourcing') return { tab: 'review', text: 'Decide how this is bought.' };
+    if (!c.invites.length) return { tab: 'vendors', text: 'Invite suppliers.' };
+    if (!s.closingAt && !c.quotes.length) return { tab: 'review', text: 'Set the closing time, so suppliers can quote.' };
+    if (s.on && !s.open) return !s.closed ? { tab: 'vendors', text: `Suppliers quote until ${new Date(s.closingAt).toLocaleString()}.` } : c.rfp?.stage === 'scoring' ? { tab: 'offers', text: 'Score the technical offers.' } : { tab: 'analysis', text: c.actions.open ? 'Open the envelopes.' : 'Other authorized people open the envelopes.' };
+    if (!c.quotes.length) return { tab: 'vendors', text: s.closed ? 'No quotation came in. Set a later closing time under Plan.' : 'Wait for the quotations, or enter one yourself.' };
+    if (unchecked.length) return { tab: 'analysis', text: unchecked.some((q) => q.mayVerify) ? 'Check the figures that were entered.' : 'A second person checks the figures that were entered.' };
+    if (!c.ranking.some((r) => r.eligible)) return { tab: 'analysis', text: 'No quotation can be ranked yet.' };
+    if (c.authority.validSigns < c.authority.minEvaluators && !(c.test && c.authority.validSigns > 0)) return { tab: 'analysis', text: c.can.sign ? 'Sign off the evaluation.' : 'Evaluators sign off.' };
+    return { tab: 'analysis', text: c.can.recommend ? 'Recommend a quotation.' : 'The buyer recommends a quotation.' };
+}
+const NextCard = ({ text, go }: { text: string; go?: () => void }) => <section className='flex items-center gap-3 rounded-2xl border border-brand bg-panel p-3'><div className='min-w-0 flex-1'><p className='text-xs text-brandsoft'>Next</p><p className='text-sm font-semibold text-ink'>{text}</p></div>{go && <Button onClick={go}>Go</Button>}</section>;
 
 type Run = (fn: () => Promise<unknown>, done?: string) => Promise<void>;
 type Confirm = { ask: ReturnType<typeof useConfirm>['ask'] };
@@ -1004,13 +1026,12 @@ function ReviewTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confirm
 
 function VendorsTab({ c, confirm, onRecord }: { c: CaseOut; confirm: Confirm; onRecord: (vendorId: string) => void }) {
     const [acting, setActing] = useState(''), [failed, setFailed] = useState(''), [actError, setActError] = useState('');
-    const answerFor = async (vendorId: string) => {
+    const [shown, setShown] = useState<{ vendorName: string; token: string; code: string; url: string } | null>(null);
+    const answerFor = async (vendorId: string, vendorName: string) => {
         setActing(vendorId);
         setActError('');
         try {
-            const s = await callBackend<{ token: string; session: string }>(`${API}/link/test`, { id: c.id, vendorId });
-            holdSession({ ...s, back: `${BASE}/${c.id}` });
-            navigate(`supplier-quote/${s.token}`);
+            setShown({ vendorName, ...(await callBackend<{ token: string; code: string; url: string }>(`${API}/link/test`, { id: c.id, vendorId })) });
         } catch (e) {
             setActError(messageOf(e));
             setFailed(vendorId);
@@ -1057,7 +1078,14 @@ function VendorsTab({ c, confirm, onRecord }: { c: CaseOut; confirm: Confirm; on
 
     return (
         <div className='space-y-3'>
-            {c.status === 'reviewing' || c.status === 'researching' || c.status === 'consulting' ? <Alert tone='warn'>Decide the mode of procurement under Review before inviting vendors.</Alert> : null}
+            {shown && (
+                <Sheet title={shown.vendorName} onClose={() => setShown(null)} footer={<Button className='flex-1' onClick={() => { holdSession({ token: shown.token, session: '', code: shown.code, back: `${BASE}/${c.id}`, backLabel: 'Back to the quotation' }); navigate(`supplier-quote/${shown.token}`); }}>Open as the supplier</Button>}>
+                    {shown.url && <CopyLine label='Supplier link' value={shown.url} />}
+                    <CodeBig code={shown.code} />
+                    <p className='text-xs text-muted'>A new link replaces this one. Test purchases only.</p>
+                </Sheet>
+            )}
+            {c.status === 'reviewing' || c.status === 'researching' || c.status === 'consulting' ? <Alert tone='warn'>Decide how this is bought under Plan before inviting suppliers.</Alert> : null}
             {c.can.invite && (
                 <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
                     <h2 className='text-sm font-semibold text-ink'>Invite an approved vendor</h2>
@@ -1082,7 +1110,7 @@ function VendorsTab({ c, confirm, onRecord }: { c: CaseOut; confirm: Confirm; on
                     )}
                 </section>
             )}
-            {c.invites.length > 0 && c.status === 'sourcing' && !c.sealed.closingAt && <Alert tone='info'>Set the closing time under Review, then send each supplier its secure link.</Alert>}
+            {c.invites.length > 0 && c.status === 'sourcing' && !c.sealed.closingAt && <Alert tone='info'>Set the closing time under Plan, then send each supplier its secure link.</Alert>}
             {c.actions.links && !c.emailReady && <Alert tone='warn'>Email is not set up on the server, so secure links cannot be sent.</Alert>}
             {c.invites.length === 0 && <p className='text-sm text-muted'>No vendors invited yet.</p>}
             {c.invites.map((i) => (
@@ -1101,7 +1129,7 @@ function VendorsTab({ c, confirm, onRecord }: { c: CaseOut; confirm: Confirm; on
                         {i.contactEmail ? ` · ${i.contactEmail}` : ''}
                     </p>
                     {i.linkSentAt && <p className='text-xs text-brandsoft'>Secure link sent {fmtDate(i.linkSentAt)} to {i.linkSentTo}</p>}
-                    {c.actions.asSupplier && <Button busy={acting === i.vendorId} onClick={() => void answerFor(i.vendorId)}>Answer as this supplier</Button>}
+                    {c.actions.asSupplier && <Button busy={acting === i.vendorId} onClick={() => void answerFor(i.vendorId, i.vendorName)}>Supplier link and code</Button>}
                     {actError && acting === '' && failed === i.vendorId && <Alert tone='error'>{actError}</Alert>}
                     {c.actions.links && !c.actions.asSupplier && <Button disabled={!c.emailReady} onClick={() => confirm.ask({ title: `${i.linkSentAt ? 'Send a new link to' : 'Ask'} ${i.vendorName}`, message: `An email goes to ${i.contactEmail || 'the contact on record'} with a secure link. The supplier enters its own quotation until closing.${i.linkSentAt ? ' The earlier link stops working.' : ''}`, confirmLabel: 'Send the link' }, async () => { await callBackend(`${API}/link/send`, { id: c.id, vendorId: i.vendorId }); })}>{i.linkSentAt ? 'Send a new link' : 'Send the secure link'}</Button>}
                     <p className='text-xs text-muted'>SRM score: {i.srmScore === null ? 'none (not scored)' : i.srmScore} · asked {fmtDate(i.invitedAt)} by {i.invitedBy}{i.note ? ` · ${i.note}` : ''}</p>
@@ -1124,32 +1152,42 @@ function VendorsTab({ c, confirm, onRecord }: { c: CaseOut; confirm: Confirm; on
     );
 }
 
-/** The second person types the total from the supplier's document; it must equal what the buyer entered. */
+/** The second person types the total from the supplier's own offer; it must equal what the buyer entered. */
 function VerifyQuote({ c, q, confirm }: { c: CaseOut; q: Quote; confirm: Confirm }) {
-    const [total, setTotal] = useState('');
+    const [total, setTotal] = useState(''), [seen, setSeen] = useState(''), paper = q.attachments.length > 0;
     return (
         <div className='space-y-2 rounded-xl border border-brand p-3'>
-            <Field id={`vq-${q.id}`} label={`Total on the supplier's document (${q.currency}) *`} inputMode='decimal' value={total} onChange={(e) => setTotal(e.target.value.replace(/[^\d.]/g, ''))} hint='Open the document below and read the total from it.' />
-            <Button disabled={!(Number(total) > 0)} onClick={() => confirm.ask({ title: `Verify ${q.vendorName}`, message: 'The quotation can then be ranked.', confirmLabel: 'Verify', acknowledge: "I compared every figure with the supplier's document." }, async () => { await callBackend(`${API}/quote/verify`, { id: c.id, quoteId: q.id, total: Number(total), confirm: true }); })}>Verify the figures</Button>
+            <p className='text-sm font-semibold text-ink'>Check the entered figures</p>
+            <Field id={`vq-${q.id}`} label={`Total on the supplier's offer (${q.currency}) *`} inputMode='decimal' value={total} onChange={(e) => setTotal(e.target.value.replace(/[^\d.]/g, ''))} />
+            {!paper && <Field id={`vs-${q.id}`} label='Where did you see the offer? *' maxLength={200} value={seen} onChange={(e) => setSeen(e.target.value)} placeholder='Email, letter, call with the supplier' />}
+            <Button disabled={!(Number(total) > 0) || (!paper && seen.trim().length < 5)} onClick={() => confirm.ask({ title: `Verify ${q.vendorName}`, message: 'The quotation can then be ranked.', confirmLabel: 'Verify', acknowledge: "I compared every figure with the supplier's offer." }, async () => { await callBackend(`${API}/quote/verify`, { id: c.id, quoteId: q.id, total: Number(total), seen, confirm: true }); })}>Verify</Button>
         </div>
+    );
+}
+
+/** Adds the supplier's own document to a quotation the buyer entered. */
+function AttachButton({ c, q, run, setProblem }: { c: CaseOut; q: Quote; run: Run; setProblem: (m: string) => void }) {
+    const [busy, setBusy] = useState(false);
+    if (!c.can.record || q.source === 'supplier' || q.attachments.length >= 5) return null;
+    const upload = async (file: File | undefined) => {
+        if (!file) return;
+        setProblem('');
+        if (!['application/pdf', 'image/jpeg', 'image/png'].includes(file.type)) return setProblem('Attach a PDF, JPEG or PNG file.');
+        if (file.size > MAX_BYTES) return setProblem('That file is larger than 450 KB.');
+        setBusy(true);
+        await run(async () => { const data = await readFile(file); await callBackend(`${API}/quote/file/add`, { id: c.id, quoteId: q.id, name: file.name, type: file.type, data }); }, 'Document attached.');
+        setBusy(false);
+    };
+    return (
+        <label className='inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-line bg-panel px-4 text-sm font-semibold text-ink focus-within:ring-2 focus-within:ring-brand active:bg-page'>
+            <Paperclip className='h-4 w-4' /> {busy ? 'Attaching' : 'Attach document'}
+            <input type='file' accept='application/pdf,image/jpeg,image/png' className='sr-only' disabled={busy} onChange={(e) => { void upload(e.target.files?.[0]); e.target.value = ''; }} />
+        </label>
     );
 }
 
 function QuotesTab({ c, run, confirm, onEdit, setProblem }: { c: CaseOut; run: Run; confirm: Confirm; onEdit: (vendorId: string) => void; setProblem: (m: string) => void }) {
     const [open, setOpen] = useState<Record<string, boolean>>({});
-    const [busy, setBusy] = useState('');
-    const upload = async (q: Quote, file: File | undefined) => {
-        if (!file) return;
-        setProblem('');
-        if (!['application/pdf', 'image/jpeg', 'image/png'].includes(file.type)) return setProblem('Attach a PDF, JPEG or PNG file.');
-        if (file.size > MAX_BYTES) return setProblem('That file is larger than 450 KB.');
-        setBusy(q.id);
-        await run(async () => {
-            const data = await readFile(file);
-            await callBackend(`${API}/quote/file/add`, { id: c.id, quoteId: q.id, name: file.name, type: file.type, data });
-        }, 'Document attached.');
-        setBusy('');
-    };
     const view = (f: FileMeta) =>
         void run(async () => {
             const out = await callBackend<{ name: string; data: string }>(`${API}/quote/file`, { id: c.id, fileId: f.id });
@@ -1187,7 +1225,7 @@ function QuotesTab({ c, run, confirm, onEdit, setProblem }: { c: CaseOut; run: R
                         <p className='text-xs text-soft'>{q.paymentTermsLabel || 'No payment terms'} · lead time {q.leadTimeDays ?? '-'} days{q.warrantyMonths !== null ? ` · warranty ${q.warrantyMonths} months` : ''}{q.discountPct ? ` · discount ${q.discountPct}%` : ''}</p>
                         {q.gaps.length > 0 ? <Alert tone='warn'>Not ranked yet. Missing: {q.gaps.join(', ')}.</Alert> : <p className='text-xs text-brandsoft'>All mandatory fields filled.</p>}
                         <p className='text-xs text-muted'>{q.source === 'supplier' ? `Sent by the supplier through the secure link, submission ${q.submission ?? 1}` : q.source === 'buyer' ? `Entered by ${q.enteredByName || 'the buyer'}: ${q.entryReason}. ${q.verified?.at ? `Verified by ${q.verified.byName}` : 'Not verified yet'}` : ''}</p>
-                        {c.actions.verify && q.source === 'buyer' && !q.verified?.at && q.attachments.length > 0 && <VerifyQuote c={c} q={q} confirm={confirm} />}
+                        {q.mayVerify && <VerifyQuote c={c} q={q} confirm={confirm} />}
                         {q.tech.preference && <Badge tone={q.tech.preference === 'not_acceptable' ? 'danger' : 'brand'}>Technical: {TECH_LABEL[q.tech.preference]}</Badge>}
                         <button type='button' aria-expanded={isOpen} onClick={() => setOpen({ ...open, [q.id]: !isOpen })} className='flex min-h-11 items-center gap-1 text-xs text-brand'>
                             {isOpen ? <ChevronDown className='h-4 w-4' /> : <ChevronRight className='h-4 w-4' />} Items and terms
@@ -1211,7 +1249,7 @@ function QuotesTab({ c, run, confirm, onEdit, setProblem }: { c: CaseOut; run: R
                         )}
                         <div className='space-y-1'>
                             <p className='text-xs font-medium text-soft'>Vendor document</p>
-                            {q.attachments.length === 0 && <p className='text-xs text-amber-400'>None attached yet. It is mandatory.</p>}
+                            {q.attachments.length === 0 && <p className={`text-xs ${q.rule?.document ? 'text-amber-400' : 'text-muted'}`}>{q.rule?.document ? 'Needed for this value.' : 'None attached. Optional for this value.'}</p>}
                             {q.attachments.map((f) => (
                                 <div key={f.id} className='flex items-center gap-1'>
                                     <button type='button' onClick={() => view(f)} className='flex min-h-11 min-w-0 flex-1 items-center gap-2 text-left text-sm text-brand'>
@@ -1224,12 +1262,7 @@ function QuotesTab({ c, run, confirm, onEdit, setProblem }: { c: CaseOut; run: R
                                     )}
                                 </div>
                             ))}
-                            {c.can.record && q.attachments.length < 5 && (
-                                <label className='flex min-h-11 cursor-pointer items-center gap-2 text-sm text-soft'>
-                                    <Paperclip className='h-4 w-4' /> {busy === q.id ? 'Attaching' : 'Attach PDF, JPEG or PNG (up to 450 KB)'}
-                                    <input type='file' accept='application/pdf,image/jpeg,image/png' className='sr-only' onChange={(e) => { void upload(q, e.target.files?.[0]); e.target.value = ''; }} />
-                                </label>
-                            )}
+                            <AttachButton c={c} q={q} run={run} setProblem={setProblem} />
                         </div>
                         <div className='flex flex-wrap gap-2'>
                             {c.can.record && (
@@ -1262,7 +1295,13 @@ function QuotesTab({ c, run, confirm, onEdit, setProblem }: { c: CaseOut; run: R
     );
 }
 
-function AnalysisTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confirm }) {
+async function makeRequisition(quotationId: string) {
+    const out = await callBackend<{ id?: string; ids?: string[] }>('/api/org/procurement/requisitions/create', { quotationId });
+    // One requisition for each kind of purchase: several are shown in the list.
+    if (out.id) navigate(`organization_home/procurement_requisitions${(out.ids?.length ?? 1) > 1 ? '' : `/${out.id}`}`);
+}
+
+function AnalysisTab({ c, o, confirm, run, setProblem }: { c: CaseOut; o: Options; confirm: Confirm; run: Run; setProblem: (m: string) => void }) {
     const [choice, setChoice] = useState('');
     const [reason, setReason] = useState('');
     const [shortfall, setShortfall] = useState('');
@@ -1282,12 +1321,15 @@ function AnalysisTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confi
         confirm.ask(
             {
                 title: `Recommend ${c.ranking.find((r) => r.quoteId === pick)?.vendorName ?? 'this vendor'}`,
-                message: `The quotation moves to Recommended. The chart of authority then shows who approves the spend of ${money(c.ranking.find((r) => r.quoteId === pick)?.base, c.currency)}. Quotes can no longer be changed unless it is reopened.${short ? ` ${gaps.join('; ')}: an exception goes to the chart of authority for approval; the quotation becomes a requisition and purchase order only once it is approved.` : ''}`,
+                message: `The quotation moves to Recommended. The chart of authority then shows who approves the spend of ${money(c.ranking.find((r) => r.quoteId === pick)?.base, c.currency)}. Quotes can no longer be changed unless it is reopened.${short ? '' : ' The requisition is made at once.'}${short ? ` ${gaps.join('; ')}: an exception goes to the chart of authority for approval; the quotation becomes a requisition and purchase order only once it is approved.` : ''}`,
                 confirmLabel: 'Recommend',
                 acknowledge: 'I have checked the analysis and the vendor documents.',
             },
             async () => {
                 await callBackend(`${API}/recommend`, { id: c.id, quoteId: pick, reason, shortfallReason: shortfall });
+                // Nothing left to decide here: the requisition follows by itself. Otherwise the button stays for later.
+                const after = await callBackend<CaseOut>(`${API}/get`, { id: c.id }).catch(() => null);
+                if (after?.can.requisition && !after.rules.standstillDays) await makeRequisition(c.id).catch(() => undefined);
             }
         );
     const sign = () =>
@@ -1324,8 +1366,13 @@ function AnalysisTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confi
                         </div>
                     </div>
                     {r.flags.map((f) => (
-                        <p key={f} className='text-xs text-amber-400'>{f}</p>
+                        <p key={f} className='border-l-4 border-amber-500 pl-2 text-sm text-ink'>{f}</p>
                     ))}
+                    {(() => {
+                        const q = c.quotes.find((x) => x.id === r.quoteId);
+                        if (!q || c.status !== 'sourcing') return null;
+                        return <>{q.mayVerify && <VerifyQuote c={c} q={q} confirm={confirm} />}{q.rule?.secondCheck && q.source === 'buyer' && !q.verified?.at && !q.mayVerify && <p className='text-sm text-soft'>{q.enteredByName || 'The buyer'} entered these figures. Another person with the right to verify quotations checks them.</p>}<AttachButton c={c} q={q} run={run} setProblem={setProblem} /></>;
+                    })()}
                     {r.eligible && (
                         <ul className='space-y-1'>
                             {crit.map((k) => {
@@ -1427,7 +1474,7 @@ function AnalysisTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confi
                                     confirm.ask(
                                         { title: 'Make the requisition(s)?', message: `${c.recommendation!.vendorName}, ${money(c.recommendation!.total, c.currency)}. One requisition is made for each kind of purchase (materials, services, assets).`, confirmLabel: 'Make requisitions' },
                                         async () => {
-                                            await callBackend('/api/org/procurement/requisitions/create', { quotationId: c.id });
+                                            await makeRequisition(c.id);
                                         }
                                     )
                                 }
