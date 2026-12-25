@@ -1,3 +1,4 @@
+import { hasPerm } from './guards';
 import { lensOf } from './currencyView';
 import { needTestPurchase, testMark } from './testRecords';
 import { needClear } from './supplierScreening';
@@ -8,7 +9,7 @@ import { bypass } from './testModeCore';
 import { getAuthority } from './procurementPolicy';
 import {
     approvalRoute, baseOf, ccOf, cleanText, DELIVERING, holdsStep, invoiceStatusOf, mutate, nameOfUser, o, objs, oneLine, ordersPath, outstanding, PLACED, recordDelivery, reqsPath, resolvePo, round, steps as stepsOf, today, type Step,
-    verOf,
+    accessFlags, mayReceive, myPositions, ownedCostCenters, ownerOf, poScope, verOf,
 } from './purchaseOrders';
 import { versionUnconfirmed } from '../src/shared/purchaseTiming';
 import { chartOf, checkChosenGl, entityOf, financeState, fxRate, leOf, mappingOf, nextCounter, permAt, post, roleAccount, scopeOf, unitsOf, withLock, type PostLine, type Unit } from './finCore';
@@ -19,7 +20,7 @@ import { ADJUST_STATUS, apInvoiceLines, apPaymentLines, bookedPart, deliveryProg
 import { postedShare, repostGoods, reverseGoods, receiptPlan, type PostedLine } from './finOps';
 import { verificationProblems } from '../src/shared/postingVerification';
 import { requirementsPath } from './procurementSetup';
-import { bankVerified, vendorsPath } from './vendors';
+import { bankVerified, editorsOf, vendorsPath } from './vendors';
 
 // ---------------------------------------------------------------------------
 // Goods receipts, supplier invoices, payments and receipt adjustments.
@@ -91,6 +92,28 @@ export async function postedOf(orgId: string, po: Obj, delivery: Obj, units: Map
     return { posted: out, rates };
 }
 
+/** An order the person may work with: their own, one they approve or watch, one they receive, or one their legal entity pays. */
+export async function openableOrder(ctx: OrgContext, id: string): Promise<Doc> {
+    const po = await loadOrder(ctx.orgId, id);
+    if (ctx.role === 'org_super_admin' || can(ctx, 'INV.receive') || can(ctx, 'PRC.po.receive')) return po;
+    const units = await unitsOf(ctx.orgId);
+    if (accessFlags({ ...ctx, testMode: false }, po.data, await poScope(ctx), ownedCostCenters(units, ctx.me)).any) return po;
+    for (const le of entitiesOf(po.data, units)) if (await leAllowed(ctx, 'FIN.ap.view', le)) return po;
+    throw new HttpError(404, 'Purchase order not found.');
+}
+const entitiesOf = (po: Obj, units: Map<string, Unit>) => Array.from(new Set(objs(po.lines).map((l) => leOf(units, ccOf(l))?.id ?? '').filter(Boolean)));
+
+/** Everyone who changed or verified the bank details the supplier is paid on. They neither prepare nor approve its payments. */
+export const bankHands = (vendor: Obj) => Array.from(new Set([str(o(vendor.bankVerification).by), ...editorsOf(vendor)].filter(Boolean)));
+
+/** One lock per supplier invoice, shared by every action that changes it. */
+export const invoiceLock = <T>(orgId: string, id: string, fn: () => Promise<T>) => withLock(orgId, `ap_${id}`, fn);
+/** Several invoices at once, always in the same order, so two people never wait for each other. */
+export function invoiceLocks<T>(orgId: string, ids: string[], fn: () => Promise<T>): Promise<T> {
+    const [first, ...rest] = Array.from(new Set(ids)).sort();
+    return first ? invoiceLock(orgId, first, () => invoiceLocks(orgId, rest, fn)) : fn();
+}
+
 export const recNoOf = (dv: Obj) => str(dv.recNo) || str(dv.id);
 
 /** Chart of authority approval: who may act on the current level now, and why not. */
@@ -110,13 +133,23 @@ export function decider(ctx: OrgContext, d: Obj, perm: string): { ok: boolean; w
     return strict;
 }
 
+/** Whether an approval right reaches the legal entity of the document: held there, above it or at a site inside it, or given for this step as a delegate or by escalation. */
+async function approvesHere(ctx: OrgContext, perm: string, d: Obj): Promise<boolean> {
+    const le = str(d.legalEntityId), step = stepsOf(d).find((s) => s.status === 'pending');
+    if (await leAllowed(ctx, perm, le)) return true;
+    if ((step?.delegates ?? []).some((x) => x.uid === ctx.uid) || (!!step?.escalatedTo && myPositions(ctx.me).includes(step.escalatedTo))) return true;
+    const units = await unitsOf(ctx.orgId);
+    return ctx.grants.some((g) => hasPerm(g.permissions, perm) && leOf(units, g.nodeId)?.id === le);
+}
+
 /** One approval decision on a document under a lock. Returns the new document and whether this was the last level. */
 export async function decide(ctx: OrgContext, path: string, perm: string, onFinal: (d: Obj) => Promise<Obj>, onReject: (d: Obj, reason: string) => Promise<Obj>, label: string) {
     const action = str(ctx.body.action);
     if (!['approve', 'reject'].includes(action)) throw new HttpError(400, 'Approve or reject.');
     const reason = cleanText(ctx.body.reason).slice(0, 400);
     if (action === 'reject' && reason.length < 10) throw new HttpError(400, 'Give the reason for rejecting (at least 10 characters).');
-    return withLock(ctx.orgId, path.replace(/\//g, '_'), async () => {
+    const inv = path.match(/\/ap_invoices\/([^/]+)$/);
+    return withLock(ctx.orgId, inv ? `ap_${inv[1]}` : path.replace(/\//g, '_'), async () => {
         const doc = await getDoc(path);
         if (!doc) throw new HttpError(404, `${label} not found.`);
         const d = doc.data;
@@ -124,6 +157,7 @@ export async function decide(ctx: OrgContext, path: string, perm: string, onFina
         const who = decider(ctx, d, perm);
         if (who.ok && who.testMode) needTestPurchase(d);
         if (!who.ok) throw new HttpError(403, who.why || 'You cannot approve this now.');
+        if (!(await approvesHere(ctx, perm, d))) throw new HttpError(403, 'Your approval right does not cover the legal entity of this document.');
         const at = nowIso();
         const all = stepsOf(d);
         const idx = all.findIndex((s) => s.status === 'pending');
@@ -519,7 +553,7 @@ export const apRoutes = {
                 .filter((x) => objs(x.lines).some((y) => nos.has(Number(y.no))))
                 .map((x) => ({ id: str(x.id), recNo: recNoOf(x), date: str(x.date), ref: str(x.ref), byName: str(x.byName), status: receiptLive(x) ? 'posted' : 'reversed', via: str(x.via), lines: objs(x.lines).filter((y) => nos.has(Number(y.no))).map((y) => ({ no: Number(y.no), qty: Number(y.qty) || 0, reversedQty: Number(y.reversedQty) || 0 })) }));
             await record(ctx, 'org.inventory.receipts.view', doc.id, `${lines.length} line(s) for the warehouse`);
-            return { versionNotice: versionUnconfirmed(doc.data) ? { ver: verOf(doc.id), had: Number(doc.data.supplierHas) } : null, poId: doc.id, poNumber: str(doc.data.number) || doc.id, vendorName: str(doc.data.vendorName), status: str(doc.data.status), receivable: DELIVERING.includes(str(doc.data.status)), lines, receipts, progress: deliveryProgress(objs(doc.data.lines).filter((l) => nos.has(Number(l.no)))) };
+            return { versionNotice: versionUnconfirmed(doc.data) ? { ver: verOf(doc.id), had: Number(doc.data.supplierHas) } : null, poId: doc.id, poNumber: str(doc.data.number) || doc.id, vendorName: str(doc.data.vendorName), status: str(doc.data.status), receivable: DELIVERING.includes(str(doc.data.status)) && mayReceive(ctx, doc.data), receiveWhy: mayReceive(ctx, doc.data) ? '' : 'You bought or approved this order, so someone else must receive the goods.', lines, receipts, progress: deliveryProgress(objs(doc.data.lines).filter((l) => nos.has(Number(l.no)))) };
         }),
     ],
     'POST /api/org/inventory/receipts/receive': [
@@ -561,6 +595,7 @@ export const apRoutes = {
                 await requirePostingVerified(ctx.body, accounts, 'invoice');
                 const hard = draft.checks.filter((c) => c.result === 'fail' && ['match.receipt', 'match.entity', 'match.order', 'match.duplicate'].includes(c.code));
                 if (hard.length) throw new HttpError(409, hard.map((c) => c.detail).join(' '));
+                if ((draft.deliveries.some((x) => str(x.by) === ctx.uid) || ownerOf(fresh.data) === ctx.uid) && !bypass(ctx, 'ap.capture_independence')) throw new HttpError(403, 'You bought or received these goods, so someone else must record the invoice.');
                 const id = await docNoFor(ctx.orgId, 'INV');
                 const [stored] = await storeFiles(ctx, fresh.id, [file], v.number);
                 const fails = draft.checks.filter((c) => c.result === 'fail');
@@ -581,7 +616,7 @@ export const apRoutes = {
                     amount: v.amount, taxAmount: v.tax, variancePct: variancePct(v.amount, draft.expected.total), varianceReason: v.reason, date: v.date, dueDate: terms ? addDays(v.date, terms) : '', note: v.note, file: { id: str(stored.id), name: str(stored.name) },
                     checks, status, grir: draft.grir, varianceCc: draft.varianceCc, rate: draft.rate, amountBase: base,
                     approval: route ? { amount: base, steps: route.steps, authorityVersion: route.authorityVersion, problems: route.problems } : { amount: base, steps: [], problems: [] },
-                    conflictUids: Array.from(new Set(draft.deliveries.map((x) => str(x.by)).filter(Boolean))),
+                    conflictUids: Array.from(new Set([ownerOf(fresh.data), ...draft.deliveries.map((x) => str(x.by))].filter(Boolean))),
                     createdBy: ctx.uid, createdByName: nameOfUser(ctx.me), createdAt: at, updatedAt: at, paid: 0, outstanding: 0, payments: [],
                     history: [{ at, by: ctx.uid, byName: nameOfUser(ctx.me), action: status === 'on_hold' ? 'recorded: on hold' : 'recorded and sent for approval', note: fails.map((c) => c.label).join(', ') }],
                 };
@@ -597,9 +632,10 @@ export const apRoutes = {
             const id = str(ctx.body.id);
             if (!DOC_NO.INV.test(id)) throw new HttpError(404, 'Invoice not found.');
             const path = `${P(ctx.orgId).invoices}/${id}`;
-            return withLock(ctx.orgId, `ap_${id}`, async () => {
+            return invoiceLock(ctx.orgId, id, async () => {
                 const doc = await getDoc(path);
-                if (!doc || str(doc.data.status) !== 'on_hold') throw new HttpError(409, 'Only an invoice on hold is checked again.');
+                if (!doc || !(await leAllowed(ctx, 'FIN.ap.capture', str(doc.data.legalEntityId)))) throw new HttpError(404, 'Invoice not found.');
+                if (str(doc.data.status) !== 'on_hold') throw new HttpError(409, 'Only an invoice on hold is checked again.');
                 const d = doc.data;
                 const reason = cleanText(ctx.body.varianceReason).slice(0, 300) || str(d.varianceReason);
                 const taxInvoiceNo = oneLine(ctx.body.taxInvoiceNo, 60) || str(d.taxInvoiceNo), taxExemption = cleanText(ctx.body.taxExemption).slice(0, 200) || str(d.taxExemption);
@@ -622,15 +658,19 @@ export const apRoutes = {
             const id = str(ctx.body.id);
             const reason = cleanText(ctx.body.reason).slice(0, 300);
             if (reason.length < 10) throw new HttpError(400, 'Give the reason (at least 10 characters).');
+            if (!DOC_NO.INV.test(id)) throw new HttpError(404, 'Invoice not found.');
             const path = `${P(ctx.orgId).invoices}/${id}`;
-            const doc = await getDoc(path);
-            if (!doc || !DOC_NO.INV.test(id)) throw new HttpError(404, 'Invoice not found.');
-            if (!['on_hold', 'pending_approval'].includes(str(doc.data.status))) throw new HttpError(409, 'Only an invoice not yet posted can be withdrawn. A posted invoice is reversed by an approver.');
-            const at = nowIso();
-            await writeDoc(path, { ...doc.data, status: 'cancelled', cancelReason: reason, updatedAt: at, history: [...objs(doc.data.history), { at, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'withdrawn', note: reason }] });
-            await claimReceipts(ctx, str(doc.data.poId), id, (doc.data.deliveryIds as string[]) ?? [], objs(doc.data.lines).map((l) => ({ no: Number(l.no), qty: Number(l.qty) || 0 })), false);
-            await record(ctx, 'org.ap.invoice.withdraw', id, reason);
-            return { ok: true, id, status: 'cancelled' };
+            return invoiceLock(ctx.orgId, id, async () => {
+                const doc = await getDoc(path);
+                if (!doc || !(await leAllowed(ctx, 'FIN.ap.capture', str(doc.data.legalEntityId)))) throw new HttpError(404, 'Invoice not found.');
+                testMark(ctx, false, doc.data);
+                if (!['on_hold', 'pending_approval'].includes(str(doc.data.status))) throw new HttpError(409, 'Only an invoice not yet posted can be withdrawn. A posted invoice is reversed by an approver.');
+                const at = nowIso();
+                await writeDoc(path, { ...doc.data, status: 'cancelled', cancelReason: reason, updatedAt: at, history: [...objs(doc.data.history), { at, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'withdrawn', note: reason }] });
+                await claimReceipts(ctx, str(doc.data.poId), id, (doc.data.deliveryIds as string[]) ?? [], objs(doc.data.lines).map((l) => ({ no: Number(l.no), qty: Number(l.qty) || 0 })), false);
+                await record(ctx, 'org.ap.invoice.withdraw', id, reason);
+                return { ok: true, id, status: 'cancelled' };
+            });
         }),
     ],
     'POST /api/org/fin/ap/invoices/reverse': [
@@ -639,9 +679,9 @@ export const apRoutes = {
             const reason = cleanText(ctx.body.reason).slice(0, 300);
             if (reason.length < 20) throw new HttpError(400, 'Give the reason for reversing a posted invoice (at least 20 characters).');
             const path = `${P(ctx.orgId).invoices}/${id}`;
-            return withLock(ctx.orgId, `ap_${id}`, async () => {
+            return invoiceLock(ctx.orgId, id, async () => {
                 const doc = await getDoc(path);
-                if (!doc || !DOC_NO.INV.test(id)) throw new HttpError(404, 'Invoice not found.');
+                if (!doc || !DOC_NO.INV.test(id) || !(await leAllowed(ctx, 'FIN.ap.approve', str(doc.data.legalEntityId)))) throw new HttpError(404, 'Invoice not found.');
                 const d = doc.data;
                 testMark(ctx, false, d);
                 if (str(d.status) !== 'posted' || (Number(d.paid) || 0) > 0) throw new HttpError(409, 'Only a posted invoice with nothing paid can be reversed.');
@@ -721,6 +761,10 @@ export const apRoutes = {
         orgRoute('org.fin.ap.file', 'FIN.ap.view', async (ctx) => {
             const f = await getDoc(`${P(ctx.orgId).files}/${str(ctx.body.fileId)}`);
             if (!f || !['invoice', 'delivery_note', 'payment_proof', 'credit_note', 'advance_security'].includes(str(f.data.kind))) throw new HttpError(404, 'File not found.');
+            const order = await resolvePo(ctx.orgId, str(f.data.poId)), les = order ? entitiesOf(order.data, await unitsOf(ctx.orgId)) : [];
+            let mine = ctx.role === 'org_super_admin';
+            for (const le of les) mine = mine || (await leAllowed(ctx, 'FIN.ap.view', le));
+            if (!mine) throw new HttpError(404, 'File not found.');
             await record(ctx, 'org.ap.file.view', str(f.data.poId), `${str(f.data.kind)}: ${str(f.data.name)}`.slice(0, 200));
             return { name: str(f.data.name), type: str(f.data.type), data: str(f.data.data), kind: str(f.data.kind) };
         }),
@@ -758,7 +802,7 @@ export const apRoutes = {
             const wht = r2(Number(ctx.body.whtAmount ?? 0));
             const note = cleanText(ctx.body.note).slice(0, 300);
             const reference = oneLine(ctx.body.reference, 60);
-            return withLock(ctx.orgId, 'ap_payments', async () => {
+            return invoiceLocks(ctx.orgId, alloc.map((a) => a.id), async () => {
                 const docs = await Promise.all(alloc.map(async (a) => ({ a, doc: await getDoc(`${P(ctx.orgId).invoices}/${a.id}`) })));
                 for (const { a, doc } of docs) {
                     if (!doc || !PAYABLE_INVOICE.includes(str(doc.data.status))) throw new HttpError(409, `${a.id} is not approved and posted, so it cannot be paid.`);
@@ -771,6 +815,7 @@ export const apRoutes = {
                 const vendor = await getDoc(`${vendorsPath(ctx.orgId)}/${str(first.vendorId)}`);
                 if (!vendor || str(vendor.data.status) !== 'approved' || !bankVerified(vendor.data)) throw new HttpError(409, 'The supplier must be approved and its bank details verified by a second person before it is paid.');
                 await needClear(ctx.orgId, vendor);
+                if (bankHands(vendor.data).includes(ctx.uid) && !bypass(ctx, 'ap.payment_bank_independence')) throw new HttpError(403, "You changed or verified this supplier's bank details, so someone else must prepare its payment.");
                 const { openBalances } = await import('./supplierBalances');
                 const waiting = await openBalances(ctx.orgId, docs.map(({ doc }) => doc!.data));
                 if (waiting.length) throw new HttpError(409, `Set ${waiting.map((x) => x.id).join(', ')} against the invoice first, so the supplier is not paid twice (Accounts payable, Credits and advances).`);
@@ -795,7 +840,7 @@ export const apRoutes = {
                     postingVerification: { at: nowIso(), by: ctx.uid, accounts: accounts.map((a) => ({ key: a.key, glCode: a.glCode, costCenterId: a.costCenterId })) },
                     id, vendorId: str(first.vendorId), vendorName: str(first.vendorName), currency: str(first.currency), legalEntityId: leId, invoices: alloc, gross, wht, whtNote: cleanText(ctx.body.whtNote).slice(0, 120), net: r2(gross - wht), date, method, reference, note,
                     status: 'pending_approval', approval: { amount: base, steps: route.steps, authorityVersion: route.authorityVersion, problems: route.problems }, amountBase: base,
-                    conflictUids: Array.from(new Set(docs.map(({ doc }) => str(doc!.data.createdBy)))),
+                    conflictUids: Array.from(new Set([...docs.map(({ doc }) => str(doc!.data.createdBy)), ...bankHands(vendor.data)])),
                     createdBy: ctx.uid, createdByName: nameOfUser(ctx.me), createdAt: at, updatedAt: at,
                     history: [{ at, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'prepared and sent for approval', note }],
                 };
@@ -824,13 +869,13 @@ export const apRoutes = {
                     } else await writeDoc(`${P(ctx.orgId).invoices}/${doc.id}`, { ...doc.data, reserved, payments, updatedAt: at });
                 }
             };
+            const current = await getDoc(`${P(ctx.orgId).payments}/${id}`);
+            if (!current) throw new HttpError(404, 'Payment not found.');
             // Mandatory: every approving level verifies the accounts the payment posts to, as they stand now.
             if (str(ctx.body.action) === 'approve') {
-                const current = await getDoc(`${P(ctx.orgId).payments}/${id}`);
-                if (!current) throw new HttpError(404, 'Payment not found.');
                 await requirePostingVerified(ctx.body, await paymentAccounts(ctx.orgId, current.data), 'payment');
             }
-            return decide(
+            return invoiceLocks(ctx.orgId, objs(current.data.invoices).map((a) => str(a.id)), () => decide(
                 ctx,
                 `${P(ctx.orgId).payments}/${id}`,
                 'FIN.ap.payapprove',
@@ -843,6 +888,8 @@ export const apRoutes = {
                     const vendor = await getDoc(`${vendorsPath(ctx.orgId)}/${str(d.vendorId)}`);
                     if (!vendor || str(vendor.data.status) !== 'approved' || !bankVerified(vendor.data)) throw new HttpError(409, "The supplier's bank details changed or are not verified. Verify them before this payment is released.");
                     await needClear(ctx.orgId, vendor);
+                    const hands = bankHands(vendor.data);
+                    if ([str(d.createdBy), ...stepsOf(d).map((s) => str(s.by))].some((u) => u && hands.includes(u)) && !bypass(ctx, 'ap.payment_bank_independence')) throw new HttpError(409, "Someone who prepared or approved this payment changed or verified the supplier's bank details. Reject it and prepare it again with other people.");
                     let bookedBase = 0, fxCc = '';
                     for (const a of objs(d.invoices)) {
                         const inv = await getDoc(`${P(ctx.orgId).invoices}/${str(a.id)}`);
@@ -861,7 +908,7 @@ export const apRoutes = {
                     return {};
                 },
                 'Payment'
-            );
+            ));
         }),
     ],
     'POST /api/org/fin/ap/payments/list': [
@@ -912,7 +959,7 @@ export const apRoutes = {
             if (!kind) throw new HttpError(400, 'Choose to reverse the receipt or to change its cost center and GL account.');
             const reason = cleanText(ctx.body.reason).slice(0, 400);
             if (reason.length < 20) throw new HttpError(400, 'Give the reason in at least 20 characters.');
-            const po = await loadOrder(ctx.orgId, str(ctx.body.poId));
+            const po = await openableOrder(ctx, str(ctx.body.poId));
             const d = po.data;
             testMark(ctx, false, d);
             const dv = objs(d.deliveries).find((x) => str(x.id) === str(ctx.body.deliveryId));
@@ -967,14 +1014,15 @@ export const apRoutes = {
                 }
             }
             const base = await toOrgCurrency(ctx, r2(docValue), str(d.currency));
-            const route = await routeApproval(ctx, base);
+            const leId = str(posted[0]?.leId);
+            const route = await routeApproval(ctx, base, leId);
             if (route.problems.length && ctx.testRecord !== true) throw new HttpError(409, route.problems.join(' '));
             const id = await docNoFor(ctx.orgId, 'RAD');
             const at = nowIso();
             await writeDoc(`${P(ctx.orgId).adjust}/${id}`, {
                 ...testMark(ctx, true, d),
                 id, kind, poId: po.id, poNumber: str(d.number) || po.id, vendorName: str(d.vendorName), currency: str(d.currency), deliveryId: str(dv.id), recNo, lines, reason, valueDoc: r2(docValue), valueBase: base,
-                status: 'pending_approval', approval: { amount: base, steps: route.steps, authorityVersion: route.authorityVersion, problems: route.problems }, conflictUids: [str(dv.by)].filter(Boolean),
+                status: 'pending_approval', approval: { amount: base, steps: route.steps, authorityVersion: route.authorityVersion, problems: route.problems }, legalEntityId: leId, conflictUids: Array.from(new Set([str(dv.by), ownerOf(d)].filter(Boolean))),
                 createdBy: ctx.uid, createdByName: nameOfUser(ctx.me), createdAt: at, updatedAt: at, history: [{ at, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'requested', note: reason }],
             }, { exists: false });
             await record(ctx, `org.ap.adjust.${kind}.request`, id, `${recNo} on ${po.id}: ${reason}`.slice(0, 400));
@@ -984,13 +1032,17 @@ export const apRoutes = {
     'POST /api/org/fin/ap/adjust/withdraw': [
         orgRoute('org.fin.ap.adjust.withdraw', 'PRC.receipt.adjust', async (ctx) => {
             const id = str(ctx.body.id);
-            const doc = DOC_NO.RAD.test(id) ? await getDoc(`${P(ctx.orgId).adjust}/${id}`) : null;
-            if (!doc) throw new HttpError(404, 'Request not found.');
-            if (str(doc.data.createdBy) !== ctx.uid || str(doc.data.status) !== 'pending_approval') throw new HttpError(409, 'Only your own request in approval can be withdrawn.');
-            const at = nowIso();
-            await writeDoc(`${P(ctx.orgId).adjust}/${id}`, { ...doc.data, status: 'withdrawn', updatedAt: at, history: [...objs(doc.data.history), { at, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'withdrawn', note: '' }] });
-            await record(ctx, 'org.ap.adjust.withdraw', id, '');
-            return { ok: true, id, status: 'withdrawn' };
+            if (!DOC_NO.RAD.test(id)) throw new HttpError(404, 'Request not found.');
+            const path = `${P(ctx.orgId).adjust}/${id}`;
+            return withLock(ctx.orgId, path.replace(/\//g, '_'), async () => {
+                const doc = await getDoc(path);
+                if (!doc) throw new HttpError(404, 'Request not found.');
+                if (str(doc.data.createdBy) !== ctx.uid || str(doc.data.status) !== 'pending_approval') throw new HttpError(409, 'Only your own request in approval can be withdrawn.');
+                const at = nowIso();
+                await writeDoc(path, { ...doc.data, status: 'withdrawn', updatedAt: at, history: [...objs(doc.data.history), { at, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'withdrawn', note: '' }] });
+                await record(ctx, 'org.ap.adjust.withdraw', id, '');
+                return { ok: true, id, status: 'withdrawn' };
+            });
         }),
     ],
     'POST /api/org/fin/ap/adjust/decide': [

@@ -56,7 +56,7 @@ interface Detail extends Omit<Row, 'items'> {
     notes: string; quoteReference: string; quoteDate: string; vendorEmail: string; rfq: Obj; items: Item[];
     attachments: Array<{ id: string; name: string; bytes: number; sha256: string; uploadedAt: string; uploadedByName: string }>;
     approval: { amount?: number; steps?: Step[] }; history: Array<{ at: string; byName: string; action: string; note: string }>;
-    applyProblems: string[]; returnReason: string; rejectReason: string; terminateReason: string; version: number;
+    applyProblems: string[]; returnReason: string; rejectReason: string; terminateReason: string; choiceReason: string; version: number;
 }
 interface Can { edit: boolean; items: boolean; rfq: boolean; quote: boolean; attach: boolean; submit: boolean; approve: boolean; approveWhy: string; activate: boolean; override: boolean; terminate: boolean; cancel: boolean; rebuildBenefits?: boolean }
 
@@ -215,9 +215,9 @@ function AgreementDetail({ id }: { id: string }) {
 
     const actions: Array<{ key: string; label: string; run: () => void; danger?: boolean }> = [];
     if (can.rfq) actions.push({ key: 'rfq', label: a.rfq.sentAt ? 'Send the RFQ again' : 'Send RFQ to the supplier', run: () => setRfq(true) });
-    if (can.submit) actions.push({ key: 'submit', label: 'Submit for approval', run: () => ask({ title: 'Submit for approval?', message: `Every quote is checked again against the materials' procurement setup and the value (expected quantity × agreed price) goes through the chart of authority.`, confirmLabel: 'Submit', acknowledge: 'The quotes match the supplier\'s quote and the attached document.' }, () => call('submit', { acknowledge: true }, 'Submitted for approval.')) });
+    if (can.submit) actions.push({ key: 'submit', label: 'Submit for approval', run: () => ask({ title: 'Submit for approval?', message: `Every quote is checked again against the materials' procurement setup and the value (expected quantity × agreed price) goes through the chart of authority.`, confirmLabel: 'Submit', reason: { label: 'Why this supplier? Name the quotations you compared, or say why no other supplier can be asked', minLength: 20 }, acknowledge: 'The quotes match the supplier\'s quote and the attached document.' }, (reason) => call('submit', { acknowledge: true, choiceReason: reason }, 'Submitted for approval.')) });
     if (can.approve) {
-        actions.push({ key: 'approve', label: 'Approve', run: () => ask({ title: `Approve ${a.number}?`, message: `Value ${money(a.approval.amount ?? a.value, a.orgCurrency)} for ${a.items.length} material(s), ${a.startDate} to ${a.endDate}.`, confirmLabel: 'Approve', acknowledge: 'I reviewed the quotes, the attachment and the value.' }, () => call('approve', { acknowledge: true }, 'Approved.')) });
+        actions.push({ key: 'approve', label: 'Approve', run: () => ask({ title: `Approve ${a.number}?`, message: `Value ${money(a.approval.amount ?? a.value, a.orgCurrency)} for ${a.items.length} material(s), ${a.startDate} to ${a.endDate}.${a.choiceReason ? ` Why this supplier: ${a.choiceReason}` : ''}`, confirmLabel: 'Approve', acknowledge: 'I reviewed the quotes, the attachment and the value.' }, () => call('approve', { acknowledge: true }, 'Approved.')) });
         actions.push({ key: 'return', label: 'Return for correction', run: () => ask({ title: 'Return the agreement?', message: 'It goes back to the officer with your reason.', confirmLabel: 'Return', reason: { label: 'Reason', minLength: 20 } }, (reason) => call('return', { reason }, 'Returned to the officer.')) });
         actions.push({ key: 'reject', label: 'Reject', danger: true, run: () => ask({ title: 'Reject the agreement?', message: 'A rejected agreement cannot be used.', confirmLabel: 'Reject', tone: 'danger', reason: { label: 'Reason', minLength: 20 } }, (reason) => call('reject', { reason }, 'Rejected.')) });
     }
@@ -320,7 +320,7 @@ function Overview({ a, can, d, currencies, onSaved }: { a: Detail; can: Can; d: 
         a.status === 'draft' ? 'Add the materials, then send the RFQ to the supplier.'
             : a.status === 'rfq_sent' ? 'Record the supplier\'s quote on each material, attach the agreement or signed quote (PDF), then submit for approval.'
                 : a.status === 'returned' ? `Returned: ${a.returnReason}. Correct it and submit again.`
-                    : a.status === 'pending_approval' ? 'Waiting for approval under the chart of authority.'
+                    : a.status === 'pending_approval' ? `Waiting for approval under the chart of authority.${a.choiceReason ? ` Why this supplier: ${a.choiceReason}` : ''}`
                         : a.status === 'approved' ? 'Approved. Activate it so its parameters apply to the materials from the start date.'
                             : a.status === 'scheduled' ? `Activated. It starts on ${a.startDate}.`
                                 : a.status === 'active' ? 'Active: materials using the agreement are shown in blue.'

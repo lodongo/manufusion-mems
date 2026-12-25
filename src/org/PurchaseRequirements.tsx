@@ -1,3 +1,4 @@
+import { PurchaseStrip } from './PurchaseSteps';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Check, ChevronDown, ChevronRight, Download, FileText, Paperclip, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
@@ -16,7 +17,7 @@ import { OpenItems, OptionCard, ReviewSection, StepProgress, StepSection, type W
 // draft; items are added one at a time and numbered 10, 20, 30 so they can become purchase order lines later. Each item
 // is saved on its own: core details first (what, how many, when, cost center, GL account, urgency, budget), then the
 // technical attributes of the chosen catalogue entry (mandatory ones first). When every item is complete the
-// requester submits. The immediate manager approves; procurement acknowledges the start of offline quotation. No
+// requester submits. The immediate manager approves; procurement acknowledges the start of the quotation. No
 // quotes are accepted here. The server decides who may do what; this screen only shows the actions it is told are allowed.
 
 const BASE = 'organization_home/purchase_requirements';
@@ -1129,7 +1130,7 @@ function NewDraft() {
     return (
         <Screen title='New purchase requirement' subtitle='Start a draft, then add items one by one' onBack={() => navigate(BASE)} actions={<Button disabled={busy || title.trim().length < 3} onClick={() => void create()}>Create draft</Button>}>
             {error && <Alert tone='error'>{error}</Alert>}
-            <Alert tone='warn'>Quotations are not accepted here. Describe the need only. After approval, procurement obtains quotes offline.</Alert>
+            <Alert tone='warn'>Quotations are not accepted here. Describe the need only. After approval, procurement asks the suppliers.</Alert>
             {options.data?.approver.problem ? <Alert tone='error'>{options.data.approver.problem}</Alert> : options.data ? <p className='text-xs text-muted'>Your immediate manager, {options.data.approver.title}, will approve this requirement.</p> : null}
             <Field id='req-title' label='Title' value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} placeholder='For example: Spares for packing line 2' hint='The draft is private to you until you submit it. Items are saved one at a time and numbered 10, 20, 30.' />
         </Screen>
@@ -1191,56 +1192,6 @@ function ItemCard({ l, currency, files, onDownload, onEdit, onRemove }: { l: Ite
     );
 }
 
-// ----- End-to-end trail: requirement -> approval -> quotation -> requisition -> order -> receipt / acceptance -----
-
-const label = (s: string) => s.replaceAll('_', ' ');
-function ProcessTrail({ status, trail }: { status: string; trail?: Trail }) {
-    const t = trail ?? { quotations: [], requisitions: [], orders: [] };
-    const approved = ['approved', 'acknowledged', 'converted'].includes(status);
-    const stopped = ['rejected', 'cancelled'].includes(status);
-    const placed = t.orders.filter((o) => ['open', 'sent', 'partial', 'full'].includes(o.status));
-    const delivered = t.orders.some((o) => o.received || o.servicesAccepted > 0);
-    const stages: Array<{ name: string; done: boolean; hint: string; docs?: Array<TrailDoc & { path: string; extra?: string }> }> = [
-        { name: 'Submitted', done: !['draft'].includes(status), hint: status === 'draft' ? 'Add items and submit' : '' },
-        { name: 'Manager approval', done: approved, hint: stopped ? label(status) : status === 'returned_user' ? 'Returned to the requester' : '' },
-        { name: 'Procurement acknowledged', done: ['acknowledged', 'converted'].includes(status) || t.quotations.length > 0, hint: '' },
-        { name: 'Quotation', done: t.quotations.some((q) => ['recommended', 'converted', 'closed'].includes(q.status)), hint: '', docs: t.quotations.map((q) => ({ ...q, path: `organization_home/procurement_quotations/${q.id}` })) },
-        { name: 'Requisition confirmed', done: t.requisitions.some((r) => ['confirmed', 'converted'].includes(r.status)), hint: '', docs: t.requisitions.map((r) => ({ ...r, path: `organization_home/procurement_requisitions/${r.id}` })) },
-        { name: 'Purchase order approved', done: placed.length > 0, hint: '', docs: t.orders.map((o) => ({ ...o, path: `organization_home/procurement_orders/${o.id}` })) },
-        { name: 'Goods received or service accepted', done: delivered, hint: t.orders.some((o) => o.servicesWaiting > 0) ? 'A service receipt is waiting for the cost center owner' : '', docs: t.orders.filter((o) => o.received || o.servicesAccepted > 0).map((o) => ({ ...o, path: `organization_home/procurement_orders/${o.id}`, extra: o.received ? 'received' : `${o.servicesAccepted} accepted` })) },
-    ];
-    const current = stopped ? -1 : stages.findIndex((x) => !x.done);
-    return (
-        <StepSection title='Progress' hint='From this requirement to the purchase order and delivery. Tap a number to open it.'>
-            <ol className='space-y-0'>
-                {stages.map((x, i) => {
-                    const now = i === current;
-                    return (
-                        <li key={x.name} className='relative flex gap-3 pb-3 last:pb-0'>
-                            {i < stages.length - 1 && <span aria-hidden className={`absolute left-[11px] top-6 h-[calc(100%-1rem)] w-0.5 ${x.done ? 'bg-brand/60' : 'bg-line'}`} />}
-                            <span className={`relative z-[1] flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${x.done ? 'bg-brand text-onbrand' : now ? 'bg-amber-400 text-black' : 'border border-line bg-page text-muted'}`}>
-                                {x.done ? <Check className='h-3.5 w-3.5' /> : i + 1}
-                            </span>
-                            <div className='min-w-0 flex-1'>
-                                <p className={`text-sm ${x.done ? 'text-ink' : now ? 'font-semibold text-ink' : 'text-muted'}`}>{x.name}{now ? ' · next' : ''}</p>
-                                {x.hint && <p className='text-xs text-muted'>{x.hint}</p>}
-                                {!!x.docs?.length && (
-                                    <div className='mt-1 flex flex-wrap gap-1.5'>
-                                        {x.docs.map((doc) => (
-                                            <button key={doc.id + (doc.extra ?? '')} type='button' onClick={() => navigate(doc.path)} className='flex min-h-9 items-center gap-1 rounded-lg border border-line bg-page px-2 text-xs text-ink active:bg-panel'>
-                                                <span className='font-mono'>{doc.number}</span><span className='text-muted'>{doc.extra ?? label(doc.status)}</span>
-                                            </button>
-                                        ))}
-                                    </div>
-                                )}
-                            </div>
-                        </li>
-                    );
-                })}
-            </ol>
-        </StepSection>
-    );
-}
 
 // ----- Detail (read, act, and edit while it is a draft or returned) -----
 
@@ -1296,7 +1247,7 @@ function Detail({ id }: { id: string }) {
                     </div>
                 ),
                 confirmLabel: 'Submit',
-                acknowledge: 'No quotations or prices are included (procurement obtains them offline), and I verified the cost center and GL account of every item.',
+                acknowledge: 'No quotations or prices are included (procurement asks the suppliers for them), and I verified the cost center and GL account of every item.',
             },
             async () => {
                 await callBackend(`${API}/submit`, { id, acknowledgeNoQuotes: true, postingVerified: true, posting: data.lines.map((l) => ({ key: String(l.no), costCenterId: l.costCenterId, glCode: l.glCode })) });
@@ -1319,12 +1270,12 @@ function Detail({ id }: { id: string }) {
         {
             label: 'Approve',
             show: c.approve,
-            run: () => confirm.ask({ title: `Approve ${id}`, message: 'It goes to procurement to start offline quotation.', confirmLabel: 'Approve' }, act(`${API}/approve`, {}, 'Approved.')),
+            run: () => confirm.ask({ title: `Approve ${id}`, message: 'It goes to procurement, which asks the suppliers for quotations.', confirmLabel: 'Approve' }, act(`${API}/approve`, {}, 'Approved.')),
         },
         {
             label: 'Acknowledge',
             show: c.acknowledge,
-            run: () => confirm.ask({ title: `Acknowledge ${id}`, message: 'You confirm that offline quotation has started for this requirement.', confirmLabel: 'Acknowledge' }, act(`${API}/acknowledge`, {}, 'Acknowledged.')),
+            run: () => confirm.ask({ title: `Acknowledge ${id}`, message: 'You confirm that procurement has taken this requirement over.', confirmLabel: 'Acknowledge' }, act(`${API}/acknowledge`, {}, 'Acknowledged.')),
         },
         {
             label: 'Return to requester',
@@ -1380,6 +1331,7 @@ function Detail({ id }: { id: string }) {
         >
             {notice && <Alert tone='success'>{notice}</Alert>}
             {problem && <Alert tone='error'>{problem}</Alert>}
+            {data.status !== 'draft' && <PurchaseStrip step={1} refId={data.id} />}
             {data.status === 'returned_user' && data.returnReason && <Alert tone='warn'>Returned: {data.returnReason}</Alert>}
             {data.glResolutionRequired && <Alert tone='warn'>GL assignment deferred under development override. Return to the requester to choose an approved GL account before procurement acknowledgement. No financial posting is permitted without valid GL assignment.</Alert>}
             {['approved', 'acknowledged'].includes(data.status) && <BudgetLine id={data.id} />}
@@ -1441,7 +1393,6 @@ function Detail({ id }: { id: string }) {
                     </div>
                 )}
             </section>
-            {data.status !== 'draft' && <ProcessTrail status={data.status} trail={data.trail} />}
             {data.lines.map((l) => (
                 <ItemCard
                     key={l.no}

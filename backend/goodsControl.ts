@@ -3,7 +3,7 @@ import { orgRoute, type OrgContext } from './guards';
 import { bypass } from './testModeCore';
 import { record } from './org';
 import { KIND_LABEL, LINE_KINDS, adopted, can, requireProcurement } from './procurementSetup';
-import { loadOrder, postedOf, recNoOf, decide, toOrgCurrency } from './accountsPayable';
+import { loadOrder, openableOrder, postedOf, recNoOf, decide, toOrgCurrency } from './accountsPayable';
 import { LIVE_INVOICE, receiptLive } from './apCore';
 import { postedShare, releaseQuarantine, reverseGoods, type PostedLine } from './finOps';
 import { unitsOf, withLock } from './finCore';
@@ -163,7 +163,7 @@ export const goodsControlRoutes = {
         orgRoute('org.procurement.units.request', 'PRC.case.view', async (ctx) => {
             requireProcurement(ctx);
             if (!can(ctx, 'PRC.po.receive') && !can(ctx, 'INV.receive')) throw new HttpError(403, 'Only people who receive goods ask for a unit conversion.');
-            const po = await loadOrder(ctx.orgId, str(ctx.body.poId));
+            const po = await openableOrder(ctx, str(ctx.body.poId));
             const l = objs(po.data.lines).find((x) => Number(x.no) === Number(ctx.body.no));
             if (!l || str(l.type) === 'service') throw new HttpError(400, 'Choose a goods line of the order.');
             const from = oneLine(ctx.body.fromUnit, 40), factor = Number(ctx.body.factor);
@@ -207,7 +207,7 @@ export const goodsControlRoutes = {
     'POST /api/org/procurement/returns/options': [
         orgRoute('org.procurement.returns.options', 'PRC.return.request', async (ctx) => {
             requireProcurement(ctx);
-            const po = await loadOrder(ctx.orgId, str(ctx.body.poId));
+            const po = await openableOrder(ctx, str(ctx.body.poId));
             const receipts: Obj[] = [];
             for (const dv of objs(po.data.deliveries)) {
                 if (str(dv.kind) === 'service' || !receiptLive(dv)) continue;
@@ -224,7 +224,7 @@ export const goodsControlRoutes = {
         orgRoute('org.procurement.returns.request', 'PRC.return.request', async (ctx) => {
             requireProcurement(ctx);
             const reason = reasonText(ctx.body.reason, 20, 'Say why the goods go back');
-            const po = await loadOrder(ctx.orgId, str(ctx.body.poId));
+            const po = await openableOrder(ctx, str(ctx.body.poId));
             const d = po.data;
             const dv = objs(d.deliveries).find((x) => str(x.id) === str(ctx.body.deliveryId));
             if (!dv || str(dv.kind) === 'service' || !receiptLive(dv)) throw new HttpError(409, 'Choose a goods receipt that is still in force.');
@@ -252,7 +252,7 @@ export const goodsControlRoutes = {
             const stored = files.length ? await storeFiles(ctx, po.id, files, 'RTV') : [];
             const id = await saveNew(ctx, 'return', {
                 status: 'pending_approval', approval, title: `${recNoOf(dv)} on ${po.id}`, poId: po.id, deliveryId: str(dv.id), recNo: recNoOf(dv), vendorId: str(d.vendorId), vendorName: str(d.vendorName), currency: str(d.currency), amount: r2(value), amountBase: base, legalEntityId: leId, lines, reason, files: stored, invoiceId: inv?.id ?? '',
-                conflictUids: [], facts: [{ label: 'Receipt', value: `${recNoOf(dv)}, delivery note ${str(dv.ref)}` }, { label: 'Invoice', value: inv ? `${inv.id}: a credit note follows` : 'Not invoiced' }, ...(str(inspection.id) ? [{ label: 'Inspection', value: str(inspection.id) }] : [])],
+                conflictUids: Array.from(new Set([ownerOf(d), str(dv.by)].filter(Boolean))), facts: [{ label: 'Receipt', value: `${recNoOf(dv)}, delivery note ${str(dv.ref)}` }, { label: 'Invoice', value: inv ? `${inv.id}: a credit note follows` : 'Not invoiced' }, ...(str(inspection.id) ? [{ label: 'Inspection', value: str(inspection.id) }] : [])],
             }, `${recNoOf(dv)}: ${lines.map((l) => `line ${l.no} × ${l.qty}`).join(', ')}, ${str(d.currency)} ${fmt(r2(value))}. ${reason}`);
             return { ok: true, id };
         }),

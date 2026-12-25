@@ -1,3 +1,4 @@
+import { takeLock } from './recordLock';
 import { needClear } from './supplierScreening';
 import { needConduct } from './supplierConduct';
 import { createHash } from 'node:crypto';
@@ -272,7 +273,8 @@ export async function settleAgreements(orgId: string, ctx: OrgContext | null = n
         const action = settleAction(a.data, day);
         if (!action) continue;
         const lockPath = `organizations/${orgId}/procurement_order_locks/${a.id}`;
-        if (!(await writeDoc(lockPath, { by: ctx?.uid ?? 'system', at: nowIso() }, { exists: false }))) continue;
+        const release = await takeLock(lockPath, ctx?.uid ?? 'system');
+        if (!release) continue;
         try {
             const fresh = await getDoc(`${agreementsPath(orgId)}/${a.id}`);
             if (!fresh || settleAction(fresh.data, day) !== action) continue;
@@ -296,7 +298,7 @@ export async function settleAgreements(orgId: string, ctx: OrgContext | null = n
                 await audit([{ category: 'data', action: `org.procurement.agreement.${action === 'start' ? 'start' : 'expire'}`, actor: ctx?.actor ?? null, meta: ctx?.meta ?? null, target: { label: a.id }, details: note.slice(0, 400), orgId }]);
             }
         } finally {
-            await deleteDoc(lockPath);
+            await release();
         }
     }
     return { started, expired };
@@ -390,6 +392,7 @@ export const purchaseAgreementRoutes = {
                     history: objs(d.history).slice().reverse(),
                     applyProblems: Array.isArray(d.applyProblems) ? d.applyProblems : [],
                     returnReason: str(d.returnReason),
+                    choiceReason: str(d.choiceReason),
                     rejectReason: str(d.rejectReason),
                     terminateReason: str(d.terminateReason),
                     createdAt: str(d.createdAt),
@@ -632,6 +635,8 @@ export const purchaseAgreementRoutes = {
         orgRoute('org.procurement.agreements.submit', 'PRC.agreements.manage', async (ctx) => {
             const doc = await load(ctx, str(ctx.body.id));
             if (ctx.body.acknowledge !== true) throw new HttpError(400, 'Confirm that the quotes match the supplier\'s quote and the attached document.');
+            const choiceReason = line(ctx.body.choiceReason, 600);
+            if (choiceReason.length < 20) throw new HttpError(400, 'Say why this supplier was chosen: the quotations you compared, or why no other supplier can be asked (at least 20 characters).');
             const [currencies, options] = await Promise.all([enabledCurrencies(), quoteOptions()]);
             return mutate(ctx, doc.id, 'submit', async (d) => {
                 needOwner(ctx, d);
@@ -660,9 +665,9 @@ export const purchaseAgreementRoutes = {
                 if (!route.steps.length) throw new HttpError(409, 'The chart of authority gives no approval level for this value. Ask the chart of authority administrator to set the bands.');
                 const at = nowIso();
                 return {
-                    patch: { status: 'pending_approval', submittedAt: at, submittedBy: ctx.uid, submittedByName: nameOfUser(ctx.me), estimatedValue: value.value, orgCurrency, approval: { amount: value.value, steps: route.steps, authorityVersion: route.authorityVersion, startedAt: at }, returnReason: '' },
+                    patch: { status: 'pending_approval', choiceReason, submittedAt: at, submittedBy: ctx.uid, submittedByName: nameOfUser(ctx.me), estimatedValue: value.value, orgCurrency, approval: { amount: value.value, steps: route.steps, authorityVersion: route.authorityVersion, startedAt: at }, returnReason: '' },
                     event: 'submitted for approval',
-                    note: `${route.steps.map((s) => `${s.level} ${s.positionTitle}`).join(' then ')} to approve ${orgCurrency} ${value.value.toLocaleString('en-US')}`,
+                    note: `${route.steps.map((s) => `${s.level} ${s.positionTitle}`).join(' then ')} to approve ${orgCurrency} ${value.value.toLocaleString('en-US')}. Supplier chosen because: ${choiceReason}`.slice(0, 480),
                     label: 'Submitted for approval',
                 };
             });
@@ -682,6 +687,7 @@ export const purchaseAgreementRoutes = {
                 const at = nowIso();
                 const list = steps(d).map((s) => (s.level === cur.level ? { ...s, status: 'approved' as const, by: ctx.uid, byName: nameOfUser(ctx.me), at, note } : s));
                 const done = list.every((s) => s.status === 'approved');
+                if (done) await approvedVendor(ctx, str(d.vendorId));
                 return { patch: { approval: { ...o(d.approval), steps: list }, ...(done ? { status: 'approved', approvedAt: at } : {}) }, event: `approved ${cur.level} (${cur.positionTitle})`, note, label: done ? 'Fully approved' : `Approved level ${cur.level}`, result: { done } };
             });
         }),
@@ -722,6 +728,7 @@ export const purchaseAgreementRoutes = {
             const out = await mutate(ctx, doc.id, 'activate', async (d) => {
                 needOwner(ctx, d);
                 if (str(d.status) !== 'approved') throw new HttpError(409, 'Only a fully approved agreement can be activated.');
+                await approvedVendor(ctx, str(d.vendorId));
                 if (str(d.endDate) < today()) throw new HttpError(409, 'The agreement period has already ended.');
                 const clash = await clashes(ctx, doc.id, str(d.startDate), str(d.endDate), new Set(objs(d.items).map(itemKey)));
                 if (clash.length) throw new HttpError(409, clash.join(' '));

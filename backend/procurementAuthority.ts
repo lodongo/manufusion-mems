@@ -43,7 +43,7 @@ export const PROCUREMENT_AUTHORITY: AuthorityRule[] = [
     {
         key: 'req.acknowledge',
         submodule: 'Purchase Requirements',
-        action: 'Acknowledge the start of offline quotation',
+        action: 'Take over the requirement and ask suppliers for quotations',
         permission: 'PRC.req.acknowledge',
         who: 'Procurement personnel',
         approval: 'Only after manager approval',

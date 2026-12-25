@@ -1,3 +1,4 @@
+import { onRecord } from './recordLock';
 import { isTest, testMark } from './testRecords';
 import { createHash } from 'node:crypto';
 import { HttpError, deleteDoc, getDoc, isObj, listDocs, nowIso, str, writeDoc, type Doc } from './core';
@@ -104,7 +105,7 @@ function requireView(ctx: OrgContext) {
     requireProcurement(ctx);
     if (!canView(ctx)) throw new HttpError(403, 'You do not have permission to view vendors.');
 }
-const editorsOf = (d: Obj) => (Array.isArray(d.editors) ? (d.editors as unknown[]).map(str) : []);
+export const editorsOf = (d: Obj) => (Array.isArray(d.editors) ? (d.editors as unknown[]).map(str) : []);
 const history = (d: Obj) => objs(d.history);
 
 function visible(ctx: OrgContext, d: Obj): boolean {
@@ -330,6 +331,16 @@ function gapsOf(d: Obj, m: AllMeta): string[] {
     return out;
 }
 
+/** A supplier paid on an employee's own account is a known sign of a made-up supplier. It goes on only with the conflict of interest declared. */
+async function staffAccount(ctx: OrgContext, d: Obj): Promise<string> {
+    const acct = normalize(o(d.bank).accountNumber);
+    if (!acct || str(d.conflict) === 'declared') return '';
+    const people = await listDocs(`organizations/${ctx.orgId}/hr_payroll_people`);
+    if (!people.some((p) => normalize(o(p.data.bank).accountNumber) === acct)) return '';
+    await record(ctx, 'org.procurement.vendor.staff_account', str(d.number) || str(d.legalName), 'The supplier bank account is also the pay account of an employee, and no conflict of interest is declared');
+    return 'This bank account is also used to pay an employee. Declare the conflict of interest and explain it, or correct the account.';
+}
+
 async function duplicateOf(ctx: OrgContext, id: string, v: Obj): Promise<string> {
     const others = (await listDocs(vendorsPath(ctx.orgId))).filter((x) => x.id !== id && !['rejected', 'cancelled'].includes(str(x.data.status)));
     const pin = normalize(v.taxPin);
@@ -346,13 +357,7 @@ async function duplicateOf(ctx: OrgContext, id: string, v: Obj): Promise<string>
 // ----- Writes -----
 
 async function lock<T>(ctx: OrgContext, id: string, fn: () => Promise<T>): Promise<T> {
-    const path = `organizations/${ctx.orgId}/procurement_vendor_locks/${id}`;
-    if (!(await writeDoc(path, { by: ctx.uid, at: nowIso() }, { exists: false }))) throw new HttpError(409, 'This vendor is being updated by someone else. Try again in a moment.');
-    try {
-        return await fn();
-    } finally {
-        await deleteDoc(path);
-    }
+    return onRecord(`organizations/${ctx.orgId}/procurement_vendor_locks/${id}`, ctx.uid, 'This vendor', fn);
 }
 
 async function load(ctx: OrgContext, id: string): Promise<Doc> {
@@ -544,7 +549,6 @@ export const vendorRoutes = {
                     endReason: str(x.endReason),
                 })),
                 canSla: can(ctx, 'PRC.vendors.sla') && ['approved', 'suspended'].includes(str(d.status)),
-                canSrm: can(ctx, 'PRC.vendors.manage') && str(d.status) === 'approved',
                 owners: ownersOf(d), ownersComplete: d.ownersComplete === true,
                 screening: await screeningOf(ctx.orgId, doc),
                 riskCode: str(d.riskCode),
@@ -802,7 +806,7 @@ export const vendorRoutes = {
             return change(ctx, id, 'submit', (f) => f.submit, 'You cannot submit this vendor.', async (d) => {
                 const gaps = gapsOf(d, m);
                 if (gaps.length) throw new HttpError(400, `Complete these first: ${gaps.slice(0, 6).join('; ')}${gaps.length > 6 ? ` and ${gaps.length - 6} more` : ''}.`);
-                const clash = await duplicateOf(ctx, id, d);
+                const clash = (await duplicateOf(ctx, id, d)) || (await staffAccount(ctx, d));
                 if (clash) throw new HttpError(409, clash);
                 return { patch: { status: 'pending_approval', submittedAt: nowIso(), submittedBy: ctx.uid, returnReason: '' }, event: str(d.status) === 'draft' ? 'submitted' : 'resubmitted', label: 'Submitted for approval' };
             });
@@ -847,6 +851,8 @@ export const vendorRoutes = {
             return change(ctx, id, 'bank.verify', (f, d) => ['pending_approval', 'approved'].includes(str(d.status)) && (f.stranger || ctx.testMode === true), 'Whoever registered or edited this vendor cannot verify its bank details, and it must be submitted first.', async (d) => {
                 if (str(ctx.body.last4) !== normalize(o(d.bank).accountNumber).slice(-4)) throw new HttpError(400, 'The last four characters of the account number do not match. Check them with the supplier again.');
                 if (bankVerified(d)) throw new HttpError(409, 'These bank details are already verified.');
+                const staff = await staffAccount(ctx, d);
+                if (staff) throw new HttpError(409, staff);
                 const at = nowIso();
                 return { patch: { bankVerification: { key: bankKey(d.bank), at, by: ctx.uid, byName: nameOfUser(ctx.me), method, contact, evidence } }, event: 'bank details verified', label: 'Bank details verified', note: `${method.replace('_', ' ')} with ${contact}: ${evidence}`.slice(0, 380) };
             });

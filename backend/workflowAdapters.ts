@@ -331,7 +331,7 @@ const quotationSteps: Adapter = {
             if (!step && str(price.status) === 'changed') return stage(`price|${key}`, 'The supplier changed its prices. Use the new prices or source again', rule(env, (p) => can(p.ctx, 'PRC.prq.manage')));
             if (!step && str(price.status) === 'declined') return stage(`price|${key}`, 'The supplier no longer offers its prices. Reopen the quotation', rule(env, (p) => can(p.ctx, 'PRC.quotes.manage')));
             if (!step) return null;
-            return stage(`waiver|${str(step.level)}|${str(step.escalatedTo)}|${str(waiver.requestedAt)}`, `Decide the fewer-quotes waiver, level ${str(step.level)} (${str(step.positionTitle)})`, rule(env, (p) => can(p.ctx, 'PRC.quotes.waiver') && holdsStep(p.ctx, step as never, Number(waiver.value) || 0) && !involved.includes(p.uid) && p.uid !== str(waiver.requestedBy)));
+            return stage(`waiver|${str(step.level)}|${str(step.escalatedTo)}|${str(waiver.requestedAt)}`, `Decide the exception for less competition, level ${str(step.level)} (${str(step.positionTitle)})`, rule(env, (p) => can(p.ctx, 'PRC.quotes.waiver') && holdsStep(p.ctx, step as never, Number(waiver.value) || 0) && !involved.includes(p.uid) && p.uid !== str(waiver.requestedBy)));
         }
         const { envelopeOf } = await import('./rfp'), rfp = o(d.rfp), minScorers = Math.max(2, Number(review.minEvaluators) || 0), scored = objs(rfp.scores).map((x) => str(x.uid)), runs = [str(d.createdBy), str(review.reviewedBy)];
         if (Number(d.openQuestions) > 0) return stage(`questions|${Number(d.openQuestions)}`, `Answer ${Number(d.openQuestions)} supplier question(s)`, rule(env, (p) => can(p.ctx, 'PRC.quotes.manage') && (runs.includes(p.uid) || !runs.some(Boolean))));

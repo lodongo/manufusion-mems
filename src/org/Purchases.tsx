@@ -8,6 +8,7 @@ import { Badge, Button, Empty, Spinner, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
 import { Screen, Segmented } from '../components/screen';
 import { Section } from './PoExtras';
+import { StepList, type StepLog } from './PurchaseSteps';
 
 // Purchases: one place to see where every purchase stands, who has it, how long it has waited and what to do next.
 // The step screens stay the place where work is done; this screen only leads there.
@@ -24,7 +25,7 @@ interface Task { ref: string; refId: string; title: string; label: string; kind:
 interface Out { stages: string[]; rows: Row[]; actions: Task[]; can: { declare: boolean; petty: boolean } }
 interface Full extends Row {
     stages: string[];
-    records: Array<{ step: string; id: string; link: string; status: string }>;
+    steps: StepLog[];
     timeline: Array<{ at: string; step: string; ref: string; action: string; by: string; note: string }>;
     rules: { standard: string; entities: Array<{ profile: string; version: number }> } | null;
     lines: Array<{ no: number; item: string; quantity: number; unit: string; dateRequired: string }>;
@@ -60,7 +61,7 @@ function Card({ r, stages }: { r: Row; stages: string[] }) {
                 </span>
                 <Steps stages={stages} at={r.stage} done={r.done} stopped={r.stopped} compact />
                 <span className='flex items-center justify-between gap-2 text-xs'>
-                    <span className='min-w-0 truncate text-soft'>{r.state}{r.who ? ` · ${r.who}` : ''}</span>
+                    <span className='min-w-0 flex-1 break-words text-soft'>{r.done ? '' : `Step ${r.stage + 1}: `}{r.state}{r.who ? `, ${r.who}` : ''}</span>
                     {!r.done && !r.stopped && <span className={`shrink-0 ${r.ageHours >= 48 ? 'text-amber-400' : 'text-muted'}`}>{ageOf(r.ageHours)}</span>}
                 </span>
             </button>
@@ -104,29 +105,12 @@ function View({ id }: { id: string }) {
     if (loading && !d) return <Spinner />;
     if (error || !d) return <Alert tone='error'>{error || 'Purchase not found.'}</Alert>;
     return (
-        <Screen title={d.title} eyebrow={d.id} subtitle={`${d.requester}${d.vendor ? ` · ${d.vendor}` : ''}`} onBack={() => navigate(BASE)} actions={!d.stopped && !d.done ? <Button onClick={() => go(d.link)}>{d.action ? 'Do my step' : 'Open'}</Button> : undefined}>
-            <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
-                <Steps stages={d.stages} at={d.stage} done={d.done} stopped={d.stopped} />
-                <p className='text-sm font-semibold text-ink'>{d.stages[d.stage]}: {d.state}</p>
-                {!d.done && !d.stopped && <p className='text-xs text-muted'>{d.who ? `With ${d.who}` : 'Waiting'}{d.ageHours < 1 ? '' : ` for ${ageOf(d.ageHours)}`}</p>}
-                {d.action && <Alert tone='info'>Your step: {d.action.label}</Alert>}
-            </section>
+        <Screen title={d.title} eyebrow={d.id} subtitle={`${d.requester}${d.vendor ? ` · ${d.vendor}` : ''}`} onBack={() => navigate(BASE)} actions={d.action && !d.stopped && !d.done ? <Button onClick={() => go(d.link)}>Do my step</Button> : undefined}>
+            {!d.done && !d.stopped && d.ageHours >= 48 && <Alert tone='warn'>Waiting for {ageOf(d.ageHours)}{d.who ? ` with ${d.who}` : ''}.</Alert>}
+            <StepList at={d.stage} done={d.done} stopped={d.stopped} emergency={d.emergency} state={d.state} who={d.who} logs={d.steps} onOpen={go} action={d.action ? { label: d.action.label, run: () => go(d.link) } : undefined} />
             <Section title='Items'>
                 <ul className='divide-y divide-line text-sm'>
                     {d.lines.map((l) => <li key={l.no} className='flex justify-between gap-3 py-2'><span className='min-w-0 flex-1 text-ink'>{l.item}</span><span className='shrink-0 text-muted'>{l.quantity} {l.unit}</span></li>)}
-                </ul>
-            </Section>
-            <Section title='Records'>
-                <ul className='divide-y divide-line text-sm'>
-                    {d.records.map((x) => (
-                        <li key={x.id}>
-                            <button type='button' disabled={!x.link} onClick={() => go(x.link)} className='flex min-h-11 w-full items-center gap-2 py-1 text-left active:bg-page'>
-                                <span className='min-w-0 flex-1'><span className='text-ink'>{x.step}</span> <span className='block truncate font-mono text-xs text-muted'>{x.id}</span></span>
-                                <span className='text-xs capitalize text-soft'>{x.status}</span>
-                                {x.link && <ChevronRight className='h-4 w-4 shrink-0 text-muted' />}
-                            </button>
-                        </li>
-                    ))}
                 </ul>
             </Section>
             <Section title='What happened'>

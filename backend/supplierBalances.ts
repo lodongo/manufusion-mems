@@ -5,7 +5,7 @@ import { orgRoute, type OrgContext } from './guards';
 import { bypass } from './testModeCore';
 import { record } from './org';
 import { requireProcurement } from './procurementSetup';
-import { bookedOf, decide, leAllowed, loadOrder, postedOf, recNoOf, requirePostingVerified, toOrgCurrency, type PostingAccount } from './accountsPayable';
+import { bankHands, bookedOf, decide, invoiceLock, leAllowed, loadOrder, openableOrder, postedOf, recNoOf, requirePostingVerified, toOrgCurrency, type PostingAccount } from './accountsPayable';
 import { PAYABLE_INVOICE, PAY_METHODS, bookedPart, expectedFor, variancePct } from './apCore';
 import { postedShare } from './finOps';
 import { chartOf, entityOf, financeState, fxRate, leOf, mappingOf, post, roleAccount, unitsOf, withLock, type PostLine } from './finCore';
@@ -111,7 +111,7 @@ export const supplierBalanceRoutes = {
     'POST /api/org/fin/ap/advances/options': [
         orgRoute('org.fin.ap.advances.options', 'PRC.advance.request', async (ctx) => {
             requireProcurement(ctx);
-            const po = await loadOrder(ctx.orgId, str(ctx.body.poId));
+            const po = await openableOrder(ctx, str(ctx.body.poId));
             const rules = await rulesForLines(ctx.orgId, objs(po.data.lines));
             const total = Number(po.data.grandTotal) || Number(po.data.total) || 0;
             const taken = r2((await advancesOfOrder(ctx.orgId, baseOf(po.id))).filter((x) => ['pending_approval', 'approved', 'paid'].includes(str(x.data.status))).reduce((s, x) => s + (Number(x.data.amount) || 0), 0));
@@ -130,7 +130,7 @@ export const supplierBalanceRoutes = {
             if (!(secAmount >= amount)) throw new HttpError(400, 'The security must cover the whole advance.');
             if (!ctx.body.file) throw new HttpError(400, 'Attach the security document.');
             const file = cleanFile({ ...o(ctx.body.file), kind: 'advance_security' }, ['advance_security']);
-            const po = await loadOrder(ctx.orgId, str(ctx.body.poId));
+            const po = await openableOrder(ctx, str(ctx.body.poId));
             return withLock(ctx.orgId, `advance_${baseOf(po.id)}`, async () => {
                 const d = po.data;
                 if (!['open', 'sent'].includes(str(d.status)) || !str(d.approvedAt)) throw new HttpError(409, 'An advance is for an approved order that has not been delivered yet.');
@@ -180,6 +180,7 @@ export const supplierBalanceRoutes = {
                 const [vendor, po] = await Promise.all([getDoc(`${vendorsPath(ctx.orgId)}/${str(d.vendorId)}`), loadOrder(ctx.orgId, str(d.poId))]);
                 if (!vendor || str(vendor.data.status) !== 'approved' || !bankVerified(vendor.data)) throw new HttpError(409, 'The supplier must be approved and its bank details verified before anything is paid.');
                 await needClear(ctx.orgId, vendor);
+                if ([ctx.uid, ...involved].some((u) => u && bankHands(vendor.data).includes(u)) && !bypass(ctx, 'ap.payment_bank_independence')) throw new HttpError(403, "Someone who asked for, approved or pays this advance changed or verified the supplier's bank details. Another person must do that step.");
                 if (str(o(d.security).expiry) <= day()) throw new HttpError(409, 'The security has expired, so the advance cannot be paid.');
                 if (!['open', 'sent', 'partial'].includes(str(po.data.status))) throw new HttpError(409, `The order is ${str(po.data.status)}, so the advance is not paid.`);
                 if ((await financeState(ctx.orgId, leId)) !== 'live') throw new HttpError(409, 'Finance is not live for this legal entity, so an advance cannot be paid from MEMS.');
@@ -279,8 +280,10 @@ export const supplierBalanceRoutes = {
                 if (diff) lines.push({ side: diff > 0 ? 'C' : 'D', glCode: acc('PRICE_VARIANCE'), ccId: str(d.varianceCc), amount: Math.abs(diff), docAmount: r2(Math.abs(diff) / rate), description: `Difference on credit note ${id}` } as PostLine);
                 const posted = await post(ctx, { leId, type: 'AP_CREDIT', date: day(), docCurrency: str(d.currency), fxRate: rate, lines, narrative: `Credit note ${str(d.number)} of ${str(d.vendorName)} for ${str(d.returnId)}`, source: { kind: 'supplier_credit', id, ref: str(d.number), route: `organization_home/fin_advances/${id}` }, trace: { creditId: id, returnId: str(d.returnId), invoiceId: str(d.invoiceId), poId: str(d.poId), vendorId: str(d.vendorId) }, sourceKey: `SCN_${id}`, approvalRef: id });
                 // The returned quantity no longer counts as invoiced, so a replacement can be invoiced.
-                const inv = await getDoc(invPath(ctx.orgId, str(d.invoiceId)));
-                if (inv) await writeDoc(invPath(ctx.orgId, inv.id), { ...inv.data, returnedLines: [...objs(inv.data.returnedLines), ...objs(d.lines).map((l) => ({ no: Number(l.no), qty: Number(l.qty) || 0, creditId: id }))], updatedAt: nowIso() });
+                await invoiceLock(ctx.orgId, str(d.invoiceId), async () => {
+                    const inv = await getDoc(invPath(ctx.orgId, str(d.invoiceId)));
+                    if (inv) await writeDoc(invPath(ctx.orgId, inv.id), { ...inv.data, returnedLines: [...objs(inv.data.returnedLines), ...objs(d.lines).map((l) => ({ no: Number(l.no), qty: Number(l.qty) || 0, creditId: id }))], updatedAt: nowIso() });
+                });
                 return { status: 'posted', balance: amount, journals: [posted.id], postedAt: nowIso() };
             }, async () => ({}), 'Supplier credit');
             const after = await loadKind(ctx, 'credit', id);

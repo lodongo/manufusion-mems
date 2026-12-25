@@ -1,3 +1,4 @@
+import { PurchaseStrip } from './PurchaseSteps';
 import CurrencyView, { CurrencyNote } from '../components/CurrencyView';
 import { useViewCurrency, type CurrencyInfo } from '../lib/viewCurrency';
 import { useMemo, useState, type ReactNode } from 'react';
@@ -131,6 +132,7 @@ function InvoiceDetail({ id }: { id: string }) {
         >
             {notice && <Alert tone='success'>{notice}</Alert>}
             {problem && <Alert tone='error'>{problem}</Alert>}
+            <PurchaseStrip step={6} refId={d.id} />
             <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
                 <dl className='grid grid-cols-1 gap-1 text-sm sm:grid-cols-2'>
                     {[

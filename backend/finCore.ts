@@ -1,3 +1,4 @@
+import { onRecord } from './recordLock';
 import {ccAllowsUserGl,resolvePlanningGl} from './ccGlSelection';
 import { bypass, testModeEnvironmentAllowed } from './testModeCore';
 import {resolveAccountRule,validateRuleDraft,type AccountRule,type DeterminationContext} from './finAccountRules';
@@ -205,16 +206,7 @@ export const activePositions = (user: Doc | null | undefined) => {
 // ----- Locks and counters -----
 
 export async function withLock<T>(orgId: string, key: string, fn: () => Promise<T>): Promise<T> {
-    const path = P(orgId).lock(enc(key));
-    const existing = await getDoc(path);
-    // A lock older than two minutes belongs to a request that died; it is released.
-    if (existing && Date.now() - Date.parse(str(existing.data.at)) > 120_000) await deleteDoc(path);
-    if (!(await writeDoc(path, { at: nowIso() }, { exists: false }))) throw new HttpError(409, 'This is being updated by someone else. Try again in a moment.');
-    try {
-        return await fn();
-    } finally {
-        await deleteDoc(path);
-    }
+    return onRecord(P(orgId).lock(enc(key)), 'finance', 'This', fn);
 }
 export async function nextCounter(orgId: string, doc: string, field: string): Promise<number> {
     const res = await googleRequest(`${FIRESTORE_BASE}:commit`, 'POST', {

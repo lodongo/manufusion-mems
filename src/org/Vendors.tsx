@@ -127,7 +127,6 @@ interface Full extends Row {
     srmScore: number | null;
     srmAt: string;
     srmNote: string;
-    canSrm: boolean;
     canSla: boolean;
     slas: Sla[];
     legalTypeCode: string;
@@ -1095,7 +1094,6 @@ function Detail({ id }: { id: string }) {
     const [notice, setNotice] = useState('');
     const [problem, setProblem] = useState('');
     const confirm = useConfirm();
-    const [srm, setSrm] = useState({ open: false, score: '', note: '', busy: false });
     const [tab, setTab] = useState('overview');
 
     if (loading && !data) return <Spinner />;
@@ -1194,44 +1192,13 @@ function Detail({ id }: { id: string }) {
                 </section>
             )}
 
-            {(v.canSrm || v.srmScore !== null) && (
+            {v.status === 'approved' && (
                 <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
                     <h2 className='text-sm font-semibold text-ink'>Supplier relationship (SRM) score</h2>
                     <p className='text-sm text-ink'>
                         {v.srmScore === null ? 'No score recorded. Quotation analysis does not score this vendor on SRM.' : `${v.srmScore} out of 100${v.srmNote ? ` · ${v.srmNote}` : ''}${v.srmAt ? ` · ${fmtDate(v.srmAt)}` : ''}`}
                     </p>
-                    {v.canSrm && !srm.open && (
-                        <Button variant='secondary' onClick={() => setSrm({ open: true, score: v.srmScore === null ? '' : String(v.srmScore), note: v.srmNote, busy: false })}>
-                            {v.srmScore === null ? 'Record score' : 'Change score'}
-                        </Button>
-                    )}
-                    {v.canSrm && srm.open && (
-                        <div className='space-y-2'>
-                            <Field id='srm-score' label='Score (0 to 100)' type='number' inputMode='decimal' min='0' max='100' step='any' value={srm.score} onChange={(e) => setSrm({ ...srm, score: e.target.value })} hint='Leave empty to clear the score' />
-                            <Field id='srm-note' label='Where the score comes from' maxLength={200} value={srm.note} onChange={(e) => setSrm({ ...srm, note: e.target.value })} hint='For example: annual review 2026' />
-                            <div className='flex gap-2'>
-                                <Button
-                                    disabled={srm.busy || (srm.score.trim() !== '' && (Number(srm.score) < 0 || Number(srm.score) > 100 || srm.note.trim().length < 5))}
-                                    onClick={async () => {
-                                        setSrm({ ...srm, busy: true });
-                                        setProblem('');
-                                        try {
-                                            await callBackend('/api/org/procurement/vendors/srm', { id, score: srm.score, note: srm.note });
-                                            setSrm({ open: false, score: '', note: '', busy: false });
-                                            setNotice('SRM score saved.');
-                                            reload();
-                                        } catch (e) {
-                                            setProblem(messageOf(e));
-                                            setSrm({ ...srm, busy: false });
-                                        }
-                                    }}
-                                >
-                                    Save
-                                </Button>
-                                <Button variant='secondary' onClick={() => setSrm({ open: false, score: '', note: '', busy: false })}>Cancel</Button>
-                            </div>
-                        </div>
-                    )}
+                    <p className='text-xs text-muted'>Set by the last approved supplier evaluation. Nobody types it in.</p>
                 </section>
             )}
 

@@ -60,7 +60,7 @@ function stageOf(req: Doc | null, cases: Doc[], rqs: Doc[], orders: Doc[], invoi
     const c = latest(cases.filter((x) => str(x.data.status) !== 'cancelled'));
     if (c) {
         const s = str(c.data.status), base = { at: 1, since: str(c.data.updatedAt), done: false, stopped: false, link: `procurement_quotations/${c.id}` }, review = o(c.data.review), closing = Date.parse(str(review.closingAt));
-        if (s === 'recommended') return str(o(o(c.data.recommendation).waiver).status) === 'pending' ? { ...base, label: 'Fewer quotes: waiver in approval', who: str(objs(o(o(c.data.recommendation).waiver).steps).find((x) => str(x.status) === 'pending')?.positionTitle) || 'Approver' } : { ...base, label: 'Quotation chosen', who: 'Buyer' };
+        if (s === 'recommended') return str(o(o(c.data.recommendation).waiver).status) === 'pending' ? { ...base, label: 'Exception for less competition in approval', who: str(objs(o(o(c.data.recommendation).waiver).steps).find((x) => str(x.status) === 'pending')?.positionTitle) || 'Approver' } : { ...base, label: 'Quotation chosen', who: 'Buyer' };
         if (s === 'sourcing' && review.sealed === true && !str(o(c.data.opening).openedAt)) return Date.now() > closing ? { ...base, label: 'Sealed prices to be opened', who: 'Bid opening officers' } : { ...base, label: 'Suppliers are quoting, prices sealed', who: 'Suppliers' };
         if (s === 'sourcing') return { ...base, label: Number.isFinite(closing) && Date.now() < closing ? 'Suppliers are quoting' : 'Quotations being compared', who: Number.isFinite(closing) && Date.now() < closing ? 'Suppliers' : 'Buyer' };
         return { ...base, label: 'Quotation being prepared', who: 'Buyer' };
@@ -118,7 +118,30 @@ async function myActions(ctx: OrgContext): Promise<{ byRef: Map<string, Obj>; ot
     return { byRef: new Map(open.map((d) => [str(d.data.refId) || str(d.data.ref), d.data])), other: open.map((d) => d.data) };
 }
 
+/** Which of the seven steps a record belongs to. Documents around the order sit with the step they concern. */
+const STEP_AT: Record<string, number> = { Requirement: 0, Quotation: 1, Requisition: 2, Order: 3, Emergency: 3, Invoice: 5, Payment: 6 };
+const stepAt = (name: string) => STEP_AT[name] ?? (/inspect|return/i.test(name) ? 4 : /credit/i.test(name) ? 5 : /advance/i.test(name) ? 6 : 3);
+/** The purchase a record belongs to, whatever number is given: requirement, quotation, requisition, order, invoice or payment. */
+function caseOf(cases: Case[], x: Loaded, payments: Doc[], ref: string): Case | undefined {
+    const direct = cases.find((c) => c.id === ref || [...c.cases, ...c.rqs, ...c.orders].some((d) => d.id === ref));
+    if (direct) return direct;
+    const invoices = ref.startsWith('PAY_') ? objs(payments.find((p) => p.id === ref)?.data.invoices).map((i) => str(i.id)) : [ref];
+    const base = (id: string) => id.replace(/-V\d+$/, ''), po = str(x.invoices.find((i) => invoices.includes(i.id))?.data.poId);
+    return po ? cases.find((c) => c.orders.some((p) => base(p.id) === base(po))) : cases.find((c) => c.orders.some((p) => base(p.id) === base(ref)));
+}
+
 export const purchaseHubRoutes = {
+    // The strip on each record: the step the purchase is at, for people who may follow it. Not a view of its content.
+    'POST /api/org/procurement/purchases/where': [
+        orgRoute('org.procurement.purchases.where', 'PRC.case.view', async (ctx) => {
+            requireProcurement(ctx);
+            const ref = str(ctx.body.ref).slice(0, 80), [x, payments] = await Promise.all([load(ctx), ref.startsWith('PAY_') ? listDocs(`organizations/${ctx.orgId}/ap_payments`) : Promise.resolve([] as Doc[])]);
+            const c = ref ? caseOf(casesOf(x), x, payments, ref) : undefined;
+            if (!c || !mayOpen(ctx, c, x)) throw new HttpError(404, 'Purchase not found.');
+            const st = stageOf(c.req, c.cases, c.rqs, c.orders, x.invoices);
+            return { id: c.id, stage: st.at, state: st.label, who: st.who, done: st.done, stopped: st.stopped, emergency: !c.req };
+        }),
+    ],
     'POST /api/org/procurement/purchases/list': [
         orgRoute('org.procurement.purchases.list', 'PRC.case.view', async (ctx) => {
             requireProcurement(ctx);
@@ -135,24 +158,30 @@ export const purchaseHubRoutes = {
     'POST /api/org/procurement/purchases/get': [
         orgRoute('org.procurement.purchases.get', 'PRC.case.view', async (ctx) => {
             requireProcurement(ctx);
-            const id = str(ctx.body.id);
-            const [x, actions] = await Promise.all([load(ctx), myActions(ctx)]);
-            const c = casesOf(x).find((k) => k.id === id);
+            const [x, actions, payments] = await Promise.all([load(ctx), myActions(ctx), listDocs(`organizations/${ctx.orgId}/ap_payments`)]);
+            const c = caseOf(casesOf(x), x, payments, str(ctx.body.id)), id = c?.id ?? '';
             if (!c || !mayOpen(ctx, c, x)) throw new HttpError(404, 'Purchase not found.');
             const poIds = new Set(c.orders.map((p) => p.id)), invoices = x.invoices.filter((i) => poIds.has(str(i.data.poId)));
             const extra = (await Promise.all(Object.entries(KINDS).filter(([k]) => ['emergency', 'budget', 'inspection', 'return', 'credit', 'advance'].includes(k)).map(async ([k, kind]) => (await listDocs(`organizations/${ctx.orgId}/${kind.col}`)).filter((d) => poIds.has(str(d.data.poId))).map((d) => ({ k, kind, d }))))).flat();
             const groups: Array<{ step: string; id: string; link: string; d: Obj }> = [
                 ...(c.req ? [{ step: 'Requirement', id: c.req.id, link: `purchase_requirements/${c.req.id}`, d: c.req.data }] : []),
                 ...c.cases.map((k) => ({ step: 'Quotation', id: k.id, link: `procurement_quotations/${k.id}`, d: k.data })), ...c.rqs.map((k) => ({ step: 'Requisition', id: k.id, link: `procurement_requisitions/${k.id}`, d: k.data })),
-                ...c.orders.map((k) => ({ step: 'Order', id: k.id, link: `procurement_orders/${k.id}`, d: k.data })), ...extra.map((e) => ({ step: e.kind.name, id: e.d.id, link: '', d: e.d.data })), ...invoices.map((i) => ({ step: 'Invoice', id: i.id, link: `fin_ap/invoices/${i.id}`, d: i.data })),
+                ...c.orders.map((k) => ({ step: 'Order', id: k.id, link: `procurement_orders/${k.id}`, d: k.data })), ...extra.map((e) => ({ step: e.kind.name, id: e.d.id, link: '', d: e.d.data })), ...invoices.map((i) => ({ step: 'Invoice', id: i.id, link: can(ctx, 'FIN.ap.view') ? `fin_ap/invoices/${i.id}` : '', d: i.data })),
+                ...payments.filter((p) => objs(p.data.invoices).some((i) => invoices.some((k) => k.id === str(i.id)))).map((p) => ({ step: 'Payment', id: p.id, link: can(ctx, 'FIN.ap.view') ? 'fin_ap/payments' : '', d: p.data })),
             ];
             const timeline = groups.flatMap((g) => objs(g.d.history).map((h) => ({ at: str(h.at), step: g.step, ref: g.id, action: str(h.action), by: str(h.byName), note: str(h.note) }))).filter((h) => h.at).sort((a, b) => a.at.localeCompare(b.at));
             const row = rowOf(ctx, c, x, actions.byRef);
+            // One entry per step: its records and the last thing that happened. Receipts are part of the order record.
+            const receipts = c.orders.flatMap((p) => objs(p.data.deliveries).filter((v) => str(v.status) !== 'reversed').map((v) => ({ id: str(v.recNo) || str(v.id), at: str(v.at) || str(v.date), by: str(v.byName) })));
+            const steps = STAGES.map((_, i) => {
+                const own = groups.filter((g) => stepAt(g.step) === i), last = timeline.filter((h) => stepAt(h.step) === i && own.some((g) => g.id === h.ref)).at(-1), got = i === 4 ? receipts.at(-1) : undefined;
+                return { records: [...own.map((g) => ({ id: g.id, link: g.link, status: str(g.d.status).replace(/_/g, ' ') })), ...(i === 4 ? receipts.map((r) => ({ id: r.id, link: '', status: 'received' })) : [])], last: got && (!last || got.at > last.at) ? { at: got.at, by: got.by, action: 'Received' } : last ? { at: last.at, by: last.by, action: last.action.replace(/^./, (m) => m.toUpperCase()) } : null };
+            });
             const reviewed = c.cases.map((k) => o(k.data.rules)).find((r) => str(r.standard));
             const { audit } = await import('./audit');
             await audit([{ category: 'procurement', action: 'org.procurement.purchase.view', actor: ctx.actor, meta: ctx.meta, orgId: ctx.orgId, target: { type: 'purchase', id }, details: '' }]);
             return {
-                ...row, stages: STAGES, records: groups.map((g) => ({ step: g.step, id: g.id, link: g.link, status: str(g.d.status).replace(/_/g, ' ') })), timeline,
+                ...row, steps, stages: STAGES, records: groups.map((g) => ({ step: g.step, id: g.id, link: g.link, status: str(g.d.status).replace(/_/g, ' ') })), timeline,
                 rules: reviewed ? { standard: str(reviewed.standard), entities: objs(reviewed.entities).map((e) => ({ profile: str(e.profile), version: Number(e.version) || 0 })) } : null,
                 lines: objs(c.req?.data.lines ?? c.orders[0]?.data.lines).map((l) => ({ no: Number(l.no), item: str(l.itemName) || str(l.requirement), quantity: Number(l.quantity) || 0, unit: str(l.unit), dateRequired: str(l.dateRequired) })), orderLive: c.orders.some((p) => LIVE_PO.includes(str(p.data.status))),
             };

@@ -1,3 +1,4 @@
+import { PurchaseStrip } from './PurchaseSteps';
 import { CriteriaEditor, OffersPanel, QuestionsPanel, type RfpView } from './RfpPanel';
 import { useMemo, useState } from 'react';
 import { Check, ChevronDown, ChevronRight, Download, Paperclip, Pencil, Plus, Trash2, X, Lock } from 'lucide-react';
@@ -232,6 +233,11 @@ interface Authority {
     suggested: { sourcing: { method: string; methodLabel: string; minQuotes: number; minEvaluators: number; justification: boolean }; approval: { approvers: number } } | null;
     minQuotes: number;
     minEvaluators: number;
+    /** Bought recently for the same cost center and category, and where this quotation falls short of the chart. */
+    related: number;
+    relatedIds: string[];
+    gaps: string[];
+    gapsByQuote: Record<string, string[]>;
     validSigns: number;
     award: number | null;
     approvers: Approver[];
@@ -266,13 +272,15 @@ interface CaseOut extends Row {
     awardNotice: { at?: string; byName?: string };
     emailReady: boolean;
     actions: { links: boolean; buyerEntry: boolean; open: boolean; verify: boolean; notify: boolean };
-    can: { review: boolean; invite: boolean; record: boolean; technical: boolean; sign: boolean; recommend: boolean; reopen: boolean; cancel: boolean; waiverRequest: boolean; waiverDecide: boolean; waiverWhy: string; requisition: boolean };
+    can: { review: boolean; invite: boolean; record: boolean; technical: boolean; sign: boolean; judgeWhy?: string; recommend: boolean; reopen: boolean; cancel: boolean; waiverRequest: boolean; waiverDecide: boolean; waiverWhy: string; requisition: boolean };
 }
 interface Waiver {
     status: 'pending' | 'approved' | 'rejected';
     reason: string;
     received: number;
     required: number;
+    gaps?: string[];
+    related?: number;
     value: number;
     steps: Array<{ level: string; title: string; positionTitle: string; status: string; byName: string; at: string; note: string }>;
     requestedByName: string;
@@ -816,6 +824,7 @@ function Case({ id }: { id: string }) {
             }
             toolbar={<Segmented label='Quotation sections' value={tab} options={tabs} onChange={setTab} />}
         >
+            <PurchaseStrip step={2} refId={c.id} />
             {notice && <Alert tone='success'>{notice}</Alert>}
             {problem && <Alert tone='error'>{problem}</Alert>}
             {c.status === 'recommended' && <PriceValidity caseId={c.id} onDone={(m) => { setNotice(m); reload(); }} />}
@@ -950,7 +959,7 @@ function ReviewTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confirm
                 <h2 className='text-sm font-semibold text-ink'>Review: how will this be bought?</h2>
                 {sug && (
                     <Alert tone='info'>
-                        For {money(c.authority.estimate, c.currency)} the chart of authority suggests <strong>{sug.sourcing.methodLabel}</strong>, with {sug.sourcing.minQuotes} quote(s) and {sug.sourcing.minEvaluators} evaluator(s), and {sug.approval.approvers} approver(s) on the cost.
+                        For {money(c.authority.estimate, c.currency)}{c.authority.related > 0 ? ` and ${money(c.authority.related, c.currency)} bought recently for the same cost center and category` : ''} the chart of authority suggests <strong>{sug.sourcing.methodLabel}</strong>, with {c.authority.minQuotes} quote(s) and {c.authority.minEvaluators} evaluator(s), and {sug.approval.approvers} approver(s) on the cost.
                     </Alert>
                 )}
                 {!c.can.review ? (
@@ -1244,14 +1253,15 @@ function AnalysisTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confi
     const top = c.ranking.find((r) => r.rank === 1);
     const pick = choice || top?.quoteId || '';
     const notTop = !!top && pick !== '' && pick !== top.quoteId;
-    const short = c.received < c.authority.minQuotes;
+    // The gaps against the chart of authority for the offer about to be chosen, worked out by the server on its price.
+    const gaps = c.authority.gapsByQuote[pick] ?? c.authority.gaps, short = gaps.length > 0;
     const label = (code: string) => c.evaluation.criteria.find((k) => k.code === code)?.label ?? code;
 
     const recommend = () =>
         confirm.ask(
             {
                 title: `Recommend ${c.ranking.find((r) => r.quoteId === pick)?.vendorName ?? 'this vendor'}`,
-                message: `The quotation moves to Recommended. The chart of authority then shows who approves the spend of ${money(c.ranking.find((r) => r.quoteId === pick)?.base, c.currency)}. Quotes can no longer be changed unless it is reopened.${short ? ` With ${c.received} of ${c.authority.minQuotes} quotes, a waiver goes to the chart of authority for approval; the quotation becomes a requisition and purchase order only once it is approved.` : ''}`,
+                message: `The quotation moves to Recommended. The chart of authority then shows who approves the spend of ${money(c.ranking.find((r) => r.quoteId === pick)?.base, c.currency)}. Quotes can no longer be changed unless it is reopened.${short ? ` ${gaps.join('; ')}: an exception goes to the chart of authority for approval; the quotation becomes a requisition and purchase order only once it is approved.` : ''}`,
                 confirmLabel: 'Recommend',
                 acknowledge: 'I have checked the analysis and the vendor documents.',
             },
@@ -1278,19 +1288,6 @@ function AnalysisTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confi
                     {c.actions.notify && <Button onClick={() => confirm.ask({ title: 'Record the award notice', message: `The ${c.rules.standstillDays} days start now.`, confirmLabel: 'Record', acknowledge: 'Every supplier that quoted was told the outcome in writing.' }, async () => { await callBackend(`${API}/award/notify`, { id: c.id, confirm: true }); })}>Suppliers were told</Button>}
                 </section>
             )}
-            <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
-                <h2 className='text-sm font-semibold text-ink'>How quotes are scored</h2>
-                <ul className='space-y-1 text-xs text-soft'>
-                    {crit.map((k) => (
-                        <li key={k.code} className='flex items-center justify-between gap-2'>
-                            <span>{k.label}</span>
-                            <span className='text-muted'>{k.weight}% · {k.whenMissing === 'skip' ? 'skipped if no data' : 'zero if no data'}</span>
-                        </li>
-                    ))}
-                </ul>
-                <p className='text-xs text-muted'>Vendor class order (OEM, then OCM, then the rest) and these weights are set under Procurement setup{o.can.metrics ? '' : ' by the chart of authority administrator'}. Only complete quotes that cover every item are ranked.</p>
-            </section>
-
             {c.ranking.length === 0 && <p className='text-sm text-muted'>No quotes to analyse yet.</p>}
             {c.ranking.map((r) => (
                 <section key={r.quoteId} className={`space-y-2 rounded-2xl border bg-panel p-3 ${r.rank === 1 ? 'border-brand' : 'border-line'}`}>
@@ -1331,11 +1328,25 @@ function AnalysisTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confi
                 </section>
             ))}
 
+            <details className='rounded-2xl border border-line bg-panel px-3'>
+                <summary className='flex min-h-11 cursor-pointer items-center text-sm font-semibold text-ink'>How quotes are scored</summary>
+                <ul className='space-y-1 text-xs text-soft'>
+                    {crit.map((k) => (
+                        <li key={k.code} className='flex items-center justify-between gap-2'>
+                            <span>{k.label}</span>
+                            <span className='text-muted'>{k.weight}% · {k.whenMissing === 'skip' ? 'skipped if no data' : 'zero if no data'}</span>
+                        </li>
+                    ))}
+                </ul>
+                <p className='py-2 text-xs text-muted'>Vendor class order (OEM, then OCM, then the rest) and these weights are set under Procurement setup{o.can.metrics ? '' : ' by the chart of authority administrator'}. Only complete quotes that cover every item are ranked.</p>
+            </details>
+
             <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
                 <h2 className='text-sm font-semibold text-ink'>Chart of authority</h2>
                 <p className='text-xs text-soft'>
                     Estimate {money(c.authority.estimate, c.currency)} · {c.authority.minQuotes} quote(s) needed, {c.received} received · {c.authority.minEvaluators} evaluator sign-off(s) needed, {c.authority.validSigns} valid
                 </p>
+                {c.authority.related > 0 && <p className='text-xs text-amber-300'>{money(c.authority.related, c.currency)} bought recently for the same cost center and category counts with this purchase ({c.authority.relatedIds.join(', ')}).</p>}
                 {c.authority.approvers.length > 0 && (
                     <>
                         <p className='text-xs font-medium text-soft'>Approves the spend{c.authority.award !== null ? ` of ${money(c.authority.award, c.currency)}` : ' (on the estimate)'}</p>
@@ -1359,6 +1370,7 @@ function AnalysisTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confi
                         {x.name} · {fmtDate(x.at)} · {x.conflict === 'declared' ? 'conflict declared, does not count' : x.stale ? 'lapsed: quotes changed since' : 'counts'}
                     </p>
                 ))}
+                {c.can.judgeWhy && <p className='text-xs text-muted'>{c.can.judgeWhy}</p>}
                 {c.can.sign && c.received > 0 && (
                     <div className='space-y-2 border-t border-line pt-2'>
                         <SelectField id='sg-conflict' label='Conflict of interest' value={conflict} onChange={(e) => setConflict(e.target.value as 'none' | 'declared')}>
@@ -1376,7 +1388,7 @@ function AnalysisTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confi
 
             {!c.recommendation && c.lastWaiver?.status === 'rejected' && (
                 <Alert tone='warn'>
-                    The fewer-quotes waiver was rejected by {c.lastWaiver.rejectedByName} on {fmtDate(c.lastWaiver.rejectedAt ?? '')}: {c.lastWaiver.rejectReason}. Get more quotes or recommend again with a new reason.
+                    The exception was rejected by {c.lastWaiver.rejectedByName} on {fmtDate(c.lastWaiver.rejectedAt ?? '')}: {c.lastWaiver.rejectReason}. Get more competition or recommend again with a new reason.
                 </Alert>
             )}
             {c.recommendation ? (
@@ -1418,7 +1430,7 @@ function AnalysisTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confi
                                     ))}
                                 </SelectField>
                                 {notTop && <Field id='rc-reason' label={`Why not ${top?.vendorName}, who ranks first? *`} maxLength={400} value={reason} onChange={(e) => setReason(e.target.value)} hint='At least 20 characters' />}
-                                {short && <Field id='rc-short' label={`Why fewer than ${c.authority.minQuotes} quotes? *`} maxLength={400} value={shortfall} onChange={(e) => setShortfall(e.target.value)} hint='At least 20 characters' />}
+                                {short && <Field id='rc-short' label='Why is less competition acceptable? *' maxLength={400} value={shortfall} onChange={(e) => setShortfall(e.target.value)} hint={`${gaps.join('; ')}. At least 20 characters; the exception goes for approval.`} />}
                                 <Button disabled={!pick || (notTop && reason.trim().length < 20) || (short && shortfall.trim().length < 20)} onClick={recommend}>Recommend</Button>
                             </>
                         )}
@@ -1429,37 +1441,38 @@ function AnalysisTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confi
     );
 }
 
-/** Going ahead with fewer quotes: the reason, the chart-of-authority levels and the approve / reject actions. */
+/** Going ahead with less competition than the chart asks for: the reason, the chart-of-authority levels and the approve / reject actions. */
+const gapText = (w: Waiver) => (w.gaps?.length ? w.gaps.join('; ') : `${w.received} of ${w.required} quotes`);
 function WaiverCard({ c, confirm }: { c: CaseOut; confirm: Confirm }) {
     const w = c.recommendation?.waiver;
     if (!w && !c.can.waiverRequest) return null;
     if (!w)
         return (
             <section className='space-y-2 rounded-2xl border border-amber-500/50 bg-panel p-3'>
-                <h2 className='text-sm font-semibold text-ink'>Fewer quotes than needed</h2>
+                <h2 className='text-sm font-semibold text-ink'>Less competition than needed</h2>
                 <p className='text-xs text-muted'>
-                    {c.received} of {c.authority.minQuotes} quote(s). Before this quotation can become a requisition and purchase order, a waiver must be approved through the chart of authority.
+                    {c.authority.gaps.join('; ')}. Before this quotation can become a requisition and an order, an exception must be approved through the chart of authority.
                 </p>
                 <Button
                     onClick={() =>
                         confirm.ask(
-                            { title: 'Request the fewer-quotes waiver?', message: 'The waiver goes to the approvers of the chart of authority for the recommended value. You cannot approve it yourself.', confirmLabel: 'Request approval', reason: { label: 'Why are fewer quotes acceptable?', minLength: 20 } },
+                            { title: 'Request the exception?', message: 'It goes to the approvers of the chart of authority for the recommended value. You cannot approve it yourself.', confirmLabel: 'Request approval', reason: { label: 'Why is less competition acceptable?', minLength: 20 } },
                             async (reason) => {
                                 await callBackend(`${API}/waiver/request`, { id: c.id, reason });
                             }
                         )
                     }
                 >
-                    Request waiver approval
+                    Request approval
                 </Button>
             </section>
         );
     const decide = (action: 'approve' | 'reject') =>
         confirm.ask(
             {
-                title: action === 'approve' ? 'Approve going ahead with fewer quotes?' : 'Reject the waiver?',
-                message: action === 'approve' ? `${w.received} of ${w.required} quote(s) for ${money(w.value, c.currency)}. Reason given: ${w.reason}` : 'The quotation is reopened so more quotes can be collected; evaluators sign again.',
-                confirmLabel: action === 'approve' ? 'Approve waiver' : 'Reject',
+                title: action === 'approve' ? 'Approve less competition?' : 'Reject the exception?',
+                message: action === 'approve' ? `${gapText(w)} for ${money(w.value, c.currency)}. Reason given: ${w.reason}` : 'The quotation is reopened so more quotes can be collected; evaluators sign again.',
+                confirmLabel: action === 'approve' ? 'Approve' : 'Reject',
                 tone: action === 'approve' ? 'primary' : 'danger',
                 ...(action === 'approve' ? { acknowledge: 'I accept the risk of buying with less competition than the chart of authority asks for.' } : { reason: { label: 'Reason for rejecting', minLength: 20 } }),
             },
@@ -1470,11 +1483,11 @@ function WaiverCard({ c, confirm }: { c: CaseOut; confirm: Confirm }) {
     return (
         <section className={`space-y-2 rounded-2xl border bg-panel p-3 ${w.status === 'approved' ? 'border-emerald-500/50' : 'border-amber-500/50'}`}>
             <div className='flex items-center justify-between gap-2'>
-                <h2 className='text-sm font-semibold text-ink'>Fewer-quotes waiver</h2>
+                <h2 className='text-sm font-semibold text-ink'>Exception to the chart of authority</h2>
                 <Badge tone={w.status === 'approved' ? 'brand' : 'warn'}>{w.status === 'approved' ? 'Approved' : 'Waiting for approval'}</Badge>
             </div>
             <p className='text-xs text-soft'>
-                {w.received} of {w.required} quote(s) · {money(w.value, c.currency)} · requested by {w.requestedByName} on {fmtDate(w.requestedAt)}
+                {gapText(w)} · {money(w.value, c.currency)}{w.related ? ', recent purchases included' : ''} · requested by {w.requestedByName} on {fmtDate(w.requestedAt)}
             </p>
             <p className='text-xs text-muted'>Reason: {w.reason}</p>
             {w.steps.length > 0 ? (

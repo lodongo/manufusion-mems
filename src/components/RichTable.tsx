@@ -820,7 +820,7 @@ export default function RichTable<T>({
                             className={`h-11 w-full rounded-xl border border-slate-700 bg-slate-950 pl-9 ${hideMenuButton||(!compact&&!unified) ? 'pr-3' : 'pr-14'} text-base text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none sm:text-sm`}
                         />
                         {!hideMenuButton && (compact||unified) && (
-                        <button type='button' aria-expanded={mobileToolsOpen} aria-haspopup='dialog' aria-label={unified ? menuTitle : 'Table tools'} title={unified ? menuTitle : 'Table tools'} onClick={() => { setPanel(''); setMobileSnapshot(null); setMobileToolsOpen(true); }} className={`absolute right-1 top-1/2 flex h-9 w-10 -translate-y-1/2 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-white `}>
+                        <button type='button' aria-expanded={mobileToolsOpen} aria-haspopup='dialog' aria-label={unified ? menuTitle : 'Table tools'} title={unified ? menuTitle : 'Table tools'} onClick={() => { setPanel(''); setMobileSnapshot(null); setMobileToolsOpen(true); }} className={`absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-white `}>
                             <Menu className='h-5 w-5'/>
                         </button>
                         )}
