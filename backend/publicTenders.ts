@@ -98,7 +98,7 @@ function publicView(n: Doc, k: Obj, full: boolean) {
     };
 }
 interface Portal { orgId: string; org: Doc }
-async function portalOf(id: unknown, meta: RequestMeta): Promise<Portal> {
+export async function portalOf(id: unknown, meta: RequestMeta): Promise<Portal> {
     await rateLimit('tender-page', meta.ip, 240, 600);
     const p = /^[a-z0-9]{20}$/.test(str(id)) ? await getDoc(`tender_portals/${str(id)}`) : null, org = p ? await getDoc(`organizations/${str(p.data.orgId)}`) : null;
     if (!p || !org || !['active', ''].includes(str(org.data.status) || 'active')) throw new HttpError(404, 'This page does not exist.');
@@ -120,7 +120,7 @@ async function visitor(body: Obj, meta: RequestMeta) {
 const said = (meta: RequestMeta, orgId: string, action: string, target: string, email: string, details: string) => audit([{ category: 'procurement', action: `tender.${action}`, orgId, meta, actor: { uid: 'public', email }, target: { type: 'tender', id: target }, details: details.slice(0, 400) }]);
 
 function needView(ctx: OrgContext) { requireProcurement(ctx); if (!['PRC.quotes.view', 'PRC.quotes.manage', 'PRC.tender.publish', 'PRC.complaint.decide'].some((p) => can(ctx, p))) throw new HttpError(403, 'You do not have permission to see tenders.'); }
-async function portalId(orgId: string): Promise<string> {
+export async function portalId(orgId: string): Promise<string> {
     const path = `organizations/${orgId}/procurement_setup/tender_portal`, d = await getDoc(path);
     if (str(d?.data.id)) return str(d!.data.id);
     const id = createHash('sha256').update(newToken().token).digest('hex').slice(0, 20);

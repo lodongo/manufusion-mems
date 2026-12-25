@@ -95,6 +95,10 @@ interface Sourcing {
     minQuotes: number;
     minEvaluators: number;
     justification: boolean;
+    /** The supplier's own document must be attached before a quotation is ranked. */
+    document: boolean;
+    /** Figures the buyer types in for a supplier are checked by a second person before they are ranked. */
+    secondCheck: boolean;
 }
 interface Approval {
     from: number;
@@ -139,10 +143,10 @@ const DEFAULT_LEVELS: Level[] = [
     { code: 'L6', title: 'Board', positionCode: '' },
 ];
 const DEFAULT_SOURCING: Sourcing[] = [
-    { from: 0, to: 10_000, method: 'direct', minQuotes: 3, minEvaluators: 1, justification: false },
-    { from: 10_000, to: 100_000, method: 'rfq', minQuotes: 3, minEvaluators: 2, justification: false },
-    { from: 100_000, to: 1_000_000, method: 'rft', minQuotes: 3, minEvaluators: 3, justification: false },
-    { from: 1_000_000, to: null, method: 'open_tender', minQuotes: 3, minEvaluators: 5, justification: false },
+    { from: 0, to: 10_000, method: 'direct', minQuotes: 3, minEvaluators: 1, justification: false, document: false, secondCheck: true },
+    { from: 10_000, to: 100_000, method: 'rfq', minQuotes: 3, minEvaluators: 2, justification: false, document: false, secondCheck: true },
+    { from: 100_000, to: 1_000_000, method: 'rft', minQuotes: 3, minEvaluators: 3, justification: false, document: false, secondCheck: true },
+    { from: 1_000_000, to: null, method: 'open_tender', minQuotes: 3, minEvaluators: 5, justification: false, document: false, secondCheck: true },
 ];
 const DEFAULT_APPROVAL: Approval[] = [
     { from: 0, to: 10_000, levels: ['L1'] },
@@ -237,9 +241,16 @@ function readAuthority(body: Record<string, unknown>): Omit<Authority, 'version'
             minQuotes: whole(r.minQuotes, `${at} quotes`, 1, 20),
             minEvaluators: whole(r.minEvaluators, `${at} evaluators`, 1, 20),
             justification: r.justification === true || method === 'single_source',
+            document: r.document === true,
+            secondCheck: r.secondCheck !== false,
         };
     });
     checkBands(sourcing, 'Sourcing');
+    // A higher amount is never checked less than a lower one.
+    sourcing.forEach((b, i) => {
+        const low = sourcing[i - 1];
+        if (low && ((low.document && !b.document) || (low.secondCheck && !b.secondCheck))) throw new HttpError(400, `Sourcing band ${i + 1}: a higher amount cannot have fewer checks than the band below.`);
+    });
 
     const approval = objs(body.approval).map((r, i): Approval => {
         const at = `Approval band ${i + 1}`;

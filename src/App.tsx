@@ -19,6 +19,7 @@ import PendingApproval from './components/PendingApproval';
 import RegisterStart from './apply/RegisterStart';
 import SupplierQuotePage from './apply/SupplierQuotePage';
 import SupplierDeskPage from './apply/SupplierDeskPage';
+import SupplierPortal from './apply/SupplierPortal';
 import CopyCheckPage from './apply/CopyCheckPage';
 import TendersPage from './apply/TendersPage';
 import OrgHomePage from './org/OrgHomePage';
@@ -238,6 +239,8 @@ function App() {
         if (authUser === undefined) return <Loading />;
         // Suppliers open their own quotation here; the link and a one-time code decide, never a MEMS sign-in.
         if (/^supplier-quote\/[A-Za-z0-9_-]{43}$/.test(route)) return <SupplierQuotePage token={route.slice('supplier-quote/'.length)} />;
+        // The supplier portal of one organization. Its own sign-in, never a MEMS account.
+        if (/^supplier-portal\/[a-z0-9]{20}$/.test(route)) return <SupplierPortal key={route} portal={route.slice('supplier-portal/'.length)} />;
         if (/^supplier\/[A-Za-z0-9_-]{43}$/.test(route)) return <SupplierDeskPage token={route.slice('supplier/'.length)} />;
         // Tenders and their results, open to everyone.
         if (/^tenders\/[a-z0-9]{20}(\/TND_\d{8})?$/.test(route)) return <TendersPage path={route.slice('tenders/'.length)} />;

@@ -12,6 +12,7 @@ import { vendorsPath } from './vendors';
 import { sendSupplierEmail } from './supplierQuote';
 import { conductPath, saveAnswers, signCode, signedNow } from './supplierConduct';
 import { CONDUCT, QUESTIONS } from '../src/shared/supplierConduct';
+import { portalLinkLives } from './supplierPortal';
 import { issueCode, linkOf, maskEmail, needSession, newToken, openSession, publicBase } from './supplierAccess';
 
 // ---------------------------------------------------------------------------
@@ -197,7 +198,7 @@ async function oneCase(ctx: OrgContext): Promise<string> {
 interface Desk { link: Doc; orgId: string; org: Doc; vendor: Doc; kind: string }
 async function desk(token: unknown, meta: RequestMeta): Promise<Desk> {
     const link = await linkOf(LINKS, token, meta, DEAD), orgId = str(link.data.orgId);
-    if (str(link.data.expiresAt) && str(link.data.expiresAt) < nowIso()) throw new HttpError(404, DEAD);
+    if ((str(link.data.expiresAt) && str(link.data.expiresAt) < nowIso()) || (str(link.data.access) && !(await portalLinkLives(link.data)))) throw new HttpError(404, DEAD);
     const [org, vendor] = await Promise.all([getDoc(`organizations/${orgId}`), getDoc(`${vendorsPath(orgId)}/${str(link.data.vendorId)}`)]);
     if (!org || !vendor || !['active', ''].includes(str(org.data.status) || 'active') || ['blocked', 'rejected', 'cancelled'].includes(str(vendor.data.status))) throw new HttpError(404, DEAD);
     return { link, orgId, org, vendor, kind: str(link.data.kind) };
@@ -247,14 +248,15 @@ export const supplierDeskRoutes = {
         publicRoute(async (body, meta) => {
             const x = await desk(body.token, meta);
             await log(x, meta, 'open', 'Link opened');
-            return { kind: x.kind, buyer: orgName(x.org), supplier: str(x.vendor.data.legalName), number: subject(x), email: maskEmail(str(x.link.data.testTo) || str(o(x.vendor.data.contact).email)) };
+            return { kind: x.kind, buyer: orgName(x.org), supplier: str(x.vendor.data.legalName), number: subject(x), email: maskEmail(str(x.link.data.to) || str(x.link.data.testTo) || str(o(x.vendor.data.contact).email)) };
         }),
     ],
     'POST /api/supplier/desk/code': [
         publicRoute(async (body, meta) => {
-            const x = await desk(body.token, meta), to = str(x.link.data.testTo) || str(o(x.vendor.data.contact).email);
+            const x = await desk(body.token, meta), to = str(x.link.data.to) || str(x.link.data.testTo) || str(o(x.vendor.data.contact).email);
             if (!to) throw new HttpError(409, 'No email address is on record. Contact the buyer.');
             const code = await issueCode(LINKS, x.link);
+            if (x.link.data.showCode === true) { await log(x, meta, 'code', 'Code shown for a test'); return { ok: true, email: maskEmail(to), code }; }
             await sendSupplierEmail(to, `Your code for ${subject(x)}`, page(`<p>Your one-time code is</p><p style="font-size:28px;font-weight:700;letter-spacing:6px">${code}</p><p>It works for 10 minutes. ${esc(orgName(x.org))} will never ask you for this code by phone or email.</p>`));
             await log(x, meta, 'code', 'One-time code sent');
             return { ok: true, email: maskEmail(to) };
@@ -279,7 +281,7 @@ export const supplierDeskRoutes = {
             if (x.kind === 'renew') return { ...head, renew: (await import('./vendorOnboarding')).renewView(x.vendor) };
             if (x.kind === 'price') {
                 const use = await priceUse(x.orgId, str(x.link.data.caseId)), check = o(use.kase.data.priceCheck);
-                return { ...head, price: { currency: use.currency, until: use.until, wish: str(check.wish), status: str(check.linkId) === x.link.id ? str(check.status) : 'closed', lines: use.lines, sent: use.sent, answered: str(check.answeredAt) } };
+                return { ...head, price: { currency: use.currency, until: use.until, wish: str(check.wish), status: str(check.linkId) === x.link.id || str(x.link.data.access) ? str(check.status) : 'closed', lines: use.lines, sent: use.sent, answered: str(check.answeredAt) } };
             }
             const v = await versionsSeen(x), cur = v.current?.data ?? null;
             const before = v.current && str(cur!.amendOf) ? v.all.find((p) => p.id === str(cur!.amendOf)) : null;
@@ -324,7 +326,7 @@ export const supplierDeskRoutes = {
             }
             if (x.kind === 'price') {
                 const caseId = str(x.link.data.caseId), use = await priceUse(x.orgId, caseId), check = o(use.kase.data.priceCheck);
-                if (str(check.linkId) !== x.link.id || str(check.status) !== 'asked') throw new HttpError(409, 'This request was already answered or replaced.');
+                if ((str(check.linkId) !== x.link.id && !str(x.link.data.access)) || str(check.status) !== 'asked') throw new HttpError(409, 'This request was already answered or replaced.');
                 if (use.sent) throw new HttpError(409, 'The order was already sent. Its prices are fixed.');
                 if (action === 'keep') await keepPrices(x.orgId, caseId, str(body.until), by, 'supplier');
                 else if (action === 'change') {

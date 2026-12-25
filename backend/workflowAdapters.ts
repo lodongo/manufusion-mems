@@ -191,6 +191,17 @@ const productionOrders: Adapter = {
         return stage(`${s}|${str(step?.level)}|${str(cost ? o(d.closing).at : d.submittedAt)}`, `${cost ? 'Approve the cost difference' : 'Release the order'}${step ? `, level ${str(step.level)} (${str(step.positionTitle)})` : ''}`, may('decide'));
     },
 };
+/** Someone outside the approved supplier record asks to sign in: a second person decides. */
+const supplierAccess: Adapter = {
+    key: 'prc.supplier_access', module: 'Procurement', label: 'Supplier sign-in',
+    collection: (org) => `${root(org)}/supplier_access`, statuses: ['pending'],
+    routes: /^org\.procurement\.vendors\.access/,
+    link: 'procurement_vendors', linkLabel: 'Procurement › Suppliers',
+    ref: (id, d) => str(d.vendorId) || id, title: (_id, d) => `Supplier sign-in · ${str(d.vendorName)}`, by: lastBy,
+    async stage(env, _id, d) {
+        return stage(`decide|${str(d.askedAt)}`, `Decide whether ${str(d.name)} may sign in`, rule(env, async (p) => p.uid !== str(d.askedBy) && (await env.holds(p, 'PRC.vendors.access_approve'))), { link: `procurement_vendors/${str(d.vendorId)}` });
+    },
+};
 const conduct: Adapter = {
     key: 'prc.conduct', module: 'Procurement', label: 'Supplier conduct',
     collection: (org) => `${root(org)}/supplier_conduct`, live: (d) => isObj(d.paper) || str(d.answersStatus) === 'answered' || objs(o(d.ownersDeclared).list).length > 0,
@@ -403,7 +414,10 @@ const quotationSteps: Adapter = {
         if (Number(d.openQuestions) > 0) return stage(`questions|${Number(d.openQuestions)}`, `Answer ${Number(d.openQuestions)} supplier question(s)`, rule(env, (p) => can(p.ctx, 'PRC.quotes.manage') && (runs.includes(p.uid) || !runs.some(Boolean))));
         if (envelopeOf(d) === 'scoring') return scored.length < minScorers ? stage(`score|${scored.length}`, 'Score the technical offers', rule(env, (p) => can(p.ctx, 'PRC.quotes.evaluate') && !scored.includes(p.uid) && !runs.includes(p.uid) && !objs(d.conflicts).some((x) => str(x.uid) === p.uid))) : stage(`finish|${scored.length}`, 'Finish the technical evaluation', rule(env, (p) => can(p.ctx, 'PRC.quotes.manage') && runs.includes(p.uid)));
         if (q.isSealed(d)) return q.closingPassed(d) ? stage(`open|${str(review.closingAt)}|${objs(opening.confirmations).length}`, 'Open the sealed prices together with the other officers', rule(env, (p) => can(p.ctx, 'PRC.quotes.open') && !involved.includes(p.uid))) : null;
-        const entered = objs(d.quotes).filter((x) => str(x.source) === 'buyer' && !str(o(x.verified).at) && objs(x.attachments).length);
+        const { getAuthority } = await import('./procurementPolicy'), { entityOfLines } = await import('./procurementRules');
+        const unchecked = objs(d.quotes).filter((x) => str(x.source) === 'buyer' && !str(o(x.verified).at));
+        const chart = unchecked.length ? await getAuthority(env.orgId, await entityOfLines(env.orgId, objs(d.lines))) : null, cur = chart ? str((await getDoc(root(env.orgId)))?.data.currencyCode) : '';
+        const entered = unchecked.filter((x) => q.entryRule(chart!, d, x, cur).secondCheck);
         return entered.length ? stage(`verify|${entered.map((x) => str(x.id)).join(',')}`, `Verify ${entered.length} quotation(s) the buyer entered`, rule(env, (p) => can(p.ctx, 'PRC.quotes.verify') && !entered.some((x) => [str(x.enteredBy), str(x.createdBy)].includes(p.uid)))) : null;
     },
 };
@@ -996,7 +1010,7 @@ const hrRules: Adapter = {
 };
 
 export const ADAPTERS: Adapter[] = [
-    requirements, requirementAccounts, orders, requisitions, vendors, screenings, conduct, investmentBuying, connections, assetReceipts, tenders, tenderInterests, complaints, agreements, serviceTerms, serviceJobs, serviceHours, renewals, invited, supplierEvaluations,
+    requirements, requirementAccounts, orders, requisitions, vendors, screenings, supplierAccess, conduct, investmentBuying, connections, assetReceipts, tenders, tenderInterests, complaints, agreements, serviceTerms, serviceJobs, serviceHours, renewals, invited, supplierEvaluations,
     apDoc('fin.ap_invoice', 'ap_invoices', 'Supplier invoice', 'FIN.ap.approve'),
     apDoc('fin.ap_payment', 'ap_payments', 'Supplier payment', 'FIN.ap.payapprove'),
     apDoc('fin.receipt_adjustment', 'receipt_adjustments', 'Receipt adjustment', 'FIN.receipt.approve'),

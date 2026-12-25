@@ -225,6 +225,7 @@ import { publicTenderRoutes } from './publicTenders';
 import { purchaseBudgetRoutes } from './purchaseBudget';
 import { purchaseKindRoutes } from './purchaseKinds';
 import { testPurchaseRoutes } from './testPurchase';
+import { supplierPortalRoutes } from './supplierPortal';
 import { rfpRoutes } from './rfp';
 import { investmentRoutes } from './investmentPurchases';
 import { setupAssistantRoutes } from './setupAssistant';
@@ -1848,6 +1849,7 @@ export const handler = router(recordWiredRoutes({
     ...purchaseBudgetRoutes,
     ...purchaseKindRoutes,
     ...testPurchaseRoutes,
+    ...supplierPortalRoutes,
     ...rfpRoutes,
     ...investmentRoutes,
     ...setupAssistantRoutes,

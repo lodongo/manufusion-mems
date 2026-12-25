@@ -15,7 +15,7 @@ import { bypass } from './testModeCore';
 import { record } from './org';
 import { nextOrgCounter } from './positions';
 import { KIND_LABEL, LINE_KINDS, can, requireProcurement, requirementsPath, type LineKind } from './procurementSetup';
-import { METHODS, describeApproval, getAuthority, resolveAuthority } from './procurementPolicy';
+import { METHODS, describeApproval, getAuthority, resolveAuthority, type Authority } from './procurementPolicy';
 import { covers, deskScope, inScope, lineKeyOf, ownersOf, type DeskScope } from './buyerGroups';
 import { metaList, vendorsPath } from './vendors';
 import { chargesTotal, readCharges } from '../src/shared/procurementCharges';
@@ -133,7 +133,7 @@ export async function evaluationConfig(orgId: string): Promise<EvalConfig> {
 
 // ----- A quote -----
 
-const BID_FIELDS_NOTE = 'Mandatory: reference, date, validity, currency, payment terms, lead time, unit price and quantity for each item quoted, and the vendor document. Optional: discount, warranty, incoterm, delivery terms, brand, origin, compliance, notes.';
+const BID_FIELDS_NOTE = 'Mandatory: reference, date, validity, currency, payment terms, lead time, and unit price and quantity for each item quoted. Optional: discount, warranty, incoterm, delivery terms, brand, origin, compliance, notes.';
 
 /** A vendor scope covers a case line when kind and category match and the scope is the whole category or the same subcategory. */
 function scopeCovers(scopes: Obj[], key: string): boolean {
@@ -190,7 +190,16 @@ function totalsOf(q: Obj, orgCurrency: string) {
 }
 
 /** What a quote still lacks. A quote with gaps is kept but is not ranked. */
-export function gapsOf(q: Obj, _caseLines: Obj[], orgCurrency: string): string[] {
+export interface EntryRule { document: boolean; secondCheck: boolean }
+const STRICT: EntryRule = { document: true, secondCheck: true };
+/** What the chart of authority asks for at the value of this quotation. A public entity always has the second person. */
+export function entryRule(authority: Authority, c: Obj, q: Obj, orgCurrency: string): EntryRule {
+    const base = totalsOf(q, orgCurrency).base;
+    if (base === null) return { ...STRICT, document: false };
+    const at = resolveAuthority(authority, Math.max(base, estimateOf(c) ?? 0)).sourcing;
+    return { document: at.document, secondCheck: at.secondCheck || objs(o(c.rules).entities).some((e) => str(e.profile) === 'public') };
+}
+export function gapsOf(q: Obj, _caseLines: Obj[], orgCurrency: string, rule: EntryRule): string[] {
     const out: string[] = [];
     if (!str(q.ref)) out.push('Quote reference');
     if (!str(q.date)) out.push('Quote date');
@@ -202,9 +211,9 @@ export function gapsOf(q: Obj, _caseLines: Obj[], orgCurrency: string): string[]
     const bids = objs(q.lines).filter((l) => l.bid !== false);
     if (!bids.length) out.push('Price for at least one item');
     for (const l of bids) if (!(Number(l.unitPrice) > 0) || !(Number(l.quantity) > 0)) out.push(`Price and quantity for item ${Number(l.no)}`);
-    if (!objs(q.attachments).length) out.push('The vendor\'s quotation document');
+    if (rule.document && !objs(q.attachments).length) out.push('The vendor\'s quotation document');
     // Entered by the buyer from the supplier's document: a second person checks every figure before it is ranked.
-    if (str(q.source) === 'buyer' && !str(o(q.verified).at)) out.push('Verification of the entered figures by a second person');
+    if (rule.secondCheck && str(q.source) === 'buyer' && !str(o(q.verified).at)) out.push('Verification of the entered figures by a second person');
     return out;
 }
 
@@ -236,14 +245,14 @@ async function assure(orgId: string, quotes: Obj[], vendors: Map<string, Doc>, t
     return out;
 }
 /** Scores the quotes with the configured metrics. Only complete, valid, fully covering quotes are ranked. */
-function analyse(c: Obj, quotes: Obj[], vendors: Map<string, Doc>, cfg: EvalConfig, classCount: number, orgCurrency: string, assured: Assured): Ranked[] {
+function analyse(c: Obj, quotes: Obj[], vendors: Map<string, Doc>, cfg: EvalConfig, classCount: number, orgCurrency: string, assured: Assured, authority: Authority): Ranked[] {
     const caseLines = objs(c.lines);
     const goods = caseLines.some((l) => str(l.type) !== 'service');
     const t = today();
     const rows = quotes.map((q) => {
         const v = vendors.get(str(q.vendorId));
         const flags: string[] = [];
-        const gaps = gapsOf(q, caseLines, orgCurrency);
+        const gaps = gapsOf(q, caseLines, orgCurrency, entryRule(authority, c, q, orgCurrency));
         if (gaps.length) flags.push(`Incomplete: ${gaps.join(', ')}`);
         const bidNos = new Set(objs(q.lines).filter((l) => l.bid !== false && Number(l.unitPrice) > 0).map((l) => Number(l.no)));
         const missingItems = caseLines.filter((l) => !bidNos.has(Number(l.no)));
@@ -758,7 +767,7 @@ export const quotationRoutes = {
             const estimate = estimateOf(d);
             const comp = await competitionFor(ctx, d, id, estimate, 0), need0 = comp.at(0);
             const suggested = estimate !== null ? resolveAuthority(authority, estimate + need0.related) : null;
-            const ranked = analyse(d, quotes, vendors, cfg, classes.length, orgCurrency, await assure(ctx.orgId, quotes, vendors, isTest(d)));
+            const ranked = analyse(d, quotes, vendors, cfg, classes.length, orgCurrency, await assure(ctx.orgId, quotes, vendors, isTest(d)), authority);
             const rec = o(d.recommendation);
             const recQuote = ranked.find((r) => r.quoteId === str(rec.quoteId));
             const award = recQuote?.base ?? null;
@@ -802,7 +811,7 @@ export const quotationRoutes = {
                         scopeMatch: caseKeys.length === 0 ? 'full' : matched === caseKeys.length ? 'full' : matched === 0 ? 'none' : 'partial',
                     };
                 }),
-                quotes: quotes.map((q) => ({ ...q, ...totalsWithLatest(q, orgCurrency, fxl), gaps: gapsOf(q, objs(d.lines), orgCurrency), attachments: objs(q.attachments) })),
+                quotes: quotes.map((q) => ({ ...q, ...totalsWithLatest(q, orgCurrency, fxl), gaps: gapsOf(q, objs(d.lines), orgCurrency, entryRule(authority, d, q, orgCurrency)), rule: entryRule(authority, d, q, orgCurrency), attachments: objs(q.attachments), mayVerify: status === 'sourcing' && str(q.source) === 'buyer' && !str(o(q.verified).at) && can(ctx, 'PRC.quotes.verify') && (solo(ctx, d) || ![str(q.enteredBy), str(q.createdBy)].includes(ctx.uid)) })),
                 ranking: ranked,
                 signs: objs(d.signs).map((s) => ({ ...s, stale: Number(s.rev) !== (Number(d.rev) || 0), counts: Number(s.rev) === (Number(d.rev) || 0) && str(s.conflict) === 'none' })),
                 recommendation: d.recommendation ?? null,
@@ -1016,7 +1025,7 @@ export const quotationRoutes = {
                 const quote: Obj = { ...read, source: 'buyer', entryReason, enteredBy: ctx.uid, enteredByName: nameOfUser(ctx.me), verified: null, id, tech: existing?.tech ?? {}, attachments: existing?.attachments ?? [], createdBy: str(existing?.createdBy) || ctx.uid, createdByName: str(existing?.createdByName) || nameOfUser(ctx.me), createdAt: str(existing?.createdAt) || at, updatedAt: at };
                 const next = existing ? quotes.map((q) => (str(q.id) === id ? quote : q)) : [...quotes, quote];
                 const invites = objs(d.invites).map((i) => (str(i.vendorId) === vendorId ? { ...i, status: 'received', note: '' } : i));
-                const gaps = gapsOf(quote, objs(d.lines), str(ctx.org.data.currencyCode));
+                const cur = str(ctx.org.data.currencyCode), gaps = gapsOf(quote, objs(d.lines), cur, entryRule(await getAuthority(ctx.orgId, await entityOfLines(ctx.orgId, objs(d.lines))), d, quote, cur));
                 // A change to the quotes makes earlier sign-offs and a recommendation stale.
                 return { patch: { quotes: next, invites, quoteSeq: seq, rev: (Number(d.rev) || 0) + 1 }, event: existing ? 'quote changed' : 'quote received', note: `${str(inv.vendorName)}${str(quote.ref) ? `, ref ${str(quote.ref)}` : ''}`, label: `${existing ? 'Quote changed' : 'Quote recorded'}: ${str(inv.vendorName)}`, result: { quoteId: id, gaps } };
             })
@@ -1146,7 +1155,7 @@ export const quotationRoutes = {
                 if (limits.evaluationDays && Number.isFinite(closedAt) && Date.now() > closedAt + limits.evaluationDays * 86_400_000 && !(solo(ctx, d) && bypass(ctx, 'prc.quotes.evaluation_days'))) throw new HttpError(409, `The evaluation had to finish within ${limits.evaluationDays} days of closing. Cancel this quotation and source again.`);
                 const [cfg, vendors, authority, classes] = await Promise.all([evaluationConfig(ctx.orgId), vendorMap(ctx.orgId), entityOfLines(ctx.orgId, objs(d.lines)).then((le) => getAuthority(ctx.orgId, le)), metaList('vendorClasses')]);
                 const orgCurrency = str(ctx.org.data.currencyCode);
-                const ranked = analyse(d, objs(d.quotes), vendors, cfg, classes.length, orgCurrency, await assure(ctx.orgId, objs(d.quotes), vendors, isTest(d)));
+                const ranked = analyse(d, objs(d.quotes), vendors, cfg, classes.length, orgCurrency, await assure(ctx.orgId, objs(d.quotes), vendors, isTest(d)), authority);
                 const chosen = ranked.find((r) => r.quoteId === str(ctx.body.quoteId));
                 if (!chosen) throw new HttpError(404, 'Quote not found.');
                 if (!chosen.eligible) throw new HttpError(409, `That quote cannot be recommended: ${chosen.flags.join('; ')}.`);
@@ -1222,10 +1231,11 @@ export const quotationRoutes = {
                 if (!q || str(q.source) !== 'buyer') throw new HttpError(409, 'Only a quotation entered by the buyer is verified.');
                 if (str(o(q.verified).at)) throw new HttpError(409, 'This quotation is already verified.');
                 if ([str(q.enteredBy), str(q.createdBy)].includes(ctx.uid) && !bypass(ctx, 'prc.quotes.verifier_independence')) throw new HttpError(403, 'You entered this quotation, so someone else must verify it.');
-                if (!objs(q.attachments).length) throw new HttpError(409, "The supplier's document is not attached yet.");
-                if (ctx.body.confirm !== true || Math.abs(Number(ctx.body.total) - totalsOf(q, str(ctx.org.data.currencyCode)).total) > 0.01) throw new HttpError(400, "Enter the total from the supplier's document. It does not match the figures entered.");
+                const seen = oneLine(ctx.body.seen, 200);
+                if (!objs(q.attachments).length && seen.length < 5) throw new HttpError(400, "Say where you saw the supplier's offer (at least 5 characters), or attach its document first.");
+                if (ctx.body.confirm !== true || Math.abs(Number(ctx.body.total) - totalsOf(q, str(ctx.org.data.currencyCode)).total) > 0.01) throw new HttpError(400, "Enter the total from the supplier's offer. It does not match the figures entered.");
                 const at = nowIso();
-                return { patch: { quotes: objs(d.quotes).map((x) => (str(x.id) === str(q.id) ? { ...x, verified: { at, by: ctx.uid, byName: nameOfUser(ctx.me) } } : x)) }, event: 'quote verified', note: str(q.vendorName), label: `Entered figures verified: ${str(q.vendorName)}` };
+                return { patch: { quotes: objs(d.quotes).map((x) => (str(x.id) === str(q.id) ? { ...x, verified: { at, by: ctx.uid, byName: nameOfUser(ctx.me), seen } } : x)) }, event: 'quote verified', note: `${str(q.vendorName)}${seen ? `: ${seen}` : ''}`, label: `Entered figures verified: ${str(q.vendorName)}` };
             })
         ),
     ],

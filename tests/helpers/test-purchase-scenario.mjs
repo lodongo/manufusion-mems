@@ -80,7 +80,12 @@ await assert.rejects(() => q('closing/now', 'BUYER', { id, confirm: true }), /su
 // ----- Every stage alone: supplier, closing, opening, scoring, sign-off, exception, waiting time -----
 for (const v of ['V2', 'V3']) await q('invite', T, { id, vendorId: v });
 const sent = mails.length, s = {};
-for (const v of ['V1', 'V2', 'V3']) s[v] = await q('link/test', T, { id, vendorId: v });
+for (const v of ['V1', 'V2', 'V3']) {
+    const shown = await q('link/test', T, { id, vendorId: v });
+    assert.match(shown.code, /^\d{6}$/); assert.match(shown.url, /#\/supplier-quote\//);
+    assert.equal((await pub('quote/load', { token: shown.token, session: '' })).code, 401, 'the link alone opens nothing');
+    s[v] = { token: shown.token, session: (await pub('quote/verify', { token: shown.token, code: shown.code })).session };
+}
 assert.equal(mails.length, sent, 'no email is needed');
 assert.equal((await pub('quote/ask', { ...s.V1, text: 'Which fuel must the boiler burn?' })).code, 200);
 await q('messages/answer', T, { id, messageId: (await q('messages', T, { id })).messages[0].id, answer: 'Biomass briquettes and diesel.' });

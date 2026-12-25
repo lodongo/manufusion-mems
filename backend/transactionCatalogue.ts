@@ -63,6 +63,7 @@ const PATH_RULES: Rule[] = [
     [/^copy\//, 'PRC', 'RPT'],
     [/^org\/procurement\/prices\//, 'PRC', 'RFQ'],
     [/^supplier\/desk\//, 'PRC', 'PUR'],
+    [/^supplier\/portal\//, 'PRC', 'PUR'],
     [/^org\/procurement\/emergency\//, 'PRC', 'PUR'],
     [/^org\/procurement\/budget\//, 'FIN', 'BUD'],
     [/^org\/procurement\/petty\//, 'FIN', 'PTC'],

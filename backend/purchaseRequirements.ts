@@ -1329,7 +1329,7 @@ export const purchaseRequirementRoutes = {
                 currency: str(ctx.org.data.currencyCode),
                 version: Number(d.version) || 1,
                 can: f,
-                toSource: str(d.status) === 'acknowledged' && can(ctx, 'PRC.quotes.manage') ? await openItems(ctx, d, id) : [],
+                toSource: (str(d.status) === 'acknowledged' || f.acknowledge) && can(ctx, 'PRC.quotes.manage') ? await openItems(ctx, d, id) : [],
                 test: isTest(d),
                 testSwitch: testSwitch(ctx, d),
                 storesGate: ['approved', 'pending_approval', 'unverified'].includes(str(d.status)) ? storesGate(d) : '',

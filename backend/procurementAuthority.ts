@@ -451,6 +451,16 @@ export const PROCUREMENT_AUTHORITY: AuthorityRule[] = [
         limit: 'Payment stays blocked whatever is decided',
     },
     {
+        key: 'vendor.access',
+        submodule: 'Supplier portal',
+        action: 'Let a person of a supplier sign in',
+        permission: 'PRC.vendors.access_approve',
+        who: 'Supplier access approver',
+        approval: 'None for the contact on the approved supplier record; a second person for any other address',
+        separation: 'Never the person who asked for it',
+        limit: 'The person sees only what is between this supplier and this organization',
+    },
+    {
         key: 'conduct.review',
         submodule: 'Supplier conduct',
         action: 'Review high-risk suppliers and accept paper signatures',

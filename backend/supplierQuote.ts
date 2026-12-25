@@ -1,4 +1,5 @@
 import { takeLock } from './recordLock';
+import { portalLinkLives } from './supplierPortal';
 import { isTest, mailSubject, mailTo, solo } from './testRecords';
 import { CONDUCT } from '../src/shared/supplierConduct';
 import { conductPath, signCode, signedNow } from './supplierConduct';
@@ -10,7 +11,9 @@ import { audit } from './audit';
 import { can } from './procurementSetup';
 import { metaList, vendorsPath } from './vendors';
 import { CHARGE_TYPES } from '../src/shared/procurementCharges';
-import { caseLimits, casesPath, change, closingPassed, gapsOf, isSealed, latestRates, readQuote } from './quotations';
+import { getAuthority } from './procurementPolicy';
+import { entityOfLines } from './procurementRules';
+import { caseLimits, casesPath, change, closingPassed, entryRule, gapsOf, isSealed, latestRates, readQuote } from './quotations';
 import { esc, secret } from './purchaseOrders';
 import { ask, envelopeOf, forSupplier, messagesOf, passedOf, questionsOpen, reply, technicalPath, waitingFor } from './rfp';
 
@@ -96,7 +99,7 @@ async function openLink(token: unknown, meta: RequestMeta): Promise<Open> {
     if (!link || str(link.data.status) !== 'active') throw new HttpError(404, DEAD);
     const orgId = str(link.data.orgId), caseId = str(link.data.caseId), vendorId = str(link.data.vendorId);
     const [org, kase, vendor] = await Promise.all([getDoc(`organizations/${orgId}`), getDoc(`${casesPath(orgId)}/${caseId}`), getDoc(`${vendorsPath(orgId)}/${vendorId}`)]);
-    if (!org || !kase || !vendor || !['active', ''].includes(str(org.data.status) || 'active') || str(kase.data.status) !== 'sourcing' || str(vendor.data.status) !== 'approved' || !objs(kase.data.invites).some((i) => str(i.vendorId) === vendorId && str(i.linkId) === id)) throw new HttpError(404, DEAD);
+    if (!org || !kase || !vendor || !['active', ''].includes(str(org.data.status) || 'active') || str(kase.data.status) !== 'sourcing' || str(vendor.data.status) !== 'approved' || !objs(kase.data.invites).some((i) => str(i.vendorId) === vendorId && (str(i.linkId) === id || str(link.data.access))) || (str(link.data.access) && !(await portalLinkLives(link.data)))) throw new HttpError(404, DEAD);
     return { id, link, orgId, caseId, vendorId, org, kase, vendor };
 }
 const orgName = (org: Doc) => str(o(org.data.branding).displayName) || str(org.data.name) || str(org.data.legalName) || 'The buyer';
@@ -143,7 +146,7 @@ export const supplierQuoteRoutes = {
             const x = await openLink(body.token, meta);
             const review = o(x.kase.data.review);
             await log(x, meta, 'open', 'Link opened');
-            return { buyer: orgName(x.org), supplier: str(x.vendor.data.legalName), number: str(x.kase.data.number), email: maskEmail(mailTo(x.kase.data, str(o(x.vendor.data.contact).email))), closingAt: str(review.closingAt), closed: closingPassed(x.kase.data), clarify: waitingFor(await messagesOf(x.orgId, x.caseId), x.vendorId) };
+            return { buyer: orgName(x.org), supplier: str(x.vendor.data.legalName), number: str(x.kase.data.number), email: maskEmail(str(x.link.data.to) || mailTo(x.kase.data, str(o(x.vendor.data.contact).email))), closingAt: str(review.closingAt), closed: closingPassed(x.kase.data), clarify: waitingFor(await messagesOf(x.orgId, x.caseId), x.vendorId) };
         }),
     ],
     'POST /api/supplier/quote/code': [
@@ -152,10 +155,12 @@ export const supplierQuoteRoutes = {
             // After closing a supplier signs in only to answer a clarification.
             if (closingPassed(x.kase.data) && !waitingFor(await messagesOf(x.orgId, x.caseId), x.vendorId)) await notClosed(x, meta);
             await rateLimit('supplier-quote-code', x.id, 6, 3600);
-            const to = mailTo(x.kase.data, str(o(x.vendor.data.contact).email));
+            const to = str(x.link.data.to) || mailTo(x.kase.data, str(o(x.vendor.data.contact).email));
             if (!to) throw new HttpError(409, 'No email address is on record. Contact the buyer.');
             const code = String(randomInt(0, 1_000_000)).padStart(6, '0');
             await writeDoc(linkPath(x.id), { ...x.link.data, code: { hash: hash(`${x.id}|${code}`), until: new Date(Date.now() + CODE_MINUTES * 60_000).toISOString(), tries: 0 }, updatedAt: nowIso() });
+            // Only a link the super admin made for a test purchase shows its code.
+            if (x.link.data.showCode === true && isTest(x.kase.data)) { await log(x, meta, 'code', 'Code shown for a test'); return { ok: true, email: maskEmail(to), minutes: CODE_MINUTES, code }; }
             await sendSupplierEmail(to, mailSubject(x.kase.data, `Your code for quotation ${str(x.kase.data.number)}`), page(`<p>Your one-time code is</p><p style="font-size:28px;font-weight:700;letter-spacing:6px">${code}</p><p>It works for ${CODE_MINUTES} minutes. ${esc(orgName(x.org))} will never ask you for this code by phone or email.</p>`));
             await log(x, meta, 'code', 'One-time code sent');
             return { ok: true, email: maskEmail(to), minutes: CODE_MINUTES };
@@ -189,6 +194,7 @@ export const supplierQuoteRoutes = {
                 currencies: rates.list.length ? rates.list : [{ code: str(x.org.data.currencyCode), name: '' }], currency: str(x.vendor.data.currencyCode) || str(x.org.data.currencyCode), validityDays: await validityAsked(x.orgId),
                 paymentTerms: terms.map((t) => ({ code: t.code, label: t.label })), incoterms: incoterms.map((t) => ({ code: t.code, label: t.label })), chargeTypes: CHARGE_TYPES, maxFiles: MAX_FILES,
                 messages: forSupplier(await messagesOf(x.orgId, x.caseId), x.vendorId), questionsUntil: new Date((Date.parse(str(review.closingAt)) || 0) - (Number(o(d.rfp).questionDays) || 0) * 86_400_000).toISOString(),
+                documentNeeded: (await getAuthority(x.orgId, await entityOfLines(x.orgId, objs(d.lines)))).sourcing[0]?.document === true,
                 rfp: objs(o(d.rfp).criteria).length ? { criteria: objs(o(d.rfp).criteria).map((c) => ({ code: str(c.code), label: str(c.label), weight: Number(c.weight) || 0 })), techWeight: Number(o(d.rfp).techWeight) || 0, passMark: Number(o(d.rfp).passMark) || 0, technical: await technicalOf(x) } : null,
                 // Only what the supplier needs to price: never budgets, cost centers, last prices or other suppliers.
                 conduct: isTest(d) || signedNow((await getDoc(`${conductPath(x.orgId)}/${x.vendorId}`))?.data) ? null : CONDUCT, declined: str(objs(d.invites).find((i) => str(i.vendorId) === x.vendorId)?.status) === 'declined',
@@ -249,7 +255,7 @@ export const supplierQuoteRoutes = {
                 }
                 const attachments = await store(objs(prior?.attachments).filter((a) => keep.has(str(a.id))), objs(body.files));
                 const quote: Obj = { ...read, source: 'supplier', attachments, tech: {}, createdBy: `supplier:${x.vendorId}`, createdByName: str(x.vendor.data.legalName), createdAt: str(prior?.createdAt) || at, updatedAt: at, submission: (Number(prior?.submission) || 0) + 1 };
-                const gaps = gapsOf(quote, objs(d.lines), orgCurrency);
+                const gaps = gapsOf(quote, objs(d.lines), orgCurrency, entryRule(await getAuthority(x.orgId, await entityOfLines(x.orgId, objs(d.lines))), d, quote, orgCurrency));
                 if (gaps.length) throw new HttpError(400, `Still needed: ${gaps.join(', ')}.`);
                 const plain = JSON.stringify(quote);
                 if (technical) { const tp = JSON.stringify({ ...technical, vendorId: x.vendorId, vendorName: str(x.vendor.data.legalName) }); await writeDoc(`${technicalPath(x.orgId, x.caseId)}/${x.vendorId}`, { ...seal(key!, tp, `${x.caseId}|technical|${x.vendorId}`), vendorId: x.vendorId, digest: hash(tp), at }); }
@@ -341,10 +347,10 @@ export const supplierQuoteRoutes = {
         }),
     ],
 
-    // In a test the super admin also plays the supplier. The page opens signed in, so no email is needed.
+    // In a test the super admin also plays the supplier. The link and its code show on screen, so no email is needed.
     'POST /api/org/procurement/quotes/link/test': [
         orgRoute('org.procurement.quotes.link.test', 'PRC.quotes.manage', async (ctx) => {
-            const vendorId = str(ctx.body.vendorId), token = randomBytes(32).toString('base64url'), key = randomBytes(32).toString('base64url'), id = hash(token);
+            const vendorId = str(ctx.body.vendorId), token = randomBytes(32).toString('base64url'), code = String(randomInt(0, 1_000_000)).padStart(6, '0'), id = hash(token);
             let old = '';
             await change(ctx, ctx.body, 'link.test', true, async (d, caseId) => {
                 if (!solo(ctx, d)) throw new HttpError(403, 'Only a test purchase can be answered for the supplier, by the organization super admin while test mode is on.');
@@ -353,12 +359,13 @@ export const supplierQuoteRoutes = {
                 if (!inv || str(vendor?.data.status) !== 'approved') throw new HttpError(409, 'Invite an approved supplier first.');
                 bypass(ctx, 'prc.quotes.supplier_side');
                 const at = nowIso();
-                await writeDoc(linkPath(id), { orgId: ctx.orgId, caseId, vendorId, status: 'active', createdBy: ctx.uid, createdAt: at, closingAt: str(o(d.review).closingAt), session: { hash: hash(key), until: new Date(Date.now() + SESSION_MINUTES * 60_000).toISOString() } }, { exists: false });
+                await writeDoc(linkPath(id), { orgId: ctx.orgId, caseId, vendorId, status: 'active', createdBy: ctx.uid, createdAt: at, closingAt: str(o(d.review).closingAt), showCode: true, code: { hash: hash(`${id}|${code}`), until: new Date(Date.now() + CODE_MINUTES * 60_000).toISOString(), tries: 0 } }, { exists: false });
                 old = str(inv.linkId);
                 return { patch: { invites: objs(d.invites).map((i) => (i === inv ? { ...i, linkId: id } : i)) }, event: 'answered for the supplier (test)', note: str(inv.vendorName), label: `Supplier side opened for the test: ${str(inv.vendorName)}` };
             });
             if (old) await deleteDoc(linkPath(old));
-            return { token, session: key };
+            const base = (process.env.MEMS_PUBLIC_URL || '').replace(/\/?$/, '/');
+            return { token, code, minutes: CODE_MINUTES, url: /^https:\/\//.test(base) ? `${base}#/supplier-quote/${token}` : '' };
         }),
     ],
 
