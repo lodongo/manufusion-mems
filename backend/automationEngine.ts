@@ -1,3 +1,5 @@
+import { SEAL_STATE, executeAuditSeals } from './auditSeal';
+import { CONNECTION_STATE, executeConnections } from './connections';
 import {sweepPmGeneration} from './preventiveMaintenanceGenerationService';
 import { OAuth2Client } from 'google-auth-library';
 import { PROJECT_ID, HttpError, getDoc, googleRequest, listDocs, nowIso, orderDesc, randomId, runQuery, str, writeDoc } from './core';
@@ -423,6 +425,8 @@ async function executeApprovalCover(mode: 'scheduled' | 'manual', deadline: numb
 // ===== Supplier screening =====
 // Loads the official sanctions and exclusion lists once a day, then compares every supplier whose names or lists changed.
 
+const SEAL_JOB_ID = 'sec.audit-seal';
+const LINK_JOB_ID = 'prc.connections';
 const SCREEN_JOB_ID = 'prc.supplier-screening';
 const SCREEN_STATE = 'system/supplier_screening_state';
 async function executeScreening(mode: 'scheduled' | 'manual', deadline: number) {
@@ -527,6 +531,17 @@ const JOBS: Job[] = [
         id: PA_JOB_ID,
         due: async (at) => agreementsDue(str((await getDoc(PA_STATE))?.data.lastCompletedAt), at),
         run: (mode, deadline) => executeAgreementDates(mode, deadline),
+    },
+    {
+        // Two hours after midnight UTC the entries of the day before are complete.
+        id: SEAL_JOB_ID,
+        due: async (at) => { const st = (await getDoc(SEAL_STATE))?.data ?? {}; return at.getUTCHours() >= 2 && (!!str(st.cursor) || str(st.lastCompletedAt).slice(0, 10) < at.toISOString().slice(0, 10)); },
+        run: async (_mode, deadline) => executeAuditSeals(deadline),
+    },
+    {
+        id: LINK_JOB_ID,
+        due: async (at) => { const st = (await getDoc(CONNECTION_STATE))?.data ?? {}; return !!str(st.cursor) || at.getTime() - (Date.parse(str(st.lastCompletedAt)) || 0) >= 12 * 3_600_000; },
+        run: async (_mode, deadline) => executeConnections(deadline),
     },
 ];
 const TICK_BUDGET_MS = 100_000;

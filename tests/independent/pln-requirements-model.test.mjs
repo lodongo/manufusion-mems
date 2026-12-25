@@ -331,7 +331,7 @@ test('screen: action bar on top, only the content scrolls, rich tables, sheets, 
     assert.ok(ui.includes('sticky top-0 z-20') && ui.includes('min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain'));
     for (const id of ['pln.req.lines', 'pln.req.production', 'pln.req.materials', 'pln.req.firmed', 'pln.req.push']) assert.ok(ui.includes(`id='${id}'`), id);
     assert.ok(ui.includes("dryRun") && ui.includes('Why the quantity changes'), 'quantities are confirmed first and a change needs a reason');
-    assert.ok(ui.includes('Choose the GL account'), 'the GL account is chosen for each warehouse');
+    assert.ok(ui.includes('the account Finance set for each category'), 'without a choice the account comes from Finance');
     assert.ok(ui.includes('Unit link:') && ui.includes('minimum batch') && ui.includes('Total required'), 'the unit relationship, minimum batch and total required are shown at every level');
     assert.ok(!ui.includes('window.prompt') && !ui.includes('window.confirm'));
     // Units are shown by name through the dictionary, never as registry codes.

@@ -1,3 +1,4 @@
+import { adviseAccount } from './accountAdvice';
 /**
  * Replenishment for warehouse materials (Inventory › Replenishment Requests, INV-RPL).
  *
@@ -353,6 +354,9 @@ export async function planMaterial(orgId: string, materialId: string, warehouseI
         if (signalOpen) await closeSignal(orgId, key, 'Replenishment: this material is now replenished by purchase.', trigger);
         if (!mods.prc) return finish('skipped', 'Procurement must be adopted to raise purchase requirements for replenishment.', numbers);
         const line = lineFor(material, wh, warehouseId, result, params, method, channel, stock.available, open.qty);
+        // The account Finance set for this category; the planner sees it when verifying.
+        const account = await adviseAccount(orgId, { costCenterId: warehouseId, categoryCode: str(line.categoryCode), previous: false }).catch(() => null);
+        if (account?.code) Object.assign(line, { glCode: account.code, glName: account.name, glBasis: account.basis });
         if (openId) {
             const path = `${requirementsPath(orgId)}/${openId}`;
             const pr = await getDoc(path);
@@ -484,7 +488,7 @@ function requestOut(d: Doc) {
         materialId: str(line.materialId), materialNumber: str(line.materialNumber), materialName: str(line.itemName),
         warehouseId: str(line.warehouseId), warehouseCode: str(line.warehouseCode), warehouseName: str(line.warehouseName),
         quantity: Number(line.quantity) || 0, unit: str(line.unit), uomCode: str(line.uomCode), dateRequired: str(line.dateRequired), urgency: str(line.urgency),
-        budget: line.budget ?? null, glCode: str(line.glCode),
+        budget: line.budget ?? null, glCode: str(line.glCode), categoryCode: str(line.categoryCode),
         method, methodName: METHODS[method]?.name ?? '',
         physical: Number(c.physical) || 0, available: Number(c.available) || 0, openSupply: Number(c.openSupply) || 0, consumed: Number(c.consumed) || 0, consumedDays: Number(c.consumedDays) || 0,
         supplyRefs: Array.isArray(c.supplyRefs) ? (c.supplyRefs as unknown[]).map(str) : [],

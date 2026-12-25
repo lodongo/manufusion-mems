@@ -32,6 +32,8 @@ export interface BuyingPolicy {
      * Purchase orders are approved under the chart of authority on their real value either way.
      */
     requirementApproval: RequirementApproval;
+    /** Whether the account Finance set for a category is proposed, or the only one allowed. */
+    accountRule: 'suggest' | 'require';
     version: number;
     updatedAt: string;
     updatedBy: string;
@@ -61,6 +63,7 @@ export async function buyingPolicy(orgId: string): Promise<BuyingPolicy> {
     return {
         directToCostCenters: doc?.data.directToCostCenters === true,
         requirementApproval: readRequirementApproval(doc?.data.requirementApproval),
+        accountRule: doc?.data.accountRule === 'require' ? 'require' : 'suggest',
         version: Number(doc?.data.version) || 0,
         updatedAt: str(doc?.data.updatedAt),
         updatedBy: str(doc?.data.updatedBy),
@@ -386,13 +389,14 @@ export const procurementPolicyRoutes = {
             const approvalChanged = JSON.stringify(requirementApproval) !== JSON.stringify(current.requirementApproval);
             // Relaxing or tightening an approval step is a chart-of-authority decision, kept apart from buying setup.
             if (approvalChanged && !can(ctx, 'PRC.authority.manage')) throw new HttpError(403, 'Changing the manager approval of purchase requirements needs the chart of authority permission.');
-            if (ctx.body.directToCostCenters === current.directToCostCenters && !approvalChanged) throw new HttpError(400, 'Nothing has changed.');
+            const accountRule = ctx.body.accountRule === undefined ? current.accountRule : ctx.body.accountRule === 'require' ? 'require' : 'suggest';
+            if (ctx.body.directToCostCenters === current.directToCostCenters && !approvalChanged && accountRule === current.accountRule) throw new HttpError(400, 'Nothing has changed.');
             const version = current.version + 1;
-            const data = { directToCostCenters: ctx.body.directToCostCenters, requirementApproval: { ...requirementApproval }, version, updatedAt: nowIso(), updatedBy: ctx.uid };
-            await writeDoc(`${policyPath(ctx.orgId)}/versions/${version}`, { ...data, reason, previous: { directToCostCenters: current.directToCostCenters, requirementApproval: { ...current.requirementApproval } } }, { exists: false });
+            const data = { directToCostCenters: ctx.body.directToCostCenters, requirementApproval: { ...requirementApproval }, accountRule, version, updatedAt: nowIso(), updatedBy: ctx.uid };
+            await writeDoc(`${policyPath(ctx.orgId)}/versions/${version}`, { ...data, reason, previous: { directToCostCenters: current.directToCostCenters, requirementApproval: { ...current.requirementApproval }, accountRule: current.accountRule } }, { exists: false });
             await writeDoc(policyPath(ctx.orgId), data);
             const approvalText = requirementApproval.mode === 'approve' ? 'every purchase requirement needs the immediate manager\'s approval' : `requirements fully budgeted at or below ${requirementApproval.threshold} go to procurement with manager review; larger or unbudgeted ones need approval`;
-            await record(ctx, 'org.procurement.policy.save', 'Buying rules', `Version ${version}: materials can be bought ${data.directToCostCenters ? 'for any cost center' : 'only for matching warehouses'}; ${approvalText}. Reason: ${reason}`);
+            await record(ctx, 'org.procurement.policy.save', 'Buying rules', `Version ${version}: materials can be bought ${data.directToCostCenters ? 'for any cost center' : 'only for matching warehouses'}; ${approvalText}; the account Finance set for a category is ${accountRule === 'require' ? 'the only one allowed' : 'proposed'}. Reason: ${reason}`);
             return { ok: true, version };
         }),
     ],

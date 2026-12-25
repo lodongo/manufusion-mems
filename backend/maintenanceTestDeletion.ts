@@ -170,11 +170,7 @@ async function bulkPlan(ctx:OrgContext){
  // Shared requirements cannot be erased if an outside supply link uses them.
  for(const x of secondary.filter(x=>x.collection==='mnt_supply_links'))if(!remove.has(keyOf(x))&&ids.has(str(x.doc.data.requirementId)))blockers.add('Shared replenishment or requirement: '+x.doc.id);
  // A retained approved task proposal is intentionally preserved as provenance for the task master.
- // Remove ordinary record-specific audit copies, not authentication, security or permanent-cleanup receipts.
- const [tenantAudit,platformAudit]=await Promise.all([listDocs(base+'/audit_events'),runQuery({from:[{collectionId:'audit_events'}],where:fieldEq('orgId',ctx.orgId)})]);
- const isOrdinary=(d:Obj)=>d.orgId===ctx.orgId&&d.category==='maintenance'&&!/permanent_delete|test_deletion|bulk_cleanup|testmode/i.test(str(d.action))&&(ids.has(str(d.targetId))||ids.has(str(d.targetLabel)));
- const auditDocs=[...tenantAudit.filter(x=>isOrdinary(x.data)).map(doc=>({collection:'audit_events',doc})),...platformAudit.filter(x=>isOrdinary(x.data)).map(doc=>({collection:'@platform/audit_events',doc}))];
- for(const x of auditDocs)remove.set(keyOf(x),x);
+ // The audit trail stays: a cleanup removes test records, never the evidence of what people did.
  const entries=[...remove.values()].sort((a,b)=>keyOf(a).localeCompare(keyOf(b)));
  const counts:Record<string,number>={};for(const x of entries)counts[x.collection]=(counts[x.collection]||0)+1;
  // Single atomic commit: documents plus numbered tombstones, one batch receipt.
@@ -193,7 +189,7 @@ export async function purgeBulkTestMaintenance(ctx:OrgContext){
   if(plan.blockers.length)throw new HttpError(409,'Cleanup blocked: '+plan.blockers.slice(0,12).join('; '));
   const base=root(ctx),at=nowIso(),batchId='BULK_'+randomUUID(),name=[str(ctx.me.data.firstName),str(ctx.me.data.lastName)].filter(Boolean).join(' ')||ctx.actor.email;
   const tombstones:Write[]=plan.chosen.map(x=>({path:base+'/maintenance_deletion_audit/'+x.kind+'_'+x.doc.id+((x.kind==='pm_batch'||x.kind==='pm_schedule')?'_'+batchId:''),fields:{...minimal(x.doc,x.kind!),action:'permanent_delete',deletedAt:at,deletedBy:ctx.uid,deletedByName:name,reason,orgId:ctx.orgId,testMode:true,environment:'development',batchId,subOrderSequence:Number(x.doc.data.subOrderSequence)||0,recordVersion:assertVersion(x.doc),unlinked:[]},exists:false}));
-  const writes:Write[]=plan.entries.map(x=>({path:x.collection==='@platform/audit_events'?'audit_events/'+x.doc.id:base+'/'+keyOf(x),delete:true,updateTime:assertVersion(x.doc)}));
+  const writes:Write[]=plan.entries.map(x=>({path:base+'/'+keyOf(x),delete:true,updateTime:assertVersion(x.doc)}));
   for(const x of plan.pmWindowUpdates)writes.push({path:base+'/maintenance_pm_windows/'+x.doc.id,fields:{workOrderIds:x.remaining,updatedAt:at},mask:['workOrderIds','updatedAt'],updateTime:assertVersion(x.doc)});
   writes.push(...tombstones,{path:base+'/maintenance_cleanup_batches/'+batchId,fields:{batchId,action:'bulk_cleanup',orgId:ctx.orgId,testMode:true,environment:'development',deletedAt:at,deletedBy:ctx.uid,deletedByName:name,reason,counts:plan.counts,deleted:plan.entries.map(x=>keyOf(x)),retained:plan.retained,updatedPmWindows:plan.pmWindowUpdates.map(x=>x.doc.id)},exists:false});
   writes.push(cleanupUseWrite(ctx,await requireMode(ctx)));

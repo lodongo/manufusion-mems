@@ -3736,6 +3736,13 @@ export async function maintenanceOperations(ctx: OrgContext) {
         if(action==='posting_accounts'){
             await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
             const cc=str(wo.data.costCenterId),wh=str(b.warehouseId);
+            // Only the account Finance set for what is bought, so the planner confirms instead of searching.
+            if(b.suggest===true){
+                const task=tasksOf(wo).find(t=>t.id===b.taskId),item=[...rows(task?.spares),...rows(task?.services),...rows(task?.externalServices),...rows(task?.tools)].find(s=>s.id===b.spareId),plan=object(object(object(wo.data.taskPlanning)[str(b.taskId)])[str(b.spareId)]);
+                const materialId=str(plan.materialId)||str(item?.materialId),m=materialId?await getDoc(root(ctx)+'/materials/'+identifier(materialId)):null,{adviseAccount}=await import('./accountAdvice');
+                const a=await adviseAccount(ctx.orgId,{costCenterId:wh||cc,categoryCode:str(m?.data.categoryCode)||str(item?.categoryCode)||str(b.categoryCode).slice(0,60),workOrder:true}).catch(()=>null);
+                return {accounts:[],suggested:a?.code?{code:a.code,name:a.name,why:a.why}:null};
+            }
             if(wh){
                 await maintenancePermission(ctx,'INV.issue',await nodePath(ctx.orgId,identifier(wh)));
                 if(!tasksOf(wo).some(t=>rows(t.spares).some(s=>s.id===b.spareId&&t.id===b.taskId)))

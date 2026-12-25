@@ -171,8 +171,28 @@ export const SOURCES: Source[] = [
         ref: (id) => id, title: (id, d) => `${first(d.title, id)} · ${first(d.siteName, d.siteId)}`, sub: (d) => `${Array.isArray(d.lines) ? d.lines.length : 0} final products`, status: (d) => str(d.status), when: (d) => first(d.updatedAt, d.createdAt),
         visible: atSite('PLN.view'),
     },
+    {
+        type: 'QTN', label: 'Quotation', module: 'Procurement', coll: 'procurement_quotations', link: 'procurement_quotations', linkLabel: 'Quotations', adapters: ['prc.quotation'],
+        ref: (id, d) => first(d.number, id), title: (_id, d) => first(d.requirementTitle, lineText(d), 'Quotation'), sub: (d) => `${objs(d.invites).length} suppliers`, status: (d) => str(d.status), when: (d) => first(d.updatedAt, d.createdAt),
+        visible: (h, id, d) => h.involved('QTN', id, d) || h.holds('PRC.quotes.view'),
+    },
+    {
+        type: 'PAY', label: 'Supplier payment', module: 'Finance', coll: 'ap_payments', link: 'fin_ap/payments', linkLabel: 'Accounts payable › Payments', adapters: ['fin.ap_payment'],
+        ref: (id) => id, title: (_id, d) => first(d.vendorName, 'Supplier payment'), sub: (d) => [str(d.currency), Number(d.amount) ? Number(d.amount).toLocaleString('en-US', { maximumFractionDigits: 2 }) : ''].filter(Boolean).join(' '), status: (d) => str(d.status), when: (d) => first(d.updatedAt, d.createdAt),
+        visible: (h, id, d) => h.involved('PAY', id, d) || h.holds('FIN.ap.view'),
+    },
+    {
+        type: 'ACQ', label: 'Asset investment', module: 'Assets', coll: 'ast_projects', link: 'asset_acquisition', linkLabel: 'Asset Acquisition', adapters: [],
+        ref: (id) => id, title: (id, d) => first(d.name, d.title, id), sub: (d) => first(d.nodeName), status: (d) => first(d.status, d.stage), when: (d) => first(d.updatedAt, d.createdAt),
+        visible: (h, id, d) => h.involved('ACQ', id, d) || h.at(['AST.projects.view'], str(d.nodeId)),
+    },
+    {
+        type: 'PRJ', label: 'Project', module: 'Project Management', coll: 'prj_projects', link: 'prj_projects', linkLabel: 'Projects', adapters: [],
+        ref: (id) => id, title: (id, d) => first(d.name, d.title, id), sub: (d) => first(d.phase), status: (d) => str(d.status), when: (d) => first(d.updatedAt, d.createdAt),
+        visible: (h, id, d) => h.involved('PRJ', id, d) || h.at(['PRJ.view'], str(d.nodeId)),
+    },
 ];
-const byType = new Map(SOURCES.map((s) => [s.type, s]));
+export const byType = new Map(SOURCES.map((s) => [s.type, s]));
 
 /** Search text of a record: reference, id, title, subtitle, status. */
 export const haystack = (s: Source, id: string, d: Obj) => [s.type, s.label, id, s.ref(id, d), s.title(id, d), s.sub(d), s.status(d), lineText(d)].join(' ').toLowerCase();
@@ -197,7 +217,7 @@ export function parseQuery(raw: string) {
 }
 
 const cache = new Map<string, { at: number; docs: Doc[] }>();
-async function docsOf(orgId: string, s: Source): Promise<Doc[]> {
+export async function docsOf(orgId: string, s: Source): Promise<Doc[]> {
     const k = `${orgId}|${s.type}`;
     const hit = cache.get(k);
     if (hit && Date.now() - hit.at < 60_000) return hit.docs;
@@ -206,7 +226,7 @@ async function docsOf(orgId: string, s: Source): Promise<Doc[]> {
     return docs;
 }
 
-async function helpersFor(ctx: OrgContext): Promise<Helpers> {
+export async function helpersFor(ctx: OrgContext): Promise<Helpers> {
     const tasks = await runQuery({ from: [{ collectionId: 'workflow_tasks' }], where: { fieldFilter: { field: { fieldPath: 'recipients' }, op: 'ARRAY_CONTAINS', value: encodeValue(ctx.uid) } } }, root(ctx.orgId)).catch(() => [] as Doc[]);
     const mineTasks = new Set(tasks.map((t) => `${str(t.data.adapter)}|${str(t.data.refId)}`));
     const atMemo = new Map<string, Promise<boolean>>();
@@ -229,9 +249,9 @@ async function helpersFor(ctx: OrgContext): Promise<Helpers> {
         },
     };
 }
-const card = (s: Source, id: string, d: Obj) => ({ type: s.type, id, label: s.label, module: s.module, ref: s.ref(id, d), title: s.title(id, d).slice(0, 140), sub: s.sub(d).slice(0, 120), status: s.status(d), updatedAt: s.when(d), link: s.link, linkLabel: s.linkLabel, token: tokenOf(s.type, id) });
+export const card = (s: Source, id: string, d: Obj) => ({ type: s.type, id, label: s.label, module: s.module, ref: s.ref(id, d), title: s.title(id, d).slice(0, 140), sub: s.sub(d).slice(0, 120), status: s.status(d), updatedAt: s.when(d), link: s.link, linkLabel: s.linkLabel, token: tokenOf(s.type, id) });
 // `involved` needs the record type for workflow recipients; sources call it with '' when the type is implicit.
-const visibleFor = async (h: Helpers, s: Source, id: string, d: Obj) => {
+export const visibleFor = async (h: Helpers, s: Source, id: string, d: Obj) => {
     const wrapped: Helpers = { ...h, involved: (_t, i, dd) => h.involved(s.type, i, dd) };
     try { return await s.visible(wrapped, id, d); } catch { return false; }
 };

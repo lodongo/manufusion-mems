@@ -20,7 +20,7 @@ type Hist = Array<{ at: string; byName: string; action: string; note: string }>;
 type Req = {
     id: string; status: string; title: string; materialId: string; materialNumber: string; materialName: string;
     warehouseId: string; warehouseCode: string; warehouseName: string; quantity: number; unit: string; uomCode: string;
-    dateRequired: string; urgency: string; budget: number | null; glCode: string; method: string; methodName: string;
+    dateRequired: string; urgency: string; budget: number | null; glCode: string; categoryCode?: string; method: string; methodName: string;
     physical: number; available: number; openSupply: number; consumed: number; consumedDays: number; supplyRefs: string[]; projected: number; trigger: number | null; target: number | null;
     basis: string; leadTimeDays: number; plannedAt: string; createdAt: string; updatedAt: string; verifiedBy: string; verifiedAt: string; dismissReason: string; history: Hist;
 };
@@ -224,6 +224,12 @@ function RequestSheet({ req, canVerify, onClose, onDone }: { req: Req; canVerify
         }, 250);
         return () => window.clearTimeout(t);
     }, [glQuery, open, req.warehouseId]);
+    useEffect(() => {
+        if (!open || req.glCode || !req.categoryCode) return;
+        callBackend<{ code: string; name: string }>('/api/org/procurement/req/account', { costCenterId: req.warehouseId, categoryCode: req.categoryCode })
+            .then((r) => { if (r.code) { setGl((g) => g || r.code); setGlQuery((q) => q || `${r.code} ${r.name}`); } })
+            .catch(() => undefined);
+    }, [open, req.glCode, req.categoryCode, req.warehouseId]);
     const qty = Number(quantity.replace(/,/g, ''));
     const changed = Number.isFinite(qty) && qty !== req.quantity;
     const minDate = new Date().toISOString().slice(0, 10);

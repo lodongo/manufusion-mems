@@ -1,3 +1,5 @@
+import CurrencyView from '../components/CurrencyView';
+import { useViewCurrency } from '../lib/viewCurrency';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { callBackend } from '../lib/backend';
@@ -92,7 +94,8 @@ function Tat({ a }: { a: Agreement }) {
 }
 
 export function VendorAgreements({ vendorId }: { vendorId: string }) {
-    const { data, error, loading } = useLoad(() => callBackend<Out>(`${API}/agreements/dashboard`, { id: vendorId }), [vendorId]);
+    const choice = useViewCurrency();
+    const { data, error, loading } = useLoad(() => callBackend<Out>(`${API}/agreements/dashboard`, { id: vendorId, ...choice }), [vendorId, choice.viewCurrency, choice.rateBasis]);
     const [pick, setPick] = useState('');
     const [section, setSection] = useState<'scorecard' | 'purchases' | 'details'>('scorecard');
     const list = data?.agreements ?? [];
@@ -155,6 +158,7 @@ export function VendorAgreements({ vendorId }: { vendorId: string }) {
             )}
             {list.length > 0 && (
                 <>
+                    <div className='flex justify-end'><CurrencyView info={{ currency: cur, basis: choice.rateBasis, asOf: '', missing: 0, approximate: 0 }} /></div>
                     <div className='flex items-center gap-3 rounded-xl border border-line bg-panel p-3'>
                         <Ring pct={s.avgScore} label='Average' size={76} />
                         <div className='min-w-0'>

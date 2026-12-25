@@ -552,14 +552,24 @@ function readMapping(raw: Obj): { roles: Record<string, string>; byCategory: Rec
     try {rules=validateRuleDraft(raw.rules??[]);}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid account rules');}
     return { roles, byCategory, rules };
 }
+/** Every category Procurement adopted, of materials, services and assets. */
+async function purchaseCategories(orgId: string): Promise<Array<{ code: string; name: string }>> {
+    const { adopted } = await import('./procurementSetup'), label = { material: 'Material', service: 'Service', asset: 'Asset' } as const;
+    return (await Promise.all((['material', 'service', 'asset'] as const).map(async (k) => (await adopted(orgId, k)).categories.map((c) => ({ code: c.code, name: `${c.name} (${label[k].toLowerCase()})` }))))).flat();
+}
 async function mappingProblems(orgId: string, leId: string, m: ReturnType<typeof readMapping>): Promise<string[]> {
     const chart = await chartOf(orgId, leId);
     const [entity,units,categories,mntTypes]=await Promise.all([entityOf(orgId,leId),unitsOf(orgId),materialCategories(),maintenanceFinancialTypes()]);
-    const validCategories=new Set(categories.map(c=>c.code));
+    const validCategories=new Set(categories.map(c=>c.code)),bought=new Set((await purchaseCategories(orgId)).map(c=>c.code)),reserved=systemAccounts(m as unknown as Mapping);
     const validMaintenanceTypes=new Set(mntTypes.map(t=>t.code));
     const out: string[] = [];
     for(const rule of m.rules){
-        if(rule.categoryCode&&!validCategories.has(rule.categoryCode))out.push(`Rule ${rule.id}: unknown material category ${rule.categoryCode}.`);
+        if(rule.event==='PUR_LINE'){
+            if(rule.categoryCode&&!bought.has(rule.categoryCode))out.push(`Purchase account: category ${rule.categoryCode} is not adopted in Procurement setup.`);
+            const a=chart.get(rule.account);
+            if(!a||a.status!=='active'||!a.postable)out.push(`Purchase account: ${rule.account} is not an active posting account of this legal entity.`);
+            else if(reserved.has(rule.account))out.push(`Purchase account: ${rule.account} is reserved for system postings. Choose the expense or project account the purchase is charged to.`);
+        }else if(rule.categoryCode&&!validCategories.has(rule.categoryCode))out.push(`Rule ${rule.id}: unknown material category ${rule.categoryCode}.`);
         if(rule.maintenanceTypeCode&&!validMaintenanceTypes.has(rule.maintenanceTypeCode))out.push(`Rule ${rule.id}: unknown registered maintenance type ${rule.maintenanceTypeCode}.`);
         if(rule.costCenterId){const cc=units.get(rule.costCenterId);
             if(!cc || cc.level!=='cost_center' || leOf(units,cc.id)?.id!==leId)out.push(`Rule ${rule.id}: cost center is not part of this legal entity.`);
@@ -1280,6 +1290,7 @@ export const finRoutes = {
                 txns: TXNS.map((t) => ({ ...t, taxes: t.taxStage ? regimes.filter((r) => strs(r.appliesTo).includes(t.taxStage)).map((r) => `${str(r.code)} (${objs(r.rates).map((x) => `${str(x.code)} ${Number(x.rate)}%`).join(', ')})`) : [] })),
                 accounts: Array.from(chart.values()).filter((a) => a.status === 'active' && a.postable).map((a) => ({ code: a.code, name: a.name, statement: a.statement })),
                 categories: cats.map((c) => ({ code: c.code, name: c.name })),
+                purchaseCategories: await purchaseCategories(ctx.orgId),
                 pending,
                 can: flags(ctx, e),
             };

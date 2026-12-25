@@ -1,3 +1,4 @@
+import { awayFromFinance } from './accountAdvice';
 import { isTest, mailSubject, mailTo, needRealSupplier, testMark } from './testRecords';
 import { stampOf, withKinds } from './purchaseKinds';
 import { classOf } from '../src/shared/purchaseKinds';
@@ -14,7 +15,7 @@ import { allowedNodeIds, nextOrgCounter } from './positions';
 import { col as structureCol } from './structure';
 import { can, requireProcurement, requirementsPath } from './procurementSetup';
 import { covers, deskScope, lineKeyOf, ownersOf, type DeskScope } from './buyerGroups';
-import { METHODS, getAuthority, resolveAuthority, type Authority } from './procurementPolicy';
+import { METHODS, buyingPolicy, getAuthority, resolveAuthority, type Authority } from './procurementPolicy';
 import { bankVerified, vendorsPath } from './vendors';
 import { rulesForLines, entityOfLines } from './procurementRules';
 import { amendmentProblems, convertQty } from '../src/shared/procurementStandard';
@@ -692,6 +693,9 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
         }
     }
     add('Finance', 'finance.gl', 'GL accounts approved for the cost centers', glBad.length ? 'fail' : 'pass', glBad.length ? glBad.slice(0, 3).join(' ') : "Every line uses an approved, open GL account of its cost center's legal entity. Receipts post to GR/IR through the approved mapping.");
+
+    const away = await awayFromFinance(ctx.orgId, lines.map((l) => ({ ...l, costCenterId: ccOf(l) }))), strictGl = away.length > 0 && (await buyingPolicy(ctx.orgId)).accountRule === 'require';
+    add('Finance', 'finance.rule', "Accounts follow Finance's rules", away.length ? (strictGl ? 'fail' : 'warn') : 'pass', away.length ? away.slice(0, 3).map((x) => `Line ${x.no} uses ${x.code}; Finance set ${x.rule}.`).join(' ') : 'Every line uses the account Finance set for its category, or Finance set none.');
 
     if (rules.locked) add('Procurement', 'rules.verified', 'Legal additions verified', 'fail', rules.locked);
     for (const a of rules.additions.filter((x) => x.kind === 'note')) add('Procurement', `rules.note.${a.title.slice(0, 40)}`, 'Legal requirement to check', 'info', `${a.title} (${a.source}).`);

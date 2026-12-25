@@ -168,6 +168,7 @@ interface MapData {
     txns: Array<{ code: string; label: string; debit: string; credit: string; live: boolean; source: string; taxes: string[] }>;
     accounts: Array<{ code: string; name: string; statement: string }>;
     categories: Array<{ code: string; name: string }>;
+    purchaseCategories?: Array<{ code: string; name: string }>;
     pending: Array<{ id: string; typeLabel: string; title: string; makerName: string }>;
     can: Record<string, boolean>;
     suggested?: Record<string, { code: string; name: string; basis: 'gl_master_role' | 'account_name' } | null>;
@@ -281,7 +282,7 @@ function Mapping({ le,focusRole }: { le: Entity;focusRole?:string }) {
             </Card>
 
             </details>
-            <FinAccountRuleManager leId={le.id} rules={activeRules} setRules={setDeterminationRules} events={data.events??[]} roles={data.roles} accounts={data.accounts} categories={data.categories} maintenanceTypes={data.maintenanceTypes??[]} canEdit={can} mapping={{roles:r,byCategory:bc}} prefill={prefill} />
+            <FinAccountRuleManager leId={le.id} rules={activeRules} setRules={setDeterminationRules} events={data.events??[]} roles={data.roles} accounts={data.accounts} categories={data.categories} purchaseCategories={data.purchaseCategories??[]} maintenanceTypes={data.maintenanceTypes??[]} canEdit={can} mapping={{roles:r,byCategory:bc}} prefill={prefill} />
             {can && (
                 <Button disabled={!changed} onClick={() => confirm.ask({ title: 'Propose the mapping', message: 'Every posting from approval on uses the new accounts. A person with FIN.mapping.approve must approve it.', confirmLabel: 'Propose', reason: { label: 'Reason', minLength: 10 } }, async (reason) => { await callBackend(`${FIN_API}/mapping/propose`, { leId: le.id, mapping: { roles: r, byCategory: bc,rules:activeRules }, reason }); setRoles(null); setCats(null); setDeterminationRules(null); setMsg('Proposed for approval.'); reload(); })}>
                     Propose mapping

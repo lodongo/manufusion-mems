@@ -8,6 +8,8 @@ import { Badge, Button, Spinner, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
 import { Screen } from '../components/screen';
 import { DashboardBars, DashboardMetric, DashboardPanel } from '../components/DashboardUI';
+import CurrencyView, { CurrencyNote } from '../components/CurrencyView';
+import { useViewCurrency, type CurrencyInfo } from '../lib/viewCurrency';
 import { API, PO_BASE, RQ_BASE, money } from './PoExtras';
 
 // Procurement dashboard: open requirements, requisitions and orders from the legal entity down to the cost center,
@@ -23,6 +25,8 @@ interface Row {
 }
 interface Summary {
     currency: string;
+    view: CurrencyInfo;
+    spend: Array<{ key: string; label: string; rows: Array<{ key: string; label: string; orders: number; value: number }> }>;
     node: { id: string; name: string; level: string } | null;
     trail: Array<{ id: string; name: string; level: string }>;
     children: Array<{ id: string; name: string; level: string; requirements: number; prs: number; pos: number; poValue: number }>;
@@ -71,6 +75,8 @@ interface Drill {
     childId?: string;
     overdue?: boolean;
     unacknowledged?: boolean;
+    facet?: string;
+    facetKey?: string;
 }
 
 const DATASET_LABEL: Record<Dataset, string> = { requirements: 'Requirements', prs: 'Requisitions', pos: 'Orders' };
@@ -86,9 +92,10 @@ function Tile({ label, value, sub, onClick, tone }: { label: string; value: stri
 const goto = (dataset: Dataset, id: string) => navigate(dataset === 'pos' ? `${PO_BASE}/${id}` : dataset === 'prs' ? `${RQ_BASE}/${id}` : `organization_home/purchase_requirements/${id}`);
 
 function Records({ drill, filters, currency }: { drill: Drill; filters: { nodeId: string; type: string; vendorId: string }; currency: string }) {
+    const money_ = useViewCurrency();
     const { data, error, loading } = useLoad(
-        () => callBackend<{ rows: Rec[]; count: number }>(`${API}/dashboard/records`, { dataset: drill.dataset, status: drill.status, month: drill.month, bucket: drill.bucket, childId: drill.childId, overdue: drill.overdue, unacknowledged: drill.unacknowledged, ...filters }),
-        [JSON.stringify(drill), JSON.stringify(filters)]
+        () => callBackend<{ rows: Rec[]; count: number }>(`${API}/dashboard/records`, { dataset: drill.dataset, status: drill.status, month: drill.month, bucket: drill.bucket, childId: drill.childId, overdue: drill.overdue, facet: drill.facet, facetKey: drill.facetKey, ...money_, unacknowledged: drill.unacknowledged, ...filters }),
+        [JSON.stringify(drill), JSON.stringify(filters), JSON.stringify(money_)]
     );
     const cols: Array<Column<Rec>> = [
         { key: 'number', label: 'Number', value: (r) => r.number, render: (r) => <span className='font-mono text-xs'>{r.number}</span> },
@@ -117,8 +124,8 @@ export default function ProcurementDashboard() {
     const [vendorId, setVendorId] = useState('');
     const [drill, setDrill] = useState<Drill | null>(null);
     const [monthSet, setMonthSet] = useState<Dataset>('pos');
-    const filters = { nodeId, type, vendorId };
-    const { data, error, loading, reload } = useLoad(() => callBackend<Summary>(`${API}/dashboard/summary`, filters), [nodeId, type, vendorId]);
+    const filters = { nodeId, type, vendorId }, choice = useViewCurrency(), [cut, setCut] = useState('type');
+    const { data, error, loading, reload } = useLoad(() => callBackend<Summary>(`${API}/dashboard/summary`, { ...filters, ...choice }), [nodeId, type, vendorId, choice.viewCurrency, choice.rateBasis]);
     const drillRef = useRef<HTMLDivElement>(null);
     useEffect(() => {
         if (drill) drillRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -144,7 +151,7 @@ export default function ProcurementDashboard() {
             toolbar={
                 <div className='flex flex-wrap items-center gap-2'>
                     <nav aria-label='Organization drill-down' className='flex min-w-0 flex-1 flex-wrap items-center gap-1 text-sm'>
-                        <button type='button' className='min-h-11 text-brand' onClick={() => { setNodeId(''); setDrill(null); }}>
+                        <button type='button' className='min-h-11 min-w-11 text-left text-brand' onClick={() => { setNodeId(''); setDrill(null); }}>
                             All
                         </button>
                         {d.trail.map((t) => (
@@ -156,7 +163,8 @@ export default function ProcurementDashboard() {
                             </span>
                         ))}
                     </nav>
-                    <div className='w-40'>
+                    <CurrencyView info={d.view} />
+                    <div className='w-32 sm:w-40'>
                         <SelectField id='dash-type' label='Kind' value={type} onChange={(e) => setType(e.target.value)}>
                             <option value=''>All kinds</option>
                             <option value='material'>Materials</option>
@@ -180,6 +188,11 @@ export default function ProcurementDashboard() {
                 <Tile label='Overdue deliveries' value={String(d.overdue)} tone={d.overdue ? 'danger' : undefined} onClick={() => open({ title: 'Overdue orders', dataset: 'pos', overdue: true })} />
                 <Tile label='Awaiting acknowledgement' value={String(d.unacknowledged)} onClick={() => open({ title: 'Sent, not acknowledged', dataset: 'pos', unacknowledged: true })} />
             </div>
+
+            <CurrencyNote info={d.view} />
+            <DashboardPanel title={`Where the money goes (${d.currency})`} actions={<div className='w-44'><SelectField id='dash-cut' label='By' value={cut} onChange={(e) => setCut(e.target.value)}>{d.spend.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}</SelectField></div>}>
+                <DashboardBars items={(d.spend.find((s) => s.key === cut)?.rows ?? []).map((r) => ({ key: r.key, label: r.label, value: r.value, display: money(r.value), note: `${r.orders} order(s)` }))} onPick={(k) => open({ title: `Orders: ${d.spend.find((s) => s.key === cut)?.rows.find((r) => r.key === k)?.label}`, dataset: 'pos', facet: cut, facetKey: k })} mobileLimit={8} empty='No orders yet.' />
+            </DashboardPanel>
 
             <DashboardPanel title={d.node ? `Inside ${d.node.name}` : 'By legal entity, site, department and cost center'}>
                 <p className='text-xs text-muted'>Tap a row to go one level down. Counts are requirements · requisitions · orders.</p>

@@ -297,6 +297,8 @@ export const storesReleaseRoutes = {
             } else {
                 await stamp(ctx, doc.id, () => ({ ...extra, status: 'cancelled', cancelReason: `Cancelled by the stores: ${reason}`, history: [{ at, by: ctx.uid, byName: nameOf(ctx), action: 'cancelled by the stores', note: `${reason}. The work order still shows the spare as short until it is re-planned.`, from: 'unverified', to: 'cancelled' }] }), ['unverified']);
             }
+            const { tellPlan } = await import('./purchaseRequirements'), after = await getDoc(`${requirementsPath(ctx.orgId)}/${doc.id}`);
+            if (after) await tellPlan(ctx, doc.id, after.data);
             await record(ctx, 'org.inventory.requirements.cancel', doc.id, `${reason}${regen ? ' (will be raised again by replenishment unless levels or strategy change)' : ''}`.slice(0, 400));
             return { ok: true, id: doc.id, status: 'cancelled', regenerates: !!regen };
         }),

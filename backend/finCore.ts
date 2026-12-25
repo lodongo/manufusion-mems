@@ -658,7 +658,8 @@ export async function mappingOf(orgId: string, leId: string): Promise<Mapping> {
 /** Accounts that only the system posts to: they can never be chosen by people on a requirement or line. */
 export function systemAccounts(m: Mapping): Set<string> {
     const s = new Set(Object.values(m.roles));
-    for (const rule of m.rules??[]) if (rule.enabled) s.add(rule.account);
+    // The account of a purchase line is the one people see and use, so it is not reserved for the system.
+    for (const rule of m.rules??[]) if (rule.enabled&&rule.event!=='PUR_LINE') s.add(rule.account);
     for (const v of Object.values(m.byCategory)) {
         if (v.INVENTORY) s.add(v.INVENTORY);
         if (v.CONSUMPTION) s.add(v.CONSUMPTION);

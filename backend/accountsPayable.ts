@@ -1,3 +1,4 @@
+import { lensOf } from './currencyView';
 import { needTestPurchase, testMark } from './testRecords';
 import { needClear } from './supplierScreening';
 import { HttpError, fieldEq, getDoc, listDocs, nowIso, runQuery, str, writeDoc, type Doc } from './core';
@@ -83,7 +84,7 @@ export async function postedOf(orgId: string, po: Obj, delivery: Obj, units: Map
         const docValue = Number(g.amount) > 0 ? r2(Number(g.amount)) : r2((Number(g.qty) || 0) * (Number(l.netUnitPrice) || 0));
         if (le && !rates[le.id]) {
             const cur = (await entityOf(orgId, le.id)).functionalCurrency || str(o(o((le as unknown as Obj).attributes)).currencyCode);
-            rates[le.id] = cur ? await fxRate(str(po.currency), cur).catch(() => 1) : 1;
+            rates[le.id] = cur ? await fxRate(str(po.currency), cur) : 1;
         }
         out.push({ no: Number(g.no), leId: le?.id ?? '', costCenterId: cc, glCode: str(g.glCode) || str(l.glCode), type: str(l.type), warehouse: wh, materialId: str(g.materialId), qty: Number(g.qty) || 0, value: r2(docValue * (le ? rates[le.id] : 1)), docValue });
     }
@@ -878,14 +879,17 @@ export const apRoutes = {
         orgRoute('org.fin.ap.dashboard', 'FIN.ap.view', async (ctx) => {
             const [units, scope, invs, pays] = await Promise.all([unitsOf(ctx.orgId), scopeOf(ctx), listDocs(P(ctx.orgId).invoices), listDocs(P(ctx.orgId).payments)]);
             const mine = (x: Doc) => ctx.role === 'org_super_admin' || permAt(ctx, 'FIN.ap.view', str(x.data.legalEntityId), units, scope);
-            const vis = invs.filter(mine);
+            const lens = await lensOf(ctx);
+            const vis = invs.filter(mine).filter((x) => x.data.testRecord !== true);
             const counts: Record<string, number> = {};
             for (const x of vis) counts[str(x.data.status)] = (counts[str(x.data.status)] || 0) + 1;
             const t = today();
             const aging = { current: 0, d30: 0, d60: 0, d90: 0, over90: 0 };
-            const byVendor = new Map<string, { vendor: string; currency: string; outstanding: number; invoices: number }>();
+            const byVendor = new Map<string, { vendor: string; currency: string; outstanding: number; value: number; invoices: number }>();
             for (const x of vis.filter((y) => PAYABLE_INVOICE.includes(str(y.data.status)))) {
-                const out = Number(x.data.outstanding) || 0;
+                const own = Number(x.data.outstanding) || 0;
+                // Invoices in several currencies are added up only after conversion.
+                const out = lens.to(own, str(x.data.currency), str(x.data.date));
                 const due = str(x.data.dueDate) || str(x.data.date);
                 const late = due && due < t ? Math.floor((Date.parse(t) - Date.parse(due)) / 86_400_000) : 0;
                 if (late <= 0) aging.current += out;
@@ -894,10 +898,10 @@ export const apRoutes = {
                 else if (late <= 90) aging.d90 += out;
                 else aging.over90 += out;
                 const k = `${str(x.data.vendorId)}|${str(x.data.currency)}`;
-                const v = byVendor.get(k) ?? { vendor: str(x.data.vendorName), currency: str(x.data.currency), outstanding: 0, invoices: 0 };
-                byVendor.set(k, { ...v, outstanding: r2(v.outstanding + out), invoices: v.invoices + 1 });
+                const v = byVendor.get(k) ?? { vendor: str(x.data.vendorName), currency: str(x.data.currency), outstanding: 0, value: 0, invoices: 0 };
+                byVendor.set(k, { ...v, outstanding: r2(v.outstanding + own), value: r2(v.value + out), invoices: v.invoices + 1 });
             }
-            return { counts, aging: Object.fromEntries(Object.entries(aging).map(([k, v]) => [k, r2(v)])), vendors: Array.from(byVendor.values()).sort((a, b) => b.outstanding - a.outstanding), paymentsPending: pays.filter(mine).filter((p) => str(p.data.status) === 'pending_approval').length };
+            return { counts, aging: Object.fromEntries(Object.entries(aging).map(([k, v]) => [k, r2(v)])), vendors: Array.from(byVendor.values()).sort((a, b) => b.value - a.value), currency: lens.currency, view: lens.view(), paymentsPending: pays.filter(mine).filter((p) => str(p.data.status) === 'pending_approval').length };
         }),
     ],
 

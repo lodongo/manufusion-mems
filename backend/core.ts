@@ -263,7 +263,24 @@ export async function getAccessToken(): Promise<string> {
     }
 }
 
+const LOCKED = /(?:^|\/)(?:audit_events|audit_seals)\/[^/?]+/;
+/**
+ * The audit trail only grows. Whatever part of MEMS asks, an audit entry or a seal can be created once and never changed
+ * or deleted; this is checked here because every write to the database passes through this function.
+ */
+export function assertAppendOnly(url: string, method: string, body?: unknown): void {
+    const stop = () => { throw new HttpError(403, 'The audit trail cannot be changed or deleted.'); };
+    if (method === 'DELETE' && LOCKED.test(url.split('?')[0])) stop();
+    if (method === 'PATCH' && LOCKED.test(url.split('?')[0]) && !/currentDocument\.exists=false/.test(url)) stop();
+    if (!url.endsWith(':commit') || !isObj(body) || !Array.isArray(body.writes)) return;
+    for (const w of body.writes.filter(isObj)) {
+        const update = isObj(w.update) ? w.update : {}, transform = isObj(w.transform) ? w.transform : {}, when = isObj(w.currentDocument) ? w.currentDocument : {};
+        if (LOCKED.test(str(w.delete)) || LOCKED.test(str(transform.document)) || (LOCKED.test(str(update.name)) && when.exists !== false)) stop();
+    }
+}
+
 export async function googleRequest(url: string, method: string, body?: unknown): Promise<FetchResponse> {
+    assertAppendOnly(url, method, body);
     const token = await getAccessToken();
     try {
         const res = await fetch(url, {
@@ -371,7 +388,9 @@ export async function getDoc(path: string): Promise<Doc | null> {
 export async function listDocs(collection: string): Promise<Doc[]> {
     const docs: Doc[] = [];
     let pageToken = '';
-    for (let page = 0; page < 10; page++) {
+    // A list is read to its end: a register cut short would hide records from checks and approvals.
+    for (let page = 0; ; page++) {
+        if (page >= 200) { console.error('LIST_TOO_LONG', collection.split('/').pop(), docs.length); throw new HttpError(503, 'This register is too long to read at once. Contact MEMS support.'); }
         const qs = `pageSize=300${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ''}`;
         const res = await googleRequest(`${FIRESTORE_BASE}/${collection}?${qs}`, 'GET');
         if (!res.ok) await fail(res, 'Firestore list');

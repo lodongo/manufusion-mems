@@ -1,3 +1,4 @@
+import { saveChoice, useViewCurrency } from '../lib/viewCurrency';
 import { useMemo, useState } from 'react';
 import { ValueCareView } from './assetCare/Portfolio';
 import { AlertTriangle, RefreshCw, ShieldCheck } from 'lucide-react';
@@ -34,9 +35,6 @@ interface Dash {
 }
 type View = 'overview' | 'categories' | 'stages' | 'assets' | 'value';
 
-const PREF = 'mems.ast.dashboard.reportingCurrency';
-const readPref = () => { try { return localStorage.getItem(PREF) || ''; } catch { return ''; } };
-const writePref = (v: string) => { try { localStorage.setItem(PREF, v); } catch { /* storage unavailable */ } };
 
 const money = (n: number, cur: string, compact = false) => {
     try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: cur, notation: compact ? 'compact' : 'standard', maximumFractionDigits: compact ? 1 : 0 }).format(n); }
@@ -81,7 +79,7 @@ function Section({ title, note, children }: { title: string; note?: string; chil
 }
 
 export default function AssetLifecycleDashboard({ base = 'organization_home' }: { base?: 'organization_home' | 'organization_admin' }) {
-    const [reporting, setReporting] = useState(readPref);
+    const choice = useViewCurrency(), reporting = choice.viewCurrency;
     const [view, setView] = useState<View>('overview');
     const [stageFilter, setStageFilter] = useState('');
     const { data, error, loading, reload } = useLoad(() => callBackend<Dash>('/api/org/assets/lifecycle/dashboard', reporting ? { reportingCurrency: reporting } : {}), [reporting]);
@@ -128,7 +126,7 @@ export default function AssetLifecycleDashboard({ base = 'organization_home' }: 
     ], [statusOf, L, R]);
 
     const currencyPicker = data && <SelectField id='ast-dash-reporting' label='Reporting currency' hideLabel aria-label={`Reporting currency: ${R}`} value={R} className='w-24'
-        onChange={(e) => { setReporting(e.target.value); writePref(e.target.value); }}>
+        onChange={(e) => saveChoice({ ...choice, viewCurrency: e.target.value })}>
         {data.currency.options.filter((o) => o.code !== L).map((o) => <option key={o.code} value={o.code}>{o.code}</option>)}
     </SelectField>;
 

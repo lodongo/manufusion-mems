@@ -1,5 +1,7 @@
 import { commitCreates, isObj, nowIso, num, orderDesc, runQuery, str, type Doc, type Fields, type Obj, type RequestMeta } from './core';
 
+import { markOf } from './auditMark';
+
 // Structured audit trail. Every event is written to the platform-wide
 // `audit_events` collection and, when it belongs to a tenant, also to
 // `organizations/{orgId}/audit_events` so tenants only ever read their own.
@@ -33,9 +35,7 @@ export interface AuditInput {
 export function buildAudit(input: AuditInput): { orgId: string; data: Fields } {
     const orgId = input.orgId || input.actor?.orgId || '';
     const meta = input.meta;
-    return {
-        orgId,
-        data: {
+    const data: Fields = {
             at: nowIso(),
             category: input.category.slice(0, 40),
             action: input.action.slice(0, 100),
@@ -58,9 +58,9 @@ export function buildAudit(input: AuditInput): { orgId: string; data: Fields } {
             country: meta?.country ?? '',
             city: meta?.city ?? '',
             language: meta?.language ?? '',
-            client: input.client ?? {},
-        },
+            client: (input.client ?? {}) as Fields[string],
     };
+    return { orgId, data: { ...data, mark: markOf(data) } };
 }
 
 // Categories copied to each user's own activity trail (shown to them in plain language).
@@ -79,7 +79,13 @@ export async function audit(inputs: AuditInput[]): Promise<void> {
                 items.push({ collection: `users/${actorUid}/activity`, data: built.data });
             }
         }
-        await commitCreates(items);
+        // A short database hiccup must not cost the evidence of what a person did.
+        for (let attempt = 0; ; attempt++) {
+            try { await commitCreates(items); break; } catch (err) {
+                if (attempt >= 2 || (err instanceof Error && /is required/.test(err.message))) throw err;
+                await new Promise((r) => setTimeout(r, 200 * (attempt + 1)));
+            }
+        }
     } catch (err) {
         console.error('SECURITY_AUDIT_WRITE_FAILED', JSON.stringify({ actions: inputs.map((i) => i.action).slice(0, 10), count: inputs.length, message: err instanceof Error ? err.message.slice(0, 250) : 'unknown' }));
     }

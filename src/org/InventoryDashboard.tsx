@@ -1,3 +1,4 @@
+import { saveChoice, useViewCurrency } from '../lib/viewCurrency';
 import { useState } from 'react';
 import { DashboardPanel, DashboardFigure, DashboardFilters } from '../components/DashboardUI';
 import { Boxes, PackageOpen, RefreshCw, TrendingUp } from 'lucide-react';
@@ -45,7 +46,9 @@ const money=(n:number,currency:string)=>`${currency} ${Number(n).toLocaleString(
 
 export default function InventoryDashboard(){
     const [warehouseId,setWarehouseId]=useState('all');
-    const [displayCurrency,setDisplayCurrency]=useState('');
+    // The same currency as on every other dashboard; choosing here changes it everywhere.
+    const choice=useViewCurrency(),displayCurrency=choice.viewCurrency;
+    const setDisplayCurrency=(viewCurrency:string)=>saveChoice({...choice,viewCurrency});
     const {data,loading,error,reload}=useLoad(
         ()=>callBackend<DashboardData>('/api/org/inventory/dashboard',{warehouseId,displayCurrency}),
         [warehouseId,displayCurrency],

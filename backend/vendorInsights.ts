@@ -1,3 +1,4 @@
+import { lensOf } from './currencyView';
 import { HttpError, getDoc, isObj, str } from './core';
 import { orgRoute } from './guards';
 import { record } from './org';
@@ -43,13 +44,15 @@ export const vendorInsightRoutes = {
     'POST /api/org/procurement/vendors/po/dashboard': [
         orgRoute('org.procurement.vendors.po.dashboard', 'PRC.vendors.view', async (ctx) => {
             const vendor = await vendorOf(ctx.orgId, str(ctx.body.id));
-            const currency = str(ctx.org.data.currencyCode);
+            const lens = await lensOf(ctx), currency = lens.currency, own = str(ctx.org.data.currencyCode);
             const day = today();
             const period = periodOf(str(ctx.body.period) || '365d', str(ctx.body.from), str(ctx.body.to), day);
             if ('error' in period) throw new HttpError(400, period.error);
             const allowed = can(ctx, 'PRC.po.view') || can(ctx, 'PRC.po.manage') || can(ctx, 'PRC.po.approve');
             if (!allowed) return { allowed, currency, period };
-            const [pos, link, rates] = await Promise.all([placedOrders(ctx.orgId, vendor.id), loadLinkData(ctx.orgId, vendor.id), ratesOf(currency)]);
+            const [found, link, rates] = await Promise.all([placedOrders(ctx.orgId, vendor.id), loadLinkData(ctx.orgId, vendor.id), ratesOf(currency)]);
+            // In another currency than the organization's own, each order counts at the rate of its date.
+            const pos = currency === own && ctx.body.rateBasis !== 'today' ? found : found.map((p) => { const total = num(p.data.grandTotal) || num(p.data.total), value = lens.to(total, str(p.data.currency) || own, str(p.data.approvedAt) || str(p.data.createdAt)); return { ...p, data: { ...p.data, baseTotal: value, fxRate: total > 0 ? value / total : 0 } as typeof p.data }; });
             const opts = {
                 from: period.from,
                 to: period.to,
@@ -82,7 +85,7 @@ export const vendorInsightRoutes = {
     'POST /api/org/procurement/vendors/agreements/dashboard': [
         orgRoute('org.procurement.vendors.agreements.dashboard', 'PRC.vendors.view', async (ctx) => {
             const vendor = await vendorOf(ctx.orgId, str(ctx.body.id));
-            const currency = str(ctx.org.data.currencyCode);
+            const { currency } = await lensOf(ctx);
             const allowed = can(ctx, 'PRC.agreements.view');
             if (!allowed) return { allowed, currency };
             const day = today();

@@ -223,6 +223,12 @@ import { purchaseKindRoutes } from './purchaseKinds';
 import { rfpRoutes } from './rfp';
 import { investmentRoutes } from './investmentPurchases';
 import { setupAssistantRoutes } from './setupAssistant';
+import { accountAdviceRoutes } from './accountAdvice';
+import { currencyViewRoutes } from './currencyView';
+import { connectionRoutes } from './connections';
+import { accessCoverageRoutes } from './accessCoverage';
+import { auditSealRoutes } from './auditSeal';
+import { recordTrailRoutes } from './recordTrail';
 import { complianceRoutes } from './procurementCompliance';
 import { signedCopyRoutes } from './signedCopies';
 import { purchaseDocRoutes } from './purchaseDocs';
@@ -1832,6 +1838,12 @@ export const handler = router(recordWiredRoutes({
     ...rfpRoutes,
     ...investmentRoutes,
     ...setupAssistantRoutes,
+    ...accountAdviceRoutes,
+    ...currencyViewRoutes,
+    ...connectionRoutes,
+    ...accessCoverageRoutes,
+    ...auditSealRoutes,
+    ...recordTrailRoutes,
     ...complianceRoutes,
     ...signedCopyRoutes,
     ...purchaseDocRoutes,
