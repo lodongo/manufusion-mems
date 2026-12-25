@@ -70,7 +70,7 @@ test('verdict: release, reduce to MOQ and multiple, cancel, review', () => {
 test('procurement cannot acknowledge warehouse stock without a current stores release; routes and roles are guarded', () => {
     const pr = read('backend/purchaseRequirements.ts');
     assert.match(pr, /const gate = storesGate\(d\);/);
-    assert.match(pr, /acknowledge: status === 'approved' && desk && !storesGate\(d\)/);
+    assert.match(pr, /acknowledge: status === 'approved' && desk && \(!storesGate\(d\) \|\| solo\(ctx, d\)\)/);
     const sr = read('backend/storesRelease.ts');
     for (const [route, perm] of [['list', 'INV.req.view'], ['position', 'INV.req.view'], ['release', 'INV.req.release'], ['cancel', 'INV.req.release'], ['return', 'INV.req.release']]) assert.match(sr, new RegExp(`orgRoute\\('org\\.inventory\\.requirements\\.${route}', '${perm.replace(/\./g, '\\.')}'`));
     assert.match(read('backend/permissionPolicy.ts'), /a: 'INV\.req\.release', b: 'PRC\.req\.acknowledge'/);

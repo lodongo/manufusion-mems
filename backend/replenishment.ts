@@ -36,6 +36,7 @@ import { hasPerm, orgRoute, type OrgContext } from './guards';
 import { allowedNodeIds, nextOrgCounter } from './positions';
 import { PROCUREMENT_UNITS } from './procurementUnits';
 import { requirementsPath } from './procurementSetup';
+import { isTest } from './testRecords';
 import { record } from './org';
 import { materialNumberKeys } from './materialLifecycleIds';
 import {
@@ -98,11 +99,13 @@ export type Supply = Map<string, { qty: number; refs: string[]; shortage?: numbe
 
 /** Everything the strict pipeline needs: requirements, quotations, requisitions, orders, signals and material numbers. */
 export async function pipelineDocs(orgId: string) {
+    // A test purchase never arrives, so it is no supply.
+    const real = async (c: string) => (await listDocs(`${root(orgId)}/${c}`)).filter((d) => !isTest(d.data));
     const [requirements, quotations, requisitions, orders, signals, materials] = await Promise.all([
-        listDocs(`${root(orgId)}/procurement_requirements`),
-        listDocs(`${root(orgId)}/procurement_quotations`),
-        listDocs(`${root(orgId)}/procurement_requisitions`),
-        listDocs(`${root(orgId)}/procurement_orders`),
+        real('procurement_requirements'),
+        real('procurement_quotations'),
+        real('procurement_requisitions'),
+        real('procurement_orders'),
         runQuery({ from: [{ collectionId: 'replenishment_signals' }], where: fieldIn('status', ['acknowledged']) }, root(orgId)),
         listDocs(`${root(orgId)}/materials`),
     ]);

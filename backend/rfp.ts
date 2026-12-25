@@ -4,6 +4,7 @@ import { HttpError, getDoc, isObj, listDocs, nowIso, rateLimit, str, writeDoc, t
 import { orgRoute, type OrgContext } from './guards';
 import { record } from './org';
 import { bypass } from './testModeCore';
+import { solo } from './testRecords';
 import { adopted, can, requireProcurement } from './procurementSetup';
 import { DEFAULT_RFP, readCriteria, readRfpRules, rfpReasons, technicalScore, type Criterion, type RfpRules } from '../src/shared/rfp';
 
@@ -194,7 +195,7 @@ export const rfpRoutes = {
             return change(ctx, ctx.body, 'rfp.score', false, async (d) => {
                 requireRfp(d);
                 if (str(d.status) !== 'sourcing' || envelopeOf(d) !== 'scoring') throw new HttpError(409, 'Technical offers are scored after their envelopes open and before the prices do.');
-                if (objs(d.conflicts).some((x) => str(x.uid) === ctx.uid)) throw new HttpError(403, 'You declared a conflict of interest on this purchase, so you no longer take part in it.');
+                if (objs(d.conflicts).some((x) => str(x.uid) === ctx.uid) && !(solo(ctx, d) && bypass(ctx, 'prc.quotes.conflict'))) throw new HttpError(403, 'You declared a conflict of interest on this purchase, so you no longer take part in it.');
                 if ([str(d.createdBy), str(o(d.review).reviewedBy)].includes(ctx.uid) && !bypass(ctx, 'prc.rfp.scorer_independence')) throw new HttpError(403, 'You run this purchase, so other people score the offers.');
                 const rfp = o(d.rfp), at = nowIso(), name = nameOf(ctx);
                 if (str(ctx.body.conflict) === 'declared') {

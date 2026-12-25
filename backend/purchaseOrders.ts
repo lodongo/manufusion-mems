@@ -1,7 +1,8 @@
 import { judgesOf, orderHands, supplierGaps } from './purchaseHands';
 import { onRecord } from './recordLock';
 import { awayFromFinance } from './accountAdvice';
-import { isTest, mailSubject, mailTo, needRealSupplier, testMark } from './testRecords';
+import { isTest, mailSubject, mailTo, needRealSupplier, solo, testMark } from './testRecords';
+import { testSwitch } from './testPurchase';
 import { stampOf, withKinds } from './purchaseKinds';
 import { classOf } from '../src/shared/purchaseKinds';
 import { needClear, needClearId, needDeliverable } from './supplierScreening';
@@ -540,7 +541,7 @@ function approverIdentity(ctx: OrgContext, d: Obj, step: Step): { ok: boolean; w
 
 /** The supplier as it is today, not as it was when the order was checked. */
 async function needSupplier(ctx: OrgContext, d: Obj) {
-    const v = await getDoc(`${vendorsPath(ctx.orgId)}/${str(d.vendorId)}`), gap = supplierGaps(v?.data, !!v && bankVerified(v.data), today());
+    const v = await getDoc(`${vendorsPath(ctx.orgId)}/${str(d.vendorId)}`), gap = supplierGaps(v?.data, !!v && (isTest(d) || bankVerified(v.data)), today());
     if (gap) throw new HttpError(409, gap);
 }
 /** Read again from the quotations: whoever judged the offers never approves the order. */
@@ -598,6 +599,7 @@ function poRow(d: Obj, id: string, ctx: OrgContext, acc?: Access, priceOk = true
         poTypeLabel: TYPE_LABEL[str(d.poType) || poTypeOf(lines)] ?? 'Mixed',
         buy: classOf(d),
         test: isTest(d),
+        testSwitch: testSwitch(ctx, d),
         status: str(d.status),
         statusLabel: PO_STATUS[str(d.status)] ?? str(d.status),
         vendorName: str(d.vendorName),
@@ -724,7 +726,7 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
     else {
         const status = str(v.status);
         add('Supplier', 'vendor.approved', 'Supplier is approved', status === 'approved' ? 'pass' : 'fail', status === 'approved' ? `${str(v.legalName)} is an approved supplier.` : `${str(v.legalName)} is ${status || 'not approved'}. Only approved suppliers can be bought from.`);
-        add('Supplier', 'vendor.bank', 'Supplier bank details verified', bankVerified(v) ? 'pass' : 'fail', bankVerified(v) ? `Verified by ${str(o(v.bankVerification).byName)} on ${str(o(v.bankVerification).at).slice(0, 10)}.` : 'A second person must verify the bank details with the supplier before anything is ordered (Vendors, Verify bank details).');
+        add('Supplier', 'vendor.bank', 'Supplier bank details verified', bankVerified(v) ? 'pass' : isTest(po) ? 'warn' : 'fail', bankVerified(v) ? `Verified by ${str(o(v.bankVerification).byName)} on ${str(o(v.bankVerification).at).slice(0, 10)}.` : 'A second person must verify the bank details with the supplier before anything is ordered (Vendors, Verify bank details).');
         const docs = objs(v.documents);
         const expired = docs.filter((x) => x.expires === true && str(x.expiry) && str(x.expiry) < today());
         const overrides = objs(v.overrides).filter((x) => x.resolved !== true && str(x.expiresAt) >= today());
@@ -1336,6 +1338,8 @@ export const purchaseOrderRoutes = {
             const row = reqRow(d, doc.id);
             return {
                 ...row,
+                test: isTest(d),
+                testSwitch: testSwitch(ctx, d),
                 quotationId: str(d.quotationId),
                 quoteRef: str(d.quoteRef),
                 vendorId: str(d.vendorId),
@@ -1386,7 +1390,7 @@ export const purchaseOrderRoutes = {
             if (wait > 0) {
                 const told = Date.parse(str(o(d.awardNotice).at));
                 if (!Number.isFinite(told)) throw new HttpError(409, 'Tell every supplier that quoted about the outcome first (Quotations, Analysis).');
-                if (Date.now() < told + wait * 86_400_000) throw new HttpError(409, `The law asks for ${wait} days between the award notice and the contract. This purchase can continue on ${new Date(told + wait * 86_400_000).toISOString().slice(0, 10)}.`);
+                if (Date.now() < told + wait * 86_400_000 && !(solo(ctx, d) && bypass(ctx, 'prc.quotes.standstill'))) throw new HttpError(409, `The law asks for ${wait} days between the award notice and the contract. This purchase can continue on ${new Date(told + wait * 86_400_000).toISOString().slice(0, 10)}.`);
             }
             const rec = o(d.recommendation);
             const quote = objs(d.quotes).find((q) => str(q.id) === str(rec.quoteId));
@@ -1395,7 +1399,7 @@ export const purchaseOrderRoutes = {
             const vendor = await getDoc(`${vendorsPath(ctx.orgId)}/${str(quote.vendorId)}`);
             if (!vendor || str(vendor.data.status) !== 'approved') throw new HttpError(409, 'The recommended vendor is not an approved vendor.');
             await needClear(ctx.orgId, vendor);
-            await needConduct(ctx.orgId, vendor);
+            if (!isTest(d)) await needConduct(ctx.orgId, vendor);
             needRealSupplier(d, vendor.data);
             const req = await getDoc(`${requirementsPath(ctx.orgId)}/${str(d.requirementId)}`);
             if (!req) throw new HttpError(409, 'The purchase requirement could not be found.');

@@ -10,6 +10,7 @@ import { fmtDate } from '../admin/format';
 import { fmtDay } from './VendorOrders';
 import { Screen, Segmented, messageOf, useConfirm } from '../components/screen';
 import { downloadDataUrl } from '../lib/xlsx';
+import TestPurchase from './TestPurchase';
 import { SignedCopyButton } from './SignedCopy';
 import BudgetLine from './BudgetReserve';
 import { OpenItems, OptionCard, ReviewSection, StepProgress, StepSection, type WizardStep } from './materialCreateUi';
@@ -123,6 +124,10 @@ interface DetailFull extends Omit<Row, 'attachments'> {
     trail?: Trail;
     can: { edit: boolean; submit: boolean; discard: boolean; cancel: boolean; approve: boolean; reject: boolean; returnManager: boolean; acknowledge: boolean; returnDesk: boolean };
     storesGate?: string;
+    test?: boolean;
+    testSwitch?: boolean;
+    /** Items procurement can take into a quotation now. */
+    toSource?: number[];
     glResolutionRequired?: boolean;
     storesRelease?: { status: string; byName: string; at: string; note: string } | null;
 }
@@ -1301,6 +1306,14 @@ function Detail({ id }: { id: string }) {
             run: () => confirm.ask({ title: `Acknowledge ${id}`, message: 'You confirm that procurement has taken this requirement over.', confirmLabel: 'Acknowledge' }, act(`${API}/acknowledge`, {}, 'Acknowledged.')),
         },
         {
+            label: 'Start quotation',
+            show: !!data.toSource?.length,
+            run: () => confirm.ask({ title: `Start a quotation for ${id}`, message: `${data.toSource?.length} item(s) go into a new quotation.`, confirmLabel: 'Start quotation' }, async () => {
+                const out = await callBackend<{ id: string }>('/api/org/procurement/quotes/create', { requirementId: id, lineNos: data.toSource });
+                navigate(`organization_home/procurement_quotations/${out.id}`);
+            }),
+        },
+        {
             label: 'Return to requester',
             variant: 'secondary',
             show: c.returnManager || c.returnDesk,
@@ -1363,6 +1376,7 @@ function Detail({ id }: { id: string }) {
             <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
                 <div className='flex flex-wrap items-center gap-2'>
                     <Badge tone={tone(data.status)}>{data.statusLabel}</Badge>
+                    <TestPurchase id={data.id} test={data.test} offer={data.testSwitch} onDone={reload} />
                     {data.waitingOn && data.status !== 'draft' && <span className='text-xs text-muted'>Waiting on {data.waitingOn}</span>}
                 </div>
                 {(data.status !== 'draft' || total > 0) && <p className='text-xs text-muted'>

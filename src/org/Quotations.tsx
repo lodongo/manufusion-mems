@@ -6,6 +6,8 @@ import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
 import { downloadDataUrl } from '../lib/xlsx';
 import { SignedCopyButton } from './SignedCopy';
+import TestPurchase from './TestPurchase';
+import { holdSession } from '../lib/supplierSession';
 import PriceValidity from './PriceValidity';
 import { Alert, Field, SelectField, TextArea, SearchField } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
@@ -253,6 +255,7 @@ interface Sign {
 }
 interface CaseOut extends Row {
     test?: boolean;
+    testSwitch?: boolean;
     rfp: RfpView | null;
     lines: CaseLine[];
     review: { mode?: string; note?: string; estimateTotal?: number | null; suggestedMethod?: string; minQuotes?: number; deviationReason?: string; closingDate?: string; byName?: string; at?: string };
@@ -271,7 +274,7 @@ interface CaseOut extends Row {
     rules: { locked: string; notes: Array<{ title: string; source: string; kind: string }>; standstillDays: number; evaluationDays: number };
     awardNotice: { at?: string; byName?: string };
     emailReady: boolean;
-    actions: { links: boolean; buyerEntry: boolean; open: boolean; verify: boolean; notify: boolean };
+    actions: { links: boolean; buyerEntry: boolean; open: boolean; verify: boolean; notify: boolean; closeNow?: boolean; asSupplier?: boolean };
     can: { review: boolean; invite: boolean; record: boolean; technical: boolean; sign: boolean; judgeWhy?: string; recommend: boolean; reopen: boolean; cancel: boolean; waiverRequest: boolean; waiverDecide: boolean; waiverWhy: string; requisition: boolean };
 }
 interface Waiver {
@@ -833,7 +836,7 @@ function Case({ id }: { id: string }) {
                     <Badge tone={tone(c.status)}>{c.statusLabel}</Badge>
                     {c.modeLabel && <Badge tone='muted'>{c.modeLabel}</Badge>}
                     {c.rfp && <Badge tone='brand'>Two envelopes</Badge>}
-                    {c.test && <Badge tone='danger'>TEST</Badge>}
+                    <TestPurchase id={c.id} test={c.test} offer={c.testSwitch} onDone={reload} />
                 </div>
                 <div className='grid grid-cols-3 gap-2 text-center'>
                     <div className='rounded-xl border border-line p-2'>
@@ -901,7 +904,8 @@ function SealCard({ c, confirm }: { c: CaseOut; confirm: Confirm }) {
             <div className='flex items-center justify-between gap-2'><h2 className='flex items-center gap-2 text-sm font-semibold text-ink'>{s.on && <Lock className='h-4 w-4 text-brand' />}{s.on ? (s.open ? 'Sealed prices, opened' : c.rfp?.stage === 'technical' ? 'Both envelopes are sealed' : 'Prices are sealed') : 'Closing'}</h2>{when && <span className='text-xs text-muted'>{s.closed ? 'Closed' : 'Closes'} {when}</span>}</div>
             {s.on && !s.open && <p className='text-sm text-soft'>{s.received} quotation(s) received. Nobody can see a price{s.closed ? ` until ${s.needed} authorized people open them together${s.independent ? ', one of them independent' : ''}.` : ' before closing.'}</p>}
             {s.on && s.confirmations.length > 0 && <p className='text-xs text-muted'>{s.open ? 'Opened by' : 'Confirmed by'} {s.confirmations.map((x) => x.name).join(', ')}{s.openedAt ? `, ${fmtDate(s.openedAt)}` : ` (${s.confirmations.length} of ${s.needed})`}</p>}
-            {c.actions.open && <Button onClick={() => confirm.ask({ title: c.rfp?.stage === 'technical' ? 'Open the technical envelopes' : 'Open the sealed prices', message: `${s.needed} people confirm before ${c.rfp?.stage === 'technical' ? 'the technical offers show. Prices stay sealed' : 'the prices show'}. The record of the opening is never changed.`, confirmLabel: 'Confirm', acknowledge: 'I attend this opening and have no interest in any of the suppliers.' }, async () => { await callBackend(`${API}/opening/confirm`, { id: c.id, confirm: true }); })}>Confirm the opening</Button>}
+            {c.actions.open && <Button onClick={() => confirm.ask({ title: c.rfp?.stage === 'technical' ? 'Open the technical envelopes' : 'Open the sealed prices', message: c.test ? `You open ${c.rfp?.stage === 'technical' ? 'the technical envelopes' : 'the prices'} alone in this test.` : `${s.needed} people confirm before ${c.rfp?.stage === 'technical' ? 'the technical offers show. Prices stay sealed' : 'the prices show'}. The record of the opening is never changed.`, confirmLabel: 'Confirm', acknowledge: 'I attend this opening and have no interest in any of the suppliers.' }, async () => { await callBackend(`${API}/opening/confirm`, { id: c.id, confirm: true }); })}>Confirm the opening</Button>}
+            {c.actions.closeNow && <Button variant='secondary' onClick={() => confirm.ask({ title: 'Close quotations now', message: 'Suppliers can no longer quote in this test.', confirmLabel: 'Close now' }, async () => { await callBackend(`${API}/closing/now`, { id: c.id, confirm: true }); })}>Close now</Button>}
             {c.rules.notes.filter((n) => n.kind === 'note').map((n) => <p key={n.title} className='text-xs text-soft'>Legal requirement: {n.title} ({n.source})</p>)}
         </section>
     );
@@ -999,6 +1003,21 @@ function ReviewTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confirm
 }
 
 function VendorsTab({ c, confirm, onRecord }: { c: CaseOut; confirm: Confirm; onRecord: (vendorId: string) => void }) {
+    const [acting, setActing] = useState(''), [failed, setFailed] = useState(''), [actError, setActError] = useState('');
+    const answerFor = async (vendorId: string) => {
+        setActing(vendorId);
+        setActError('');
+        try {
+            const s = await callBackend<{ token: string; session: string }>(`${API}/link/test`, { id: c.id, vendorId });
+            holdSession({ ...s, back: `${BASE}/${c.id}` });
+            navigate(`supplier-quote/${s.token}`);
+        } catch (e) {
+            setActError(messageOf(e));
+            setFailed(vendorId);
+        } finally {
+            setActing('');
+        }
+    };
     const [q, setQ] = useState('');
     const [hits, setHits] = useState<VendorHit[]>([]);
     const [searching, setSearching] = useState(false);
@@ -1082,7 +1101,9 @@ function VendorsTab({ c, confirm, onRecord }: { c: CaseOut; confirm: Confirm; on
                         {i.contactEmail ? ` · ${i.contactEmail}` : ''}
                     </p>
                     {i.linkSentAt && <p className='text-xs text-brandsoft'>Secure link sent {fmtDate(i.linkSentAt)} to {i.linkSentTo}</p>}
-                    {c.actions.links && <Button disabled={!c.emailReady} onClick={() => confirm.ask({ title: `${i.linkSentAt ? 'Send a new link to' : 'Ask'} ${i.vendorName}`, message: `An email goes to ${i.contactEmail || 'the contact on record'} with a secure link. The supplier enters its own quotation until closing.${i.linkSentAt ? ' The earlier link stops working.' : ''}`, confirmLabel: 'Send the link' }, async () => { await callBackend(`${API}/link/send`, { id: c.id, vendorId: i.vendorId }); })}>{i.linkSentAt ? 'Send a new link' : 'Send the secure link'}</Button>}
+                    {c.actions.asSupplier && <Button busy={acting === i.vendorId} onClick={() => void answerFor(i.vendorId)}>Answer as this supplier</Button>}
+                    {actError && acting === '' && failed === i.vendorId && <Alert tone='error'>{actError}</Alert>}
+                    {c.actions.links && !c.actions.asSupplier && <Button disabled={!c.emailReady} onClick={() => confirm.ask({ title: `${i.linkSentAt ? 'Send a new link to' : 'Ask'} ${i.vendorName}`, message: `An email goes to ${i.contactEmail || 'the contact on record'} with a secure link. The supplier enters its own quotation until closing.${i.linkSentAt ? ' The earlier link stops working.' : ''}`, confirmLabel: 'Send the link' }, async () => { await callBackend(`${API}/link/send`, { id: c.id, vendorId: i.vendorId }); })}>{i.linkSentAt ? 'Send a new link' : 'Send the secure link'}</Button>}
                     <p className='text-xs text-muted'>SRM score: {i.srmScore === null ? 'none (not scored)' : i.srmScore} · asked {fmtDate(i.invitedAt)} by {i.invitedBy}{i.note ? ` · ${i.note}` : ''}</p>
                     {i.scopeMatch !== 'full' && <p className='text-xs text-amber-400'>{i.scopeMatch === 'none' ? 'Not approved for these subcategories.' : 'Approved for only some of these subcategories.'}</p>}
                     {c.can.record && (

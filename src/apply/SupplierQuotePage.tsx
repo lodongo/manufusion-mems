@@ -7,6 +7,8 @@ import { messageOf } from '../components/screen';
 import { FilePick } from '../org/PoExtras';
 import { ConductText } from './SecureGate';
 import type { Upload } from '../org/fileTools';
+import { heldSession } from '../lib/supplierSession';
+import { navigate } from '../lib/route';
 
 // Public page: a supplier enters its own quotation through the secure link in the invitation. No MEMS account.
 // The link opens nothing by itself; a one-time code goes to the supplier's email on record.
@@ -208,6 +210,9 @@ export default function SupplierQuotePage({ token }: { token: string }) {
     useEffect(() => { publicPost<Intro>(`${API}/open`, { token }).then(setIntro).catch((e) => setError(messageOf(e))); }, [token]);
     const act = async (fn: () => Promise<void>) => { setBusy(true); setError(''); try { await fn(); } catch (e) { setError(messageOf(e)); } finally { setBusy(false); } };
     const load = (s: string) => publicPost<Loaded>(`${API}/load`, { token, session: s }).then(setData);
+    // Opened from a test purchase: already signed in, with a way back to it.
+    const test = useMemo(() => heldSession(token), [token]);
+    useEffect(() => { if (test) void act(async () => { await load(test.session); setSession(test.session); }); }, [test]);
     const head = data ?? intro;
     return (
         <div className='relative flex h-[100dvh] flex-col overflow-hidden bg-page text-ink'>
@@ -216,6 +221,7 @@ export default function SupplierQuotePage({ token }: { token: string }) {
                     <p className='truncate text-xs text-brandsoft'>{head?.buyer ?? 'Request for quotation'}</p>
                     <h1 className='truncate text-lg font-semibold'>{head ? `Quotation ${head.number}` : 'Request for quotation'}</h1>
                     {head && <Closing at={head.closingAt} />}
+                    {test && <Button className='mt-2' variant='secondary' onClick={() => navigate(test.back)}>Back to the quotation</Button>}
                 </div>
             </header>
             {receipt ? (

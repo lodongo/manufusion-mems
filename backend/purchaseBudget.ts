@@ -1,3 +1,4 @@
+import { isTest } from './testRecords';
 import { HttpError, getDoc, isObj, listDocs, nowIso, str, type Doc } from './core';
 import { orgRoute } from './guards';
 import { commit, entityOf, fxRate, leOf, periodAt, unitsOf, yearsOf, type Write } from './finCore';
@@ -30,7 +31,7 @@ const clsOf = (type: unknown): BudgetClass => (str(type) === 'asset' ? 'CAPEX' :
 
 /** What a requirement needs now: the order value of lines already ordered, the estimate of the rest. */
 export function askOf(id: string, r: Obj, orders: Doc[], currency: string, bought = true): Ask {
-    if (!HELD.includes(str(r.status)) || !bought) return { kind: 'purchase_requirement', key: id, lines: [] };
+    if (!HELD.includes(str(r.status)) || !bought || isTest(r)) return { kind: 'purchase_requirement', key: id, lines: [] };
     const lines = objs(r.lines).flatMap((l) => {
         const no = Number(l.no), hits = orders.flatMap((p) => objs(p.data.lines).filter((x) => str(x.requirementId) === id && Number(x.requirementLineNo || x.no) === no && str(x.status) !== 'cancelled').map((x) => ({ cc: str(x.costCenterId) || str(l.costCenterId), cls: clsOf(x.type || l.type), amount: Number(x.heldTotal ?? x.total) || 0, currency: str(p.data.currency) || currency })));
         return hits.length ? hits : [{ cc: str(l.costCenterId), cls: clsOf(l.type), amount: Number(l.budget) || 0, currency }];
@@ -93,7 +94,7 @@ export async function requirementReserve(orgId: string, id: string, next: Obj, c
     return reserve(orgId, [askOf(id, next, orders, currency)]);
 }
 async function placedOrders(orgId: string, without = ''): Promise<Doc[]> {
-    return (await listDocs(`organizations/${orgId}/procurement_orders`)).filter((p) => PLACED.includes(str(p.data.status)) && baseOf(p.id) !== without);
+    return (await listDocs(`organizations/${orgId}/procurement_orders`)).filter((p) => PLACED.includes(str(p.data.status)) && !isTest(p.data) && baseOf(p.id) !== without);
 }
 /** The change that belongs to the approval of an order: its value replaces the estimates of the lines it orders. */
 export async function orderReserve(orgId: string, poId: string, po: Obj, currency: string): Promise<Reserved> {

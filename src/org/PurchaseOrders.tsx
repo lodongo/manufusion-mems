@@ -7,6 +7,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { CheckCircle2, Paperclip, Info, Plus, Send, Settings, ShieldAlert, XCircle, AlertTriangle, BarChart3, BookOpen } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
+import TestPurchase from './TestPurchase';
 import { SignedCopyButton } from './SignedCopy';
 import PriceValidity, { leftText } from './PriceValidity';
 import { Alert, Field, SelectField } from '../components/ui';
@@ -62,6 +63,7 @@ interface RqRow {
     poType: string;
     poTypeLabel: string;
     test?: boolean;
+    testSwitch?: boolean;
     buy: BuyClass;
     rqRev: number;
     validUntil: string;
@@ -166,6 +168,7 @@ interface PoRow {
     poType: string;
     poTypeLabel: string;
     test?: boolean;
+    testSwitch?: boolean;
     buy: BuyClass;
     ownerName: string;
     acknowledged: boolean;
@@ -478,6 +481,7 @@ function RequisitionDetail({ id }: { id: string }) {
             <PurchaseStrip step={3} refId={r.id} />
             <div className='flex flex-wrap items-center gap-2'>
                 <Badge tone={rqTone(r.status)}>{r.statusLabel}</Badge>
+                <TestPurchase id={r.id} test={r.test} offer={r.testSwitch} onDone={reload} />
                 {r.orderId && (
                     <button type='button' className='min-h-11 text-sm text-brand' onClick={() => navigate(`${PO_BASE}/${r.orderId}`)}>
                         Open {r.orderId}
@@ -1290,7 +1294,7 @@ function OrderDetail({ id }: { id: string }) {
                 <Badge tone={poTone(po.status)}>{po.statusLabel}</Badge>
                 <Badge tone='muted'>{po.poTypeLabel}</Badge>
                 {po.buy.typeLabel && <Badge tone='brand'>{po.buy.typeLabel}</Badge>}
-                {po.test && <Badge tone='danger'>TEST</Badge>}
+                <TestPurchase id={po.id} test={po.test} offer={po.testSwitch} onDone={reload} />
                 {agreements.length > 0 && <Badge tone='brand'>Purchase agreement {agreements.join(', ')}</Badge>}
                 {po.supplier.label && <Badge tone={po.supplier.state === 'confirmed' ? 'brand' : po.supplier.state === 'behind' ? 'danger' : 'warn'}>{po.supplier.label}</Badge>}
                 {po.pricesEnd && !po.expired && <Badge tone={daysTo(po.pricesEnd) <= 5 ? 'warn' : 'muted'}>Prices: {leftText(daysTo(po.pricesEnd))}</Badge>}
