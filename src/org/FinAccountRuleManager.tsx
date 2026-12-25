@@ -11,11 +11,11 @@ type Role={code:string;statement:'BS'|'PL';label:string};
 type Simulation={covered:boolean;implemented:boolean;note:string;lines:Array<{role:string;code:string;accountName:string;source:string;status:string;matchedRuleId:string}>};
 export default function FinAccountRuleManager(props:{
   leId:string;rules:Rule[];setRules:(next:Rule[])=>void;
-  events:Event[];roles:Role[];accounts:Acc[];categories:Array<{code:string;name:string}>;maintenanceTypes:Array<{code:string;label:string}>;
+  events:Event[];roles:Role[];accounts:Acc[];categories:Array<{code:string;name:string}>;purchaseCategories:Array<{code:string;name:string}>;maintenanceTypes:Array<{code:string;label:string}>;
   canEdit:boolean; mapping:{roles:Record<string,string>;byCategory:Record<string,unknown>};
   prefill:GranularVariant|null;
 }){
-  const {rules,setRules,events,roles,accounts,categories,maintenanceTypes,canEdit,mapping,leId,prefill}=props;
+  const {rules,setRules,events,roles,accounts,maintenanceTypes,canEdit,mapping,leId,prefill}=props;
   const centers=useLoad(()=>callBackend<{costCenters:Array<{id:string;code:string;name:string}>}>('/api/org/fin/cc/list',{leId}),[leId]);
   const [event,setEvent]=useState('GR_STOCK'),[role,setRole]=useState('INVENTORY');
   const [account,setAccount]=useState(''),[category,setCategory]=useState('');
@@ -25,9 +25,11 @@ export default function FinAccountRuleManager(props:{
   useEffect(()=>{if(prefill){setEvent(prefill.event);setRole(prefill.role);setAccount(prefill.accountCode);setCategory('');setCostCenter('');setPreview(null);setMessage('GL transaction selected. Add the draft rule, then submit the mapping for approval.');}},[prefill]);
   const selectedEvent=events.find(e=>e.code===event);
   const effectiveRole=selectedEvent?.roles.includes(role)?role:(selectedEvent?.roles[0]||'');
+  const isPurchase=event==='PUR_LINE',categories=isPurchase?props.purchaseCategories:props.categories;
   const statement=roles.find(r=>r.code===effectiveRole)?.statement;
   const isMaintenanceConsumption=event==='GI_WO'&&effectiveRole==='MAINT_CONSUMPTION';
-  const usable=accounts.filter(a=>a.statement===statement);
+  // A purchase line may be an expense or a project under construction; accounts reserved for system postings are refused at approval.
+  const usable=isPurchase?accounts.filter(a=>!Object.values(mapping.roles).includes(a.code)):accounts.filter(a=>a.statement===statement);
   const visibleRules=useMemo(()=>rules.filter(r=>r.event===event),[rules,event]);
   const seedStrategies=()=>{
     if(!canEdit)return;
@@ -65,19 +67,19 @@ export default function FinAccountRuleManager(props:{
       <p className='text-xs text-muted'>Drafts use only GL accounts already adopted by this legal entity. MAI-006 Breakdown is configured separately and can later have its own account. No rule takes effect until Finance approval.</p>
     </div>}
     <label className='block text-sm'>Transaction event
-      <select data-native-select='true' value={event} className='mt-1 w-full rounded-lg border border-line bg-panel p-3 text-ink' onChange={e=>{const v=e.target.value;setEvent(v);setRole(events.find(t=>t.code===v)?.roles[0]||'');setAccount('');setPreview(null);}}>
+      <select data-native-select='true' value={event} className='mt-1 w-full rounded-lg border border-line bg-panel p-3 text-ink' onChange={e=>{const v=e.target.value;setEvent(v);setCategory('');setRole(events.find(t=>t.code===v)?.roles[0]||'');setAccount('');setPreview(null);}}>
         {events.map(e=><option key={e.code} value={e.code}>{e.code} · {e.label} {e.implemented?'':'(planned)'}</option>)}
       </select>
     </label>
     <div className='grid gap-2 sm:grid-cols-2'>
       <label className='block text-sm'>Accounting role
         <select data-native-select='true' value={effectiveRole} className='mt-1 w-full rounded-lg border border-line bg-panel p-3 text-ink' onChange={e=>{setRole(e.target.value);setAccount('');}}>
-          {selectedEvent?.roles.map(r=><option key={r} value={r}>{roles.find(x=>x.code===r)?.label||r}</option>)}
+          {selectedEvent?.roles.map(r=><option key={r} value={r}>{roles.find(x=>x.code===r)?.label||(r==='PURCHASE'?'Account charged on the purchase':r)}</option>)}
         </select>
       </label>
-      <label className='block text-sm'>Material category (optional)
+      <label className='block text-sm'>{isPurchase?'Purchase category (optional)':'Material category (optional)'}
         <select data-native-select='true' value={category} className='mt-1 w-full rounded-lg border border-line bg-panel p-3 text-ink' onChange={e=>setCategory(e.target.value)}>
-          <option value=''>Any material category</option>
+          <option value=''>{isPurchase?'Any category':'Any material category'}</option>
           {categories.map(c=><option key={c.code} value={c.code}>{c.code} · {c.name}</option>)}
         </select>
       </label>

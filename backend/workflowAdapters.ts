@@ -117,6 +117,16 @@ const investmentBuying: Adapter = {
     by: lastBy,
     async stage(env, id, d) { return stage(`raise|${short(str(d.purchaseProblem))}`, `Correct the purchase plan: ${str(d.purchaseProblem)}`.slice(0, 200), rule(env, (p) => env.at(p, 'AST.projects.manage', str(d.nodeId)))); },
 };
+/** A broken handover between modules: one to-do for the people whose work it is. */
+const connections: Adapter = {
+    key: 'prc.connection', module: 'Procurement', label: 'Connection between modules', link: 'control_center', linkLabel: 'Procurement › Control center',
+    collection: (org) => `${root(org)}/connection_alerts`, statuses: ['open'], live: (d) => str(d.status) === 'open',
+    routes: /^org\.procurement\.connections$/,
+    ref: (id) => id, title: (id, d) => `${str(d.name)}: ${Number(d.count)} to put right`,
+    by: () => 'MEMS',
+    // The step stays the same while the number changes, so people are told once and not after every check.
+    async stage(env, id, d) { return stage(`open|${str(d.openedAt)}`, str(d.example), rule(env, (p) => env.holds(p, str(d.perm)))); },
+};
 const assetReceipts: Adapter = {
     key: 'ast.asset_receipt', module: 'Assets', label: 'Capitalization of received assets', link: 'asset_received', linkLabel: 'Assets › Assets received',
     collection: (org) => `${root(org)}/asset_receipts`, live: (d) => ['pending_approval', 'returned'].includes(str(o(d.capital).status)),
@@ -888,7 +898,7 @@ const hrRules: Adapter = {
 };
 
 export const ADAPTERS: Adapter[] = [
-    requirements, orders, requisitions, vendors, screenings, conduct, investmentBuying, assetReceipts, tenders, tenderInterests, complaints, agreements, supplierEvaluations,
+    requirements, orders, requisitions, vendors, screenings, conduct, investmentBuying, connections, assetReceipts, tenders, tenderInterests, complaints, agreements, supplierEvaluations,
     apDoc('fin.ap_invoice', 'ap_invoices', 'Supplier invoice', 'FIN.ap.approve'),
     apDoc('fin.ap_payment', 'ap_payments', 'Supplier payment', 'FIN.ap.payapprove'),
     apDoc('fin.receipt_adjustment', 'receipt_adjustments', 'Receipt adjustment', 'FIN.receipt.approve'),

@@ -1,3 +1,5 @@
+import { adviseAccount } from './accountAdvice';
+import { plannedPurchaseStopped } from './purchaseEvents';
 import { isTest, testMark } from './testRecords';
 import { HttpError, deleteDoc, getDoc, isObj, listDocs, nowIso, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
@@ -420,7 +422,12 @@ export async function prepareItem(ctx: OrgContext, l: Obj, no: number, options: 
         } else if (!cc && wh) cc = wh.node;
     }
     if (!cc) throw new HttpError(400, `${at}choose a cost center that you have access to.`);
-    const glCode = str(l.glCode);
+    // Without a choice, the account Finance set for the category is used, then the one last approved for it.
+    const advice = await adviseAccount(ctx.orgId, { costCenterId: cc.id, categoryCode, workOrder: options.workOrder, previous: !str(l.glCode) }).catch((e) => { if (str(l.glCode) || options.deferMissingReplenishmentGl) return null; throw e; });
+    const glCode = str(l.glCode) || (advice?.code ?? '');
+    if (!glCode && !options.deferMissingReplenishmentGl) throw new HttpError(400, `${at}choose the GL account. ${advice?.why ?? ''}`.trim());
+    const glRule = advice?.basis === 'finance' ? advice.code : '';
+    if (glRule && glRule !== glCode && !options.workOrder && refs.policy.accountRule === 'require') throw new HttpError(400, `${at}Finance set account ${glRule} (${advice!.name}) for this category. Use it, or ask Finance to change the rule.`);
     // Only accounts approved in the chart of the cost center's legal entity, open, and allowed for the cost center.
     const glDeferred = options.deferMissingReplenishmentGl === true && mayDeferReplenishmentGl(ctx, glCode);
     const glOk = glDeferred ? null : options.workOrder ? await checkWorkOrderGl(ctx.orgId,cc.id,glCode,at) : await checkChosenGl(ctx.orgId, cc.id, glCode, at);
@@ -509,6 +516,7 @@ export async function prepareItem(ctx: OrgContext, l: Obj, no: number, options: 
         costCenterName: str(cc.data.name),
         glCode,
         glName: glOk?.name ?? '',
+        glBasis: glRule === glCode && glCode ? 'finance' : str(l.glCode) ? 'chosen' : (advice?.basis ?? ''),
         ...(glDeferred ? { glResolutionRequired: true } : {}),
     };
 }
@@ -574,6 +582,16 @@ function reasonOf(body: Obj): string {
 
 /** Saves a requirement together with the budget change its new status asks for, all or nothing. */
 async function saveWithBudget(ctx: OrgContext, id: string, path: string, fresh: Doc, next: Obj): Promise<void> {
+    await saveReserved(ctx, id, path, fresh, next);
+    await tellPlan(ctx, id, next);
+}
+/** A planned purchase that stops goes back to its plan at once, so nobody waits for material that is not coming. */
+export async function tellPlan(ctx: OrgContext, id: string, d: Obj): Promise<void> {
+    const set = str(object(d.planningSource).setId);
+    if (!set || !['cancelled', 'rejected'].includes(str(d.status))) return;
+    try { await plannedPurchaseStopped(ctx, set, id, `${str(d.status) === 'rejected' ? 'Rejected' : 'Cancelled'}: ${str(d.rejectReason) || str(d.cancelReason) || 'no reason given'}`); } catch (e) { console.error('PLAN_NOT_TOLD', id, e instanceof Error ? e.message : e); }
+}
+async function saveReserved(ctx: OrgContext, id: string, path: string, fresh: Doc, next: Obj): Promise<void> {
     if (isTest(next)) { await writeDoc(path, next); return; }
     const held = (s: unknown) => ['approved', 'acknowledged'].includes(str(s));
     if (held(fresh.data.status) === held(next.status)) { await writeDoc(path, next); return; }

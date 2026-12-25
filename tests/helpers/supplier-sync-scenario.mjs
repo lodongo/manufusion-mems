@@ -71,7 +71,7 @@ await call('prices/verify', 'CHECK', { caseId: Q, action: 'approve', until: day(
 assert.equal(get('procurement_orders/' + PO).lines[0].quoteValidUntil, day(25));
 
 // ----- Prices that end soon shorten the wait before the next level may act -----
-put('procurement_orders/' + PO, { lines: [{ ...line, quoteValidUntil: day(1) }], approval: { amount: 200, startedAt: ago(30), steps: [step('L1')] } });
+put('procurement_orders/' + PO, { lines: [{ ...line, quoteValidUntil: day(0) }], approval: { amount: 200, startedAt: ago(30), steps: [step('L1')] } });
 assert.equal((await refreshCover(org)).escalated, 1, 'before the configured 48 hours');
 assert.ok(get('procurement_orders/' + PO).approval.steps[0].escalatedTo);
 

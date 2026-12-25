@@ -1,3 +1,5 @@
+import CurrencyView, { CurrencyNote } from '../components/CurrencyView';
+import { useViewCurrency, type CurrencyInfo } from '../lib/viewCurrency';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Check, Paperclip, Plus, RefreshCw, X } from 'lucide-react';
 import { SignedCopyButton } from './SignedCopy';
@@ -530,13 +532,16 @@ function Corrections({ approver }: { approver: boolean }) {
 }
 
 function Dashboard() {
-    const { data, error, loading } = useLoad(() => callBackend<{ counts: Record<string, number>; aging: Record<string, number>; vendors: Array<{ vendor: string; currency: string; outstanding: number; invoices: number }>; paymentsPending: number }>(`${AP}/dashboard`, {}), []);
+    const choice = useViewCurrency();
+    const { data, error, loading } = useLoad(() => callBackend<{ counts: Record<string, number>; aging: Record<string, number>; vendors: Array<{ vendor: string; currency: string; outstanding: number; value: number; invoices: number }>; currency: string; view: CurrencyInfo; paymentsPending: number }>(`${AP}/dashboard`, { ...choice }), [choice.viewCurrency, choice.rateBasis]);
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the dashboard.'}</Alert>;
     const max = Math.max(1, ...Object.values(data.aging));
     const AG: Array<[string, string]> = [['current', 'Not due'], ['d30', '1-30 days late'], ['d60', '31-60'], ['d90', '61-90'], ['over90', 'Over 90']];
     return (
         <div className='space-y-3'>
+            <div className='flex justify-end'><CurrencyView info={data.view} /></div>
+            <CurrencyNote info={data.view} />
             <div className='grid grid-cols-2 gap-2'>
                 {[
                     ['On hold', data.counts.on_hold ?? 0, 'text-red-400'],
@@ -551,7 +556,7 @@ function Dashboard() {
                 ))}
             </div>
             <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
-                <h2 className='text-sm font-semibold text-ink'>Payables ageing (by due date)</h2>
+                <h2 className='text-sm font-semibold text-ink'>Payables ageing by due date ({data.currency})</h2>
                 {AG.map(([k, l]) => (
                     <div key={k} className='space-y-1'>
                         <div className='flex justify-between text-xs'>
@@ -572,7 +577,7 @@ function Dashboard() {
                         <li key={`${v.vendor}|${v.currency}`} className='flex justify-between border-b border-line py-1'>
                             <span className='text-ink'>{v.vendor}</span>
                             <span className='text-muted'>
-                                {money(v.outstanding, v.currency)} · {v.invoices}
+                                {money(v.outstanding, v.currency)}{v.currency !== data.currency ? ` = ${money(v.value, data.currency)}` : ''} · {v.invoices}
                             </span>
                         </li>
                     ))}

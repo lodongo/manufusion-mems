@@ -362,7 +362,19 @@ function CostCenterPicker({ tree, value, onChange }: { tree: TreeNode[]; value: 
 
 // ----- GL account picker: type to search, or browse by class and category -----
 
-export function GlPicker({ costCenterId, code, name, onChange }: { costCenterId: string; code: string; name: string; onChange: (code: string, name: string) => void }) {
+/** The account of a purchase. With a category it fills in what Finance set, and says so; the person can still look for another. */
+export function GlPicker({ costCenterId, code, name, onChange, categoryCode = '', workOrder }: { costCenterId: string; code: string; name: string; onChange: (code: string, name: string) => void; categoryCode?: string; workOrder?: boolean }) {
+    const [advice, setAdvice] = useState<{ code: string; why: string } | null>(null), asked = useRef(''), latest = useRef({ code, onChange });
+    latest.current = { code, onChange };
+    useEffect(() => {
+        const k = `${costCenterId}|${categoryCode}`;
+        if (!costCenterId || !categoryCode || asked.current === k) return;
+        let alive = true;
+        callBackend<{ code: string; name: string; why: string }>(`${API}/account`, { costCenterId, categoryCode, workOrder })
+            .then((r) => { if (!alive) return; asked.current = k; setAdvice(r); if (r.code && !latest.current.code) latest.current.onChange(r.code, r.name); })
+            .catch(() => undefined);
+        return () => { alive = false; };
+    }, [costCenterId, categoryCode, workOrder]);
     const [browse, setBrowse] = useState(false);
     const [tree, setTree] = useState<Cat[]>([]);
     useEffect(() => {
@@ -394,7 +406,7 @@ export function GlPicker({ costCenterId, code, name, onChange }: { costCenterId:
     }, [browse, cls, cat, costCenterId]);
     if (code) {
         return (
-            <div className='flex items-end gap-2'>
+            <div className='flex flex-wrap items-end gap-2'>
                 <span className='min-w-0 flex-1'>
                     <span className='mb-1 block text-sm text-soft'>GL account</span>
                     <span className='flex min-h-12 items-center rounded-xl border border-line bg-panel px-3 py-1 text-sm text-ink'>{name} <span className='ml-1 font-mono text-xs text-muted'>{code}</span></span>
@@ -402,6 +414,7 @@ export function GlPicker({ costCenterId, code, name, onChange }: { costCenterId:
                 <button type='button' aria-label='Change GL account' onClick={() => onChange('', '')} className='flex h-12 w-12 items-center justify-center rounded-xl border border-line text-soft'>
                     <X className='h-4 w-4' />
                 </button>
+                {advice && <p className='basis-full text-xs text-muted'>{advice.code === code ? advice.why : advice.code ? `Finance or an earlier order points to ${advice.code}.` : advice.why}</p>}
             </div>
         );
     }
@@ -1018,7 +1031,7 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
                         {fieldError(3, 'cost center') && <p className='mt-2 text-xs text-red-400'>{fieldError(3, 'cost center')}</p>}
                     </StepSection>
                     <StepSection title='GL account' hint='The account this spend is booked to. Only accounts allowed for the cost center are listed.'>
-                        <GlPicker costCenterId={f.costCenterId} code={f.glCode} name={f.glName} onChange={(c, n) => patch({ glCode: c, glName: n })} />
+                        <GlPicker costCenterId={f.costCenterId} categoryCode={f.categoryCode} code={f.glCode} name={f.glName} onChange={(c, n) => patch({ glCode: c, glName: n })} />
                         {fieldError(3, 'GL') && <p className='mt-2 text-xs text-red-400'>{fieldError(3, 'GL')}</p>}
                     </StepSection>
                     <OpenItems issues={shown(3)} />

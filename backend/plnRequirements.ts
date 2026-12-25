@@ -17,6 +17,8 @@
 //     stores release and procurement acknowledges it like any other requirement for warehouse stock;
 //   - commercial lines are MANUAL for now; the commercial forecast will feed the same lines later.
 // ---------------------------------------------------------------------------
+import { adviseAccount } from './accountAdvice';
+import { onPlannedPurchaseStopped } from './purchaseEvents';
 import { HttpError, deleteDoc, getDoc, isObj, listDocs, nowIso, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { allowedAt, audited, holdsAnywhere } from './scopeGuard';
@@ -113,6 +115,23 @@ async function save(ctx: OrgContext, doc: Doc, set: ReqSet, patch: Obj, action: 
     await audited(ctx, `pln.requirement.${action}`, `Requirement set ${set.id}`, { site: set.siteId, status: next.status, note: note.slice(0, 300), bypassed: ctx.bypassed ?? [] });
     return { ...next, id: set.id } as ReqSet;
 }
+/** The purchase of planned lines stopped: they wait to be pushed again and the plan is open again for its planner. */
+export async function freePlannedLines(ctx: OrgContext, setId: string, requirementId: string, why: string): Promise<number> {
+    if (!SET_ID.test(setId)) return 0;
+    for (let attempt = 0; attempt < 3; attempt++) {
+        const doc = await getDoc(setPath(ctx.orgId, setId));
+        if (!doc || !['approved', 'pushed'].includes(str(doc.data.status))) return 0;
+        const firmed = objs(doc.data.firmed), n = firmed.filter((f) => str(f.pushedTo) === requirementId).length;
+        if (!n) return 0;
+        const at = nowIso(), note = `${requirementId} stopped, ${n} line(s) wait to be pushed again. ${why}`.slice(0, 400);
+        const next = { ...doc.data, status: 'approved', firmed: firmed.map((f) => { if (str(f.pushedTo) !== requirementId) return f; const { pushedTo: _p, ...rest } = f; return rest; }), revision: (Number(doc.data.revision) || 1) + 1, updatedAt: at, history: [{ at, by: ctx.uid, byName: nameOf(ctx), action: 'purchase stopped', note, status: 'approved' }, ...objs(doc.data.history)].slice(0, 100) };
+        if (!(await writeDoc(setPath(ctx.orgId, setId), next as unknown as Doc['data'], { updateTime: doc.updateTime }))) continue;
+        await audited(ctx, 'pln.requirement.purchase_stopped', `Requirement set ${setId}`, { requirement: requirementId, lines: n, note: why.slice(0, 300) });
+        return n;
+    }
+    throw new HttpError(409, 'The requirement set kept changing.');
+}
+onPlannedPurchaseStopped(freePlannedLines);
 const can = (ctx: OrgContext) => Object.fromEntries(['PLN.commercial.plan', 'PLN.commercial.firm', 'PLN.requirements.approve', 'PLN.requirements.push'].map((p) => [p, holdsAnywhere(ctx, [p])]));
 
 /** A set without its heavy results, for lists. */
@@ -316,7 +335,10 @@ export const plnRequirementRoutes = {
             const firmed = objs(set.firmed) as unknown as FirmedLine[];
             const warehouses = await warehouseNames(ctx.orgId, [...firmed.map((f) => f.warehouseId), ...(explosion?.materials ?? []).map((m) => m.warehouseId)].filter(Boolean));
             const units = unitsIn([explosion, set.lines, set.firmed]);
-            return { set, explosion, units, actions, warehouses, can: can(ctx), stale: !!set.explosionAt && extra.explosionStale, unpriced };
+            // Where each purchase stands now, for the planner.
+            const { procurementTrace } = await import('./maintenanceSourcing'), trace = await procurementTrace(ctx.orgId, firmed.map((f) => str(f.pushedTo)));
+            const supply = Object.fromEntries(Array.from(trace, ([k, v]) => [k, { label: str(v.stageLabel), ordered: Number(v.ordered) || 0, received: Number(v.received) || 0 }]));
+            return { set, explosion, units, actions, warehouses, supply, can: can(ctx), stale: !!set.explosionAt && extra.explosionStale, unpriced };
         }),
     ],
 
@@ -467,8 +489,15 @@ export const plnRequirementRoutes = {
                 for (const [warehouseId, lines] of groups) {
                     if (!(await allowedAt(ctx, ['PLN.requirements.push'], warehouseId, 'write'))) problems.push(`${names[warehouseId]?.code ?? warehouseId} is outside your scope: you cannot push requirements for it.`);
                     const code = str(gl[warehouseId]).trim();
-                    if (!dryRun && !code) problems.push(`Choose the GL account for ${names[warehouseId]?.code ?? warehouseId}.`);
-                    out.push({ warehouseId, code: names[warehouseId]?.code ?? warehouseId, name: names[warehouseId]?.name ?? '', glCode: code, total: Math.round(lines.reduce((s, l) => s + l.pushValue, 0) * 100) / 100, lines: lines.map((l) => ({ ...l, dateRequired: dateOf(l) })) });
+                    // Without a choice every line takes the account Finance set for its category.
+                    const accounts = new Set<string>(), without: string[] = [], byCategory = new Map<string, Awaited<ReturnType<typeof adviseAccount>> | null | undefined>();
+                    if (!code) for (const l of lines) {
+                        const m = await getDoc(`${root(ctx.orgId)}/materials/${l.materialId}`), cat = str(m?.data.categoryCode), a = byCategory.has(cat) ? byCategory.get(cat) : await adviseAccount(ctx.orgId, { costCenterId: warehouseId, categoryCode: cat }).catch(() => null);
+                        byCategory.set(cat, a);
+                        if (a?.code) accounts.add(a.code); else without.push(l.number);
+                    }
+                    if (without.length) problems.push(`Choose the GL account for ${names[warehouseId]?.code ?? warehouseId}: Finance set none for ${without.slice(0, 5).join(', ')}.`);
+                    out.push({ warehouseId, code: names[warehouseId]?.code ?? warehouseId, name: names[warehouseId]?.name ?? '', glCode: code, accounts: Array.from(accounts), total: Math.round(lines.reduce((s, l) => s + l.pushValue, 0) * 100) / 100, lines: lines.map((l) => ({ ...l, dateRequired: dateOf(l) })) });
                 }
                 return { review, problems, groups: out };
             };

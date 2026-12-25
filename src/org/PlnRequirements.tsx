@@ -47,7 +47,7 @@ interface Explosion {
     issues: Array<{ severity: 'block' | 'warn'; text: string; lineNo: number; item: string }>; summary: Summary;
 }
 type Units = Record<string, { label: string; symbol: string }>;
-interface Detail { set: ReqSet; explosion: Explosion | null; units: Units; actions: Action[]; warehouses: Record<string, { code: string; name: string }>; can: Record<string, boolean>; stale: boolean; unpriced: number }
+interface Detail { supply?: Record<string, { label: string; ordered: number; received: number }>; set: ReqSet; explosion: Explosion | null; units: Units; actions: Action[]; warehouses: Record<string, { code: string; name: string }>; can: Record<string, boolean>; stale: boolean; unpriced: number }
 type View = 'overview' | 'products' | 'work' | 'materials' | 'approval' | 'procurement';
 const VIEWS: Array<{ key: View; label: string; Icon: typeof Gauge }> = [
     { key: 'overview', label: 'Overview', Icon: Gauge },
@@ -674,7 +674,7 @@ function ProcurementView({ detail, onPush }: { detail: Detail; onPush: () => voi
         { key: 'warehouse', label: 'Warehouse', value: (f) => warehouses[f.warehouseId]?.name ?? f.warehouseId },
         { key: 'qty', label: 'Firmed quantity', type: 'number', value: (f) => f.firmQty, render: (f) => qty(units, f.firmQty, f.stockUom) },
         { key: 'value', label: 'Value', type: 'number', value: (f) => f.value, render: (f) => fmt(f.value, 2) },
-        { key: 'status', label: 'Status', value: (f) => (f.pushedTo ? (f.pushedTo === 'PENDING' ? 'Pushing' : 'In procurement') : 'Not pushed'), render: (f) => <Pill tone={f.pushedTo ? 'brand' : 'warn'}>{f.pushedTo ? (f.pushedTo === 'PENDING' ? 'Pushing' : 'In procurement') : 'Not pushed'}</Pill> },
+        { key: 'status', label: 'Status', value: (f) => (f.pushedTo ? (f.pushedTo === 'PENDING' ? 'Pushing' : detail.supply?.[f.pushedTo]?.label ?? 'In procurement') : 'Not pushed'), render: (f) => <Pill tone={f.pushedTo ? 'brand' : 'warn'}>{f.pushedTo ? (f.pushedTo === 'PENDING' ? 'Pushing' : detail.supply?.[f.pushedTo]?.label ?? 'In procurement') : 'Not pushed'}</Pill> },
         { key: 'req', label: 'Purchase requirement', value: (f) => (f.pushedTo && f.pushedTo !== 'PENDING' ? f.pushedTo : '') },
     ];
     const left = firmed.filter((f) => !f.pushedTo).length;
@@ -706,7 +706,7 @@ function ProcurementView({ detail, onPush }: { detail: Detail; onPush: () => voi
 }
 
 interface PushRow { key: string; include: boolean; qty: string; reason: string; date: string }
-interface Review { ok: boolean; problems: string[]; groups: Array<{ warehouseId: string; code: string; name: string; glCode: string; total: number; lines: Array<{ key: string; number: string; quantity: number; firmQty: number; changed: boolean; stockUom: string; pushValue: number; dateRequired: string }> }>; total: number; firmedTotal: number; ceiling: number; approver: string }
+interface Review { ok: boolean; problems: string[]; groups: Array<{ warehouseId: string; code: string; name: string; glCode: string; accounts?: string[]; total: number; lines: Array<{ key: string; number: string; quantity: number; firmQty: number; changed: boolean; stockUom: string; pushValue: number; dateRequired: string }> }>; total: number; firmedTotal: number; ceiling: number; approver: string }
 
 function PushSheet({ detail, rev, onClose, onDone }: { detail: Detail; rev: number; onClose: () => void; onDone: (t: string) => Promise<void> }) {
     const { set, units, warehouses } = detail;
@@ -739,7 +739,7 @@ function PushSheet({ detail, rev, onClose, onDone }: { detail: Detail; rev: numb
     const already = (set.firmed ?? []).filter((f) => f.pushedTo).reduce((t, f) => t + f.value, 0);
     const over = total + already > ceiling + 0.01;
     const payload = (dryRun: boolean) => ({ id: set.id, dryRun, expectedRevision: rev, gl, edits: chosen.map((f) => ({ key: f.key, quantity: num(rows[f.key].qty), reason: rows[f.key].reason.trim(), dateRequired: rows[f.key].date })) });
-    const blocked = () => !chosen.length || chosen.some((f) => lineIssue(f)) || over || warehousesIn.some((w) => !gl[w]);
+    const blocked = () => !chosen.length || chosen.some((f) => lineIssue(f)) || over;
     const check = async () => {
         setSubmitted(true);
         setError('');
@@ -778,11 +778,11 @@ function PushSheet({ detail, rev, onClose, onDone }: { detail: Detail; rev: numb
                 <section className='space-y-2 rounded-xl border border-line p-3'>
                     <h3 className='text-sm font-semibold text-ink'>{review.ok ? 'Ready to push' : 'Cannot push yet'}</h3>
                     {review.problems.map((p, i) => <Alert key={i} tone='error'>{p}</Alert>)}
-                    {review.groups.map((g) => <p key={g.warehouseId} className='text-sm text-soft'><span className='font-semibold text-ink'>{g.code} {g.name}</span>: one purchase requirement, {g.lines.length} lines, {fmt(g.total, 2)}, GL {g.glCode || 'not chosen'}</p>)}
+                    {review.groups.map((g) => <p key={g.warehouseId} className='text-sm text-soft'><span className='font-semibold text-ink'>{g.code} {g.name}</span>: one purchase requirement, {g.lines.length} lines, {fmt(g.total, 2)}, GL {g.glCode || g.accounts?.join(', ') || 'not chosen'}</p>)}
                     {review.ok && <p className='text-sm text-soft'>You become the requester. {review.approver ? `${review.approver} approves` : 'Your manager approves'}, then the stores release and procurement acknowledges.</p>}
                 </section>
             )}
-            {warehousesIn.map((w) => <GlPick key={w} warehouseId={w} label={`GL account for ${warehouses[w]?.code ?? w}`} value={gl[w] ?? ''} error={submitted && !gl[w] ? 'Choose the GL account.' : undefined} onPick={(code) => { setGl((g) => ({ ...g, [w]: code })); setReview(null); }} />)}
+            {warehousesIn.map((w) => <GlPick key={w} warehouseId={w} label={`GL account for ${warehouses[w]?.code ?? w} (empty: the account Finance set for each category)`} value={gl[w] ?? ''} onPick={(code) => { setGl((g) => ({ ...g, [w]: code })); setReview(null); }} />)}
             {todo.map((f) => {
                 const r = rows[f.key];
                 const issue = submitted && r.include ? lineIssues(f) : { qty: '', reason: '', date: '' };
@@ -824,7 +824,7 @@ function GlPick({ warehouseId, label, value, error, onPick }: { warehouseId: str
     }, [query, warehouseId]);
     return (
         <div className='space-y-1'>
-            <Field id={`gl-${warehouseId}`} label={value ? `${label}: ${value}` : label} required placeholder='Type to search approved accounts' value={query} error={error} onChange={(e) => setQuery(e.target.value)} />
+            <Field id={`gl-${warehouseId}`} label={value ? `${label}: ${value}` : label} placeholder='Type to search approved accounts' value={query} error={error} onChange={(e) => setQuery(e.target.value)} />
             {options.length > 0 && (
                 <ul className='max-h-48 divide-y divide-line overflow-y-auto overscroll-contain rounded-xl border border-line'>
                     {options.map((a) => (

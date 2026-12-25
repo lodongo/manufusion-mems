@@ -1,3 +1,4 @@
+import RecordTrailButton from '../components/RecordTrail';
 import AssetsReceived from './AssetsReceived';
 import SetupAssistant from './SetupAssistant';
 import { NavigationIcon, moduleVisual, submoduleVisual } from '../components/NavigationIcon';
@@ -98,6 +99,7 @@ const ProductionFoundation = lazy(() => import('./ProductionFoundation'));
 const Purchases = lazy(() => import('./Purchases'));
 const PurchaseControls = lazy(() => import('./PurchaseControls'));
 const ApprovalDelegates = lazy(() => import('./ApprovalDelegates'));
+const ControlCenter = lazy(() => import('./ControlCenter'));
 const SignedCopies = lazy(() => import('./SignedCopy'));
 const SupplierScreening = lazy(() => import('./SupplierScreening'));
 const SupplierConduct = lazy(() => import('./SupplierConduct'));
@@ -194,6 +196,7 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Journals', path: 'fin_journal', everyone: true },
         { label: 'Buyer groups', path: 'procurement_buyers', permission: 'PRC.buyers.manage' },
         { label: 'Warehouses', path: 'warehouse_overview', everyone: true },
+        { label: 'Control center', path: 'control_center', anyPermission: ['PRC.setup.view', 'ADM.roles', 'ADM.audit'], hint: 'Connections between modules, access and the audit trail' },
         { label: 'Setup assistant', path: 'procurement_assistant', permission: 'PRC.setup.view', hint: 'What is still missing, prepared for you to confirm' },
         { label: 'Setup', path: 'procurement_setup', permission: 'PRC.setup.view' },
     ],
@@ -500,6 +503,7 @@ export default function OrgHomePage({
     else if (activeMenu && section === 'work_orders') content = <WorkOrders id={id} sub={sub} />;
     else if (activeMenu?.module.code === 'AST' && section === 'asset_received') content = <AssetsReceived key={id || 'list'} id={id} />;
     else if (activeMenu && section === 'procurement_assistant') content = <SetupAssistant />;
+    else if (activeMenu && section === 'control_center') content = <ControlCenter tab={id} permissions={data.permissions} />;
     else if (activeMenu?.module.code === 'AST' && (legacyLifecycleAccess || isAssetWorkspace(section))) content = <AssetLifecycleFoundation mode='asset' submodule={section} selected={id} permissions={data.permissions} />;
     else if (legacyAssetAccess && section === 'assets') content = <AssetRegister view='register' id={id} tab={sub} />;
     else if (legacyAssetAccess && section === 'asset_approvals') content = <AssetRegister view='approvals' id={id} />;
@@ -646,6 +650,7 @@ export default function OrgHomePage({
                 <header className='sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-800 bg-slate-950/95 px-4 backdrop-blur lg:px-8'>
                     <button onClick={() => setMenuOpen(true)} aria-label='Open modules menu' className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-800 text-slate-200 hover:bg-slate-900 lg:hidden'><Menu className='h-5 w-5' /></button>
                     <div className='min-w-0 flex-1'><p className='truncate text-sm font-semibold text-white'>{title}</p><p className='truncate text-[11px] text-muted'>{data.organization.name}</p></div>
+                    <RecordTrailButton path={currentPath} />
                     {currentShortcut&&<button aria-label={shortcuts.favorites.includes(currentPath)?'Remove favorite':'Add favorite'} title='Favorite this submodule' onClick={()=>toggleFavorite(currentPath)} className='rounded-xl p-2 text-amber-400'><Star className='h-5 w-5' fill={shortcuts.favorites.includes(currentPath)?'currentColor':'none'}/></button>}
                     <UserChip session={session} compact onClick={() => toHome('profile')} />
                     <button type='button' onClick={onSignOut} aria-label='Log out' title='Log out' className='hidden lg:flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-slate-700 px-3 text-sm font-medium text-slate-200 hover:border-slate-500 hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400'><LogOut className='h-4 w-4' aria-hidden='true'/> Log out</button>

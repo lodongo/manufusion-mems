@@ -39,7 +39,7 @@ export function fitting(perms: string[], words: RegExp, positions: Pos[], people
     return positions.filter((p) => !sodConflicts([...p.perms, ...perms]).length && p.people.every((u) => !sodConflicts([...(people.get(u) ?? []), ...perms]).length))
         .map((p) => ({ code: p.doc.id, title: p.title, people: p.people.length, fits: words.test(p.title) })).sort((a, b) => Number(b.fits) - Number(a.fits) || Number(b.people > 0) - Number(a.people > 0) || a.title.localeCompare(b.title));
 }
-async function staff(orgId: string) {
+export async function staff(orgId: string) {
     const [roles, posDocs, users] = await Promise.all([listDocs(`${root(orgId)}/roles`), listDocs(`${root(orgId)}/positions`), orgUsers(orgId)]), by = new Map(roles.map((r) => [r.id, strs(r.data.permissions)]));
     const active = users.filter((u) => !['disabled', 'suspended', 'deleted', 'inactive'].includes(str(u.data.status))), held = new Map<string, string[]>(), jobs = new Map(posDocs.map((p) => [p.id, strs(p.data.securityRoles)]));
     for (const u of active) held.set(u.id, Array.from(new Set([str(u.data.role), ...strs(u.data.additionalRoles), ...objs(u.data.assignments).flatMap((a) => jobs.get(str(a.positionCode)) ?? [])].flatMap((r) => by.get(r) ?? []))));

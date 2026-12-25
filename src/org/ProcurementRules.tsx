@@ -15,7 +15,7 @@ import StepNav from '../components/StepNav';
 // ----- Buying rules -----
 
 interface PolicyOut {
-    policy: { directToCostCenters: boolean; requirementApproval: { mode: 'approve' | 'review_below'; threshold: number }; version: number; updatedAt: string };
+    policy: { directToCostCenters: boolean; requirementApproval: { mode: 'approve' | 'review_below'; threshold: number }; accountRule: 'suggest' | 'require'; version: number; updatedAt: string };
     canManage: boolean;
     canManageApproval: boolean;
 }
@@ -25,6 +25,7 @@ export function BuyingRules() {
     const [choice, setChoice] = useState<boolean | null>(null);
     const [mode, setMode] = useState<'approve' | 'review_below' | null>(null);
     const [limit, setLimit] = useState<string | null>(null);
+    const [accounts, setAccounts] = useState<'suggest' | 'require' | null>(null);
     const [notice, setNotice] = useState('');
     const confirm = useConfirm();
 
@@ -38,7 +39,11 @@ export function BuyingRules() {
     const limitNum = Number(limitText);
     const limitError = modeValue === 'review_below' && (!limitText.trim() || !Number.isFinite(limitNum) || limitNum <= 0) ? 'Enter an amount greater than zero.' : '';
     const ruleChanged = modeValue !== rule.mode || (modeValue === 'review_below' && limitNum !== rule.threshold);
-    const changed = value !== current || ruleChanged;
+    const accountRule = accounts ?? data.policy.accountRule, changed = value !== current || ruleChanged || accountRule !== data.policy.accountRule;
+    const accountOptions = [
+        { v: 'suggest' as const, title: 'Propose it', text: 'The account Finance set for the category is filled in. Another open account can be chosen, and the order shows the difference to its approvers.' },
+        { v: 'require' as const, title: 'Allow no other', text: 'Only the account Finance set can be used where one is set. Work orders keep the account of the work.' },
+    ];
     const approvalOptions = [
         { v: 'approve' as const, title: 'Manager approves every requirement', text: 'Each purchase requirement waits for the requester\'s immediate manager before procurement sees it. This is the strictest setting and the default.' },
         { v: 'review_below' as const, title: 'Manager reviews small budgeted requirements', text: 'A requirement whose items all have a budget, totalling no more than the limit, goes straight to procurement. The manager still sees it and can return it until a buyer acknowledges it. Larger or unbudgeted requirements still need approval. Purchase orders are always approved under the chart of authority.' },
@@ -58,7 +63,7 @@ export function BuyingRules() {
             },
             async (reason) => {
                 await callBackend('/api/org/procurement/policy/save', {
-                    directToCostCenters: value,
+                    directToCostCenters: value, accountRule,
                     ...(ruleChanged ? { requirementApproval: { mode: modeValue, threshold: modeValue === 'review_below' ? limitNum : 0 } } : {}),
                     expectedVersion: data.policy.version,
                     reason,
@@ -67,6 +72,7 @@ export function BuyingRules() {
                 setChoice(null);
                 setMode(null);
                 setLimit(null);
+                setAccounts(null);
                 reload();
             }
         );
@@ -89,6 +95,16 @@ export function BuyingRules() {
                     </label>
                 ))}
                 {data.policy.updatedAt && <p className='text-xs text-muted'>Last changed {fmtDate(data.policy.updatedAt)}.</p>}
+            </section>
+            <section className='space-y-3 rounded-2xl border border-line bg-panel p-3'>
+                <h2 className='text-sm font-semibold text-ink'>Account set by Finance</h2>
+                {accountOptions.map((o) => (
+                    <label key={o.v} className={`flex min-h-12 items-start gap-3 rounded-xl border p-3 ${accountRule === o.v ? 'border-brand bg-page' : 'border-line'}`}>
+                        <input type='radio' name='account-rule' disabled={!data.canManage} checked={accountRule === o.v} onChange={() => setAccounts(o.v)} className='mt-1 h-5 w-5 shrink-0 accent-emerald-500' />
+                        <span><span className='block text-sm font-medium text-ink'>{o.title}</span><span className='block text-xs text-muted'>{o.text}</span></span>
+                    </label>
+                ))}
+                <p className='text-xs text-muted'>Finance sets the accounts by category and cost center under GL Accounts, Mapping, transaction "Purchase line".</p>
             </section>
             <section className='space-y-3 rounded-2xl border border-line bg-panel p-3'>
                 <h2 className='text-sm font-semibold text-ink'>Manager step for purchase requirements</h2>

@@ -228,13 +228,13 @@ await assert.rejects(()=>purgeBulkTestMaintenance(bulkCtx(roots,{fingerprint:blo
 await deleteDoc(base+'/goods_issues/GI_TEST');
 let preview=await previewBulkTestMaintenance(bulkCtx(roots));
 assert.equal(preview.records.length,5);assert.deepEqual(preview.blockers,[]);assert.ok(preview.retained.includes('asset_task_proposals/P2'));
-assert.ok(preview.counts.audit_events===1&&preview.counts['@platform/audit_events']===1);
+assert.ok(!preview.counts.audit_events&&!preview.counts['@platform/audit_events'],'a cleanup never touches the audit trail');
 seed(base+'/asset_task_proposals/P3',{woCode:w1,status:'pending_validation'});
 await assert.rejects(()=>purgeBulkTestMaintenance(bulkCtx(roots,{fingerprint:preview.fingerprint})),/changed since preview/);
 preview=await previewBulkTestMaintenance(bulkCtx(roots));
 const result=await purgeBulkTestMaintenance(bulkCtx(roots,{fingerprint:preview.fingerprint}));
-for(const path of ['work_orders/'+w1,'work_orders/'+w1+'_1','work_orders/'+w2,'work_requests/'+q1,'work_assessments/'+a1,'asset_task_proposals/P1','asset_task_proposals/P3','inventory_reservations/R1','material_journal/MR_R1_1','safety_incidents/INC1','maintenance_windows/WIN1','audit_events/A1'])assert.equal(snapshot(base+'/'+path),null,path);
-assert.equal(snapshot('audit_events/A2'),null);
+for(const path of ['work_orders/'+w1,'work_orders/'+w1+'_1','work_orders/'+w2,'work_requests/'+q1,'work_assessments/'+a1,'asset_task_proposals/P1','asset_task_proposals/P3','inventory_reservations/R1','material_journal/MR_R1_1','safety_incidents/INC1','maintenance_windows/WIN1'])assert.equal(snapshot(base+'/'+path),null,path);
+assert.ok(snapshot('audit_events/A2')&&snapshot(base+'/audit_events/A1'));
 for(const path of [base+'/work_orders/'+w3,base+'/asset_task_proposals/P2',base+'/asset_task_templates/template','audit_events/A3',base+'/audit_events/A4',base+'/audit_events/A5'])assert.ok(snapshot(path),path);
 assert.equal(snapshot(base+'/maintenance_deletion_audit/order_'+w1).data.batchId,result.batchId);
 assert.ok(snapshot(base+'/maintenance_cleanup_batches/'+result.batchId).data.deleted.includes('asset_task_proposals/P1'));

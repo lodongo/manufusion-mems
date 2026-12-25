@@ -63,11 +63,17 @@ function matches(d: Doc, where: any): boolean {
         a = d.data[f.field.fieldPath],
         b = value(f.value);
     if (f.op === 'ARRAY_CONTAINS') return Array.isArray(a) && a.includes(b);
+    if (f.op === 'GREATER_THAN_OR_EQUAL') return a >= b;
+    if (f.op === 'GREATER_THAN') return a > b;
+    if (f.op === 'LESS_THAN') return a < b;
+    if (f.op === 'LESS_THAN_OR_EQUAL') return a <= b;
     return f.op === 'IN' ? Array.isArray(b) && b.includes(a) : a === b;
 }
 export async function runQuery(q: any, parent = '') {
     const docs = await listDocs((parent ? parent + '/' : '') + q.from[0].collectionId);
-    return docs.filter((d) => matches(d, q.where));
+    const found = docs.filter((d) => matches(d, q.where)), by = q.orderBy?.[0];
+    if (by) { const k = by.field.fieldPath, sign = by.direction === 'DESCENDING' ? -1 : 1; found.sort((x, y) => (x.data[k] === y.data[k] ? 0 : x.data[k] > y.data[k] ? sign : -sign)); }
+    return q.offset || q.limit ? found.slice(q.offset ?? 0, (q.offset ?? 0) + (q.limit ?? found.length)) : found;
 }
 const response = (data: unknown, status = 200) => ({
     ok: status >= 200 && status < 300,

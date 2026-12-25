@@ -153,6 +153,12 @@ export async function receiptFacts(orgId: string): Promise<{ units: number; regi
     return out;
 }
 
+/** Received units that still have no asset record after the days allowed. */
+export async function boughtUnitsWithoutRecord(orgId: string, days: number): Promise<{ checked: number; rows: Array<{ id: string; recNo: string; item: string; units: number; missing: number; date: string }> }> {
+    const [orders, regs] = await Promise.all([newestOrders(orgId), listDocs(`organizations/${orgId}/asset_receipts`)]), by = new Map(regs.map((r) => [r.id, r.data])), got = receiptsOf(orders).filter((g) => !g.test);
+    return { checked: got.length, rows: got.map((g) => ({ id: g.id, recNo: g.recNo, item: g.item, units: g.units, missing: Math.max(0, g.units - objs(by.get(g.id)?.tags).length), date: g.date })).filter((r) => r.missing > 0 && Date.now() - Date.parse(r.date) >= days * 86_400_000) };
+}
+
 export const investmentRoutes = {
     'POST /api/org/ast/received/list': [
         orgRoute('org.ast.received.list', 'AST.view', async (ctx) => {

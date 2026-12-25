@@ -1,3 +1,5 @@
+import CurrencyView from '../components/CurrencyView';
+import { useViewCurrency } from '../lib/viewCurrency';
 import { useMemo, useState, type ReactNode } from 'react';
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
 import { callBackend } from '../lib/backend';
@@ -160,9 +162,10 @@ export function VendorOrders({ vendorId, payments }: { vendorId: string; payment
     const [breakdown, setBreakdown] = useState<'type' | 'items' | 'months'>('type');
     const custom = period === 'custom';
     const ready = !custom || (!!applied.from && !!applied.to);
+    const choice = useViewCurrency();
     const { data, error, loading } = useLoad(
-        () => (ready ? callBackend<Out>(`${API}/po/dashboard`, { id: vendorId, period, from: applied.from, to: applied.to }) : Promise.resolve(null)),
-        [vendorId, period, applied.from, applied.to, ready],
+        () => (ready ? callBackend<Out>(`${API}/po/dashboard`, { id: vendorId, period, from: applied.from, to: applied.to, ...choice }) : Promise.resolve(null)),
+        [vendorId, period, applied.from, applied.to, ready, choice.viewCurrency, choice.rateBasis],
     );
     const rangeProblem = custom && (from || to) ? (!from || !to ? 'Enter the first and last day.' : to < from ? 'The period cannot end before it starts.' : to > today() ? 'The period cannot end in the future.' : '') : '';
 
@@ -229,9 +232,9 @@ export function VendorOrders({ vendorId, payments }: { vendorId: string; payment
 
     return (
         <div className='space-y-3'>
-            <SelectField id='vpo-period' label='Period' value={period} onChange={(e) => setPeriod(e.target.value)}>
+            <div className='flex items-end gap-2'><SelectField id='vpo-period' label='Period' className='min-w-0 flex-1' value={period} onChange={(e) => setPeriod(e.target.value)}>
                 {PERIODS.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}
-            </SelectField>
+            </SelectField><CurrencyView info={{ currency: cur, basis: choice.rateBasis, asOf: '', missing: 0, approximate: 0 }} /></div>
             {custom && (
                 <div className='grid grid-cols-2 gap-2'>
                     <Field id='vpo-from' label='From' type='date' max={today()} value={from} onChange={(e) => setFrom(e.target.value)} />

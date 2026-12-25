@@ -24,6 +24,7 @@ export const DETERMINATION_EVENTS = [
   {code:'SADV_CLEAR',label:'Supplier advance set against an invoice',roles:['SUPPLIER_PAYABLE','SUPPLIER_ADVANCE','FX_GAIN_LOSS'],implemented:true},
   {code:'PTC_SPEND',label:'Petty cash expense',roles:['PETTY_CASH'],implemented:true},
   {code:'PTC_TOPUP',label:'Petty cash top-up',roles:['PETTY_CASH','BANK'],implemented:true},
+  {code:'PUR_LINE',label:'Purchase line: account charged for a category',roles:['PURCHASE'],implemented:true},
   {code:'AR_INVOICE',label:'Customer invoice',roles:['VAT_OUTPUT'],implemented:false},
 ] as const;
 
