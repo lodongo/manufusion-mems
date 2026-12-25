@@ -32,7 +32,7 @@ const clsOf = (type: unknown): BudgetClass => (str(type) === 'asset' ? 'CAPEX' :
 export function askOf(id: string, r: Obj, orders: Doc[], currency: string, bought = true): Ask {
     if (!HELD.includes(str(r.status)) || !bought) return { kind: 'purchase_requirement', key: id, lines: [] };
     const lines = objs(r.lines).flatMap((l) => {
-        const no = Number(l.no), hits = orders.flatMap((p) => objs(p.data.lines).filter((x) => str(x.requirementId) === id && Number(x.requirementLineNo || x.no) === no && str(x.status) !== 'cancelled').map((x) => ({ cc: str(x.costCenterId) || str(l.costCenterId), cls: clsOf(x.type || l.type), amount: Number(x.total) || 0, currency: str(p.data.currency) || currency })));
+        const no = Number(l.no), hits = orders.flatMap((p) => objs(p.data.lines).filter((x) => str(x.requirementId) === id && Number(x.requirementLineNo || x.no) === no && str(x.status) !== 'cancelled').map((x) => ({ cc: str(x.costCenterId) || str(l.costCenterId), cls: clsOf(x.type || l.type), amount: Number(x.heldTotal ?? x.total) || 0, currency: str(p.data.currency) || currency })));
         return hits.length ? hits : [{ cc: str(l.costCenterId), cls: clsOf(l.type), amount: Number(l.budget) || 0, currency }];
     });
     return { kind: 'purchase_requirement', key: id, lines: lines.filter((x) => x.cc && x.amount > 0) };
@@ -99,7 +99,7 @@ async function placedOrders(orgId: string, without = ''): Promise<Doc[]> {
 export async function orderReserve(orgId: string, poId: string, po: Obj, currency: string): Promise<Reserved> {
     const base = baseOf(poId), orders = [...(await placedOrders(orgId, base)), { id: poId, data: po } as unknown as Doc], ids = Array.from(new Set(objs(po.lines).map((l) => str(l.requirementId)).filter(Boolean))), asks: Ask[] = [];
     for (const id of ids) { const r = await getDoc(`organizations/${orgId}/procurement_requirements/${id}`); if (r) asks.push(askOf(id, r.data, orders, currency)); }
-    const own = objs(po.lines).filter((l) => !str(l.requirementId) && (Number(l.total) || 0) > 0).map((l) => ({ cc: str(l.costCenterId), cls: clsOf(l.type), amount: Number(l.total), currency: str(po.currency) || currency }));
+    const own = objs(po.lines).filter((l) => !str(l.requirementId) && (Number(l.heldTotal ?? l.total) || 0) > 0).map((l) => ({ cc: str(l.costCenterId), cls: clsOf(l.type), amount: Number(l.heldTotal ?? l.total), currency: str(po.currency) || currency }));
     if (own.length) asks.push({ kind: 'purchase_order', key: base, lines: own });
     return reserve(orgId, asks);
 }

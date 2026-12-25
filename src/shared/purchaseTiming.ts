@@ -57,6 +57,10 @@ export function versionDiff(before: Obj, after: Obj, currency = ''): LineChange[
         if (s(p.dateRequired) !== s(l.dateRequired)) changes.push({ label: 'Needed by', from: s(p.dateRequired) || '-', to: s(l.dateRequired) || '-' });
         if (changes.length) out.push({ no: n(l.no), item: name(l), what: 'changed', changes });
     }
+    const pa = obj(before.servicePlan), pb = obj(after.servicePlan), plan: LineChange['changes'] = [];
+    if (s(pa.termsId) !== s(pb.termsId)) plan.push({ label: 'Rate card', from: s(pa.termsId) || '-', to: s(pb.termsId) || '-' });
+    if (s(pa.end) !== s(pb.end)) plan.push({ label: 'Ends on', from: s(pa.end) || '-', to: s(pb.end) || '-' });
+    if (plan.length) out.push({ no: 0, item: 'Rates and period', what: 'changed', changes: plan });
     for (const p of a) if (!b.some((x) => n(x.no) === n(p.no))) out.push({ no: n(p.no), item: name(p), what: 'removed', changes: [] });
     return out.sort((x, y) => x.no - y.no);
 }

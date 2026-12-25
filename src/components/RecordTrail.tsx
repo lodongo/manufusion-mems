@@ -16,7 +16,7 @@ interface Trail { records: Rec[]; hidden: number; events: Ev[]; phases: string[]
 /** Screens that show one record, and what that record is. */
 const ROUTES: Array<[RegExp, string]> = [
     [/^purchase_requirements\/(REQ\d{9})/, 'PR'], [/^inventory_requirements\/(REQ\d{9})/, 'PR'], [/^procurement_quotations\/(QTN\d+)/, 'QTN'], [/^procurement_requisitions\/([A-Za-z0-9_-]+)/, 'PRQ'], [/^procurement_orders\/(PO\d+(?:-V\d+)?)/, 'PO'],
-    [/^inventory_pending_pos\/(PO\d+(?:-V\d+)?)/, 'PO'], [/^procurement_agreements\/([A-Za-z0-9_-]+)/, 'PA'], [/^procurement_vendors\/(VND[A-Za-z0-9_-]+)/, 'VEN'], [/^goods_checks\/(QIN_\d+)/, 'QIN'], [/^supplier_returns\/(RTV_\d+)/, 'RTV'], [/^emergency_purchases\/(EMG_\d+)/, 'EMG'], [/^petty_cash\/(PCV_\d+)/, 'PCV'],
+    [/^inventory_pending_pos\/(PO\d+(?:-V\d+)?)/, 'PO'], [/^procurement_agreements\/([A-Za-z0-9_-]+)/, 'PA'], [/^procurement_vendors\/(VND[A-Za-z0-9_-]+)/, 'VEN'], [/^service_terms\/(STM_\d{8})/, 'STM'], [/^service_jobs\/(SJB_\d{8})/, 'SJB'], [/^goods_checks\/(QIN_\d+)/, 'QIN'], [/^supplier_returns\/(RTV_\d+)/, 'RTV'], [/^emergency_purchases\/(EMG_\d+)/, 'EMG'], [/^petty_cash\/(PCV_\d+)/, 'PCV'],
     [/^fin_ap\/invoices\/([A-Za-z0-9_-]+)/, 'INV'], [/^fin_ap\/payments\/([A-Za-z0-9_-]+)/, 'PAY'], [/^fin_advances\/(ADV_\d+)/, 'ADV'], [/^fin_advances\/(SCN_\d+)/, 'SCN'],
     [/^stock_transfers\/(TRF\d{8})/, 'TRF'], [/^production_(?:orders|issue)\/(MO\d{8})/, 'MO'],
     [/^work_requests\/(WR\d+)/, 'WR'], [/^work_orders\/(WO\d{8}(?:_\d+)?)/, 'WO'], [/^asset_acquisition\/([A-Z]+_\d{4}_\d+)/, 'ACQ'], [/^prj_projects\/([A-Z]+_\d{4}_\d+)/, 'PRJ'], [/^assets\/([A-Za-z0-9_-]{3,})/, 'AST'],

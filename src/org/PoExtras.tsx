@@ -114,6 +114,8 @@ export interface PoLite {
     status: string;
     lines: XLine[];
     receipts: Receipt[];
+    /** An order on a rate card is paid from confirmed hours, so no value is typed here. */
+    servicePlan?: { termsId: string } | null;
     payableReady: boolean;
     ownerName: string;
     ack: { at: string; byName: string; ref: string; date: string; note: string; fileName: string; fileId: string };
@@ -257,7 +259,7 @@ export function ServicePanel({ po, onDone }: { po: PoLite; onDone: (m: string) =
         <div className='space-y-3'>
             {problem && <Alert tone='error'>{problem}</Alert>}
             {!po.payableReady && po.can.acceptService && <Alert tone='warn'>Finance has not set the payable GL account yet, so acceptance cannot post a journal. Ask the procurement setup administrator.</Alert>}
-            {po.receipts.length === 0 && <p className='text-sm text-muted'>No service has been recorded yet.</p>}
+            {po.receipts.length === 0 && !po.servicePlan && <p className='text-sm text-muted'>No service has been recorded yet.</p>}
             {po.receipts.map((r) => (
                 <Section key={r.id} title={`${r.id} · ${r.periodFrom} to ${r.periodTo}`} right={<Badge tone={tone(r.status)}>{r.status === 'submitted' ? 'Waiting for acceptance' : r.status === 'accepted' ? 'Accepted' : 'Rejected'}</Badge>}>
                     <Facts
@@ -287,7 +289,7 @@ export function ServicePanel({ po, onDone }: { po: PoLite; onDone: (m: string) =
                     )}
                 </Section>
             ))}
-            {po.can.renderService && (
+            {po.can.renderService && !po.servicePlan && (
                 <Section title='Record a service rendered'>
                     <p className='text-xs text-muted'>You asked for this service. Record what was rendered with the signed and stamped timesheet, the report and the supplier’s invoice. The owner of the cost center then accepts it.</p>
                     <Field id='sv-from' label='Rendered from *' type='date' max={todayIso()} value={from} onChange={(e) => setFrom(e.target.value)} />

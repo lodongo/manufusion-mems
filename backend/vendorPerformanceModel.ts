@@ -62,7 +62,9 @@ export function lineDelivery(po: Obj, line: Obj, day: string): LineDelivery {
     const ordered = Math.max(0, num(line.quantity));
     const sentOn = isoDay(po.sentAt) || isoDay(po.approvedAt);
     const lead = Math.max(0, num(line.leadTimeDays));
-    const promiseOn = sentOn && lead > 0 ? addDays(sentOn, lead) : isoDay(line.dateRequired);
+    // An order on a rate card runs until its last day; it is not late while it runs.
+    const until = isoDay((po.servicePlan as Obj | null)?.end);
+    const promiseOn = until ? until : sentOn && lead > 0 ? addDays(sentOn, lead) : isoDay(line.dateRequired);
     const parts = objs(po.deliveries)
         .filter((dv) => str(dv.status) !== 'reversed')
         .map((dv) => ({
@@ -81,7 +83,7 @@ export function lineDelivery(po: Obj, line: Obj, day: string): LineDelivery {
         if (!completeOn && ordered > 0 && cum >= ordered - 1e-9) completeOn = p.date;
     }
     const received = round(Math.max(cum, num(line.receivedQty)), 4);
-    const complete = ordered > 0 && received >= ordered - 1e-9;
+    const complete = ordered > 0 && (received >= ordered - 1e-9 || !!(po.finished as Obj | null)?.at);
     // An order closed without receipt records (older orders): the day it was closed stands in.
     if (complete && !completeOn) completeOn = isoDay(po.deliveredAt) || isoDay(po.updatedAt);
     let verdict: Verdict;

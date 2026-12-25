@@ -58,7 +58,7 @@ const filesPath = (orgId: string) => `organizations/${orgId}/procurement_files`;
 const financePath = (orgId: string) => `organizations/${orgId}/procurement_setup/finance`;
 const journalsPath = (orgId: string) => `organizations/${orgId}/finance_journals`;
 const JNL_ID = /^JNL\d{9}$/;
-const KIND_LABEL: Record<string, string> = { acknowledgement: 'Acknowledgement', timesheet: 'Signed and stamped timesheet', report: 'Service report', invoice: 'Supplier invoice', delivery_note: 'Delivery note', credit_note: 'Supplier credit note', advance_security: 'Advance security', inspection: 'Photo or report', petty_receipt: 'Receipt' };
+const KIND_LABEL: Record<string, string> = { acknowledgement: 'Acknowledgement', timesheet: 'Signed and stamped timesheet', report: 'Service report', invoice: 'Supplier invoice', service_terms: 'Signed service agreement', delivery_note: 'Delivery note', credit_note: 'Supplier credit note', advance_security: 'Advance security', inspection: 'Photo or report', petty_receipt: 'Receipt' };
 
 interface Upload {
     kind: string;
@@ -99,6 +99,23 @@ function journalVisible(ctx: OrgContext, j: Obj, owned: Set<string>): boolean {
     if (can(ctx, 'PRC.journal.view')) return true;
     if (objs(j.lines).some((l) => owned.has(str(l.costCenterId)))) return true;
     return [str(j.renderedBy), str(j.acceptedBy), str(j.poOwnerUid)].includes(ctx.uid);
+}
+
+/** The confirmed hours a service receipt is made from, or null when the order has no rate card. */
+async function confirmedSheets(ctx: OrgContext, po: Doc, raw: unknown, from: string, to: string) {
+    if (!str(o(po.data.servicePlan).termsId)) return null;
+    const { receiptSheets, sheetsPath } = await import('./serviceOrders'), ids = Array.from(new Set((Array.isArray(raw) ? raw : []).map(str))), used = receiptSheets(po.data);
+    if (!ids.length || ids.length > 120) throw new HttpError(400, 'Choose the confirmed hours this invoice is for.');
+    const docs = await Promise.all(ids.map((id) => (/^TMS_\d{8}$/.test(id) ? getDoc(`${sheetsPath(ctx.orgId)}/${id}`) : null))), sum = new Map<number, number>();
+    let hours = 0;
+    docs.forEach((t, i) => {
+        if (!t || str(t.data.poBase) !== baseOf(po.id) || str(t.data.status) !== 'confirmed') throw new HttpError(409, `${ids[i]} is not a confirmed timesheet of this order.`);
+        if (used.has(t.id)) throw new HttpError(409, `${t.id} is already on a service receipt.`);
+        if (str(t.data.periodFrom) < from || str(t.data.periodTo) > to) throw new HttpError(400, `${t.id} is outside the period you entered.`);
+        const no = Number(t.data.lineNo), p = o(t.data.priced);
+        sum.set(no, round((sum.get(no) ?? 0) + (Number(p.total) || 0))); hours = round(hours + (Number(p.totalHours) || 0));
+    });
+    return { ids, hours, lines: Array.from(sum, ([no, amount]) => ({ no, basis: 'amount' as ServiceBasis, qty: 0, amount, pct: 0, milestoneIds: [] as string[], what: `${ids.length} timesheet(s), ${hours} h` })) };
 }
 
 export const poFinanceRoutes = {
@@ -181,6 +198,7 @@ export const poFinanceRoutes = {
                 if (!['draft', 'validated'].includes(str(d.status))) throw new HttpError(409, 'Milestones are set before the order is confirmed for approval.');
                 const l = objs(d.lines).find((x) => Number(x.no) === no);
                 if (!l || str(l.type) !== 'service') throw new HttpError(400, 'Choose a service line of this order.');
+                if (str(o(d.servicePlan).termsId) && milestones.length) throw new HttpError(409, 'This order is paid by rate card. Remove the rate card first.');
                 return { patch: { status: 'draft', validation: null, lines: objs(d.lines).map((x) => (x === l ? { ...x, milestones } : x)) }, event: milestones.length ? 'milestones set' : 'milestones removed', note: `Line ${no}: ${milestones.map((m) => `${m.name} ${m.pct}%`).join(', ')}`.slice(0, 380), label: `Line ${no}: ${milestones.length} milestone(s)` };
             });
         }),
@@ -202,13 +220,15 @@ export const poFinanceRoutes = {
             const invoiceDate = str(ctx.body.invoiceDate);
             const invoiceAmount = Number(ctx.body.invoiceAmount);
             if (invoiceNo.length < 2 || !re.test(invoiceDate) || invoiceDate > today() || !(invoiceAmount > 0) || invoiceAmount > 1e12) throw new HttpError(400, "Enter the supplier's invoice number, date and amount.");
-            if (ctx.body.signedStamped !== true) throw new HttpError(400, 'Confirm that the timesheets and reports are signed and stamped.');
+            if (ctx.body.signedStamped !== true && !Array.isArray(ctx.body.timesheetIds)) throw new HttpError(400, 'Confirm that the timesheets and reports are signed and stamped.');
             const note = cleanText(ctx.body.note).slice(0, 400);
-            const given = objs(ctx.body.lines).map((l) => ({ no: Number(l.no), basis: (['amount', 'percent', 'milestone'].includes(str(l.basis)) ? str(l.basis) : 'quantity') as ServiceBasis, qty: Number(l.qty), amount: Number(l.amount), pct: Number(l.pct), milestoneIds: Array.isArray(l.milestoneIds) ? l.milestoneIds.map(str).slice(0, 20) : [], what: oneLine(l.what, 200) })).filter((l) => (l.basis === 'quantity' ? l.qty > 0 : l.basis === 'amount' ? l.amount > 0 : l.basis === 'percent' ? l.pct > 0 : l.milestoneIds.length > 0));
+            // An order on a rate card is paid only from confirmed hours; nobody types the value.
+            const sheets = await confirmedSheets(ctx, doc, ctx.body.timesheetIds, periodFrom, periodTo);
+            const given = sheets ? sheets.lines : objs(ctx.body.lines).map((l) => ({ no: Number(l.no), basis: (['amount', 'percent', 'milestone'].includes(str(l.basis)) ? str(l.basis) : 'quantity') as ServiceBasis, qty: Number(l.qty), amount: Number(l.amount), pct: Number(l.pct), milestoneIds: Array.isArray(l.milestoneIds) ? l.milestoneIds.map(str).slice(0, 20) : [], what: oneLine(l.what, 200) })).filter((l) => (l.basis === 'quantity' ? l.qty > 0 : l.basis === 'amount' ? l.amount > 0 : l.basis === 'percent' ? l.pct > 0 : l.milestoneIds.length > 0));
             if (!given.length) throw new HttpError(400, 'Enter how much of at least one service line was rendered.');
             const filesIn = objs(ctx.body.files).map((f) => cleanFile(f, ['timesheet', 'report', 'invoice']));
             if (filesIn.length > MAX_FILES) throw new HttpError(400, `Attach up to ${MAX_FILES} documents.`);
-            for (const k of ['timesheet', 'report', 'invoice']) if (!filesIn.some((f) => f.kind === k)) throw new HttpError(400, `Attach the ${KIND_LABEL[k].toLowerCase()}.`);
+            for (const k of sheets ? ['invoice'] : ['timesheet', 'report', 'invoice']) if (!filesIn.some((f) => f.kind === k)) throw new HttpError(400, `Attach the ${KIND_LABEL[k].toLowerCase()}.`);
             const rqIds = Array.from(new Set(objs(doc.data.lines).map((l) => str(l.requisitionId)))).filter(Boolean);
             const rqs = new Map((await Promise.all(rqIds.map((i) => getDoc(`${reqsPath(ctx.orgId)}/${i}`)))).filter((x): x is Doc => !!x).map((x) => [x.id, x]));
             return mutate(ctx, 'po', doc.id, 'service.render', async (d) => {
@@ -217,7 +237,9 @@ export const poFinanceRoutes = {
                 if ((await versionsOf(ctx.orgId, baseOf(doc.id))).some((p) => p.id !== doc.id && str(p.data.status) === 'pending_approval')) throw new HttpError(409, 'An amendment of this order is in approval. Services wait for its decision.');
                 if (periodFrom < str(d.approvedAt).slice(0, 10)) throw new HttpError(400, 'The service cannot start before the order was approved.');
                 const receipts = objs(d.receipts);
-                if (receipts.length >= 60) throw new HttpError(400, 'An order can have up to 60 service receipts.');
+                if (receipts.length >= 160) throw new HttpError(400, 'An order can have up to 160 service receipts.');
+                if (!!str(o(d.servicePlan).termsId) !== !!sheets) throw new HttpError(409, 'The way this order is paid changed. Load it again.');
+                if (sheets && receipts.some((r) => ['submitted', 'accepted'].includes(str(r.status)) && (Array.isArray(r.timesheetIds) ? r.timesheetIds.map(str) : []).some((x) => sheets.ids.includes(x)))) throw new HttpError(409, 'Some of these hours are already on another service receipt.');
                 let amount = 0;
                 const lines = given.map((g) => {
                     const l = objs(d.lines).find((x) => Number(x.no) === g.no);
@@ -254,7 +276,7 @@ export const poFinanceRoutes = {
                 const rid = `${doc.id}_S${seq}`;
                 const stored = await storeFiles(ctx, doc.id, filesIn, rid);
                 const at = nowIso();
-                const entry = { id: rid, status: 'submitted', periodFrom, periodTo, renderedBy: ctx.uid, renderedByName: nameOfUser(ctx.me), renderedAt: at, invoiceNo, invoiceDate, invoiceAmount: round(invoiceAmount), amount, lines, files: stored, signedStamped: true, note };
+                const entry = { id: rid, status: 'submitted', periodFrom, periodTo, renderedBy: ctx.uid, renderedByName: nameOfUser(ctx.me), renderedAt: at, invoiceNo, invoiceDate, invoiceAmount: round(invoiceAmount), amount, lines, files: stored, signedStamped: true, note, ...(sheets ? { timesheetIds: sheets.ids, hours: sheets.hours } : {}) };
                 return {
                     patch: { receipts: [...receipts, entry], receiptSeq: seq },
                     event: 'service rendered',
@@ -302,7 +324,7 @@ export const poFinanceRoutes = {
                 if (foreign.length && !bypass(ctx, 'prc.service.cost_center_owner')) throw new HttpError(403, `Only the owner of the cost center can accept. Line ${foreign.map((x) => x.no).join(', ')} is charged to a cost center you do not own.`);
                 if (str(r.renderedBy) === ctx.uid && !bypass(ctx, 'prc.service.acceptor_independence')) throw new HttpError(403, 'You recorded this service, so the cost center owner must be someone else.');
                 if ((ownerOf(d) === ctx.uid || str(d.createdBy) === ctx.uid) && !bypass(ctx, 'prc.service.acceptor_independence')) throw new HttpError(403, 'You prepared this order, so someone else must accept the service.');
-                if (!objs(r.files).length || (['timesheet', 'report', 'invoice'] as const).some((k) => !objs(r.files).some((f) => str(f.kind) === k)) || r.signedStamped !== true) throw new HttpError(409, 'The signed timesheet, report and invoice are not all attached.');
+                if (!objs(r.files).length || ((Array.isArray(r.timesheetIds) && r.timesheetIds.length ? ['invoice'] : ['timesheet', 'report', 'invoice'])).some((k) => !objs(r.files).some((f) => str(f.kind) === k)) || r.signedStamped !== true) throw new HttpError(409, 'The signed timesheet, report and invoice are not all attached.');
                 // Mandatory: the cost center owner verifies the cost center and GL account of every accepted line as it stands now.
                 if (ctx.body.postingVerified !== true) throw new HttpError(400, 'Verify the cost center and GL account of every line before accepting.');
                 const verifyGaps = verificationProblems(rlines.map((x) => ({ key: String(Number(x.no)), costCenterId: ccOf(pl(Number(x.no)) ?? {}), glCode: str(pl(Number(x.no))?.glCode) })), ctx.body.posting);

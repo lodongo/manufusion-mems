@@ -77,7 +77,7 @@ export async function metaList(key: string): Promise<Meta[]> {
         .map((i): Meta => ({ ...i, code: str(i.code), label: str(i.label), description: str(i.description) }))
         .filter((i) => i.code && i.label);
 }
-async function allMeta() {
+export async function allMeta() {
     const [classes, sourcing, legalTypes, documents, paymentTerms, incoterms, risks] = await Promise.all([
         metaList('vendorClasses'),
         metaList('vendorSourcingChannels'),
@@ -89,7 +89,7 @@ async function allMeta() {
     ]);
     return { classes, sourcing, legalTypes, documents, paymentTerms, incoterms, risks };
 }
-type AllMeta = Awaited<ReturnType<typeof allMeta>>;
+export type AllMeta = Awaited<ReturnType<typeof allMeta>>;
 
 function pick(list: Meta[], code: string, what: string): Meta | null {
     if (!code) return null;
@@ -124,11 +124,15 @@ export function flags(ctx: OrgContext, d: Obj) {
     const approve = can(ctx, 'PRC.vendors.approve');
     const creator = str(d.createdBy) === ctx.uid;
     const touched = editorsOf(d).includes(ctx.uid) || creator;
-    const edit = manage && ((status === 'draft' && creator) || status === 'returned');
+    // While the supplier fills in its own page, nobody edits the same record here. Withdraw the invitation to take over.
+    const withSupplier = str(o(d.onboarding).status) === 'invited';
+    const edit = manage && !withSupplier && ((status === 'draft' && creator) || status === 'returned');
     return {
         edit,
         submit: edit,
         discard: status === 'draft' && creator && manage,
+        invite: manage && !!str(o(d.onboarding).email) && ((status === 'draft' && creator) || status === 'returned') ? { resend: withSupplier || str(o(d.onboarding).status) === 'withdrawn', withdraw: withSupplier, correct: str(o(d.onboarding).status) === 'sent' } : null,
+        renew: manage && ['approved', 'suspended'].includes(status),
         decide: status === 'pending_approval' && approve && !touched,
         blocked: status === 'pending_approval' && approve && touched ? 'You created or edited this vendor, so someone else must approve it.' : '',
         suspend: status === 'approved' && approve,
@@ -188,7 +192,7 @@ async function readScopes(ctx: OrgContext, raw: unknown): Promise<Array<{ kind: 
     return out;
 }
 
-async function readVendor(ctx: OrgContext, b: Obj, m: AllMeta): Promise<Obj> {
+export async function readVendor(ctx: OrgContext, b: Obj, m: AllMeta): Promise<Obj> {
     const legalName = oneLine(b.legalName, 120);
     if (legalName.length < 3) throw new HttpError(400, 'Enter the legal name of the vendor (at least 3 characters).');
     const legalType = pick(m.legalTypes, str(b.legalTypeCode), 'legal type');
@@ -280,7 +284,7 @@ async function screeningOf(orgId: string, doc: Doc) {
 const overridesOf = (d: Obj) => objs(d.overrides);
 const activeOverride = (d: Obj, typeCode: string) => overridesOf(d).some((x) => str(x.typeCode) === typeCode && x.resolved !== true && str(x.expiresAt) >= today());
 
-async function currencyList(): Promise<Array<{ code: string; name: string }>> {
+export async function currencyList(): Promise<Array<{ code: string; name: string }>> {
     const doc = await getDoc('reference/currencies');
     return objs(doc?.data.items)
         .filter((c) => c.enabled !== false && /^[A-Z]{3}$/.test(str(c.code)))
@@ -341,7 +345,7 @@ async function staffAccount(ctx: OrgContext, d: Obj): Promise<string> {
     return 'This bank account is also used to pay an employee. Declare the conflict of interest and explain it, or correct the account.';
 }
 
-async function duplicateOf(ctx: OrgContext, id: string, v: Obj): Promise<string> {
+export async function duplicateOf(ctx: OrgContext, id: string, v: Obj): Promise<string> {
     const others = (await listDocs(vendorsPath(ctx.orgId))).filter((x) => x.id !== id && !['rejected', 'cancelled'].includes(str(x.data.status)));
     const pin = normalize(v.taxPin);
     const reg = normalize(v.registrationNumber);
@@ -418,6 +422,8 @@ function row(d: Obj, id: string) {
         documentCount: docs.length,
         expiringDocs: docs.filter((x) => x.expires === true && str(x.expiry) !== '' && str(x.expiry) < new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10)).length,
         createdByName: str(d.createdByName),
+        invitation: ['draft', 'returned'].includes(str(d.status)) ? ({ invited: 'With the supplier', sent: 'Sent by the supplier', withdrawn: 'Withdrawn' }[str(o(d.onboarding).status)] ?? '') : '',
+        renewalsToCheck: objs(d.renewals).filter((x) => str(x.status) === 'received').length,
         updatedAt: str(d.updatedAt),
         createdAt: str(d.createdAt),
     };
@@ -564,6 +570,8 @@ export const vendorRoutes = {
                           })
                           .map((t) => ({ code: t.code, label: t.label }))
                     : [],
+                onboarding: str(o(d.onboarding).status) ? { status: str(o(d.onboarding).status), email: str(o(d.onboarding).email), invitedAt: str(o(d.onboarding).invitedAt), expiresAt: str(o(d.onboarding).expiresAt), sentAt: str(o(d.onboarding).sentAt), sentByName: str(o(d.onboarding).sentByName), askNote: str(o(d.onboarding).askNote), double: f.edit || f.decide ? str(o(d.onboarding).double) : '' } : null,
+                renewals: objs(d.renewals).map((x) => ({ id: str(x.id), documentId: str(x.documentId), typeName: str(x.typeName), oldExpiry: str(x.oldExpiry), status: str(x.status), askedAt: str(x.askedAt), receivedAt: str(x.receivedAt), note: str(x.note), decidedByName: str(x.decidedByName), file: x.file ? { name: str(o(x.file).name), expiry: str(o(x.file).expiry) } : null })).reverse(),
                 returnReason: ['returned', 'rejected'].includes(str(d.status)) ? str(d.returnReason) : '',
                 suspendReason: str(d.status) === 'suspended' ? str(d.suspendReason) : '',
                 gaps: f.edit ? gapsOf(d, m) : [],
@@ -612,7 +620,7 @@ export const vendorRoutes = {
             if (clash) throw new HttpError(409, clash);
             return change(ctx, id, 'save', (f) => f.edit, 'You cannot change this vendor in its current status.', async (d) => {
                 const sensitive: string[] = [];
-                if (str(d.status) === 'returned') {
+                if (str(d.status) === 'returned' || str(o(d.onboarding).sentAt)) {
                     if (str(d.legalName) !== str(v.legalName)) sensitive.push('legal name');
                     if (str(d.taxPin) !== str(v.taxPin)) sensitive.push('tax PIN');
                     if (JSON.stringify(ownersOf(d)) !== JSON.stringify(ownersOf(v))) sensitive.push('owners or directors');

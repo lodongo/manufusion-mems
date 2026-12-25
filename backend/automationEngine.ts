@@ -409,16 +409,16 @@ async function executeAgreementDates(mode: 'scheduled' | 'manual', deadline: num
 const COVER_JOB_ID = 'prc.approval-cover';
 const COVER_STATE = 'system/procurement_cover_state';
 async function executeApprovalCover(mode: 'scheduled' | 'manual', deadline: number) {
-    const startedAt = nowIso(), prior = (await getDoc(COVER_STATE))?.data ?? {}, { refreshCover } = await import('./approvalCover'), { askExpiringPrices } = await import('./supplierDesk');
+    const startedAt = nowIso(), prior = (await getDoc(COVER_STATE))?.data ?? {}, { refreshCover } = await import('./approvalCover'), { askExpiringPrices } = await import('./supplierDesk'), { askEndingDocuments } = await import('./vendorOnboarding');
     const orgs = (await listDocs('organizations')).filter((o) => !['suspended', 'pending_approval', 'rejected'].includes(str(o.data.status))).map((o) => o.id).sort();
-    const cursor = str(prior.cursor), result = { organizations: 0, checked: 0, escalated: 0, delegated: 0, pricesAsked: 0, failed: 0, resumeFrom: '' };
+    const cursor = str(prior.cursor), result = { organizations: 0, checked: 0, escalated: 0, delegated: 0, pricesAsked: 0, documentsAsked: 0, failed: 0, resumeFrom: '' };
     for (const org of orgs.filter((x) => !cursor || x >= cursor)) {
         if (Date.now() > deadline - 5000) { result.resumeFrom = org; break; }
-        try { const r = await refreshCover(org, deadline - 3000); result.organizations++; result.checked += r.checked; result.escalated += r.escalated; result.delegated += r.delegated; result.pricesAsked += await askExpiringPrices(org, deadline - 3000); } catch (e) { result.failed++; console.warn('Approval cover failed', org, e); }
+        try { const r = await refreshCover(org, deadline - 3000); result.organizations++; result.checked += r.checked; result.escalated += r.escalated; result.delegated += r.delegated; result.pricesAsked += await askExpiringPrices(org, deadline - 3000); result.documentsAsked += await askEndingDocuments(org, deadline - 3000); } catch (e) { result.failed++; console.warn('Approval cover failed', org, e); }
     }
     const completedAt = nowIso();
     await writeDoc(COVER_STATE, { ...prior, lastStartedAt: startedAt, cursor: result.resumeFrom, ...(result.resumeFrom ? {} : { lastCompletedAt: completedAt }), lastResult: result, lastError: result.failed ? 'Some organizations failed; retry on the next run.' : '', lastErrorAt: result.failed ? completedAt : '' });
-    if (result.escalated || result.delegated || result.pricesAsked || result.failed) await writeDoc(`${RUNS_COL}/${startedAt.replace(/[^0-9]/g, '')}_${randomId(4)}`, { jobId: COVER_JOB_ID, mode, status: result.failed ? 'failed' : 'success', startedAt, completedAt, ...result, summary: `${result.escalated} approval(s) escalated, ${result.delegated} delegate change(s), ${result.pricesAsked} supplier(s) asked to keep prices` }, { exists: false });
+    if (result.escalated || result.delegated || result.pricesAsked || result.documentsAsked || result.failed) await writeDoc(`${RUNS_COL}/${startedAt.replace(/[^0-9]/g, '')}_${randomId(4)}`, { jobId: COVER_JOB_ID, mode, status: result.failed ? 'failed' : 'success', startedAt, completedAt, ...result, summary: `${result.escalated} approval(s) escalated, ${result.delegated} delegate change(s), ${result.pricesAsked} supplier(s) asked to keep prices` }, { exists: false });
     return result;
 }
 

@@ -10,6 +10,7 @@ import { navigate } from '../lib/route';
 import { SignedCopyButton } from './SignedCopy';
 import PriceValidity, { leftText } from './PriceValidity';
 import { Alert, Field, SelectField } from '../components/ui';
+import { PlanPanel, ServiceWork, type PlanLite } from './ServiceJobs';
 import { API, PO_BASE, RQ_BASE, money, todayIso, Facts, Section, AckPanel, ServicePanel, ReassignPanel, LinesEditor, QuotesView, VisibilitySettings, FinanceSettings, FilePick, type Receipt , VersionCheck } from './PoExtras';
 import { type Upload } from './fileTools';
 import { DeliveriesTab, DeliveryDashboard, type DPo, type DReceipt } from './PoDeliveries';
@@ -253,8 +254,8 @@ interface PoFull extends Omit<PoRow, never> {
     seesPrices: boolean;
     spec: { scopes: Array<{ kind: string; categoryName: string; subcategoryName: string }>; byName: string; at: string } | null;
     ownsCostCenter: boolean;
-    can: { edit: boolean; validate: boolean; confirm: boolean; reopen: boolean; approve: boolean; send: boolean; receive: boolean; cancel: boolean; amend: boolean; reassign: boolean; acknowledge: boolean; renderService: boolean; acceptService: boolean; budget?: boolean; advance?: boolean; returnGoods?: boolean; milestones?: boolean };
-    emergencyId?: string;
+    can: { edit: boolean; validate: boolean; confirm: boolean; servicePlan?: boolean; reopen: boolean; approve: boolean; send: boolean; receive: boolean; cancel: boolean; amend: boolean; reassign: boolean; acknowledge: boolean; renderService: boolean; acceptService: boolean; budget?: boolean; advance?: boolean; returnGoods?: boolean; milestones?: boolean };
+    emergencyId?: string; servicePlan?: PlanLite | null;
     changes: Array<{ no: number; item: string; what: string; changes: Array<{ label: string; from: string; to: string }> }>;
     supplierQuery: { at: string; byName: string; note: string } | null;
     versionUnconfirmed: boolean;
@@ -1383,6 +1384,7 @@ function OrderDetail({ id }: { id: string }) {
                         <RichTable id='prc.order.lines' tabKey='overview' columns={LINE_COLUMNS(po.currency, ['open', 'sent', 'partial', 'full'].includes(po.status))} rows={lines} rowKey={(l) => String(l.no)} empty='No lines.' fileName={`${po.number}-lines`} height='h-96' rowClassName={(l) => (po.expired && l.quoteValidUntil && l.quoteValidUntil < todayIso() ? 'bg-red-500/10' : l.agreementNumber ? 'bg-blue-500/10' : '')} />
                     </Section>
                     {po.emergencyId && <Alert tone='warn'>Bought under a declared emergency. Nothing is paid until it is ratified. <button type='button' className='min-h-11 text-brand' onClick={() => navigate(`organization_home/emergency_purchases/${po.emergencyId}`)}>Open {po.emergencyId}</button></Alert>}
+                    {isService && <PlanPanel key={po.servicePlan?.termsId ?? 'none'} poId={po.id} plan={po.servicePlan ?? null} can={!!c.servicePlan} onDone={done} />}
                     {c.milestones && lines.filter((l) => l.no).map((l) => <Milestones key={l.no} poId={po.id} line={l} onDone={done} />)}
                     {(c.advance || c.returnGoods) && (
                         <Section title='Advance and returns'>
@@ -1458,6 +1460,7 @@ function OrderDetail({ id }: { id: string }) {
             )}
             {tab === 'validation' && <ValidationView po={po} />}
             {tab === 'approval' && <ApprovalView po={po} />}
+            {tab === 'deliveries' && isService && po.servicePlan && <ServiceWork orderId={po.id} canRender={c.renderService} onDone={done} />}
             {tab === 'deliveries' && isService && <ServicePanel po={po} onDone={done} />}
             {tab === 'quotes' && po.seesQuotes && <QuotesView id={po.id} />}
             {tab === 'deliveries' && !isService && <DeliveriesTab po={po as unknown as DPo} canReceive={c.receive} receiveForm={<ReceiveForm po={po} onDone={done} />} onDone={done} />}

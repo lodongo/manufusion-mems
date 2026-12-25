@@ -22,7 +22,7 @@ const routes: Record<string, Entry> = {
  fin_assets:[Building2,'blue'], fin_approvals:[FileCheck,'green'], fin_transactions:[Workflow,'violet'],
  purchase_requirements:[ClipboardList,'blue'], material_catalog:[Package,'teal'], mnt_material_candidates:[PackagePlus,'brand'],
  service_catalog:[Briefcase,'violet'], asset_dictionary:[Building2,'blue'], procurement_vendors:[Users,'blue'],
- procurement_quotations:[Receipt,'amber'], procurement_agreements:[FileText,'violet'], procurement_srm:[BadgeCheck,'green'],
+ procurement_quotations:[Receipt,'amber'], procurement_agreements:[FileText,'violet'], procurement_srm:[BadgeCheck,'green'], service_terms:[FileText,'amber'], service_jobs:[ClipboardList,'blue'], supplier_performance:[ChartNoAxesColumn,'green'],
  procurement_requisitions:[ClipboardCheck,'teal'], procurement_orders:[ShoppingCart,'amber'], procurement_dashboard:[LayoutDashboard,'brand'],
  procurement_buyers:[Users,'blue'], warehouse_overview:[Boxes,'teal'], procurement_setup:[Settings,'blue'],
  inventory_requirements:[ClipboardList,'blue'], inventory_pending_pos:[Truck,'amber'], goods_issue:[PackageCheck,'teal'], stock_transfers:[Truck,'blue'], production_issue:[PackageCheck,'amber'], production_orders:[ClipboardList,'teal'],

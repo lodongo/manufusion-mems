@@ -837,6 +837,16 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
         if (str(s.paymentTermsCode)) add('Service level', `sla.${str(s.id)}.terms`, `${name}: payment terms`, str(po.paymentTermsCode) === str(s.paymentTermsCode) ? 'pass' : 'warn', `Order terms ${str(po.paymentTermsLabel) || '-'} against SLA terms ${str(s.paymentTermsLabel) || str(s.paymentTermsCode)}.`);
     }
 
+    // ----- Rate card -----
+    if (str(o(po.servicePlan).termsId)) {
+        const { balanceOf, planCheck, workOf } = await import('./serviceOrders'), plan = await planCheck(ctx.orgId, po);
+        if (plan) add('Service level', 'service.plan', 'Rate card and period', plan.ok ? 'pass' : 'fail', plan.text);
+        if (str(po.amendOf)) {
+            const w = await workOf(ctx.orgId, base), live = allOrders.find((p) => p.id === str(po.amendOf)), short = lines.filter((l) => { const b = balanceOf(live?.data ?? {}, Number(l.no), w.jobs, w.sheets); return (Number(l.total) || 0) + 0.005 < b.accepted + b.waiting + b.confirmed + b.reserved; });
+            add('Service level', 'service.used', 'The order still covers the released work', short.length ? 'fail' : 'pass', short.length ? `Line ${short.map((l) => l.no).join(', ')} is below what is spent or released to jobs.` : 'Every line covers what is spent and released.');
+        }
+    }
+
     // ----- Deliveries -----
     const pending = orders.filter((p) => p.id !== id && ['pending_approval', ...DELIVERING].includes(str(p.data.status)));
     let anyOpen = false;
@@ -1765,6 +1775,7 @@ export const purchaseOrderRoutes = {
                 ownerUid: ownerOf(d),
                 amendOf: str(d.amendOf),
                 emergencyId: str(o(d.emergency).id),
+                servicePlan: str(o(d.servicePlan).termsId) ? { kind: str(o(d.servicePlan).kind), termsId: str(o(d.servicePlan).termsId), termsTitle: str(o(d.servicePlan).termsTitle), start: str(o(d.servicePlan).start), end: str(o(d.servicePlan).end), entry: str(o(d.servicePlan).entry), terms: priceOk ? o(o(d.servicePlan).terms) : null } : null,
                 amendReason: str(d.amendReason),
                 changes: str(d.amendOf) && priceOk ? versionDiff(versions.find((p) => p.id === str(d.amendOf))?.data ?? d, d, str(d.currency)) : [],
                 supplierQuery: str(o(d.supplierQuery).at) ? { at: str(o(d.supplierQuery).at), byName: str(o(d.supplierQuery).byName), note: str(o(d.supplierQuery).note) } : null,
@@ -1818,7 +1829,8 @@ export const purchaseOrderRoutes = {
                     budget: mgr && editable(d) && val.budgetGap === true,
                     advance: can(ctx, 'PRC.advance.request') && ['open', 'sent'].includes(status) && !str(o(d.emergency).id),
                     returnGoods: can(ctx, 'PRC.return.request') && poType !== 'service' && deliveries.some((x) => str(x.status) !== 'reversed'),
-                    milestones: mgr && editable(d) && poType === 'service',
+                    milestones: mgr && editable(d) && poType === 'service' && !str(o(d.servicePlan).termsId),
+                    servicePlan: mgr && ['draft', 'validated'].includes(status) && poType === 'service',
                 },
                 mine: acc.owner,
             };

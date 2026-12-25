@@ -42,6 +42,8 @@ function orderStage(p: Doc, invoices: Doc[]): Stage {
         const uninvoiced = objs(d.deliveries).some((x) => str(x.status) !== 'reversed' && !str(x.invoiceId));
         return uninvoiced || !mine.length ? { ...base, at: 5, label: "Waiting for the supplier's invoice", who: 'Accounts payable', since: str(d.deliveredAt) || base.since } : { ...base, at: 6, label: 'Complete', who: '', done: true };
     }
+    const run = o(d.servicePlan);
+    if (str(run.termsId) && ['sent', 'partial'].includes(s)) return { ...base, at: 4, label: str(run.kind) === 'framework' ? `Framework order running until ${str(run.end)}` : 'Work in progress', who: str(d.vendorName) };
     if (s === 'partial') return { ...base, at: 4, label: 'Partly delivered', who: str(d.vendorName) };
     return { ...base, at: 4, label: s === 'open' ? 'Approved, to be sent to the supplier' : 'Waiting for delivery', who: s === 'open' ? str(d.ownerName) || 'Buyer' : str(d.vendorName), since: str(d.sentAt) || str(d.approvedAt) || base.since };
 }

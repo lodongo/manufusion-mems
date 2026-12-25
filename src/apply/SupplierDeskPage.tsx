@@ -7,6 +7,8 @@ import { messageOf } from '../components/screen';
 import { AccessCode, savePdf, type Issued } from '../org/SignedCopy';
 import { ConductText, GateIntro, OnlyYou, SecureFrame } from './SecureGate';
 import { FilePick } from '../org/PoExtras';
+import { SupplierWork, type WorkData } from './SupplierWork';
+import { OnboardView, RenewView, type OnboardData, type RenewItem } from './SupplierOnboard';
 import type { Upload } from '../org/fileTools';
 
 // Public page of a supplier: its purchase order, always in the version in force, or a request to keep its prices.
@@ -16,6 +18,7 @@ interface Intro { kind: string; buyer: string; supplier: string; number: string;
 interface OLine { no: number; item: string; quantity: number; unit: string; price: number; total: number; dateRequired: string; received: number }
 interface Loaded extends Omit<Intro, 'email'> {
     today: string;
+    work?: WorkData | null; onboard?: OnboardData; renew?: RenewItem[];
     order?: { id: string; ver: number; sentAt: string; currency: string; total: number; charges: Array<{ label: string; amount: number }>; grandTotal: number; paymentTerms: string; notes: string; delivered: boolean; lines: OLine[]; ack: { at: string; byName: string } | null; query: { at: string; note: string } | null; replaces: number; reason: string; changes: Array<{ no: number; item: string; what: string; changes: Array<{ label: string; from: string; to: string }> }> } | null;
     coming?: { ver: number; approved: boolean } | null;
     versions?: Array<{ id: string; ver: number; sentAt: string; current: boolean; label: string }>;
@@ -25,12 +28,14 @@ interface Loaded extends Omit<Intro, 'email'> {
 const fmt = (n: number, cur = '') => `${cur ? `${cur} ` : ''}${n.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
 const day = (v: string) => (v ? new Date(v).toLocaleDateString() : '');
 type Send = (body: Record<string, unknown>) => Promise<void>;
+/** Sends and gives the answer back; the page is read again only when asked. */
+type Post = <T>(body: Record<string, unknown>) => Promise<T>;
 
 function Who({ d, name, setName, sure, setSure, says }: { d: Loaded; name: string; setName: (v: string) => void; sure: boolean; setSure: (v: boolean) => void; says: string }) {
     return <><Field label='Your name *' value={name} maxLength={80} autoComplete='name' onChange={(e) => setName(e.target.value)} /><div className='flex min-h-11 items-center gap-3 text-sm text-ink'><Toggle label={says} checked={sure} onChange={setSure} /><span>{says} for {d.supplier}.</span></div></>;
 }
 
-function OrderView({ d, send, copy, problem, busy }: { d: Loaded; send: Send; copy: (version: string) => void; problem: string; busy: boolean }) {
+function OrderView({ d, send, post, reload, copy, problem, busy }: { d: Loaded; send: Send; post: Post; reload: () => Promise<void>; copy: (version: string) => void; problem: string; busy: boolean }) {
     const [name, setName] = useState('');
     const [sure, setSure] = useState(false);
     const [asking, setAsking] = useState(false);
@@ -64,6 +69,7 @@ function OrderView({ d, send, copy, problem, busy }: { d: Loaded; send: Send; co
                     {p.paymentTerms && <p className='text-xs text-muted'>Payment terms: {p.paymentTerms}</p>}
                     {p.notes && <p className='whitespace-pre-line text-sm text-soft'>{p.notes}</p>}
                 </section>
+                {d.work && <SupplierWork w={d.work} today={d.today} post={(b) => post({ version: p.id, ...b })} done={reload} />}
                 {!p.ack && <section className='space-y-3 rounded-2xl border border-line bg-panel p-4'>
                     <h2 className='text-sm font-semibold text-ink'>{asking ? 'Ask for a change' : `Confirm V${p.ver}`}</h2>
                     {asking && <TextArea label='What must change? *' value={note} maxLength={600} onChange={(e) => setNote(e.target.value)} />}
@@ -176,14 +182,17 @@ export default function SupplierDeskPage({ token }: { token: string }) {
     };
     const load = async (s: string) => setData(await publicPost<Loaded>(`${API}/load`, { token, session: s }));
     const send: Send = (body) => act(async () => { try { await publicPost(`${API}/answer`, { token, session, ...body }); } finally { await load(session); } });
+    const post: Post = (body) => publicPost(`${API}/answer`, { token, session, ...body }), reload = () => load(session);
     const copy = (version: string) => void act(async () => { const c = await publicPost<Issued>(`${API}/copy`, { token, session, version }); setCopied(c); await savePdf(c.data, c.name); });
     if (copied) return <SecureFrame issuer={data?.buyer ?? ''} title={`Signed copy ${copied.printId}`} footer={<Button className='w-full' onClick={() => setCopied(null)}>Back to the order</Button>}>{copied.state !== 'final' && <Alert tone='warn'>Every page is marked: {copied.mark}.</Alert>}<AccessCode code={copied.code} /><p className='text-sm text-soft'>Anyone who scans the QR code on the copy needs this code.</p></SecureFrame>;
-    if (data && session) return data.kind === 'conduct' ? <ConductView key={`${data.conduct?.signed}|${data.conduct?.answers}`} d={data} send={send} problem={error} busy={busy} onError={setError} /> : data.kind === 'order' ? <OrderView key={`${data.order?.id}|${data.order?.ack?.at}|${data.order?.query?.at}`} d={data} send={send} copy={copy} problem={error} busy={busy} /> : <PriceView key={data.price?.status} d={data} send={send} problem={error} busy={busy} />;
+    if (data && session && data.onboard) return <OnboardView key={data.onboard.status} d={data.onboard} buyer={data.buyer} supplier={data.supplier} today={data.today} post={post} reload={reload} />;
+    if (data && session && data.renew) return <RenewView items={data.renew} buyer={data.buyer} supplier={data.supplier} today={data.today} post={post} reload={reload} />;
+    if (data && session) return data.kind === 'conduct' ? <ConductView key={`${data.conduct?.signed}|${data.conduct?.answers}`} d={data} send={send} problem={error} busy={busy} onError={setError} /> : data.kind === 'order' ? <OrderView key={`${data.order?.id}|${data.order?.ack?.at}|${data.order?.query?.at}`} d={data} send={send} post={post} reload={reload} copy={copy} problem={error} busy={busy} /> : <PriceView key={data.price?.status} d={data} send={send} problem={error} busy={busy} />;
     return (
-        <SecureFrame issuer={intro?.buyer ?? 'MEMS'} title={!intro ? 'Secure page' : intro.kind === 'conduct' ? 'Supplier code of conduct' : intro.kind === 'order' ? `Purchase order ${intro.number}` : `Prices for ${intro.number}`}>
+        <SecureFrame issuer={intro?.buyer ?? 'MEMS'} title={!intro ? 'Secure page' : intro.kind === 'conduct' ? 'Supplier code of conduct' : intro.kind === 'onboard' ? 'Register as a supplier' : intro.kind === 'renew' ? 'New documents' : intro.kind === 'order' ? `Purchase order ${intro.number}` : `Prices for ${intro.number}`}>
             {error && <Alert tone='error'>{error}</Alert>}
             {!intro ? !error && <Spinner /> : <>
-                <GateIntro heading={intro.supplier}>{intro.kind === 'conduct' ? `${intro.buyer} asks its suppliers to sign its code of conduct.` : intro.kind === 'order' ? 'Here you see the order in the version in force, and confirm it.' : `${intro.buyer} asks if you can keep your prices.`} We send a one-time code to {intro.email} to make sure it is you.</GateIntro>
+                <GateIntro heading={intro.supplier}>{intro.kind === 'onboard' ? `${intro.buyer} invites you to register. Have your registration, tax and bank details ready.` : intro.kind === 'renew' ? `${intro.buyer} needs a current document from you.` : intro.kind === 'conduct' ? `${intro.buyer} asks its suppliers to sign its code of conduct.` : intro.kind === 'order' ? 'Here you see the order in the version in force, and confirm it.' : `${intro.buyer} asks if you can keep your prices.`} We send a one-time code to {intro.email} to make sure it is you.</GateIntro>
                 {!sent ? <Button className='w-full' busy={busy} onClick={() => void act(async () => { await publicPost(`${API}/code`, { token }); setSent(true); })}>Send me the code</Button> : <>
                     <Field label='Code from the email' inputMode='numeric' autoComplete='one-time-code' maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} />
                     <Button className='w-full' busy={busy} disabled={code.length !== 6} onClick={() => void act(async () => { const r = await publicPost<{ session: string }>(`${API}/verify`, { token, code }); await load(r.session); setSession(r.session); })}>Continue</Button>
