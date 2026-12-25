@@ -43,7 +43,7 @@ export function ItemsPlanner({ nodeId, lines, onChange, kinds, limit }: { nodeId
                         <Field label={`Budget (${data.currency}) *`} inputMode='decimal' value={l.budget} onChange={(e) => put(i, { budget: digits(e.target.value) })} />
                         <Field label='Needed by *' type='date' min={todayIso()} value={l.dateRequired} onChange={(e) => put(i, { dateRequired: e.target.value })} />
                     </div>
-                    <GlPicker costCenterId={nodeId} categoryCode={l.categoryCode} code={l.glCode} name={l.glName} onChange={(glCode, glName) => put(i, { glCode, glName })} />
+                    <GlPicker costCenterId={nodeId} categoryCode={l.categoryCode} type={l.type} code={l.glCode} name={l.glName} onChange={(glCode, glName) => put(i, { glCode, glName })} />
                     {l.type === 'asset' && <div className='flex min-h-11 items-center gap-3 text-sm text-ink'><Toggle label='Critical asset' checked={l.critical} onChange={(critical) => put(i, { critical })} /><span>Critical: safety, quality or production stops without it</span></div>}
                     {lineGaps(l).length > 0 && <p className='text-xs text-soft'>Still needed: {lineGaps(l).join(', ')}</p>}
                 </Section>

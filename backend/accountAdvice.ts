@@ -1,7 +1,7 @@
 import { HttpError, listDocs, str, type Doc } from './core';
 import { can } from './procurementSetup';
 import { orgRoute } from './guards';
-import { choosableAccounts, leOf, mappingOf, o, objs, unitsOf, workOrderChart, type Mapping } from './finCore';
+import { chartOf, choosableAccounts, leOf, mappingOf, objs, receiptAccount, unitsOf, workOrderChart, type Mapping } from './finCore';
 import { resolveAccountRule } from './finAccountRules';
 
 // ---------------------------------------------------------------------------
@@ -11,8 +11,9 @@ import { resolveAccountRule } from './finAccountRules';
 // ---------------------------------------------------------------------------
 
 export type AccountBasis = 'finance' | 'previous' | '';
-export interface AccountAdvice { code: string; name: string; basis: AccountBasis; why: string }
-const NONE: AccountAdvice = { code: '', name: '', basis: '', why: 'Finance has no account for this category yet.' };
+/** `fixed`: receipts post there whatever is chosen. `open`: how many accounts a person could choose from. */
+export interface AccountAdvice { code: string; name: string; basis: AccountBasis; why: string; fixed?: boolean; open?: number }
+const NONE: AccountAdvice = { code: '', name: '', basis: '', why: '' };
 
 /** The account Finance approved for this category and cost center, or none. */
 export const financeAccount = (m: Mapping, categoryCode: string, costCenterId: string) => resolveAccountRule(m.rules, 'PURCHASE', { event: 'PUR_LINE', categoryCode, costCenterId })?.account ?? '';
@@ -30,16 +31,18 @@ export function previousAccount(orders: Doc[], categoryCode: string, costCenterI
     return other;
 }
 
-export async function adviseAccount(orgId: string, q: { costCenterId: string; categoryCode: string; workOrder?: boolean; previous?: boolean }): Promise<AccountAdvice> {
+export async function adviseAccount(orgId: string, q: { costCenterId: string; categoryCode: string; type?: string; workOrder?: boolean; previous?: boolean }): Promise<AccountAdvice> {
     if (!q.costCenterId || !q.categoryCode) return NONE;
-    const { le, accounts } = q.workOrder ? await workOrderChart(orgId, [q.costCenterId]) : await choosableAccounts(orgId, q.costCenterId), by = new Map(accounts.map((a) => [a.code, a.name]));
-    const rule = financeAccount(await mappingOf(orgId, le.id), q.categoryCode, q.costCenterId);
-    if (rule && by.has(rule)) return { code: rule, name: by.get(rule)!, basis: 'finance', why: 'Set by Finance for this category.' };
+    const { le, accounts } = q.workOrder ? await workOrderChart(orgId, [q.costCenterId]) : await choosableAccounts(orgId, q.costCenterId, q.categoryCode), by = new Map(accounts.map((a) => [a.code, a.name])), map = await mappingOf(orgId, le.id), open = accounts.length;
+    const fixed = q.type && !q.workOrder ? await receiptAccount(orgId, { costCenterId: q.costCenterId, type: q.type, categoryCode: q.categoryCode }, map) : '';
+    if (fixed) return { code: fixed, name: (await chartOf(orgId, le.id)).get(fixed)?.name ?? '', basis: 'finance', fixed: true, open, why: q.type === 'asset' ? 'Account for received assets, set by Finance.' : 'Stock account, set by Finance.' };
+    const rule = financeAccount(map, q.categoryCode, q.costCenterId);
+    if (rule && by.has(rule)) return { code: rule, name: by.get(rule)!, basis: 'finance', open, why: 'Set by Finance for this category.' };
     if (q.previous !== false) {
         const code = previousAccount(await listDocs(`organizations/${orgId}/procurement_orders`), q.categoryCode, q.costCenterId, new Set(by.keys()));
-        if (code) return { code, name: by.get(code)!, basis: 'previous', why: 'Used on the last approved order of this category.' };
+        if (code) return { code, name: by.get(code)!, basis: 'previous', open, why: 'Used on the last approved order of this category.' };
     }
-    return rule ? { ...NONE, why: `Finance set account ${rule}, which is not open for this cost center.` } : NONE;
+    return { ...NONE, open, why: rule ? `Finance set account ${rule}, which is not active any more.` : open ? '' : 'Finance has not set the account for this category yet.' };
 }
 
 /** Lines charged to another account than the one Finance set, for the checks of an order. */
@@ -50,7 +53,7 @@ export async function awayFromFinance(orgId: string, lines: Array<Record<string,
         if (!le) continue;
         if (!maps.has(le.id)) maps.set(le.id, await mappingOf(orgId, le.id));
         const rule = financeAccount(maps.get(le.id)!, str(l.categoryCode), str(l.costCenterId));
-        if (rule && rule !== str(l.glCode)) out.push({ no: Number(l.no), code: str(l.glCode), rule });
+        if (rule && rule !== str(l.glCode) && str(l.glCode) !== (await receiptAccount(orgId, { costCenterId: str(l.costCenterId), type: str(l.type), categoryCode: str(l.categoryCode) }, maps.get(le.id)!))) out.push({ no: Number(l.no), code: str(l.glCode), rule });
     }
     return out;
 }
@@ -58,9 +61,9 @@ export async function awayFromFinance(orgId: string, lines: Array<Record<string,
 export const accountAdviceRoutes = {
     'POST /api/org/procurement/req/account': [
         orgRoute('org.procurement.req.account', 'PRC.case.view', async (ctx) => {
-            const costCenterId = str(ctx.body.costCenterId), categoryCode = str(ctx.body.categoryCode).slice(0, 60), workOrder = ctx.body.workOrder === true;
+            const costCenterId = str(ctx.body.costCenterId), categoryCode = str(ctx.body.categoryCode).slice(0, 60), workOrder = ctx.body.workOrder === true, type = ['material', 'service', 'asset'].includes(str(ctx.body.type)) ? str(ctx.body.type) : '';
             if (!/^[A-Za-z0-9_-]{1,128}$/.test(costCenterId)) throw new HttpError(400, 'Choose the cost center first.');
-            const a = await adviseAccount(ctx.orgId, { costCenterId, categoryCode, workOrder });
+            const a = await adviseAccount(ctx.orgId, { costCenterId, categoryCode, type, workOrder });
             return { ...a, finance: a.basis === 'finance', canSet: can(ctx, 'FIN.mapping.manage') };
         }),
     ],

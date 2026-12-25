@@ -699,7 +699,7 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
     for (const l of lines) {
         try {
             const validateGl=await linkedWorkOrderGl(ctx.orgId,l)?checkWorkOrderGl:checkChosenGl;
-            await validateGl(ctx.orgId, ccOf(l), str(l.glCode), `Line ${Number(l.no)}: `);
+            await validateGl(ctx.orgId, ccOf(l), str(l.glCode), `Line ${Number(l.no)}: `, { type: str(l.type), categoryCode: str(l.categoryCode) });
         } catch (e) {
             glBad.push(e instanceof Error ? e.message : `Line ${Number(l.no)}: GL account not allowed.`);
         }
@@ -1005,7 +1005,7 @@ async function alignPosting(ctx: OrgContext, po: Obj, given: Array<{ no: number;
         const le0 = finLeOf(units, cc0);
         const le1 = finLeOf(units, cc);
         if (!le0 || !le1 || le0.id !== le1.id) throw new HttpError(400, `Line ${g.no}: the cost center must be in the same legal entity (${le0?.code ?? '-'}) as the order line.`);
-        if (str(l.type) !== 'asset') await checkChosenGl(ctx.orgId, cc, gl, `Line ${g.no}: `);
+        if (str(l.type) !== 'asset') await checkChosenGl(ctx.orgId, cc, gl, `Line ${g.no}: `, { type: str(l.type), categoryCode: str(l.categoryCode) });
         changes.push(`line ${g.no} ${units.get(cc0)?.code ?? cc0}/${str(l.glCode)} → ${unit.code}/${gl}`);
         lines.push({ no: g.no, qty: g.qty, materialId: g.materialId, costCenterId: cc, glCode: gl });
     }

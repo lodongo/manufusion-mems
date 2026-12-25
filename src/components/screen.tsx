@@ -34,6 +34,8 @@ export function Screen({
     children,
     bodyClassName = '',
     bodyFlush = false,
+    number = false,
+    corner,
 }: {
     title: string;
     eyebrow?: string;
@@ -45,6 +47,10 @@ export function Screen({
     bodyClassName?: string;
     /** The body does not scroll or pad itself: the screen places one full-height child (a table or a scrolling grid) that scrolls on its own. */
     bodyFlush?: boolean;
+    /** The title is a document number: shown large and in full. On a phone the actions move to a row of their own, so nothing cuts it. */
+    number?: boolean;
+    /** One small control beside the title, such as print. */
+    corner?: ReactNode;
 }) {
     const frame=useRef<HTMLDivElement>(null);
     const height=useWorkspaceHeight(frame);
@@ -59,10 +65,11 @@ export function Screen({
                     )}
                     <div className='min-w-0 flex-1'>
                         {eyebrow && <p className='truncate font-mono text-xs text-brandsoft'>{eyebrow}</p>}
-                        <h1 className='truncate text-base font-semibold text-ink sm:text-lg'>{title}</h1>
+                        <h1 className={number ? 'whitespace-nowrap text-xl font-bold tabular-nums tracking-wide text-ink' : 'truncate text-base font-semibold text-ink sm:text-lg'}>{title}</h1>
                         {subtitle && <p className='truncate text-xs text-muted'>{subtitle}</p>}
                     </div>
-                    {actions && <div className='flex min-w-0 max-w-full flex-wrap items-center gap-2'>{actions}</div>}
+                    {corner && <div className='shrink-0'>{corner}</div>}
+                    {actions && <div className={number ? 'flex w-full min-w-0 items-center gap-2 empty:hidden sm:w-auto [&>button]:flex-1 sm:[&>button]:flex-none' : 'flex min-w-0 max-w-full flex-wrap items-center gap-2'}>{actions}</div>}
                 </div>
                 {toolbar&&<div className='min-w-0 max-w-full'>{toolbar}</div>}
             </header>

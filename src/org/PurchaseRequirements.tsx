@@ -7,6 +7,7 @@ import { Alert, Field, SelectField, TextArea } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
 import { Badge, Button, Spinner, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
+import { fmtDay } from './VendorOrders';
 import { Screen, Segmented, messageOf, useConfirm } from '../components/screen';
 import { downloadDataUrl } from '../lib/xlsx';
 import { SignedCopyButton } from './SignedCopy';
@@ -171,6 +172,8 @@ interface Core {
     urgency: string;
     budget: string;
     costCenterId: string;
+    /** Only Finance can open an account; the item is saved without one. */
+    glWaits?: boolean;
     glCode: string;
     glName: string;
     source: 'description' | 'warehouse' | 'catalogue';
@@ -364,31 +367,44 @@ function CostCenterPicker({ tree, value, onChange }: { tree: TreeNode[]; value: 
 // ----- GL account picker: type to search, or browse by class and category -----
 
 /** The account of a purchase. With a category it fills in what Finance set, and says so; the person can still look for another. */
-export function GlPicker({ costCenterId, code, name, onChange, categoryCode = '', workOrder }: { costCenterId: string; code: string; name: string; onChange: (code: string, name: string) => void; categoryCode?: string; workOrder?: boolean }) {
-    const [advice, setAdvice] = useState<{ code: string; why: string } | null>(null), asked = useRef(''), latest = useRef({ code, onChange });
-    latest.current = { code, onChange };
+export function GlPicker({ costCenterId, code, name, onChange, categoryCode = '', type = '', workOrder, onWait }: { costCenterId: string; code: string; name: string; onChange: (code: string, name: string) => void; categoryCode?: string; type?: string; workOrder?: boolean; /** Tells the form that only Finance can go on: no account is open here yet. */ onWait?: (waits: boolean) => void }) {
+    const [advice, setAdvice] = useState<{ code: string; name: string; why: string; finance?: boolean; fixed?: boolean; open?: number; canSet?: boolean } | null>(null), asked = useRef(''), latest = useRef({ code, onChange, onWait }), fixedCode = useRef('');
+    latest.current = { code, onChange, onWait };
     useEffect(() => {
-        const k = `${costCenterId}|${categoryCode}`;
-        if (!costCenterId || !categoryCode || asked.current === k) return;
+        const k = `${costCenterId}|${categoryCode}|${type}`;
+        if (asked.current === k) return;
+        setAdvice(null);
+        latest.current.onWait?.(false);
+        if (!costCenterId || !categoryCode) return;
         let alive = true;
-        callBackend<{ code: string; name: string; why: string }>(`${API}/account`, { costCenterId, categoryCode, workOrder })
-            .then((r) => { if (!alive) return; asked.current = k; setAdvice(r); if (r.code && !latest.current.code) latest.current.onChange(r.code, r.name); })
+        callBackend<{ code: string; name: string; why: string; finance?: boolean; fixed?: boolean; open?: number; canSet?: boolean }>(`${API}/account`, { costCenterId, categoryCode, type, workOrder })
+            .then((r) => {
+                if (!alive) return;
+                asked.current = k;
+                setAdvice(r);
+                // An account that only receipts use does not stay on a line that is charged to its own account.
+                const stale = !r.fixed && !!latest.current.code && latest.current.code === fixedCode.current;
+                fixedCode.current = r.fixed ? r.code : '';
+                if (stale) { latest.current.onChange(r.code, r.name); if (!r.code && r.open === 0) latest.current.onWait?.(true); return; }
+                if (r.code && r.code !== latest.current.code && (r.fixed || !latest.current.code)) latest.current.onChange(r.code, r.name);
+                if (!r.code && r.open === 0) { if (latest.current.code) latest.current.onChange('', ''); latest.current.onWait?.(true); }
+            })
             .catch(() => undefined);
         return () => { alive = false; };
-    }, [costCenterId, categoryCode, workOrder]);
+    }, [costCenterId, categoryCode, type, workOrder]);
     const [browse, setBrowse] = useState(false);
     const [tree, setTree] = useState<Cat[]>([]);
     useEffect(() => {
         setTree([]);
         if (!browse || !costCenterId) return;
         let alive = true;
-        callBackend<{ tree: Cat[] }>(`${API}/gl`, { costCenterId, tree: true })
+        callBackend<{ tree: Cat[] }>(`${API}/gl`, { costCenterId, purchaseCategory: categoryCode, tree: true })
             .then((r) => alive && setTree(r.tree ?? []))
             .catch(() => alive && setTree([]));
         return () => {
             alive = false;
         };
-    }, [browse, costCenterId]);
+    }, [browse, costCenterId, categoryCode]);
     const [cls, setCls] = useState('');
     const [cat, setCat] = useState('');
     const [items, setItems] = useState<Array<{ code: string; name: string }>>([]);
@@ -398,13 +414,13 @@ export function GlPicker({ costCenterId, code, name, onChange, categoryCode = ''
         setError('');
         if (!browse || !cls || !cat) return;
         let alive = true;
-        callBackend<{ items: Array<{ code: string; name: string }> }>(`${API}/gl`, { costCenterId, categoryCode: cls, subcategoryCode: cat })
+        callBackend<{ items: Array<{ code: string; name: string }> }>(`${API}/gl`, { costCenterId, purchaseCategory: categoryCode, categoryCode: cls, subcategoryCode: cat })
             .then((r) => alive && setItems(r.items))
             .catch((e) => alive && setError(messageOf(e)));
         return () => {
             alive = false;
         };
-    }, [browse, cls, cat, costCenterId]);
+    }, [browse, cls, cat, costCenterId, categoryCode]);
     if (code) {
         return (
             <div className='flex flex-wrap items-end gap-2'>
@@ -412,18 +428,30 @@ export function GlPicker({ costCenterId, code, name, onChange, categoryCode = ''
                     <span className='mb-1 block text-sm text-soft'>GL account</span>
                     <span className='flex min-h-12 items-center rounded-xl border border-line bg-panel px-3 py-1 text-sm text-ink'>{name} <span className='ml-1 font-mono text-xs text-muted'>{code}</span></span>
                 </span>
-                <button type='button' aria-label='Change GL account' onClick={() => onChange('', '')} className='flex h-12 w-12 items-center justify-center rounded-xl border border-line text-soft'>
+                {!advice?.fixed && <button type='button' aria-label='Change GL account' onClick={() => onChange('', '')} className='flex h-12 w-12 items-center justify-center rounded-xl border border-line text-soft'>
                     <X className='h-4 w-4' />
-                </button>
-                {advice && <p className='basis-full text-xs text-muted'>{advice.code === code ? advice.why : advice.code ? `Finance or an earlier order points to ${advice.code}.` : advice.why}</p>}
+                </button>}
+                {advice?.finance && <p className='basis-full text-xs text-muted'>{advice.code === code ? 'Set by Finance' : `Finance set ${advice.code} ${advice.name}`}</p>}
             </div>
         );
     }
+    if (advice && !advice.code && advice.open === 0)
+        return (
+            <div className='space-y-2'>
+                <Alert tone='warn'>Finance has not opened an account for this yet. Save the item: Finance is told, and you submit once it is open.</Alert>
+                {advice.canSet && (
+                    <div className='flex flex-wrap gap-2'>
+                        <Button variant='secondary' onClick={() => navigate('organization_home/fin_gl/mapping')}>Set the account</Button>
+                        <Button variant='secondary' onClick={() => navigate('organization_home/fin_gl/cost_centers')}>Open accounts for the cost center</Button>
+                    </div>
+                )}
+            </div>
+        );
     const subs = tree.find((c) => c.code === cls)?.subcategories ?? [];
     return (
         <div className='space-y-1'>
-            {!costCenterId && <p className='text-xs text-amber-300'>Choose the cost center first: only GL accounts approved for its legal entity can be used.</p>}
-            <Lookup label='GL account (type to search)' path={`${API}/gl`} body={{ costCenterId }} placeholder='Code or name' onPick={(i) => onChange(i.code, i.name)} />
+            {!costCenterId && <p className='text-xs text-muted'>Choose the cost center first.</p>}
+            <Lookup label='GL account (type to search)' path={`${API}/gl`} body={{ costCenterId, purchaseCategory: categoryCode }} placeholder='Code or name' onPick={(i) => onChange(i.code, i.name)} />
             <button type='button' onClick={() => setBrowse((b) => !b)} className='min-h-11 text-sm text-brand'>{browse ? 'Hide browse' : 'Browse by class and category'}</button>
             {browse && (
                 <div className='space-y-2 rounded-xl border border-line bg-page p-3'>
@@ -511,7 +539,7 @@ function AttrInput({ a, value, onChange }: { a: Attr; value: unknown; onChange: 
     }
     if (a.dataType === 'date') return <Field id={id} label={label} hint={hint} type='date' value={typeof value === 'string' ? value : ''} onChange={(e) => onChange(e.target.value)} />;
     if (a.dataType === 'country' || a.dataType === 'currency') {
-        return <Field id={id} label={label} hint={hint} maxLength={a.dataType === 'country' ? 2 : 3} value={typeof value === 'string' ? value : ''} placeholder={a.dataType === 'country' ? 'Two-letter code, for example KE' : 'Three-letter code, for example KES'} onChange={(e) => onChange(e.target.value.toUpperCase())} />;
+        return <Field id={id} label={label} hint={hint} maxLength={a.dataType === 'country' ? 2 : 3} value={typeof value === 'string' ? value : ''} placeholder={a.dataType === 'country' ? 'Two-letter code' : 'Three-letter code'} onChange={(e) => onChange(e.target.value.toUpperCase())} />;
     }
     return <Field id={id} label={label} hint={hint} placeholder={placeholder} maxLength={maxLength} value={typeof value === 'string' ? value : ''} onChange={(e) => onChange(e.target.value)} />;
 }
@@ -533,7 +561,7 @@ function stepProblems(f: Core, o: Options): Record<1 | 2 | 3, string[]> {
     else if (f.dateRequired < today()) two.push('The date required cannot be in the past.');
     if (f.budget.trim() !== '' && !(Number(f.budget) >= 0)) two.push('Enter a budget of zero or more, or leave it empty.');
     if (!f.costCenterId) three.push('Choose a cost center.');
-    if (!f.glCode) three.push('Choose a GL account.');
+    if (!f.glCode && !f.glWaits) three.push('Choose a GL account.');
     return { 1: one, 2: two, 3: three };
 }
 
@@ -564,7 +592,6 @@ function DeliverTo({ categoryCode, value, onChange }: { categoryCode: string; va
     return (
         <div className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
             <p className='text-sm font-semibold text-ink'>Deliver to warehouse</p>
-            <p className='text-xs text-muted'>Your organization buys materials only for warehouses that hold this material type.</p>
             {error && <Alert tone='error'>{error}</Alert>}
             {!categoryCode ? (
                 <Alert tone='info'>Choose the category first. The warehouses that hold it will be listed here.</Alert>
@@ -689,8 +716,9 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
                 urgency: 'medium',
                 budget: '',
                 costCenterId: prev?.costCenterId ?? o.last?.costCenterId ?? '',
-                glCode: prev?.glCode ?? o.last?.glCode ?? '',
-                glName: prev?.glName ?? o.last?.glName ?? '',
+                // Found for the category and cost center once both are known, never carried over unchecked.
+                glCode: '',
+                glName: '',
                 source: 'catalogue',
                 warehouseId: '',
                 warehouseName: '',
@@ -740,14 +768,14 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
     const back = () => navigate(`${BASE}/${id}`);
     if (!d.can.edit) {
         return (
-            <Screen title={d.id} subtitle={d.title} onBack={back}>
+            <Screen number title={d.id} subtitle={d.title} onBack={back}>
                 <Alert tone='warn'>This requirement can no longer be changed.</Alert>
             </Screen>
         );
     }
     if (!f) {
         return (
-            <Screen title={d.id} subtitle={d.title} onBack={back}>
+            <Screen number title={d.id} subtitle={d.title} onBack={back}>
                 {error ? <Alert tone='error'>{error}</Alert> : <Spinner />}
             </Screen>
         );
@@ -793,7 +821,7 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
         try {
             const s = await callBackend<Spec>(`${API}/spec`, { kind: f.type, itemCode: i.code });
             if (!s.adopted) throw new Error('That entry belongs to a category your organization has not adopted. Ask the procurement setup administrator.');
-            patch({ categoryCode: s.categoryCode, subcategoryCode: s.subcategoryCode, familyCode: s.familyCode, itemCode: s.code, itemName: s.name, requirement: f.requirement || s.name });
+            patch({ ...(s.categoryCode !== f.categoryCode ? { glCode: '', glName: '' } : {}), categoryCode: s.categoryCode, subcategoryCode: s.subcategoryCode, familyCode: s.familyCode, itemCode: s.code, itemName: s.name, requirement: f.requirement || s.name });
             setAttrs({});
         } catch (e) {
             setError(messageOf(e));
@@ -831,7 +859,6 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
             req.reload();
             if (next === 'technical') {
                 setStep(4);
-                setNotice(`Item ${r.no} is saved as a draft. Add its technical details next.`);
             } else back();
         } catch (e) {
             setError(messageOf(e));
@@ -894,9 +921,9 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
 
     return (
         <Screen
-            title={savedNo ? `Item ${savedNo}` : 'New item'}
-            eyebrow={d.id}
-            subtitle={`Step ${step} of 5 · ${steps[step - 1].label} · ${d.title}`}
+            number
+            title={d.id}
+            subtitle={`${savedNo ? `Item ${savedNo}` : 'New item'} · ${steps[step - 1].label}`}
             onBack={back}
             actions={actions}
             toolbar={
@@ -910,13 +937,13 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
 
             {step === 1 && (
                 <>
-                    <StepSection title='What do you need?' hint='The type decides which catalogue and rules apply.'>
+                    <StepSection title='What do you need?'>
                         <div role='radiogroup' aria-label='Type' className='grid gap-2 sm:grid-cols-3'>
                             {(['material', 'service', 'asset'] as Kind[]).map((k) => (
                                 <OptionCard key={k} selected={f.type === k} title={KIND_NAME[k]} text={k === 'material' ? 'Spares, consumables and stock items' : k === 'service' ? 'Work done by a supplier' : 'Equipment you will capitalise'}
                                     onSelect={() => {
                                         if (k === f.type) return;
-                                        patch({ type: k, source: k !== 'material' && f.source === 'warehouse' ? 'catalogue' : f.source, warehouseId: '', warehouseName: '', materialId: '', categoryCode: '', subcategoryCode: '', familyCode: '', itemCode: '', itemName: '', uomCategoryCode: '', uomCode: '', quantity: k === 'service' ? '1' : f.type === 'service' ? '' : f.quantity });
+                                        patch({ type: k, glCode: '', glName: '', source: k !== 'material' && f.source === 'warehouse' ? 'catalogue' : f.source, warehouseId: '', warehouseName: '', materialId: '', categoryCode: '', subcategoryCode: '', familyCode: '', itemCode: '', itemName: '', uomCategoryCode: '', uomCode: '', quantity: k === 'service' ? '1' : f.type === 'service' ? '' : f.quantity });
                                         setAttrs({});
                                     }} />
                             ))}
@@ -924,7 +951,7 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
                     </StepSection>
                     <StepSection title='Category' hint={cats.length ? undefined : `No ${KIND_NAME[f.type].toLowerCase()} categories have been adopted yet. Ask the procurement setup administrator.`}>
                         <div className='grid gap-3 sm:grid-cols-2'>
-                            <SelectField id='item-cat' label='Category' required value={f.categoryCode} error={fieldError(1, 'category')} onChange={(e) => { patch({ categoryCode: e.target.value, subcategoryCode: '', familyCode: '', itemCode: '', itemName: '' }); setAttrs({}); }}>
+                            <SelectField id='item-cat' label='Category' required value={f.categoryCode} error={fieldError(1, 'category')} onChange={(e) => { patch({ categoryCode: e.target.value, glCode: '', glName: '', subcategoryCode: '', familyCode: '', itemCode: '', itemName: '' }); setAttrs({}); }}>
                                 <option value=''>{cats.length ? 'Choose' : 'None adopted'}</option>
                                 {cats.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
                             </SelectField>
@@ -978,7 +1005,7 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
                             {tried[1] && problems[1].some((p) => p.includes('warehouse')) && <p className='text-xs text-red-400'>{problems[1].find((p) => p.includes('warehouse'))}</p>}
                         </div>
                     </StepSection>
-                    <StepSection title='Requirement' hint='One line your manager and the buyer will read first.'>
+                    <StepSection title='Requirement'>
                         <Field id='item-req' label='What is required' required value={f.requirement} maxLength={300} error={fieldError(1, 'required')} onChange={(e) => patch({ requirement: e.target.value })} placeholder='e.g. Drive-end bearing for conveyor C-12' />
                     </StepSection>
                     <OpenItems issues={shown(1)} />
@@ -1012,9 +1039,8 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
                                 <OptionCard key={u} selected={f.urgency === u} title={URGENCY_LABEL[u] ?? u} text={u === 'high' ? 'Safety, stoppage or legal deadline' : u === 'low' ? 'Can wait' : 'Normal lead time'} onSelect={() => patch({ urgency: u })} />
                             ))}
                         </div>
-                        {f.urgency === 'high' && <p className='mt-2 text-xs text-amber-400'>Keep High for work that cannot wait. Your manager and procurement see it and may question it.</p>}
                     </StepSection>
-                    <StepSection title='Budget' hint='Optional. Your own estimate for the whole item. It is not a quotation and approves no spend.'>
+                    <StepSection title='Budget' hint='Optional'>
                         <Field id='item-budget' label={`Budget${o.currency ? ` (${o.currency})` : ''}`} type='number' inputMode='decimal' min='0' step='any' value={f.budget} error={fieldError(2, 'budget')} onChange={(e) => patch({ budget: e.target.value })} />
                     </StepSection>
                     <OpenItems issues={shown(2)} />
@@ -1023,20 +1049,19 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
 
             {step === 3 && (
                 <>
-                    <StepSection title={f.type === 'material' && !o.policy.directToCostCenters ? 'Deliver to' : 'Cost center'} hint='Who receives it and carries the cost.'>
+                    <StepSection title={f.type === 'material' && !o.policy.directToCostCenters ? 'Deliver to' : 'Cost center'}>
                         {f.type === 'material' && !o.policy.directToCostCenters ? (
-                            <DeliverTo categoryCode={f.categoryCode} value={f.costCenterId} onChange={(v) => patch({ costCenterId: v })} />
+                            <DeliverTo categoryCode={f.categoryCode} value={f.costCenterId} onChange={(v) => patch({ costCenterId: v, glCode: '', glName: '' })} />
                         ) : (
-                            <CostCenterPicker tree={o.costCenterTree} value={f.costCenterId} onChange={(v) => patch({ costCenterId: v })} />
+                            <CostCenterPicker tree={o.costCenterTree} value={f.costCenterId} onChange={(v) => patch({ costCenterId: v, glCode: '', glName: '' })} />
                         )}
                         {fieldError(3, 'cost center') && <p className='mt-2 text-xs text-red-400'>{fieldError(3, 'cost center')}</p>}
                     </StepSection>
-                    <StepSection title='GL account' hint='The account this spend is booked to. Only accounts allowed for the cost center are listed.'>
-                        <GlPicker costCenterId={f.costCenterId} categoryCode={f.categoryCode} code={f.glCode} name={f.glName} onChange={(c, n) => patch({ glCode: c, glName: n })} />
+                    <StepSection title='GL account'>
+                        <GlPicker costCenterId={f.costCenterId} categoryCode={f.categoryCode} type={f.type} onWait={(glWaits) => patch({ glWaits })} code={f.glCode} name={f.glName} onChange={(c, n) => patch({ glCode: c, glName: n })} />
                         {fieldError(3, 'GL') && <p className='mt-2 text-xs text-red-400'>{fieldError(3, 'GL')}</p>}
                     </StepSection>
                     <OpenItems issues={shown(3)} />
-                    <p className='text-xs text-muted'>Saving stores this item as a draft on {d.id}. Nothing is sent until you submit the requirement.</p>
                 </>
             )}
 
@@ -1062,9 +1087,8 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
                             )}
                         </StepSection>
                     )}
-                    {!f.itemCode && <Alert tone='info'>This item is not tied to a catalogue entry, so there are no attributes. Describe it in the technical notes.</Alert>}
-                    <StepSection title='Technical notes' hint='Specification, standard, size, grade, scope of work or performance. At least 10 characters before you submit.'>
-                        <TextArea label='Technical notes' hideLabel value={technical} maxLength={2000} rows={5} onChange={(e) => setTechnical(e.target.value)} placeholder='Specifications, standard, size, grade, scope of work, performance' hint={technical.length+'/2000'+(technical.trim().length < 10 ? ' · at least 10 characters before you submit' : '')} />
+                    <StepSection title='Technical notes'>
+                        <TextArea label='Technical notes' hideLabel value={technical} maxLength={2000} rows={5} onChange={(e) => setTechnical(e.target.value)} placeholder='Specifications, standard, size, grade, scope of work, performance' hint={technical.length+'/2000'} />
                     </StepSection>
                     <StepSection title='Files for this item' hint={`PDF, JPEG or PNG, up to ${o.limits.fileKb} KB each.`}>
                         <label className='flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-line text-sm text-soft active:bg-page'>
@@ -1092,11 +1116,11 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
                     ]} />
                     <ReviewSection title='How many, when' onEdit={() => goTo(2)} items={[
                         ['Quantity', isService ? '1 service' : `${f.quantity} ${unitLabel?.symbol ?? f.uomCode}`],
-                        ['Date required', f.dateRequired ? fmtDate(f.dateRequired) : ''],
+                        ['Date required', fmtDay(f.dateRequired)],
                         ['Urgency', URGENCY_LABEL[f.urgency] ?? f.urgency],
                         ['Budget', f.budget.trim() ? money(Number(f.budget), o.currency) : 'Not given'],
                     ]} />
-                    <ReviewSection title='Charge to' onEdit={() => goTo(3)} items={[['Cost center', ccName], ['GL account', f.glCode ? `${f.glCode} ${f.glName}` : '']]} />
+                    <ReviewSection title='Charge to' onEdit={() => goTo(3)} items={[['Cost center', ccName], ['GL account', f.glCode ? `${f.glCode} ${f.glName}` : 'Waits for Finance']]} />
                     <ReviewSection title='Technical' onEdit={() => goTo(4)} items={[
                         ...attrList.filter((a) => !isBlank(attrs[a.code])).map((a) => [a.name, `${Array.isArray(attrs[a.code]) ? (attrs[a.code] as unknown[]).join(', ') : String(attrs[a.code])}${a.unit ? ` ${a.unit}` : ''}`] as [string, string]),
                         ['Technical notes', technical.trim()],
@@ -1128,11 +1152,10 @@ function NewDraft() {
         }
     };
     return (
-        <Screen title='New purchase requirement' subtitle='Start a draft, then add items one by one' onBack={() => navigate(BASE)} actions={<Button disabled={busy || title.trim().length < 3} onClick={() => void create()}>Create draft</Button>}>
+        <Screen title='New requirement' onBack={() => navigate(BASE)} actions={<Button disabled={busy || title.trim().length < 3} onClick={() => void create()}>Create draft</Button>}>
             {error && <Alert tone='error'>{error}</Alert>}
-            <Alert tone='warn'>Quotations are not accepted here. Describe the need only. After approval, procurement asks the suppliers.</Alert>
-            {options.data?.approver.problem ? <Alert tone='error'>{options.data.approver.problem}</Alert> : options.data ? <p className='text-xs text-muted'>Your immediate manager, {options.data.approver.title}, will approve this requirement.</p> : null}
-            <Field id='req-title' label='Title' value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} placeholder='For example: Spares for packing line 2' hint='The draft is private to you until you submit it. Items are saved one at a time and numbered 10, 20, 30.' />
+            {options.data?.approver.problem ? <Alert tone='error'>{options.data.approver.problem}</Alert> : null}
+            <Field id='req-title' label='Title' value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} placeholder='For example: Spares for packing line 2' />
         </Screen>
     );
 }
@@ -1152,10 +1175,10 @@ function ItemCard({ l, currency, files, onDownload, onEdit, onRemove }: { l: Ite
                 {l.itemCode ? ` · ${l.itemName || ''} (${l.itemCode})` : l.master ? ` · ${l.master.name} (${l.master.code})` : ''}
             </p>
             <p className='text-xs text-muted'>
-                {l.quantity} {l.unit} · needed by {fmtDate(l.dateRequired)}
+                {l.quantity} {l.unit} · needed by {fmtDay(l.dateRequired)}
                 {l.budget !== null && l.budget !== undefined ? ` · budget ${money(l.budget, currency)}` : ''}
             </p>
-            <p className='text-xs text-muted'>{l.costCenterCode} {l.costCenterName} · GL {l.glCode} {l.glName}</p>
+            <p className='text-xs text-muted'>{l.costCenterCode} {l.costCenterName} · GL {l.glCode ? `${l.glCode} ${l.glName}` : 'waits for Finance'}</p>
             {view.length > 0 && (
                 <dl className='grid grid-cols-1 gap-x-4 gap-y-0.5 rounded-xl border border-line bg-page p-2 text-xs sm:grid-cols-2'>
                     {view.map((a) => (
@@ -1309,13 +1332,13 @@ function Detail({ id }: { id: string }) {
 
     return (
         <Screen
+            number
             title={data.id}
-            eyebrow='Purchase requirement'
+            corner={<SignedCopyButton kind='requirement' id={data.id} compact />}
             subtitle={data.title}
             onBack={() => navigate(BASE)}
             actions={
                 <>
-                    <SignedCopyButton kind='requirement' id={data.id} compact />
                     {c.edit ? (
                     <>
                         <Button variant='secondary' disabled={data.lines.length >= (o?.limits.lines ?? 50)} onClick={() => navigate(`${BASE}/${id}/item/new`)}>
@@ -1340,12 +1363,11 @@ function Detail({ id }: { id: string }) {
             <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
                 <div className='flex flex-wrap items-center gap-2'>
                     <Badge tone={tone(data.status)}>{data.statusLabel}</Badge>
-                    {data.waitingOn && <span className='text-xs text-muted'>Waiting on {data.waitingOn}</span>}
+                    {data.waitingOn && data.status !== 'draft' && <span className='text-xs text-muted'>Waiting on {data.waitingOn}</span>}
                 </div>
-                <p className='text-xs text-muted'>
-                    Raised by {data.requester}{data.submittedAt ? ` on ${fmtDate(data.submittedAt)}` : ''} · approver {data.approverTitle || o?.approver.title || 'not set'}
-                    {total > 0 ? ` · total budget ${money(total, data.currency)}` : ''}
-                </p>
+                {(data.status !== 'draft' || total > 0) && <p className='text-xs text-muted'>
+                    {[data.status !== 'draft' && `Raised by ${data.requester}${data.submittedAt ? ` on ${fmtDate(data.submittedAt)}` : ''}`, data.status !== 'draft' && `Approver ${data.approverTitle || 'not set'}`, total > 0 && `Budget ${money(total, data.currency)}`].filter(Boolean).join(' · ')}
+                </p>}
                 {data.maintenance && (
                     <div className='space-y-1 rounded-xl bg-page p-3 text-xs text-soft'>
                         <p className='text-sm font-semibold text-ink'>
@@ -1381,8 +1403,6 @@ function Detail({ id }: { id: string }) {
                                 Save title
                             </Button>
                         )}
-                        {data.lines.length === 0 && <Alert tone='info'>Add your first item. Enter the core details and it is saved as a draft, then fill in its technical details.</Alert>}
-                        {data.lines.length > 0 && blocked && <Alert tone='warn'>Complete every item before you submit. Items that need work are marked below.</Alert>}
                     </div>
                 )}
                 {buttons.length > 0 && (
@@ -1459,7 +1479,7 @@ function Detail({ id }: { id: string }) {
 // ----- List -----
 
 const COLUMNS: Array<Column<Row>> = [
-    { key: 'id', label: 'Number', value: (r) => r.id, render: (r) => <span className='font-mono text-xs'>{r.id}</span> },
+    { key: 'id', label: 'Number', value: (r) => r.id, render: (r) => <span className='whitespace-nowrap text-sm font-bold tabular-nums text-ink'>{r.id}</span> },
     { key: 'title', label: 'Title', value: (r) => r.title },
     { key: 'status', label: 'Status', value: (r) => r.statusLabel, render: (r) => <Badge tone={tone(r.status)}>{r.statusLabel}</Badge> },
     { key: 'waiting', label: 'Waiting on', value: (r) => r.waitingOn },
@@ -1495,7 +1515,6 @@ function List() {
     return (
         <Screen
             title='Purchase requirements'
-            subtitle='Raise, approve and follow requirements'
             onBack={() => navigate('organization_home')}
             actions={
                 <Button onClick={() => navigate(`${BASE}/new`)}>
