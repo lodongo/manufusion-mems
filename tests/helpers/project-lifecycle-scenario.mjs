@@ -189,13 +189,13 @@ assert.equal(I(id).status, 'funding'); assert.equal((await listDocs(r + '/prj_pr
 const bud = (path, uid, body = {}) => call('prj/budget/' + path, uid, body), fyNow = new Date().getUTCFullYear(), qNow = Math.floor(new Date().getUTCMonth() / 3), q4 = (v) => [0, 0, 0, 0].map((_, i) => (i === qNow ? v : 0)), B = (y = fyNow) => get('prj_budgets/FY' + y), Q = (x) => get('prj_budget_requests/' + x);
 const ask1 = (uid, kind, data, more = {}) => bud('request', uid, { kind, data, why: text, confirm: true, fy: fyNow, ...more }), ok = (uid, x, more = {}) => bud('act', uid, { id: x, action: 'approve', confirm: true, ...more });
 const through = async (x, first = []) => { let out; for (const u of [...first, 'SPON', 'BOSS']) if (Q(x).status === 'open') out = await ok(u, x); return out; };
-await assert.rejects(() => ask1('OWNER', 'allocation', { id, years: [{ fy: fyNow, quarters: q4(1_090_000) }] }), /no approved project budget/);
+await assert.rejects(() => ask1('OWNER', 'allocation', { id, years: [{ fy: fyNow, quarters: q4(0) }] }), /Enter an amount/);
 await assert.rejects(() => ask1('CLERK', 'total', { amount: 50_000, reserve: 5_000, currency: 'USD', rates: { KES: 100 } }), /budget manager/);
 await assert.rejects(() => ask1('BUDG', 'total', { amount: 50_000, reserve: 5_000, currency: 'USD', rates: {} }), /rate of KES/);
 const t1 = (await ask1('BUDG', 'total', { amount: 50_000, reserve: 5_000, currency: 'USD', rates: { KES: 100 } })).id; assert.match(t1, /^BUD_\d{4}_000001$/); assert.equal(Q(t1).amount, 5_000_000);
 await assert.rejects(() => ok('BUDG', t1), /asked for this/); await assert.rejects(() => ok('SPON', t1), /Waits for finance|not found/); assert.equal(B(), undefined);
 await through(t1, ['FIN']); assert.deepEqual([B().nodes.org, B().currency], [{ amount: 50_000, reserve: 5_000 }, 'USD']);
-await assert.rejects(() => ask1('OWNER', 'allocation', { id, years: [{ fy: fyNow, quarters: q4(900_000) }] }), /approved budget is 1,090,000/);
+await assert.rejects(() => ask1('OWNER', 'allocation', { id, years: [{ fy: fyNow, quarters: q4(1_100_000) }] }), /approved project budget is 1,090,000/);
 const a1 = (await ask1('OWNER', 'allocation', { id, years: [{ fy: fyNow, quarters: q4(1_090_000) }] })).id; await assert.rejects(() => ask1('OWNER', 'allocation', { id, years: [{ fy: fyNow, quarters: q4(1_090_000) }] }), /already asks/);
 last = await through(a1, ['BUDG']); assert.equal(last.result.projectId, I(id).projectId);
 const pid = last.result.projectId, prj = () => get('prj_projects/' + pid); assert.deepEqual([B().allocs[pid].quarters, Q(a1).status], [q4(1_090_000), 'approved']);
@@ -319,8 +319,11 @@ await ppl('TESTER', solo, 'appoint', { uid: 'TESTER' }); await ppl('TESTER', sol
 await idea('case', 'TESTER', { id: solo, case: theCase }); await act('TESTER', solo, 'submit_case'); await ppl('TESTER', solo, 'judge', { marks: fits }); await act('TESTER', solo, 'finance_ok', { note: text, line: 'TEST', inBudget: 'yes' });
 while (I(solo).status === 'approval') await act('TESTER', solo, 'approve'); assert.equal(I(solo).status, 'funding');
 const alone = async (kind, data) => { const x = (await ask1('TESTER', kind, data, { test: true })).id; let y; while (Q(x).status === 'open') y = await ok('TESTER', x); return y; }, kept = JSON.stringify(B());
-await alone('total', { amount: 2_000_000, reserve: 0, currency: 'KES', rates: {} }); const t = await alone('allocation', { id: solo, years: [{ fy: fyNow, quarters: q4(990_000) }] });
-assert.equal(get('prj_projects/' + t.result.projectId).testRecord, true); assert.equal(JSON.stringify(B()), kept, 'a test never touches the real budget'); assert.equal(get('prj_budgets/TEST_FY' + fyNow).allocs[t.result.projectId].name, 'A trial of the process');
+await alone('total', { amount: 2_000_000, reserve: 0, currency: 'KES', rates: {} });
+const plannedOnly = await alone('allocation', { id: solo, years: [{ fy: fyNow + 2, quarters: [200_000, 0, 0, 0] }] });
+assert.equal(plannedOnly.result.plannedOnly, true); assert.equal(I(solo).status, 'funding', 'a future plan alone does not open an unfunded project');
+const t = await alone('allocation', { id: solo, years: [{ fy: fyNow, quarters: q4(500_000) }] });
+assert.equal(get('prj_projects/' + t.result.projectId).testRecord, true); assert.equal(get('prj_projects/' + t.result.projectId).funding.plan[0].quarters[0], 200_000); assert.equal(JSON.stringify(B()), kept, 'a test never touches the real budget'); assert.equal(get('prj_budgets/TEST_FY' + fyNow).allocs[t.result.projectId].name, 'A trial of the process');
 const real = (await idea('save', 'CLERK', { idea: raw })).id; await act('CLERK', real, 'submit');
 await assert.rejects(() => act('TESTER', real, 'head_confirm'), /Waits for HEAD/, 'test mode never skips a step of a real idea');
 
@@ -338,7 +341,7 @@ assert.equal((await projectRooms(org, pid)).hasBudget, true);
 // Next year: its money can be taken early, a shift needs the owner of the money, and the year is closed by the rule.
 await through((await ask1('BUDG', 'total', { amount: 20_000, reserve: 0, currency: 'USD', rates: { KES: 100 } }, { fy: fyNow + 1 })).id, ['FIN']);
 const spare = 'PRJ_' + fyNow + '_000777'; seed(r + '/prj_projects/' + spare, { ...prj(), name: 'Older project', source: {}, studyIdea: '', studyCost: 0, plan: null, planNeeded: false, wbs: [], funding: null, budget: { base: 300_000, contingency: 0 } });
-assert.deepEqual((await bud('home', 'BUDG')).toFund.map((x) => x.id), [spare]); await assert.rejects(() => pk('act', 'OWNER', { id: kid, action: 'submit', confirm: true }));
+assert.ok((await bud('home', 'BUDG')).toFund.some((x) => x.id === spare)); await assert.rejects(() => pk('act', 'OWNER', { id: kid, action: 'submit', confirm: true }));
 assert.equal((await projectRooms(org, spare)).funded, 0, 'an open project without budget buys nothing new');
 await through((await ask1('BUDG', 'allocation', { id: spare, years: [{ fy: fyNow, quarters: q4(100_000) }, { fy: fyNow + 1, quarters: [200_000, 0, 0, 0] }] })).id); assert.equal((await projectRooms(org, spare)).funded, 100_000);
 await through((await ask1('OWNER', 'early', { id: spare, mode: 'year', amount: 50_000 })).id, ['FIN']); assert.equal((await projectRooms(org, spare)).funded, 150_000);

@@ -5,6 +5,9 @@ import { gzipSync } from 'node:zlib';
 import { encodeFields, toDoc, HttpError, type Doc } from '../../backend/core.ts?actual';
 const documents = new Map<string, Doc>();
 let sequence = 0;
+let listHook: { collection: string; run: () => void } | undefined;
+/** Simulate a competing write after a particular query has taken its snapshot. */
+export function afterNextList(collection: string, run: () => void) { listHook = { collection, run }; }
 export function dump() {
     return [...documents.entries()];
 }
@@ -22,9 +25,11 @@ export async function getDoc(path: string) {
     return snapshot(path);
 }
 export async function listDocs(collection: string) {
-    return [...documents.entries()]
+    const rows = [...documents.entries()]
         .filter(([p]) => p.startsWith(collection + '/') && p.split('/').length === collection.split('/').length + 1)
         .map(([, d]) => structuredClone(d));
+    if (listHook?.collection === collection) { const run = listHook.run; listHook = undefined; run(); }
+    return rows;
 }
 export async function writeDoc(path: string, data: Record<string, unknown>, condition?: { exists?: boolean; updateTime?: string }) {
     const d = documents.get(path);
