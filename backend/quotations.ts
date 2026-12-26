@@ -746,6 +746,10 @@ export const quotationRoutes = {
                 // Suppliers read on the request and the order whether a line must arrive in one delivery.
                 lines: lines.map((l) => ({ ...snapshotLine(l), partRule: ruleOf(l).partial })),
                 review: {},
+                // A project gives its suppliers the same specification and drawings.
+                ...(str(req.data.packageLot) ? { documents: objs(req.data.attachments).map((a) => ({ id: str(a.id), name: str(a.name) })) } : {}),
+                // The project wrote the criteria of its proposal with the technical specification.
+                ...(objs(o(req.data.rfpDraft).criteria).length ? { rfp: { criteria: o(req.data.rfpDraft).criteria, why: ['The project asks for a full proposal'] } } : {}),
                 invites: [],
                 quotes: [],
                 signs: [],

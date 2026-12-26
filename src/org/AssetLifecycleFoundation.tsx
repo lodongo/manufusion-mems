@@ -3,7 +3,7 @@ import SubmoduleHeader from '../components/SubmoduleHeader';
 import AssetLifecycleDashboard from './AssetLifecycleDashboard';
 import AssetLifecycleSetup from './AssetLifecycleSetup';
 import AssetStrategyPlanning from './astPlanning/AssetStrategyPlanning';
-import AssetProjects from './astProjects/AssetProjects';
+import PlannedAssets from './PlannedAssets';
 import AssetVerification from './assetControl/Verification';
 import AssetTransfers from './assetControl/Transfers';
 import AssetsHeldForSale from './assetControl/HeldForSale';
@@ -33,7 +33,7 @@ function AssetWorkspace({ path, permissions, base, selected }: { path: string; p
     if (entry.key === 'dashboard') return <AssetLifecycleDashboard base={base}/>;
     if (entry.key === 'setup') return <AssetLifecycleSetup/>;
     if (entry.key === 'planning') return <AssetStrategyPlanning base={base}/>;
-    if (entry.key === 'acquisition') return <AssetProjects/>;
+    if (entry.key === 'planned') return <PlannedAssets selected={selected}/>;
     if (entry.key === 'verification') return <AssetVerification base={base} selected={selected}/>;
     if (entry.key === 'transfers') return <AssetTransfers base={base} selected={selected}/>;
     if (entry.key === 'held_for_sale') return <AssetsHeldForSale base={base}/>;

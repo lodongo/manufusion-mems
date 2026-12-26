@@ -292,6 +292,8 @@ export async function effectiveAccess(orgId: string, role: string, user: Doc, ad
         ...(expired ? [] : ['PRC.case.view']),
         // So is asking for a purchase: a person changes only their own requirements, and a manager approves each one.
         ...(expired ? [] : ['PRC.req.raise']),
+        // And raising a project idea: the department head, the committee, finance and the chart of authority decide on it.
+        ...(expired ? [] : ['PRJ.idea']),
     ]));
     const name = extras.length ? `${loaded.name} + ${extras.map((x) => x.name).join(', ')}` : loaded.name;
     return { workGroupPolicy, roleName: expired ? `${name} (expired)` : name, directPermissions, grants, permissions, expired, roleIds: [role, ...extraIds] };

@@ -1,0 +1,195 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
+import { seed, snapshot, listDocs } from './maintenance-fixture.ts';
+import { purchaseRequirementRoutes } from '../../backend/purchaseRequirements.ts';
+import { quotationRoutes } from '../../backend/quotations.ts';
+import { purchaseOrderRoutes } from '../../backend/purchaseOrders.ts';
+import { procurementRoutes } from '../../backend/procurement.ts';
+import { apRoutes } from '../../backend/accountsPayable.ts';
+import { PROCUREMENT_UNITS } from '../../backend/procurementUnits.ts';
+import { unitRuleRoutes } from '../../backend/unitRules.ts';
+import { poFinanceRoutes } from '../../backend/poFinance.ts';
+import { prjIdeaRoutes, ideaRules } from '../../backend/prjIdeas.ts';
+import { prjPackageRoutes, projectReady } from '../../backend/prjPackages.ts';
+import { prjRoutes, projectRoom } from '../../backend/prj.ts';
+import { investmentRoutes } from '../../backend/investmentPurchases.ts';
+import { assetRoutes, activeDictionary } from '../../backend/assets.ts';
+import { getAuthority } from '../../backend/procurementPolicy.ts';
+import { ADAPTERS } from '../../backend/workflowAdapters.ts';
+import { DEFAULT_RULES, caseGaps, readCase, readRules, scopeElsewhere, shareCosts, sizeOf } from '../../src/shared/projectIdeas.ts';
+
+// A project from idea to its assets: head, committee, business case, finance, approval, scope lots, purchase and cost.
+const org = 'prjlc', r = 'organizations/' + org, day = (n) => new Date(Date.now() + n * 86_400_000).toISOString(), d = (n) => day(n).slice(0, 10), byCode = (c) => PROCUREMENT_UNITS.find((u) => u.code === c), unit = byCode('UOM-20-001'), kilo = byCode('UOM-01-002');
+seed(r, { status: 'active', name: 'Company', currencyCode: 'KES', modules: { PRC: true, FIN: true, INV: true, PRJ: true, AST: true } });
+seed(r + '/structure/LE01', { level: 'legal_entity', code: 'LE01', name: 'Entity', parentId: '', status: 'active', attributes: { currencyCode: 'KES' } });
+seed(r + '/structure/DP01', { level: 'department', code: 'DP01', name: 'Packing', parentId: 'LE01', status: 'active', managerUid: 'HEAD', attributes: {} });
+for (const c of ['CC01', 'WH01', 'WH02']) seed(r + '/structure/' + c, { level: 'cost_center', code: c, name: 'Center ' + c, parentId: 'DP01', status: 'active', attributes: c[0] === 'W' ? { costType: 'WHS' } : {} });
+for (const w of ['WH01', 'WH02']) seed(r + '/warehouses/' + w, { name: w, materialCategoryCodes: ['FAST'], status: 'active' });
+seed('reference/currencies', { ratesUpdatedAt: day(0), items: [{ code: 'KES', name: 'Shilling', unitsPerUsd: 130 }] });
+const PERMS = { CLERK: ['PRJ.view'], HEAD: [], MEM1: ['PRJ.committee'], MEM2: ['PRJ.committee'], CHAIR: ['PRJ.committee', 'PRJ.portfolio'], OWNER: ['PRJ.manage', 'PRJ.view'], TECH: ['PRJ.technical', 'PRJ.view'], FIN: ['PRJ.finance', 'PRJ.view', 'AST.value.view'], SPON: ['PRJ.approve', 'PRJ.view', 'AST.value.approve'], TESTER: ['*'], ASSET: ['AST.view', 'AST.create', 'AST.value.manage', 'AST.value.view'], BOSS: ['PRC.req.approve'], BUYER: ['PRC.req.acknowledge', 'PRC.req.viewall', 'PRC.quotes.view', 'PRC.quotes.manage', 'PRC.po.view', 'PRC.po.manage'], SETUP: ['PRC.setup.view', 'PRC.setup.manage'], STORE: ['PRC.po.view', 'PRC.po.receive', 'PRC.po.viewall', 'INV.receive'], STEWARD: ['PRC.materials.manage'] };
+for (const p of Object.values(PERMS)) p.push('PRC.case.view', 'PRC.req.raise', 'PRJ.idea');
+for (const u of Object.keys(PERMS)) seed('users/' + u, { orgId: org, firstName: u, email: u + '@x.test', status: 'active', assignments: [{ type: 'primary', nodeId: 'LE01', positionCode: ['BOSS', 'SPON'].includes(u) ? 'ROL_B' : u === 'STEWARD' ? 'ROL_S' : 'ROL_A' }] });
+seed(r + '/positions/ROL_A', { title: 'Clerk', parentCode: 'ROL_B' }); seed(r + '/positions/ROL_B', { title: 'Manager' }); seed(r + '/positions/ROL_S', { title: 'Data steward' });
+const code = ['1500', '1590', '2150', '6100'];
+for (const c of code) seed(`${r}/fin_accounts/LE01__${c}`, { leId: 'LE01', code: c, name: 'Account ' + c, statement: c[0] === '6' ? 'PL' : 'BS', status: 'active', postable: true });
+seed('module_workspaces/FIN/catalogs/gl_accounts', { status: 'active', version: 'f', loadedAt: 'f', sections: { items: 1 } });
+seed('module_workspaces/FIN/catalogs/gl_accounts/parts/items_0', { json: JSON.stringify(code.map((c) => ({ code: c, name: 'Account ' + c, postingMode: 'posting', normalBalance: 'debit' }))) });
+for (const c of ['CC01', 'WH01', 'WH02']) seed(r + '/fin_cc/' + c, { leId: 'LE01', status: 'open', glConfigured: true, allowedGl: code, budgetGl: [], version: 1 });
+seed(r + '/fin_entities/LE01', { status: 'not_live', functionalCurrency: 'KES' });
+seed(r + '/fin_mapping/LE01', { roles: { GRIR: '2150', INVENTORY: '1500', ASSET_CLEARING: '1590' }, rules: [{ id: '1', event: 'PUR_LINE', role: 'PURCHASE', account: '6100', categoryCode: 'CLN', costCenterId: '', priority: 100, enabled: true }], version: 1 });
+seed(r + '/procurement_setup/policy', { directToCostCenters: true }); seed(r + '/procurement_setup/buyer_groups', { groups: [] });
+const cats = { material: [['FAST', 'Fasteners', 'NUT'], ['SEAL', 'Seals', 'RING']], service: [['CLN', 'Cleaning', 'C1']], asset: [['PLT', 'Plant', 'PUMP']] };
+for (const [k, list] of Object.entries(cats)) seed(`${r}/procurement_setup/${k}`, { version: 1, categories: list.map(([c, name, s]) => ({ code: c, name, subcategories: [{ code: s, name: s }] })) });
+const base = 'module_workspaces/PRC/catalogs/materials';
+seed(base, { status: 'active', version: 'v', sha256: 'master-test', loadedAt: 'v', sections: { categories: 1, subcategories: 1, families: 1, items: 1, attributes: 1 } });
+const part = (k, v) => seed(`${base}/parts/${k}_0`, { json: JSON.stringify(v) });
+part('categories', [{ code: 'FAST', name: 'Fasteners' }]); part('subcategories', [{ code: 'NUT', name: 'Nuts', categoryCode: 'FAST' }]); part('families', [{ code: 'LOCK', name: 'Lock nuts', categoryCode: 'FAST', subcategoryCode: 'NUT' }]);
+part('items', [{ code: 'NUT-LOCK', name: 'Lock Nut', categoryCode: 'FAST', subcategoryCode: 'NUT', familyCode: 'LOCK', attributes: ['SIZE', 'GRADE', 'FINISH'], requiredAttributes: ['SIZE', 'GRADE'] }]);
+part('attributes', [{ code: 'SIZE', name: 'Size', dataType: 'decimal' }, { code: 'GRADE', name: 'Grade', dataType: 'text' }, { code: 'FINISH', name: 'Finish', dataType: 'text' }]);
+seed('module_workspaces/PRC/metadata/unitsOfMeasure', { items: [{ code: unit.code, active: true }] });
+for (const f of ['PRC-001', 'PRC-002']) seed(r + '/workflow_registry/' + f, { enabled: true, name: f, steps: [{ mode: 'role', role: 'ROL_S' }] });
+const nut = (more) => ({ status: 'approved', categoryCode: 'FAST', subcategoryCode: 'NUT', familyCode: 'LOCK', materialCode: 'NUT-LOCK', uom: unit.code, warehouseIds: ['WH01', 'WH02'], ...more });
+seed(r + '/materials/M8', nut({ materialNumber: 'FAST000008', name: 'Lock Nut M8', attributes: { SIZE: '8', GRADE: 'A2' } }));
+seed(r + '/materials/M9', nut({ materialNumber: 'FAST000009', name: 'Lock Nut M9', attributes: { SIZE: '9', GRADE: 'A2' } }));
+
+const routes = { ...procurementRoutes, ...purchaseRequirementRoutes, ...quotationRoutes, ...purchaseOrderRoutes, ...apRoutes, ...unitRuleRoutes, ...poFinanceRoutes, ...prjRoutes, ...prjIdeaRoutes, ...prjPackageRoutes, ...investmentRoutes, ...assetRoutes };
+const ctx = (uid, body = {}) => ({ uid, orgId: org, role: uid === 'TESTER' ? 'org_super_admin' : 'x', testMode: uid === 'TESTER', bypassed: [], org: snapshot(r), me: snapshot('users/' + uid), permissions: PERMS[uid], directPermissions: PERMS[uid], grants: PERMS[uid].map((p) => ({ source: 'job', permissions: [p], nodeId: 'LE01' })), actor: { uid, email: uid + '@x.test', role: 'x', orgId: org }, meta: { ip: 't', userAgent: 't' }, body, claims: { email: uid + '@x.test' } });
+const call = (path, uid, body) => routes['POST /api/org/' + path][0](ctx(uid, body)), req = (path, uid, body) => call('procurement/req/' + path, uid, body);
+const get = (p) => snapshot(`${r}/${p}`)?.data, R = (id) => get('procurement_requirements/' + id);
+// A small verified release of the asset catalog.
+const sha = (t) => createHash('sha256').update(t, 'utf8').digest('hex'), pack = (v) => { const json = JSON.stringify(v); return { gz: gzipSync(Buffer.from(json, 'utf8')).toString('base64'), sha256: sha(json) }; }, lib = 'module_workspaces/AST/engineering_library/pointer/releases/test-release-1', index = pack({ assets: [] });
+seed('module_workspaces/AST/engineering_library/pointer', { activeReleaseId: 'test-release-1' });
+seed(lib, { verified: true, partLayout: 'standard-reference-1', libraryVersion: '1', indexGz: index.gz, indexSha: index.sha256, classCategories: ['PLT'] });
+seed(lib + '/parts/TAXONOMY', pack({ groups: [{ code: 'G1', name: 'Plant' }], categories: [{ code: 'PLT', name: 'Plant', groupCode: 'G1' }], subcategories: [], profiles: [], attributeDomains: [], attributes: [{ code: 'ATT-IDN-001', name: 'Name', dataType: 'text' }] }));
+seed(lib + '/parts/CLASSES-PLT', pack([{ code: 'PRESS', name: 'Nut press', categoryCode: 'PLT', groupCode: 'G1', attributes: ['ATT-IDN-001'] }]));
+const base2 = await getAuthority(org), band = (from, to, levels) => ({ ...base2.approval[0], from, to, approvers: levels.length, levels });
+seed(r + '/procurement_setup/authority', { ...base2, levels: base2.levels.map((l) => ({ ...l, positionCode: 'ROL_B' })), approval: [band(0, 200_000, ['L2']), band(200_000, null, ['L2', 'L3'])], version: 1 });
+PERMS.BOSS.push('PRJ.approve', 'AST.value.approve');
+const idea = (path, uid, body) => call('prj/ideas/' + path, uid, body), act = (uid, id, action, more = {}) => idea('act', uid, { id, action, confirm: true, ...more }), I = (id) => get('prj_ideas/' + id), text = 'Written with enough words to be understood';
+// ----- The rules -----
+assert.deepEqual([sizeOf(500_000, [], DEFAULT_RULES), sizeOf(5_000_000, [], DEFAULT_RULES), sizeOf(500_000, ['safety'], DEFAULT_RULES), sizeOf(30_000_000, [], DEFAULT_RULES)], ['small', 'medium', 'large', 'large']);
+assert.throws(() => readRules({ ...DEFAULT_RULES, criteria: DEFAULT_RULES.criteria.slice(1) }), /add up to/); assert.throws(() => readRules({ ...DEFAULT_RULES, largeFrom: 1 }), /above/); assert.throws(() => readRules({ ...DEFAULT_RULES, scope: DEFAULT_RULES.scope.filter((x) => x.code !== 'SL1') }), /Equipment/);
+const split = shareCosts([{ key: 'a', amount: 100, way: 'share', tag: '' }, { key: 'b', amount: 50, way: 'direct', tag: 'T2' }, { key: 'c', amount: 30, way: 'expense', tag: '' }], [{ tag: 'T1', price: 100 }, { tag: 'T2', price: 200 }]);
+assert.deepEqual([split.byAsset.map((x) => x.total), split.expensed], [[133.33, 316.67], 30]);
+await assert.rejects(() => idea('settings', 'CHAIR', {}).then(() => { throw new Error('setup needs its right'); }));
+
+// ----- Idea, department head, committee -----
+const raw = { title: 'New lock nut line', nodeId: 'CC01', problem: text, proposal: text, benefit: text, estimate: 900_000, year: new Date().getUTCFullYear(), risks: ['safety'], assets: true };
+await assert.rejects(() => idea('save', 'CLERK', { idea: { ...raw, problem: 'x' } }), /problem/);
+const { id } = await idea('save', 'CLERK', { idea: raw });
+await assert.rejects(() => act('MEM1', id, 'submit'), /not found|author/);
+await act('CLERK', id, 'submit'); assert.deepEqual([I(id).status, I(id).head.uids, I(id).size], ['head_review', ['HEAD'], 'large']);
+await assert.rejects(() => act('CLERK', id, 'head_confirm'), /Waits for HEAD/);
+await act('HEAD', id, 'head_confirm'); assert.equal(I(id).status, 'committee');
+const marks = Object.fromEntries(DEFAULT_RULES.criteria.map((c) => [c.code, 4]));
+await assert.rejects(() => act('CHAIR', id, 'promote', { ownerUid: 'OWNER' }), /not yours|scores given/);
+await act('MEM1', id, 'score', { marks, note: text });
+await assert.rejects(() => act('MEM1', id, 'score', { marks, note: text }), /1 of 2/);
+await act('MEM2', id, 'score', { marks: { ...marks, FIT: 5 }, note: text });
+await assert.rejects(() => act('CHAIR', id, 'promote', { ownerUid: 'CHAIR' }), /other than yourself/);
+await act('CHAIR', id, 'promote', { ownerUid: 'OWNER' }); assert.deepEqual([I(id).status, I(id).chair.score], ['case', 82.5]);
+
+// ----- A study before approval -----
+const study = [{ type: 'service', categoryCode: 'CLN', subcategoryCode: 'C1', source: 'description', requirement: 'Soil survey of the site', technical: text, quantity: 1, dateRequired: d(20), urgency: 'medium', budget: 100_000 }];
+await assert.rejects(() => idea('study', 'OWNER', { id, action: 'request', note: text, confirm: true, lines: [{ ...study[0], budget: 900_000 }] }), /over the/);
+await idea('study', 'OWNER', { id, action: 'request', note: text, confirm: true, lines: study });
+await assert.rejects(() => idea('study', 'OWNER', { id, action: 'approve', confirm: true }), /took part/);
+const made = await idea('study', 'SPON', { id, action: 'approve', confirm: true });
+assert.equal(R(made.requirementId).investment.kind, 'study'); assert.equal(R(made.requirementId).status, 'approved');
+
+// ----- The business case: the full path, because of the safety risk -----
+const costs = [{ code: 'SL1', amount: 600_000 }, { code: 'SL4', amount: 100_000 }, { code: 'SI3', amount: 150_000 }, { code: 'SH3', amount: 50_000 }];
+const theCase = { need: text, solution: text, outOfScope: '', risks: text, afterwards: text, costs, contingencyPct: 10, start: d(10), finish: d(200), funding: 'Own funds', sponsorUid: 'SPON', managerUid: 'OWNER', benefits: [{ description: 'Two thousand more nuts a day', target: 2000, unit: 'nuts' }],
+    options: [{ name: 'Continue as today', capex: 0, annualCost: 300_000, annualBenefit: 0, lifeYears: 10 }, { name: 'New line', capex: 900_000, annualCost: 50_000, annualBenefit: 400_000, lifeYears: 10 }], chosen: 1, optionReason: text, technical: { site: text, utilities: text, permits: text, safety: text, operation: text, feasible: 'yes' } };
+await assert.rejects(() => idea('case', 'CLERK', { id, case: theCase }), /writes the business case/);
+await idea('case', 'OWNER', { id, case: { ...theCase, technical: {} } });
+await assert.rejects(() => act('OWNER', id, 'submit_case'), /Site, space and layout/);
+await idea('case', 'OWNER', { id, case: theCase }); assert.deepEqual(I(id).budget, { works: 900_000, study: 100_000, contingency: 90_000, total: 1_090_000 });
+await act('OWNER', id, 'submit_case'); assert.equal(I(id).status, 'case_technical');
+await assert.rejects(() => act('OWNER', id, 'technical_ok', { note: text }), /technical reviewer/);
+await act('TECH', id, 'technical_ok', { note: text });
+await act('FIN', id, 'finance_return', { note: text }); assert.equal(I(id).status, 'case');
+await act('OWNER', id, 'submit_case'); await act('TECH', id, 'technical_ok', { note: text }); await act('FIN', id, 'finance_ok', { note: text, line: 'CAPEX-1', inBudget: 'yes' });
+assert.equal(I(id).status, 'approval');
+await assert.rejects(() => act('FIN', id, 'approve'), /took part/);
+let last; for (let i = 0; i < 4 && I(id).status === 'approval'; i++) last = await act(i ? 'BOSS' : 'SPON', id, 'approve');
+const pid = last.projectId, prj = () => get('prj_projects/' + pid);
+assert.equal(I(id).status, 'approved'); assert.deepEqual([prj().status, prj().phase, prj().budget.base, prj().budget.contingency, prj().sponsor.uid, prj().manager.uid], ['active', 'initiation', 1_090_000, 90_000, 'SPON', 'OWNER']);
+assert.deepEqual(prj().wbs.map((w) => [w.code, w.budget]), [['1', 700_000], ['1.1', 600_000], ['1.2', 100_000], ['2', 150_000], ['2.1', 150_000], ['3', 50_000], ['3.1', 50_000], ['4', 100_000]]);
+await idea('open-project', 'CLERK', { id }); assert.equal((await listDocs(r + '/prj_projects')).length, 1, 'the project is opened once');
+assert.equal(await projectRoom(org, pid, ''), 900_000, 'the study is spent and the contingency is kept back');
+assert.deepEqual(await projectReady(org, pid), { released: false, assetsReady: true });
+
+// ----- The planned asset -----
+const pk = (path, uid, body) => call('prj/packages/' + path, uid, body), as = (path, uid, body) => call('prj/assets/' + path, uid, body), dict = await activeDictionary(), cls = Array.from(dict.classes.values()).find((c) => c.categoryCode);
+const ask = { projectId: pid, name: 'Nut press', purpose: text, quantity: 2, categoryCode: cls.categoryCode, neededBy: d(60) };
+await assert.rejects(() => as('request', 'CLERK', ask), /project team/);
+const { id: ar } = await as('request', 'OWNER', ask);
+await assert.rejects(() => as('plan', 'ASSET', { id: ar, classCode: cls.code, spec: [] }), /technical specification/);
+const plan = await as('plan', 'ASSET', { id: ar, classCode: cls.code, spec: [{ name: 'Capacity', value: '1000', unit: 'nuts per hour' }], notes: '' });
+assert.equal(plan.tags.length, 2); assert.deepEqual([get('assets/' + plan.tags[0]).status, get('assets/' + plan.tags[0]).project.id], ['planned', pid]);
+
+// ----- The package: complete, reviewed, released, one requirement for each lot -----
+const lot = (more) => ({ covers: [], wbs: '1.1', form: 'PCF-007', method: 'PPM-003', completion: d(120), scope: 'Supply as described in the specification', spec: [{ name: 'Voltage', value: '400', unit: 'V' }], tests: 'Test at the factory and on site', lines: [], requests: [], ...more });
+const svc = (what, budget) => ({ ...study[0], requirement: what, budget, dateRequired: d(100) });
+const press = { type: 'asset', categoryCode: 'PLT', subcategoryCode: 'PUMP', source: 'description', requirement: 'Nut press', technical: '', quantity: 2, uomCode: unit.code, dateRequired: d(100), urgency: 'medium', budget: 600_000, request: 'AR-01' };
+const lots = [lot({ name: 'Nut presses', covers: ['SL1', 'SL3', 'SL5', 'SL6', 'SH4', 'SH5'], requests: ['AR-01'], lines: [press], rfp: { full: true, criteria: [{ code: 'SPEC', label: 'Meets the specification', weight: 60 }, { code: 'PLAN', label: 'Delivery plan', weight: 40 }], qualification: 'Three similar machines sold', submit: 'Drawings and test plan' } }),
+    lot({ name: 'Shipping and installation', covers: ['SL4', 'SL7', 'SI2', 'SI3', 'SI4', 'SH1', 'SH2'], wbs: '2.1', lines: [svc('Ship and install the presses', 250_000)] }), lot({ name: 'Operator training', covers: ['SH3'], wbs: '3.1', lines: [svc('Train the operators', 80_000)] })];
+const notNeeded = Object.fromEntries(['DE1', 'DE2', 'DE3', 'DE4', 'SL2', 'SI1', 'SI5', 'SI6', 'SI7'].map((c) => [c, 'Not in this project']));
+await assert.rejects(() => pk('save', 'CLERK', { projectId: pid, title: 'Complete scope', lots, notNeeded }), /project team/);
+const { id: kid } = await pk('save', 'OWNER', { projectId: pid, title: 'Complete scope', lots, notNeeded: {} }), K = () => get('prj_packages/' + kid);
+await assert.rejects(() => pk('act', 'OWNER', { id: kid, action: 'submit', confirm: true }), /say why they are not needed: Surveys/);
+await pk('save', 'OWNER', { projectId: pid, id: kid, title: 'Complete scope', lots: K().lots, notNeeded });
+await pk('file', 'OWNER', { id: kid, lot: 1, name: 'drawing.pdf', type: 'application/pdf', data: 'data:application/pdf;base64,JVBERi0xLjQK' });
+assert.ok((await pk('preview', 'OWNER', { id: kid, lot: 1 })).data.length > 2000);
+await pk('act', 'OWNER', { id: kid, action: 'submit', confirm: true });
+await assert.rejects(() => pk('act', 'OWNER', { id: kid, action: 'technical_ok', confirm: true, note: text }), /technical reviewer/); await assert.rejects(() => pk('act', 'SPON', { id: kid, action: 'release', confirm: true }), /technical reviewer/);
+await assert.rejects(() => as('plan', 'ASSET', { id: ar, spec: [], notes: text }), /no longer changes/);
+await pk('act', 'TECH', { id: kid, action: 'technical_ok', confirm: true, note: text });
+await assert.rejects(() => pk('act', 'SPON', { id: kid, action: 'release', confirm: true }), /30,000 of the approved contingency/);
+const out = await pk('act', 'SPON', { id: kid, action: 'release', confirm: true, contingency: true });
+assert.deepEqual([out.sent.length, out.problems], [3, []]); assert.equal(K().status, 'released'); assert.equal(await projectRoom(org, pid, ''), 0);
+const main = R(out.sent[0]); assert.deepEqual([main.status, main.source, main.investment.package, main.lines[0].investment.assets, main.attachments.length, main.rfpDraft.criteria.length], ['approved', 'project', kid, plan.tags, 2, 2]);
+await pk('act', 'SPON', { id: kid, action: 'release', confirm: true }).catch(() => undefined); assert.equal((await listDocs(r + '/procurement_requirements')).length, 4, 'nothing is sent twice');
+seed(`${r}/procurement_requirements/${out.sent[0]}`, { ...main, status: 'acknowledged' });
+const qtn = get('procurement_quotations/' + (await call('procurement/quotes/create', 'BUYER', { requirementId: out.sent[0], lineNos: [10] })).id);
+assert.deepEqual([qtn.rfp.criteria.length, qtn.documents.length], [2, 2], 'the proposal and the specification go on to the suppliers');
+
+// ----- Received, registered as the planned asset, and the project costs shared -----
+seed(r + '/fin_entities/LE01', { status: 'active', functionalCurrency: 'KES' }); const fy = new Date().getUTCFullYear();
+seed(`${r}/fin_years/LE01_${fy}`, { leId: 'LE01', fy, label: 'FY' + fy, start: fy + '-01-01', end: fy + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: fy + '-01-01', end: fy + '-12-31', status: 'open' }] });
+seed(r + '/fin_mapping/LE01', { ...get('fin_mapping/LE01'), roles: { GRIR: '2150', INVENTORY: '1500', ASSET_CLEARING: '1590', FIXED_ASSET: '1500' } });
+const line = (reqId) => R(reqId).lines[0], po = (n, reqId, total, more) => seed(`${r}/procurement_orders/PO0000000${n}-V1`, { number: 'PO0000000' + n, status: 'full', vendorId: 'V1', vendorName: 'Supplier', currency: 'KES', total, grandTotal: total, baseTotal: total, lines: [{ ...line(reqId), requirementId: reqId, quantity: more.qty, netUnitPrice: total / more.qty, total, receivedQty: more.qty, glCode: more.gl, costCenterId: 'CC01' }], ...more.rest });
+po(1, out.sent[0], 600_000, { qty: 2, gl: '', rest: { deliveries: [{ id: 'D1', recNo: 'REC1', status: 'posted', date: d(0), lines: [{ no: 10, qty: 2 }], posted: [{ no: 10, leId: 'LE01', qty: 2, value: 600_000 }], rates: { LE01: 1 } }] } });
+po(2, out.sent[1], 240_000, { qty: 1, gl: '6100', rest: { deliveries: [{ id: 'D1', recNo: 'REC2', kind: 'service', status: 'posted', date: d(0), lines: [{ no: 10, qty: 1 }] }], receipts: [{ id: 'S1', recNo: 'REC2', status: 'accepted', lines: [{ no: 10, qty: 1, amount: 240_000 }] }] } });
+po(3, out.sent[2], 80_000, { qty: 1, gl: '6100', rest: { deliveries: [{ id: 'D1', recNo: 'REC3', kind: 'service', status: 'posted', date: d(0), lines: [{ no: 10, qty: 1 }] }], receipts: [{ id: 'S1', recNo: 'REC3', status: 'accepted', lines: [{ no: 10, qty: 1, amount: 80_000 }] }] } });
+const rec = 'PO00000001__REC1__10', reg = await call('ast/received/register', 'ASSET', { id: rec, count: 2, classCode: cls.code, name: 'Press' });
+assert.deepEqual(reg.tags, plan.tags, 'the planned assets keep their numbers'); assert.equal(get('assets/' + plan.tags[0]).status, 'draft');
+assert.equal((await projectReady(org, pid)).assetsReady, false);
+for (const t of plan.tags) seed(r + '/assets/' + t, { ...get('assets/' + t), status: 'active' });
+assert.equal((await projectReady(org, pid)).assetsReady, true);
+await call('ast/received/capitalize', 'ASSET', { id: rec, inService: d(0), life: 10, residualPct: 0, method: 'straight_line', note: 'Used for more than one year in production' });
+for (const u of ['SPON', 'BOSS']) if (get('asset_receipts/' + rec).capital.status !== 'posted') await call('ast/received/decide', u, { id: rec, action: 'approve', confirm: true });
+const cost = (path, uid, body = {}) => call('prj/costs/' + path, uid, { id: pid, confirm: true, ...body }), view = await cost('get', 'FIN');
+assert.deepEqual(view.costs.map((c) => [c.lot, c.amount, c.suggested]), [['Shipping and installation', 240_000, 'share'], ['Operator training', 80_000, 'expense']]);
+await assert.rejects(() => cost('prepare', 'OWNER', { note: text, rows: [] }));
+await cost('prepare', 'FIN', { note: text, rows: view.costs.map((c) => ({ key: c.key, way: c.suggested })) });
+await assert.rejects(() => cost('decide', 'FIN', { action: 'approve' }));
+for (const u of ['SPON', 'BOSS']) if (get('prj_cost_shares/' + pid).status === 'approval') await cost('decide', u, { action: 'approve' });
+const j = (await listDocs(r + '/fin_journal')).map((x) => x.data).find((x) => /Project costs/.test(x.narrative));
+assert.equal(j.lines.map((l) => `${l.side}${l.glCode}:${l.amount}`).sort().join(' '), 'C6100:240000 D1500:120000 D1500:120000');
+assert.deepEqual((await listDocs(r + '/ast_records')).map((x) => [x.data.assetTag === plan.tags[0], x.data.status, x.data.data.cost]).sort(), [[false, 'approved', 420_000], [false, 'superseded', 300_000], [true, 'approved', 420_000], [true, 'superseded', 300_000]]);
+await assert.rejects(() => cost('prepare', 'FIN', { note: text, rows: view.costs.map((c) => ({ key: c.key, way: 'share' })) }), /no cost to share/);
+
+// ----- Each step reaches the right people, and a tester alone makes test records only -----
+for (const k of ['prj.idea', 'prj.package', 'prj.asset_request', 'prj.cost_share']) assert.ok(ADAPTERS.some((a) => a.key === k), k);
+const solo = (await idea('save', 'TESTER', { idea: { ...raw, title: 'A trial of the process', estimate: 1000, risks: [] } })).id; assert.equal(I(solo).testRecord, true);
+await act('TESTER', solo, 'submit'); await act('TESTER', solo, 'head_confirm'); await act('TESTER', solo, 'score', { marks, note: text }); await act('TESTER', solo, 'promote', { ownerUid: 'TESTER' });
+await idea('case', 'TESTER', { id: solo, case: { ...theCase, managerUid: 'TESTER' } }); await act('TESTER', solo, 'submit_case'); await act('TESTER', solo, 'finance_ok', { note: text, line: 'TEST', inBudget: 'yes' });
+let t; while (I(solo).status === 'approval') t = await act('TESTER', solo, 'approve'); assert.equal(get('prj_projects/' + t.projectId).testRecord, true);
+const real = (await idea('save', 'CLERK', { idea: raw })).id; await act('CLERK', real, 'submit');
+await assert.rejects(() => act('TESTER', real, 'head_confirm'), /Waits for HEAD/, 'test mode never skips a step of a real idea');
+const other = (status) => scopeElsewhere([{ id: 'A', status, lots: [{ covers: ['equipment'] }], notNeeded: { it: 'Not in this project' } }], 'B');
+assert.deepEqual(other('released'), { equipment: 'In another package', it: 'Not in this project' }, 'a further package asks only for what is not settled yet'); assert.deepEqual(other('draft'), {}); assert.deepEqual(other('cancelled'), {});
+console.log('project lifecycle scenario passed');

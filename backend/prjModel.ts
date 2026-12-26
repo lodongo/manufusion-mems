@@ -169,7 +169,9 @@ export function budgetView(p: Obj, all: Entry[]) {
     const working = r2(base - contingency + drawn + added);
     const contracts = all.filter((e) => e.type === 'contract');
     const views = contracts.filter((c) => LIVE_CONTRACT.includes(c.status)).map((c) => contractView(c, all));
-    const otherActual = r2(all.filter((e) => e.type === 'cost' && e.status === 'posted').reduce((a, e) => a + n(e.data.amount), 0));
+    // Studies bought before approval are part of the approved budget and are spent already.
+    const study = arr(p.wbs).filter((w) => s(p.studyIdea) && s(w.name) === 'Studies before approval').reduce((a, w) => a + n(w.budget), 0);
+    const otherActual = r2(study + all.filter((e) => e.type === 'cost' && e.status === 'posted').reduce((a, e) => a + n(e.data.amount), 0));
     const committed = r2(views.reduce((a, v) => a + v.revisedSum, 0));
     const actual = r2(views.reduce((a, v) => a + v.grossCertified, 0) + otherActual);
     const paid = r2(views.reduce((a, v) => a + v.paid, 0) + otherActual);
@@ -366,6 +368,7 @@ export function gateChecks(p: Obj, all: Entry[], lists: PrjLists, today: string)
         add('charter', 'Charter complete: objectives, scope, success criteria', s(ch.objectives).length >= 20 && s(ch.scope).length >= 20 && s(ch.successCriteria).length >= 10);
         add('team', 'Sponsor and project manager assigned', !!s(obj(p.sponsor).uid) && !!s(obj(p.manager).uid));
         add('wbs', 'Work breakdown structure with budgets', wbs.length > 0 && wbs.some((w) => n(w.budget) > 0));
+        if (p.released !== undefined) add('package', 'Complete scope package with Procurement', p.released === true);
     }
     if (phase === 'sourcing') add('sourced', 'A purchase recommended for award, or a contract signed', p.sourced === true || all.some((e) => (e.type === 'tender' && ['recommended', 'pending_approval', 'awarded'].includes(e.status)) || (e.type === 'contract' && ['pending_approval', 'active'].includes(e.status))));
     if (phase === 'award') {
@@ -390,6 +393,7 @@ export function gateChecks(p: Obj, all: Entry[], lists: PrjLists, today: string)
         add('score', 'Gate scorecard confirmed', scorecard('gate'));
     }
     if (phase === 'handover') {
+        if (p.assetsReady !== undefined) add('assets', 'Every asset of the project has its approved record', p.assetsReady === true);
         add('toc', 'Taking-over certificate issued', certIssued(/taking-over/i));
         add('score', 'Gate scorecard confirmed', scorecard('gate'));
     }

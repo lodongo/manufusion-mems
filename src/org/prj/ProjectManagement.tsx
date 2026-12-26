@@ -8,6 +8,8 @@ import { Decision, Panel, money } from '../astPlanning/common';
 import { DEFAULT_CONTRACTOR_WEIGHTS, DEFAULT_WEIGHTS, PROJECT_STATUSES } from '../../../backend/prjSpec';
 import ProjectView, { ProjectStatus } from './ProjectView';
 import { PortfolioDashboard } from './Dashboards';
+import Ideas from './Ideas';
+import IdeaSetup from './IdeaSetup';
 import { PRJ_SUBMODULES } from './submodules';
 import { loadProjects, loadReference, phaseName, prjCall, usable, type Reference, type Row } from './types';
 
@@ -16,6 +18,10 @@ import { loadProjects, loadReference, phaseName, prjCall, usable, type Reference
 
 
 export default function ProjectManagement({ submodule, selected }: { submodule: string; selected?: string }) {
+    // Every employee may raise an idea, so this page asks for no right to projects.
+    return submodule === 'prj_ideas' ? <Ideas id={selected} /> : <Projects submodule={submodule} selected={selected} />;
+}
+function Projects({ submodule, selected }: { submodule: string; selected?: string }) {
     const refQ = useLoad(loadReference, []);
     const [key, setKey] = useState(0);
     const [open, setOpen] = useState<string | null>(selected && /^PRJ_\d{4}_\d{6}$/.test(selected) ? selected : null);
@@ -58,12 +64,12 @@ function Register({ refData, onOpen }: { refData: Reference; onOpen: (id: string
         { key: 'pending', label: 'Awaiting approval', type: 'number', value: (r) => r.pendingApprovals },
         { key: 'cc', label: 'Cost center', value: (r) => `${r.nodeCode} ${r.nodeName}`, hidden: true },
         { key: 'sponsor', label: 'Sponsor', value: (r) => r.sponsor, hidden: true },
-        { key: 'source', label: 'Acquisition', value: (r) => r.source, hidden: true },
+        { key: 'source', label: 'Idea', value: (r) => r.source, hidden: true },
     ], [refData, cur]);
     if (q.loading && !q.data) return <Spinner />;
     if (q.error) return <Alert tone='error'>{q.error}</Alert>;
     return <RichTable id='prj.register' title='Project register' fileName='MEMS_projects' columns={cols} rows={q.data?.projects ?? []} rowKey={(r) => r.id} height='h-full' onRowClick={(r) => onOpen(r.id)}
-        mobileRecordFields={['id', 'name', 'status', 'percent', 'score']} empty='No projects yet. Projects are promoted from Asset Acquisition when an idea on the managed-project route is approved.' />;
+        mobileRecordFields={['id', 'name', 'status', 'percent', 'score']} empty='No active project yet. A project opens when the budget of an idea is approved.' />;
 }
 
 function PerformanceView({ refData }: { refData: Reference }) {
@@ -90,6 +96,7 @@ function SetupView({ refData, onSaved }: { refData: Reference; onSaved: () => vo
     const sum = (x: Record<string, string>) => Object.values(x).reduce((a, v) => a + (Number(v) || 0), 0);
     if (!refData.can.setup) return <Alert tone='info'>Setup needs the Project Management Administrator right.</Alert>;
     return <div className='space-y-3'>
+        <IdeaSetup />
         <Panel title={`Project scorecard weights · ${sum(w)}/100`} note={`Version ${s.version}${s.updatedByName ? ` · ${s.updatedByName}` : ''}`}>
             <div className='grid grid-cols-2 gap-2'>{usable(refData.lists.prjScoreDimensions).map((d) => <Field key={d.code} id={`w-${d.code}`} label={d.label} type='number' inputMode='decimal' value={w[d.code]} onChange={(e) => setW({ ...w, [d.code]: e.target.value })} />)}</div>
         </Panel>

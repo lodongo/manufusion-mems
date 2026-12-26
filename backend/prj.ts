@@ -1,4 +1,5 @@
-import { isTest } from './testRecords';
+import { isTest, testMark } from './testRecords';
+import { GROUPS, readCase } from '../src/shared/projectIdeas';
 // ---------------------------------------------------------------------------
 // Project Management (PRJ) routes.
 //
@@ -273,6 +274,43 @@ export async function createProjectFromAcquisition(ctx: OrgContext, astId: strin
     await record(ctx, 'project.create', `${id} ${str(d.name)}`, `from ${astId}; budget ${approved}`);
     return id;
 }
+// ----- Project from an approved idea -----
+
+export async function newProjectId(orgId: string): Promise<string> { const year = Number(today().slice(0, 4)); return prjNumber(year, await nextOrgCounter(orgId, `prjProject${year}`)); }
+const DISCIPLINE: Record<string, string> = { DE: 'PDS-012', SL: 'PDS-011', SI1: 'PDS-001', SI2: 'PDS-007', SI3: 'PDS-003', SI4: 'PDS-006', SI5: 'PDS-008', SI6: 'PDS-010', SI: 'PDS-001', SH: 'PDS-013' };
+/** The approved business case becomes the charter, the budget, the team and the work breakdown structure. Running it twice changes nothing. */
+export async function createProjectFromIdea(ctx: OrgContext, id: string, ideaId: string): Promise<void> {
+    const path = projPath(ctx.orgId, id), idea = await getDoc(`${root(ctx.orgId)}/prj_ideas/${ideaId}`);
+    if (!idea || str(idea.data.status) !== 'approved' || str(idea.data.projectId) !== id) throw new HttpError(409, 'This idea is not approved.');
+    if (await getDoc(path)) return;
+    const { ideaRules } = await import('./prjIdeas'), [{ rules }, lists, users] = await Promise.all([ideaRules(ctx.orgId), prjLists(), orgUsers(ctx.orgId)]);
+    const d = idea.data, c = readCase(d.case, rules.scope), b = o(d.budget), study = n(b.study), who = (uid: string) => { const u = users.find((x) => x.id === uid); return u ? { uid, name: [str(u.data.firstName), str(u.data.lastName)].filter(Boolean).join(' ') || str(u.data.email) } : null; };
+    const disc = lists.prjDisciplines.filter((x) => x.selectable).map((x) => x.code), discipline = (code: string) => [DISCIPLINE[code], DISCIPLINE[code.slice(0, 2)], disc[0]].find((x) => x && disc.includes(x)) ?? '';
+    const groups = GROUPS.map((g) => ({ g, items: c.costs.filter((x) => rules.scope.find((y) => y.code === x.code)?.group === g) })).filter((x) => x.items.length), wbs: Obj[] = [];
+    groups.forEach(({ g, items }, i) => {
+        wbs.push({ code: String(i + 1), name: g, discipline: discipline(items[0].code), parent: '', budget: r2v(items.reduce((s, x) => s + x.amount, 0)), owner: '' });
+        items.forEach((x, k) => wbs.push({ code: `${i + 1}.${k + 1}`, name: rules.scope.find((y) => y.code === x.code)?.label ?? x.code, discipline: discipline(x.code), parent: String(i + 1), budget: x.amount, owner: '', scope: x.code }));
+    });
+    if (study > 0) wbs.push({ code: String(groups.length + 1), name: 'Studies before approval', discipline: discipline('DE'), parent: '', budget: study, owner: '' });
+    const pick = c.options[c.chosen];
+    await commit(ctx, path, null, {
+        name: str(d.title), description: str(d.proposal), nodeId: str(d.nodeId), nodeCode: str(d.nodeCode), nodeName: str(d.nodeName), nodePath: `${str(d.nodeCode)} ${str(d.nodeName)}`.trim(), currency: str(d.currency), size: str(d.size), assets: d.assets === true,
+        ...testMark(ctx, false, d), source: { kind: 'idea', id: ideaId }, phase: 'initiation', status: 'active', phaseDates: { initiation: { start: today() } },
+        budget: { base: n(b.total), contingency: n(b.contingency), line: str(o(o(d.approval).finance).line) }, studyIdea: study > 0 ? ideaId : '',
+        charter: { objectives: c.need, scope: `${pick ? `Chosen option: ${pick.name}. ` : ''}${c.solution}`.slice(0, 4000), outOfScope: c.outOfScope, deliverables: c.costs.map((x) => rules.scope.find((y) => y.code === x.code)?.label ?? x.code).join('\n').slice(0, 3000),
+            successCriteria: c.benefits.map((x) => `${x.code} ${x.description}${x.target !== null ? `: ${x.target} ${x.unit}` : ''}`).join('\n').slice(0, 2000), constraints: c.technical.conditions, assumptions: '', governance: `Sponsor and project manager as approved with the business case. ${c.afterwards}`.slice(0, 2000), start: c.start, finish: c.finish },
+        sponsor: who(c.sponsorUid), manager: who(c.managerUid), team: [], wbs, schedule: { tasks: [] }, baselines: [], checklist: {}, gates: [], createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: nowIso(),
+    }, `opened from ${ideaId} after budget approval`);
+    await record(ctx, 'project.create', `${id} ${str(d.title)}`, `from ${ideaId}; budget ${n(b.total)}`);
+}
+/** The benefits promised when the project was approved, and what was confirmed since. */
+async function benefitsOf(ctx: OrgContext, p: Obj): Promise<{ list: Obj[]; scores: Record<string, number> } | null> {
+    const src = o(p.source);
+    if (str(src.kind) === 'ast') { const d = await getDoc(`${root(ctx.orgId)}/ast_projects/${str(src.id)}`); const sc = o(o(d?.data.screening).scores); return d ? { list: objs(d.data.benefits), scores: { value: (n(sc['PSC-001']) + n(sc['PSC-003'])) / 2, urgency: n(sc['PSC-002']) } } : null; }
+    if (str(src.kind) !== 'idea') return null;
+    const d = await getDoc(`${root(ctx.orgId)}/prj_ideas/${str(src.id)}`), got = o(d?.data.benefitResults), marks = objs(d?.data.scores).map((x) => o(x.marks)), mean = (k: string) => (marks.length ? marks.reduce((s, m) => s + n(m[k]), 0) / marks.length : 0);
+    return d ? { list: objs(o(d.data.case).benefits).map((x) => { const r = o(got[str(x.code)]); return { ...x, actual: r.actual ?? null, evidence: str(r.note), status: !str(r.by) ? 'PBS-001' : r.reached === true ? 'PBS-002' : 'PBS-003' }; }), scores: { value: mean('VALUE'), urgency: mean('NEED') } } : null;
+}
 async function mirror(ctx: OrgContext, p: Obj, patch: { stage?: string; status?: string; prjPhase?: string; prjStatus?: string; note: string }) {
     if (str(o(p.source).kind) !== 'ast') return;
     const { mirrorFromProject } = await import('./astProjects');
@@ -287,7 +325,7 @@ const mayBuyFor = async (ctx: OrgContext, d: Obj) => str(d.status) === 'active' 
 export async function projectsToBuyFor(ctx: OrgContext): Promise<Array<{ id: string; name: string; phase: string; manager: string; location: string }>> {
     if (o(ctx.org.data.modules).PRJ !== true) return [];
     const out: Array<{ id: string; name: string; phase: string; manager: string; location: string }> = [];
-    for (const x of await listDocs(`${root(ctx.orgId)}/prj_projects`)) if (PRJ_ID.test(x.id) && (await mayBuyFor(ctx, x.data))) out.push({ id: x.id, name: str(x.data.name), phase: str(x.data.phase), manager: str(o(x.data.manager).name), location: [str(x.data.nodeCode), str(x.data.nodeName)].filter(Boolean).join(' ') });
+    for (const x of await listDocs(`${root(ctx.orgId)}/prj_projects`)) if (PRJ_ID.test(x.id) && (!isTest(x.data) || ctx.testMode === true) && (await mayBuyFor(ctx, x.data))) out.push({ id: x.id, name: str(x.data.name), phase: str(x.data.phase), manager: str(o(x.data.manager).name), location: [str(x.data.nodeCode), str(x.data.nodeName)].filter(Boolean).join(' ') });
     return out.sort((a, b) => b.id.localeCompare(a.id));
 }
 /** What the project may still commit: its working budget less contracts, costs, and requirements on their way to an order. */
@@ -308,6 +346,13 @@ export async function projectRoom(orgId: string, id: string, exceptRequirement: 
     return r2v(Math.max(0, v.working - v.committed - v.otherActual - v.pendingContracts - had.requirements.filter((r) => !r.ordered && r.id !== exceptRequirement).reduce((s, r) => s + r.budget, 0)));
 }
 
+export async function projectBudget(orgId: string, doc: Doc) { return budgetView(doc.data, await entriesOf(orgId, doc.id)); }
+/** The sponsor releases part of the contingency approved with the project. It shows as an approved change request. */
+export async function drawContingency(ctx: OrgContext, doc: Doc, cost: number, why: string): Promise<void> {
+    const lists = await prjLists(), now = nowIso(), type = lists.prjChangeTypes.find((x) => x.selectable && /budget|cost/i.test(x.label)) ?? lists.prjChangeTypes.find((x) => x.selectable);
+    await writeEntry(ctx, doc.id, { id: '', projectId: doc.id, type: 'change', code: await newCode(ctx.orgId, doc.id, 'CHG'), status: 'approved', data: { changeType: type?.code ?? '', title: 'Contingency released by the sponsor', wbs: '', description: why, cost, days: 0, contingency: true }, createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: now, updatedBy: ctx.uid, updatedAt: now, approval: { via: 'sponsor' } }, null, 'approved', why);
+}
+
 // ----- Project view -----
 
 async function projectView(ctx: OrgContext, doc: Doc, baselineCode = '') {
@@ -326,8 +371,9 @@ async function projectView(ctx: OrgContext, doc: Doc, baselineCode = '') {
         const data = e.type === 'tender' && !open.includes(e.status) ? { ...e.data, bids: objs(e.data.bids).map((b) => ({ ...b, price: null })) } : e.data;
         return { ...e, data, history: (e.history ?? []).slice(-30), computed: computed(e, all, lists, st.contractorWeights), ...flags };
     });
+    const ready = str(o(d.source).kind) === 'idea' && ['initiation', 'handover'].includes(str(d.phase)) ? await (await import('./prjPackages')).projectReady(ctx.orgId, doc.id) : {};
     const sourced = str(d.phase) === 'sourcing' && (await (await import('./investmentPurchases')).boughtFor(ctx.orgId, 'project', doc.id)).quotations.some((q) => !!q.recommended);
-    const checks = gateChecks({ ...d, sourced }, all, lists, t);
+    const checks = gateChecks({ ...d, sourced, ...ready }, all, lists, t);
     const s = str(d.status);
     const gate = projectGateCheck(ctx, d, rt.approve), fin = projectFinanceCheck(ctx, d), rst = projectRestoreCheck(ctx, d, rt.approve);
     const test = ctx.testMode === true;
@@ -348,14 +394,13 @@ async function projectView(ctx: OrgContext, doc: Doc, baselineCode = '') {
         proposeScore: flag(rt.manage && rt.onTeam && live, rt.manage && live),
     };
     const scoreFlags = Object.fromEntries(all.filter((e) => e.type === 'scorecard').map((e) => [e.code, scoreCheck(ctx, e, d, rt.score)]));
-    const astSrc = str(o(d.source).kind) === 'ast' ? await getDoc(`${root(ctx.orgId)}/ast_projects/${str(o(d.source).id)}`) : null;
-    const bens = astSrc ? objs(astSrc.data.benefits) : [];
+    const promised = await benefitsOf(ctx, d), bens = promised?.list ?? [];
     return {
         project: { id: doc.id, ...d, history: objs(d.history).slice(-150) }, entries, budget, schedule, evm, resources, checks, rights: rt, can: can2, scoreFlags,
         hse: hseStats(all, lists, t), quality: qualityStats(all), compliance: complianceStats(all, t), myUid: ctx.uid, testMode: test,
         kpi: (() => { const k = projectKpis(d, all, lists, t); return { groups: k.groups, health: k.health, progress: k.progress, risk: k.risk, nearMiss: k.nearMiss }; })(),
         closure: closureStats(all, t), cost: costView(d, all, t),
-        benefits: astSrc ? bens.map((b) => ({ code: str(b.code), description: str(b.description), status: str(b.status), target: b.target, actual: b.actual, unit: str(b.unit) })) : null,
+        benefits: promised ? bens.map((b) => ({ code: str(b.code), description: str(b.description), status: str(b.status), target: b.target, actual: b.actual, unit: str(b.unit) })) : null,
         contracts: all.filter((e) => e.type === 'contract').map((c) => ({ ...contractView(c, all), title: str(c.data.title), vendor: str(c.data.vendor), status: c.status, parent: str(c.data.parent) })),
         users: users.filter((u) => str(u.data.status) !== 'disabled').map((u) => ({ id: u.id, name: `${str(u.data.firstName)} ${str(u.data.lastName)}`.trim() || str(u.data.email) })),
     };
@@ -499,9 +544,7 @@ export const prjRoutes = {
                 const k = projectKpis(d, all, lists, t);
                 const b = budgetView(d, all);
                 const live = LIVE.includes(str(d.status));
-                const ast = str(o(d.source).kind) === 'ast' ? await getDoc(`${root(ctx.orgId)}/ast_projects/${str(o(d.source).id)}`) : null;
-                const sc = o(o(ast?.data.screening).scores);
-                const value = (n(sc['PSC-001']) + n(sc['PSC-003'])) / 2 || null, urgency = n(sc['PSC-002']) || null;
+                const first = (await benefitsOf(ctx, d))?.scores, value = first?.value || null, urgency = first?.urgency || null;
                 const lastRpt = all.filter((e) => e.type === 'report').sort((a, b2) => str(a.data.periodEnd).localeCompare(str(b2.data.periodEnd))).pop();
                 const red = k.groups.flatMap((g) => g.kpis).filter((kp) => kp.rating === 'bad').map((kp) => kp.label);
                 projects.push({ id: x.id, name: str(d.name), phase: str(d.phase), status: str(d.status), manager: str(o(d.manager).name), currency: str(d.currency), health: k.health, rag: str(lastRpt?.data.overall),
@@ -776,25 +819,10 @@ export const prjRoutes = {
     'POST /api/org/prj/package': [
         orgRoute('org.prj.package', 'PRJ.view', async (ctx) => {
             requirePrj(ctx);
-            const { doc } = await loadProject(ctx, str(ctx.body.id)), p = doc.data, rt = await rights(ctx, p), b = ctx.body, [lists, all] = await Promise.all([prjLists(), entriesOf(ctx.orgId, doc.id)]);
-            const { boughtFor, planLines, raiseForInvestment } = await import('./investmentPurchases'), had = await boughtFor(ctx.orgId, 'project', doc.id);
-            if (b.view === true) return { purchases: had, canSend: rt.commercial && str(p.status) === 'active', currency: str(p.currency) };
-            if (!rt.commercial && !bypass(ctx, 'prj.package.commercial')) throw new HttpError(403, 'Packages are sent to Procurement by the Commercial Manager.');
-            if (str(p.status) !== 'active') throw new HttpError(409, 'Packages are sent while the project is active.');
-            const name = str(b.name).trim().slice(0, 120), wbs = str(b.wbs), form = str(b.form), method = str(b.method), completion = str(b.completion);
-            if (name.length < 5) throw new HttpError(400, 'Name the package (at least 5 characters).');
-            if (!objs(p.wbs).some((w) => str(w.code) === wbs)) throw new HttpError(400, 'Choose the WBS element.');
-            if (!lists.prjContractForms.some((x) => x.code === form && x.selectable)) throw new HttpError(400, 'Choose the contract form.');
-            if (!lists.prjProcurementMethods.some((x) => x.code === method && x.selectable)) throw new HttpError(400, 'Choose the procurement method.');
-            if (!/^\d{4}-\d{2}-\d{2}$/.test(completion) || completion < today()) throw new HttpError(400, 'Give the time for completion.');
-            confirmed(b, 'Confirm the scope, the specification and the budget of this package.');
-            const lines = await planLines(ctx, b.lines, str(p.nodeId), 1e13, ['service', 'asset', 'material']), add = lines.reduce((s, l) => s + n(l.budget), 0);
-            // Packages still on their way to an order already use the budget.
-            const waiting = had.requirements.filter((r) => !r.ordered).reduce((s, r) => s + r.budget, 0), why = commitmentCheck(p, all, add + waiting);
-            if (why) throw new HttpError(409, why);
-            const id = await raiseForInvestment(ctx, { kind: 'project', id: doc.id, name, wbs, form, method, completion }, lines, ctx.me, { uid: str(o(p.sponsor).uid) || 'project-budget', name: `the approved budget of ${doc.id}` });
-            await record(ctx, 'package', `${doc.id} ${name}`, `${id}, ${wbs}, ${add}`);
-            return { ok: true, id };
+            const { doc } = await loadProject(ctx, str(ctx.body.id));
+            if (!(await canSee(ctx, doc.data))) throw new HttpError(404, 'Project not found in your scope.');
+            const { boughtFor } = await import('./investmentPurchases');
+            return { purchases: await boughtFor(ctx.orgId, 'project', doc.id), currency: str(doc.data.currency) };
         }),
     ],
 
@@ -943,9 +971,8 @@ export const prjRoutes = {
                 const kind = str(ctx.body.kind);
                 if (!['monthly', 'gate', 'pir'].includes(kind)) throw new HttpError(400, 'Choose the kind of review.');
                 if (kind === 'pir' && str(p.phase) !== 'closeout') throw new HttpError(409, 'The post-implementation review is done at close-out.');
-                const astSrc = str(o(p.source).kind) === 'ast' ? await getDoc(`${root(ctx.orgId)}/ast_projects/${str(o(p.source).id)}`) : null;
-                const bens = astSrc ? objs(astSrc.data.benefits) : [];
-                const sc = scoreProject(p, all, lists, st.weights, today(), astSrc ? { total: bens.length, verified: bens.filter((b) => str(b.status) === 'PBS-002').length } : null);
+                const promised = await benefitsOf(ctx, p), bens = promised?.list ?? [];
+                const sc = scoreProject(p, all, lists, st.weights, today(), promised ? { total: bens.length, verified: bens.filter((b) => str(b.status) === 'PBS-002').length } : null);
                 const commentary = str(ctx.body.reason).trim();
                 if (commentary.length < 20) throw new HttpError(400, 'Add the project manager\'s commentary (20+ characters).');
                 const code = await newCode(ctx.orgId, doc.id, 'SCR');

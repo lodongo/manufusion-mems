@@ -14,7 +14,7 @@ const API = '/api/org/ast/received';
 const BASE = 'organization_home/asset_received';
 interface Row {
     id: string; poId: string; recNo: string; lineNo: number; date: string; item: string; itemCode: string; quantity: number; units: number; unit: string; costCenterId: string; costCenterName: string; vendorName: string; currency: string; value: number | null; baseValue: number | null; investment: string;
-    tags: Array<{ tag: string; name: string }>; missing: number; status: string; why: string; can: { register: boolean; capitalize: boolean; decide: boolean };
+    tags: Array<{ tag: string; name: string }>; missing: number; planned: string[]; status: string; why: string; can: { register: boolean; capitalize: boolean; decide: boolean };
     capital: { status: string; amount: number | null; waitingFor: string; journalId: string; note: string; returnReason: string; inService: string; life: number } | null;
 }
 const tone = (s: string) => (s === 'Capitalized' ? 'brand' : s === 'To register' || s === 'Partly registered' ? 'warn' : 'muted') as 'brand' | 'warn' | 'muted';
@@ -31,13 +31,15 @@ function Register({ r, onClose, onDone }: { r: Row; onClose: () => void; onDone:
     const [f, setF] = useState({ classCode: r.itemCode, name: r.item.slice(0, 80), count: String(Math.min(r.missing, 20)) });
     const [busy, setBusy] = useState(false);
     const [problem, setProblem] = useState('');
-    const n = Number(f.count), save = async () => { setBusy(true); setProblem(''); try { const x = await callBackend<{ tags: string[] }>(`${API}/register`, { id: r.id, classCode: f.classCode, name: f.name, count: n }); onDone(`${x.tags.join(', ')} created. Complete the details and send them for approval.`); } catch (e) { setProblem(messageOf(e)); } finally { setBusy(false); } };
+    // Assets planned for the project keep their number, class and specification.
+    const n = Number(f.count), all = r.planned.length >= n && n > 0, save = async () => { setBusy(true); setProblem(''); try { const x = await callBackend<{ tags: string[] }>(`${API}/register`, { id: r.id, classCode: f.classCode, name: f.name, count: n }); onDone(`${x.tags.join(', ')} created. Complete the details and send them for approval.`); } catch (e) { setProblem(messageOf(e)); } finally { setBusy(false); } };
     return (
-        <Sheet title='Create the asset records' onClose={onClose} footer={<Button className='flex-1' busy={busy} disabled={!f.classCode || f.name.trim().length < 2 || !(n >= 1 && n <= Math.min(r.missing, 20))} onClick={() => void save()}>Create {n > 1 ? `${n} records` : 'the record'}</Button>}>
+        <Sheet title='Create the asset records' onClose={onClose} footer={<Button className='flex-1' busy={busy} disabled={(!all && (!f.classCode || f.name.trim().length < 2)) || !(n >= 1 && n <= Math.min(r.missing, 20))} onClick={() => void save()}>{all ? (n > 1 ? `Register ${n} planned assets` : 'Register the planned asset') : n > 1 ? `Create ${n} records` : 'Create the record'}</Button>}>
             <div className='space-y-3'>
                 {(problem || error) && <Alert tone='error'>{problem || error}</Alert>}
-                {!data ? <Spinner /> : <SelectField label='Asset class *' value={f.classCode} onChange={(e) => setF({ ...f, classCode: e.target.value })}><option value=''>Choose</option>{data.classes.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</SelectField>}
-                <Field label='Asset name *' value={f.name} maxLength={80} hint={r.units > 1 ? 'Each unit gets a number after the name.' : undefined} onChange={(e) => setF({ ...f, name: e.target.value })} />
+                {r.planned.length > 0 && <Alert tone='info'>Planned for the project: {r.planned.join(', ')}. They keep their number and specification.</Alert>}
+                {!all && (!data ? <Spinner /> : <SelectField label='Asset class *' value={f.classCode} onChange={(e) => setF({ ...f, classCode: e.target.value })}><option value=''>Choose</option>{data.classes.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</SelectField>)}
+                {!all && <Field label='Asset name *' value={f.name} maxLength={80} hint={r.units > 1 ? 'Each unit gets a number after the name.' : undefined} onChange={(e) => setF({ ...f, name: e.target.value })} />}
                 <Field label='How many now? *' inputMode='numeric' value={f.count} hint={`${r.missing} of ${r.units} have no record yet`} onChange={(e) => setF({ ...f, count: e.target.value.replace(/\D/g, '') })} />
             </div>
         </Sheet>

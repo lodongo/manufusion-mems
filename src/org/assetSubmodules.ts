@@ -12,7 +12,7 @@ const asset = (key: string, label: string, Icon: typeof Boxes, note: string, rou
 export const ASSET_SUBMODULES: readonly AssetSubmodule[] = [
     asset('dashboard','Asset Lifecycle Dashboard',LayoutDashboard,'Asset base quantity and value by category and lifecycle stage.'),
     asset('planning','Asset Strategy & Planning',ClipboardList,'Strategy, needs, criticality, lifecycle plans, renewal forecast and business cases.',undefined,'AST.planning.view'),
-    asset('acquisition','Asset Acquisition',PackageCheck,'Idea, screening, technical assessment, cost-benefit, business case and delivery route, investment approval, sourcing to commercial acceptance; managed projects run in Project Management.',undefined,'AST.projects.view'),
+    asset('planned','Planned Assets',PackageCheck,'Assets that projects ask for: plan each one with its technical specification before it is bought.'),
     asset('received','Assets Received',PackageCheck,'Assets delivered on purchase orders: asset records for every unit, then capitalization.'),
     asset('commissioning','Installation & Commissioning',FileCheck,'Acceptance, commissioning and readiness for use.'),
     asset('register','Asset Register',Boxes,'Asset master and, on each asset: dashboard, custody, condition, maintenance and reliability, modifications, valuation, impairment, decommissioning, disposal and lifecycle history.','assets'),
@@ -43,7 +43,7 @@ export function canOpenExistingAssetRoute(path: string, permissions: string[]) {
 // Retired grouping submodules. Old favourites and links are forwarded to the new submodule.
 const RETIRED_GROUPS: Record<string, string[]> = {
     asset_lifecycle: ASSET_SUBMODULES.map(entry => entry.key),
-    asset_plan_acquire: ['dashboard','planning','acquisition','commissioning'],
+    asset_plan_acquire: ['dashboard','planning','planned','commissioning'],
     asset_register_operate: ['register','catalog','approvals','custody','condition','performance','maintenance','verification','transfers','improvement'],
     asset_value_review: ['register'],
     asset_retire_dispose: ['held_for_sale','decommissioning','disposal'],
@@ -53,6 +53,8 @@ const RETIRED_GROUPS: Record<string, string[]> = {
 // Workspaces now kept on each asset (Asset Register › asset). Old links and favourites open the register.
 for (const old of ['custody','condition','performance','maintenance','improvement','valuation','impairment','revaluation','decommissioning','disposal','history'])
     RETIRED_GROUPS['asset_'+old] = ['register'];
+
+RETIRED_GROUPS['asset_acquisition'] = ['planned'];
 
 export function isRetiredAssetPath(path: string) {
     return Object.prototype.hasOwnProperty.call(RETIRED_GROUPS,path);

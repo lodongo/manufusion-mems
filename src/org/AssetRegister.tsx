@@ -20,7 +20,7 @@ import { Badge, Button, Card, PageTitle, Spinner, SubTabs, TextArea, useLoad } f
 // MEMS asset master data, is located in the organization design, has its attributes confirmed by the person
 // submitting it and is approved by someone else (maker-checker).
 
-type Status = 'draft' | 'pending_approval' | 'active' | 'rejected' | 'change_pending' | 'disposal_pending' | 'lifecycle_pending' | 'validation_pending' | 'disposed';
+type Status = 'planned' | 'draft' | 'pending_approval' | 'active' | 'rejected' | 'change_pending' | 'disposal_pending' | 'lifecycle_pending' | 'validation_pending' | 'disposed';
 const AWAITING: Status[] = ['pending_approval', 'change_pending', 'disposal_pending', 'lifecycle_pending'];
 
 interface AssetRow {
@@ -69,6 +69,7 @@ interface ListData {
 }
 
 export const STATUS: Record<Status, { label: string; tone: 'brand' | 'warn' | 'danger' | 'muted' }> = {
+    planned: { label: 'Planned for a project', tone: 'muted' },
     draft: { label: 'Draft', tone: 'muted' },
     pending_approval: { label: 'Awaiting approval', tone: 'warn' },
     active: { label: 'Active', tone: 'brand' },
@@ -382,7 +383,7 @@ export function AssetDetail({ tag, back, onBack, startEditing = false, tab }: { 
                 )}
 
                 <div className='mt-3 flex flex-wrap gap-2'>
-                    {(a.status === 'draft' || a.status === 'rejected' || a.status === 'active') && can.edit && (
+                    {(a.status === 'planned' || a.status === 'draft' || a.status === 'rejected' || a.status === 'active') && can.edit && (
                         <Button variant='secondary' disabled={!cls.data} onClick={() => setEditing(true)}>
                             <Pencil className='h-4 w-4' />
                             {a.status === 'active' ? 'Propose change' : 'Configure attributes'}

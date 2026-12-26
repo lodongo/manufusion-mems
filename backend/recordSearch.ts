@@ -207,9 +207,9 @@ export const SOURCES: Source[] = [
         visible: (h, id, d) => h.involved('PAY', id, d) || h.holds('FIN.ap.view'),
     },
     {
-        type: 'ACQ', label: 'Asset investment', module: 'Assets', coll: 'ast_projects', link: 'asset_acquisition', linkLabel: 'Asset Acquisition', adapters: [],
+        type: 'ACQ', label: 'Project idea', module: 'Project Management', coll: 'prj_ideas', link: 'prj_ideas', linkLabel: 'Projects › Ideas', adapters: ['prj.idea'],
         ref: (id) => id, title: (id, d) => first(d.name, d.title, id), sub: (d) => first(d.nodeName), status: (d) => first(d.status, d.stage), when: (d) => first(d.updatedAt, d.createdAt),
-        visible: (h, id, d) => h.involved('ACQ', id, d) || h.at(['AST.projects.view'], str(d.nodeId)),
+        visible: (h, id, d) => h.involved('ACQ', id, d) || (str(d.status) !== 'draft' && h.at(['PRJ.view'], str(d.nodeId))),
     },
     {
         type: 'PRJ', label: 'Project', module: 'Project Management', coll: 'prj_projects', link: 'prj_projects', linkLabel: 'Projects', adapters: [],

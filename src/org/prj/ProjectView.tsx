@@ -6,6 +6,8 @@ import { Decision, History, Panel, fmtDate, money, type DecisionAction } from '.
 import { GROUPS, PROJECT_STATUSES, SCORECARD_STATUSES, SCORE_KINDS } from '../../../backend/prjSpec';
 import { GROUP_TYPES, RegisterGroup } from './Registers';
 import Packages from './Packages';
+import ScopePackages from './ScopePackages';
+import AssetCosts from './AssetCosts';
 import { ClosureTrackers, CostDashboard, KpiDashboard, ProgressDashboard, RiskPanel } from './Dashboards';
 import { Charter, PhaseChecklist, SchedulePanel, WbsEditor } from './Plan';
 import { loadProject, phaseName, prjCall, type Detail, type Entry, type Reference } from './types';
@@ -13,7 +15,7 @@ import { loadProject, phaseName, prjCall, type Detail, type Entry, type Referenc
 // One project: overview and gates, charter and team, WBS, schedule, cost control, tenders, then the registers for
 // contracts, HSE, quality, legal, control and close-out, performance scorecards, versions and history.
 
-type Tab = 'overview' | 'progress' | 'cost' | 'closure' | 'actions' | 'risk' | 'charter' | 'wbs' | 'schedule' | 'tenders' | 'commercial' | 'hse' | 'quality' | 'legal' | 'control' | 'closeout' | 'performance' | 'versions' | 'history';
+type Tab = 'overview' | 'progress' | 'cost' | 'closure' | 'actions' | 'risk' | 'charter' | 'wbs' | 'schedule' | 'scope' | 'tenders' | 'assetcosts' | 'commercial' | 'hse' | 'quality' | 'legal' | 'control' | 'closeout' | 'performance' | 'versions' | 'history';
 const TONE = { brand: 'brand', warn: 'warn', danger: 'danger', muted: 'muted' } as const;
 export const ProjectStatus = ({ status }: { status: string }) => { const s = PROJECT_STATUSES[status] ?? [status, 'muted']; return <Badge tone={TONE[s[1]]}>{s[0]}</Badge>; };
 
@@ -29,13 +31,13 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
     const tabs: Array<{ key: Tab; label: string }> = [
         { key: 'overview', label: 'Dashboard, KPIs & gates' }, { key: 'progress', label: 'Progress dashboard' }, { key: 'cost', label: 'Cost dashboard' },
         { key: 'closure', label: 'Closure trackers' }, { key: 'actions', label: `Action tracker (${count(['action'])})` }, { key: 'risk', label: 'Risk breakdown' },
-        { key: 'charter', label: 'Charter & team' }, { key: 'wbs', label: `WBS & sub-projects (${p.wbs.length})` }, { key: 'schedule', label: 'Schedule & Gantt' }, { key: 'tenders', label: 'Buying & tenders' },
+        { key: 'charter', label: 'Charter & team' }, { key: 'wbs', label: `WBS & sub-projects (${p.wbs.length})` }, { key: 'schedule', label: 'Schedule & Gantt' }, { key: 'scope', label: 'Scope packages' }, { key: 'tenders', label: 'Buying & tenders' }, { key: 'assetcosts', label: 'Asset costs' },
         ...(['commercial', 'hse', 'quality', 'legal', 'control', 'closeout'] as const).map((g) => ({ key: g as Tab, label: `${GROUPS[g]} (${count(GROUP_TYPES(g))})` })),
         { key: 'performance', label: 'Performance & scorecards' }, { key: 'versions', label: `Versions (v${p.version})` }, { key: 'history', label: 'History' },
     ];
     return <div className='space-y-3'>
         <div className='rounded-xl border border-line bg-panel p-3'>
-            <p className='font-mono text-xs text-brandsoft'>{p.id} · v{p.version}{p.source.kind === 'ast' ? ` · acquisition ${p.source.id}` : ''}</p>
+            <p className='font-mono text-xs text-brandsoft'>{p.id} · v{p.version}{p.source.id ? ` · ${p.source.id}` : ''}</p>
             <p className='text-base font-semibold text-ink'>{p.name}</p>
             <div className='mt-1 flex flex-wrap items-center gap-2 text-xs text-soft'><ProjectStatus status={p.status} /><span>{phaseName(refData, p.phase)}</span><span>{p.nodePath || `${p.nodeCode} ${p.nodeName}`}</span>{p.lastScore && <span>Score {p.lastScore.total}% ({p.lastScore.rating})</span>}</div>
         </div>
@@ -50,6 +52,8 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
         {tab === 'closure' && <ClosureTrackers d={d} />}
         {tab === 'actions' && <RegisterGroup key='actions' types={['action']} refData={refData} d={d} reload={reload} />}
         {tab === 'risk' && <RiskPanel d={d} />}
+        {tab === 'scope' && <ScopePackages projectId={p.id} onChanged={reload} />}
+        {tab === 'assetcosts' && <AssetCosts projectId={p.id} />}
         {tab === 'tenders' && <Packages refData={refData} d={d} reload={reload} />}
         {(['commercial', 'hse', 'quality', 'legal', 'control', 'closeout'] as const).includes(tab as 'hse') && <RegisterGroup key={tab} types={GROUP_TYPES(tab).filter((t) => t !== 'action')} refData={refData} d={d} reload={reload} intro={tab === 'hse' ? <HseStrip d={d} /> : tab === 'quality' ? <QualityStrip d={d} /> : undefined} />}
         {tab === 'performance' && <Performance refData={refData} d={d} reload={reload} />}
@@ -117,7 +121,7 @@ function Performance({ refData, d, reload }: { refData: Reference; d: Detail; re
             <SelectField id='sc-k' label='Review' value={kind} onChange={(e) => setKind(e.target.value)}>{SCORE_KINDS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</SelectField>
             <Decision actions={[{ key: 'propose', label: 'Compute and propose', reason: 'required', override: d.can.proposeScore.override }]} run={async (_k, body) => { await prjCall('scorecard', { id: p.id, action: 'propose', kind, ...body }); reload(); }} />
         </Panel>}
-        {d.benefits && <Panel title='Benefits (from the acquisition)'><ul className='space-y-1 text-xs'>{d.benefits.map((b) => <li key={b.code} className='text-ink'>{b.code} · {b.description} · {b.status === 'PBS-002' ? 'verified' : b.status === 'PBS-003' ? 'not achieved' : 'claimed'}</li>)}</ul></Panel>}
+        {d.benefits && <Panel title='Benefits'><ul className='space-y-1 text-xs'>{d.benefits.map((b) => <li key={b.code} className='text-ink'>{b.code} · {b.description} · {b.status === 'PBS-002' ? 'verified' : b.status === 'PBS-003' ? 'not achieved' : 'claimed'}</li>)}</ul></Panel>}
         {cards.map((e: Entry) => { const st = SCORECARD_STATUSES[e.status] ?? [e.status, 'muted']; const dims = (e.data.dims ?? []) as Array<{ code: string; label: string; weight: number; score: number | null; basis: string; adjustReason?: string }>; const fl = d.scoreFlags[e.code];
             return <Panel key={e.code} title={`${e.code} · ${SCORE_KINDS.find(([k]) => k === e.data.kind)?.[1]} · ${String(e.data.total)}% (${String(e.data.rating)})`} note={`${phaseName(refData, String(e.data.phase))} · proposed by ${e.createdByName} · ${fmtDate(e.createdAt)}`} action={<Badge tone={TONE[st[1]]}>{st[0]}</Badge>}>
                 <ul className='space-y-1'>{dims.map((dm) => <li key={dm.code} className='text-xs'>

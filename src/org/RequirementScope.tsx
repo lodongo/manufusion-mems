@@ -61,7 +61,7 @@ function ProjectPick({ id, form, onChange, onWbsNeeded, onLeave }: { id: string;
                 </>}
                 <div className='flex flex-wrap gap-2'>
                     {list.data.enabled && <Button variant='secondary' onClick={() => onLeave('organization_home/prj_projects')}>Projects</Button>}
-                    {!list.data.projects.length && <Button variant='secondary' onClick={() => onLeave('organization_home/asset_acquisition')}>Ask for a new investment</Button>}
+                    {!list.data.projects.length && <Button variant='secondary' onClick={() => onLeave('organization_home/prj_ideas')}>Raise a project idea</Button>}
                 </div>
             </div>
         </StepSection>
