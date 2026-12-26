@@ -1,4 +1,5 @@
 import {budgetDraftOptions,budgetDraftAccounts,budgetDraftGet,budgetDraftSave} from './budgetDraftRoutes';
+import { isDeepStrictEqual } from 'node:util';
 import {validateCcGlSelection,effectiveCcBudgetGl,effectiveOrgBudgetEligibility} from './ccGlSelection';
 import {planningGlForCostCenter} from './finCore';
 import {resolveOrgGl,validateOrgGl,type GlRow,type GlSelection} from './orgGlBaseline';
@@ -607,7 +608,10 @@ registerHandler('mapping.save', {
         const versioned = payload.expectedVersion !== undefined;
         const stored = versioned ? await getDoc(path) : null;
         // A retry after the mapping was written but the request status was not must not apply it twice.
-        if (versioned && str(req.id) && str(stored?.data.mappingRequestId) === str(req.id) && Number(stored?.data.version) === Number(payload.expectedVersion) + 1) return { version: cur.version };
+        if (versioned && str(req.id) && str(stored?.data.mappingRequestId) === str(req.id) && Number(stored?.data.version) === Number(payload.expectedVersion) + 1) {
+            if (!isDeepStrictEqual(readMapping(o(stored?.data)), m)) throw new HttpError(409, 'The recorded mapping no longer matches this request. Review it before retrying.');
+            return { version: cur.version };
+        }
         if (versioned && (Number(payload.expectedVersion) !== cur.version || Number(payload.expectedVersion) !== (Number(stored?.data.version) || 0))) throw new HttpError(409, 'The approved account mapping changed after this request was made. Withdraw it and propose the change again.');
         const written = await writeDoc(path, { leId, roles: m.roles, byCategory: m.byCategory as unknown as Fields, rules: m.rules as unknown as Fields[keyof Fields], version: cur.version + 1, approvedBy: ctx.uid, approvedAt: nowIso(), proposedBy: str(req.makerUid), ...(versioned ? { mappingRequestId: str(req.id) } : {}) } as unknown as Fields, versioned ? stored ? { updateTime: stored.updateTime } : { exists: false } : undefined);
         if (!written) throw new HttpError(409, 'The approved account mapping changed while this request was being approved. Propose it again.');
