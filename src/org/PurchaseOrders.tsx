@@ -3,7 +3,9 @@ import { ChangeBuyType } from './BuyTypes';
 import type { BuyClass } from '../shared/purchaseKinds';
 import {RefreshCw} from 'lucide-react';
 import {WorkspaceViewPicker} from '../components/WorkspaceViewPicker';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { useModalLifecycle } from '../components/useModalLifecycle';
 import { CheckCircle2, Paperclip, Info, Plus, Send, Settings, ShieldAlert, XCircle, AlertTriangle, BarChart3, BookOpen } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
@@ -211,6 +213,7 @@ interface Step {
     byName: string;
     at: string;
     note: string;
+    interestDeclaration?: { value: 'none'; uid: string; name: string; at: string; rev: number };
 }
 interface PoFull extends Omit<PoRow, never> {
     vendorId: string;
@@ -228,7 +231,7 @@ interface PoFull extends Omit<PoRow, never> {
     lines: Line[];
     requisitions: string[];
     validation: { at: string; byName: string; rev: number; current: boolean; fails: number; warns: number; checks: Check[]; ackReason: string };
-    approval: { amount: number; steps: Step[]; authorityVersion: number };
+    approval: { amount: number; steps: Step[]; declarations?: Array<{ uid: string; name: string; at: string; orderId: string; level: string; value: string; note: string }>; startedAt: string; authorityVersion: number };
     approveWhy: string;
     deliveries: DReceipt[];
     invoiceStatus: string;
@@ -776,7 +779,7 @@ function OrderList() {
 
 const GROUPS = ['Procurement', 'Supplier', 'Cost', 'Service level', 'Deliveries', 'Approval'];
 function ResultIcon({ r }: { r: Check['result'] }) {
-    if (r === 'pass') return <CheckCircle2 className='h-5 w-5 shrink-0 text-emerald-400' aria-label='Passed' />;
+    if (r === 'pass') return <CheckCircle2 className='h-5 w-5 shrink-0 text-green-600' aria-label='Passed' />;
     if (r === 'fail') return <XCircle className='h-5 w-5 shrink-0 text-red-400' aria-label='Failed' />;
     if (r === 'warn') return <AlertTriangle className='h-5 w-5 shrink-0 text-amber-300' aria-label='Warning' />;
     return <Info className='h-5 w-5 shrink-0 text-muted' aria-label='For information' />;
@@ -786,6 +789,7 @@ function ValidationView({ po }: { po: PoFull }) {
     const v = po.validation;
     if (!v.at) return <Alert tone='info'>This order has not been validated yet. Validation checks the supplier, documents, cost, budget, currency, service levels, open deliveries of the same material from any vendor, whether the order is wholly materials, services or assets, whether the quotes have expired, whether the price equals the quotation, and whether the approval route exists.</Alert>;
     const groups = [...GROUPS, ...Array.from(new Set(v.checks.map((c) => c.group))).filter((g) => !GROUPS.includes(g))];
+    const failed = v.checks.filter((c) => c.result === 'fail');
     return (
         <div className='space-y-3'>
             {!v.current && <Alert tone='warn'>The order has changed since it was validated. Validate it again before confirming.</Alert>}
@@ -796,8 +800,16 @@ function ValidationView({ po }: { po: PoFull }) {
                 </span>
             </div>
             {v.ackReason && <Alert tone='info'>Reason given for the warnings: {v.ackReason}</Alert>}
+            {failed.length > 0 && <Section title={`Fix ${failed.length} ${failed.length === 1 ? 'check' : 'checks'} before submitting`}>
+                <ul className='divide-y divide-line'>
+                    {failed.map((c) => <li key={c.code} className='flex gap-2 py-2'>
+                        <ResultIcon r='fail' />
+                        <div className='min-w-0 flex-1'><p className='text-sm font-semibold text-ink'>{c.label}</p><p className='text-xs text-soft'>{c.group} · {c.detail}</p></div>
+                    </li>)}
+                </ul>
+            </Section>}
             {groups.map((g) => {
-                const list = v.checks.filter((c) => c.group === g);
+                const list = v.checks.filter((c) => c.group === g && c.result !== 'fail');
                 if (!list.length) return null;
                 return (
                     <Section key={g} title={g}>
@@ -806,7 +818,7 @@ function ValidationView({ po }: { po: PoFull }) {
                                 <li key={c.code} className='flex gap-2 py-2'>
                                     <ResultIcon r={c.result} />
                                     <div className='min-w-0 flex-1'>
-                                        <p className='text-sm text-ink'>{c.label}</p>
+                                        <p className='text-sm text-ink'>{c.label} <span className='text-xs text-muted'>· {c.result === 'pass' ? 'Passed' : c.result === 'warn' ? 'Warning' : 'Information'}</span></p>
                                         <p className='text-xs text-soft'>{c.detail}</p>
                                     </div>
                                 </li>
@@ -839,20 +851,41 @@ function ApprovalView({ po }: { po: PoFull }) {
                                 {s.viaReportingLine ? ' (preparer’s manager)' : ''}
                             </p>
                             {s.status === 'approved' ? (
-                                <p className='text-xs text-muted'>
+                                <div className='text-xs text-muted'><p>
                                     Approved by {s.byName}, {fmtDate(s.at)}
                                     {s.note ? `: ${s.note}` : ''}
-                                </p>
+                                </p><p>{s.interestDeclaration?.value === 'none' ? 'Declared no interest when approving.' : 'Declaration not recorded on this earlier approval.'}</p></div>
                             ) : (
-                                <p className='text-xs text-amber-300'>Waiting</p>
+                                <p className='text-xs text-soft'>Waiting · the approver declares their interest when deciding</p>
                             )}
                         </div>
                     </li>
                 ))}
             </ol>
+            {(po.approval.declarations ?? []).map((d) => <p key={`${d.uid}-${d.at}`} className='text-sm text-soft'>{d.name} declared an interest on {d.orderId} at {d.level} and stood aside. Another eligible approver is needed.</p>)}
             <p className='text-xs text-muted'>Chart of authority version {po.approval.authorityVersion}. Levels are approved in order by people holding the job role shown.</p>
         </Section>
     );
+}
+
+function InterestChoice({ open, vendor, onClose, onNone, onDeclare }: { open: boolean; vendor: string; onClose: () => void; onNone: () => void; onDeclare: () => void }) {
+    const titleId = useId();
+    const panel = useRef<HTMLDivElement>(null);
+    const cancel = useRef<HTMLButtonElement>(null);
+    const z = useModalLifecycle(open, panel, onClose, cancel);
+    if (!open) return null;
+    return createPortal(<div style={{ zIndex: z }} className='fixed inset-0 flex items-end justify-center sm:items-center sm:p-4' role='presentation'>
+        <button type='button' aria-label='Cancel' tabIndex={-1} className='absolute inset-0 bg-black/60' onClick={onClose} />
+        <div ref={panel} tabIndex={-1} role='dialog' aria-modal='true' aria-labelledby={titleId} className='relative flex max-h-[90dvh] w-full flex-col rounded-t-2xl border border-line bg-panel sm:max-w-md sm:rounded-2xl'>
+            <div className='space-y-3 overflow-y-auto p-4'>
+                <h2 id={titleId} className='text-base font-semibold text-ink'>Declaration of interest</h2>
+                <p className='text-sm text-soft'>Do you have a personal, financial or other interest in this order or its supplier, {vendor}?</p>
+                <p className='text-sm text-soft'>If yes, record it and another eligible person will decide.</p>
+                <div className='grid gap-2'><Button onClick={onNone}>No, I have no interest</Button><Button variant='secondary' onClick={onDeclare}>Yes, I have an interest</Button></div>
+            </div>
+            <div className='border-t border-line p-4 pb-[max(1rem,env(safe-area-inset-bottom))]'><button ref={cancel} type='button' onClick={onClose} className='min-h-11 w-full rounded-xl border border-line text-sm font-semibold text-soft'>Cancel</button></div>
+        </div>
+    </div>, document.body);
 }
 
 // ----- Trace -----
@@ -1147,12 +1180,15 @@ function Milestones({ poId, line, onDone }: { poId: string; line: Line; onDone: 
 }
 
 function OrderDetail({ id }: { id: string }) {
-    const { data, error, loading, reload } = useLoad(() => callBackend<PoFull>(`${API}/orders/get`, { id }), [id]);
+    const { data, setData, error, loading, reload } = useLoad(() => callBackend<PoFull>(`${API}/orders/get`, { id }), [id]);
     const [tab, setTab] = useState<Tab>(() => restoredTableTab<Tab>(['overview','consolidate','validation','approval','deliveries','deliverydash','quotes','trace','history'], 'overview'));
     const [buyType, setBuyType] = useState(false);
     const [notice, setNotice] = useState('');
+    const [noticeTone, setNoticeTone] = useState<'success' | 'warn'>('success');
     const [problem, setProblem] = useState('');
     const [busy, setBusy] = useState(false);
+    const validating = useRef(false);
+    const [interestOpen, setInterestOpen] = useState(false);
     const [extra, setExtra] = useState<'' | 'advance' | 'return'>('');
     const [contractRef, setContractRef] = useState<string | null>(null);
     const [notes, setNotes] = useState<string | null>(null);
@@ -1166,6 +1202,7 @@ function OrderDetail({ id }: { id: string }) {
     const po = data;
     const c = po.can;
     const done = (m: string) => {
+        setNoticeTone('success');
         setNotice(m);
         setProblem('');
         reload();
@@ -1176,20 +1213,31 @@ function OrderDetail({ id }: { id: string }) {
     };
 
     const validate = async () => {
+        if (validating.current) return;
+        validating.current = true;
         setBusy(true);
         setProblem('');
+        setNotice('');
+        setTab('validation');
         try {
             const out = await callBackend<{ fails: number; warns: number }>(`${API}/orders/validate`, { id });
-            setTab('validation');
-            setSubmitNext(!out.fails);
-            done(out.fails ? `Validation found ${out.fails} failure(s). Fix them, then validate again.` : `Validated with ${out.warns} warning(s).`);
+            const updated = await callBackend<PoFull>(`${API}/orders/get`, { id });
+            setData(updated);
+            if (out.fails) setProblem(`${out.fails} ${out.fails === 1 ? 'check needs' : 'checks need'} attention. Fix the items listed first, then check again.`);
+            else {
+                setNoticeTone(out.warns ? 'warn' : 'success');
+                setNotice(out.warns ? `Checks complete: ${out.warns} ${out.warns === 1 ? 'warning needs' : 'warnings need'} review before submission.` : 'Checks complete. Review and confirm to send the order for approval.');
+                if (updated.can.confirm) setSubmitNext(true);
+            }
         } catch (e) {
             setProblem(messageOf(e));
         } finally {
+            validating.current = false;
             setBusy(false);
         }
     };
     const waitCheck = po.validation.checks.find((x) => x.code === 'consolidation.window' && x.result === 'warn');
+    const approvalContext = { approvalOrderId: po.id, approvalLevel: po.approval.steps.find((s) => s.status === 'pending')?.level || '', approvalRev: po.rev, approvalStartedAt: po.approval.startedAt || '' };
     const confirmOrder = () =>
         confirm.ask(
             {
@@ -1219,8 +1267,12 @@ function OrderDetail({ id }: { id: string }) {
                 confirmLabel: 'Approve',
                 acknowledge: `I have reviewed the lines, the validation results and the amount. ${RESPONSIBILITY_ACKNOWLEDGEMENT}`,
             },
-            async () => call('approve', { acknowledge: true, responsibilityAcknowledged: true, responsibilityVersion: RESPONSIBILITY_VERSION }, 'Your approval is recorded.')
+            async () => call('approve', { acknowledge: true, responsibilityAcknowledged: true, responsibilityVersion: RESPONSIBILITY_VERSION, interest: 'none', ...approvalContext }, 'Your approval and declaration are recorded.')
         );
+    const declareInterest = () => confirm.ask(
+        { title: 'Declare your interest', message: 'Your declaration is recorded and this approval stays pending for another eligible person.', confirmLabel: 'Declare interest', reason: { label: 'Describe your interest', minLength: 10, placeholder: 'Describe the relationship or interest' } },
+        async (reason) => { await call('interest', { note: reason, ...approvalContext }, 'Your interest is recorded. Another eligible person must approve this order.'); setTab('approval'); }
+    );
     const withReason = (title: string, path: string, label: string, message: string, ok: string, danger = false) =>
         confirm.ask({ title, message, confirmLabel: label, tone: danger ? 'danger' : 'primary', reason: { label: 'Reason', minLength: 10, placeholder: 'Say why' } }, async (reason) => call(path, { reason }, ok));
     // Return, amend: the server makes a new version and we move to it.
@@ -1242,15 +1294,15 @@ function OrderDetail({ id }: { id: string }) {
 
     const primary = c.validate ? (
         <Button busy={busy} onClick={() => void validate()}>
-            Check and submit
+            {busy ? 'Checking…' : 'Check and submit'}
         </Button>
     ) : c.confirm ? (
         <Button onClick={confirmOrder}>Confirm</Button>
     ) : c.approve ? (
-        <Button onClick={approve}>Approve</Button>
+        <Button onClick={() => setInterestOpen(true)}>Approve</Button>
     ) : undefined;
     const secondaryConfirm = c.validate && c.confirm ? (
-        <Button onClick={confirmOrder}>Confirm</Button>
+        <Button disabled={busy} onClick={confirmOrder}>Confirm</Button>
     ) : undefined;
 
     const isService = po.poType === 'service';
@@ -1259,7 +1311,7 @@ function OrderDetail({ id }: { id: string }) {
     const tabs = [
         { value: 'overview' as Tab, label: 'Overview' },
         ...(['draft', 'validated'].includes(po.status) ? [{ value: 'consolidate' as Tab, label: 'Consolidate' }] : []),
-        { value: 'validation' as Tab, label: 'Validation', count: po.validation.checks.length || undefined },
+        { value: 'validation' as Tab, label: 'Validation', count: po.validation.current ? po.validation.fails || undefined : undefined },
         { value: 'approval' as Tab, label: 'Approval' },
         { value: 'deliveries' as Tab, label: isService ? 'Services' : 'Deliveries', count: (isService ? po.receipts.length : po.deliveries.length) || undefined },
         ...(['open', 'sent', 'partial', 'full', 'closed'].includes(po.status) || po.deliveries.length ? [{ value: 'deliverydash' as Tab, label: 'Delivery dashboard' }] : []),
@@ -1282,8 +1334,9 @@ function OrderDetail({ id }: { id: string }) {
             }
             toolbar={<Segmented label='Order sections' value={tab} options={tabs} onChange={setTab} />}
         >
-            {notice && <Alert tone='success'>{notice}</Alert>}
+            {notice && <Alert tone={noticeTone}>{notice}</Alert>}
             {problem && <Alert tone='error'>{problem}</Alert>}
+            {busy && <Alert tone='info'>Checking this order. Please wait; it has not been submitted.</Alert>}
             <PurchaseStrip step={['open', 'sent', 'partial', 'full'].includes(po.status) && po.status !== 'open' ? 5 : 4} refId={po.id} />
             {po.versions.length > 1 && (
                 <div className='flex flex-wrap items-center gap-2'>
@@ -1467,7 +1520,7 @@ function OrderDetail({ id }: { id: string }) {
                     <Button onClick={() => confirm.ask({ title: 'Ask for budget', message: `${money(po.baseTotal, po.orgCurrency)} for ${po.number}.`, confirmLabel: 'Send for approval', reason: { label: 'Why must the budget cover it?', minLength: 20 } }, async (reason) => { const r = await callBackend<{ id: string }>(`${API}/budget/request`, { poId: po.id, reason }); done(`${r.id} sent for approval. Validate again once it is approved.`); })}>Ask for budget</Button>
                 </Section>
             )}
-            {tab === 'validation' && <ValidationView po={po} />}
+            {tab === 'validation' && !busy && <ValidationView po={po} />}
             {tab === 'approval' && <ApprovalView po={po} />}
             {tab === 'deliveries' && isService && po.servicePlan && <ServiceWork orderId={po.id} canRender={c.renderService} onDone={done} />}
             {tab === 'deliveries' && isService && <ServicePanel po={po} onDone={done} />}
@@ -1483,6 +1536,7 @@ function OrderDetail({ id }: { id: string }) {
                 </Section>
             )}
             {confirm.sheet}
+            <InterestChoice open={interestOpen} vendor={po.vendorName} onClose={() => setInterestOpen(false)} onNone={() => { setInterestOpen(false); approve(); }} onDeclare={() => { setInterestOpen(false); declareInterest(); }} />
         </Screen>
     );
 }

@@ -226,6 +226,8 @@ export interface Step {
     byName: string;
     at: string;
     note: string;
+    /** The individual declaration made as this approval was given. Older approvals may not have one. */
+    interestDeclaration?: { value: 'none'; uid: string; name: string; at: string; rev: number };
     /** People a holder of this job role named to act for them, in date and up to a value. */
     delegates?: Delegate[];
     /** The next authority level that may also act after the step waited too long. */
@@ -524,10 +526,20 @@ export function approverCheck(ctx: OrgContext, d: Obj): { ok: boolean; why: stri
     const step = currentStep(d);
     if (!step) return { ok: false, why: '' };
     if (!can(ctx, 'PRC.po.approve')) return { ok: false, why: '' };
+    if (objs(d.interestConflicts).some((entry) => str(entry.uid) === ctx.uid && str(entry.value) === 'declared')) {
+        return { ok: false, why: 'You declared an interest in this order. Another eligible person must make the approval decision.' };
+    }
     const strict = approverIdentity(ctx, d, step);
     // Platform testing override: the organization super admin may act at every level; callers record the bypass.
     if (!strict.ok && ctx.testMode === true) return { ok: true, why: '', testMode: true };
     return strict;
+}
+/** A decision belongs to the exact order version and approval level shown to the person. */
+function needCurrentApproval(ctx: OrgContext, d: Obj, id: string, step: Step) {
+    if (str(ctx.body.approvalOrderId) !== id || str(ctx.body.approvalLevel) !== step.level ||
+        Number(ctx.body.approvalRev) !== (Number(d.rev) || 0) || str(ctx.body.approvalStartedAt) !== str(o(d.approval).startedAt)) {
+        throw new HttpError(409, 'The order or approval level changed. Refresh it and make your declaration again.');
+    }
 }
 function approverIdentity(ctx: OrgContext, d: Obj, step: Step): { ok: boolean; why: string } {
     if (!holdsStep(ctx, step, Number(o(d.approval).amount) || 0)) return { ok: false, why: `Level ${step.level} is approved by ${step.positionTitle}.` };
@@ -736,9 +748,11 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
         const scopes = objs(v.scopes);
         const uncovered = lines.filter((l) => !scopes.some((s) => str(s.kind) === str(l.type) && str(s.categoryCode) === str(l.categoryCode) && (!str(s.subcategoryCode) || str(s.subcategoryCode) === str(l.subcategoryCode))));
         add('Supplier', 'vendor.scope', 'Supplier is registered for these categories', uncovered.length ? 'warn' : 'pass', uncovered.length ? `Not in the supplier's categories: ${Array.from(new Set(uncovered.map((l) => str(l.categoryName)))).join(', ')}.` : 'Every item is in a category the supplier is registered for.');
-        if (str(v.conflict) === 'declared') add('Supplier', 'vendor.conflict', 'Conflict of interest', baseTotal >= c.conflictDeclarationFrom ? 'fail' : 'warn', `A conflict of interest is declared on this supplier${baseTotal >= c.conflictDeclarationFrom ? ` and the order is above ${fmt(c.conflictDeclarationFrom)}, so it cannot proceed until the supplier record is cleared` : ''}.`);
-        else add('Supplier', 'vendor.conflict', 'Conflict of interest', 'pass', 'None declared.');
+        if (str(v.conflict) === 'declared') add('Supplier', 'vendor.conflict', 'Supplier conflict of interest', baseTotal >= c.conflictDeclarationFrom ? 'fail' : 'warn', `A conflict of interest is declared on this supplier${baseTotal >= c.conflictDeclarationFrom ? ` and the order is above ${fmt(c.conflictDeclarationFrom)}, so it cannot proceed until the supplier record is cleared` : ''}.`);
+        else add('Supplier', 'vendor.conflict', 'Supplier conflict of interest', 'pass', 'No conflict is declared on the supplier record.');
     }
+
+    add('Approval', 'approval.interest', 'Approvers’ declarations of interest', 'info', 'Each approver declares their own interest when they make their approval decision. These declarations are not required before submission.');
 
     // ----- Cost -----
     const badLines = lines.filter((l) => !(Number(l.quantity) > 0) || !(Number(l.netUnitPrice) > 0));
@@ -1791,7 +1805,7 @@ export const purchaseOrderRoutes = {
                 requisitions: Array.from(new Set(objs(d.lines).map((l) => str(l.requisitionId)))).filter(Boolean),
                 versions: versions.map((p) => ({ id: p.id, ver: verOf(p.id), status: str(p.data.status), statusLabel: PO_STATUS[str(p.data.status)] ?? str(p.data.status), createdAt: str(p.data.createdAt), approvedAt: str(p.data.approvedAt), reason: str(p.data.amendReason) || str(p.data.returnReason), current: p.id === doc.id })),
                 validation: { at: str(val.at), byName: str(val.byName), rev: Number(val.rev) || 0, current: Number(val.rev) === (Number(d.rev) || 0), fails: Number(val.fails) || 0, warns: Number(val.warns) || 0, checks: objs(val.checks), ackReason: str(val.ackReason) },
-                approval: { amount: priceOk ? Number(o(d.approval).amount) || 0 : 0, steps: steps(d), authorityVersion: Number(o(d.approval).authorityVersion) || 0 },
+                approval: { amount: priceOk ? Number(o(d.approval).amount) || 0 : 0, steps: steps(d), declarations: objs(d.interestConflicts), startedAt: str(o(d.approval).startedAt), authorityVersion: Number(o(d.approval).authorityVersion) || 0 },
                 approveWhy: ap.why,
                 deliveries: deliveries.map((x) => ({ id: str(x.id), recNo: str(x.recNo) || str(x.id), status: str(x.status) || 'posted', inspection: { id: str(o(x.inspection).id), status: str(o(x.inspection).status), refused: objs(o(x.inspection).rejected).length }, kind: str(x.kind) || 'goods', via: str(x.via) || 'procurement', journals: Array.isArray(x.journals) ? x.journals.map(String) : [], financeNote: str(x.financeNote), at: str(x.at), date: str(x.date), ref: str(x.ref), byName: str(x.byName), note: str(x.note), lines: objs(x.lines).map((y) => ({ no: Number(y.no), qty: Number(y.qty) || 0, reversedQty: Number(y.reversedQty) || 0 })), posted: objs(x.posted).map((y) => ({ no: Number(y.no), costCenterId: str(y.costCenterId), glCode: str(y.glCode), warehouse: y.warehouse === true, type: str(y.type), leId: str(y.leId) })), files: objs(x.files).map((f) => ({ id: str(f.id), kind: str(f.kind), name: str(f.name) })), invoiceId: str(x.invoiceId), realigned: Array.isArray(x.realigned) ? x.realigned.map(String) : [], postingReason: str(x.postingReason) })),
                 charges: priceOk ? liveCharges(d) : [],
@@ -2333,12 +2347,32 @@ export const purchaseOrderRoutes = {
         }),
     ],
 
+    // An approver with an interest records it and stands aside; the current level stays pending.
+    'POST /api/org/procurement/orders/interest': [
+        orgRoute('org.procurement.orders.interest', 'PRC.po.approve', async (ctx) => {
+            const doc = await loadPo(ctx, str(ctx.body.id));
+            const note = oneLine(ctx.body.note, 300);
+            if (note.length < 10) throw new HttpError(400, 'Describe the interest (at least 10 characters).');
+            return mutate(ctx, 'po', doc.id, 'interest', async (d) => {
+                const chk = approverCheck(ctx, d);
+                if (!chk.ok) throw new HttpError(403, chk.why || 'You cannot make the decision at this level now.');
+                if (chk.testMode) bypass(ctx, 'prc.po.approver_authority');
+                const cur = currentStep(d)!;
+                needCurrentApproval(ctx, d, doc.id, cur);
+                const entry = { uid: ctx.uid, name: nameOfUser(ctx.me), at: nowIso(), orderId: doc.id, level: cur.level, rev: Number(d.rev) || 0, value: 'declared', note };
+                // A new version of the same order carries this recusal forward.
+                return { patch: { interestConflicts: [...objs(d.interestConflicts), entry] }, event: `interest declared at ${cur.level}`, note, label: 'Interest declared; another approver is needed' };
+            });
+        }),
+    ],
+
     'POST /api/org/procurement/orders/approve': [
         orgRoute('org.procurement.orders.approve', 'PRC.po.approve', async (ctx) => {
             const doc = await loadPo(ctx, str(ctx.body.id));
             if (ctx.body.acknowledge !== true) throw new HttpError(400, 'Confirm that you have reviewed the order, its validation results and the amount.');
             // The approver accepts the notice of personal responsibility (versioned and recorded with the approval).
             if (ctx.body.responsibilityAcknowledged !== true || Number(ctx.body.responsibilityVersion) !== RESPONSIBILITY_VERSION) throw new HttpError(400, 'Read the notice of responsibility and accept it before approving.');
+            if (ctx.body.interest !== 'none') throw new HttpError(400, 'Declare your interest before approving. If you have an interest, record it and let another person decide.');
             const note = oneLine(ctx.body.note, 300);
             let prevId = '', toSupplier = false;
             const result = await mutate(ctx, 'po', doc.id, 'approve', async (d) => {
@@ -2351,8 +2385,10 @@ export const purchaseOrderRoutes = {
                 await needNoComplaint(ctx.orgId, objs(d.lines).map((l) => str(l.quotationId)));
                 if (chk.testMode) bypass(ctx, 'prc.po.approver_authority');
                 const cur = currentStep(d)!;
+                needCurrentApproval(ctx, d, doc.id, cur);
                 const at = nowIso();
-                const list = steps(d).map((s) => (s.level === cur.level ? { ...s, status: 'approved' as const, by: ctx.uid, byName: nameOfUser(ctx.me), at, note, responsibility: { version: RESPONSIBILITY_VERSION, acceptedAt: at } } : s));
+                const interestDeclaration = { value: 'none' as const, uid: ctx.uid, name: nameOfUser(ctx.me), at, rev: Number(d.rev) || 0 };
+                const list = steps(d).map((s) => (s.level === cur.level ? { ...s, status: 'approved' as const, by: ctx.uid, byName: nameOfUser(ctx.me), at, note, interestDeclaration, responsibility: { version: RESPONSIBILITY_VERSION, acceptedAt: at } } : s));
                 const done = list.every((s) => s.status === 'approved');
                 const patch: Obj = { approval: { ...o(d.approval), steps: list } };
                 if (done) {
@@ -2380,7 +2416,7 @@ export const purchaseOrderRoutes = {
                 const budget=done?await preparePoApprovalBudget(ctx,doc.id,d,at):null;
                 if(budget)Object.assign(patch,budget.summary);
                 const reserved = done && !budget && !isTest(d) ? await orderReserve(ctx.orgId, doc.id, { ...d, ...patch }, str(ctx.org.data.currencyCode)) : null;
-                return { patch,atomicWrites:budget?.writes ?? (reserved?.writes.length ? reserved.writes : undefined),event: `approved ${cur.level} (${cur.positionTitle})`, note: `${note ? note + ' · ' : ''}Responsibility notice v${RESPONSIBILITY_VERSION} accepted`.slice(0, 300), label: done ? 'Fully approved' : `Approved level ${cur.level}`, result: { done } };
+                return { patch,atomicWrites:budget?.writes ?? (reserved?.writes.length ? reserved.writes : undefined),event: `approved ${cur.level} (${cur.positionTitle})`, note: `${note ? note + ' · ' : ''}No interest declared · Responsibility notice v${RESPONSIBILITY_VERSION} accepted`.slice(0, 300), label: done ? 'Fully approved' : `Approved level ${cur.level}`, result: { done } };
             });
             if (result.done === true) {
                 // The commitment and the contract of a managed project follow the approved order by themselves.

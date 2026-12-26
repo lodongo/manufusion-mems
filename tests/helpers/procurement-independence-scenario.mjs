@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { seed, snapshot } from './maintenance-fixture.ts';
+import { deleteDoc, seed, snapshot } from './maintenance-fixture.ts';
 import { quotationRoutes } from '../../backend/quotations.ts';
 import { purchaseOrderRoutes, recordDelivery } from '../../backend/purchaseOrders.ts';
 import { apRoutes } from '../../backend/accountsPayable.ts';
@@ -23,8 +23,8 @@ seed(r + '/positions/ROL_MGR', { code: 'ROL_MGR', title: 'Manager', status: 'act
 const base = await getAuthority(org);
 seed(r + '/procurement_setup/authority', { ...base, levels: base.levels.map((l) => ({ ...l, positionCode: 'ROL_MGR' })), sourcing: [{ from: 0, to: 5000, method: 'rfq', minQuotes: 3, minEvaluators: 1, justification: false }, { from: 5000, to: null, method: 'rft', minQuotes: 3, minEvaluators: 1, justification: true }], approval: base.approval.map((b) => ({ ...b, approvers: 1, levels: [base.levels[0].code] })), version: 1 });
 const ALL = ['PRC.quotes.view', 'PRC.quotes.manage', 'PRC.quotes.evaluate', 'PRC.quotes.waiver', 'PRC.po.manage', 'PRC.po.approve', 'PRC.po.receive', 'PRC.po.view', 'PRC.case.view', 'PRC.vendors.manage', 'PRC.vendors.bankverify', 'PRC.prq.manage', 'FIN.ap.view', 'FIN.ap.capture', 'FIN.ap.approve', 'FIN.ap.pay', 'FIN.ap.payapprove', 'PRC.receipt.adjust', 'PRC.return.request', 'FIN.receipt.approve'];
-const users = { BUYER: 'LE01', EVAL: 'LE01', MGR: 'LE01', MGR2: 'LE01', FAR: 'LE02', CLERK: 'LE01', BANKER: 'LE01', REG: 'LE01', ASKER: 'LE01', EVAL2: 'LE01', EVAL3: 'LE01' };
-for (const u of Object.keys(users)) seed('users/' + u, { orgId: org, firstName: u, email: u + '@x.test', status: 'active', role: 'x', assignments: ['MGR', 'MGR2', 'FAR', 'EVAL', 'BUYER', 'BANKER'].includes(u) ? [{ positionCode: 'ROL_MGR' }] : [] });
+const users = { BUYER: 'LE01', EVAL: 'LE01', MGR: 'LE01', MGR2: 'LE01', MGR3: 'LE01', FAR: 'LE02', CLERK: 'LE01', BANKER: 'LE01', REG: 'LE01', ASKER: 'LE01', EVAL2: 'LE01', EVAL3: 'LE01' };
+for (const u of Object.keys(users)) seed('users/' + u, { orgId: org, firstName: u, email: u + '@x.test', status: 'active', role: 'x', assignments: ['MGR', 'MGR2', 'MGR3', 'FAR', 'EVAL', 'BUYER', 'BANKER'].includes(u) ? [{ positionCode: 'ROL_MGR' }] : [] });
 const ctx = (uid, body, perms = ALL) => ({ uid, orgId: org, role: 'x', testMode: false, org: snapshot(r), me: snapshot('users/' + uid), permissions: perms, directPermissions: [], grants: [{ source: 'job', positionCode: 'P', nodeId: users[uid], roleId: 'r', roleName: 'r', permissions: perms }], actor: { uid, email: '', role: 'x', orgId: org }, meta: { ip: 't', userAgent: 't' }, body });
 const routes = { ...quotationRoutes, ...purchaseOrderRoutes, ...apRoutes, ...goodsControlRoutes, ...purchaseHubRoutes, ...vendorRoutes };
 const call = (path, uid, body, perms) => { const h = routes['POST /api/org/' + path]; assert.ok(h, path); return h[0](ctx(uid, body, perms)); };
@@ -76,7 +76,8 @@ await assert.rejects(() => call('procurement/quotes/reopen', 'BUYER', { id: B, r
 const PO = 'PO00000001-V1', step = { level: 'L1', title: 'L1', positionCode: 'ROL_MGR', positionTitle: 'Manager', status: 'pending', by: '', byName: '', at: '', note: '' };
 const poLine = { ...line(), unitPrice: 9000, netUnitPrice: 9000, total: 9000, requirementId: rq(A), quotationId: A, quoteValidUntil: day(30), glCode: '6100' };
 const order = (extra = {}) => seed(r + '/procurement_orders/' + PO, { number: PO, baseNumber: 'PO00000001', status: 'pending_approval', vendorId: 'VND000001', vendorName: 'Supplier 1', currency: 'KES', total: 9000, grandTotal: 9000, baseTotal: 9000, poType: 'material', ownerUid: 'BUYER', createdBy: 'BUYER', confirmedBy: 'BUYER', createdAt: ago(3), lines: [poLine], charges: [], deliveries: [], receipts: [], history: [], testRecord: false, approval: { amount: 9000, steps: [step] }, ...extra });
-const approve = (uid) => call('procurement/orders/approve', uid, { id: PO, acknowledge: true, responsibilityAcknowledged: true, responsibilityVersion: RESPONSIBILITY_VERSION });
+const approvalContext = () => { const d = get('procurement_orders/' + PO); return { approvalOrderId: PO, approvalLevel: d.approval.steps.find((s) => s.status === 'pending').level, approvalRev: Number(d.rev) || 0, approvalStartedAt: d.approval.startedAt || '' }; };
+const approve = (uid, extra = {}) => call('procurement/orders/approve', uid, { id: PO, acknowledge: true, responsibilityAcknowledged: true, responsibilityVersion: RESPONSIBILITY_VERSION, interest: 'none', ...approvalContext(), ...extra });
 order();
 await assert.rejects(() => approve('EVAL'), /evaluated or recommended/, 'whoever judged the offers never approves the order');
 const vendor = get('vendors/VND000001');
@@ -84,6 +85,30 @@ for (const [change, says] of [[{ status: 'suspended' }, /suspended/], [{ bank: {
     put('vendors/VND000001', change); await assert.rejects(() => approve('MGR'), says); seed(r + '/vendors/VND000001', vendor);
 }
 assert.equal(get('procurement_orders/' + PO).status, 'pending_approval');
+
+// Every decision has its own declaration; a recorded conflict stays out, even in test mode or a new version.
+order({ approval: { amount: 9000, startedAt: ago(1), steps: [step, { ...step, level: 'L2' }, { ...step, level: 'L3' }] } });
+await assert.rejects(() => approve('MGR', { interest: undefined }), /Declare your interest/);
+await assert.rejects(() => approve('MGR', { interest: 'declared' }), /Declare your interest/);
+await assert.rejects(() => call('procurement/orders/interest', 'MGR', { id: PO, note: 'short', ...approvalContext() }), /at least 10/);
+await call('procurement/orders/interest', 'MGR', { id: PO, note: 'Supplier is a family member', ...approvalContext() });
+assert.equal(get('procurement_orders/' + PO).interestConflicts[0].uid, 'MGR');
+assert.equal(get('procurement_orders/' + PO).approval.steps[0].status, 'pending');
+await assert.rejects(() => approve('MGR'), /declared an interest/);
+const testCtx = { ...ctx('MGR', { id: PO, acknowledge: true, responsibilityAcknowledged: true, responsibilityVersion: RESPONSIBILITY_VERSION, interest: 'none', ...approvalContext() }), testMode: true, role: 'org_super_admin' };
+await assert.rejects(() => routes['POST /api/org/procurement/orders/approve'][0](testCtx), /declared an interest/);
+const stale = approvalContext();
+await approve('MGR2');
+assert.equal(get('procurement_orders/' + PO).approval.steps[0].interestDeclaration.uid, 'MGR2');
+await assert.rejects(() => approve('BANKER', stale), /approval level changed/);
+await approve('BANKER');
+assert.equal(get('procurement_orders/' + PO).approval.steps[1].interestDeclaration.uid, 'BANKER');
+const next = await call('procurement/orders/return', 'MGR3', { id: PO, reason: 'Please correct the order details' });
+const revised = get('procurement_orders/' + next.id);
+assert.equal(revised.interestConflicts[0].uid, 'MGR');
+seed(r + '/procurement_orders/' + next.id, { ...revised, status: 'pending_approval', approval: { amount: 9000, startedAt: ago(1), steps: [step] } });
+await assert.rejects(() => call('procurement/orders/approve', 'MGR', { id: next.id, acknowledge: true, responsibilityAcknowledged: true, responsibilityVersion: RESPONSIBILITY_VERSION, interest: 'none', approvalOrderId: next.id, approvalLevel: 'L1', approvalRev: 1, approvalStartedAt: get('procurement_orders/' + next.id).approval.startedAt }), /declared an interest/);
+await deleteDoc(r + '/procurement_orders/' + next.id);
 
 // ----- Receipt -----
 order({ status: 'sent', sentAt: ago(2), approvedAt: ago(2), approval: { amount: 9000, steps: [{ ...step, status: 'approved', by: 'MGR' }] } });

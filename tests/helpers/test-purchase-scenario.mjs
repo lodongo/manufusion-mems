@@ -120,8 +120,13 @@ const p = () => get('procurement_orders/' + po), P = (path, body = {}) => call('
 await P('update', { contractRef: 'CTR-1', notes: '' });
 await P('validate');
 assert.deepEqual((p().validation?.checks ?? []).filter((x) => x.result === 'fail').map((x) => `${x.code}: ${x.detail}`), []);
+assert.equal(p().validation.checks.find((x) => x.code === 'approval.interest')?.result, 'info', 'future approver declarations never block validation');
 await P('confirm', { acknowledge: true, reason: 'Accepted for the test of the process', postingVerified: true, posting: p().lines.map((l) => ({ key: String(l.no), costCenterId: l.costCenterId, glCode: l.glCode })) });
-for (let i = 0; i < 8 && p().status === 'pending_approval'; i++) await P('approve', { acknowledge: true, responsibilityAcknowledged: true, responsibilityVersion: 1 });
+for (let i = 0; i < 8 && p().status === 'pending_approval'; i++) {
+    const current = p();
+    await P('approve', { acknowledge: true, responsibilityAcknowledged: true, responsibilityVersion: 1, interest: 'none', approvalOrderId: po, approvalLevel: current.approval.steps.find((s) => s.status === 'pending').level, approvalRev: Number(current.rev) || 0, approvalStartedAt: current.approval.startedAt || '' });
+}
+assert.ok(p().approval.steps.every((s) => s.interestDeclaration?.uid === T && s.interestDeclaration.value === 'none'), 'test-mode decisions each have an individual declaration');
 assert.ok(['open', 'sent'].includes(p().status), p().status); assert.ok(isTest(p()));
 assert.equal((await listDocs(r + '/fin_journal')).length, 0, 'nothing reaches the ledger');
 
