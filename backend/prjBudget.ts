@@ -119,6 +119,7 @@ export async function releaseHolds(ctx: OrgContext, ideaId: string, test: boolea
 // ----- Who -----
 
 const VIEW = ['PRJ.budget.view', 'PRJ.budget.manage', 'PRJ.budget.approve', 'PRJ.finance'];
+const canTestBudget = (ctx: Pick<OrgContext, 'role' | 'testMode'>) => ctx.role === 'org_super_admin' && ctx.testMode === true;
 const at = async (ctx: OrgContext, perm: string, node: string) => can(ctx, perm) && (node === ROOT || !node || (await allowedAt(ctx, [perm], node, 'write')));
 /** The levels whose money this person sees: those in their part of the organization. */
 async function seenLevels(ctx: OrgContext, units: Map<string, Unit>, levels: Level[]): Promise<Set<string>> {
@@ -135,12 +136,12 @@ interface ReqStep { key: StepKey; label: string; status: 'pending' | 'approved';
 const stepsOf = (d: Obj) => objs(d.steps) as unknown as ReqStep[];
 export const pendingBudgetStep = (d: Obj) => (str(d.status) === 'open' ? stepsOf(d).find((s) => s.status === 'pending') ?? null : null);
 /** Whether this person takes the open step. The same rule for the screen, the to-do list and the server. */
-export function budgetTurn(ctx: Pick<OrgContext, 'uid' | 'me' | 'testMode'>, d: Obj, here: boolean): { ok: boolean; why: string; override: boolean } {
+export function budgetTurn(ctx: Pick<OrgContext, 'uid' | 'me' | 'role' | 'testMode'>, d: Obj, here: boolean): { ok: boolean; why: string; override: boolean } {
     const s = pendingBudgetStep(d);
     if (!s) return { ok: false, why: '', override: false };
     const early = [str(d.createdBy), ...stepsOf(d).map((x) => str(x.by))].filter(Boolean), mine = s.key === 'level' ? here && holdsStep(ctx as OrgContext, s as unknown as Step, n(d.amount)) : s.uids?.length ? s.uids.includes(ctx.uid) : here;
     if (mine && !early.includes(ctx.uid)) return { ok: true, why: '', override: false };
-    if (solo(ctx, d)) return { ok: true, why: '', override: true };
+    if (canTestBudget(ctx) && solo(ctx, d)) return { ok: true, why: '', override: true };
     return { ok: false, override: false, why: early.includes(ctx.uid) ? 'You asked for this or decided an earlier step, so someone else decides now.' : `Waits for ${s.key === 'level' ? s.positionTitle : s.label.toLowerCase()}.` };
 }
 export const stepHere = (ctx: OrgContext, d: Obj) => { const s = pendingBudgetStep(d); return s?.perm ? at(ctx, s.perm, str(s.nodeId)) : Promise.resolve(false); };
@@ -300,7 +301,7 @@ const TITLE: Record<Kind, (f: Obj, d: Obj, l: Level[]) => string> = {
     unbudgeted: (f) => `Not budgeted: ${str(f.name)}`, acquisition: (f) => `Acquire ${str(f.name)}`, disposal: (f) => `Dispose of ${objs(f.assets).map((a) => str(a.name)).slice(0, 3).join(', ')}`, close: (_f, d) => `Close ${n(d.fy)}`,
 };
 async function mayAsk(ctx: OrgContext, kind: Kind, x: Obj, node: string, test: boolean): Promise<void> {
-    if (test && ctx.testMode === true) return;
+    if (test && canTestBudget(ctx)) return;
     if (await at(ctx, 'PRJ.budget.manage', node)) return;
     if (['total', 'division', 'close'].includes(kind)) throw new HttpError(403, 'A budget manager of this level does this.');
     if (kind === 'acquisition' || (kind === 'unbudgeted' && !str(x.id))) return;
@@ -323,7 +324,7 @@ const plainData = (kind: Kind, b: Obj): Obj => {
 };
 
 async function plan(ctx: OrgContext, d: Obj, id: string): Promise<{ steps: ReqStep[]; amount: number; node: string; facts: Obj }> {
-    const kind = str(d.kind) as Kind, r = await apply(ctx, d, id, false), alone = solo(ctx, d), creator = str(d.createdBy), manages = kind === 'allocation' && creator === ctx.uid && (await at(ctx, 'PRJ.budget.manage', r.node)), steps: ReqStep[] = [];
+    const kind = str(d.kind) as Kind, r = await apply(ctx, d, id, false), alone = canTestBudget(ctx) && solo(ctx, d), creator = str(d.createdBy), manages = kind === 'allocation' && creator === ctx.uid && (await at(ctx, 'PRJ.budget.manage', r.node)), steps: ReqStep[] = [];
     for (const key of KINDS[kind].steps) {
         if (key === 'level') { if (kind !== 'disposal') steps.push(...(await levelSteps(ctx, creator, r.amount, r.leId, r.node, alone))); continue; }
         if (key === 'budget' && manages) continue;
@@ -353,7 +354,7 @@ export const prjBudgetRoutes = {
     'POST /api/org/prj/budget/home': [
         orgRoute('org.prj.budget.home', 'PRJ.idea', async (ctx) => {
             requireProjects(ctx);
-            const test = ctx.testMode === true && ctx.body.test === true, [units, books, { rules, version }, reqs, projects, ideas] = await Promise.all([unitsOf(ctx.orgId), booksOf(ctx.orgId, test), budgetRules(ctx.orgId), listDocs(`${root(ctx.orgId)}/prj_budget_requests`), listDocs(`${root(ctx.orgId)}/prj_projects`), listDocs(`${root(ctx.orgId)}/prj_ideas`)]);
+            const test = canTestBudget(ctx) && ctx.body.test !== false, [units, books, { rules, version }, reqs, projects, ideas] = await Promise.all([unitsOf(ctx.orgId), booksOf(ctx.orgId, test), budgetRules(ctx.orgId), listDocs(`${root(ctx.orgId)}/prj_budget_requests`), listDocs(`${root(ctx.orgId)}/prj_projects`), listDocs(`${root(ctx.orgId)}/prj_ideas`)]);
             const levels = levelsOf(units, orgName(ctx)), seen = await seenLevels(ctx, units, levels), t = day(), thisYear = yearOf(t, rules.startMonth), fy = n(ctx.body.fy) || thisYear, b = books.list.find((x) => x.fy === fy) ?? null, open = levels.filter((l) => seen.has(l.id));
             const level = seen.has(str(ctx.body.level)) ? str(ctx.body.level) : open[0]?.id ?? '', inside = level ? under(levels, level) : new Set<string>();
             const live = projects.filter((p) => isTest(p.data) === test && PRJ_ID.test(p.id)), mine = live.filter((p) => b?.allocs[p.id] && (inside.has(b.allocs[p.id].nodeId) || onProject(ctx.uid, p.data))), used = await usedBy(ctx.orgId, mine), oc = orgCur(ctx);
@@ -372,7 +373,7 @@ export const prjBudgetRoutes = {
             const money = objs((await getDoc('reference/currencies'))?.data.items).filter((x) => n(x.unitsPerUsd) > 0).map((x) => ({ code: str(x.code), name: str(x.name), perUsd: n(x.unitsPerUsd) })), home = objs(ctx.me.data.assignments).find((a) => str(a.type) === 'primary'), entity = leOf(units, str(home?.nodeId)), entityUnit = entity ? await getDoc(`${root(ctx.orgId)}/structure/${entity.id}`) : null;
             return {
                 currencies: money, ratesAt: str((await getDoc('reference/currencies'))?.data.ratesUpdatedAt), entity: { name: entity ? `${entity.code} ${entity.name}`.trim() : orgName(ctx), currency: str(o(entityUnit?.data.attributes).currencyCode).toUpperCase() || oc },
-                fy, thisYear, quarter: quarterOf(t, rules.startMonth), label: yearLabel(fy, rules.startMonth), years: Array.from(new Set([thisYear, thisYear + 1, ...books.list.map((x) => x.fy)])).sort().map((y) => ({ fy: y, label: yearLabel(y, rules.startMonth), set: books.list.some((x) => x.fy === y), closed: books.list.some((x) => x.fy === y && x.closed) })), rules, version, test, testMode: ctx.testMode === true, orgCurrency: oc,
+                fy, thisYear, quarter: quarterOf(t, rules.startMonth), label: yearLabel(fy, rules.startMonth), years: Array.from(new Set([thisYear, thisYear + 1, ...books.list.map((x) => x.fy)])).sort().map((y) => ({ fy: y, label: yearLabel(y, rules.startMonth), set: books.list.some((x) => x.fy === y), closed: books.list.some((x) => x.fy === y && x.closed) })), rules, version, test, testMode: canTestBudget(ctx), orgCurrency: oc,
                 budget: b && seen.size ? { currency: b.currency, rates: b.rates, closed: b.closed, nodes: Object.fromEntries(open.map((l) => [l.id, b.nodes[l.id] ?? { amount: 0, reserve: 0 }])) } : b ? { currency: b.currency, rates: b.rates, closed: b.closed, nodes: {} } : null,
                 levels: open, level, view, projects: rows, requests: reqRows.sort((x, y) => y.createdAt.localeCompare(x.createdAt)), toFund, finance, rates,
                 can: { manage: test || can(ctx, 'PRJ.budget.manage'), see: seen.size > 0, setup: can(ctx, 'PRJ.setup'), assets: o(ctx.org.data.modules).AST === true && can(ctx, 'AST.view') },
@@ -384,7 +385,7 @@ export const prjBudgetRoutes = {
     'POST /api/org/prj/budget/closing': [
         orgRoute('org.prj.budget.closing', 'PRJ.budget.manage', async (ctx) => {
             requireProjects(ctx);
-            const test = ctx.testMode === true && ctx.body.test === true, { rules } = await budgetRules(ctx.orgId);
+            const test = canTestBudget(ctx) && ctx.body.test === true, { rules } = await budgetRules(ctx.orgId);
             return { rows: await closing(ctx, await booksOf(ctx.orgId, test), n(ctx.body.fy), rules, {}, test), rule: rules.yearEnd };
         }),
     ],
@@ -408,7 +409,9 @@ export const prjBudgetRoutes = {
     'POST /api/org/prj/budget/request': [
         orgRoute('org.prj.budget.request', 'PRJ.idea', async (ctx) => {
             requireProjects(ctx);
-            const b = ctx.body, id = str(b.id), prior = id ? await loadReq(ctx, id) : null, kind = (prior ? str(prior.data.kind) : str(b.kind)) as Kind, test = prior ? isTest(prior.data) : ctx.testMode === true && b.test === true;
+            const b = ctx.body, id = str(b.id), prior = id ? await loadReq(ctx, id) : null, kind = (prior ? str(prior.data.kind) : str(b.kind)) as Kind;
+            if (!prior && b.test === true && !canTestBudget(ctx)) throw new HttpError(403, 'Test mode is no longer active for you. Reload before sending this test budget.');
+            const test = prior ? isTest(prior.data) : canTestBudget(ctx) && b.test !== false;
             if (!(kind in KINDS)) throw new HttpError(400, 'Choose what you need.');
             if (prior && (str(prior.data.status) !== 'returned' || str(prior.data.createdBy) !== ctx.uid)) throw new HttpError(403, 'Only its author changes a returned request.');
             const why = reason(b.why, 'Say why this is needed'), { rules } = await budgetRules(ctx.orgId), data = plainData(kind, b); sure(b, 'the figures are correct');
@@ -430,7 +433,7 @@ export const prjBudgetRoutes = {
             }
             const changed = prior && late.length && Math.abs(n(prior.data.amount) - p.amount) > 0.01 ? { from: n(prior.data.amount), to: p.amount, after: late } : null;
             const title = TITLE[kind](facts, d, levelsOf(units, orgName(ctx))).slice(0, 160);
-            await save(ctx, ref, prior, { ...d, title, facts, changed, amount: p.amount, node: p.node, steps: p.steps, status: 'open', returnReason: '', effects: [], result: {}, problem: '' }, prior ? 'request sent again' : 'request raised', `${title}, ${fmt(p.amount)} ${orgCur(ctx)}${changed ? `, it was ${fmt(changed.from)}` : ''}`, false);
+            await save(ctx, ref, prior, { ...d, title, facts, changed, amount: p.amount, node: p.node, steps: p.steps, status: 'open', returnReason: '', effects: [], result: {}, problem: '' }, prior ? 'request sent again' : 'request raised', `${title}, ${fmt(p.amount)} ${orgCur(ctx)}${changed ? `, it was ${fmt(changed.from)}` : ''}`, ctx.bypassed?.some((rule) => rule.startsWith('prj.budget.')) === true);
             await (await import('./prjFiles')).bindFiles(ctx, b.files, ref);
             return { ok: true, id: ref };
         }),
@@ -454,7 +457,7 @@ export const prjBudgetRoutes = {
                 if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < day()) throw new HttpError(400, 'Choose the planned date.');
                 for (const [k, l] of [['value', 'Value today'], ['proceeds', 'Expected proceeds'], ['costs', 'Costs of the disposal']]) if (v[k] === '' || v[k] === undefined || v[k] === null || !(Number(v[k]) >= 0)) throw new HttpError(400, `${l}: enter an amount of 0 or more.`);
                 data.plan = { method: str(v.method), date, value: r2(n(v.value)), proceeds: r2(n(v.proceeds)), costs: r2(n(v.costs)), by: ctx.uid, byName: nameOfUser(ctx.me) }; amount = Math.max(n(v.value), n(v.proceeds));
-                const units = await unitsOf(ctx.orgId); steps = [...steps, ...(await levelSteps(ctx, str(d.createdBy), amount, leOf(units, str(d.node))?.id, str(d.node), solo(ctx, d)))];
+                const units = await unitsOf(ctx.orgId); steps = [...steps, ...(await levelSteps(ctx, str(d.createdBy), amount, leOf(units, str(d.node))?.id, str(d.node), canTestBudget(ctx) && solo(ctx, d)))];
             }
             const next: Obj = { ...d, data, steps, amount, returnReason: '' }, last = steps.every((s) => s.status === 'approved'), r = await apply(ctx, next, doc.id, last);
             if (kind === 'unbudgeted') { const { need: _n, ...facts } = r.facts; next.facts = facts; }

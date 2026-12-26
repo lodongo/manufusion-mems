@@ -33,7 +33,8 @@ export const REQ_STATUS: Record<string, [string, 'brand' | 'warn' | 'danger' | '
 const short = (n: number) => (Math.abs(n) >= 1e9 ? `${(n / 1e9).toFixed(2)}B` : Math.abs(n) >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : Math.abs(n) >= 1e4 ? `${(n / 1e3).toFixed(1)}K` : n.toLocaleString(undefined, { maximumFractionDigits: 0 }));
 const add = (l: number[]) => Math.round(l.reduce((s, x) => s + x, 0) * 100) / 100;
 
-let kept: { fy: number; level: string; test: boolean } = { fy: 0, level: '', test: false };
+// Null lets the server choose the test budget when test mode applies to this super admin.
+let kept: { fy: number; level: string; test: boolean | null } = { fy: 0, level: '', test: null };
 
 // ----- One amount in the currency a person reads, with another below it in small. For looking only -----
 
@@ -63,7 +64,8 @@ export default function Budget({ id }: { id?: string }) {
     if (id && !id.startsWith('ask')) return <BudgetRequest key={id} id={id} />;
     if (error) return <Screen title='Project budget'><Alert tone='error'>{error}</Alert></Screen>;
     if (!h) return <Spinner />;
-    if (id) { const [, kind, ...rest] = id.split('-'); return <BudgetAsk key={id} onYear={(fy) => go({ fy })} h={h} kind={(kind || '') as Kind | ''} about={rest.join('-')} />; }
+    if (h.testMode && pick.test !== null && pick.test !== h.test) return <Spinner />;
+    if (id) { const [, kind, ...rest] = id.split('-'); return <BudgetAsk key={id} onYear={(fy) => go({ fy })} onTest={(test) => go({ test })} h={h} kind={(kind || '') as Kind | ''} about={rest.join('-')} />; }
     const mine = h.requests.filter((r) => r.turn), table = view === 'projects';
     const views: Array<{ value: View; label: string; count?: number }> = [{ value: 'overview', label: 'Overview' }, ...(h.can.see ? [{ value: 'levels' as const, label: 'Levels' }] : []), { value: 'projects', label: 'Projects', count: h.projects.length }];
     return (
@@ -72,7 +74,7 @@ export default function Budget({ id }: { id?: string }) {
                 {h.levels.length > 1 && <SelectField label='Section' hideLabel className='min-w-0 flex-1' value={h.level} onChange={(e) => go({ level: e.target.value })}>{h.levels.map((l) => <option key={l.id} value={l.id}>{'  '.repeat(l.depth)}{l.name}</option>)}</SelectField>}</div>
                 {h.budget && <LensBar h={h} l={l} />}
                 <Segmented label='Budget views' value={view} onChange={setView} options={views} /></div>}>
-            {h.testMode && !table && <div className='flex min-h-11 items-center justify-between gap-3 rounded-xl border border-line bg-panel px-3 text-sm text-ink'><span>Test budget, apart from the real one</span><Toggle label='Test budget' checked={pick.test} onChange={(test) => go({ test })} /></div>}
+            {h.testMode && !table && <div className='flex min-h-11 items-center justify-between gap-3 rounded-xl border border-line bg-panel px-3 text-sm text-ink'><span>Test budget, apart from the real one</span><Toggle label='Test budget' checked={h.test} onChange={(test) => go({ test })} /></div>}
             {view === 'overview' && <Overview h={h} l={l} mine={mine} onOpen={setView} />}
             {view === 'levels' && <Levels h={h} l={l} />}
             {view === 'projects' && <RichTable id='prj-budget-projects' title={`Projects, ${l.main}`} fileName={`project-budget-${h.fy}`} columns={projectCols(l)} rows={h.projects} rowKey={(r) => r.id} height='h-full' onRowClick={(r) => navigate(`organization_home/prj_projects/${r.id}`)} empty='No project has budget in this year.' />}
