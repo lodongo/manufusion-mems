@@ -17,11 +17,15 @@ const fail = (m: string): never => { throw new Error(m); };
 
 // ----- The lists -----
 
-export type ListName = 'needs' | 'proposals' | 'scope';
+export type ListName = 'needs' | 'proposals' | 'scope' | 'reasons' | 'costs' | 'controls' | 'activities';
 export const LISTS: Record<ListName, { label: string; prefix: string; hint: string }> = {
     needs: { label: 'Needs', prefix: 'N', hint: 'Problems and needs that start a project' },
     proposals: { label: 'Proposals', prefix: 'P', hint: 'Ways to meet a need' },
     scope: { label: 'Scope lines', prefix: 'S', hint: 'What a proposal costs, once or every year' },
+    reasons: { label: 'Phase reasons', prefix: 'R', hint: 'Why a project is divided into phases' },
+    costs: { label: 'Cost milestones', prefix: 'C', hint: 'Work that carries money and items' },
+    controls: { label: 'Control milestones', prefix: 'K', hint: 'Steps to reach, never with money' },
+    activities: { label: 'Activities', prefix: 'A', hint: 'The work under a milestone' },
 };
 export const LIST_NAMES = Object.keys(LISTS) as ListName[];
 export interface Entry { code: string; /** Empty for a category. */ category: string; name: string; description: string; attrs: Record<string, string>; active: boolean; /** Added by the organization itself. */ local?: boolean }
@@ -35,11 +39,24 @@ export const EFFECT = { loses: 'We lose money', extra: 'It costs us more', saves
 export type Effect = keyof typeof EFFECT;
 export const PARTS: Record<string, string> = { DE1: 'Surveys and studies', DE2: 'Design and drawings', DE3: 'Permits and licences', DE4: 'Project supervision', SL1: 'Equipment', SL2: 'Project materials', SL3: 'Spare parts', SL4: 'Shipping and freight', SL5: 'Transport insurance', SL6: 'Customs and clearing', SL7: 'Local transport and unloading', SI1: 'Civil works and foundations', SI2: 'Utility connections', SI3: 'Installation', SI4: 'Automation and controls', SI5: 'IT and software', SI6: 'Safety and environment measures', SI7: 'Removal of old equipment', SH1: 'Testing and commissioning', SH2: 'Performance test', SH3: 'Training', SH4: 'Manuals and as-built drawings', SH5: 'Warranty and support' };
 export const SETS = { equipment: 'Equipment', upgrade: 'Upgrade', building: 'Building', software: 'Software', safety: 'Safety', study: 'Study', improve: 'Improvement', rent: 'Rent or service', none: 'None' } as const;
+/** The steps of a purchase, read from its own records. */
+export const BUY_STEPS = { need: 'Requirement', need_ok: 'Requirement approval', rfp: 'RFP or RFQ', offers: 'Offers and evaluation', award: 'Award approval', po: 'PO being written', po_ok: 'PO approval', sent: 'PO to the supplier', accepted: 'Supplier acceptance', delivered: 'Delivery', invoiced: 'Invoice', invoice_ok: 'Invoice approval', paid: 'Payment' } as const;
+export type BuyStep = keyof typeof BUY_STEPS;
+/** The project steps that the sponsor closes, each with its own checks. */
+export const CHECKS = { initiation: 'Initiation', sourcing: 'Sourcing', award: 'Award', mobilisation: 'Mobilization', execution: 'Execution', commissioning: 'Commissioning', handover: 'Handover', closeout: 'Close-out' } as const;
+export type CheckKey = keyof typeof CHECKS;
+export const KINDS_OF = { equipment: 'New equipment', replace: 'Replace or overhaul', building: 'Building and site', safety: 'Safety, health or law', digital: 'Software and data', product: 'New product or pack', energy: 'Energy and environment', improve: 'Improve a process' } as const;
+export const ITEM_KIND = { asset: 'Asset', material: 'Material', service: 'Service or works' } as const;
+export type ItemKind = keyof typeof ITEM_KIND;
 /** The settings each list knows, with their allowed values. */
 export const ATTRS: Record<ListName, Array<{ key: string; label: string; values: Record<string, string>; many?: boolean }>> = {
     needs: [{ key: 'effect', label: 'Usual money effect', values: EFFECT }, { key: 'aspect', label: 'Counts as', values: { money: 'Money', capacity: 'Capacity', ...ASPECT } }, { key: 'benefit', label: 'Benefit', values: { OUT: 'More output', SAVE: 'Lower running cost', ENER: 'Less energy or water', WASTE: 'Less waste or rework', UP: 'Fewer stops', SAFE: 'Fewer injuries', QUAL: 'Fewer complaints or defects', TIME: 'Faster work', SELL: 'New sales', RULE: 'Legal duty met', PEOPLE: 'Better working conditions' } }, { key: 'driver', label: 'Reason', values: { OLD: 'End of life', CAP: 'Capacity', DOWN: 'Stops or breakdowns', QUAL: 'Quality', SAFE: 'Danger to people', LAW: 'Law or permit', ENV: 'Environment', COST: 'Running costs', CUST: 'Customers', DIG: 'Data and control' } }],
     proposals: [{ key: 'set', label: 'Scope lines it starts with', values: SETS }, { key: 'asset', label: 'Has an asset', values: { 1: 'Yes', 0: 'No' } }],
     scope: [{ key: 'repeat', label: 'How often', values: { 0: 'Once', 1: 'Every year' } }, { key: 'part', label: 'Part of the project', values: PARTS }, { key: 'run', label: 'Yearly cost of', values: RUN }, { key: 'expense', label: 'In the accounts', values: { 0: 'Part of the asset', 1: 'Expense' } }, { key: 'in', label: 'Starts with', values: SETS, many: true }],
+    reasons: [{ key: 'by', label: 'Phases are made', values: { free: 'By hand', year: 'One for each budget year' } }],
+    costs: [{ key: 'item', label: 'Mostly bought as', values: ITEM_KIND }, { key: 'takes', label: 'Takes these scope lines', values: PARTS, many: true }, { key: 'for', label: 'Usual in', values: KINDS_OF, many: true }],
+    controls: [{ key: 'step', label: 'Followed from the purchase', values: BUY_STEPS }, { key: 'check', label: 'Closed with the checks of', values: CHECKS }, { key: 'start', label: 'In every new phase', values: { 1: 'Yes', 0: 'No' } }],
+    activities: [],
 };
 export function cleanAttrs(list: ListName, raw: unknown): Record<string, string> {
     const o = obj(raw), out: Record<string, string> = {};

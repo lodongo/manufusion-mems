@@ -153,8 +153,8 @@ async function readScope(ctx: OrgContext, b: Obj): Promise<Scope> {
     if (kind !== 'project') return { ...base, investment: null, project: null };
     if (!str(b.projectId)) throw new HttpError(400, 'Choose the approved project.');
     const { projectToBuyFor } = await import('./prj'), p = await projectToBuyFor(ctx, str(b.projectId)), wbs = p.wbs.find((w) => w.code === str(b.wbs));
-    if (p.wbs.length && !wbs) throw new HttpError(400, 'Choose the part of the project (WBS element).');
-    return { ...base, investment: { kind: 'project', id: p.id, name: p.name, wbs: wbs?.code ?? '', wbsName: wbs?.name ?? '' }, project: { id: p.id, name: p.name, phase: p.phase, manager: p.manager, sponsor: p.sponsor, location: p.location, nodeId: p.nodeId, start: p.start, finish: p.finish, source: p.source, currency: p.currency } };
+    if (p.wbs.length && !wbs) throw new HttpError(400, 'Choose the cost milestone of the project.');
+    return { ...base, investment: { kind: 'project', id: p.id, name: p.name, wbs: (wbs?.code ?? '').split('@')[0], ...(wbs?.code.includes('@') ? { phase: wbs.code.split('@')[1] } : {}), wbsName: wbs?.name ?? '' }, project: { id: p.id, name: p.name, phase: p.phase, manager: p.manager, sponsor: p.sponsor, location: p.location, nodeId: p.nodeId, start: p.start, finish: p.finish, source: p.source, currency: p.currency } };
 }
 /** What a person raises in Procurement itself: only what the setup lets start here. A requirement that was accepted before may be corrected. */
 async function startHere(ctx: OrgContext, d: Obj, lines: Obj[]): Promise<void> {
@@ -172,6 +172,8 @@ async function needProjectRoom(ctx: OrgContext, id: string, d: Obj, lines: Obj[]
     if (room === null) throw new HttpError(409, `Project ${str(inv.id)} is not active, so nothing can be bought for it now.`);
     if (ask > room + 0.005) throw new HttpError(409, `This asks for ${ask.toLocaleString('en-US')} and project ${str(inv.id)} has ${room.toLocaleString('en-US')} left. Raise a change request on the project first.`);
     if (!rooms!.hasBudget) throw new HttpError(409, (await import('./prjBudget')).NOT_FUNDED);
+    const proj = await getDoc(`organizations/${ctx.orgId}/prj_projects/${str(inv.id)}`);
+    if (proj) await (await import('./prjPlan')).needPlan(ctx.orgId, str(proj.data.currency), proj, [{ wbs: str(inv.wbs), phase: str(inv.phase), amount: ask, lines, name: str(d.title) || 'This requirement' }], { requirement: id });
     if (ask > rooms!.funded + 0.005) throw new HttpError(409, `This asks for ${ask.toLocaleString('en-US')} and ${rooms!.funded.toLocaleString('en-US')} of the yearly budget is released to project ${str(inv.id)} now. Ask for an early release in Projects › Budget.`);
 }
 

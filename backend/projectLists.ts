@@ -9,14 +9,16 @@ import { ORG, leadOf } from './prjPeople';
 import { chainOf, unitsOf } from './finCore';
 import { ideaRules, nameOfUser, reason, requireProjects } from './prjIdeas';
 import { LISTS, LIST_NAMES, cleanAttrs, parseList, readQuoteRule, type Entry, type ListName, type Lists, type QuoteRule } from '../src/shared/projectItems';
+import { readMust, type Must } from '../src/shared/projectPlan';
 
 // ---------------------------------------------------------------------------
-// The master lists of Projects: needs, proposals and scope lines.
+// The master lists of Projects: needs, proposals, scope lines, phase reasons, cost and control milestones, activities.
 //
-//   backend/projectLists/{needs,proposals,scope}.txt     where they start, in GitHub
+//   backend/projectLists/{list}.txt                       where they start, in GitHub
 //   project_lists/{list}                                  what everybody uses; MEMS Admin changes it
 //   project_lists/{list}/changes/{NNNNNN}                 every change: old and new values, who, when, why
-//   organizations/{org}/prj_settings/lists                entries switched off, own entries, when a quote is a must
+//   organizations/{org}/prj_settings/lists                entries switched off, own entries, when a quote is a must,
+//                                                         and the milestones that a kind or size of project must have
 //
 // A new release from GitHub adds what is new and updates what nobody changed. An entry changed in MEMS Admin stays; the
 // GitHub version waits beside it. No code is ever removed or used again.
@@ -77,12 +79,12 @@ export async function master(n: ListName, now = false): Promise<{ items: Stored[
 // ----- For an organization -----
 
 export const orgListsPath = (orgId: string) => `organizations/${orgId}/prj_settings/lists`;
-export interface OrgLists { lists: Lists; rules: QuoteRule[]; version: number; off: Record<ListName, string[]>; own: Lists }
+export interface OrgLists { lists: Lists; rules: QuoteRule[]; must: Must[]; version: number; off: Record<ListName, string[]>; own: Lists }
 export async function listsFor(orgId: string): Promise<OrgLists> {
     const [d, ...all] = await Promise.all([getDoc(orgListsPath(orgId)), ...LIST_NAMES.map((n) => master(n))]), x = d?.data ?? {}, off = Object.fromEntries(LIST_NAMES.map((n) => [n, strs(o(x.off)[n])])) as Record<ListName, string[]>;
     const own = Object.fromEntries(LIST_NAMES.map((n) => [n, objs(o(x.own)[n]).map((e): Entry => ({ code: str(e.code), category: str(e.category), name: str(e.name), description: str(e.description), attrs: o(e.attrs) as Record<string, string>, active: e.active !== false, local: true }))])) as Lists;
     const lists = Object.fromEntries(LIST_NAMES.map((n, i) => [n, [...all[i].items.map((e): Entry => ({ ...core(e), active: e.active && !off[n].includes(e.code) })), ...own[n]].sort((a, b) => a.code.localeCompare(b.code))])) as Lists;
-    return { lists, rules: objs(x.rules).map((r) => readQuoteRule(r, lists.scope)), version: Number(x.version) || 0, off, own };
+    return { lists, must: readMust(x.must, lists), rules: objs(x.rules).map((r) => readQuoteRule(r, lists.scope)), version: Number(x.version) || 0, off, own };
 }
 /** The quote rule of the nearest level above a cost center. */
 export async function quoteRuleFor(orgId: string, nodeId: string, rules: QuoteRule[]): Promise<QuoteRule | null> {
@@ -152,7 +154,7 @@ export const projectListRoutes = {
         orgRoute('org.prj.lists.get', 'PRJ.idea', async (ctx) => {
             requireProjects(ctx); const x = await listsFor(ctx.orgId), mine = ctx.body.setup === true ? await myLevels(ctx) : { all: false, ids: [] };
             const money = objs((await getDoc('reference/currencies'))?.data.items).filter((c) => Number(c.unitsPerUsd) > 0).map((c) => ({ code: str(c.code), name: str(c.name) }));
-            return { ...x, currencies: money, mine: { setup: can(ctx, 'PRJ.setup'), all: mine.all, ids: mine.ids } };
+            return { ...x, startMonth: (await (await import('./prjBudget')).budgetRules(ctx.orgId)).rules.startMonth, currencies: money, mine: { setup: can(ctx, 'PRJ.setup'), all: mine.all, ids: mine.ids } };
         }),
     ],
     // The asset a proposal is about, from the asset catalog.
@@ -166,7 +168,7 @@ export const projectListRoutes = {
     'POST /api/org/prj/lists/save': [
         orgRoute('org.prj.lists.save', 'PRJ.idea', async (ctx) => {
             requireProjects(ctx);
-            const b = ctx.body, act = str(b.action), prior = await getDoc(orgListsPath(ctx.orgId)), now = await listsFor(ctx.orgId), version = Number(prior?.data.version) || 0, data: Obj = { off: now.off, own: now.own, rules: now.rules };
+            const b = ctx.body, act = str(b.action), prior = await getDoc(orgListsPath(ctx.orgId)), now = await listsFor(ctx.orgId), version = Number(prior?.data.version) || 0, data: Obj = { off: now.off, own: now.own, rules: now.rules, must: now.must };
             if (Number(b.version) !== version) throw new HttpError(409, 'Someone else changed these lists. Open them again.');
             let what = '', note = '';
             if (act === 'rule') {
@@ -176,6 +178,9 @@ export const projectListRoutes = {
                 note = reason(b, 'Give the reason for the change'); data.rules = [...now.rules.filter((r) => r.nodeId !== rule.nodeId), ...(b.remove === true ? [] : [rule])]; what = `quotes for ${rule.nodeId}: ${b.remove === true ? 'removed' : `${rule.lines.length} lines, from ${rule.above}`}`;
             } else {
                 if (!can(ctx, 'PRJ.setup')) throw new HttpError(403, 'Projects setup changes these lists.');
+                if (act === 'must') {
+                    note = reason(b, 'Give the reason for the change'); const next = readMust(b.must, now.lists); data.must = next; what = `compulsory milestones: ${next.map((x) => x.code).join(', ') || 'none'}`;
+                } else {
                 const n = listName(b.list);
                 if (act === 'switch') {
                     const code = str(b.code), e = now.lists[n].find((x) => x.code === code); if (!e || e.local) throw new HttpError(404, 'This entry was not found.');
@@ -189,6 +194,7 @@ export const projectListRoutes = {
                     const free = (k: number): string => { const c = category ? `${category}-X${String(k).padStart(2, '0')}` : `${LISTS[n].prefix}X${String(k).padStart(2, '0')}`; return now.own[n].some((x) => x.code === c) ? free(k + 1) : c; }, next: Entry = { ...e, code: had?.code ?? free(1), category, local: true };
                     twice(now.lists[n], next); data.own = { ...now.own, [n]: [...now.own[n].filter((x) => x.code !== next.code), next] }; what = `${next.code} ${next.name} ${had ? 'changed' : 'added'}`;
                 } else throw new HttpError(400, 'Unknown action.');
+                }
             }
             const next = { ...data, version: version + 1, at: nowIso(), by: ctx.uid, byName: nameOfUser(ctx.me), what, note } as unknown as Fields;
             if (!(await writeDoc(orgListsPath(ctx.orgId), next, prior ? { updateTime: prior.updateTime } : { exists: false }))) throw new HttpError(409, 'Someone else changed these lists. Open them again.');

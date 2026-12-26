@@ -176,7 +176,7 @@ assert.deepEqual((await req('projects', 'STORE', {})).projects, [], 'and only fo
 await assert.rejects(() => req('projects', 'STORE', { projectId: 'PRJ_2026_000001' }), /project team/);
 const project = (await req('projects', 'CLERK', { projectId: 'PRJ_2026_000001' })).project; assert.deepEqual([project.available, project.manager, project.source, project.wbs[0].code], [900, 'CLERK', 'IDEA_2026_000004', '1']);
 const head = { title: 'Transfer pumps', kind: 'project', type: 'asset', categoryCode: 'PLT', projectId: 'PRJ_2026_000001', wbs: '1' };
-await assert.rejects(() => req('draft', 'CLERK', { ...head, wbs: '' }), /WBS element/); await assert.rejects(() => req('draft', 'CLERK', { ...head, projectId: 'PRJ_2026_000002' }), /not approved/);
+await assert.rejects(() => req('draft', 'CLERK', { ...head, wbs: '' }), /cost milestone/); await assert.rejects(() => req('draft', 'CLERK', { ...head, projectId: 'PRJ_2026_000002' }), /not approved/);
 const { id: pr } = await req('draft', 'CLERK', head);
 const pump = (more = {}) => req('item/save', 'CLERK', { ...item(), id: pr, type: 'asset', categoryCode: 'PLT', subcategoryCode: 'PUMP', source: 'description', itemCode: '', attributes: {}, requirement: 'Transfer pump', quantity: 1, costCenterId: 'CC01', budget: 950, ...more });
 await pump(); assert.deepEqual([R(pr).investment.id, R(pr).lines[0].investment.wbs, R(pr).scope.project.manager], ['PRJ_2026_000001', '1', 'CLERK']);

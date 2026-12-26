@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { CheckCircle2, Circle } from 'lucide-react';
 import { Alert, Field, SelectField } from '../../components/ui';
 import { Badge, Button, Spinner, SubTabs, useLoad } from '../../admin/kit';
@@ -9,15 +9,17 @@ import Packages from './Packages';
 import ScopePackages from './ScopePackages';
 import ProjectMoney from './ProjectMoney';
 import AssetCosts from './AssetCosts';
-import ProjectHome, { MethodCard, ProjectFunding, Sprints } from './ProjectHome';
-import { ClosureTrackers, CostDashboard, KpiDashboard, ProgressDashboard, RiskPanel } from './Dashboards';
-import { Charter, PhaseChecklist, SchedulePanel, WbsEditor } from './Plan';
+import { MethodCard, ProjectFunding, Sprints } from './ProjectHome';
+import { KpiDashboard } from './Dashboards';
+import { OneDashboard } from './ProjectDashboards';
+import PhasePlan from './PhasePlan';
+import { Charter, PhaseChecklist, SchedulePanel } from './Plan';
 import { loadProject, phaseName, prjCall, type Detail, type Entry, type Reference } from './types';
 
 // One project: overview and gates, charter and team, WBS, schedule, cost control, tenders, then the registers for
 // contracts, HSE, quality, legal, control and close-out, performance scorecards, versions and history.
 
-type Tab = 'home' | 'funding' | 'money' | 'sprints' | 'overview' | 'progress' | 'cost' | 'closure' | 'actions' | 'risk' | 'charter' | 'wbs' | 'schedule' | 'scope' | 'tenders' | 'assetcosts' | 'commercial' | 'hse' | 'quality' | 'legal' | 'control' | 'closeout' | 'performance' | 'versions' | 'history';
+type Tab = 'home' | 'plan' | 'funding' | 'money' | 'sprints' | 'overview' | 'actions' | 'charter' | 'schedule' | 'scope' | 'tenders' | 'assetcosts' | 'commercial' | 'hse' | 'quality' | 'legal' | 'control' | 'closeout' | 'performance' | 'versions' | 'history';
 const TONE = { brand: 'brand', warn: 'warn', danger: 'danger', muted: 'muted' } as const;
 export const ProjectStatus = ({ status }: { status: string }) => { const s = PROJECT_STATUSES[status] ?? [status, 'muted']; return <Badge tone={TONE[s[1]]}>{s[0]}</Badge>; };
 
@@ -31,9 +33,9 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
     const d = data, p = d.project;
     const count = (types: string[]) => d.entries.filter((e) => types.includes(e.type)).length;
     const tabs: Array<{ key: Tab; label: string }> = [
-        { key: 'home', label: 'Overview' }, { key: 'overview', label: 'Gates and KPIs' }, { key: 'funding', label: 'Budget by year' }, { key: 'money', label: 'Project finance' }, ...(d.method === 'phases' ? [] : [{ key: 'sprints' as const, label: 'Sprints' }]), { key: 'progress', label: 'Progress dashboard' }, { key: 'cost', label: 'Cost dashboard' },
-        { key: 'closure', label: 'Closure trackers' }, { key: 'actions', label: `Action tracker (${count(['action'])})` }, { key: 'risk', label: 'Risk breakdown' },
-        { key: 'charter', label: 'Charter & team' }, { key: 'wbs', label: `WBS & sub-projects (${p.wbs.length})` }, { key: 'schedule', label: 'Schedule & Gantt' }, { key: 'scope', label: 'Scope packages' }, { key: 'tenders', label: 'Buying & tenders' }, { key: 'assetcosts', label: 'Asset costs' },
+        { key: 'home', label: 'Dashboard' }, { key: 'plan', label: 'Phase plan' }, { key: 'overview', label: 'Steps and KPIs' }, { key: 'funding', label: 'Budget by year' }, { key: 'money', label: 'Project finance' }, ...(d.method === 'phases' ? [] : [{ key: 'sprints' as const, label: 'Sprints' }]),
+        { key: 'actions', label: `Action tracker (${count(['action'])})` },
+        { key: 'charter', label: 'Charter & team' }, { key: 'schedule', label: 'Schedule and baselines' }, { key: 'scope', label: 'Scope packages' }, { key: 'tenders', label: 'Buying & tenders' }, { key: 'assetcosts', label: 'Asset costs' },
         ...(['commercial', 'hse', 'quality', 'legal', 'control', 'closeout'] as const).map((g) => ({ key: g as Tab, label: `${GROUPS[g]} (${count(GROUP_TYPES(g))})` })),
         { key: 'performance', label: 'Performance & scorecards' }, { key: 'versions', label: `Versions (v${p.version})` }, { key: 'history', label: 'History' },
     ];
@@ -41,23 +43,18 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
         <div className='rounded-xl border border-line bg-panel p-3'>
             <p className='font-mono text-xs text-brandsoft'>{p.id} · v{p.version}{p.source.id ? ` · ${p.source.id}` : ''}</p>
             <p className='text-base font-semibold text-ink'>{p.name}</p>
-            <div className='mt-1 flex flex-wrap items-center gap-2 text-xs text-soft'><ProjectStatus status={p.status} /><span>{phaseName(refData, p.phase)}</span><span>{p.nodePath || `${p.nodeCode} ${p.nodeName}`}</span>{p.lastScore && <span>Score {p.lastScore.total}% ({p.lastScore.rating})</span>}</div>
+            <div className='mt-1 flex flex-wrap items-center gap-2 text-xs text-soft'><ProjectStatus status={p.status} /><span>{d.steps.length ? d.steps.map((x) => `${x.phaseName}: ${x.name.replace(/ complete$/, '')}`).slice(0, 2).join(', ') : phaseName(refData, p.phase)}</span><span>{p.nodePath || `${p.nodeCode} ${p.nodeName}`}</span>{p.lastScore && <span>Score {p.lastScore.total}% ({p.lastScore.rating})</span>}</div>
         </div>
-        {tab !== 'home' && <Phases refData={refData} phases={d.phases} phase={p.phase} status={p.status} />}
         <SubTabs value={tab} tabs={tabs} onChange={setTab} />
-        {tab === 'home' && <ProjectHome d={d} onTab={(t) => setTab((t === 'sprints' && d.method === 'phases' ? 'schedule' : t) as Tab)} />}
+        {tab === 'home' && <OneDashboard d={d} onTab={(t) => setTab((t === 'sprints' && d.method === 'phases' ? 'plan' : t === 'wbs' ? 'plan' : t) as Tab)} />}
+        {tab === 'plan' && <PhasePlan projectId={p.id} onChanged={reload} />}
         {tab === 'funding' && <ProjectFunding d={d} />}
         {tab === 'money' && <ProjectMoney projectId={p.id} />}
         {tab === 'sprints' && <Sprints d={d} reload={reload} />}
         {tab === 'overview' && <Overview refData={refData} d={d} reload={reload} />}
         {tab === 'charter' && <><Charter refData={refData} d={d} reload={reload} /><MethodCard key={d.method} d={d} reload={reload} /></>}
-        {tab === 'wbs' && <WbsEditor refData={refData} d={d} reload={reload} />}
         {tab === 'schedule' && <SchedulePanel refData={refData} d={d} reload={reload} baseline={baseline} setBaseline={setBaseline} />}
-        {tab === 'progress' && <ProgressDashboard d={d} />}
-        {tab === 'cost' && <CostDashboard d={d} />}
-        {tab === 'closure' && <ClosureTrackers d={d} />}
         {tab === 'actions' && <RegisterGroup key='actions' types={['action']} refData={refData} d={d} reload={reload} />}
-        {tab === 'risk' && <RiskPanel d={d} />}
         {tab === 'scope' && <ScopePackages projectId={p.id} onChanged={reload} />}
         {tab === 'assetcosts' && <AssetCosts projectId={p.id} />}
         {tab === 'tenders' && <Packages refData={refData} d={d} reload={reload} />}
@@ -69,16 +66,6 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
     </div>;
 }
 
-function Phases({ refData, phases, phase, status }: { refData: Reference; phases: string[]; phase: string; status: string }) {
-    const cur = phases.indexOf(phase), done = status === 'closed';
-    const list = useRef<HTMLOListElement>(null);
-    useEffect(() => { const el = list.current?.querySelector<HTMLElement>('[aria-current="step"]'); if (el && list.current) list.current.scrollLeft = el.offsetLeft - 8; }, [phase]);
-    return <ol ref={list} className='relative flex gap-1 overflow-x-auto overscroll-x-contain pb-1' aria-label='Project phases'>
-        {phases.map((k, i) => { const past = i < cur || done, now = i === cur && !done; return <li key={k} aria-current={now ? 'step' : undefined}
-            className={`min-w-[8rem] shrink-0 rounded-lg border px-2 py-1 text-[11px] ${now ? 'border-brand bg-brand/10 font-semibold text-ink' : past ? 'border-line bg-page text-soft' : 'border-dashed border-line text-muted'}`}>{past ? '✓ ' : ''}{i + 1}. {phaseName(refData, k)}</li>; })}
-    </ol>;
-}
-
 const HseStrip = ({ d }: { d: Detail }) => <div className='grid shrink-0 grid-cols-4 gap-1 text-center text-[11px]'>
     {[['LTIFR', d.hse.ltifr ?? '—'], ['TRIR', d.hse.trir ?? '—'], ['Near misses', d.kpi.nearMiss.nearMisses], ['Days since LTI', d.hse.daysSinceLti ?? '—']].map(([l, v]) => <div key={String(l)} className='rounded-lg border border-line p-1'><p className='text-muted'>{l}</p><p className='font-semibold text-ink'>{String(v)}</p></div>)}
 </div>;
@@ -87,12 +74,13 @@ const QualityStrip = ({ d }: { d: Detail }) => <div className='grid shrink-0 gri
 </div>;
 
 function Overview({ refData, d, reload }: { refData: Reference; d: Detail; reload: () => void }) {
-    const p = d.project, c = d.can, b = d.budget, cur = p.currency;
-    const act = (key: string, body: Record<string, unknown>) => prjCall('action', { id: p.id, action: key, ...body }).then(reload);
+    const p = d.project, c = d.can, b = d.budget, cur = p.currency, [pick, setPick] = useState('');
+    const act = (key: string, body: Record<string, unknown>) => prjCall('action', { id: p.id, action: key, ...(key === 'request_gate' && pick ? { control: pick } : {}), ...body }).then(reload);
     const actions: DecisionAction[] = [];
-    if (c.requestGate.ok) actions.push({ key: 'request_gate', label: p.phase === 'closeout' ? 'Request project close' : 'Request next phase', reason: 'optional', confirm: 'The phase is complete and the evidence is in MEMS.', override: c.requestGate.override });
-    if (c.withdrawGate.ok) actions.push({ key: 'withdraw_gate', label: 'Withdraw gate request', variant: 'secondary' });
-    if (c.decide.ok) actions.push({ key: 'approve_gate', label: p.status === 'charter_approval' ? 'Approve budget at my level' : 'Approve gate', reason: 'optional', confirm: 'I reviewed the evidence.', override: c.decide.override },
+    const step = d.steps.find((x) => x.control === pick) ?? d.steps.find((x) => x.phase === p.planPhase) ?? d.steps[0], checks = step?.checks ?? d.checks;
+    if (c.requestGate.ok && (step || (!p.plan && !p.planNeeded))) actions.push({ key: 'request_gate', label: step ? `Ask to close: ${step.name.replace(/ complete$/, '')}` : p.phase === 'closeout' ? 'Ask to close the project' : 'Ask to close this step', reason: 'optional', confirm: 'The work is complete and the evidence is in MEMS.', override: c.requestGate.override });
+    if (c.withdrawGate.ok) actions.push({ key: 'withdraw_gate', label: 'Take the request back', variant: 'secondary' });
+    if (c.decide.ok) actions.push({ key: 'approve_gate', label: p.status === 'charter_approval' ? 'Approve budget at my level' : 'Approve this step', reason: 'optional', confirm: 'I reviewed the evidence.', override: c.decide.override },
         { key: 'return_gate', label: 'Return', variant: 'secondary', reason: 'required', override: c.decide.override }, ...(p.status === 'charter_approval' ? [{ key: 'reject', label: 'Reject', variant: 'danger' as const, reason: 'required' as const, override: c.decide.override }] : []));
     if (c.hold.ok) actions.push({ key: 'hold', label: 'Put on hold', variant: 'secondary', reason: 'required' });
     if (c.resume.ok) actions.push({ key: 'resume', label: 'Resume', reason: 'required' });
@@ -101,9 +89,11 @@ function Overview({ refData, d, reload }: { refData: Reference; d: Detail; reloa
     const mine = d.entries.filter((e) => e.actions.some((a) => a.key === 'approve_step'));
     return <div className='space-y-3'>
         {p.returnReason && ['active', 'draft'].includes(p.status) && <Alert tone='warn'>Returned: {p.returnReason}</Alert>}
-        {p.status === 'active' && <Panel title='What this phase needs'><ul className='space-y-1'>{d.checks.map((k) => <li key={k.code} className='flex items-start gap-2 text-sm'>{k.ok ? <CheckCircle2 aria-hidden className='mt-0.5 h-4 w-4 shrink-0 text-brand' /> : <Circle aria-hidden className={`mt-0.5 h-4 w-4 shrink-0 ${k.required ? 'text-danger' : 'text-muted'}`} />}<span className='text-ink'>{k.label}{!k.required && <span className='text-xs text-muted'> (helpful)</span>}</span></li>)}</ul></Panel>}
+        {p.status === 'active' && p.planNeeded && !p.plan && <Alert tone='info'>Complete the phase plan first. The steps open when the sponsor has approved it.</Alert>}
+        {p.status === 'active' && d.steps.length > 1 && <SelectField label='Phase' value={step?.control ?? ''} onChange={(e) => setPick(e.target.value)}>{d.steps.map((x) => <option key={x.control} value={x.control}>{x.phaseName}: {x.name}</option>)}</SelectField>}
+        {p.status === 'active' && checks.length > 0 && <Panel title={step ? `${step.name}, ${step.phaseName}` : 'What this step needs'}><ul className='space-y-1'>{checks.map((k) => <li key={k.code} className='flex items-start gap-2 text-sm'>{k.ok ? <CheckCircle2 aria-hidden className='mt-0.5 h-4 w-4 shrink-0 text-brand' /> : <Circle aria-hidden className={`mt-0.5 h-4 w-4 shrink-0 ${k.required ? 'text-danger' : 'text-muted'}`} />}<span className='text-ink'>{k.label}{!k.required && <span className='text-xs text-muted'> (helpful)</span>}</span></li>)}</ul></Panel>}
         <KpiDashboard d={d} />
-        {p.gate && <Panel title={`Gate: ${phaseName(refData, p.gate.from)} → ${p.gate.to === 'closed' ? 'project close' : phaseName(refData, p.gate.to)}`} note={`Requested by ${p.gate.requestedByName} on ${fmtDate(p.gate.requestedAt)}`}>{p.gate.note && <p className='text-sm text-ink'>{p.gate.note}</p>}</Panel>}
+        {p.gate && <Panel title={p.gate.stepName ? `With the sponsor: ${p.gate.stepName}, ${p.gate.phaseName}` : `With the sponsor: ${phaseName(refData, p.gate.from)}`} note={`Requested by ${p.gate.requestedByName} on ${fmtDate(p.gate.requestedAt)}`}>{p.gate.note && <p className='text-sm text-ink'>{p.gate.note}</p>}</Panel>}
         {p.charterApproval?.steps?.length ? <Panel title='Charter budget approval' note={p.charterApproval.finance ? `Finance: ${p.charterApproval.finance.byName} · ${p.charterApproval.finance.line}` : undefined}>
             <ol className='space-y-1'>{p.charterApproval.steps.map((s) => <li key={s.level} className={`flex items-center gap-2 text-xs ${s.override ? 'rounded p-1 ring-2 ring-blue-500' : ''}`}>{s.status === 'approved' ? <CheckCircle2 aria-hidden className='h-4 w-4 text-brand' /> : <Circle aria-hidden className='h-4 w-4 text-muted' />}<span className='text-ink'>{s.level} · {s.positionTitle}</span>{s.byName && <span className='text-muted'>{s.byName}</span>}</li>)}</ol>
         </Panel> : null}
@@ -112,7 +102,7 @@ function Overview({ refData, d, reload }: { refData: Reference; d: Detail; reloa
         {p.status === 'active' && <PhaseChecklist refData={refData} d={d} reload={reload} />}
         {mine.length > 0 && <Panel title={`Waiting for your approval (${mine.length})`}><ul className='space-y-1 text-sm'>{mine.map((e) => <li key={e.code} className='text-ink'>{e.code} · {e.type} · {money(e.approval?.amount ?? 0, cur)}</li>)}</ul><p className='text-xs text-muted'>Open them in their register tab.</p></Panel>}
         {pending.length > 0 && <p className='text-xs text-soft'>{pending.length} entries have actions open across the registers.</p>}
-        {p.gates.length > 0 && <Panel title='Gates passed'><ul className='space-y-1'>{p.gates.map((g, i) => <li key={i} className={`text-xs text-soft ${g.override ? 'rounded p-1 ring-2 ring-blue-500' : ''}`}>{phaseName(refData, g.from)} → {g.to === 'closed' ? 'closed' : phaseName(refData, g.to)} · {g.decidedByName} · {fmtDate(g.decidedAt)}</li>)}</ul></Panel>}
+        {p.gates.length > 0 && <Panel title='Steps closed'><ul className='space-y-1'>{p.gates.map((g, i) => <li key={i} className={`text-xs text-soft ${g.override ? 'rounded p-1 ring-2 ring-blue-500' : ''}`}>{phaseName(refData, g.from)} → {g.to === 'closed' ? 'closed' : phaseName(refData, g.to)} · {g.decidedByName} · {fmtDate(g.decidedAt)}</li>)}</ul></Panel>}
         {d.testMode && <p className='text-xs text-muted'>Blue-outlined actions are available only through the test-mode override and are logged.</p>}
     </div>;
 }

@@ -848,6 +848,53 @@ const prjPackages: Adapter = {
         return stage(`${s}|${str(d.submittedAt)}`, s === 'technical_review' ? 'Review the specifications and proposal drafts' : s === 'releasing' ? 'Finish sending the package to Procurement' : 'Release the package to Procurement', rule(env, async (p) => !!packageTurn(p.ctx, d, proj.data, await env.at(p, 'PRJ.technical', str(proj.data.nodeId))).turn), { details });
     },
 };
+/** The phase plan opens on its own page, also for a person who only holds a phase. */
+const onPlan = (id: string) => (...x: Parameters<typeof stage>): Stage => ({ ...stage(...x), link: `prj_ideas/${id}`, linkLabel: 'Projects › Phase plan' });
+const prjPlans: Adapter = {
+    key: 'prj.plan', module: 'Projects', label: 'Phase plan', ...PRJ_LINK,
+    collection: (org) => `${root(org)}/prj_plans`, statuses: ['draft', 'returned', 'lead_review', 'sponsor_review', 'authority'],
+    routes: /^org\.prj\.plan/,
+    ref: (id) => id.split('__')[0], title: (id, d) => `Phase plan of ${str(d.projectName)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const at = onPlan(str(d.projectId));
+        const proj = await getDoc(`${root(env.orgId)}/prj_projects/${str(d.projectId)}`), s = str(d.status);
+        if (!proj || str(proj.data.status) !== 'active') return null;
+        const details = [{ label: 'Project', value: `${proj.id} ${str(proj.data.name)}` }, ...(Array.isArray(d.why) && d.why.length ? [{ label: 'Change', value: d.why.map(str).join('; ').slice(0, 300) }] : [])];
+        if (s === 'draft') return isObj(proj.data.plan) || proj.data.planNeeded !== true ? null : at('first', 'Complete the phases, milestones and money, then send the plan', only(env, str(o(proj.data.manager).uid)), { details });
+        if (s === 'returned') return at(`returned|${short(str(d.returnReason))}`, 'Correct the returned phase plan', only(env, str(d.by)), { details });
+        const { planTurn } = await import('./prjPlan'), x = pendingStep(d.steps);
+        return at(`${s}|${str(d.sentAt)}|${str(x?.level)}`, s === 'lead_review' ? 'Confirm the change of a phase' : s === 'sponsor_review' ? 'Approve the phase plan' : `Approve the money above the project budget, level ${str(x?.level)} (${str(x?.positionTitle)})`, rule(env, async (p) => !!planTurn(p.ctx, d, proj.data, await env.at(p, 'PRJ.approve', str(proj.data.nodeId))).turn), { details: Number(d.over) > 0 ? [...details, { label: 'Above the budget', value: Number(d.over).toLocaleString('en-US') }] : details });
+    },
+};
+/** Phases: the person responsible and the manager answer, and the sponsor closes. */
+const prjPhases: Adapter = {
+    key: 'prj.phase', module: 'Projects', label: 'Project phase', ...PRJ_LINK,
+    collection: (org) => `${root(org)}/prj_projects`, statuses: ['active'], live: (d) => str(d.status) === 'active' && isObj(d.plan),
+    routes: /^org\.prj\.plan/,
+    ref: (id) => id, title: (id, d) => `Phases of ${id} · ${str(d.name)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const at = onPlan(id);
+        if (!isObj(d.plan)) return null;
+        const { ownerTurn } = await import('./prjPlan'), { ideaRules } = await import('./prjIdeas'), { readPlan } = await import('../src/shared/projectPlan'), plan = readPlan(d.plan), days = (await ideaRules(env.orgId)).rules.team.answerDays, details = [{ label: 'Project', value: `${id} ${str(d.name)}` }];
+        const closing = plan.phases.find((f) => f.status === 'closing'); if (closing) return at(`close|${closing.id}|${closing.closing?.at}`, `Close ${closing.name}`, rule(env, (p) => p.uid === str(o(d.sponsor).uid) && p.uid !== closing.closing?.by), { details });
+        const asked = plan.phases.map((f) => ({ f, t: ownerTurn(f, days) })).filter((x) => x.t.who); if (asked.length) return at(`owner|${asked.map((x) => `${x.f.id}${x.t.who}`).join(',')}`, `Answer: ${asked.map((x) => `${x.t.title} is asked for ${x.f.name}`).join('; ')}`, only(env, ...new Set(asked.flatMap((x) => x.t.uids))), { details });
+        const no = plan.phases.filter((f) => f.status !== 'closed' && (f.owner?.status === 'declined' || f.owner?.manager.status === 'declined')); if (no.length) return at(`declined|${no.map((f) => f.id + f.owner?.uid).join(',')}`, `Name another person for ${no.map((f) => f.name).join(', ')}`, only(env, str(o(d.manager).uid)), { details });
+        return null;
+    },
+};
+const prjGroups: Adapter = {
+    key: 'prj.group', module: 'Projects', label: 'Missing group for a project item', link: 'prj_setup', linkLabel: 'Projects › Setup',
+    collection: (org) => `${root(org)}/prj_list_requests`, statuses: ['open', 'answered'],
+    routes: /^org\.prj\.(plan|lists)/,
+    ref: (id) => id.split('__')[0], title: (id, d) => `${str(d.name)} for ${str(d.projectName)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        if (str(d.status) === 'answered') return stage(`answered|${str(d.updatedAt)}`, `Place ${str(d.name)} in its group: ${str(d.answer).slice(0, 120)}`, only(env, str(d.by)), PRJ_LINK);
+        return stage(`ask|${str(d.createdAt)}`, 'Add the missing group, or say which one to use', rule(env, (p) => env.holds(p, 'PRJ.setup')), { details: [{ label: 'Asked', value: str(d.what) }, { label: 'By', value: str(d.byName) }] });
+    },
+};
 const prjAssetRequests: Adapter = {
     key: 'prj.asset_request', module: 'Projects', label: 'Asset for a project', link: 'asset_planned', linkLabel: 'Assets › Planned assets',
     collection: (org) => `${root(org)}/prj_asset_requests`, statuses: ['requested', 'returned'],
@@ -879,7 +926,7 @@ const prjProjects: Adapter = {
     async stage(env, id, d) {
         const { projectFinanceCheck, projectGateCheck, projectRestoreCheck } = await import('./prj');
         const s = str(d.status);
-        const details = [{ label: 'Cost center', value: str(d.nodeCode) }, { label: 'Phase', value: str(d.phase) }];
+        const details = [{ label: 'Cost center', value: str(d.nodeCode) }, { label: 'Phase', value: str(o(d.gate).phaseName) || str(d.phase) }];
         const approveAt = (p: Parameters<Parameters<typeof rule>[1]>[0]) => env.at(p, 'PRJ.approve', str(d.nodeId));
         if (s === 'charter_finance') return stage(`finance|${str(o(d.charterApproval).requestedAt)}`, 'Finance review of the project charter budget', rule(env, (p) => projectFinanceCheck(p.ctx, d).ok), { details });
         if (s === 'charter_approval') {
@@ -889,7 +936,7 @@ const prjProjects: Adapter = {
         }
         if (s === 'restore_pending') return stage(`restore|${str(o(d.restore).requestedAt)}`, `Approve going back to version ${str(o(d.restore).version)}`, rule(env, async (p) => projectRestoreCheck(p.ctx, d, await approveAt(p)).ok), { details });
         const g = o(d.gate);
-        return stage(`gate|${str(g.from)}|${str(g.requestedAt)}`, `Decide the phase gate ${str(g.from)} → ${str(g.to)}`, rule(env, async (p) => projectGateCheck(p.ctx, d, await approveAt(p)).ok), { details });
+        return stage(`gate|${str(g.from)}|${str(g.requestedAt)}`, str(g.stepName) ? `Decide: ${str(g.stepName)}, ${str(g.phaseName)}` : `Decide the end of ${str(g.from)}`, rule(env, async (p) => projectGateCheck(p.ctx, d, await approveAt(p)).ok), { details });
     },
 };
 const prjEntries: Adapter = {
@@ -1132,7 +1179,7 @@ export const ADAPTERS: Adapter[] = [
     stockAdjustments, stockTransfers, productionOrders, genericRequests, stockTake, forecastProposals, criticality,
     plnDemand, mfgMaster('boms'), mfgMaster('routings'), plnPlans, plnRequirements,
     maintenance('wr'), maintenance('wo'),
-    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPackages, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules,
+    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjPhases, prjGroups, prjPackages, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules,
 ];
 /** Organization-level lookups used by adapters, exposed for tests. */
 export const _internals = { pendingStep, approvedBy, countersOf, getDoc };

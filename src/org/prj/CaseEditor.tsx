@@ -3,7 +3,7 @@ import { Plus, Star, Trash2 } from 'lucide-react';
 import { callBackend } from '../../lib/backend';
 import { navigate } from '../../lib/route';
 import { Alert, Field, SelectField, TextArea } from '../../components/ui';
-import { Badge, Button, Toggle } from '../../admin/kit';
+import { Badge, Button } from '../../admin/kit';
 import { Screen, Segmented, messageOf } from '../../components/screen';
 import Sheet from '../../components/Sheet';
 import { Facts, Section, money, todayIso } from '../PoExtras';
@@ -14,6 +14,7 @@ import { EXITS, bestExit, oldAssets, weighExit, type Cost, type Exit, type ExitO
 import { BASIS, REMOVAL, SIZE_LABEL, TECH_FIELDS, caseBudget, caseCost, caseGaps, openQuotes, readCase, riskScore, riskTone, sizeOf, weakReturn, type Case, type RiskRow } from '../../shared/projectIdeas';
 import { aspectsOf, mustDo, type NeedRow, type ProposalRow } from '../../shared/projectItems';
 import { EstimateNote, Needs, Options, Proposals, RatingsView, useLists } from './Items';
+import RoughPhases from './RoughPhases';
 import { MoneyResult, PlanInputs, Sources, type Room } from './MoneyPlan';
 import type { Detail, Ref } from './Ideas';
 
@@ -81,9 +82,8 @@ export function CaseForm({ r, d, onClose }: { r: Ref; d: Detail; onClose: (done?
                 {c.technical.feasible === 'conditions' && <TextArea label='The conditions *' rows={2} value={c.technical.conditions} maxLength={1000} onChange={(e) => put({ technical: { ...c.technical, conditions: e.target.value } })} />}
             </Section>}
             {tab === 'time' && <>
-                <Section title='Time'><div className='grid grid-cols-2 gap-3'><Field label='Start *' type='date' min={todayIso()} value={c.start} onChange={(e) => put({ start: e.target.value })} /><Field label='Finish *' type='date' min={c.start || todayIso()} value={c.finish} onChange={(e) => put({ finish: e.target.value })} /></div>
-                    {c.milestones.map((x, i) => <div key={i} className='grid grid-cols-[1fr_9.5rem_auto] items-end gap-2'><SelectField label={i ? 'Milestone' : 'Milestones'} value={x.code} onChange={(e) => put({ milestones: c.milestones.map((y, k) => (k === i ? { ...y, code: e.target.value, label: labelIn(lists.milestones, e.target.value) } : y)) })}><option value=''>Choose</option>{lists.milestones.filter((y) => y.active || y.code === x.code).map((y) => <option key={y.code} value={y.code}>{y.label}</option>)}</SelectField><Field label='Date' hideLabel type='date' min={c.start} max={c.finish} value={x.date} onChange={(e) => put({ milestones: c.milestones.map((y, k) => (k === i ? { ...y, date: e.target.value } : y)) })} /><Bin label={`Remove milestone ${i + 1}`} onClick={() => put({ milestones: c.milestones.filter((_, k) => k !== i) })} /></div>)}
-                    {c.milestones.length < 20 && <Button variant='secondary' onClick={() => put({ milestones: [...c.milestones, { code: '', label: '', date: '' }] })}><Plus className='h-4 w-4' /> Milestone</Button>}</Section>
+                <Section title='Time'><div className='grid grid-cols-2 gap-3'><Field label='Start *' type='date' min={todayIso()} value={c.start} onChange={(e) => put({ start: e.target.value })} /><Field label='Finish *' type='date' min={c.start || todayIso()} value={c.finish} onChange={(e) => put({ finish: e.target.value })} /></div></Section>
+                {loaded.data && <RoughPhases lists={loaded.data.lists} value={c.phases} start={c.start} finish={c.finish} total={caseBudget(now).total} currency={r.currency} startMonth={loaded.data.startMonth} onChange={(phases) => put({ phases })} />}
                 <Section title='Afterwards'><SelectField label={`Who maintains it?${size === 'small' ? '' : ' *'}`} value={c.after} onChange={(e) => put({ after: e.target.value })}><option value=''>Choose</option>{lists.after.filter((x) => x.active || x.code === c.after).map((x) => <option key={x.code} value={x.code}>{x.label}</option>)}</SelectField><CostCenterPicker nodes={r.nodes} value={c.afterNode} onChange={(afterNode) => put({ afterNode })} label='Cost center that runs it' /><TextArea label='Anything else' rows={2} value={c.afterwards} maxLength={2000} onChange={(e) => put({ afterwards: e.target.value })} /></Section>
             </>}
             {gaps.length > 0 && <Section title={`Still needed (${gaps.length})`}><ul className='list-disc pl-5 text-sm text-soft'>{gaps.map((g) => <li key={g}>{g}</li>)}</ul></Section>}
@@ -165,7 +165,7 @@ export function CaseView({ r, d }: { r: Ref; d: Detail }) {
             <Section title='Risks'><ul className='divide-y divide-line text-sm'>{[...c.risks].sort((p, q) => riskScore(q) - riskScore(p)).map((x, i) => <li key={i} className='flex items-center justify-between gap-3 py-2'><span className='min-w-0'><span className='block text-ink'>{labelIn(l.risks, x.type) || x.detail}</span><span className='block text-xs text-soft'>{[labelIn(l.responses, x.response), x.action, name(x.owner)].filter(Boolean).join('. ')}</span></span><Badge tone={riskTone(riskScore(x))}>{riskScore(x)}</Badge></li>)}</ul></Section>
             {c.replacement && old && <Section title='Old asset'>{c.replacement.assets.map((a) => <Text key={a.tag} label={`${a.name}, ${a.tag}`}>{a.chosen ? `${EXITS[a.chosen].label}. ${a.reason}` : 'Not chosen yet'}</Text>)}<Facts rows={[['Money received', money(old.proceeds, d.currency)], ['Costs', `${money(old.costs, d.currency)}, ${c.replacement.costs === 'project' ? 'in this project' : 'paid by the department'}`], ['Gain or loss', money(old.gain, d.currency)], ['Sale money goes to', c.replacement.money === 'project' ? 'This project, once received' : 'The organization']]} /></Section>}
             {d.size === 'large' && <Section title='Technical assessment'>{TECH_FIELDS.map(([k, t]) => <Text key={k} label={t}>{c.technical[k]}</Text>)}<Text label='Conditions'>{c.technical.conditions}</Text>{d.idea.technicalReview && <Text label={`Technical review, ${d.idea.technicalReview.byName}`}>{d.idea.technicalReview.note}</Text>}</Section>}
-            <Section title='Time and people'><Facts rows={[['Sponsor', name(c.sponsorUid)], ['Project manager', name(c.managerUid)], ['From', c.start], ['To', c.finish], ['Runs in', METHODS[(c.method || suggestMethod(d.idea.kind, d.size)) as Method].label], ['Afterwards', labelIn(l.after, c.after)]]} />{c.milestones.some((x) => x.date) && <Facts rows={c.milestones.filter((x) => x.date).map((x) => [x.label, x.date] as [string, ReactNode])} />}</Section>
+            <Section title='Time and people'><Facts rows={[['Sponsor', name(c.sponsorUid)], ['Project manager', name(c.managerUid)], ['From', c.start], ['To', c.finish], ['Runs in', METHODS[(c.method || suggestMethod(d.idea.kind, d.size)) as Method].label], ['Afterwards', labelIn(l.after, c.after)]]} /></Section>{loaded.data && <RoughPhases lists={loaded.data.lists} value={c.phases} start={c.start} finish={c.finish} total={b.total} currency={r.currency} startMonth={loaded.data.startMonth} />}
         </>}
     </>;
 }

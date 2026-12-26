@@ -33,8 +33,9 @@ export interface Project {
     budget: { base: number; contingency: number; line: string }; charter: Record<string, string>; sponsor: Person | null; manager: Person | null; team: Array<Person & { role: string }>;
     wbs: Wbs[]; schedule: { tasks: PTask[] }; baselines: Array<{ code: string; name: string; at: string; byName: string; finish: string; budget: number; tasks: Array<{ id: string; start: string; end: string; budget: number }> }>;
     checklist: Record<string, Record<string, { done: boolean; note: string; byName: string; at: string }>>; gates: Array<{ from: string; to: string; decidedByName: string; decidedAt: string; note: string; override?: boolean }>;
-    gate?: { from: string; to: string; requestedByName: string; requestedAt: string; note: string } | null; restore?: { version: number; phase: string; requestedByName: string; reason: string } | null;
+    gate?: { from: string; to: string; phaseName?: string; stepName?: string; requestedByName: string; requestedAt: string; note: string } | null; restore?: { version: number; phase: string; requestedByName: string; reason: string } | null;
     charterApproval?: { steps?: Array<{ level: string; positionTitle: string; status: string; byName: string; at: string; override?: boolean }>; finance?: { byName: string; line: string; note: string } } | null;
+    plan?: { rev: number } | null; planPhase?: string; planNeeded?: boolean;
     phaseDates: Record<string, { start?: string; end?: string }>; lastScore?: { total: number; rating: string; at: string; kind: string }; returnReason?: string; createdByName: string; createdAt: string;
     history: Array<{ at: string; byName: string; action: string; note: string; version?: number; override?: boolean }>;
 }
@@ -42,7 +43,7 @@ export interface Budget { base: number; contingency: number; contingencyLeft: nu
 export interface Evm { bac: number; pv: number; ev: number; ac: number; spi: number | null; cpi: number | null; eac: number; vac: number; percentComplete: number; baselined: boolean }
 export interface Detail {
     project: Project; entries: Entry[]; budget: Budget; evm: Evm | null; checks: Array<{ code: string; label: string; ok: boolean; required: boolean }>;
-    home: HomeView; funding: Funding; method: Method; phases: string[]; agile: Agile;
+    home: HomeView; funding: Funding; method: Method; phases: string[]; /** The step each open phase waits for, with its checks. */ steps: Array<{ phase: string; phaseName: string; control: string; check: string; name: string; checks: Array<{ code: string; label: string; ok: boolean; required: boolean }> }>; agile: Agile;
     schedule: null | { cpm: { rows: Array<{ id: string; es: string; ef: string; float: number; critical: boolean; pushedDays: number }>; finish: string; criticalIds: string[] }; variance: Array<{ id: string; finishVar: number | null }>; baseline: string };
     resources: Array<{ name: string; type: string; total: number; peak: number; overWeeks: number; weeks: Array<{ week: string; hours: number; over: boolean }> }>;
     rights: Record<PrjPerm, boolean> & { isManager: boolean; onTeam: boolean; sponsor: boolean };
@@ -75,7 +76,7 @@ export interface CostView {
     cashflow: Array<{ month: string; paid: number; certified: number; cumPaid: number; cumCertified: number }>; curve: Array<{ month: string; pv: number; ev: number | null; ac: number | null }>;
 }
 export interface Portfolio {
-    nodes: Array<{ id: string; parentId: string; level: string; code: string; name: string }>; ideas: Array<{ id: string; title: string; status: string; nodeId: string; value: number; currency: string; since: string }>;
+    nodes: Array<{ id: string; parentId: string; level: string; code: string; name: string; /** False when only a level below it may be seen. */ open?: boolean }>; ideas: Array<{ id: string; title: string; status: string; nodeId: string; value: number; currency: string; since: string }>;
     projects: Array<{ nodeId: string; kind: string; method: Method; size: string; allocated: number; start: string; finish: string; test: boolean; id: string; name: string; phase: string; status: string; manager: string; currency: string; health: number | null; rag: string; working: number; committed: number; actual: number; forecast: number; variance: number; percent: number; spi: number | null; cpi: number | null;
         tasks: Progress['tasks']; milestonesOverdue: number; openRisks: number; highRisks: number; ltifr: number | null; nearMisses: number; actionsOpen: number; actionsOverdue: number; pendingApprovals: number; score: number | null; value: number | null; urgency: number | null; redKpis: string[]; live: boolean }>;
     totals: { projects: number; live: number; working: number; committed: number; actual: number; forecast: number; tasks: number; tasksOverdue: number; tasksDone: number; tasksInProgress: number; milestonesOverdue: number; highRisks: number; actionsOpen: number; actionsOverdue: number; nearMisses: number; pendingApprovals: number; health: number | null };

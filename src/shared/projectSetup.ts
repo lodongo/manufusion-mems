@@ -14,8 +14,8 @@ const whole = (v: unknown, lo: number, hi: number, d: number) => { const n = Num
 // ----- Lists people choose from -----
 
 export interface Item { code: string; label: string; active: boolean }
-export type ListKey = 'drivers' | 'benefits' | 'risks' | 'responses' | 'assumptions' | 'limits' | 'after' | 'milestones';
-export const LIST_LABEL: Record<ListKey, string> = { drivers: 'Reasons for a project', benefits: 'Benefits', risks: 'Risks', responses: 'Answers to a risk', assumptions: 'Assumptions', limits: 'Limits to respect', after: 'Afterwards', milestones: 'Milestones' };
+export type ListKey = 'drivers' | 'benefits' | 'risks' | 'responses' | 'assumptions' | 'limits' | 'after';
+export const LIST_LABEL: Record<ListKey, string> = { drivers: 'Reasons for a project', benefits: 'Benefits', risks: 'Risks', responses: 'Answers to a risk', assumptions: 'Assumptions', limits: 'Limits to respect', after: 'Afterwards' };
 const L = (...x: Array<[string, string]>): Item[] => x.map(([code, label]) => ({ code, label, active: true }));
 export const DEFAULT_LISTS: Record<ListKey, Item[]> = {
     drivers: L(['OLD', 'Equipment at the end of its life'], ['CAP', 'More capacity is needed'], ['DOWN', 'Too many stops or breakdowns'], ['QUAL', 'Product quality or food safety'], ['SAFE', 'Danger to people'], ['LAW', 'Law, permit or audit finding'], ['ENV', 'Emissions, waste or water'], ['COST', 'Running costs are too high'], ['CUST', 'Customer or market demand'], ['DIG', 'Data, control or old software']),
@@ -25,7 +25,6 @@ export const DEFAULT_LISTS: Record<ListKey, Item[]> = {
     assumptions: L(['DEMAND', 'Demand stays as forecast'], ['RATE', 'Exchange rate stays near the budget rate'], ['PEOPLE', 'Our people are free on the planned dates'], ['UTIL', 'Utilities are enough'], ['SPACE', 'The space is free on time'], ['PERMIT', 'Permits come within the usual time'], ['PRICE', 'Quoted prices hold until the order']),
     limits: L(['STOP', 'Works only in planned stops'], ['BUDGET', 'The budget cannot grow'], ['DATE', 'The finish date cannot move'], ['SPACE', 'Existing building only'], ['LAW', 'Permits needed before the works'], ['BRAND', 'Must match our present equipment'], ['LOCAL', 'Local service must be available']),
     after: L(['OWN', 'Our maintenance team'], ['CONTRACT', 'Service contract with the supplier'], ['MIX', 'Our team, with the supplier for major work'], ['PARTNER', 'The owner or partner maintains it']),
-    milestones: L(['ORDER', 'Main order placed'], ['SITE', 'Site ready'], ['DELIVER', 'Equipment delivered'], ['INSTALL', 'Installation complete'], ['TEST', 'Performance test passed'], ['SERVICE', 'In service']),
 };
 export const readList = (raw: unknown, d: Item[], what: string): Item[] => {
     if (!Array.isArray(raw)) return d;

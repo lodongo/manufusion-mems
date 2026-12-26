@@ -16,7 +16,7 @@ interface Row { id: string; source: string; kind: string; title: string; project
 interface Action { key: string; label: string; tone: 'primary' | 'secondary' | 'danger'; route: string; body: Record<string, unknown>; comment: string; needed: boolean; confirm: string }
 interface One { id: string; source: string; title: string; editor: string; facts: Array<[string, string]>; changed: { from: number; to: number; after: string[] } | null; returnReason: string; actions: Action[]; why: string; alone: boolean; history: Array<{ at: string; byName: string; action: string; note: string }> }
 type View = 'turn' | 'mine' | 'open' | 'returned' | 'done';
-const HERE = ['idea', 'budget'], open = (r: Row) => navigate(`organization_home/${r.link}`), cap = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : '');
+const HERE = ['idea', 'budget', 'plan'], open = (r: Row) => navigate(`organization_home/${r.link}`), cap = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : '');
 const COLS: Array<Column<Row>> = [
     { key: 'title', label: 'Request', value: (r) => r.title, render: (r) => <span className='font-semibold text-ink'>{r.title}</span> }, { key: 'kind', label: 'Kind', value: (r) => r.kind },
     { key: 'status', label: 'Status', value: (r) => (r.turn ? 'Your turn' : r.returned ? 'Returned' : r.status), render: (r) => <span className='flex items-center gap-1'><Badge tone={r.turn ? 'warn' : r.returned ? 'danger' : r.tone}>{r.turn ? 'Your turn' : r.returned ? 'Returned' : r.status}</Badge>{r.test && <Badge>Test</Badge>}</span> },

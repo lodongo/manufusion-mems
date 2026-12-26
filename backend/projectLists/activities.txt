@@ -1,0 +1,214 @@
+; Project list "activities". One entry a line: code | name | description | settings. A line with # is a category.
+; Edit it here, or in MEMS Admin. Add new entries at the end of their category. Never reuse or renumber a code.
+# A01 | Studies, design and approvals | Work on studies, drawings and permits
+A01-01 | Collect data and measure on site | Facts for the design
+A01-02 | Survey ground and structures | Soil, levels and strength
+A01-03 | Prepare options and layout | Compare ways to do it
+A01-04 | Calculate and draw | Detailed drawings
+A01-05 | Review design with users | Production, maintenance, safety and quality
+A01-06 | Prepare specifications | What suppliers must offer
+A01-07 | Apply for permits | Forms, fees and follow-up
+A01-08 | Correct and release drawings | Final version for building
+# A02 | Project management | Lead and control the work
+A02-01 | Hold kick-off meeting | Team, targets and rules
+A02-02 | Prepare the schedule | Dates, order and people
+A02-03 | Hold progress meetings | Status, problems and decisions
+A02-04 | Report progress and cost | To sponsor and committee
+A02-05 | Review risks | Update risks and answers
+A02-06 | Control changes | Check, approve and record changes
+A02-07 | Supervise the works | Daily control at the site
+A02-08 | Keep project documents | Filing and versions
+# A03 | Site access | Give access to people, vehicles and cranes
+A03-01 | Build access road | Temporary or permanent
+A03-02 | Put up fence and gate | Close the site
+A03-03 | Set traffic routes and signs | Separate people and vehicles
+A03-04 | Put up scaffolding | Erect, inspect and tag
+A03-05 | Prepare crane positions | Check ground and radius
+A03-06 | Make openings | Walls, floors or roof
+A03-07 | Issue passes | Contractors and visitors
+# A04 | Site preparation | Work before building or installation
+A04-01 | Clear the area | Remove goods, machines and waste
+A04-02 | Demolish old structures | Break and carry away
+A04-03 | Excavate and level | Cut, fill and compact
+A04-04 | Move cables and pipes | Relocate present services
+A04-05 | Pump and drain water | Keep it dry
+A04-06 | Set up site camp | Offices, toilets and store
+A04-07 | Connect temporary power and water | For the contractor
+A04-08 | Protect present equipment | Covers and partitions
+# A05 | Structures and buildings | Build and repair
+A05-01 | Set out foundations | Lines, levels and bolts
+A05-02 | Place reinforcement and formwork | Before pouring
+A05-03 | Pour and cure concrete | With test samples
+A05-04 | Fabricate steel | In the workshop
+A05-05 | Erect steel | Lift, bolt and align
+A05-06 | Lay roof and cladding | Make it weather tight
+A05-07 | Build walls and partitions | Blocks, panels and doors
+A05-08 | Lay floors | Finish, slope and joints
+A05-09 | Paint and finish | Inside and outside
+A05-10 | Grout equipment bases | After leveling
+# A06 | Equipment and machinery | Get the right equipment
+A06-01 | Agree technical details with the supplier | Final data sheet
+A06-02 | Approve supplier drawings | Before production
+A06-03 | Follow production at the supplier | Reports and photos
+A06-04 | Inspect at the supplier | Before shipping
+A06-05 | Receive and check equipment | Damage and completeness
+A06-06 | Store and preserve equipment | Until installation
+A06-07 | Label and register equipment | Tags and records
+# A07 | Mechanical and piping | Pipes, tanks and supports
+A07-01 | Prefabricate pipes | In the workshop
+A07-02 | Install supports | Racks and brackets
+A07-03 | Install pipes and valves | Fit and weld
+A07-04 | Test welds | Visual and other tests
+A07-05 | Pressure test lines | With certificate
+A07-06 | Clean and flush lines | Before use
+A07-07 | Insulate and paint | After the tests
+A07-08 | Mark pipes | Colors and direction
+# A08 | Electrical | Cables, boards and lighting
+A08-01 | Install cable trays | Routes and supports
+A08-02 | Pull cables | Power and control
+A08-03 | Install boards and panels | Fix and connect
+A08-04 | Connect motors and equipment | Terminations
+A08-05 | Install lighting and sockets | Work areas and outside
+A08-06 | Install earthing | Bond and measure
+A08-07 | Test insulation and protection | With records
+A08-08 | Switch on power | With permit
+# A09 | Automation, control and digital | Build, connect and load
+A09-01 | Write functional description | How it must work
+A09-02 | Program controllers | Logic and safety
+A09-03 | Build operator screens | Displays and alarms
+A09-04 | Install and calibrate instruments | Loop checks
+A09-05 | Set up servers and network | Hardware and access
+A09-06 | Configure software | Settings and roles
+A09-07 | Build and test interfaces | Between systems
+A09-08 | Clean and load data | With owner checks
+A09-09 | Test security | Access and weaknesses
+A09-10 | Test with users | Real cases
+# A10 | Utilities | Water, air, steam, cooling and energy
+A10-01 | Install main utility equipment | Compressors, boilers, chillers
+A10-02 | Lay supply lines | To each user
+A10-03 | Connect to the public network | With the provider
+A10-04 | Balance and set flows | Pressure and temperature
+A10-05 | Treat and test water | Quality results
+A10-06 | Install solar or storage | Panels, inverters and batteries
+A10-07 | Start up utilities | Before the process
+# A11 | Safety | Protect people
+A11-01 | Prepare safety plan and risk assessment | For the works
+A11-02 | Hold site induction | Everyone on site
+A11-03 | Issue permits to work | Hot work, height and confined space
+A11-04 | Install guards and devices | On machines
+A11-05 | Install fire systems | Detection and fighting
+A11-06 | Inspect the site | Daily or weekly
+A11-07 | Hold toolbox talks | Before the shift
+A11-08 | Hold emergency drill | With records
+A11-09 | Close safety findings | With evidence
+# A12 | Environment and waste | Control the effect of the works
+A12-01 | Sort and remove waste | With records
+A12-02 | Control dust and noise | During the works
+A12-03 | Prevent spills | Trays, bunds and kits
+A12-04 | Measure emissions | Air, water and noise
+A12-05 | Plant and landscape | After the works
+# A13 | Transport and import | Move the goods
+A13-01 | Book freight | Sea, air or road
+A13-02 | Prepare import documents | Origin, invoices and permits
+A13-03 | Clear customs | With the agent
+A13-04 | Transport to site | Routes and escort
+A13-05 | Unload and place in store | With lifting plan
+A13-06 | Claim transport damage | With photos and insurer
+# A14 | Installation | Put it in place
+A14-01 | Mark positions | On the floor
+A14-02 | Move and place equipment | Lift and skate
+A14-03 | Level and align | With records
+A14-04 | Assemble | Parts and guards
+A14-05 | Connect utilities | Air, water, steam and drains
+A14-06 | Connect control cables | Signals and networks
+A14-07 | Check installation | Against drawings
+A14-08 | Close open points | From the list
+# A15 | Testing and start-up | Prove that it works
+A15-01 | Prepare test protocols | Steps and limits
+A15-02 | Check signals and rotation | Point by point
+A15-03 | Test emergency stops and interlocks | Every device
+A15-04 | Run without product | Stable and safe
+A15-05 | Run with product | Adjust settings
+A15-06 | Run performance test | Measure over time
+A15-07 | Calibrate instruments | With certificates
+A15-08 | Validate and document | Reports and approval
+A15-09 | Support first production | On each shift
+# A16 | People and training | Make people ready
+A16-01 | Assess skills | What is missing
+A16-02 | Prepare training material | In the language of the team
+A16-03 | Train operators | Class and machine
+A16-04 | Train maintenance | Faults and care
+A16-05 | Check skills | Practical test
+A16-06 | Recruit people | Before the start
+A16-07 | Inform affected teams | What changes and when
+# A17 | Documents and handover | Leave it in order
+A17-01 | Collect manuals and drawings | From suppliers
+A17-02 | Update drawings | As built
+A17-03 | Write work instructions | With pictures
+A17-04 | Set up maintenance plans | In MEMS
+A17-05 | Walk through with the owner | List open points
+A17-06 | Sign handover | Owner accepts
+# A18 | Spare parts and support | Keep it running
+A18-01 | Choose spare parts | By risk and delivery time
+A18-02 | Create material records | In MEMS
+A18-03 | Order spare parts | Before the start
+A18-04 | Store and label spare parts | With locations
+A18-05 | Agree service contract | Response and price
+# A19 | Old equipment | Take out and finish
+A19-01 | Stop and isolate old equipment | Locks and tags
+A19-02 | Drain and clean | Fluids and product
+A19-03 | Dismantle | Mark parts to keep
+A19-04 | Sell or dispose | With approval and certificate
+A19-05 | Repair the area | Floors, walls and services
+A19-06 | Update asset records | Retired or moved
+# A20 | Land, property and furniture | Places and rooms
+A20-01 | Check title and rights | Before buying
+A20-02 | Negotiate and sign | Price and terms
+A20-03 | Order and place furniture | By plan
+A20-04 | Install security systems | Cameras and access
+A20-05 | Move people and offices | With minimum stop
+# A21 | Product and market | New product
+A21-01 | Develop recipe and samples | Small batches
+A21-02 | Test shelf life and quality | Laboratory
+A21-03 | Design packaging | With legal text
+A21-04 | Run plant trial | On the real line
+A21-05 | Register the product | With authorities
+A21-06 | Prepare launch | Stock and sales material
+# A22 | Research and improvement | Better way of working
+A22-01 | Map the present process | Times and losses
+A22-02 | Find root causes | With the team
+A22-03 | Design the new process | Steps and standards
+A22-04 | Run the pilot | One area
+A22-05 | Measure results | Before and after
+A22-06 | Roll out | All areas
+# A23 | Agriculture and living assets | Farm and field
+A23-01 | Prepare land | Clear, plow and shape
+A23-02 | Test soil and water | Laboratory
+A23-03 | Install irrigation | Pumps and lines
+A23-04 | Plant | Seeds, seedlings or trees
+A23-05 | Buy and settle animals | Health checks
+A23-06 | Care until first harvest | Feed, water and protection
+# A24 | Money and risk | Cover costs and risks
+A24-01 | Open letter of credit or guarantee | With the bank
+A24-02 | Build stock before the stop | Agreed with sales
+A24-03 | Arrange interim production | Other line or partner
+A24-04 | Follow cash flow | Plan and real
+# A25 | Procurement | Buy what the phase needs
+A25-01 | Write purchase requirement | Items, budget and dates
+A25-02 | Prepare RFP or RFQ | Scope, criteria and terms
+A25-03 | Invite suppliers | Enough for competition
+A25-04 | Hold site visit for bidders | With minutes
+A25-05 | Answer questions | Same answer to all
+A25-06 | Evaluate offers | Technical and price
+A25-07 | Negotiate | Price, delivery and terms
+A25-08 | Get award approval | Along the chart of authority
+A25-09 | Write and send the order | With all documents
+A25-10 | Follow delivery | Dates and problems
+# A26 | Finance | Money of the phase
+A26-01 | Ask for budget | For the year of the phase
+A26-02 | Arrange funding | Loan, lease or grant
+A26-03 | Check invoices | Against order and receipt
+A26-04 | Get invoice approval | Along the chart of authority
+A26-05 | Pay suppliers | On the agreed date
+A26-06 | Capitalize costs | Asset records and values
+A26-07 | Close phase costs | No open orders left

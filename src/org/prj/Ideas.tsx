@@ -194,7 +194,7 @@ function IdeaPage({ id, r }: { id: string; r: Ref }) {
         </Screen>
     );
 }
-const Turnbox = ({ title, children }: { title: string; children: ReactNode }) => <section className='space-y-3 rounded-2xl border-2 border-brand bg-panel p-3'><h2 className='text-sm font-semibold text-ink'>{title}</h2><div className='flex flex-wrap gap-2'>{children}</div></section>;
+const Turnbox = ({ title, children }: { title: string; children: ReactNode }) => <section className='space-y-3 rounded-2xl border-2 border-brand bg-panel p-3'><h2 className='text-sm font-semibold text-ink'>{title}</h2><div className='flex flex-wrap gap-2 [&>button]:min-w-fit [&>button]:whitespace-nowrap'>{children}</div></section>;
 export const Steps = ({ list }: { list: Step[] }) => <ol className='divide-y divide-line'>{list.map((s) => <li key={s.level} className='flex items-center justify-between gap-3 py-2 text-sm'><span className='text-ink'>{s.positionTitle}</span><span className='text-right text-xs text-soft'>{s.status === 'approved' ? `${s.byName}, ${day(s.at)}` : 'Waiting'}</span></li>)}</ol>;
 
 function Score({ d, onDone }: { d: Detail; onDone: () => void }) {

@@ -4,6 +4,7 @@
  */
 import { exitCosts, oldAssets, planGaps, readPlan, readReplacement, running, DEFAULT_FINANCE, type Cost, type FinanceRules, type Plan, type Replacement } from './projectFinance';
 import { aspectsOf, benefitText, firstLines, itemGaps, mustDo, mustQuote, needText, proposalText, readNeedItems, readOptions, readProposals, readRatings, roughOf, weighOption, type Lists, type NeedRow, type OptionRow, type ProposalRow, type QuoteRule, type Ratings, type Weighed } from './projectItems';
+import { readRough, roughGaps, type RoughPhase } from './projectPlan';
 import { DEFAULT_TEAM, KIND_BENEFITS, KIND_DRIVERS, KIND_RISKS, readTeamRules, type Core, type TeamRules } from './projectSetup';
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Obj) : {});
@@ -125,10 +126,9 @@ export type Basis = 'estimate' | 'quote' | 'past' | 'list';
 export const BASIS: Record<Basis, string> = { estimate: 'Estimate', quote: 'Budgetary quote', past: 'An earlier purchase', list: 'Price list or agreement' };
 export interface ScopeCost { code: string; amount: number; note: string; qty: number; uomCategory: string; uom: string; unit: string; rate: number; basis: Basis; /** Prices are asked from suppliers before the case is sent. */ quote: boolean; expense: boolean; start: string; finish: string }
 export interface RiskRow { type: string; detail: string; chance: number; effect: number; response: string; action: string; owner: string }
-export interface Milestone { code: string; label: string; date: string }
 export interface Case {
     needItems: NeedRow[]; proposals: ProposalRow[]; optionSet: OptionRow[]; /** The option recommended: A, B, C. */ pick: string; ratings: Ratings; weighed: Weighed[];
-    drivers: string[]; need: string; solution: string; outOfScope: string; assumptions: string[]; limits: string[]; risks: RiskRow[]; after: string; afterNode: string; afterwards: string; costs: ScopeCost[]; contingencyPct: number; start: string; finish: string; milestones: Milestone[];
+    drivers: string[]; need: string; solution: string; outOfScope: string; assumptions: string[]; limits: string[]; risks: RiskRow[]; after: string; afterNode: string; afterwards: string; costs: ScopeCost[]; contingencyPct: number; start: string; finish: string; /** Rough phases with their share of the money. None means one phase. */ phases: RoughPhase[];
     sponsorUid: string; managerUid: string; benefits: Benefit[]; options: Option[]; chosen: number; optionReason: string; technical: Technical; method: string; plan: Plan; replacement: Replacement | null;
 }
 export const TECH_FIELDS: Array<[Exclude<keyof Technical, 'feasible' | 'conditions'>, string]> = [['site', 'Site, space and layout'], ['utilities', 'Power, water, air and other utilities'], ['permits', 'Standards, permits and licences'], ['safety', 'Safety and environment'], ['operation', 'Effect on production, operation and maintenance']];
@@ -166,7 +166,7 @@ export function readCase(raw: unknown, scope: ScopeItem[], fin: FinanceRules = D
     return {
         needItems, proposals, optionSet, pick, ratings: readRatings(o.ratings), weighed,
         method: ['phases', 'sprints', 'mix'].includes(txt(o.method)) ? txt(o.method) : '', drivers, need: items ? needText(needItems).slice(0, 4000) : txt(o.need), solution: items ? proposalText(proposals.filter((p) => !pick || p.option === pick)).slice(0, 4000) : txt(o.solution), outOfScope: txt(o.outOfScope, 2000), assumptions: codes(o.assumptions), limits: codes(o.limits), after: txt(o.after, 10), afterNode: txt(o.afterNode, 120), afterwards: txt(o.afterwards, 2000),
-        risks: arr(o.risks).slice(0, 30).map((x) => ({ type: txt(x.type, 10), detail: txt(x.detail, 300), chance: level(x.chance), effect: level(x.effect), response: txt(x.response, 10), action: txt(x.action, 400), owner: txt(x.owner, 128) })), costs: spent, milestones: arr(o.milestones).slice(0, 20).map((x) => ({ code: txt(x.code, 10), label: txt(x.label, 90), date: date(x.date) })),
+        risks: arr(o.risks).slice(0, 30).map((x) => ({ type: txt(x.type, 10), detail: txt(x.detail, 300), chance: level(x.chance), effect: level(x.effect), response: txt(x.response, 10), action: txt(x.action, 400), owner: txt(x.owner, 128) })), costs: spent, phases: readRough(o.phases),
         contingencyPct: Math.max(0, Math.min(50, num(o.contingencyPct))), start: date(o.start), finish: date(o.finish), sponsorUid: txt(o.sponsorUid, 128), managerUid: txt(o.managerUid, 128), benefits: list, plan, replacement, chosen,
         options, optionReason: txt(o.optionReason, 2000),
         technical: { site: txt(t.site, 2000), utilities: txt(t.utilities, 2000), permits: txt(t.permits, 2000), safety: txt(t.safety, 2000), operation: txt(t.operation, 2000), feasible: t.feasible === 'yes' || t.feasible === 'conditions' ? t.feasible : '', conditions: txt(t.conditions, 1000) },
@@ -204,7 +204,7 @@ export function caseGaps(c: Case, size: Size): string[] {
     need(c.risks.every((r) => (r.type || r.detail) && r.chance && r.effect && r.response), 'Chance, effect and answer for each risk');
     need(c.risks.every((r) => riskScore(r) < 6 || r.action.length >= 5), 'What we do about each medium and high risk');
     need(!!c.start && !!c.finish && c.finish > c.start, 'A start and a later finish');
-    need(c.milestones.every((m) => !m.date || ((!c.start || m.date >= c.start) && (!c.finish || m.date <= c.finish))), 'Milestones between the start and the finish');
+    out.push(...roughGaps(c.phases, c.start, c.finish));
     need(!!c.sponsorUid && !!c.managerUid, 'The sponsor and the project manager');
     need(!c.sponsorUid || c.sponsorUid !== c.managerUid, 'A sponsor who is not the project manager');
     out.push(...planGaps(c.plan, c.replacement, size === 'small' || (c.needItems.length > 0 && c.needItems.every((n) => n.effect === 'none'))));
@@ -239,7 +239,7 @@ export const PACKAGE_STATUS: Record<PackageStatus, [string, 'brand' | 'warn' | '
 export interface SpecRow { name: string; value: string; unit: string }
 export interface LotRfp { full: boolean; criteria: Criterion[]; qualification: string; submit: string; terms: string }
 export interface Lot {
-    no: number; name: string; covers: string[]; turnkey: boolean; wbs: string; form: string; method: string; completion: string; scope: string; exclusions: string; spec: SpecRow[]; standards: string; tests: string; documents: string; training: string; warranty: string; delivery: string;
+    no: number; name: string; covers: string[]; turnkey: boolean; /** Its cost milestone, and the phase that pays for it. */ wbs: string; phase: string; form: string; method: string; completion: string; scope: string; exclusions: string; spec: SpecRow[]; standards: string; tests: string; documents: string; training: string; warranty: string; delivery: string;
     rfp: LotRfp; lines: Obj[]; requests: string[]; requirementId: string; problem: string;
 }
 const rows = (raw: unknown): SpecRow[] => arr(raw).slice(0, 80).map((x) => ({ name: txt(x.name, 120), value: txt(x.value, 300), unit: txt(x.unit, 30) })).filter((x) => x.name || x.value);
@@ -247,7 +247,7 @@ export const readSpec = rows;
 export function readLot(raw: unknown, no: number): Lot {
     const o = obj(raw), f = obj(o.rfp);
     return {
-        no, name: txt(o.name, 120), covers: Array.from(new Set(Array.isArray(o.covers) ? o.covers.map((x) => txt(x, 8)) : [])), turnkey: o.turnkey === true, wbs: txt(o.wbs, 12), form: txt(o.form, 20), method: txt(o.method, 20), completion: DATE.test(txt(o.completion)) ? txt(o.completion) : '',
+        no, name: txt(o.name, 120), covers: Array.from(new Set(Array.isArray(o.covers) ? o.covers.map((x) => txt(x, 8)) : [])), turnkey: o.turnkey === true, wbs: txt(o.wbs, 12), phase: txt(o.phase, 6), form: txt(o.form, 20), method: txt(o.method, 20), completion: DATE.test(txt(o.completion)) ? txt(o.completion) : '',
         scope: txt(o.scope, 6000), exclusions: txt(o.exclusions, 2000), spec: rows(o.spec), standards: txt(o.standards, 2000), tests: txt(o.tests, 3000), documents: txt(o.documents, 2000), training: txt(o.training, 2000), warranty: txt(o.warranty, 1000), delivery: txt(o.delivery, 1000),
         rfp: { full: f.full === true, criteria: arr(f.criteria).slice(0, 15).map((c, i) => ({ code: txt(c.code, 12).toUpperCase().replace(/[^A-Z0-9_]/g, '') || `C${i + 1}`, label: txt(c.label, 80), weight: Math.round(num(c.weight)) })), qualification: txt(f.qualification, 3000), submit: txt(f.submit, 3000), terms: txt(f.terms, 3000) },
         lines: arr(o.lines).slice(0, 40), requests: Array.from(new Set(Array.isArray(o.requests) ? o.requests.map((x) => txt(x, 12)) : [])), requirementId: '', problem: '',
@@ -258,7 +258,7 @@ export function lotGaps(l: Lot): string[] {
     const out: string[] = [], need = (ok: boolean, m: string) => { if (!ok) out.push(m); };
     need(l.name.length >= 5, 'a name of 5 characters or more');
     need(l.covers.length > 0, 'the work it covers');
-    need(!!l.wbs, 'its part of the project (WBS)');
+    need(!!l.wbs, 'its cost milestone');
     need(l.scope.length >= 30, 'the scope of work, in at least 30 characters');
     need(l.spec.filter((x) => x.name && x.value).length > 0 || l.requests.length > 0 || l.standards.length >= 20, 'technical specifications');
     need(l.tests.length >= 10, 'the tests and acceptance');
@@ -307,8 +307,8 @@ export function shareCosts(costs: CostRow[], assets: Array<{ tag: string; price:
 // ----- The first business case, filled in from the kind of project and the certified settings -----
 
 export function starterCase(d: Obj, rules: IdeaRules, core: Core, fin: FinanceRules, unitName: string, from?: { lists: Lists; rule: QuoteRule | null }): Case {
-    const kind = txt(d.kind), had = obj(d.case), lists = rules.team.lists, use = (key: 'drivers' | 'benefits' | 'risks', by: Record<string, string[]>) => (by[kind] ?? by.equipment).filter((c) => lists[key].some((x) => x.code === c && x.active)), days = core.start && core.finish ? (Date.parse(core.finish) - Date.parse(core.start)) / 86_400_000 : 0;
-    const replacing = core.replaces.length > 0, marks = lists.milestones.filter((x) => x.active), chosen = 0;
+    const kind = txt(d.kind), had = obj(d.case), lists = rules.team.lists, use = (key: 'drivers' | 'benefits' | 'risks', by: Record<string, string[]>) => (by[kind] ?? by.equipment).filter((c) => lists[key].some((x) => x.code === c && x.active));
+    const replacing = core.replaces.length > 0, chosen = 0;
     // Each proposal of the idea opens with its usual scope lines. Its rough amount starts as the price of the asset.
     const ways = readProposals(arr(had.proposals).length ? had.proposals : d.proposals).map((p) => (from && !p.lines.length && p.code ? { ...p, lines: firstLines(from.lists, p.code, from.rule, p.rough) } : p));
     return readCase({
@@ -318,7 +318,7 @@ export function starterCase(d: Obj, rules: IdeaRules, core: Core, fin: FinanceRu
         assumptions: Array.isArray(had.assumptions) ? had.assumptions : lists.assumptions.filter((x) => x.active).slice(0, 3).map((x) => x.code), limits: Array.isArray(had.limits) ? had.limits : [],
         benefits: arr(had.benefits).some((b) => txt(b.type) || txt(b.uom)) ? had.benefits : [...use('benefits', KIND_BENEFITS)].map((type, i) => ({ type, description: i === 0 ? txt(d.benefit, 400) : '', dueDate: core.finish })),
         risks: Array.isArray(had.risks) && had.risks.length ? had.risks : use('risks', KIND_RISKS).map((type) => ({ type, chance: 3, effect: 3, response: lists.responses.find((x) => x.code === 'REDUCE' && x.active)?.code ?? '', action: '', owner: '' })),
-        milestones: arr(had.milestones).length ? had.milestones : marks.map((x, i) => ({ code: x.code, label: x.label, date: days > 0 ? new Date(Date.parse(core.start) + Math.round((days * (i + 1)) / marks.length) * 86_400_000).toISOString().slice(0, 10) : '' })),
+        phases: had.phases,
         options: arr(had.options).length ? had.options : [{ name: txt(d.title, 80) || 'This project' }, { name: 'Continue as today', capex: 0, lifeYears: core.life }, ...(replacing ? [{ name: 'Overhaul the present asset', capex: 0, lifeYears: Math.max(1, Math.round(core.life / 3)) }] : [])], chosen: arr(had.options).length ? had.chosen : chosen,
         plan: arr(obj(had.plan).sources).length ? had.plan : { life: core.life, sources: [{ code: 'cash', pct: 100 }] }, replacement: replacing ? (had.replacement ?? { assets: core.replaces.map((tag) => ({ tag, name: unitName })), costs: 'project', money: 'organization', date: core.finish }) : null,
     }, rules.scope, fin);

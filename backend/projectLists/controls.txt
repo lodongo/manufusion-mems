@@ -1,0 +1,107 @@
+; Project list "controls". One entry a line: code | name | description | settings. A line with # is a category.
+; Edit it here, or in MEMS Admin. Add new entries at the end of their category. Never reuse or renumber a code.
+# K01 | Project steps | The steps every project passes, each closed by the sponsor
+K01-01 | Initiation complete | Charter, team, plan and budget are in place | check=initiation start=1
+K01-02 | Sourcing complete | The suppliers are chosen | check=sourcing start=1
+K01-03 | Award complete | Contracts, securities and insurance are in force | check=award start=1
+K01-04 | Mobilization complete | Schedule, permits and induction are ready | check=mobilisation start=1
+K01-05 | Execution complete | All work of the phase is done | check=execution start=1
+K01-06 | Commissioning complete | Inspections passed and no serious open point | check=commissioning start=1
+K01-07 | Handover complete | Taken over with asset records | check=handover start=1
+K01-08 | Close-out complete | Final acceptance, payments and lessons | check=closeout start=1
+# K02 | Planning and design | Decisions before buying
+K02-01 | Business case approved | The project and its budget are approved
+K02-02 | Phase plan approved | Phases, milestones, dates and money are approved
+K02-03 | Scope frozen | Later changes need a change request
+K02-04 | Layout approved | Users, safety and maintenance agree
+K02-05 | Design approved | Drawings are released for buying and building
+K02-06 | Specification approved | Technical reviewers accept the specification
+K02-07 | Permits received | All permits needed for the next work are here
+K02-08 | Risk review held | Risks and answers are reviewed
+# K03 | Sourcing | From the need to the chosen supplier
+K03-01 | Purchase requirement ready | Written with items and budget | step=need
+K03-02 | Requirement approved | Approved along the chart of authority | step=need_ok start=1
+K03-03 | RFP or RFQ sent | Suppliers have the request | step=rfp start=1
+K03-04 | Offers received | Enough offers are in | step=offers start=1
+K03-05 | Technical evaluation done | Offers scored on technical points
+K03-06 | Commercial evaluation done | Prices and terms compared
+K03-07 | Award recommended and approved | The supplier is chosen and approved | step=award start=1
+K03-08 | Site visit for bidders | Bidders saw the place
+K03-09 | Clarifications answered | All questions of bidders answered
+# K04 | Contract and order | From the choice to the order
+K04-01 | Contract or order written | The order is prepared | step=po
+K04-02 | PO approved | Approved along the chart of authority | step=po_ok start=1
+K04-03 | PO sent to the supplier | The supplier has the order | step=sent start=1
+K04-04 | PO accepted by the supplier | The supplier confirmed the order | step=accepted
+K04-05 | Performance security received | Bond or guarantee is held
+K04-06 | Advance payment security received | Guarantee for the advance is held
+K04-07 | Insurance received | Contractor insurance is valid
+K04-08 | Contract signed | Both parties signed
+# K05 | Making and delivery | From the order to the site
+K05-01 | Drawings of the supplier approved | Production may start
+K05-02 | Production started at the supplier | Main parts are in production
+K05-03 | Inspection at the supplier passed | Tested before shipping
+K05-04 | Shipped | Goods left the supplier
+K05-05 | Customs cleared | Goods are free to move
+K05-06 | Delivered to site | Goods or services received | step=delivered start=1
+K05-07 | Inspection on arrival passed | Checked for damage and quality
+K05-08 | Asset records created | Every asset has its record
+# K06 | Money | Budget, invoices and payment
+K06-01 | Budget allocated | The yearly budget of the phase is given
+K06-02 | Funding arranged | Loan, lease or grant is signed
+K06-03 | Early release approved | Money of a later period may be used now
+K06-04 | Advance paid | First payment to the supplier
+K06-05 | Invoice received | The supplier sent the invoice | step=invoiced start=1
+K06-06 | Invoice approved | Approved for payment | step=invoice_ok
+K06-07 | Payment made | The supplier is paid | step=paid start=1
+K06-08 | Retention released | Money kept back is paid
+K06-09 | Costs added to the assets | Finance capitalized the costs
+K06-10 | Phase costs closed | No open orders or invoices are left
+# K07 | Building and installation | Progress at the site
+K07-01 | Site handed to the contractor | Work may start
+K07-02 | Foundations ready | Tested and released for equipment
+K07-03 | Building weather tight | Roof and walls protect the inside
+K07-04 | Power available | Permanent power at the machines
+K07-05 | Utilities available | Water, air, steam and drains ready
+K07-06 | Equipment in position | Placed, leveled and fixed
+K07-07 | Installation complete | Ready for checks
+K07-08 | Shutdown started | Production handed over the area
+K07-09 | Shutdown ended | Production has the area back
+# K08 | Testing and start-up | From checks to full output
+K08-01 | Safety check passed | Released for energy and movement
+K08-02 | Cold test passed | Runs without product
+K08-03 | First product made | First product under real conditions
+K08-04 | Performance test passed | Capacity, quality and consumption proven
+K08-05 | Validation accepted | Documented proof accepted
+K08-06 | Ramp-up reached | Planned output is reached
+K08-07 | In service | Used every day by its owner
+# K09 | Safety and law | Points that must not be missed
+K09-01 | Safety plan approved | Risks of the works are controlled
+K09-02 | Site induction done | Everyone was instructed
+K09-03 | Fire authority approval | Fire systems accepted
+K09-04 | Environmental approval | Conditions are met
+K09-05 | Pressure and lifting certificates received | Statutory inspections passed
+K09-06 | Food safety release | Area and equipment released for product
+K09-07 | Occupation permit received | The building may be used
+# K10 | People and handover | Ready to use and care for
+K10-01 | Operators trained | Skills checked and recorded
+K10-02 | Maintenance trained | Team can care for it
+K10-03 | Spare parts in store | First spare parts are in stock
+K10-04 | Manuals and drawings received | Documents filed
+K10-05 | Maintenance plan active | Plans are running
+K10-06 | Open points closed | No open point is left
+K10-07 | Warranty started | Date is agreed and recorded
+K10-08 | Warranty ended | Last claims are settled
+# K11 | Digital | For software and data
+K11-01 | Requirements signed off | Users agree on what is needed
+K11-02 | Prototype accepted | Users saw and accepted it
+K11-03 | Interfaces tested | Systems exchange data correctly
+K11-04 | Security test passed | No serious weakness is open
+K11-05 | Data loaded and checked | Owners confirm the data
+K11-06 | User acceptance passed | Users accept the system
+K11-07 | Go-live approved | The decision to start is taken
+K11-08 | Stable operation | No serious fault since the start
+# K12 | Results | Did it bring what was promised
+K12-01 | Benefits measured | First results compared with the plan
+K12-02 | Post project review held | Lessons are recorded
+K12-03 | Benefits confirmed | Finance confirms the result

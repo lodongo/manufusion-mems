@@ -13,7 +13,7 @@ import { anyDirect, startOf, type StartModule, type Starts } from '../shared/pur
 export type LineKind = 'material' | 'service' | 'asset';
 export type ScopeKind = 'material' | 'service' | 'project';
 export interface ProjectFacts { id: string; name: string; phase: string; manager: string; sponsor: string; location: string; nodeId: string; start: string; finish: string; source: string; currency: string }
-export interface SavedScope { kind: ScopeKind | 'asset'; type: LineKind; categoryCode: string; categoryName: string; investment: { id: string; name: string; wbs?: string; wbsName?: string } | null; project: ProjectFacts | null }
+export interface SavedScope { kind: ScopeKind | 'asset'; type: LineKind; categoryCode: string; categoryName: string; investment: { id: string; name: string; wbs?: string; wbsName?: string; phase?: string } | null; project: ProjectFacts | null }
 export interface ScopeForm { kind: ScopeKind; type: LineKind; categoryCode: string; projectId: string; wbs: string }
 interface Kinds { kinds: Array<{ kind: LineKind; label: string; categories: Array<{ code: string; name: string }> }>; currency: string; starts?: Starts; startModules?: StartModule[] }
 /** Whether the chosen category must start in another module. */
@@ -22,7 +22,7 @@ interface ProjectBuy extends ProjectFacts { wbs: Array<{ code: string; name: str
 
 const API = '/api/org/procurement/req';
 export const emptyScope: ScopeForm = { kind: 'material', type: 'material', categoryCode: '', projectId: '', wbs: '' };
-export const formOf = (s: SavedScope | null | undefined): ScopeForm => (s ? { kind: s.kind === 'asset' ? 'project' : s.kind, type: s.type, categoryCode: s.categoryCode, projectId: s.investment?.id ?? '', wbs: s.investment?.wbs ?? '' } : emptyScope);
+export const formOf = (s: SavedScope | null | undefined): ScopeForm => (s ? { kind: s.kind === 'asset' ? 'project' : s.kind, type: s.type, categoryCode: s.categoryCode, projectId: s.investment?.id ?? '', wbs: s.investment?.wbs ? `${s.investment.wbs}${s.investment.phase ? `@${s.investment.phase}` : ''}` : '' } : emptyScope);
 /** What is still open on page 1. The server checks the same again. */
 export const scopeGaps = (f: ScopeForm, wbsNeeded: boolean): string[] => [f.kind === 'project' && !f.projectId ? 'Choose the approved project.' : '', f.kind === 'project' && f.projectId && wbsNeeded && !f.wbs ? 'Choose the part of the project.' : '', !f.categoryCode ? 'Choose the category.' : ''].filter(Boolean);
 const TITLE: Record<ScopeKind, string> = { material: 'Material', service: 'Service', project: 'Project' };
@@ -61,7 +61,7 @@ function ProjectPick({ id, form, onChange, onWbsNeeded, onLeave }: { id: string;
                 {form.projectId && !p && !one.error && <Spinner />}
                 {p && <>
                     <Facts rows={[...factRows(p), ['Budget left', `${amount(p.available, p.currency)} of ${amount(p.working, p.currency)}`]]} />
-                    {needed && <SelectField id='req-wbs' label='Part of the project (WBS)' required value={form.wbs} onChange={(e) => onChange({ wbs: e.target.value })}><option value=''>Choose</option>{p.wbs.map((w) => <option key={w.code} value={w.code}>{w.code} {w.name}</option>)}</SelectField>}
+                    {needed && <SelectField id='req-wbs' label='Cost milestone and phase' required value={form.wbs} onChange={(e) => onChange({ wbs: e.target.value })}><option value=''>Choose</option>{p.wbs.map((w) => <option key={w.code} value={w.code}>{w.name}</option>)}</SelectField>}
                 </>}
                 <div className='flex flex-wrap gap-2'>
                     {list.data.enabled && <Button variant='secondary' onClick={() => onLeave('organization_home/prj_projects')}>Projects</Button>}
@@ -108,7 +108,7 @@ export function ScopeSummary({ scope, onChange }: { scope: SavedScope; onChange?
                 <p className='min-w-0 break-words text-sm font-semibold text-ink'>{kind}: {scope.categoryName}</p>
                 {onChange && <Button variant='secondary' onClick={onChange}>Change</Button>}
             </div>
-            {inv && <Facts rows={[...(p ? factRows(p) : [['Project', inv.id], ['Name', inv.name]] as Array<[string, string]>), ['WBS', [inv.wbs, inv.wbsName].filter(Boolean).join(' ')]]} />}
+            {inv && <Facts rows={[...(p ? factRows(p) : [['Project', inv.id], ['Name', inv.name]] as Array<[string, string]>), ['Cost milestone', inv.wbsName ?? '']]} />}
         </section>
     );
 }
