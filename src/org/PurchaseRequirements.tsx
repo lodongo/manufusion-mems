@@ -943,9 +943,9 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
             {step === 1 && (
                 <>
                     <StepSection title='What do you need?'>
-                        <div role='radiogroup' aria-label='Type' className='grid gap-2 sm:grid-cols-3'>
+                        <div role='radiogroup' aria-label='What do you need?' className='grid grid-cols-3 gap-2'>
                             {(['material', 'service', 'asset'] as Kind[]).map((k) => (
-                                <OptionCard key={k} selected={f.type === k} title={KIND_NAME[k]} text={k === 'material' ? 'Spares, consumables and stock items' : k === 'service' ? 'Work done by a supplier' : 'Equipment you will capitalise'}
+                                <OptionCard compact key={k} selected={f.type === k} title={KIND_NAME[k]} text={k === 'material' ? 'Spares, consumables and stock items' : k === 'service' ? 'Work done by a supplier' : 'Equipment you will capitalise'}
                                     onSelect={() => {
                                         if (k === f.type) return;
                                         patch({ type: k, glCode: '', glName: '', source: k !== 'material' && f.source === 'warehouse' ? 'catalogue' : f.source, warehouseId: '', warehouseName: '', materialId: '', categoryCode: '', subcategoryCode: '', familyCode: '', itemCode: '', itemName: '', uomCategoryCode: '', uomCode: '', quantity: k === 'service' ? '1' : f.type === 'service' ? '' : f.quantity });
@@ -953,9 +953,10 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
                                     }} />
                             ))}
                         </div>
+                        <p className='mt-2 text-xs text-muted'>{f.type === 'material' ? 'Spares, consumables and stock items' : f.type === 'service' ? 'Work done by a supplier' : 'Equipment you will capitalise'}</p>
                     </StepSection>
                     <StepSection title='Category' hint={cats.length ? undefined : `No ${KIND_NAME[f.type].toLowerCase()} categories have been adopted yet. Ask the procurement setup administrator.`}>
-                        <div className='grid gap-3 sm:grid-cols-2'>
+                        <div className='grid grid-cols-2 gap-3'>
                             <SelectField id='item-cat' label='Category' required value={f.categoryCode} error={fieldError(1, 'category')} onChange={(e) => { patch({ categoryCode: e.target.value, glCode: '', glName: '', subcategoryCode: '', familyCode: '', itemCode: '', itemName: '' }); setAttrs({}); }}>
                                 <option value=''>{cats.length ? 'Choose' : 'None adopted'}</option>
                                 {cats.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
@@ -967,16 +968,17 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
                         </div>
                     </StepSection>
                     <StepSection title='How do you identify it?'>
-                        <div role='radiogroup' aria-label='Identify the item' className='grid gap-2 sm:grid-cols-3'>
-                            <OptionCard selected={f.source === 'catalogue'} title='From the catalogue' text='Choose an entry, then fill in its attributes' badge='Best'
-                                onSelect={() => { patch({ source: 'catalogue', itemCode: '', itemName: '', familyCode: '', warehouseId: '', warehouseName: '', materialId: '' }); setAttrs({}); }} />
+                        <div role='radiogroup' aria-label='Identify the item' className={`grid gap-2 ${f.type === 'material' ? 'grid-cols-3' : 'grid-cols-2'}`}>
+                            <OptionCard compact selected={f.source === 'catalogue'} title='Catalogue' text='Choose an entry, then fill in its attributes'
+                                onSelect={() => { if (f.source === 'catalogue') return; patch({ source: 'catalogue', itemCode: '', itemName: '', familyCode: '', warehouseId: '', warehouseName: '', materialId: '' }); setAttrs({}); }} />
                             {f.type === 'material' && (
-                                <OptionCard selected={f.source === 'warehouse'} title='Already stocked' text='Pick a material held in a warehouse'
-                                    onSelect={() => { patch({ source: 'warehouse', itemCode: '', itemName: '', familyCode: '', warehouseId: '', warehouseName: '', materialId: '' }); setAttrs({}); }} />
+                                <OptionCard compact selected={f.source === 'warehouse'} title='Warehouse' text='Pick a material held in a warehouse'
+                                    onSelect={() => { if (f.source === 'warehouse') return; patch({ source: 'warehouse', itemCode: '', itemName: '', familyCode: '', warehouseId: '', warehouseName: '', materialId: '' }); setAttrs({}); }} />
                             )}
-                            <OptionCard selected={f.source === 'description'} title='Describe it' text='Nothing in the warehouses or catalogue fits'
-                                onSelect={() => { patch({ source: 'description', itemCode: '', itemName: '', familyCode: '', warehouseId: '', warehouseName: '', materialId: '' }); setAttrs({}); }} />
+                            <OptionCard compact selected={f.source === 'description'} title='Describe it' text='Nothing in the warehouses or catalogue fits'
+                                onSelect={() => { if (f.source === 'description') return; patch({ source: 'description', itemCode: '', itemName: '', familyCode: '', warehouseId: '', warehouseName: '', materialId: '' }); setAttrs({}); }} />
                         </div>
+                        <p className='mt-2 text-xs text-muted'>{f.source === 'catalogue' ? 'Choose an entry from the catalogue.' : f.source === 'warehouse' ? 'Pick a material stocked in a warehouse.' : 'Describe the item or work you need.'}</p>
                         <div className='mt-3 space-y-3'>
                             {f.source === 'warehouse' && f.type === 'material' && (
                                 <WarehousePick subcategoryCode={f.subcategoryCode} warehouseId={f.warehouseId} materialId={f.materialId} materialName={f.itemName}
@@ -1008,10 +1010,8 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
                                 <Lookup label={f.subcategoryCode ? 'Or find an entry by code or name' : 'Know the entry? Find it by code or name'} path={`${API}/masters`} body={{ kind: f.type }} placeholder='Search the catalogue' onPick={(i) => void pickFound(i)} />
                             )}
                             {tried[1] && problems[1].some((p) => p.includes('warehouse')) && <p className='text-xs text-red-400'>{problems[1].find((p) => p.includes('warehouse'))}</p>}
+                            <Field id='item-req' label='What is required' required value={f.requirement} maxLength={300} error={fieldError(1, 'required')} onChange={(e) => patch({ requirement: e.target.value })} placeholder='e.g. Drive-end bearing for conveyor C-12' />
                         </div>
-                    </StepSection>
-                    <StepSection title='Requirement'>
-                        <Field id='item-req' label='What is required' required value={f.requirement} maxLength={300} error={fieldError(1, 'required')} onChange={(e) => patch({ requirement: e.target.value })} placeholder='e.g. Drive-end bearing for conveyor C-12' />
                     </StepSection>
                     <OpenItems issues={shown(1)} />
                 </>

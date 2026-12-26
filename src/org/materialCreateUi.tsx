@@ -102,16 +102,17 @@ export function StepSection({ title, hint, children, aside }: { title: string; h
 }
 
 /** A large, tappable choice (radio behaviour). */
-export function OptionCard({ selected, onSelect, title, text, badge }: { selected: boolean; onSelect: () => void; title: string; text: string; badge?: string }) {
+export function OptionCard({ selected, onSelect, title, text, badge, compact = false }: { selected: boolean; onSelect: () => void; title: string; text: string; badge?: string; compact?: boolean }) {
     return (
         <button type='button' role='radio' aria-checked={selected} onClick={onSelect}
-            className={`relative flex min-h-[5.5rem] w-full flex-col rounded-xl border p-3 text-left transition ${selected ? 'border-brand bg-brand/10 ring-1 ring-brand' : 'border-line bg-page active:bg-panel'}`}>
-            <span className='flex items-center gap-2 pr-6'>
-                <span className='text-sm font-semibold text-ink'>{title}</span>
+            className={`relative flex w-full rounded-xl border transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand ${compact ? 'min-h-11 items-center justify-center gap-1 px-1.5 py-2 text-center' : 'min-h-[5.5rem] flex-col p-3 text-left'} ${selected ? 'border-brand bg-brand/10 ring-1 ring-brand' : 'border-line bg-page active:bg-panel'}`}>
+            {compact && selected && <Check aria-hidden className='h-3.5 w-3.5 shrink-0 text-brand' />}
+            <span className={`flex items-center gap-2 ${compact ? 'min-w-0' : 'pr-6'}`}>
+                <span className={`${compact ? 'text-xs sm:text-sm' : 'text-sm'} font-semibold text-ink`}>{title}</span>
                 {badge && <span className='rounded-full bg-brand/15 px-2 py-0.5 text-xs font-medium text-brand'>{badge}</span>}
             </span>
-            <span className='mt-1 text-xs text-muted'>{text}</span>
-            {selected && <Check className='absolute right-3 top-3 h-5 w-5 text-brand' />}
+            <span className={compact ? 'sr-only' : 'mt-1 text-xs text-muted'}>{text}</span>
+            {!compact && selected && <Check aria-hidden className='absolute right-3 top-3 h-5 w-5 text-brand' />}
         </button>
     );
 }
