@@ -14,6 +14,10 @@ import type { Cost, FinanceRules } from '../../shared/projectFinance';
 import { callBackend as post } from '../../lib/backend';
 import { AssetPick, CoreForm, PeopleTurn, PeopleView, TeamPick, TeamPlan, type People } from './PeopleSteps';
 import { CaseForm, CaseView } from './CaseEditor';
+import { Needs, Proposals, useLists } from './Items';
+import { RequestFiles } from './Files';
+import SetupHub from './SetupHub';
+import { roughOf, type NeedRow, type ProposalRow, type QuoteRule } from '../../shared/projectItems';
 import type { Room } from './MoneyPlan';
 import { ItemsPlanner, PurchasesView, blankLine, lineGaps, linesOut, type Bought, type PlanLine } from '../InvestmentBuying';
 import { FULL_RISKS, GROUPS, IDEA_STATUS, RISKS, SIZE_LABEL, SIZE_NOTE, STEPS, TECH_FIELDS, caseBudget, caseGaps, ideaGaps, sizeOf, weigh, type Case, type CaseBudget, type Criterion, type IdeaRules, type IdeaStatus, type Option, type Size } from '../../shared/projectIdeas';
@@ -22,15 +26,15 @@ import { FULL_RISKS, GROUPS, IDEA_STATUS, RISKS, SIZE_LABEL, SIZE_NOTE, STEPS, T
 
 const API = '/api/org/prj/ideas', BASE = 'organization_home/prj_ideas';
 const call = <T,>(path: string, body: Record<string, unknown> = {}) => callBackend<T>(`${API}/${path}`, body);
-export interface Ref { rules: IdeaRules; version: number; byName: string; at: string; currency: string; thisYear: number; myUid: string; testMode: boolean; discountRatePct: number; can: { setup: boolean; committee: boolean }; nodes: HNode[]; users: Array<{ id: string; name: string }>; finance: FinanceRules; units: Array<{ code: string; name: string; units: Array<{ code: string; label: string; symbol: string }> }>; levels: Array<{ id: string; name: string; level: string }>; positions: Array<{ code: string; title: string }> }
+export interface Ref { rules: IdeaRules; version: number; byName: string; at: string; currency: string; thisYear: number; myUid: string; testMode: boolean; discountRatePct: number; can: { setup: boolean; committee: boolean; lead?: boolean }; nodes: HNode[]; users: Array<{ id: string; name: string }>; finance: FinanceRules; units: Array<{ code: string; name: string; units: Array<{ code: string; label: string; symbol: string }> }>; levels: Array<{ id: string; name: string; level: string }>; positions: Array<{ code: string; title: string }> }
 interface Row { id: string; title: string; status: IdeaStatus; statusLabel: string; size: Size; unit: string; estimate: number; currency: string; year: number; score: number | null; scores: number; byName: string; createdAt: string; updatedAt: string; owner: string; projectId: string; assets: boolean; risks: string[]; test: boolean; mine: boolean; turn: boolean }
 type Turn = 'head' | 'score' | 'chair' | 'lead' | 'core' | 'certify' | 'plan' | 'pick' | 'answer' | 'judge' | 'case' | 'technical' | 'finance' | 'approve' | null;
 interface Step { level: string; positionTitle: string; status: string; byName: string; at: string }
 export interface Detail {
-    idea: { id: string; title: string; status: IdeaStatus; nodeId: string; nodeCode: string; nodeName: string; problem: string; proposal: string; benefit: string; estimate: number; year: number; risks: string[]; assets: boolean; kind?: string; replaces?: string[]; sponsor?: { uid: string; name: string }; early?: { status: string; amount: number; ref: string; why: string; requirementId?: string; problem?: string } | null; createdByName: string; returnReason?: string; projectId?: string; quorum?: number; scoreCount: number; scores: Array<{ name: string; at: string; marks: Record<string, number>; note: string; pct: number }>;
+    idea: { id: string; title: string; status: IdeaStatus; nodeId: string; nodeCode: string; nodeName: string; problem: string; proposal: string; benefit: string; estimate: number; year: number; risks: string[]; assets: boolean; kind?: string; replaces?: string[]; needItems?: NeedRow[]; proposals?: ProposalRow[]; changed?: { from: number; to: number; after: string[] } | null; returned?: { byName: string } | null; sponsor?: { uid: string; name: string }; early?: { status: string; amount: number; ref: string; why: string; requirementId?: string; problem?: string } | null; createdByName: string; returnReason?: string; projectId?: string; quorum?: number; scoreCount: number; scores: Array<{ name: string; at: string; marks: Record<string, number>; note: string; pct: number }>;
         head?: { title: string; byName?: string; note?: string }; owner?: { uid: string; name: string }; chair?: { byName: string; score: number; note: string }; technicalReview?: { byName: string; note: string } | null; approval?: { amount: number; steps: Step[]; finance: { byName: string; note: string; line: string; inBudget: boolean } } | null;
         study?: { status: string; amount: number; why: string; requirementId?: string; problem?: string; returnReason?: string; steps: Step[]; lines: Array<{ requirement: string; budget: number }> }; history: Array<{ at: string; byName: string; action: string; note: string; override?: boolean }> };
-    score: number | null; criteria: Criterion[]; case: Case | null; people: People | null; quotes: Array<{ id: string; status: string }>; cost: Cost | null; room: Room | null; budget: CaseBudget | null; gaps: string[]; size: Size; options: Array<{ cost: number; npv: number; payback: number | null }>; turn: Turn; override: boolean; why: string; studyTurn: boolean; bought: Bought | null; can: { edit: boolean; withdraw: boolean; cancel: boolean; study: boolean; reappoint: boolean; sponsor: boolean }; currency: string; test: boolean;
+    score: number | null; criteria: Criterion[]; case: Case | null; people: People | null; quotes: Array<{ id: string; status: string }>; cost: Cost | null; room: Room | null; budget: CaseBudget | null; gaps: string[]; size: Size; options: Array<{ cost: number; npv: number; payback: number | null }>; turn: Turn; override: boolean; why: string; studyTurn: boolean; bought: Bought | null; can: { edit: boolean; withdraw: boolean; cancel: boolean; study: boolean; reappoint: boolean; sponsor: boolean }; currency: string; test: boolean; quoteRule: QuoteRule | null;
 }
 const Status = ({ s }: { s: IdeaStatus }) => <Badge tone={IDEA_STATUS[s]?.[1] ?? 'muted'}>{IDEA_STATUS[s]?.[0] ?? s}</Badge>;
 const day = (iso: string) => (iso ? new Date(iso).toLocaleDateString() : '');
@@ -40,6 +44,7 @@ export default function Ideas({ id }: { id?: string }) {
     const ref = useLoad(() => call<Ref>('reference'), []);
     if (ref.error) return <Screen title='Project ideas'><Alert tone='error'>{ref.error}</Alert></Screen>;
     if (!ref.data) return <Spinner />;
+    if (id === 'quotes') return <SetupHub part='quotes' onBack={() => navigate(BASE)} />;
     if (id === 'new') return <IdeaForm r={ref.data} />;
     return id ? <IdeaPage key={id} id={id} r={ref.data} /> : <List r={ref.data} />;
 }
@@ -59,7 +64,7 @@ function List({ r }: { r: Ref }) {
     const all = data?.ideas ?? [], done = ['approved', 'rejected', 'cancelled'], by: Record<View, Row[]> = { turn: all.filter((x) => x.turn), open: all.filter((x) => !done.includes(x.status) && x.status !== 'draft').sort((a, b) => (b.score ?? -1) - (a.score ?? -1)), done: all.filter((x) => done.includes(x.status)), mine: all.filter((x) => x.mine) };
     const shown = view || (by.turn.length ? 'turn' : 'open');
     return (
-        <Screen title='Project ideas' bodyFlush actions={<Button onClick={() => navigate(`${BASE}/new`)}><Plus className='h-4 w-4' /> New idea</Button>}
+        <Screen title='Project ideas' bodyFlush actions={<div className='flex gap-2'>{r.can.lead && <Button variant='secondary' onClick={() => navigate(`${BASE}/quotes`)}>Quote rules</Button>}<Button onClick={() => navigate(`${BASE}/new`)}><Plus className='h-4 w-4' /> New idea</Button></div>}
             toolbar={<Segmented label='Ideas shown' value={shown} onChange={setView} options={[{ value: 'turn', label: 'Waits for me', count: by.turn.length }, { value: 'open', label: 'In progress', count: by.open.length }, { value: 'mine', label: 'Mine', count: by.mine.length }, { value: 'done', label: 'Decided', count: by.done.length }]} />}>
             {error ? <Alert tone='error'>{error}</Alert> : loading && !data ? <Spinner /> : <RichTable id='prj-ideas' tabKey={shown} title='Project ideas' fileName='project-ideas' columns={COLS} rows={by[shown]} rowKey={(x) => x.id} height='h-full' onRowClick={(x) => navigate(`${BASE}/${x.id}`)} empty={shown === 'turn' ? 'Nothing waits for you.' : 'No idea here yet.'} />}
         </Screen>
@@ -70,19 +75,20 @@ function List({ r }: { r: Ref }) {
 
 const KIND_ICON: Record<string, typeof Check> = { equipment: Factory, replace: Wrench, building: Building2, safety: ShieldCheck, digital: MonitorSmartphone, product: Package, energy: Leaf, improve: TrendingUp };
 type Step4 = 0 | 1 | 2 | 3;
-const STEP_TITLES = ['What kind of project is it?', 'Tell it in your own words', 'Where, when, how much', 'Look it over'];
+const STEP_TITLES = ['What kind of project is it?', 'Needs and proposals', 'Where and when', 'Look it over'];
 /** Four short steps. Choosing a kind fills in what is usual, and the last step shows the way ahead. */
 function IdeaForm({ r, d, onClose }: { r: Ref; d?: Detail['idea']; onClose?: (done?: string) => void }) {
-    const [f, setF] = useState({ kind: d?.kind ?? '', title: d?.title ?? '', nodeId: d?.nodeId ?? '', problem: d?.problem ?? '', proposal: d?.proposal ?? '', benefit: d?.benefit ?? '', estimate: d ? String(d.estimate) : '', year: String(d?.year ?? r.thisYear), risks: d?.risks ?? [], assets: d?.assets ?? false, replaces: d?.replaces ?? [] as string[] }), [step, setStep] = useState<Step4>(d ? 1 : 0);
-    const [busy, setBusy] = useState(false), [problem, setProblem] = useState(''), [tried, setTried] = useState(false), all = ideaGaps(f, r.thisYear), size = f.estimate ? sizeOf(Number(f.estimate), f.risks, r.rules) : null, kind = kindOf(f.kind), only = (re: RegExp) => all.filter((g) => re.test(g)), gaps = [[], only(/name of|problem or need|propose|brings/), only(/cost center|rough cost|year|replaced/), all][step], body = useRef<HTMLDivElement>(null);
+    const [f, setF] = useState({ kind: d?.kind ?? '', title: d?.title ?? '', nodeId: d?.nodeId ?? '', needItems: d?.needItems ?? [] as NeedRow[], proposals: d?.proposals ?? [] as ProposalRow[], year: String(d?.year ?? r.thisYear), risks: d?.risks ?? [], assets: d?.assets ?? false, replaces: d?.replaces ?? [] as string[] }), [step, setStep] = useState<Step4>(d ? 1 : 0);
+    const [busy, setBusy] = useState(false), [problem, setProblem] = useState(''), [tried, setTried] = useState(false), loaded = useLists(), rough = roughOf(f.proposals), all = ideaGaps(f, r.thisYear), size = rough ? sizeOf(rough, f.risks, r.rules) : null, kind = kindOf(f.kind), only = (re: RegExp) => all.filter((g) => re.test(g)), gaps = [[], all.filter((g) => !/cost center|Choose the year|replaced/.test(g)), only(/cost center|Choose the year|replaced/), all][step], body = useRef<HTMLDivElement>(null);
     const go = (n: Step4) => { setTried(false); setStep(n); body.current?.scrollIntoView({ block: 'start' }); }, next = () => { setTried(true); if (!gaps.length) go(Math.min(3, step + 1) as Step4); }, put = (p: Partial<typeof f>) => setF({ ...f, ...p });
     const save = async () => {
         setTried(true); if (all.length) return;
         setBusy(true); setProblem('');
-        try { const x = await call<{ id: string }>('save', { id: d?.id ?? '', idea: { ...f, estimate: Number(f.estimate), year: Number(f.year) } }); if (onClose) onClose('Saved.'); else navigate(`${BASE}/${x.id}`); } catch (e) { setProblem(messageOf(e)); setBusy(false); }
+        try { const x = await call<{ id: string }>('save', { id: d?.id ?? '', idea: { ...f, year: Number(f.year) } }); if (onClose) onClose('Saved.'); else navigate(`${BASE}/${x.id}`); } catch (e) { setProblem(messageOf(e)); setBusy(false); }
     };
     const assets = useLoad(() => (f.nodeId && step === 2 && f.kind === 'replace' ? post<{ assets: Array<{ tag: string; name: string; place: string }> }>('/api/org/prj/finance/assets', { nodeId: f.nodeId }) : Promise.resolve({ assets: [] })), [f.nodeId, step, f.kind]);
-    const words = (v: string, min: number) => { const n = v.trim().length; return n < min ? `${min - n} more characters` : n < 120 ? 'Good. A number or an example makes it stronger.' : 'Clear and complete.'; };
+    // A need about people, law or the environment also marks what is at stake. It can be changed on the next page.
+    const STAKE: Record<string, string> = { safety: 'safety', duty: 'legal', environment: 'environment', quality: 'product' }, needs = (needItems: NeedRow[]) => put({ needItems, risks: Array.from(new Set([...f.risks, ...needItems.filter((n) => !f.needItems.some((x) => x.id === n.id)).map((n) => STAKE[n.aspect]).filter(Boolean)])) });
     return (
         <Screen title={d ? 'Change the idea' : 'New idea'} subtitle={STEP_TITLES[step]} onBack={() => (step > (d ? 1 : 0) ? go((step - 1) as Step4) : onClose ? onClose() : navigate(BASE))} actions={step === 3 ? <Button busy={busy} onClick={() => void save()}>Save</Button> : step > 0 ? <Button onClick={next}>Next</Button> : undefined}
             toolbar={<div className='flex gap-1' role='img' aria-label={`Step ${step + 1} of 4`}>{[0, 1, 2, 3].map((i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-brand' : 'bg-line'}`} />)}</div>}>
@@ -90,17 +96,16 @@ function IdeaForm({ r, d, onClose }: { r: Ref; d?: Detail['idea']; onClose?: (do
             {problem && <Alert tone='error'>{problem}</Alert>}
             {tried && gaps.length > 0 && <Alert tone='warn'><ul className='list-disc pl-4'>{gaps.map((g) => <li key={g}>{g}</li>)}</ul></Alert>}
             {step === 0 && <div role='radiogroup' aria-label='Kind of project' className='grid grid-cols-2 gap-2 sm:grid-cols-4'>{PROJECT_KINDS.map((k) => { const Icon = KIND_ICON[k.code] ?? Factory; return <button key={k.code} type='button' role='radio' aria-checked={f.kind === k.code} onClick={() => { setF({ ...f, kind: k.code, assets: k.assets, risks: Array.from(new Set([...f.risks.filter((x) => !(kind?.risks ?? []).includes(x)), ...k.risks])) }); go(1); }} className={`flex min-h-32 flex-col items-start gap-2 rounded-2xl border bg-panel p-3 text-left active:border-brand ${f.kind === k.code ? 'border-brand' : 'border-line'}`}><span className='flex h-11 w-11 items-center justify-center rounded-xl bg-brand/10 text-brand'><Icon className='h-5 w-5' /></span><span><span className='block text-sm font-semibold text-ink'>{k.label}</span><span className='block text-xs text-soft'>{k.text}</span></span></button>; })}</div>}
-            {step === 1 && <Section title={kind?.label ?? 'The idea'} right={<Button variant='secondary' onClick={() => go(0)}>Kind</Button>}>
+            {step === 1 && loaded.error && <Alert tone='error'>{loaded.error}</Alert>}
+            {step === 1 && !loaded.data && !loaded.error && <Spinner />}
+            {step === 1 && loaded.data && <><Section title={kind?.label ?? 'The idea'} right={<Button variant='secondary' onClick={() => go(0)}>Kind</Button>}>
                 <Field label='Name *' value={f.title} maxLength={120} onChange={(e) => put({ title: e.target.value })} />
-                <TextArea label='What is the problem or need? *' placeholder={kind?.problem} hint={f.problem ? words(f.problem, 20) : undefined} value={f.problem} maxLength={2000} onChange={(e) => put({ problem: e.target.value })} />
-                <TextArea label='What do you propose? *' placeholder={kind?.proposal} hint={f.proposal ? words(f.proposal, 20) : undefined} value={f.proposal} maxLength={3000} onChange={(e) => put({ proposal: e.target.value })} />
-                <TextArea label='What does it bring? *' placeholder={kind?.benefit} rows={2} hint={f.benefit ? words(f.benefit, 10) : undefined} value={f.benefit} maxLength={2000} onChange={(e) => put({ benefit: e.target.value })} />
-            </Section>}
+            </Section>
+            <Needs r={r} lists={loaded.data.lists} value={f.needItems} onChange={needs} /><Proposals r={r} lists={loaded.data.lists} value={f.proposals} onChange={(proposals) => put({ proposals })} /></>}
             {step === 2 && <>
-                <Section title='Where, when, how much'>
+                <Section title='Where and when'>
                     <CostCenterPicker nodes={r.nodes} value={f.nodeId} onChange={(nodeId) => put({ nodeId })} label='Cost center *' />
-                    <div className='grid grid-cols-2 gap-3'>
-                        <Field label={`Rough cost (${r.currency}) *`} inputMode='decimal' value={f.estimate} hint={Number(f.estimate) > 0 ? money(Number(f.estimate), r.currency) : undefined} onChange={(e) => put({ estimate: num(e.target.value) })} />
+                    <div>
                         <SelectField label='Year *' value={f.year} onChange={(e) => put({ year: e.target.value })}>{Array.from({ length: 8 }, (_, i) => r.thisYear + i).map((y) => <option key={y}>{y}</option>)}</SelectField>
                     </div>
                     <div className='flex min-h-11 items-center justify-between gap-3 text-sm text-ink'><span>It needs new assets, such as equipment</span><Toggle label='It needs new assets' checked={f.assets} onChange={(assets) => put({ assets })} /></div>
@@ -109,8 +114,8 @@ function IdeaForm({ r, d, onClose }: { r: Ref; d?: Detail['idea']; onClose?: (do
                 <Section title='What is at stake?'><div className='flex flex-wrap gap-2'>{Object.entries(RISKS).map(([k, label]) => { const on = f.risks.includes(k); return <button key={k} type='button' role='checkbox' aria-checked={on} onClick={() => put({ risks: on ? f.risks.filter((x) => x !== k) : [...f.risks, k] })} className={`flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm ${on ? 'border-brand bg-brand/10 font-semibold text-ink' : 'border-line text-soft'}`}>{on && <Check className='h-4 w-4 text-brand' />}{label}</button>; })}</div></Section>
             </>}
             {step === 3 && <>
-                <Section title={f.title || 'No name yet'} right={<Button variant='secondary' onClick={() => go(1)}>Change</Button>}><Text label='Problem or need'>{f.problem}</Text><Text label='Proposal'>{f.proposal}</Text><Text label='What it brings'>{f.benefit}</Text>
-                    <Facts rows={[['Cost center', (() => { const n = r.nodes.find((x) => x.id === f.nodeId); return n ? `${n.code} ${n.name}` : ''; })()], ['Rough cost', money(Number(f.estimate) || 0, r.currency)], ['Year', f.year], ['At stake', f.risks.map((k) => RISKS[k as keyof typeof RISKS]).join(', ') || 'Nothing named']]} /></Section>
+                <Section title={f.title || 'No name yet'} right={<Button variant='secondary' onClick={() => go(1)}>Change</Button>}>                    <Facts rows={[['Cost center', (() => { const n = r.nodes.find((x) => x.id === f.nodeId); return n ? `${n.code} ${n.name}` : ''; })()], ['Rough cost', rough ? `${money(rough, r.currency)}, estimate` : 'Not known yet'], ['Year', f.year], ['At stake', f.risks.map((k) => RISKS[k as keyof typeof RISKS]).join(', ') || 'Nothing named']]} /></Section>
+                {loaded.data && <><Needs r={r} lists={loaded.data.lists} value={f.needItems} /><Proposals r={r} lists={loaded.data.lists} value={f.proposals} /></>}
                 {size && <Section title='The way ahead' right={<Badge tone='brand'>{SIZE_LABEL[size]} project</Badge>}><ol className='space-y-2'>{[['Department head', 'Confirms that it is needed'], ['Committee', `${r.rules.quorum} members score it`], ['People and settings', 'Manager, sponsor and team are named and accept'], ['Business case', SIZE_NOTE[size]], ['Budget', 'Money is allocated from the yearly budget'], ['Active project', `Runs in ${METHODS[suggestMethod(f.kind, size)].label.toLowerCase()}`]].map(([t, x], i) => <li key={t} className='flex items-start gap-3'><span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-semibold text-ink'>{i + 1}</span><span className='text-sm'><span className='block font-semibold text-ink'>{t}</span><span className='block text-xs text-soft'>{x}</span></span></li>)}</ol>{f.risks.some((x) => FULL_RISKS.includes(x)) && <p className='text-xs text-soft'>Safety and legal matters always take the full path.</p>}</Section>}
             </>}
         </Screen>
@@ -128,7 +133,7 @@ function Path({ status }: { status: IdeaStatus }) {
 const Text = ({ label, children }: { label: string; children?: ReactNode }) => (children ? <div><p className='text-xs text-muted'>{label}</p><p className='whitespace-pre-line break-words text-sm text-ink'>{children}</p></div> : null);
 
 function IdeaPage({ id, r }: { id: string; r: Ref }) {
-    const { data: d, error, loading, reload } = useLoad(() => call<Detail>('get', { id }), [id]), confirm = useConfirm(), [mode, setMode] = useState<'' | 'edit' | 'case' | 'study' | 'core' | 'plan' | 'pick'>(''), [notice, setNotice] = useState('');
+    const { data: d, error, loading, reload } = useLoad(() => call<Detail>('get', { id }), [id]), loaded = useLists(), confirm = useConfirm(), [mode, setMode] = useState<'' | 'edit' | 'case' | 'study' | 'core' | 'plan' | 'pick'>(''), [notice, setNotice] = useState('');
     if (loading && !d) return <Spinner />;
     if (error || !d) return <Screen title='Project idea' onBack={() => navigate(BASE)}><Alert tone='error'>{error || 'Not found.'}</Alert></Screen>;
     const x = d.idea, done = (m: string) => { setMode(''); setNotice(m); reload(); };
@@ -147,6 +152,7 @@ function IdeaPage({ id, r }: { id: string; r: Ref }) {
         <Screen title={x.title} eyebrow={x.id} subtitle={`${x.nodeCode} ${x.nodeName}`} onBack={() => navigate(BASE)}>
             {notice && <Alert tone='success'>{notice}</Alert>}
             {x.returnReason && <Alert tone={['rejected', 'cancelled'].includes(x.status) ? 'error' : 'warn'}>{x.status === 'parked' ? 'Parked' : x.status === 'rejected' ? 'Rejected' : x.status === 'cancelled' ? 'Cancelled' : 'Returned'}: {x.returnReason}</Alert>}
+            {x.changed && <Alert tone='warn'>The amount changed from {money(x.changed.from, d.currency)} to {money(x.changed.to, d.currency)} after {x.changed.after.join(', ')} approved.</Alert>}
             <Path status={x.status} />
             <div className='flex flex-wrap items-center gap-2'><Status s={x.status} /><Badge>{SIZE_LABEL[d.size] ?? ''} project</Badge>{d.score !== null && <Badge>Score {d.score}%</Badge>}{d.test && <Badge tone='warn'>Test</Badge>}{d.why && <span className='text-xs text-soft'>{d.why}</span>}</div>
             {d.override && <p className='text-xs text-soft'>You take this step alone because this is a test. It is recorded.</p>}
@@ -157,9 +163,9 @@ function IdeaPage({ id, r }: { id: string; r: Ref }) {
             {d.turn === 'chair' && (x.status === 'parked' ? <Turnbox title='This idea is parked'><Button className='flex-1' onClick={() => ask('Back to the committee', 'reopen', { reason: 'Note, optional', needed: false, done: 'The committee scores it again.' })}>Back to the committee</Button>{no}</Turnbox> : <Chair r={r} d={d} onPark={() => ask('Park', 'park', { reason: 'Why does it wait?', done: 'Parked.' })} onPromote={(body, below) => ask('Promote', 'promote', { body, confirm: 'The committee promotes this idea.', reason: below ? 'The score is below the pass mark. Why does it go on?' : 'Note, optional', needed: below, done: 'Promoted. The all projects manager names its project manager next.' })} no={no} />)}
             {d.turn !== 'judge' && <PeopleTurn r={r} d={d} done={done} onOpen={setMode} />}
             {d.turn === 'case' && <Turnbox title='Your business case'>
-                {d.gaps.length > 0 ? <div className='w-full text-sm text-soft'><p>Still needed:</p><ul className='list-disc pl-5'>{d.gaps.map((g) => <li key={g}>{g}</li>)}</ul></div> : <p className='w-full text-sm text-soft'>Complete. Next: the team evaluates it{d.size === 'large' ? ', then the technical review' : ''}, then finance and approval.</p>}
+                {d.gaps.length > 0 ? <div className='w-full text-sm text-soft'><p>Still needed ({d.gaps.length}):</p><ul className='list-disc pl-5'>{d.gaps.slice(0, 5).map((g) => <li key={g}>{g}</li>)}</ul></div> : <p className='w-full text-sm text-soft'>{x.returned?.byName ? `Complete. It goes back to ${x.returned.byName}, who returned it.` : `Complete. Next: the team evaluates it${d.size === 'large' ? ', then the technical review' : ''}, then finance and approval.`}</p>}
                 <Button className='flex-1' variant={d.gaps.length ? 'primary' : 'secondary'} onClick={() => setMode('case')}>Write the case</Button>
-                {!d.gaps.length && <Button className='flex-1' onClick={() => ask('Send to the team', 'submit_case', { confirm: 'The figures are complete and come from evidence I can show.', message: `${money(d.budget?.total, d.currency)} in total.`, done: 'The team evaluates it now.' })}>Send to the team</Button>}
+                {!d.gaps.length && <Button className='flex-1' onClick={() => ask(x.returned?.byName ? 'Send back' : 'Send to the team', 'submit_case', { confirm: 'The figures are complete and come from evidence I can show.', message: `${money(d.budget?.total, d.currency)} in total.`, done: x.returned?.byName ? `Sent back to ${x.returned.byName}.` : 'The team evaluates it now.' })}>{x.returned?.byName ? 'Send back' : 'Send to the team'}</Button>}
                 {d.can.study && r.rules.studyCap > 0 && <Button variant='secondary' onClick={() => setMode('study')}>Ask for a study budget</Button>}
                 {!x.early && <Button variant='secondary' onClick={() => navigate(`organization_home/prj_budget/ask-early-${id}`)}>Ask for early work</Button>}
             </Turnbox>}
@@ -175,9 +181,11 @@ function IdeaPage({ id, r }: { id: string; r: Ref }) {
             {d.case && d.budget && d.budget.works > 0 && <CaseView r={r} d={d} />}
             {d.turn === 'judge' && <PeopleTurn r={r} d={d} done={done} onOpen={setMode} />}
             <PeopleView r={r} d={d} done={done} />
-            <Section title='The idea'><Text label='Problem or need'>{x.problem}</Text><Text label='Proposal'>{x.proposal}</Text><Text label='What it brings'>{x.benefit}</Text>
+            {x.needItems?.length && !(d.case && d.budget && d.budget.works > 0) && loaded.data ? <><Needs r={r} lists={loaded.data.lists} value={x.needItems} /><Proposals r={r} lists={loaded.data.lists} value={x.proposals ?? []} /></> : null}
+            <RequestFiles owner={id} />
+            <Section title='The idea'>{!x.needItems?.length && <><Text label='Problem or need'>{x.problem}</Text><Text label='Proposal'>{x.proposal}</Text><Text label='What it brings'>{x.benefit}</Text></>}
                 <Facts rows={[['Rough cost', money(x.estimate, d.currency)], ['Year', String(x.year)], ['New assets', x.assets ? 'Yes' : 'No'], ['At stake', x.risks.map((k) => RISKS[k as keyof typeof RISKS]).join(', ') || 'Nothing named'], ['Raised by', x.createdByName], ['Department head', x.head?.byName || x.head?.title || '']]} /></Section>
-            {x.scores.length > 0 && <Section title={`Committee, ${d.score}%`}><ul className='divide-y divide-line'>{x.scores.map((s) => <li key={s.name + s.at} className='py-2 text-sm'><p className='flex justify-between gap-3 text-ink'><span>{s.name}</span><span className='font-semibold'>{s.pct}%</span></p><p className='text-soft'>{s.note}</p></li>)}</ul>{x.chair?.note && <Text label={`Promoted by ${x.chair.byName}`}>{x.chair.note}</Text>}</Section>}
+            {x.scores.length > 0 && <Section title={`Committee, ${d.score}%`}><ul className='divide-y divide-line'>{x.scores.map((s) => <li key={s.name + s.at} className='py-2 text-sm'><p className='flex justify-between gap-3 text-ink'><span>{s.name}</span><span className='font-semibold'>{s.pct}%</span></p>{s.note && <p className='text-soft'>{s.note}</p>}</li>)}</ul>{x.chair?.note && <Text label={`Promoted by ${x.chair.byName}`}>{x.chair.note}</Text>}</Section>}
             <Section title='History'><ul className='divide-y divide-line'>{x.history.map((h, i) => <li key={i} className='py-2 text-sm'><p className='text-ink'>{h.action[0].toUpperCase() + h.action.slice(1)}{h.override ? ' (test)' : ''}</p><p className='text-xs text-muted'>{h.byName}, {new Date(h.at).toLocaleString()}</p>{h.note && <p className='break-words text-soft'>{h.note}</p>}</li>)}</ul></Section>
             <div className='flex flex-wrap gap-2'>{d.can.withdraw && <Button variant='secondary' onClick={() => ask(x.status === 'draft' ? 'Cancel this draft' : 'Take it back', 'withdraw', { done: x.status === 'draft' ? 'Cancelled.' : 'It is a draft again.' })}>{x.status === 'draft' ? 'Cancel this draft' : 'Take it back'}</Button>}
                 {['case_team', 'case_technical', 'case_finance'].includes(x.status) && x.owner?.uid === r.myUid && <Button variant='secondary' onClick={() => ask('Take it back', 'take_back', { done: 'You can change the case again.' })}>Take it back</Button>}
@@ -190,16 +198,15 @@ const Turnbox = ({ title, children }: { title: string; children: ReactNode }) =>
 export const Steps = ({ list }: { list: Step[] }) => <ol className='divide-y divide-line'>{list.map((s) => <li key={s.level} className='flex items-center justify-between gap-3 py-2 text-sm'><span className='text-ink'>{s.positionTitle}</span><span className='text-right text-xs text-soft'>{s.status === 'approved' ? `${s.byName}, ${day(s.at)}` : 'Waiting'}</span></li>)}</ol>;
 
 function Score({ d, onDone }: { d: Detail; onDone: () => void }) {
-    const [m, setM] = useState<Record<string, number>>({}), [note, setNote] = useState(''), [sure, setSure] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState('');
-    const pct = Math.round(d.criteria.reduce((s, c) => s + ((m[c.code] ?? 0) / 5) * c.weight, 0)), ready = d.criteria.every((c) => m[c.code]) && note.trim().length >= 10 && sure;
-    const save = async () => { setBusy(true); setProblem(''); try { await call('act', { id: d.idea.id, action: 'score', marks: m, note, confirm: sure }); onDone(); } catch (e) { setProblem(messageOf(e)); } finally { setBusy(false); } };
+    const [m, setM] = useState<Record<string, number>>({}), [sure, setSure] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState('');
+    const pct = Math.round(d.criteria.reduce((s, c) => s + ((m[c.code] ?? 0) / 5) * c.weight, 0)), ready = d.criteria.every((c) => m[c.code]) && sure;
+    const save = async () => { setBusy(true); setProblem(''); try { await call('act', { id: d.idea.id, action: 'score', marks: m, confirm: sure }); onDone(); } catch (e) { setProblem(messageOf(e)); } finally { setBusy(false); } };
     return (
         <Turnbox title={`Score this idea (${d.idea.scoreCount} of ${d.idea.quorum ?? 2} given)`}>
             <div className='w-full space-y-3'>
                 {problem && <Alert tone='error'>{problem}</Alert>}
                 {d.criteria.map((c) => <div key={c.code} className='space-y-1'><p className='flex justify-between text-sm text-ink'><span>{c.label}</span><span className='text-muted'>{c.weight}%</span></p><div role='radiogroup' aria-label={c.label} className='grid grid-cols-5 gap-1'>{[1, 2, 3, 4, 5].map((n) => <button key={n} type='button' role='radio' aria-checked={m[c.code] === n} aria-label={`${c.label}: ${n}`} onClick={() => setM({ ...m, [c.code]: n })} className={`h-11 rounded-lg border text-sm font-semibold ${m[c.code] === n ? 'border-brand bg-brand text-onbrand' : 'border-line text-ink'}`}>{n}</button>)}</div></div>)}
                 <p className='text-xs text-muted'>1 is weak, 5 is strong.</p>
-                <TextArea label='Why these scores? *' rows={2} value={note} maxLength={1000} onChange={(e) => setNote(e.target.value)} />
                 <div className='flex min-h-11 items-center gap-3 text-sm text-ink'><Toggle label='No personal interest' checked={sure} onChange={setSure} /><span>I have no personal interest in this idea.</span></div>
                 <Button className='w-full' busy={busy} disabled={!ready} onClick={() => void save()}>Save my score, {pct}%</Button>
             </div>

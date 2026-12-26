@@ -101,11 +101,11 @@ export function Sources({ plan, cost, rules, codes, currency, saleMost, onChange
 }
 
 /** What it costs to run, and the rules of the sum. Finance sets the starting values. */
-export function PlanInputs({ plan, rules, currency, onChange }: { plan: Plan; rules: FinanceRules; currency: string; onChange: (p: Partial<Plan>) => void }) {
+export function PlanInputs({ plan, rules, currency, onChange, derived }: { /** The yearly costs come from the scope lines. */ derived?: boolean; plan: Plan; rules: FinanceRules; currency: string; onChange: (p: Partial<Plan>) => void }) {
     const [open, setOpen] = useState(false), N = (k: keyof Plan, label: string, hint?: string) => <Field label={label} hint={hint} inputMode='decimal' value={show(Number(plan[k]))} placeholder='0' onChange={(e) => onChange({ [k]: Number(digits(e.target.value)) || 0 })} />;
     return <Section title={`Each year of use (${currency})`}>
-        <Facts rows={[['It brings', <b key='b'>{money(plan.benefit, currency)}</b>]]} />
-        <div className='grid grid-cols-2 gap-3'>{N('upkeep', 'Maintenance')}{N('energy', 'Energy and water')}{N('labour', 'People')}{N('other', 'Other costs')}{N('life', 'Years of use *')}{N('residualPct', 'Worth at the end, %')}</div>
+        <Facts rows={[['It brings', <b key='b'>{money(plan.benefit, currency)}</b>], ...(derived ? ([['Maintenance', plan.upkeep], ['Energy and water', plan.energy], ['People', plan.labour], ['Other costs', plan.other]] as Array<[string, number]>).filter(([, v]) => v > 0).map(([l, v]) => [l, money(v, currency)] as [string, ReactNode]) : [])]} />{derived && <p className='text-xs text-soft'>From the needs and the yearly scope lines.</p>}
+        <div className='grid grid-cols-2 gap-3'>{!derived && <>{N('upkeep', 'Maintenance')}{N('energy', 'Energy and water')}{N('labour', 'People')}{N('other', 'Other costs')}</>}{N('life', 'Years of use *')}{N('residualPct', 'Worth at the end, %')}</div>
         <button type='button' aria-expanded={open} onClick={() => setOpen(!open)} className='flex min-h-11 w-full items-center justify-between text-sm font-semibold text-ink'>Tax, depreciation and rates<ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} /></button>
         {open && <div className='grid grid-cols-2 items-start gap-3'>
             <SelectField label='Depreciation' value={plan.method} onChange={(e) => onChange({ method: e.target.value as DepMethod })}>{Object.entries(DEP_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</SelectField>

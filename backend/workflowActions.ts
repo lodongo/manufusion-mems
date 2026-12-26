@@ -82,7 +82,7 @@ export interface Env {
     positionHolders(code: string): Candidate[];
     uids(...ids: string[]): Candidate[];
 }
-async function envFor(orgId: string, org: Doc, base: OrgContext): Promise<Env> {
+export async function envFor(orgId: string, org: Doc, base: OrgContext): Promise<Env> {
     const people = await peopleOf(orgId, org, base);
     const byUid = new Map(people.map((p) => [p.uid, p]));
     const memo = new Map<string, unknown>();

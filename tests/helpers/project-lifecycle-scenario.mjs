@@ -14,6 +14,9 @@ import { prjIdeaRoutes, ideaRules } from '../../backend/prjIdeas.ts';
 import { prjPeopleRoutes } from '../../backend/prjPeople.ts';
 import { prjFinanceRoutes } from '../../backend/prjFinance.ts';
 import { prjQuoteRoutes } from '../../backend/prjQuotes.ts';
+import { prjFileRoutes } from '../../backend/prjFiles.ts';
+import { projectListRoutes } from '../../backend/projectLists.ts';
+import { prjRequestRoutes } from '../../backend/prjRequests.ts';
 import { finFundingRoutes } from '../../backend/finFunding.ts';
 import { DEFAULT_TEAM, QUESTIONS } from '../../src/shared/projectSetup.ts';
 import { prjBudgetRoutes } from '../../backend/prjBudget.ts';
@@ -22,6 +25,8 @@ import { prjRoutes, projectRoom, projectRooms } from '../../backend/prj.ts';
 import { investmentRoutes } from '../../backend/investmentPurchases.ts';
 import { assetRoutes, activeDictionary } from '../../backend/assets.ts';
 import { getAuthority } from '../../backend/procurementPolicy.ts';
+import { storage } from '../../backend/platform/sdk.ts';
+storage.write = async (list) => list.map(() => true); storage.url = async (list) => list.map((p) => ({ url: 'https://files.test/' + p }));
 import { ADAPTERS } from '../../backend/workflowAdapters.ts';
 import { DEFAULT_RULES, caseGaps, readCase, readRules, scopeElsewhere, shareCosts, sizeOf } from '../../src/shared/projectIdeas.ts';
 
@@ -61,7 +66,7 @@ const nut = (more) => ({ status: 'approved', categoryCode: 'FAST', subcategoryCo
 seed(r + '/materials/M8', nut({ materialNumber: 'FAST000008', name: 'Lock Nut M8', attributes: { SIZE: '8', GRADE: 'A2' } }));
 seed(r + '/materials/M9', nut({ materialNumber: 'FAST000009', name: 'Lock Nut M9', attributes: { SIZE: '9', GRADE: 'A2' } }));
 
-const routes = { ...procurementRoutes, ...purchaseRequirementRoutes, ...quotationRoutes, ...purchaseOrderRoutes, ...apRoutes, ...unitRuleRoutes, ...poFinanceRoutes, ...prjRoutes, ...prjIdeaRoutes, ...prjPeopleRoutes, ...prjFinanceRoutes, ...prjQuoteRoutes, ...finFundingRoutes, ...prjBudgetRoutes, ...prjPackageRoutes, ...investmentRoutes, ...assetRoutes };
+const routes = { ...procurementRoutes, ...purchaseRequirementRoutes, ...quotationRoutes, ...purchaseOrderRoutes, ...apRoutes, ...unitRuleRoutes, ...poFinanceRoutes, ...prjRoutes, ...prjIdeaRoutes, ...prjPeopleRoutes, ...prjFinanceRoutes, ...prjQuoteRoutes, ...prjFileRoutes, ...projectListRoutes, ...prjRequestRoutes, ...finFundingRoutes, ...prjBudgetRoutes, ...prjPackageRoutes, ...investmentRoutes, ...assetRoutes };
 const ctx = (uid, body = {}) => ({ uid, orgId: org, role: uid === 'TESTER' ? 'org_super_admin' : 'x', testMode: uid === 'TESTER', bypassed: [], org: snapshot(r), me: snapshot('users/' + uid), permissions: PERMS[uid], directPermissions: PERMS[uid], grants: PERMS[uid].map((p) => ({ source: 'job', permissions: [p], nodeId: 'LE01' })), actor: { uid, email: uid + '@x.test', role: 'x', orgId: org }, meta: { ip: 't', userAgent: 't' }, body, claims: { email: uid + '@x.test' } });
 const call = (path, uid, body) => routes['POST /api/org/' + path][0](ctx(uid, body)), req = (path, uid, body) => call('procurement/req/' + path, uid, body);
 const get = (p) => snapshot(`${r}/${p}`)?.data, R = (id) => get('procurement_requirements/' + id);
@@ -83,18 +88,19 @@ assert.deepEqual([split.byAsset.map((x) => x.total), split.expensed], [[133.33, 
 await assert.rejects(() => idea('settings', 'CHAIR', {}).then(() => { throw new Error('setup needs its right'); }));
 
 // ----- Idea, department head, committee -----
-const raw = { title: 'New lock nut line', nodeId: 'CC01', problem: text, proposal: text, benefit: text, estimate: 900_000, year: new Date().getUTCFullYear(), risks: ['safety'], assets: true };
-await assert.rejects(() => idea('save', 'CLERK', { idea: { ...raw, problem: 'x' } }), /problem/);
-const { id } = await idea('save', 'CLERK', { idea: raw });
+const need1 = { id: 'n1', category: 'N01', code: 'N01-01', name: 'Orders above capacity', description: text, effect: 'earns', yearly: 400_000 }, way1 = { id: 'p1', option: 'A', category: 'P01', code: 'P01-02', name: 'New line', description: text, rough: 900_000 };
+const raw = { title: 'New lock nut line', nodeId: 'CC01', needItems: [need1], proposals: [way1], year: new Date().getUTCFullYear(), risks: ['safety'], assets: true };
+await assert.rejects(() => idea('save', 'CLERK', { idea: { ...raw, needItems: [] } }), /problem or need/); await assert.rejects(() => idea('save', 'CLERK', { idea: { ...raw, needItems: [{ ...need1, code: 'N02-01' }] } }), /from the list/);
+const { id } = await idea('save', 'CLERK', { idea: raw }); assert.deepEqual([I(id).estimate, I(id).needItems[0].aspect, I(id).needItems[0].benefit, I(id).problem], [900_000, 'capacity', 'OUT', `Orders above capacity: ${text}`], 'what the list knows is filled in');
 await assert.rejects(() => act('MEM1', id, 'submit'), /not found|author/);
 await act('CLERK', id, 'submit'); assert.deepEqual([I(id).status, I(id).head.uids, I(id).size], ['head_review', ['HEAD'], 'large']);
 await assert.rejects(() => act('CLERK', id, 'head_confirm'), /Waits for HEAD/);
 await act('HEAD', id, 'head_confirm'); assert.equal(I(id).status, 'committee');
 const marks = Object.fromEntries(DEFAULT_RULES.criteria.map((c) => [c.code, 4]));
 await assert.rejects(() => act('CHAIR', id, 'promote', { ownerUid: 'OWNER' }), /not yours|scores given/);
-await act('MEM1', id, 'score', { marks, note: text });
-await assert.rejects(() => act('MEM1', id, 'score', { marks, note: text }), /1 of 2/);
-await act('MEM2', id, 'score', { marks: { ...marks, FIT: 5 }, note: text });
+await act('MEM1', id, 'score', { marks });
+await assert.rejects(() => act('MEM1', id, 'score', { marks }), /1 of 2/);
+await act('MEM2', id, 'score', { marks: { ...marks, FIT: 5 } });
 await act('CHAIR', id, 'promote'); assert.deepEqual([I(id).status, I(id).chair.score, I(id).lead.uids], ['appoint', 82.5, ['LEAD']]);
 
 // ----- People and core settings: the lead names the manager, who names the sponsor; one sets, the other certifies -----
@@ -125,7 +131,7 @@ await ppl('HEAD', id, 'accept', { index: 0 }); assert.equal(I(id).status, 'team_
 { const x = I(id), team = x.team.map((m) => (m.uid === 'CAT' ? { ...m, askedAt: day(-4) } : m)); seed(r + '/prj_ideas/' + id, { ...x, team }); }
 await ppl('HEAD', id, 'accept', { index: 1 });
 assert.deepEqual([I(id).status, I(id).case.managerUid, I(id).case.sponsorUid, I(id).case.contingencyPct, I(id).case.replacement.assets[0].name], ['case', 'OWNER', 'SPON', 20, 'Old nut line']); assert.ok(I(id).case.risks.length && I(id).case.milestones.length, 'the case starts filled in');
-const fits = Object.fromEntries(QUESTIONS.map(([k]) => [k, 4])), judge = async (x) => { for (const u of ['ANN', 'CAT']) await ppl(u, x, 'judge', { marks: fits, note: text }); };
+const fits = Object.fromEntries(QUESTIONS.map(([k]) => [k, 4])), judge = async (x) => { for (const u of ['ANN', 'CAT']) await ppl(u, x, 'judge', { marks: fits }); };
 
 // ----- A study before approval -----
 const study = [{ type: 'service', categoryCode: 'CLN', subcategoryCode: 'C1', source: 'description', requirement: 'Soil survey of the site', technical: text, quantity: 1, dateRequired: d(20), urgency: 'medium', budget: 100_000 }];
@@ -136,36 +142,46 @@ const made = await idea('study', 'SPON', { id, action: 'approve', confirm: true 
 assert.equal(R(made.requirementId).investment.kind, 'study'); assert.equal(R(made.requirementId).status, 'approved');
 
 // ----- The business case: the full path, because of the safety risk -----
-const costs = [{ code: 'SL1', amount: 600_000 }, { code: 'SL4', amount: 100_000 }, { code: 'SI3', amount: 150_000 }, { code: 'SH3', amount: 50_000 }];
-const theCase = { drivers: ['OLD'], need: text, solution: text, outOfScope: '', risks: [{ type: 'LATE', chance: 3, effect: 4, response: 'REDUCE', action: 'Order early', owner: 'OWNER' }, { type: 'SAFE', chance: 2, effect: 5, response: 'REDUCE', action: 'Permit to work' }, { type: 'PRICE', chance: 2, effect: 2, response: 'ACCEPT' }], after: 'OWN', costs, contingencyPct: 10, start: d(10), finish: d(200), milestones: [{ code: 'SERVICE', label: 'In service', date: d(190) }], sponsorUid: 'CLERK', managerUid: 'CLERK', benefits: [{ type: 'OUT', description: 'Two thousand more nuts a day', target: 2000, uom: unit.code, yearly: 400_000 }],
-    plan: { life: 10, upkeep: 50_000, sources: [{ code: 'cash', pct: 60 }, { code: 'loan', pct: 40, terms: { ratePct: 12, years: 5, perYear: 12 } }], reason: text }, replacement: { costs: 'department', money: 'organization', assets: [{ tag: 'AST-000077', options: [{ way: 'sell', proceeds: 80_000, removal: 10_000 }, { way: 'scrap', proceeds: 20_000, removal: 15_000 }], chosen: 'sell', reason: 'Two buyers asked for it' }] },
-    options: [{ name: 'Continue as today', capex: 0, annualCost: 300_000, annualBenefit: 0, lifeYears: 10 }, { name: 'New line', capex: 900_000, annualCost: 50_000, annualBenefit: 400_000, lifeYears: 10 }], chosen: 1, optionReason: text, technical: { site: text, utilities: text, permits: text, safety: text, operation: text, feasible: 'yes' } };
+const lines = [{ code: 'S01-01', amount: 600_000 }, { code: 'S04-01', amount: 100_000 }, { code: 'S07-01', amount: 150_000 }, { code: 'S09-01', amount: 50_000, expense: true }, { code: 'S15-01', amount: 50_000 }], propose = (l) => [{ ...way1, lines: l }];
+assert.ok(I(id).case.proposals[0].lines.length > 15, 'a new line opens with its usual scope lines'); assert.equal(I(id).case.proposals[0].lines.find((l) => l.code === 'S01-01').amount, 900_000);
+const theCase = { drivers: ['OLD'], need: text, solution: text, outOfScope: '', risks: [{ type: 'LATE', chance: 3, effect: 4, response: 'REDUCE', action: 'Order early', owner: 'OWNER' }, { type: 'SAFE', chance: 2, effect: 5, response: 'REDUCE', action: 'Permit to work' }, { type: 'PRICE', chance: 2, effect: 2, response: 'ACCEPT' }], after: 'OWN', needItems: [need1], proposals: propose(lines), contingencyPct: 10, start: d(10), finish: d(200), milestones: [{ code: 'SERVICE', label: 'In service', date: d(190) }], sponsorUid: 'CLERK', managerUid: 'CLERK', 
+    plan: { life: 10, sources: [{ code: 'cash', pct: 60 }, { code: 'loan', pct: 40, terms: { ratePct: 12, years: 5, perYear: 12 } }], reason: text }, replacement: { costs: 'department', money: 'organization', assets: [{ tag: 'AST-000077', options: [{ way: 'sell', proceeds: 80_000, removal: 10_000 }, { way: 'scrap', proceeds: 20_000, removal: 15_000 }], chosen: 'sell', reason: 'Two buyers asked for it' }] },
+    optionReason: text, technical: { site: text, utilities: text, permits: text, safety: text, operation: text, feasible: 'yes' } };
 await assert.rejects(() => idea('case', 'CLERK', { id, case: theCase }), /writes the business case/);
 await idea('case', 'OWNER', { id, case: { ...theCase, technical: {} } });
 await assert.rejects(() => act('OWNER', id, 'submit_case'), /Site, space and layout/);
-await assert.rejects(() => idea('case', 'OWNER', { id, case: { ...theCase, plan: { ...theCase.plan, sources: [{ code: 'ppp', pct: 100 }] } } }), /certified settings/); await assert.rejects(() => idea('case', 'OWNER', { id, case: { ...theCase, benefits: [{ type: 'OUT', target: 5, uom: 'nuts' }] } }), /units of your organization/);
+await assert.rejects(() => idea('case', 'OWNER', { id, case: { ...theCase, plan: { ...theCase.plan, sources: [{ code: 'ppp', pct: 100 }] } } }), /certified settings/); await assert.rejects(() => idea('case', 'OWNER', { id, case: { ...theCase, needItems: [{ ...need1, qty: 5, uom: 'nuts' }] } }), /units of your organization/);
 await idea('case', 'OWNER', { id, case: theCase }); assert.deepEqual(I(id).budget, { works: 900_000, study: 100_000, contingency: 90_000, removal: 0, total: 1_090_000 }); assert.deepEqual([I(id).case.sponsorUid, I(id).case.options[1].annualBenefit, I(id).case.options[1].annualCost], ['SPON', 400_000, 50_000], 'people and the chosen option follow their own steps');
 // ----- Budgetary quotes: asked by the manager, collected by the team, never typed as if they were quotes -----
-await idea('case', 'OWNER', { id, case: { ...theCase, costs: costs.map((x) => (x.code === 'SL4' ? { ...x, quote: true, basis: 'quote', note: 'Sea freight of one line' } : x)) } }); assert.equal(I(id).case.costs[1].basis, 'estimate');
+const lists = (uid, body) => call('prj/lists/' + (body ? 'save' : 'get'), uid, body ?? {}), v0 = (await lists('CLERK')).version; await assert.rejects(() => lists('OWNER', { action: 'rule', version: v0, rule: { nodeId: 'LE01', above: 0, lines: ['S04-01'] }, note: text }), /all projects manager/);
+await lists('LEAD', { action: 'rule', version: v0, rule: { nodeId: 'LE01', above: 0, lines: ['S04-01'] }, note: text });
+const said = (more) => propose(lines.map((x) => (x.code === 'S04-01' ? { ...x, note: 'Sea freight of one line', ...more } : x))), freight = () => I(id).case.proposals[0].lines.find((l) => l.code === 'S04-01');
+await idea('case', 'OWNER', { id, case: { ...theCase, proposals: said({ quote: false, pick: 'q1' }) } }); assert.deepEqual([freight().quote, freight().pick, I(id).case.costs[1].basis], [true, '', 'estimate'], 'the rule asks for the quote, and nobody types one away');
+await assert.rejects(() => idea('case', 'OWNER', { id, case: { ...theCase, proposals: said({ quotes: [{ id: 'q1', supplier: 'Someone', reference: 'X-1', price: 1, currency: 'KES', validUntil: d(9) }] }) } }), /attach the quote/);
 await assert.rejects(() => act('OWNER', id, 'submit_case'), /Budgetary quotes for 1/);
 const quote = (path, uid, body) => call('prj/quotes/' + path, uid, body); for (const [v, n] of [['QV1', 'Sea Line'], ['QV2', 'Port Freight']]) seed(r + '/vendors/' + v, { status: 'approved', legalName: n, number: v, contact: { email: v + '@s.test' }, screening: { status: 'clear', at: day(0) } });
-const prq = (await quote('ask', 'OWNER', { ideaId: id, codes: ['SL4'], needBy: d(7) })).id; await assert.rejects(() => quote('supplier', 'BUYER', { id: prq, vendorId: 'QV1' }), /not found|project team/);
+const prq = (await quote('ask', 'OWNER', { ideaId: id, codes: ['p1.S04-01'], needBy: d(7) })).id; await assert.rejects(() => quote('supplier', 'BUYER', { id: prq, vendorId: 'QV1' }), /not found|project team/);
 for (const v of ['QV1', 'QV2']) await quote('supplier', 'ANN', { id: prq, vendorId: v }); await assert.rejects(() => quote('use', 'OWNER', { id: prq, confirm: true }), /no price yet/);
-await quote('price', 'ANN', { id: prq, vendorId: 'QV1', currency: 'KES', reference: 'Q-1', validUntil: d(30), lines: [{ code: 'SL4', price: 90_000 }], confirm: true }); await assert.rejects(() => quote('use', 'OWNER', { id: prq, confirm: true }), /Fewer than 2/);
-await quote('price', 'ANN', { id: prq, vendorId: 'QV2', currency: 'KES', reference: 'Q-2', validUntil: d(30), lines: [{ code: 'SL4', price: 110_000 }], confirm: true }); await assert.rejects(() => quote('use', 'ANN', { id: prq, confirm: true }), /project manager/);
-await quote('use', 'OWNER', { id: prq, confirm: true }); assert.deepEqual([I(id).case.costs[1].amount, I(id).case.costs[1].basis, get('prj_price_requests/' + prq).status], [100_000, 'quote', 'done']);
-await idea('case', 'OWNER', { id, case: theCase });
+await quote('price', 'ANN', { id: prq, vendorId: 'QV1', currency: 'KES', reference: 'Q-1', validUntil: d(30), lines: [{ code: 'p1.S04-01', price: 90_000 }], confirm: true }); await assert.rejects(() => quote('use', 'OWNER', { id: prq, confirm: true }), /Fewer than 2/);
+await quote('price', 'ANN', { id: prq, vendorId: 'QV2', currency: 'KES', reference: 'Q-2', validUntil: d(30), lines: [{ code: 'p1.S04-01', price: 110_000 }], confirm: true }); await assert.rejects(() => quote('use', 'ANN', { id: prq, confirm: true }), /project manager/);
+await quote('use', 'OWNER', { id: prq, confirm: true }); assert.deepEqual([I(id).case.costs[1].amount, I(id).case.costs[1].basis, get('prj_price_requests/' + prq).status, freight().quotes.map((q) => q.supplier), freight().pick], [100_000, 'quote', 'done', ['Sea Line', 'Port Freight'], 'middle']);
+await idea('case', 'OWNER', { id, case: { ...I(id).case, proposals: said({ quotes: [], pick: '' }) } }); assert.equal(freight().quotes.length, 2, 'collected prices are never taken away'); await assert.rejects(() => act('OWNER', id, 'submit_case'), /Budgetary quotes/);
+await idea('case', 'OWNER', { id, case: { ...theCase, proposals: said({ quotes: freight().quotes, pick: 'middle' }) } });
 // ----- The team judges alone: hidden until all are in, then the weighted average decides -----
-await act('OWNER', id, 'submit_case'); assert.equal(I(id).status, 'case_team'); await assert.rejects(() => ppl('OWNER', id, 'judge', { marks: fits, note: text }), /0 of 2/);
-await ppl('ANN', id, 'judge', { marks: Object.fromEntries(QUESTIONS.map(([k]) => [k, 1])), note: text }); assert.equal((await idea('get', 'CAT', { id })).people.judgements.length, 0); await ppl('CAT', id, 'judge', { marks: fits, note: text }); assert.deepEqual([I(id).status, I(id).teamResult.pct], ['case', 44], 'weights 3 and 2: 20 and 80');
+await act('OWNER', id, 'submit_case'); assert.equal(I(id).status, 'case_team'); await assert.rejects(() => ppl('OWNER', id, 'judge', { marks: fits }), /0 of 2/);
+await ppl('ANN', id, 'judge', { marks: Object.fromEntries(QUESTIONS.map(([k]) => [k, 1])) }); assert.equal((await idea('get', 'CAT', { id })).people.judgements.length, 0); await ppl('CAT', id, 'judge', { marks: fits }); assert.deepEqual([I(id).status, I(id).teamResult.pct], ['case', 44], 'weights 3 and 2: 20 and 80');
 await act('OWNER', id, 'submit_case'); await judge(id); assert.deepEqual([I(id).status, I(id).teamResult.pct], ['case_technical', 80]);
 await assert.rejects(() => act('OWNER', id, 'technical_ok', { note: text }), /technical reviewer/);
 await act('TECH', id, 'technical_ok', { note: text });
 await act('FIN', id, 'finance_return', { note: text }); assert.equal(I(id).status, 'case');
-await act('OWNER', id, 'submit_case'); await judge(id); await act('TECH', id, 'technical_ok', { note: text }); await act('FIN', id, 'finance_ok', { note: text, line: 'CAPEX-1', inBudget: 'yes' });
+await act('OWNER', id, 'submit_case'); assert.deepEqual([I(id).status, I(id).technicalReview.by, I(id).returned], ['case_finance', 'TECH', null], 'it goes back to finance, who returned it'); await act('FIN', id, 'finance_ok', { note: text, line: 'CAPEX-1', inBudget: 'yes' });
 assert.equal(I(id).status, 'approval');
 await assert.rejects(() => act('FIN', id, 'approve'), /took part/);
-let last; for (let i = 0; i < 4 && I(id).status === 'approval'; i++) last = await act(i ? 'BOSS' : 'SPON', id, 'approve');
+// Returned by the second approver: the first approval stands, and it comes back to the second.
+const reqs = async (uid) => (await call('prj/requests/list', uid)).rows; { const row = (await reqs('SPON')).find((x) => x.id === id); assert.deepEqual([row.turn, row.kind, row.amount, row.open], [true, 'Business case', 1_090_000, true]); assert.match(row.next, /level L2/); assert.deepEqual((await call('prj/requests/get', 'SPON', { id })).actions.map((a) => a.key), ['approve', 'return', 'reject']); assert.deepEqual((await call('prj/requests/get', 'OWNER', { id })).actions, []); }
+let last = await act('SPON', id, 'approve'); await act('BOSS', id, 'return', { note: text }); assert.deepEqual([I(id).status, (await reqs('OWNER')).find((x) => x.id === id).returned], ['case', true]);
+await idea('case', 'OWNER', { id, case: { ...I(id).case, contingencyPct: 11 } }); await act('OWNER', id, 'submit_case'); assert.deepEqual([I(id).status, I(id).approval.steps.map((x) => x.status), I(id).changed], ['approval', ['approved', 'pending'], { from: 1_090_000, to: 1_099_000, after: ['TECH', 'SPON'] }]);
+await act('BOSS', id, 'return', { note: text }); await idea('case', 'OWNER', { id, case: { ...I(id).case, contingencyPct: 10 } }); await act('OWNER', id, 'submit_case'); await act('BOSS', id, 'approve');
 assert.equal(I(id).status, 'funding'); assert.equal((await listDocs(r + '/prj_projects')).length, 0, 'nothing opens without budget');
 
 // ----- The yearly budget, and the money of this project -----
@@ -252,10 +268,11 @@ await assert.rejects(() => cost('prepare', 'FIN', { note: text, rows: view.costs
 
 // ----- Each step reaches the right people, and a tester alone makes test records only -----
 for (const k of ['prj.idea', 'prj.package', 'prj.asset_request', 'prj.cost_share']) assert.ok(ADAPTERS.some((a) => a.key === k), k);
-const solo = (await idea('save', 'TESTER', { idea: { ...raw, title: 'A trial of the process', estimate: 1000, risks: [] } })).id; assert.equal(I(solo).testRecord, true);
+await lists('LEAD', { action: 'rule', remove: true, version: (await lists('CLERK')).version, rule: { nodeId: 'LE01' }, note: text });
+const solo = (await idea('save', 'TESTER', { idea: { ...raw, title: 'A trial of the process', proposals: [{ ...way1, rough: 1000 }], risks: [] } })).id; assert.equal(I(solo).testRecord, true);
 await act('TESTER', solo, 'submit'); await act('TESTER', solo, 'head_confirm'); await act('TESTER', solo, 'score', { marks, note: text }); await act('TESTER', solo, 'promote');
 await ppl('TESTER', solo, 'appoint', { uid: 'TESTER' }); await ppl('TESTER', solo, 'sponsor', { uid: 'SPON' }); await ppl('TESTER', solo, 'core_send', { core: { ...core, replaces: [] } }); await ppl('TESTER', solo, 'certify'); await ppl('TESTER', solo, 'plan_send', { needs: needs.slice(0, 1) }); await ppl('TESTER', solo, 'pick', { people: [{ needId: 'T1', uid: 'ANN' }] }); assert.equal((await ppl('TESTER', solo, 'accept', { index: 0, all: true })).complete, true);
-await idea('case', 'TESTER', { id: solo, case: theCase }); await act('TESTER', solo, 'submit_case'); await ppl('TESTER', solo, 'judge', { marks: fits, note: text }); await act('TESTER', solo, 'finance_ok', { note: text, line: 'TEST', inBudget: 'yes' });
+await idea('case', 'TESTER', { id: solo, case: theCase }); await act('TESTER', solo, 'submit_case'); await ppl('TESTER', solo, 'judge', { marks: fits }); await act('TESTER', solo, 'finance_ok', { note: text, line: 'TEST', inBudget: 'yes' });
 while (I(solo).status === 'approval') await act('TESTER', solo, 'approve'); assert.equal(I(solo).status, 'funding');
 const alone = async (kind, data) => { const x = (await ask1('TESTER', kind, data, { test: true })).id; let y; while (Q(x).status === 'open') y = await ok('TESTER', x); return y; }, kept = JSON.stringify(B());
 await alone('total', { amount: 2_000_000, reserve: 0, currency: 'KES', rates: {} }); const t = await alone('allocation', { id: solo, years: [{ fy: fyNow, quarters: q4(990_000) }] });
@@ -269,7 +286,7 @@ const early = { id: other2, mode: 'work', lines: [svc('Reserve the long delivery
 const e2 = await through(e1, ['FIN']); assert.deepEqual([I(other2).early.amount, R(e2.result.requirementId).status, B().holds[e1].amount], [50_000, 'approved', 500]);
 const n1 = (await ask1('OWNER', 'unbudgeted', { id: pid, amount: 40_000, emergency: true })).id; assert.equal(Q(n1).steps[0].key, 'need'); for (const u of ['SPON', 'FIN', 'BOSS']) await ok(u, n1);
 assert.deepEqual([Q(n1).status, Q(n1).data.emergency, B().nodes.org.reserve, B().allocs[pid].quarters[qNow]], ['approved', true, 4_600, 1_130_000]); assert.equal((await listDocs(r + '/prj_entries')).map((x) => x.data).filter((x) => x.type === 'change' && x.data.budgetRef === n1).length, 1);
-const acq = (await ask1('CLERK', 'acquisition', { idea: { ...raw, title: 'A second lathe', estimate: 100_000 } })).id; await ok('HEAD', acq); const a2 = await through(acq, ['FIN']);
+const acq = (await ask1('CLERK', 'acquisition', { idea: { ...raw, title: 'A second lathe', proposals: [{ ...way1, rough: 100_000 }] } })).id; await ok('HEAD', acq); const a2 = await through(acq, ['FIN']);
 assert.deepEqual([I(a2.result.ideaId).status, I(a2.result.ideaId).head.byName, B().holds[acq].ideaId], ['committee', 'HEAD', a2.result.ideaId]);
 await act('CHAIR', a2.result.ideaId, 'cancel', { note: text }); assert.equal(B().holds[acq], undefined, 'money kept for a cancelled idea returns');
 const homeView = await bud('home', 'BUDG'); assert.deepEqual([homeView.projects.map((x) => x.id), homeView.view.org.amount], [[pid], 50_000]); assert.equal((await bud('home', 'CLERK')).levels.length, 0, 'others see no budget');
@@ -283,6 +300,14 @@ await through((await ask1('BUDG', 'allocation', { id: spare, years: [{ fy: fyNow
 await through((await ask1('OWNER', 'early', { id: spare, mode: 'year', amount: 50_000 })).id, ['FIN']); assert.equal((await projectRooms(org, spare)).funded, 150_000);
 const sh = (await ask1('BUDG', 'shift', { from: { project: spare }, to: { level: 'org' }, amount: 300 })).id; assert.deepEqual([Q(sh).steps[0].key, Q(sh).steps[0].uids], ['giver', ['SPON']]); for (const u of ['SPON', 'FIN', 'BOSS']) await ok(u, sh);
 assert.deepEqual([B().allocs[spare].quarters[qNow], (await projectRooms(org, spare)).working], [70_000, 270_000]);
+// A returned budget request comes back to the person who returned it. Its files are changed while it is returned, and never after.
+{ const big = { amount: 70_000, reserve: 5_000, currency: 'USD', rates: { KES: 100 } }, files = (path, uid, body) => call('prj/files/' + path, uid, body), pdf = { name: 'plan.pdf', mime: 'application/pdf', data: Buffer.from('%PDF-1.4 plan').toString('base64') };
+    await assert.rejects(() => files('upload', 'BUDG', { ...pdf, mime: 'image/png' }), /not what its name says/); const f1 = (await files('upload', 'BUDG', pdf)).id; await assert.rejects(() => ask1('BUDG', 'total', big, { files: ['f_aaaaaaaaaaaaaaaa'] }), /not yours/);
+    const open = (await listDocs(r + '/prj_budget_requests')).find((x) => x.data.kind === 'total' && x.data.status === 'open')?.id ?? (await ask1('BUDG', 'total', big, { files: [f1] })).id; await ok('FIN', open); await ok('SPON', open);
+    await assert.rejects(() => files('upload', 'BUDG', { ...pdf, owner: open }), /cannot be changed/); await files('upload', 'BOSS', { ...pdf, name: 'remark.pdf', owner: open });
+    await bud('act', 'BOSS', { id: open, action: 'return', note: text }); const next = (await files('upload', 'BUDG', { ...pdf, name: 'plan 2.pdf', owner: open, ...(get('prj_files/' + f1).owner === open ? { replaces: f1 } : {}) })).id; assert.ok(next);
+    await ask1('BUDG', 'total', { ...big, amount: 90_000 }, { id: open }); assert.deepEqual([Q(open).steps.map((x) => x.status), Q(open).changed.after.length], [['approved', 'approved', 'pending'], 2]);
+    await assert.rejects(() => files('remove', 'BUDG', { id: next, note: text }), /cannot be changed/); assert.ok((await files('list', 'BOSS', { owner: open })).files.some((x) => x.status === 'live')); await assert.rejects(() => files('list', 'CLERK', { owner: open }), /not found/); await bud('act', 'BOSS', { id: open, action: 'reject', note: text }); }
 if (qNow === 3) { const yc = (await ask1('BUDG', 'close', { extra: { [spare]: 20_000 } })).id; await through(yc, ['FIN']); assert.deepEqual([B().closed, B(fyNow + 1).allocs[spare].carriedIn, B().allocs[spare].returned], [true, 20_000, 100_000]); }
 // Disposal: the asset team plans it, and the record opens in Asset Management.
 const ds = (await ask1('HEAD', 'disposal', { tags: [plan.tags[1]] })).id; assert.deepEqual(Q(ds).steps.map((x) => x.key), ['assets', 'finance']); const ways = (await bud('get', 'ASSET', { id: ds })).methods;

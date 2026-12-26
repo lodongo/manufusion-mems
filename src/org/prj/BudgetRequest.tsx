@@ -7,12 +7,13 @@ import { Screen, messageOf, useConfirm } from '../../components/screen';
 import { Facts, Section, money, todayIso } from '../PoExtras';
 import { EARLY, type Kind } from '../../shared/projectBudget';
 import { BUDGET, REQ_STATUS, budgetCall } from './Budget';
+import { RequestFiles } from './Files';
 
 // One budget request: what it changes, who decided, and only the step that is yours.
 
 type Obj = Record<string, unknown>;
 interface Detail {
-    request: { id: string; kind: Kind; kindLabel: string; title: string; status: string; waits: string; amount: number; currency: string; fy: number; byName: string; createdAt: string; turn: boolean; test: boolean; why: string; data: Obj; facts: Obj; result: Obj; problem: string; returnReason: string; nodeName: string;
+    request: { id: string; kind: Kind; kindLabel: string; title: string; status: string; waits: string; amount: number; currency: string; fy: number; byName: string; createdAt: string; turn: boolean; test: boolean; why: string; data: Obj; facts: Obj; result: Obj; problem: string; changed: { from: number; to: number; after: string[] } | null; returnReason: string; nodeName: string;
         steps: Array<{ key: string; label: string; status: string; who: string; byName: string; at: string; note: string }>; history: Array<{ at: string; byName: string; action: string; note: string; override?: boolean }> };
     step: string | null; why: string; override: boolean; budgetCurrency: string; levels: Array<{ id: string; name: string }>; can: { withdraw: boolean; edit: boolean; retry: boolean }; methods: Array<{ code: string; label: string }>;
 }
@@ -32,6 +33,7 @@ export default function BudgetRequest({ id }: { id: string }) {
             {notice && <Alert tone='success'>{notice}</Alert>}
             {r.problem && <Alert tone='warn'>{r.problem}<div className='mt-2'><Button variant='secondary' onClick={() => void act('retry').then((x) => done(x.problem ? '' : 'Finished.')).catch((e) => setNotice(messageOf(e)))}>Try again</Button></div></Alert>}
             {r.returnReason && ['returned', 'rejected'].includes(r.status) && <Alert tone={r.status === 'rejected' ? 'error' : 'warn'}>{label}: {r.returnReason}</Alert>}
+            {r.changed && <Alert tone='warn'>The amount changed from {money(r.changed.from, r.currency)} to {money(r.changed.to, r.currency)} after {r.changed.after.join(', ')} approved.</Alert>}
             <div className='flex flex-wrap items-center gap-2'><Badge tone={tone}>{label}</Badge>{r.test && <Badge tone='warn'>Test</Badge>}{!r.turn && d.why && <span className='text-xs text-soft'>{d.why}</span>}</div>
             {r.turn && d.step && <section className='space-y-3 rounded-2xl border-2 border-brand bg-panel p-3'><h2 className='text-sm font-semibold text-ink'>{title}</h2>
                 {d.step === 'finance' && r.kind === 'unbudgeted' && <SelectField label='Where does the money come from? *' value={source || String(r.facts.source ?? '')} onChange={(e) => setSource(e.target.value)}>{list(r.facts.reserves).filter((x) => num(x.reserve) > 0).map((x) => <option key={String(x.id)} value={String(x.id)}>Reserve of {String(x.name)}</option>)}<option value='extra'>New money, on top of the budget</option></SelectField>}
@@ -43,6 +45,7 @@ export default function BudgetRequest({ id }: { id: string }) {
             {iid && <Button className='w-full' onClick={() => navigate(`organization_home/prj_ideas/${iid}`)}>Open idea {iid}</Button>}
             {opened.length > 0 && <Section title='Disposals'><ul className='divide-y divide-line'>{opened.map((x) => <li key={String(x.tag)} className='flex items-center justify-between gap-3 py-2 text-sm'><span className='text-ink'>{String(x.tag)}</span><span className='text-right text-soft'>{String(x.code ?? x.problem ?? '')}</span></li>)}</ul></Section>}
             <Section title='What is asked'><p className='text-2xl font-bold tabular-nums text-ink'>{money(r.amount, r.currency)}</p><What d={d} /><p className='whitespace-pre-line break-words text-sm text-soft'>{r.why}</p></Section>
+            <RequestFiles owner={id} />
             <Section title='Path'><ol className='space-y-2'>{r.steps.map((s, i) => { const on = s.status === 'approved', now = !on && r.status === 'open' && r.steps.findIndex((x) => x.status !== 'approved') === i; return <li key={i} className='flex items-start gap-3 text-sm'>{on ? <Check aria-hidden className='mt-0.5 h-5 w-5 shrink-0 text-brand' /> : <Circle aria-hidden className={`mt-0.5 h-5 w-5 shrink-0 ${now ? 'text-brand' : 'text-line'}`} />}<span className='min-w-0'><span className={`block ${now ? 'font-semibold' : ''} text-ink`}>{s.label}</span><span className='block text-xs text-muted'>{on ? `${s.byName}, ${new Date(s.at).toLocaleString()}` : s.who || (now ? 'Waits now' : 'Next')}</span>{s.note && <span className='block break-words text-xs text-soft'>{s.note}</span>}</span></li>; })}</ol></Section>
             <Section title='History'><ul className='divide-y divide-line'>{r.history.map((h, i) => <li key={i} className='py-2 text-sm'><p className='text-ink'>{h.action[0].toUpperCase() + h.action.slice(1)}{h.override ? ' (test)' : ''}</p><p className='text-xs text-muted'>{h.byName}, {new Date(h.at).toLocaleString()}</p></li>)}</ul></Section>
             <div className='flex flex-wrap gap-2'>{d.can.edit && <Button onClick={() => navigate(`${BUDGET}/ask-${r.kind}-${r.id}`)}>Correct and send again</Button>}{d.can.withdraw && <Button variant='secondary' onClick={() => confirm.ask({ title: 'Withdraw', message: r.title, confirmLabel: 'Withdraw' }, async () => { await act('withdraw'); done('Withdrawn.'); })}>Withdraw</Button>}</div>

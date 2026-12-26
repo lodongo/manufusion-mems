@@ -3,7 +3,8 @@
  * No database access: shared by the server and the screens.
  */
 import { exitCosts, oldAssets, planGaps, readPlan, readReplacement, running, DEFAULT_FINANCE, type Cost, type FinanceRules, type Plan, type Replacement } from './projectFinance';
-import { DEFAULT_TEAM, KIND_BENEFITS, KIND_DRIVERS, KIND_RISKS, KIND_SCOPE, readTeamRules, type Core, type TeamRules } from './projectSetup';
+import { aspectsOf, benefitText, firstLines, itemGaps, mustDo, mustQuote, needText, proposalText, readNeedItems, readOptions, readProposals, readRatings, roughOf, weighOption, type Lists, type NeedRow, type OptionRow, type ProposalRow, type QuoteRule, type Ratings, type Weighed } from './projectItems';
+import { DEFAULT_TEAM, KIND_BENEFITS, KIND_DRIVERS, KIND_RISKS, readTeamRules, type Core, type TeamRules } from './projectSetup';
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Obj) : {});
 const arr = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') as Obj[] : []);
@@ -87,15 +88,12 @@ export const sizeOf = (value: number, risks: string[], r: Pick<IdeaRules, 'small
 
 // ----- The idea -----
 
-export interface Idea { title: string; nodeId: string; problem: string; proposal: string; benefit: string; estimate: number; year: number; risks: string[]; assets: boolean; kind: string; replaces: string[] }
+export interface Idea { needItems: NeedRow[]; proposals: ProposalRow[]; title: string; nodeId: string; problem: string; proposal: string; benefit: string; estimate: number; year: number; risks: string[]; assets: boolean; kind: string; replaces: string[] }
 export const ideaGaps = (raw: unknown, thisYear: number): string[] => {
     const o = obj(raw), out: string[] = [];
     if (txt(o.title).length < 5) out.push('Give the idea a name of at least 5 characters.');
     if (!/^[A-Za-z0-9_-]{1,120}$/.test(txt(o.nodeId))) out.push('Choose the cost center.');
-    if (txt(o.problem).length < 20) out.push('Say what the problem or need is, in at least 20 characters.');
-    if (txt(o.proposal).length < 20) out.push('Say what you propose, in at least 20 characters.');
-    if (txt(o.benefit).length < 10) out.push('Say what it brings, in at least 10 characters.');
-    if (!(Number(o.estimate) >= 0) || String(o.estimate ?? '').trim() === '' || Number(o.estimate) > 1e13) out.push('Enter a rough cost.');
+    out.push(...itemGaps(readNeedItems(o.needItems), readProposals(o.proposals)));
     const y = Number(o.year);
     if (!Number.isInteger(y) || y < thisYear || y > thisYear + 20) out.push('Choose the year.');
     if (txt(o.kind) === 'replace' && !(Array.isArray(o.replaces) && o.replaces.length)) out.push('Choose the asset that is replaced.');
@@ -104,7 +102,8 @@ export const ideaGaps = (raw: unknown, thisYear: number): string[] => {
 export function cleanIdea(raw: unknown, thisYear: number): Idea {
     const gap = ideaGaps(raw, thisYear)[0], o = obj(raw);
     if (gap) fail(gap);
-    return { title: txt(o.title, 120), nodeId: txt(o.nodeId, 120), problem: txt(o.problem, 2000), proposal: txt(o.proposal, 3000), benefit: txt(o.benefit, 2000), estimate: r2(Number(o.estimate)), year: Number(o.year), risks: (Array.isArray(o.risks) ? o.risks.map(String) : []).filter((x) => x in RISKS), assets: o.assets === true, kind: /^[a-z]{2,20}$/.test(txt(o.kind)) ? txt(o.kind) : '', replaces: Array.from(new Set((Array.isArray(o.replaces) ? o.replaces.map((x) => txt(x, 12)) : []).filter((x) => /^AST-\d{6}$/.test(x)))).slice(0, 20) };
+    const needItems = readNeedItems(o.needItems), proposals = readProposals(o.proposals).map((p) => ({ ...p, lines: [] }));
+    return { needItems, proposals, title: txt(o.title, 120), nodeId: txt(o.nodeId, 120), problem: needText(needItems).slice(0, 2000), proposal: proposalText(proposals).slice(0, 3000), benefit: benefitText(needItems).slice(0, 2000), estimate: roughOf(proposals), year: Number(o.year), risks: (Array.isArray(o.risks) ? o.risks.map(String) : []).filter((x) => x in RISKS), assets: o.assets === true, kind: /^[a-z]{2,20}$/.test(txt(o.kind)) ? txt(o.kind) : '', replaces: Array.from(new Set((Array.isArray(o.replaces) ? o.replaces.map((x) => txt(x, 12)) : []).filter((x) => /^AST-\d{6}$/.test(x)))).slice(0, 20) };
 }
 
 // ----- Committee scores -----
@@ -128,6 +127,7 @@ export interface ScopeCost { code: string; amount: number; note: string; qty: nu
 export interface RiskRow { type: string; detail: string; chance: number; effect: number; response: string; action: string; owner: string }
 export interface Milestone { code: string; label: string; date: string }
 export interface Case {
+    needItems: NeedRow[]; proposals: ProposalRow[]; optionSet: OptionRow[]; /** The option recommended: A, B, C. */ pick: string; ratings: Ratings; weighed: Weighed[];
     drivers: string[]; need: string; solution: string; outOfScope: string; assumptions: string[]; limits: string[]; risks: RiskRow[]; after: string; afterNode: string; afterwards: string; costs: ScopeCost[]; contingencyPct: number; start: string; finish: string; milestones: Milestone[];
     sponsorUid: string; managerUid: string; benefits: Benefit[]; options: Option[]; chosen: number; optionReason: string; technical: Technical; method: string; plan: Plan; replacement: Replacement | null;
 }
@@ -143,14 +143,32 @@ export const riskTone = (n: number): 'danger' | 'warn' | 'brand' => (n >= 15 ? '
 export function readCase(raw: unknown, scope: ScopeItem[], fin: FinanceRules = DEFAULT_FINANCE): Case {
     const o = obj(raw), known = new Map(scope.map((x) => [x.code, x])), t = obj(o.technical), seen = new Set<string>(), benefits = arr(o.benefits).slice(0, 20).map((b, i): Benefit => ({ code: `BEN-${String(i + 1).padStart(2, '0')}`, type: txt(b.type, 10), description: txt(b.description, 400), measure: txt(b.measure, 120), today: maybe(b.today), target: maybe(b.target), uomCategory: txt(b.uomCategory, 20), uom: txt(b.uom, 20), unit: txt(b.unit, 40), yearly: Math.max(0, Math.min(1e13, num(b.yearly))), dueDate: date(b.dueDate) }));
     const costs = arr(o.costs).map((x): ScopeCost => { const qty = Math.max(0, num(x.qty)), rate = Math.max(0, num(x.rate)), code = txt(x.code, 8); return { code, qty, rate, amount: Math.min(1e13, qty > 0 && rate > 0 ? r2(qty * rate) : Math.max(0, num(x.amount))), note: txt(x.note, 600), uomCategory: txt(x.uomCategory, 20), uom: txt(x.uom, 20), unit: txt(x.unit, 40), basis: (txt(x.basis) in BASIS ? txt(x.basis) : 'estimate') as Basis, quote: x.quote === true, expense: typeof x.expense === 'boolean' ? x.expense : known.get(code)?.treatment === 'expense', start: date(x.start), finish: date(x.finish) }; }).filter((x) => known.has(x.code) && !seen.has(x.code) && !!seen.add(x.code));
-    const plan = readPlan(o.plan, fin), brings = r2(benefits.reduce((s, b) => s + b.yearly, 0)), replacement = o.replacement && typeof o.replacement === 'object' ? readReplacement(o.replacement) : null, chosen = Number.isInteger(Number(o.chosen)) ? Number(o.chosen) : -1, works = r2(costs.reduce((s, x) => s + x.amount, 0));
-    plan.benefit = brings;
+    const needItems = readNeedItems(o.needItems), proposals = readProposals(o.proposals), optionSet = readOptions(o.optionSet, proposals), pick = optionSet.some((x) => x.key === txt(o.pick)) ? txt(o.pick) : optionSet.length === 1 ? optionSet[0].key : '';
+    const plan = readPlan(o.plan, fin), replacement = o.replacement && typeof o.replacement === 'object' ? readReplacement(o.replacement) : null;
+    // The old asset has its own page, so its removal is not counted here a second time.
+    const skip = replacement ? [REMOVAL] : [], weighed = optionSet.map((x) => weighOption(x, proposals, needItems, { life: plan.life, ratePct: plan.discountPct, skip })), mine = weighed.find((x) => x.key === pick) ?? null, items = proposals.length > 0;
+    let list: Benefit[] = benefits, spent = costs, options: Option[] = arr(o.options).slice(0, 6).map((x) => ({ name: txt(x.name, 80), capex: Math.max(0, num(x.capex)), annualCost: Math.max(0, num(x.annualCost)), annualBenefit: Math.max(0, num(x.annualBenefit)), lifeYears: Math.max(0, Math.min(60, Math.round(num(x.lifeYears)))), note: txt(x.note, 400) })), chosen = Number.isInteger(Number(o.chosen)) ? Number(o.chosen) : -1;
+    if (items) {
+        const pct = (optionSet.find((x) => x.key === pick)?.solvesPct ?? 100) / 100, due = date(o.finish);
+        list = needItems.map((n, i): Benefit => ({ code: `BEN-${String(i + 1).padStart(2, '0')}`, type: n.benefit, description: n.name, measure: n.notes.slice(0, 120), today: n.qty || n.target !== null ? n.qty : null, target: n.target, uomCategory: n.uomCategory, uom: n.uom, unit: n.unit, yearly: r2(n.yearly * pct), dueDate: due }));
+        // The scope lines of the recommended option become the scope of the project, by the part they belong to.
+        const lines = proposals.filter((p) => p.option === pick).flatMap((p) => p.lines.map((l) => ({ ...l, of: p.name }))).filter((l) => !l.repeat && !skip.includes(l.part));
+        spent = scope.filter((s) => lines.some((l) => l.part === s.code)).map((s): ScopeCost => { const l = lines.filter((x) => x.part === s.code), was = costs.find((x) => x.code === s.code), amount = r2(l.reduce((a, x) => a + x.amount, 0)), exp = r2(l.filter((x) => x.expense).reduce((a, x) => a + x.amount, 0)); return { code: s.code, amount, note: l.map((x) => (x.note ? `${x.label}: ${x.note}` : x.label)).join('; ').slice(0, 600), qty: 0, uomCategory: '', uom: '', unit: '', rate: 0, basis: l.every((x) => x.pick) ? 'quote' : 'estimate', quote: l.some((x) => x.quote), expense: exp > amount / 2, start: was?.start ?? '', finish: was?.finish ?? '' }; });
+        const now = r2(needItems.filter((n) => n.effect === 'loses' || n.effect === 'extra').reduce((s, n) => s + n.yearly, 0));
+        options = [{ name: 'Continue as today', capex: 0, annualCost: 0, annualBenefit: 0, lifeYears: plan.life, note: now ? `The needs go on costing about ${now.toLocaleString('en-US')} a year` : '' }, ...weighed.map((w) => ({ name: w.name, capex: w.invest, annualCost: w.running, annualBenefit: w.brings, lifeYears: plan.life, note: '' }))];
+        chosen = pick ? 1 + optionSet.findIndex((x) => x.key === pick) : -1;
+        plan.upkeep = mine?.runs.upkeep ?? 0; plan.energy = mine?.runs.energy ?? 0; plan.labour = mine?.runs.labour ?? 0; plan.other = mine?.runs.other ?? 0;
+    }
+    const brings = r2(list.reduce((s, b) => s + b.yearly, 0)), works = r2(spent.reduce((s, x) => s + x.amount, 0)); plan.benefit = brings;
+    // The recommended option is this very project, so its figures come from the scope and the plan.
+    options = options.map((x, i) => (i === chosen ? { ...x, capex: works, annualCost: r2(running(plan)), annualBenefit: brings, lifeYears: plan.life } : x));
+    const drivers = Array.from(new Set([...codes(o.drivers), ...needItems.map((n) => n.driver).filter(Boolean)]));
     return {
-        method: ['phases', 'sprints', 'mix'].includes(txt(o.method)) ? txt(o.method) : '', drivers: codes(o.drivers), need: txt(o.need), solution: txt(o.solution), outOfScope: txt(o.outOfScope, 2000), assumptions: codes(o.assumptions), limits: codes(o.limits), after: txt(o.after, 10), afterNode: txt(o.afterNode, 120), afterwards: txt(o.afterwards, 2000),
-        risks: arr(o.risks).slice(0, 30).map((x) => ({ type: txt(x.type, 10), detail: txt(x.detail, 300), chance: level(x.chance), effect: level(x.effect), response: txt(x.response, 10), action: txt(x.action, 400), owner: txt(x.owner, 128) })), costs, milestones: arr(o.milestones).slice(0, 20).map((x) => ({ code: txt(x.code, 10), label: txt(x.label, 90), date: date(x.date) })),
-        contingencyPct: Math.max(0, Math.min(50, num(o.contingencyPct))), start: date(o.start), finish: date(o.finish), sponsorUid: txt(o.sponsorUid, 128), managerUid: txt(o.managerUid, 128), benefits, plan, replacement, chosen,
-        // The recommended option is this very project, so its figures come from the scope and the plan.
-        options: arr(o.options).slice(0, 6).map((x, i) => ({ name: txt(x.name, 80), capex: i === chosen ? works : Math.max(0, num(x.capex)), annualCost: i === chosen ? r2(running(plan)) : Math.max(0, num(x.annualCost)), annualBenefit: i === chosen ? brings : Math.max(0, num(x.annualBenefit)), lifeYears: i === chosen ? plan.life : Math.max(0, Math.min(60, Math.round(num(x.lifeYears)))), note: txt(x.note, 400) })), optionReason: txt(o.optionReason, 2000),
+        needItems, proposals, optionSet, pick, ratings: readRatings(o.ratings), weighed,
+        method: ['phases', 'sprints', 'mix'].includes(txt(o.method)) ? txt(o.method) : '', drivers, need: items ? needText(needItems).slice(0, 4000) : txt(o.need), solution: items ? proposalText(proposals.filter((p) => !pick || p.option === pick)).slice(0, 4000) : txt(o.solution), outOfScope: txt(o.outOfScope, 2000), assumptions: codes(o.assumptions), limits: codes(o.limits), after: txt(o.after, 10), afterNode: txt(o.afterNode, 120), afterwards: txt(o.afterwards, 2000),
+        risks: arr(o.risks).slice(0, 30).map((x) => ({ type: txt(x.type, 10), detail: txt(x.detail, 300), chance: level(x.chance), effect: level(x.effect), response: txt(x.response, 10), action: txt(x.action, 400), owner: txt(x.owner, 128) })), costs: spent, milestones: arr(o.milestones).slice(0, 20).map((x) => ({ code: txt(x.code, 10), label: txt(x.label, 90), date: date(x.date) })),
+        contingencyPct: Math.max(0, Math.min(50, num(o.contingencyPct))), start: date(o.start), finish: date(o.finish), sponsorUid: txt(o.sponsorUid, 128), managerUid: txt(o.managerUid, 128), benefits: list, plan, replacement, chosen,
+        options, optionReason: txt(o.optionReason, 2000),
         technical: { site: txt(t.site, 2000), utilities: txt(t.utilities, 2000), permits: txt(t.permits, 2000), safety: txt(t.safety, 2000), operation: txt(t.operation, 2000), feasible: t.feasible === 'yes' || t.feasible === 'conditions' ? t.feasible : '', conditions: txt(t.conditions, 1000) },
     };
 }
@@ -161,23 +179,27 @@ export function caseBudget(c: Pick<Case, 'costs' | 'contingencyPct' | 'replaceme
 }
 /** What the project costs for the finance figures: the part that becomes an asset, the expense, and the old asset apart. */
 export function caseCost(c: Case, study = 0): Cost {
-    const b = caseBudget(c, study), k = 1 + c.contingencyPct / 100, capital = r2(c.costs.filter((x) => !x.expense).reduce((s, x) => s + x.amount, 0) * k + b.study), old = c.replacement ? oldAssets(c.replacement, c.plan.taxPct) : null;
+    const b = caseBudget(c, study), k = 1 + c.contingencyPct / 100, mine = c.weighed.find((x) => x.key === c.pick), capital = r2((mine ? mine.capital : c.costs.filter((x) => !x.expense).reduce((s, x) => s + x.amount, 0)) * k + b.study), old = c.replacement ? oldAssets(c.replacement, c.plan.taxPct) : null;
     if (!old) return { total: b.total, capital, old: 0, oldGain: 0 };
     // Costs the project pays are in its total already, so they are not counted a second time here.
     return { total: b.total, capital, old: r2(old.proceeds - old.departmentCosts), oldGain: r2(old.gain + old.projectCosts) };
 }
 /** Prices that the scope still waits for. */
-export const openQuotes = (c: Case) => c.costs.filter((x) => x.quote && x.basis !== 'quote');
+export const openQuotes = (c: Case): Array<{ proposal: string; code: string; label: string }> => c.proposals.filter((p) => p.option === c.pick).flatMap((p) => p.lines.filter((l) => l.quote && !l.pick).map((l) => ({ proposal: p.id, code: l.code, label: l.label })));
+/** A quote that the rule asks for stays asked for. The project manager can only ask for more. */
+export const enforceQuotes = (p: ProposalRow[], rule: QuoteRule | null) => { for (const x of p) for (const l of x.lines) if (mustQuote(rule, l.code, l.amount)) l.quote = true; };
+/** The return is weak: the project is worth less than it costs. */
+export const weakReturn = (c: Case) => { const w = c.weighed.find((x) => x.key === c.pick); return !!w && w.npv < 0; };
 export function caseGaps(c: Case, size: Size): string[] {
     const out: string[] = [], need = (ok: boolean, m: string) => { if (!ok) out.push(m); };
-    need(c.drivers.length > 0, 'The reason for the project');
-    need(c.need.length >= 30, 'The need, in at least 30 characters');
-    need(c.solution.length >= 30, 'The solution, in at least 30 characters');
-    need(c.benefits.length > 0 && c.benefits.every((b) => b.type || b.description.length >= 10), 'At least one benefit');
-    need(c.benefits.every((b) => b.target === null || !!b.uom), 'The unit of each benefit with a target');
-    need(c.costs.some((x) => x.amount > 0), 'The scope with its costs');
-    need(c.costs.every((x) => x.amount > 0), `A cost for ${c.costs.filter((x) => !(x.amount > 0)).length} scope item(s), or take them out`);
-    need(openQuotes(c).length === 0, `Budgetary quotes for ${openQuotes(c).length} scope item(s)`);
+    out.push(...itemGaps(c.needItems, c.proposals, true).map((x) => x.replace(/\.$/, '')));
+    const mine = c.weighed.find((x) => x.key === c.pick), blank = c.weighed.reduce((s, x) => s + x.missing, 0);
+    need(!c.proposals.length || !!mine, 'The option you recommend');
+    need(!mine || mine.invest + mine.running > 0, 'Scope lines with their amounts for the recommended option');
+    need(!blank, `An amount for ${blank} scope line(s), or take them out`);
+    need(openQuotes(c).length === 0, `Budgetary quotes for ${openQuotes(c).length} scope line(s)`);
+    for (const k of aspectsOf(c.needItems)) need(!!c.ratings[k]?.before && !!c.ratings[k]?.after, `${{ safety: 'Safety and health', duty: 'Legal duties', quality: 'Quality', environment: 'Environment', people: 'People and community' }[k]}: today and after the project`);
+    need(!mine || !weakReturn(c) || c.optionReason.length >= 30, mustDo(c.ratings).length ? 'Why it goes ahead with a weak return, in at least 30 characters' : 'Why it should go ahead although it earns less than it costs, in at least 30 characters');
     need(c.risks.length >= (size === 'large' ? 3 : 1), size === 'large' ? 'At least three risks' : 'At least one risk');
     need(c.risks.every((r) => (r.type || r.detail) && r.chance && r.effect && r.response), 'Chance, effect and answer for each risk');
     need(c.risks.every((r) => riskScore(r) < 6 || r.action.length >= 5), 'What we do about each medium and high risk');
@@ -185,14 +207,13 @@ export function caseGaps(c: Case, size: Size): string[] {
     need(c.milestones.every((m) => !m.date || ((!c.start || m.date >= c.start) && (!c.finish || m.date <= c.finish))), 'Milestones between the start and the finish');
     need(!!c.sponsorUid && !!c.managerUid, 'The sponsor and the project manager');
     need(!c.sponsorUid || c.sponsorUid !== c.managerUid, 'A sponsor who is not the project manager');
-    out.push(...planGaps(c.plan, c.replacement, size === 'small'));
+    out.push(...planGaps(c.plan, c.replacement, size === 'small' || (c.needItems.length > 0 && c.needItems.every((n) => n.effect === 'none'))));
     const sale = c.plan.sources.find((s) => s.code === 'sale' && s.pct > 0), total = caseBudget(c).total, most = c.replacement ? oldAssets(c.replacement, c.plan.taxPct).toProject : 0;
     need(!sale || (total * sale.pct) / 100 <= most + 1, most ? 'A share from the sale of the old asset that is not above what the sale brings' : 'Permission to use the sale money, or no share from it');
     if (size !== 'small') {
         need(c.options.length >= 2, 'At least two options, continuing as today included');
         need(c.options.every((x) => x.name.length >= 3 && x.lifeYears >= 1), 'A name and the years of use for each option');
         need(c.options.some((x) => x.capex === 0), 'Continuing as today, as an option without investment');
-        need(!!c.options[c.chosen], 'The option you recommend');
         need(c.optionReason.length >= 30, 'Why that option, in at least 30 characters');
         need(!!c.after, 'Who maintains it afterwards');
     }
@@ -285,13 +306,15 @@ export function shareCosts(costs: CostRow[], assets: Array<{ tag: string; price:
 
 // ----- The first business case, filled in from the kind of project and the certified settings -----
 
-export function starterCase(d: Obj, rules: IdeaRules, core: Core, fin: FinanceRules, unitName: string): Case {
-    const kind = txt(d.kind), had = obj(d.case), on = rules.scope.filter((x) => x.active), pick = KIND_SCOPE[kind] ?? KIND_SCOPE.equipment, lists = rules.team.lists, use = (key: 'drivers' | 'benefits' | 'risks', by: Record<string, string[]>) => (by[kind] ?? by.equipment).filter((c) => lists[key].some((x) => x.code === c && x.active)), days = core.start && core.finish ? (Date.parse(core.finish) - Date.parse(core.start)) / 86_400_000 : 0;
+export function starterCase(d: Obj, rules: IdeaRules, core: Core, fin: FinanceRules, unitName: string, from?: { lists: Lists; rule: QuoteRule | null }): Case {
+    const kind = txt(d.kind), had = obj(d.case), lists = rules.team.lists, use = (key: 'drivers' | 'benefits' | 'risks', by: Record<string, string[]>) => (by[kind] ?? by.equipment).filter((c) => lists[key].some((x) => x.code === c && x.active)), days = core.start && core.finish ? (Date.parse(core.finish) - Date.parse(core.start)) / 86_400_000 : 0;
     const replacing = core.replaces.length > 0, marks = lists.milestones.filter((x) => x.active), chosen = 0;
-    const costs = (arr(had.costs).length ? arr(had.costs) : on.filter((x) => pick.includes(x.code) && !(replacing && x.code === REMOVAL)).map((x) => ({ code: x.code, expense: x.treatment === 'expense' }))) as Obj[];
+    // Each proposal of the idea opens with its usual scope lines. Its rough amount starts as the price of the asset.
+    const ways = readProposals(arr(had.proposals).length ? had.proposals : d.proposals).map((p) => (from && !p.lines.length && p.code ? { ...p, lines: firstLines(from.lists, p.code, from.rule, p.rough) } : p));
     return readCase({
+        needItems: arr(had.needItems).length ? had.needItems : d.needItems, proposals: ways, optionSet: had.optionSet, pick: had.pick, ratings: had.ratings,
         need: txt(had.need) || txt(d.problem), solution: txt(had.solution) || txt(d.proposal), outOfScope: had.outOfScope, afterwards: had.afterwards, technical: had.technical, optionReason: had.optionReason, method: core.method, sponsorUid: obj(d.sponsor).uid, managerUid: obj(d.owner).uid, start: core.start, finish: core.finish, contingencyPct: core.reservePct,
-        drivers: Array.isArray(had.drivers) && had.drivers.length ? had.drivers : use('drivers', KIND_DRIVERS), costs, after: txt(had.after) || (lists.after.find((x) => x.active)?.code ?? ''), afterNode: txt(had.afterNode) || txt(d.nodeId),
+        drivers: Array.isArray(had.drivers) && had.drivers.length ? had.drivers : arr(d.needItems).length ? [] : use('drivers', KIND_DRIVERS), costs: had.costs, after: txt(had.after) || (lists.after.find((x) => x.active)?.code ?? ''), afterNode: txt(had.afterNode) || txt(d.nodeId),
         assumptions: Array.isArray(had.assumptions) ? had.assumptions : lists.assumptions.filter((x) => x.active).slice(0, 3).map((x) => x.code), limits: Array.isArray(had.limits) ? had.limits : [],
         benefits: arr(had.benefits).some((b) => txt(b.type) || txt(b.uom)) ? had.benefits : [...use('benefits', KIND_BENEFITS)].map((type, i) => ({ type, description: i === 0 ? txt(d.benefit, 400) : '', dueDate: core.finish })),
         risks: Array.isArray(had.risks) && had.risks.length ? had.risks : use('risks', KIND_RISKS).map((type) => ({ type, chance: 3, effect: 3, response: lists.responses.find((x) => x.code === 'REDUCE' && x.active)?.code ?? '', action: '', owner: '' })),

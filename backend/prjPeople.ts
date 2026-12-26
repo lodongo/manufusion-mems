@@ -162,7 +162,7 @@ export const prjPeopleRoutes = {
                 const needs = objs(d.needs) as unknown as Need[], full = allIn(needs, team), refused = team.some((x) => x.status === 'declined' || x.manager.status === 'declined');
                 const next: Obj = { team: team as unknown as Fields };
                 if (full) {
-                    const core = coreOf(d, rules, fin.on), names = new Map(await Promise.all(core.replaces.map(async (t) => [t, str((await getDoc(`organizations/${ctx.orgId}/assets/${t}`))?.data.name)] as const))), c = starterCase(d, rules, core, fin, '');
+                    const core = coreOf(d, rules, fin.on), names = new Map(await Promise.all(core.replaces.map(async (t) => [t, str((await getDoc(`organizations/${ctx.orgId}/assets/${t}`))?.data.name)] as const))), c = starterCase(d, rules, core, fin, '', await (async () => { const { listsFor, quoteRuleFor } = await import('./projectLists'), x = await listsFor(ctx.orgId); return { lists: x.lists, rule: await quoteRuleFor(ctx.orgId, str(d.nodeId), x.rules) }; })());
                     if (c.replacement) c.replacement.assets = c.replacement.assets.map((a) => ({ ...a, name: names.get(a.tag) || a.name || a.tag }));
                     Object.assign(next, { status: 'case', case: c as unknown as Fields, judgements: [], jointForm: null, teamResult: null });
                 } else if (refused) Object.assign(next, { status: 'team_pick', returnReason: `${m.name} is not available: ${why}` });
@@ -178,7 +178,6 @@ export const prjPeopleRoutes = {
                     form = { ...form, signed: [...strs(form.signed), ctx.uid], signatures: [...objs(form.signatures), { uid: ctx.uid, name: me.byName, at: now }] as unknown as Fields };
                 } else {
                     let marks; try { marks = cleanJudgement(b.marks); } catch (e) { return bad(e); }
-                    reason(b, 'Explain the scores');
                     if (joint) form = { marks, note, by: ctx.uid, byName: me.byName, at: now, signed: [ctx.uid], signatures: [{ uid: ctx.uid, name: me.byName, at: now }] as unknown as Fields };
                     else list = [...list, { uid: ctx.uid, name: me.byName, role: roleOf(ctx.uid), weight: weightOf(ctx.uid), marks, note, at: now }];
                 }
