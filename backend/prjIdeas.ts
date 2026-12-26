@@ -67,7 +67,9 @@ export async function headsOf(orgId: string, nodeId: string, not: string[]): Pro
 }
 const at = async (ctx: OrgContext, perm: string, nodeId: string) => can(ctx, perm) && (await allowedAt(ctx, [perm], nodeId, 'write'));
 const teamOf = (d: Obj) => Array.from(new Set(objs(d.team).filter((m) => str(m.status) === 'accepted').map((m) => str(m.uid))));
-const makers = (d: Obj) => [str(d.createdBy), str(o(d.head).by), str(o(d.owner).uid), ...teamOf(d)].filter(Boolean);
+/** An explicitly skipped team does not invent members: if none joined, its sponsor reviews the case. */
+export const evaluatorsOf = (d: Obj) => { const team = teamOf(d), sponsor = str(o(d.sponsor).uid); return team.length ? team : str(o(d.teamSkip).by) && sponsor ? [sponsor] : []; };
+const makers = (d: Obj) => [str(d.createdBy), str(o(d.head).by), str(o(d.owner).uid), ...evaluatorsOf(d)].filter(Boolean);
 const pending = (d: Obj) => objs(o(d.approval).steps).find((s) => str(s.status) === 'pending');
 
 export type IdeaTurn = 'head' | 'score' | 'chair' | 'lead' | 'core' | 'certify' | 'plan' | 'pick' | 'answer' | 'judge' | 'case' | 'technical' | 'finance' | 'approve';
@@ -97,7 +99,7 @@ export function ideaTurn(ctx: Pick<OrgContext, 'uid' | 'me' | 'testMode'>, d: Ob
         return yes('answer', wait.some((x) => x.uids.includes(me)), `Waits for ${wait.slice(0, 3).map((x) => x.title).join(', ')}${wait.length > 3 ? ` and ${wait.length - 3} more` : ''}.`);
     }
     if (s === 'case_team') {
-        const given = objs(d.judgements).map((x) => str(x.uid)), j = o(d.jointForm), team = teamOf(d), joint = str(o(d.core).evaluate) === 'joint';
+        const given = objs(d.judgements).map((x) => str(x.uid)), j = o(d.jointForm), team = evaluatorsOf(d), joint = !(str(o(d.teamSkip).by) && !teamOf(d).length) && str(o(d.core).evaluate) === 'joint';
         const mine = team.includes(me) && (joint ? !strs(j.signed).includes(me) : !given.includes(me));
         return yes('judge', mine, joint ? `${strs(j.signed).length} of ${team.length} signed.` : `${given.length} of ${team.length} scores given.`);
     }
@@ -379,7 +381,9 @@ export const prjIdeaRoutes = {
                 sure(b, 'the figures are complete and come from evidence you can show');
                 // The route is checked now, so that nobody finds out at the end that it has no approver.
                 await route(ctx, d, str(o(d.owner).uid), money.total);
-                if (!allIn(objs(d.needs) as unknown as Need[], objs(d.team) as unknown as Member[])) throw new HttpError(409, 'The team is not complete.');
+                const skipped = !!str(o(d.teamSkip).by);
+                if (!skipped && !allIn(objs(d.needs) as unknown as Need[], objs(d.team) as unknown as Member[])) throw new HttpError(409, 'The team is not complete.');
+                if (skipped && !evaluatorsOf(d).length) throw new HttpError(409, 'Name the sponsor to review the business case.');
                 // A returned case goes back to the person who returned it. A case that has become large still gets the technical review it never had.
                 const back = o(d.returned), to = str(back.status), late = Math.abs((Number(back.total) || 0) - money.total) > 0.01 ? { from: Number(back.total) || 0, to: money.total, after: [...(isObj(d.technicalReview) ? [str(o(d.technicalReview).byName)] : []), ...objs(o(back.approval).steps).filter((x) => str(x.status) === 'approved').map((x) => str(x.byName))].filter(Boolean) } : null;
                 if (['case_technical', 'case_finance', 'approval'].includes(to)) {
@@ -391,7 +395,7 @@ export const prjIdeaRoutes = {
                     await put({ status: first, size, budget: money as unknown as Fields, caseAt: now, approval: approval as Fields | null, returned: null, changed: late?.after.length ? late : null }, 'business case corrected and sent back', `${str(back.byName)}${late ? `, ${late.from} is now ${late.to} ${str(d.currency)}` : ''}`);
                     return { ok: true };
                 }
-                await put({ status: 'case_team', size, returned: null, changed: null, budget: money as unknown as Fields, caseAt: now, judgements: [], jointForm: null, teamResult: null, technicalReview: null, approval: null }, 'business case sent to the team', `${money.total} ${str(d.currency)}, ${size}`);
+                await put({ status: 'case_team', size, returned: null, changed: null, budget: money as unknown as Fields, caseAt: now, judgements: [], jointForm: null, teamResult: null, technicalReview: null, approval: null }, skipped && !teamOf(d).length ? 'business case sent to the sponsor' : 'business case sent to the team', `${money.total} ${str(d.currency)}, ${size}`);
             } else if (act === 'take_back') {
                 if (!['case_team', 'case_technical', 'case_finance'].includes(s) || str(o(d.owner).uid) !== ctx.uid) throw new HttpError(403, 'The case owner takes it back, before finance decides.');
                 await put({ status: 'case', returned: null }, 'business case taken back');

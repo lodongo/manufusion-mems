@@ -168,6 +168,45 @@ await quote('price', 'ANN', { id: prq, vendorId: 'QV2', currency: 'KES', referen
 await quote('use', 'OWNER', { id: prq, confirm: true }); assert.deepEqual([I(id).case.costs[1].amount, I(id).case.costs[1].basis, get('prj_price_requests/' + prq).status, freight().quotes.map((q) => q.supplier), freight().pick], [100_000, 'quote', 'done', ['Sea Line', 'Port Freight'], 'middle']);
 await idea('case', 'OWNER', { id, case: { ...I(id).case, proposals: said({ quotes: [], pick: '' }) } }); assert.equal(freight().quotes.length, 2, 'collected prices are never taken away'); await assert.rejects(() => act('OWNER', id, 'submit_case'), /Budgetary quotes/);
 await idea('case', 'OWNER', { id, case: { ...theCase, proposals: said({ quotes: freight().quotes, pick: 'middle' }) } });
+
+// Team setup can be skipped on test projects, or by the owner/sponsor when the organization enables it.
+const skipYear = new Date().getUTCFullYear(), skipId = (n) => `IDEA_${skipYear}_${String(900000 + n).padStart(6, '0')}`, readyIdea = structuredClone(I(id));
+const seedSkip = (n, status, test, team = []) => { const key = skipId(n); seed(`${r}/prj_ideas/${key}`, { ...readyIdea, status, team, teamSkip: null, returned: null, returnReason: '', history: [], version: 1, ...(test ? { testRecord: true, testTo: 'tester@x.test' } : {}) }); return key; };
+const realSkip = seedSkip(1, 'team_plan', false);
+await assert.rejects(() => ppl('OWNER', realSkip, 'skip_team', { note: text }), /not enabled/i);
+await assert.rejects(() => ppl('TESTER', realSkip, 'skip_team', { note: text }), /not enabled/i, 'test mode does not skip the team of a real project');
+const testPlan = seedSkip(2, 'team_plan', true), testPick = seedSkip(3, 'team_pick', true);
+seed(`${r}/prj_ideas/${testPlan}`, { ...I(testPlan), core: { ...I(testPlan).core, evaluate: 'joint' } });
+assert.equal((await idea('get', 'TESTER', { id: testPlan })).people.canSkip, true);
+await ppl('TESTER', testPlan, 'skip_team'); await ppl('TESTER', testPick, 'skip_team');
+for (const [key, from] of [[testPlan, 'team_plan'], [testPick, 'team_pick']]) {
+    assert.equal(I(key).status, 'case'); assert.equal(I(key).teamSkip.from, from); assert.equal(I(key).teamSkip.testOverride, true);
+    assert.deepEqual(I(key).team, []); assert.equal(I(key).testRecord, true); assert.ok(I(key).history.at(-1).override);
+    assert.equal((await idea('get', 'TESTER', { id: key })).people.sponsorReview, true);
+}
+const partialTeam = structuredClone(readyIdea.team); partialTeam[1].status = 'asked'; partialTeam[1].manager.status = 'asked';
+const testAnswer = seedSkip(4, 'team_accept', true, partialTeam); await ppl('TESTER', testAnswer, 'skip_team');
+assert.deepEqual(I(testAnswer).team.map((m) => m.uid), ['ANN'], 'only fully accepted people stay on the team');
+assert.deepEqual(I(testAnswer).teamSkip.pending.map((m) => m.uid), ['CAT'], 'unanswered choices remain recorded without being accepted');
+const setupBeforeSkip = snapshot(`${r}/prj_settings/ideas`).data;
+await idea('settings', 'TESTER', { version: setupBeforeSkip.version, rules: { ...setupBeforeSkip.rules, team: { ...setupBeforeSkip.rules.team, allowSkip: true } }, note: text });
+assert.equal((await idea('reference', 'OWNER', {})).rules.team.allowSkip, true);
+await assert.rejects(() => ppl('CLERK', realSkip, 'skip_team', { note: text }), /not enabled/i, 'only the manager or sponsor can use the configured option');
+await assert.rejects(() => ppl('OWNER', realSkip, 'skip_team'), /at least 10/i);
+await ppl('OWNER', realSkip, 'skip_team', { note: text });
+assert.equal(I(realSkip).status, 'case'); assert.equal(I(realSkip).teamSkip.testOverride, false); assert.equal(I(realSkip).teamSkip.reason, text);
+await idea('settings', 'TESTER', { version: setupBeforeSkip.version + 1, rules: setupBeforeSkip.rules, note: text });
+await act('OWNER', realSkip, 'submit_case'); assert.equal(I(realSkip).status, 'case_team');
+assert.equal((await idea('get', 'SPON', { id: realSkip })).turn, 'judge');
+await ppl('SPON', realSkip, 'judge', { marks: fits });
+assert.deepEqual([I(realSkip).status, I(realSkip).teamResult.pct, I(realSkip).judgements[0].role], ['case_technical', 80, 'Sponsor']);
+PERMS.SPON.push('PRJ.technical'); await assert.rejects(() => act('SPON', realSkip, 'technical_ok', { note: text }), /took part/i); PERMS.SPON.pop();
+await act('TESTER', testPlan, 'submit_case'); await ppl('TESTER', testPlan, 'judge', { marks: fits });
+assert.deepEqual([I(testPlan).status, I(testPlan).teamResult.pct, I(testPlan).teamResult.joint], ['case_technical', 80, false], 'one sponsor evaluates individually even if the original team setting was joint');
+await act('TESTER', testAnswer, 'submit_case');
+assert.equal((await idea('get', 'ANN', { id: testAnswer })).turn, 'judge', 'the member who completed both acceptances evaluates the case');
+await ppl('TESTER', testAnswer, 'judge', { marks: fits }); assert.equal(I(testAnswer).status, 'case_technical');
+
 // ----- The team judges alone: hidden until all are in, then the weighted average decides -----
 await act('OWNER', id, 'submit_case'); assert.equal(I(id).status, 'case_team'); await assert.rejects(() => ppl('OWNER', id, 'judge', { marks: fits }), /0 of 2/);
 await ppl('ANN', id, 'judge', { marks: Object.fromEntries(QUESTIONS.map(([k]) => [k, 1])) }); assert.equal((await idea('get', 'CAT', { id })).people.judgements.length, 0); await ppl('CAT', id, 'judge', { marks: fits }); assert.deepEqual([I(id).status, I(id).teamResult.pct], ['case', 44], 'weights 3 and 2: 20 and 80');

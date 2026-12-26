@@ -53,8 +53,8 @@ export const KIND_RISKS: Record<string, string[]> = { equipment: ['LATE', 'PRICE
 
 export interface Lead { nodeId: string; positionCode: string }
 export type Evaluate = 'joint' | 'individual';
-export interface TeamRules { leads: Lead[]; answerDays: number; minTeam: { small: number; medium: number; large: number }; evaluate: Evaluate; passMark: number; quotesBy: 'procurement' | 'team'; minQuotes: number; sponsorCostPct: number; sponsorDays: number; roles: TeamRole[]; lists: Record<ListKey, Item[]> }
-export const DEFAULT_TEAM: TeamRules = { leads: [], answerDays: 3, minTeam: { small: 1, medium: 3, large: 5 }, evaluate: 'individual', passMark: 60, quotesBy: 'procurement', minQuotes: 2, sponsorCostPct: 5, sponsorDays: 14, roles: DEFAULT_ROLES, lists: DEFAULT_LISTS };
+export interface TeamRules { leads: Lead[]; allowSkip: boolean; answerDays: number; minTeam: { small: number; medium: number; large: number }; evaluate: Evaluate; passMark: number; quotesBy: 'procurement' | 'team'; minQuotes: number; sponsorCostPct: number; sponsorDays: number; roles: TeamRole[]; lists: Record<ListKey, Item[]> }
+export const DEFAULT_TEAM: TeamRules = { leads: [], allowSkip: false, answerDays: 3, minTeam: { small: 1, medium: 3, large: 5 }, evaluate: 'individual', passMark: 60, quotesBy: 'procurement', minQuotes: 2, sponsorCostPct: 5, sponsorDays: 14, roles: DEFAULT_ROLES, lists: DEFAULT_LISTS };
 export function readTeamRules(raw: unknown): TeamRules {
     const o = obj(raw), D = DEFAULT_TEAM, m = obj(o.minTeam), l = obj(o.lists), seen = new Set<string>(), nodes = new Set<string>();
     const roles = Array.isArray(o.roles) ? arr(o.roles).slice(0, 30).map((x, i): TeamRole => { const label = txt(x.label, 60), code = txt(x.code, 10).toUpperCase().replace(/[^A-Z0-9]/g, '') || `R${i + 1}`; if (label.length < 2) fail('Give every team role a name.'); if (seen.has(code)) fail(`${label}: its code is used twice.`); seen.add(code); return { code, label, weight: whole(x.weight, 1, 5, 1), day: Math.max(0, Number(x.day) || 0), active: x.active !== false }; }) : D.roles;
@@ -62,7 +62,7 @@ export function readTeamRules(raw: unknown): TeamRules {
     const minTeam = { small: whole(m.small, 1, 20, D.minTeam.small), medium: whole(m.medium, 1, 20, D.minTeam.medium), large: whole(m.large, 1, 20, D.minTeam.large) };
     if (minTeam.medium < minTeam.small || minTeam.large < minTeam.medium) fail('Larger projects need at least as many people as smaller ones.');
     return {
-        leads: arr(o.leads).slice(0, 100).map((x) => ({ nodeId: txt(x.nodeId, 120), positionCode: txt(x.positionCode, 40) })).filter((x) => x.nodeId && x.positionCode && !nodes.has(x.nodeId) && !!nodes.add(x.nodeId)), answerDays: whole(o.answerDays, 1, 30, D.answerDays), minTeam, evaluate: o.evaluate === 'joint' ? 'joint' : 'individual', passMark: whole(o.passMark, 1, 100, D.passMark),
+        leads: arr(o.leads).slice(0, 100).map((x) => ({ nodeId: txt(x.nodeId, 120), positionCode: txt(x.positionCode, 40) })).filter((x) => x.nodeId && x.positionCode && !nodes.has(x.nodeId) && !!nodes.add(x.nodeId)), allowSkip: o.allowSkip === true, answerDays: whole(o.answerDays, 1, 30, D.answerDays), minTeam, evaluate: o.evaluate === 'joint' ? 'joint' : 'individual', passMark: whole(o.passMark, 1, 100, D.passMark),
         quotesBy: o.quotesBy === 'team' ? 'team' : 'procurement', minQuotes: whole(o.minQuotes, 1, 9, D.minQuotes), sponsorCostPct: Math.max(0, Math.min(25, Number(o.sponsorCostPct ?? D.sponsorCostPct) || 0)), sponsorDays: whole(o.sponsorDays, 0, 365, D.sponsorDays), roles,
         lists: Object.fromEntries((Object.keys(DEFAULT_LISTS) as ListKey[]).map((k) => [k, readList(l[k], D.lists[k], LIST_LABEL[k])])) as Record<ListKey, Item[]>,
     };
