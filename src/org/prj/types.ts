@@ -1,6 +1,9 @@
 import { callBackend } from '../../lib/backend';
 import type { PrjListKey, PrjPerm } from '../../../backend/prjSpec';
 import type { HNode } from '../astProjects/types';
+import type { HomeView } from '../../../backend/prjHome';
+import type { Funding } from '../../../backend/prjBudget';
+import type { Agile, Method } from '../../shared/projectMethod';
 
 // Project Management (PRJ) client types. Register definitions are shared with the server (backend/prjSpec).
 
@@ -38,7 +41,8 @@ export interface Project {
 export interface Budget { base: number; contingency: number; contingencyLeft: number; drawn: number; added: number; working: number; wbsBudget: number; committed: number; actual: number; paid: number; otherActual: number; pendingContracts: number; pendingVariations: number; claimsExposure: number; forecast: number; headroom: number; overrun: boolean; retentionHeld: number }
 export interface Evm { bac: number; pv: number; ev: number; ac: number; spi: number | null; cpi: number | null; eac: number; vac: number; percentComplete: number; baselined: boolean }
 export interface Detail {
-    project: Project; entries: Entry[]; budget: Budget; evm: Evm | null; checks: Array<{ code: string; label: string; ok: boolean }>;
+    project: Project; entries: Entry[]; budget: Budget; evm: Evm | null; checks: Array<{ code: string; label: string; ok: boolean; required: boolean }>;
+    home: HomeView; funding: Funding; method: Method; phases: string[]; agile: Agile;
     schedule: null | { cpm: { rows: Array<{ id: string; es: string; ef: string; float: number; critical: boolean; pushedDays: number }>; finish: string; criticalIds: string[] }; variance: Array<{ id: string; finishVar: number | null }>; baseline: string };
     resources: Array<{ name: string; type: string; total: number; peak: number; overWeeks: number; weeks: Array<{ week: string; hours: number; over: boolean }> }>;
     rights: Record<PrjPerm, boolean> & { isManager: boolean; onTeam: boolean; sponsor: boolean };
@@ -71,7 +75,8 @@ export interface CostView {
     cashflow: Array<{ month: string; paid: number; certified: number; cumPaid: number; cumCertified: number }>; curve: Array<{ month: string; pv: number; ev: number | null; ac: number | null }>;
 }
 export interface Portfolio {
-    projects: Array<{ id: string; name: string; phase: string; status: string; manager: string; currency: string; health: number | null; rag: string; working: number; committed: number; actual: number; forecast: number; variance: number; percent: number; spi: number | null; cpi: number | null;
+    nodes: Array<{ id: string; parentId: string; level: string; code: string; name: string }>; ideas: Array<{ id: string; title: string; status: string; nodeId: string; value: number; currency: string; since: string }>;
+    projects: Array<{ nodeId: string; kind: string; method: Method; size: string; allocated: number; start: string; finish: string; test: boolean; id: string; name: string; phase: string; status: string; manager: string; currency: string; health: number | null; rag: string; working: number; committed: number; actual: number; forecast: number; variance: number; percent: number; spi: number | null; cpi: number | null;
         tasks: Progress['tasks']; milestonesOverdue: number; openRisks: number; highRisks: number; ltifr: number | null; nearMisses: number; actionsOpen: number; actionsOverdue: number; pendingApprovals: number; score: number | null; value: number | null; urgency: number | null; redKpis: string[]; live: boolean }>;
     totals: { projects: number; live: number; working: number; committed: number; actual: number; forecast: number; tasks: number; tasksOverdue: number; tasksDone: number; tasksInProgress: number; milestonesOverdue: number; highRisks: number; actionsOpen: number; actionsOverdue: number; nearMisses: number; pendingApprovals: number; health: number | null };
     byPhase: Array<{ phase: string; count: number }>; milestones: Array<{ project: string; projectName: string; id: string; name: string; date: string; overdue: boolean }>;

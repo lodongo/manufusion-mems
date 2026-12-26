@@ -13,6 +13,7 @@ const options = {
     costCenterTree: [{ id: 'CC1', parentId: '', level: 'cost_center', code: 'CC1', name: 'Maintenance', selectable: true }],
     glTree: [], last: { costCenterId: 'CC1', glCode: '', glName: '' }, currency: 'KES', urgencies: ['low', 'medium', 'high'],
     policy: { directToCostCenters: true },
+    starts: { 'material|M': { direct: true, modules: ['MNT'], subs: {} }, 'service|SV': { direct: true, modules: ['MNT'], subs: {} } }, startModules: ['MNT', 'INV', 'PRJ'],
 };
 const existing = {
     no: 10, type: 'material', categoryCode: 'M', categoryName: 'Mechanical spares', subcategoryCode: 'S', subcategoryName: 'Bearings',

@@ -766,3 +766,16 @@ export const astCareRoutes = {
         }),
     ],
 };
+
+/** Ways to dispose of an asset, for the request in Projects › Budget. */
+export async function disposalMethods(): Promise<Array<{ code: string; label: string }>> { return (await careLists()).astDisposalMethods.filter((x) => x.selectable).map((x) => ({ code: x.code, label: x.label })); }
+/** Opens the disposal record of an asset after its request was approved. Its own approval and confirmation follow here, as always. */
+export async function openDisposal(ctx: OrgContext, tag: string, raw: Obj, by: { uid: string; name: string }, ref: string): Promise<string> {
+    const c = await build(ctx, tag, { maintenance: false }), spec = SPEC.disposal, had = c.recs.find((r) => r.type === 'disposal' && (str(r.data.requestRef) === ref || spec.open.includes(r.status)));
+    if (had) return had.code;
+    if (!LIVE_ASSET.includes(str(c.asset.data.status))) throw new HttpError(409, `${tag} is not an approved asset in use.`);
+    let data: Obj; try { data = { ...computeFor(c, 'disposal', cleanRecord(spec, raw, lookups(c))), requestRef: ref }; } catch (e) { return bad(e); }
+    const year = Number(today().slice(0, 4)), code = recordCode(spec.prefix, year, await nextOrgCounter(ctx.orgId, `ast_${spec.prefix}_${year}`)), now = nowIso();
+    await writeRec(ctx, { code, type: 'disposal', status: spec.initial, assetTag: c.asset.id, nodeId: str(c.asset.data.nodeId), data, approval: null, createdBy: by.uid, createdByName: by.name, createdAt: now, updatedBy: by.uid, updatedByName: by.name, updatedAt: now } as unknown as Rec, null, 'created', `from ${ref}`);
+    return code;
+}

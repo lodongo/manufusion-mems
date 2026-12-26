@@ -14,7 +14,8 @@ import TestPurchase from './TestPurchase';
 import { SignedCopyButton } from './SignedCopy';
 import BudgetLine from './BudgetReserve';
 import { OpenItems, OptionCard, ReviewSection, StepProgress, StepSection, type WizardStep } from './materialCreateUi';
-import { ScopeFields, ScopeSummary, emptyScope, formOf, scopeGaps, type SavedScope } from './RequirementScope';
+import { startOf, type StartModule, type Starts } from '../shared/purchaseStarts';
+import { ScopeFields, ScopeSummary, elsewhere, emptyScope, formOf, scopeGaps, type SavedScope } from './RequirementScope';
 import { ExtensionAsk, MasterMatch, MaterialFind, type MasterWait } from './MaterialMaster';
 import InventoryAccountSetup, { type InventoryAccountContext } from './InventoryAccountSetup';
 
@@ -51,6 +52,8 @@ interface Options {
     currency: string;
     urgencies: string[];
     policy: { directToCostCenters: boolean };
+    starts?: Starts;
+    startModules?: StartModule[];
 }
 interface Row {
     id: string;
@@ -765,7 +768,7 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
         );
     }
     if (!f && !d.scope && !error) {
-        const gaps = scopeGaps(scope, wbsNeeded);
+        const gaps = [...scopeGaps(scope, wbsNeeded), ...(elsewhere(scope, o) ? ['Start this purchase in the right module.'] : [])];
         const begin = async () => { setBusy(true); try { await callBackend(`${API}/scope/save`, { id, ...scope }); req.reload(); } catch (e) { setNotice(messageOf(e)); } finally { setBusy(false); } };
         return (
             <Screen number title={d.id} subtitle={d.title} onBack={back} actions={<Button busy={busy} disabled={gaps.length > 0} onClick={() => void begin()}>Next</Button>}>
@@ -792,7 +795,7 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
 
     const patch = (p: Partial<Core>) => setF((cur) => (cur ? { ...cur, ...p } : cur));
     const cats = o.kinds.find((k) => k.kind === f.type)?.categories ?? [];
-    const subs = cats.find((c) => c.code === f.categoryCode)?.subcategories ?? [];
+    const allSubs = cats.find((c) => c.code === f.categoryCode)?.subcategories ?? [], startable = allSubs.filter((s) => s.code === f.subcategoryCode || startOf(o.starts ?? {}, f.type, f.categoryCode, s.code).direct), subs = startable.length ? startable : allSubs;
     const items = (tree?.items ?? []).filter((i) => !f.familyCode || i.familyCode === f.familyCode);
     const isService = f.type === 'service';
     const problems = stepProblems(f, o);
@@ -1171,7 +1174,7 @@ function NewDraft() {
             setBusy(false);
         }
     };
-    const open = title.trim().length < 3 || scopeGaps(form, wbsNeeded).length > 0;
+    const open = title.trim().length < 3 || scopeGaps(form, wbsNeeded).length > 0 || elsewhere(form, options.data);
     return (
         <Screen title='New requirement' onBack={() => navigate(BASE)} actions={<Button busy={busy} disabled={open} onClick={() => void create()}>Next</Button>}>
             {error && <Alert tone='error'>{error}</Alert>}
@@ -1459,7 +1462,7 @@ function Detail({ id }: { id: string }) {
             </section>
             {purpose ? <>
                 <ScopeFields id={id} form={purpose} options={o ?? { kinds: [], currency: '' }} onChange={setPurpose} onWbsNeeded={setWbsNeeded} locked={data.lines.length > 0} />
-                <div className='flex gap-2'><Button disabled={scopeGaps(purpose, wbsNeeded).length > 0} onClick={() => void run(async () => { await callBackend(`${API}/scope/save`, { id, ...purpose }); setPurpose(null); })}>Save</Button><Button variant='secondary' onClick={() => setPurpose(null)}>Cancel</Button></div>
+                <div className='flex gap-2'><Button disabled={scopeGaps(purpose, wbsNeeded).length > 0 || (!data.lines.length && elsewhere(purpose, o))} onClick={() => void run(async () => { await callBackend(`${API}/scope/save`, { id, ...purpose }); setPurpose(null); })}>Save</Button><Button variant='secondary' onClick={() => setPurpose(null)}>Cancel</Button></div>
             </> : data.scope && <ScopeSummary scope={data.scope} onChange={c.edit && (!data.lines.length || data.scope.type === 'asset' || data.scope.kind === 'project') ? () => setPurpose(formOf(data.scope)) : undefined} />}
             {data.lines.map((l) => (
                 <ItemCard

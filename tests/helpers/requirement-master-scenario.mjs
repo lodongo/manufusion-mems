@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { seed, snapshot, listDocs } from './maintenance-fixture.ts';
+import { purchaseStartRoutes } from '../../backend/purchaseStarts.ts';
+import { startOf } from '../../src/shared/purchaseStarts.ts';
 import { purchaseRequirementRoutes } from '../../backend/purchaseRequirements.ts';
 import { quotationRoutes } from '../../backend/quotations.ts';
 import { purchaseOrderRoutes } from '../../backend/purchaseOrders.ts';
@@ -17,7 +19,7 @@ seed(r + '/structure/LE01', { level: 'legal_entity', code: 'LE01', name: 'Entity
 for (const c of ['CC01', 'WH01', 'WH02']) seed(r + '/structure/' + c, { level: 'cost_center', code: c, name: 'Center ' + c, parentId: 'LE01', status: 'active', attributes: c[0] === 'W' ? { costType: 'WHS' } : {} });
 for (const w of ['WH01', 'WH02']) seed(r + '/warehouses/' + w, { name: w, materialCategoryCodes: ['FAST'], status: 'active' });
 seed('reference/currencies', { ratesUpdatedAt: day(0), items: [{ code: 'KES', name: 'Shilling', unitsPerUsd: 130 }] });
-const PERMS = { CLERK: [], BOSS: ['PRC.req.approve'], BUYER: ['PRC.req.acknowledge', 'PRC.req.viewall', 'PRC.quotes.view', 'PRC.quotes.manage', 'PRC.po.view', 'PRC.po.manage'], STORE: ['PRC.po.view', 'PRC.po.receive', 'PRC.po.viewall', 'INV.receive'], STEWARD: ['PRC.materials.manage'] };
+const PERMS = { CLERK: [], BOSS: ['PRC.req.approve'], BUYER: ['PRC.req.acknowledge', 'PRC.req.viewall', 'PRC.quotes.view', 'PRC.quotes.manage', 'PRC.po.view', 'PRC.po.manage'], STORE: ['PRC.po.view', 'PRC.po.receive', 'PRC.po.viewall', 'INV.receive'], STEWARD: ['PRC.materials.manage'], SETUP: ['PRC.setup.manage', 'PRC.setup.view'] };
 for (const p of Object.values(PERMS)) p.push('PRC.case.view', 'PRC.req.raise');
 for (const u of Object.keys(PERMS)) seed('users/' + u, { orgId: org, firstName: u, email: u + '@x.test', status: 'active', assignments: [{ type: 'primary', positionCode: u === 'BOSS' ? 'ROL_B' : u === 'STEWARD' ? 'ROL_S' : 'ROL_A' }] });
 seed(r + '/positions/ROL_A', { title: 'Clerk', parentCode: 'ROL_B' }); seed(r + '/positions/ROL_B', { title: 'Manager' }); seed(r + '/positions/ROL_S', { title: 'Data steward' });
@@ -29,6 +31,7 @@ for (const c of ['CC01', 'WH01', 'WH02']) seed(r + '/fin_cc/' + c, { leId: 'LE01
 seed(r + '/fin_entities/LE01', { status: 'not_live', functionalCurrency: 'KES' });
 seed(r + '/fin_mapping/LE01', { roles: { GRIR: '2150', INVENTORY: '1500', ASSET_CLEARING: '1590' }, rules: [{ id: '1', event: 'PUR_LINE', role: 'PURCHASE', account: '6100', categoryCode: 'CLN', costCenterId: '', priority: 100, enabled: true }], version: 1 });
 seed(r + '/procurement_setup/policy', { directToCostCenters: true }); seed(r + '/procurement_setup/buyer_groups', { groups: [] });
+const direct = Object.fromEntries(['material|SEA', 'service|CLN', 'material|CLN', 'service|SEA', 'material|FAST', 'material|SEAL', 'material|LIQ'].map((k) => [k, { direct: true, modules: [], subs: {} }])); seed(r + '/procurement_setup/starts', { version: 1, rules: direct });
 const cats = { material: [['FAST', 'Fasteners', 'NUT'], ['SEAL', 'Seals', 'RING']], service: [['CLN', 'Cleaning', 'C1']], asset: [['PLT', 'Plant', 'PUMP']] };
 for (const [k, list] of Object.entries(cats)) seed(`${r}/procurement_setup/${k}`, { version: 1, categories: list.map(([c, name, s]) => ({ code: c, name, subcategories: [{ code: s, name: s }] })) });
 const base = 'module_workspaces/PRC/catalogs/materials';
@@ -43,7 +46,7 @@ const nut = (more) => ({ status: 'approved', categoryCode: 'FAST', subcategoryCo
 seed(r + '/materials/M8', nut({ materialNumber: 'FAST000008', name: 'Lock Nut M8', attributes: { SIZE: '8', GRADE: 'A2' } }));
 seed(r + '/materials/M9', nut({ materialNumber: 'FAST000009', name: 'Lock Nut M9', attributes: { SIZE: '9', GRADE: 'A2' } }));
 
-const routes = { ...procurementRoutes, ...purchaseRequirementRoutes, ...quotationRoutes, ...purchaseOrderRoutes, ...apRoutes };
+const routes = { ...purchaseStartRoutes, ...procurementRoutes, ...purchaseRequirementRoutes, ...quotationRoutes, ...purchaseOrderRoutes, ...apRoutes };
 const ctx = (uid, body = {}) => ({ uid, orgId: org, role: 'x', bypassed: [], org: snapshot(r), me: snapshot('users/' + uid), permissions: PERMS[uid], directPermissions: PERMS[uid], grants: PERMS[uid].map((p) => ({ source: 'job', permissions: [p], scope: 'all' })), actor: { uid, email: uid + '@x.test', role: 'x', orgId: org }, meta: { ip: 't', userAgent: 't' }, body, claims: { email: uid + '@x.test' } });
 const call = (path, uid, body) => routes['POST /api/org/' + path][0](ctx(uid, body)), req = (path, uid, body) => call('procurement/req/' + path, uid, body);
 const get = (p) => snapshot(`${r}/${p}`)?.data, R = (id) => get('procurement_requirements/' + id);
@@ -51,6 +54,18 @@ const get = (p) => snapshot(`${r}/${p}`)?.data, R = (id) => get('procurement_req
 // ----- Agreement of two specifications -----
 assert.equal(agreement({ a: 30, b: ['y', 'x'], c: '' }, { a: '30.0', b: 'x,y' }).score, 100);
 assert.equal(agreement({ a: 1, b: 2, c: 3 }, { a: 1, b: 2 }).score, 66.6, 'an attribute only one side fills in counts');
+
+// ----- Nothing starts directly in Procurement unless the setup allows it -----
+const starts = (rules, uid = 'SETUP', more = {}) => routes['POST /api/org/procurement/starts/save'][0]({ ...ctx(uid, { version: get('procurement_setup/starts')?.version ?? 0, reason: 'Checked with the departments', confirm: true, rules, ...more }) });
+assert.deepEqual(startOf({}, 'material', 'FAST'), { direct: false, modules: ['MNT', 'INV', 'PLN', 'PRJ'] }); assert.deepEqual(startOf({}, 'service', 'CLN').modules, ['MNT', 'PRJ']);
+seed(r + '/procurement_setup/starts', { version: 1, rules: {} });
+await assert.rejects(() => req('draft', 'CLERK', { title: 'Lock nuts', kind: 'material', categoryCode: 'FAST' }), /not bought directly from Procurement\. Start in .*Projects/);
+await assert.rejects(() => starts({ 'material|FAST': { direct: false, modules: [], subs: {} } }), /tick where/); await assert.rejects(() => starts({ 'service|CLN': { direct: false, modules: ['PLN'], subs: {} } }), /tick where/); await assert.rejects(() => starts({ 'material|NONE': { direct: true, modules: [] } }), /adopted/);
+await starts({ 'material|FAST': { direct: false, modules: ['MNT'], subs: { NUT: true } } }); assert.deepEqual(get('procurement_setup/starts').rules['material|FAST'].subs, { NUT: true }, 'a subcategory may differ');
+const trial = (await req('draft', 'CLERK', { title: 'Lock nuts first', kind: 'material', categoryCode: 'FAST' })).id; await starts({ 'material|FAST': { direct: false, modules: ['MNT'], subs: {} } });
+await assert.rejects(() => req('item/save', 'CLERK', { id: trial, type: 'material', categoryCode: 'FAST', subcategoryCode: 'NUT', source: 'catalogue', itemCode: 'NUT-LOCK', requirement: 'Lock nut for the filler', technical: 'Stainless lock nut for the filler', attributes: { SIZE: 8, GRADE: 'A2' }, quantity: 1, uomCode: unit.code, dateRequired: new Date(Date.now() + 9e8).toISOString().slice(0, 10), urgency: 'medium', costCenterId: 'WH01' }), /not bought directly/);
+seed(r + '/procurement_setup/starts', { version: 9, rules: direct });
+seed(r + '/procurement_requirements/' + trial, { ...get('procurement_requirements/' + trial), requesterUid: 'SETUP' });
 
 // ----- One category on the requirement -----
 await assert.rejects(() => req('draft', 'CLERK', { title: 'Pumps', kind: 'asset', categoryCode: 'PLT' }), /Material, Service or Project/);
@@ -154,6 +169,7 @@ assert.deepEqual(await state(), ['Converted', 'Partly delivered', 'PO00000001-V1
 
 // ----- Equipment is bought for an approved project, within its budget -----
 const prj = { name: 'New filling hall', status: 'active', phase: 'execution', nodeId: 'CC01', nodeCode: 'CC01', nodeName: 'Packing', currency: 'KES', manager: { uid: 'CLERK', name: 'CLERK' }, sponsor: { uid: 'BOSS', name: 'BOSS' }, team: [], wbs: [{ code: '1', name: 'Pumps', budget: 1000 }], charter: { start: d(-9), finish: d(90) }, budget: { base: 1000, contingency: 100 }, source: { kind: 'ast', id: 'IDEA_2026_000004' }, version: 1 };
+const fy0 = new Date().getUTCFullYear(); seed(`${r}/prj_budgets/FY${fy0}`, { fy: fy0, currency: 'KES', startMonth: 1, rates: {}, nodes: { org: { amount: 5000, reserve: 0 } }, allocs: { PRJ_2026_000001: { nodeId: 'org', ideaId: '', projectId: 'PRJ_2026_000001', name: 'P', currency: 'KES', quarters: [2000, 0, 0, 0], ahead: 0, carriedIn: 0, carriedOut: 0, returned: 0, refs: [] } }, holds: {} });
 seed(r + '/prj_projects/PRJ_2026_000001', prj); seed(r + '/prj_projects/PRJ_2026_000002', { ...prj, status: 'charter_approval' });
 assert.deepEqual((await req('projects', 'CLERK', {})).projects.map((x) => x.id), ['PRJ_2026_000001'], 'only approved projects');
 assert.deepEqual((await req('projects', 'STORE', {})).projects, [], 'and only for the people of the project');

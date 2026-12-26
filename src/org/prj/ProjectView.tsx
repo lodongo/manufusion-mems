@@ -8,6 +8,7 @@ import { GROUP_TYPES, RegisterGroup } from './Registers';
 import Packages from './Packages';
 import ScopePackages from './ScopePackages';
 import AssetCosts from './AssetCosts';
+import ProjectHome, { MethodCard, ProjectFunding, Sprints } from './ProjectHome';
 import { ClosureTrackers, CostDashboard, KpiDashboard, ProgressDashboard, RiskPanel } from './Dashboards';
 import { Charter, PhaseChecklist, SchedulePanel, WbsEditor } from './Plan';
 import { loadProject, phaseName, prjCall, type Detail, type Entry, type Reference } from './types';
@@ -15,7 +16,7 @@ import { loadProject, phaseName, prjCall, type Detail, type Entry, type Referenc
 // One project: overview and gates, charter and team, WBS, schedule, cost control, tenders, then the registers for
 // contracts, HSE, quality, legal, control and close-out, performance scorecards, versions and history.
 
-type Tab = 'overview' | 'progress' | 'cost' | 'closure' | 'actions' | 'risk' | 'charter' | 'wbs' | 'schedule' | 'scope' | 'tenders' | 'assetcosts' | 'commercial' | 'hse' | 'quality' | 'legal' | 'control' | 'closeout' | 'performance' | 'versions' | 'history';
+type Tab = 'home' | 'funding' | 'sprints' | 'overview' | 'progress' | 'cost' | 'closure' | 'actions' | 'risk' | 'charter' | 'wbs' | 'schedule' | 'scope' | 'tenders' | 'assetcosts' | 'commercial' | 'hse' | 'quality' | 'legal' | 'control' | 'closeout' | 'performance' | 'versions' | 'history';
 const TONE = { brand: 'brand', warn: 'warn', danger: 'danger', muted: 'muted' } as const;
 export const ProjectStatus = ({ status }: { status: string }) => { const s = PROJECT_STATUSES[status] ?? [status, 'muted']; return <Badge tone={TONE[s[1]]}>{s[0]}</Badge>; };
 
@@ -23,13 +24,13 @@ export const ProjectStatus = ({ status }: { status: string }) => { const s = PRO
 export default function ProjectView({ id, refData, onClose }: { id: string; refData: Reference; onClose: () => void }) {
     const [baseline, setBaseline] = useState('');
     const { data, error, loading, reload } = useLoad(() => loadProject(id, baseline), [id, baseline]);
-    const [tab, setTab] = useState<Tab>('overview');
+    const [tab, setTab] = useState<Tab>('home');
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the project.'}</Alert>;
     const d = data, p = d.project;
     const count = (types: string[]) => d.entries.filter((e) => types.includes(e.type)).length;
     const tabs: Array<{ key: Tab; label: string }> = [
-        { key: 'overview', label: 'Dashboard, KPIs & gates' }, { key: 'progress', label: 'Progress dashboard' }, { key: 'cost', label: 'Cost dashboard' },
+        { key: 'home', label: 'Overview' }, { key: 'overview', label: 'Gates and KPIs' }, { key: 'funding', label: 'Budget by year' }, ...(d.method === 'phases' ? [] : [{ key: 'sprints' as const, label: 'Sprints' }]), { key: 'progress', label: 'Progress dashboard' }, { key: 'cost', label: 'Cost dashboard' },
         { key: 'closure', label: 'Closure trackers' }, { key: 'actions', label: `Action tracker (${count(['action'])})` }, { key: 'risk', label: 'Risk breakdown' },
         { key: 'charter', label: 'Charter & team' }, { key: 'wbs', label: `WBS & sub-projects (${p.wbs.length})` }, { key: 'schedule', label: 'Schedule & Gantt' }, { key: 'scope', label: 'Scope packages' }, { key: 'tenders', label: 'Buying & tenders' }, { key: 'assetcosts', label: 'Asset costs' },
         ...(['commercial', 'hse', 'quality', 'legal', 'control', 'closeout'] as const).map((g) => ({ key: g as Tab, label: `${GROUPS[g]} (${count(GROUP_TYPES(g))})` })),
@@ -41,10 +42,13 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
             <p className='text-base font-semibold text-ink'>{p.name}</p>
             <div className='mt-1 flex flex-wrap items-center gap-2 text-xs text-soft'><ProjectStatus status={p.status} /><span>{phaseName(refData, p.phase)}</span><span>{p.nodePath || `${p.nodeCode} ${p.nodeName}`}</span>{p.lastScore && <span>Score {p.lastScore.total}% ({p.lastScore.rating})</span>}</div>
         </div>
-        <Phases refData={refData} phase={p.phase} status={p.status} />
+        {tab !== 'home' && <Phases refData={refData} phases={d.phases} phase={p.phase} status={p.status} />}
         <SubTabs value={tab} tabs={tabs} onChange={setTab} />
+        {tab === 'home' && <ProjectHome d={d} onTab={(t) => setTab((t === 'sprints' && d.method === 'phases' ? 'schedule' : t) as Tab)} />}
+        {tab === 'funding' && <ProjectFunding d={d} />}
+        {tab === 'sprints' && <Sprints d={d} reload={reload} />}
         {tab === 'overview' && <Overview refData={refData} d={d} reload={reload} />}
-        {tab === 'charter' && <Charter refData={refData} d={d} reload={reload} />}
+        {tab === 'charter' && <><Charter refData={refData} d={d} reload={reload} /><MethodCard key={d.method} d={d} reload={reload} /></>}
         {tab === 'wbs' && <WbsEditor refData={refData} d={d} reload={reload} />}
         {tab === 'schedule' && <SchedulePanel refData={refData} d={d} reload={reload} baseline={baseline} setBaseline={setBaseline} />}
         {tab === 'progress' && <ProgressDashboard d={d} />}
@@ -63,12 +67,12 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
     </div>;
 }
 
-function Phases({ refData, phase, status }: { refData: Reference; phase: string; status: string }) {
-    const cur = refData.phases.indexOf(phase), done = status === 'closed';
+function Phases({ refData, phases, phase, status }: { refData: Reference; phases: string[]; phase: string; status: string }) {
+    const cur = phases.indexOf(phase), done = status === 'closed';
     const list = useRef<HTMLOListElement>(null);
     useEffect(() => { const el = list.current?.querySelector<HTMLElement>('[aria-current="step"]'); if (el && list.current) list.current.scrollLeft = el.offsetLeft - 8; }, [phase]);
     return <ol ref={list} className='relative flex gap-1 overflow-x-auto overscroll-x-contain pb-1' aria-label='Project phases'>
-        {refData.phases.map((k, i) => { const past = i < cur || done, now = i === cur && !done; return <li key={k} aria-current={now ? 'step' : undefined}
+        {phases.map((k, i) => { const past = i < cur || done, now = i === cur && !done; return <li key={k} aria-current={now ? 'step' : undefined}
             className={`min-w-[8rem] shrink-0 rounded-lg border px-2 py-1 text-[11px] ${now ? 'border-brand bg-brand/10 font-semibold text-ink' : past ? 'border-line bg-page text-soft' : 'border-dashed border-line text-muted'}`}>{past ? '✓ ' : ''}{i + 1}. {phaseName(refData, k)}</li>; })}
     </ol>;
 }
@@ -95,6 +99,7 @@ function Overview({ refData, d, reload }: { refData: Reference; d: Detail; reloa
     const mine = d.entries.filter((e) => e.actions.some((a) => a.key === 'approve_step'));
     return <div className='space-y-3'>
         {p.returnReason && ['active', 'draft'].includes(p.status) && <Alert tone='warn'>Returned: {p.returnReason}</Alert>}
+        {p.status === 'active' && <Panel title='What this phase needs'><ul className='space-y-1'>{d.checks.map((k) => <li key={k.code} className='flex items-start gap-2 text-sm'>{k.ok ? <CheckCircle2 aria-hidden className='mt-0.5 h-4 w-4 shrink-0 text-brand' /> : <Circle aria-hidden className={`mt-0.5 h-4 w-4 shrink-0 ${k.required ? 'text-danger' : 'text-muted'}`} />}<span className='text-ink'>{k.label}{!k.required && <span className='text-xs text-muted'> (helpful)</span>}</span></li>)}</ul></Panel>}
         <KpiDashboard d={d} />
         {p.gate && <Panel title={`Gate: ${phaseName(refData, p.gate.from)} → ${p.gate.to === 'closed' ? 'project close' : phaseName(refData, p.gate.to)}`} note={`Requested by ${p.gate.requestedByName} on ${fmtDate(p.gate.requestedAt)}`}>{p.gate.note && <p className='text-sm text-ink'>{p.gate.note}</p>}</Panel>}
         {p.charterApproval?.steps?.length ? <Panel title='Charter budget approval' note={p.charterApproval.finance ? `Finance: ${p.charterApproval.finance.byName} · ${p.charterApproval.finance.line}` : undefined}>

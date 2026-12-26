@@ -193,6 +193,8 @@ import { billingRoutes } from './billing';
 import { assetRoutes } from './assets';
 import { astLifecycleRoutes, AST_PROTECTED_METADATA } from './astLifecycle';
 import { astPlanningRoutes } from './astPlanning';
+import { purchaseStartRoutes } from './purchaseStarts';
+import { prjBudgetRoutes } from './prjBudget';
 import { prjIdeaRoutes } from './prjIdeas';
 import { prjPackageRoutes } from './prjPackages';
 import { prjRoutes } from './prj';
@@ -1820,6 +1822,8 @@ export const handler = router(recordWiredRoutes({
     ...assetRoutes,
     ...astLifecycleRoutes,
     ...astPlanningRoutes,
+    ...purchaseStartRoutes,
+    ...prjBudgetRoutes,
     ...prjIdeaRoutes,
     ...prjPackageRoutes,
     ...prjRoutes,

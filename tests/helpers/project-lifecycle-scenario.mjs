@@ -11,8 +11,9 @@ import { PROCUREMENT_UNITS } from '../../backend/procurementUnits.ts';
 import { unitRuleRoutes } from '../../backend/unitRules.ts';
 import { poFinanceRoutes } from '../../backend/poFinance.ts';
 import { prjIdeaRoutes, ideaRules } from '../../backend/prjIdeas.ts';
+import { prjBudgetRoutes } from '../../backend/prjBudget.ts';
 import { prjPackageRoutes, projectReady } from '../../backend/prjPackages.ts';
-import { prjRoutes, projectRoom } from '../../backend/prj.ts';
+import { prjRoutes, projectRoom, projectRooms } from '../../backend/prj.ts';
 import { investmentRoutes } from '../../backend/investmentPurchases.ts';
 import { assetRoutes, activeDictionary } from '../../backend/assets.ts';
 import { getAuthority } from '../../backend/procurementPolicy.ts';
@@ -27,7 +28,7 @@ seed(r + '/structure/DP01', { level: 'department', code: 'DP01', name: 'Packing'
 for (const c of ['CC01', 'WH01', 'WH02']) seed(r + '/structure/' + c, { level: 'cost_center', code: c, name: 'Center ' + c, parentId: 'DP01', status: 'active', attributes: c[0] === 'W' ? { costType: 'WHS' } : {} });
 for (const w of ['WH01', 'WH02']) seed(r + '/warehouses/' + w, { name: w, materialCategoryCodes: ['FAST'], status: 'active' });
 seed('reference/currencies', { ratesUpdatedAt: day(0), items: [{ code: 'KES', name: 'Shilling', unitsPerUsd: 130 }] });
-const PERMS = { CLERK: ['PRJ.view'], HEAD: [], MEM1: ['PRJ.committee'], MEM2: ['PRJ.committee'], CHAIR: ['PRJ.committee', 'PRJ.portfolio'], OWNER: ['PRJ.manage', 'PRJ.view'], TECH: ['PRJ.technical', 'PRJ.view'], FIN: ['PRJ.finance', 'PRJ.view', 'AST.value.view'], SPON: ['PRJ.approve', 'PRJ.view', 'AST.value.approve'], TESTER: ['*'], ASSET: ['AST.view', 'AST.create', 'AST.value.manage', 'AST.value.view'], BOSS: ['PRC.req.approve'], BUYER: ['PRC.req.acknowledge', 'PRC.req.viewall', 'PRC.quotes.view', 'PRC.quotes.manage', 'PRC.po.view', 'PRC.po.manage'], SETUP: ['PRC.setup.view', 'PRC.setup.manage'], STORE: ['PRC.po.view', 'PRC.po.receive', 'PRC.po.viewall', 'INV.receive'], STEWARD: ['PRC.materials.manage'] };
+const PERMS = { CLERK: ['PRJ.view'], HEAD: [], MEM1: ['PRJ.committee'], MEM2: ['PRJ.committee'], CHAIR: ['PRJ.committee', 'PRJ.portfolio'], OWNER: ['PRJ.manage', 'PRJ.view'], TECH: ['PRJ.technical', 'PRJ.view'], FIN: ['PRJ.finance', 'PRJ.view', 'AST.value.view'], SPON: ['PRJ.approve', 'PRJ.view', 'AST.value.approve'], TESTER: ['*'], BUDG: ['PRJ.budget.manage', 'PRJ.budget.view'], ASSET: ['AST.view', 'AST.create', 'AST.value.manage', 'AST.value.view'], BOSS: ['PRC.req.approve'], BUYER: ['PRC.req.acknowledge', 'PRC.req.viewall', 'PRC.quotes.view', 'PRC.quotes.manage', 'PRC.po.view', 'PRC.po.manage'], SETUP: ['PRC.setup.view', 'PRC.setup.manage'], STORE: ['PRC.po.view', 'PRC.po.receive', 'PRC.po.viewall', 'INV.receive'], STEWARD: ['PRC.materials.manage'] };
 for (const p of Object.values(PERMS)) p.push('PRC.case.view', 'PRC.req.raise', 'PRJ.idea');
 for (const u of Object.keys(PERMS)) seed('users/' + u, { orgId: org, firstName: u, email: u + '@x.test', status: 'active', assignments: [{ type: 'primary', nodeId: 'LE01', positionCode: ['BOSS', 'SPON'].includes(u) ? 'ROL_B' : u === 'STEWARD' ? 'ROL_S' : 'ROL_A' }] });
 seed(r + '/positions/ROL_A', { title: 'Clerk', parentCode: 'ROL_B' }); seed(r + '/positions/ROL_B', { title: 'Manager' }); seed(r + '/positions/ROL_S', { title: 'Data steward' });
@@ -53,7 +54,7 @@ const nut = (more) => ({ status: 'approved', categoryCode: 'FAST', subcategoryCo
 seed(r + '/materials/M8', nut({ materialNumber: 'FAST000008', name: 'Lock Nut M8', attributes: { SIZE: '8', GRADE: 'A2' } }));
 seed(r + '/materials/M9', nut({ materialNumber: 'FAST000009', name: 'Lock Nut M9', attributes: { SIZE: '9', GRADE: 'A2' } }));
 
-const routes = { ...procurementRoutes, ...purchaseRequirementRoutes, ...quotationRoutes, ...purchaseOrderRoutes, ...apRoutes, ...unitRuleRoutes, ...poFinanceRoutes, ...prjRoutes, ...prjIdeaRoutes, ...prjPackageRoutes, ...investmentRoutes, ...assetRoutes };
+const routes = { ...procurementRoutes, ...purchaseRequirementRoutes, ...quotationRoutes, ...purchaseOrderRoutes, ...apRoutes, ...unitRuleRoutes, ...poFinanceRoutes, ...prjRoutes, ...prjIdeaRoutes, ...prjBudgetRoutes, ...prjPackageRoutes, ...investmentRoutes, ...assetRoutes };
 const ctx = (uid, body = {}) => ({ uid, orgId: org, role: uid === 'TESTER' ? 'org_super_admin' : 'x', testMode: uid === 'TESTER', bypassed: [], org: snapshot(r), me: snapshot('users/' + uid), permissions: PERMS[uid], directPermissions: PERMS[uid], grants: PERMS[uid].map((p) => ({ source: 'job', permissions: [p], nodeId: 'LE01' })), actor: { uid, email: uid + '@x.test', role: 'x', orgId: org }, meta: { ip: 't', userAgent: 't' }, body, claims: { email: uid + '@x.test' } });
 const call = (path, uid, body) => routes['POST /api/org/' + path][0](ctx(uid, body)), req = (path, uid, body) => call('procurement/req/' + path, uid, body);
 const get = (p) => snapshot(`${r}/${p}`)?.data, R = (id) => get('procurement_requirements/' + id);
@@ -65,7 +66,7 @@ seed(lib + '/parts/TAXONOMY', pack({ groups: [{ code: 'G1', name: 'Plant' }], ca
 seed(lib + '/parts/CLASSES-PLT', pack([{ code: 'PRESS', name: 'Nut press', categoryCode: 'PLT', groupCode: 'G1', attributes: ['ATT-IDN-001'] }]));
 const base2 = await getAuthority(org), band = (from, to, levels) => ({ ...base2.approval[0], from, to, approvers: levels.length, levels });
 seed(r + '/procurement_setup/authority', { ...base2, levels: base2.levels.map((l) => ({ ...l, positionCode: 'ROL_B' })), approval: [band(0, 200_000, ['L2']), band(200_000, null, ['L2', 'L3'])], version: 1 });
-PERMS.BOSS.push('PRJ.approve', 'AST.value.approve');
+PERMS.BOSS.push('PRJ.approve', 'AST.value.approve', 'PRJ.budget.approve'); PERMS.SPON.push('PRJ.budget.approve'); PERMS.ASSET.push('AST.disposal.manage'); PERMS.HEAD.push('AST.view');
 const idea = (path, uid, body) => call('prj/ideas/' + path, uid, body), act = (uid, id, action, more = {}) => idea('act', uid, { id, action, confirm: true, ...more }), I = (id) => get('prj_ideas/' + id), text = 'Written with enough words to be understood';
 // ----- The rules -----
 assert.deepEqual([sizeOf(500_000, [], DEFAULT_RULES), sizeOf(5_000_000, [], DEFAULT_RULES), sizeOf(500_000, ['safety'], DEFAULT_RULES), sizeOf(30_000_000, [], DEFAULT_RULES)], ['small', 'medium', 'large', 'large']);
@@ -114,7 +115,22 @@ await act('OWNER', id, 'submit_case'); await act('TECH', id, 'technical_ok', { n
 assert.equal(I(id).status, 'approval');
 await assert.rejects(() => act('FIN', id, 'approve'), /took part/);
 let last; for (let i = 0; i < 4 && I(id).status === 'approval'; i++) last = await act(i ? 'BOSS' : 'SPON', id, 'approve');
-const pid = last.projectId, prj = () => get('prj_projects/' + pid);
+assert.equal(I(id).status, 'funding'); assert.equal((await listDocs(r + '/prj_projects')).length, 0, 'nothing opens without budget');
+
+// ----- The yearly budget, and the money of this project -----
+const bud = (path, uid, body = {}) => call('prj/budget/' + path, uid, body), fyNow = new Date().getUTCFullYear(), qNow = Math.floor(new Date().getUTCMonth() / 3), q4 = (v) => [0, 0, 0, 0].map((_, i) => (i === qNow ? v : 0)), B = (y = fyNow) => get('prj_budgets/FY' + y), Q = (x) => get('prj_budget_requests/' + x);
+const ask1 = (uid, kind, data, more = {}) => bud('request', uid, { kind, data, why: text, confirm: true, fy: fyNow, ...more }), ok = (uid, x, more = {}) => bud('act', uid, { id: x, action: 'approve', confirm: true, ...more });
+const through = async (x, first = []) => { let out; for (const u of [...first, 'SPON', 'BOSS']) if (Q(x).status === 'open') out = await ok(u, x); return out; };
+await assert.rejects(() => ask1('OWNER', 'allocation', { id, years: [{ fy: fyNow, quarters: q4(1_090_000) }] }), /no approved project budget/);
+await assert.rejects(() => ask1('CLERK', 'total', { amount: 50_000, reserve: 5_000, currency: 'USD', rates: { KES: 100 } }), /budget manager/);
+await assert.rejects(() => ask1('BUDG', 'total', { amount: 50_000, reserve: 5_000, currency: 'USD', rates: {} }), /rate of KES/);
+const t1 = (await ask1('BUDG', 'total', { amount: 50_000, reserve: 5_000, currency: 'USD', rates: { KES: 100 } })).id; assert.match(t1, /^BUD_\d{4}_000001$/); assert.equal(Q(t1).amount, 5_000_000);
+await assert.rejects(() => ok('BUDG', t1), /asked for this/); await assert.rejects(() => ok('SPON', t1), /Waits for finance|not found/); assert.equal(B(), undefined);
+await through(t1, ['FIN']); assert.deepEqual([B().nodes.org, B().currency], [{ amount: 50_000, reserve: 5_000 }, 'USD']);
+await assert.rejects(() => ask1('OWNER', 'allocation', { id, years: [{ fy: fyNow, quarters: q4(900_000) }] }), /approved budget is 1,090,000/);
+const a1 = (await ask1('OWNER', 'allocation', { id, years: [{ fy: fyNow, quarters: q4(1_090_000) }] })).id; await assert.rejects(() => ask1('OWNER', 'allocation', { id, years: [{ fy: fyNow, quarters: q4(1_090_000) }] }), /already asks/);
+last = await through(a1, ['BUDG']); assert.equal(last.result.projectId, I(id).projectId);
+const pid = last.result.projectId, prj = () => get('prj_projects/' + pid); assert.deepEqual([B().allocs[pid].quarters, Q(a1).status], [q4(1_090_000), 'approved']);
 assert.equal(I(id).status, 'approved'); assert.deepEqual([prj().status, prj().phase, prj().budget.base, prj().budget.contingency, prj().sponsor.uid, prj().manager.uid], ['active', 'initiation', 1_090_000, 90_000, 'SPON', 'OWNER']);
 assert.deepEqual(prj().wbs.map((w) => [w.code, w.budget]), [['1', 700_000], ['1.1', 600_000], ['1.2', 100_000], ['2', 150_000], ['2.1', 150_000], ['3', 50_000], ['3.1', 50_000], ['4', 100_000]]);
 await idea('open-project', 'CLERK', { id }); assert.equal((await listDocs(r + '/prj_projects')).length, 1, 'the project is opened once');
@@ -187,9 +203,38 @@ for (const k of ['prj.idea', 'prj.package', 'prj.asset_request', 'prj.cost_share
 const solo = (await idea('save', 'TESTER', { idea: { ...raw, title: 'A trial of the process', estimate: 1000, risks: [] } })).id; assert.equal(I(solo).testRecord, true);
 await act('TESTER', solo, 'submit'); await act('TESTER', solo, 'head_confirm'); await act('TESTER', solo, 'score', { marks, note: text }); await act('TESTER', solo, 'promote', { ownerUid: 'TESTER' });
 await idea('case', 'TESTER', { id: solo, case: { ...theCase, managerUid: 'TESTER' } }); await act('TESTER', solo, 'submit_case'); await act('TESTER', solo, 'finance_ok', { note: text, line: 'TEST', inBudget: 'yes' });
-let t; while (I(solo).status === 'approval') t = await act('TESTER', solo, 'approve'); assert.equal(get('prj_projects/' + t.projectId).testRecord, true);
+while (I(solo).status === 'approval') await act('TESTER', solo, 'approve'); assert.equal(I(solo).status, 'funding');
+const alone = async (kind, data) => { const x = (await ask1('TESTER', kind, data, { test: true })).id; let y; while (Q(x).status === 'open') y = await ok('TESTER', x); return y; }, kept = JSON.stringify(B());
+await alone('total', { amount: 2_000_000, reserve: 0, currency: 'KES', rates: {} }); const t = await alone('allocation', { id: solo, years: [{ fy: fyNow, quarters: q4(990_000) }] });
+assert.equal(get('prj_projects/' + t.result.projectId).testRecord, true); assert.equal(JSON.stringify(B()), kept, 'a test never touches the real budget'); assert.equal(get('prj_budgets/TEST_FY' + fyNow).allocs[t.result.projectId].name, 'A trial of the process');
 const real = (await idea('save', 'CLERK', { idea: raw })).id; await act('CLERK', real, 'submit');
 await assert.rejects(() => act('TESTER', real, 'head_confirm'), /Waits for HEAD/, 'test mode never skips a step of a real idea');
+
+// ----- Every budget request: its own number, its own path -----
+const other2 = (await idea('save', 'CLERK', { idea: { ...raw, title: 'Second small line', risks: [] } })).id; seed(r + '/prj_ideas/' + other2, { ...I(other2), status: 'case', owner: { uid: 'OWNER', name: 'OWNER' } });
+const early = { id: other2, mode: 'work', lines: [svc('Reserve the long delivery press', 50_000)] }, e1 = (await ask1('OWNER', 'early', early)).id; assert.match(e1, /^ERL/);
+const e2 = await through(e1, ['FIN']); assert.deepEqual([I(other2).early.amount, R(e2.result.requirementId).status, B().holds[e1].amount], [50_000, 'approved', 500]);
+const n1 = (await ask1('OWNER', 'unbudgeted', { id: pid, amount: 40_000, emergency: true })).id; assert.equal(Q(n1).steps[0].key, 'need'); for (const u of ['SPON', 'FIN', 'BOSS']) await ok(u, n1);
+assert.deepEqual([Q(n1).status, Q(n1).data.emergency, B().nodes.org.reserve, B().allocs[pid].quarters[qNow]], ['approved', true, 4_600, 1_130_000]); assert.equal((await listDocs(r + '/prj_entries')).map((x) => x.data).filter((x) => x.type === 'change' && x.data.budgetRef === n1).length, 1);
+const acq = (await ask1('CLERK', 'acquisition', { idea: { ...raw, title: 'A second lathe', estimate: 100_000 } })).id; await ok('HEAD', acq); const a2 = await through(acq, ['FIN']);
+assert.deepEqual([I(a2.result.ideaId).status, I(a2.result.ideaId).head.byName, B().holds[acq].ideaId], ['committee', 'HEAD', a2.result.ideaId]);
+await act('CHAIR', a2.result.ideaId, 'cancel', { note: text }); assert.equal(B().holds[acq], undefined, 'money kept for a cancelled idea returns');
+const homeView = await bud('home', 'BUDG'); assert.deepEqual([homeView.projects.map((x) => x.id), homeView.view.org.amount], [[pid], 50_000]); assert.equal((await bud('home', 'CLERK')).levels.length, 0, 'others see no budget');
+assert.equal((await projectRooms(org, pid)).hasBudget, true);
+// Next year: its money can be taken early, a shift needs the owner of the money, and the year is closed by the rule.
+await through((await ask1('BUDG', 'total', { amount: 20_000, reserve: 0, currency: 'USD', rates: { KES: 100 } }, { fy: fyNow + 1 })).id, ['FIN']);
+const spare = 'PRJ_' + fyNow + '_000777'; seed(r + '/prj_projects/' + spare, { ...prj(), name: 'Older project', source: {}, studyIdea: '', wbs: [], funding: null, budget: { base: 300_000, contingency: 0 } });
+assert.deepEqual((await bud('home', 'BUDG')).toFund.map((x) => x.id), [spare]); await assert.rejects(() => pk('act', 'OWNER', { id: kid, action: 'submit', confirm: true }));
+assert.equal((await projectRooms(org, spare)).funded, 0, 'an open project without budget buys nothing new');
+await through((await ask1('BUDG', 'allocation', { id: spare, years: [{ fy: fyNow, quarters: q4(100_000) }, { fy: fyNow + 1, quarters: [200_000, 0, 0, 0] }] })).id); assert.equal((await projectRooms(org, spare)).funded, 100_000);
+await through((await ask1('OWNER', 'early', { id: spare, mode: 'year', amount: 50_000 })).id, ['FIN']); assert.equal((await projectRooms(org, spare)).funded, 150_000);
+const sh = (await ask1('BUDG', 'shift', { from: { project: spare }, to: { level: 'org' }, amount: 300 })).id; assert.deepEqual([Q(sh).steps[0].key, Q(sh).steps[0].uids], ['giver', ['SPON']]); for (const u of ['SPON', 'FIN', 'BOSS']) await ok(u, sh);
+assert.deepEqual([B().allocs[spare].quarters[qNow], (await projectRooms(org, spare)).working], [70_000, 270_000]);
+if (qNow === 3) { const yc = (await ask1('BUDG', 'close', { extra: { [spare]: 20_000 } })).id; await through(yc, ['FIN']); assert.deepEqual([B().closed, B(fyNow + 1).allocs[spare].carriedIn, B().allocs[spare].returned], [true, 20_000, 100_000]); }
+// Disposal: the asset team plans it, and the record opens in Asset Management.
+const ds = (await ask1('HEAD', 'disposal', { tags: [plan.tags[1]] })).id; assert.deepEqual(Q(ds).steps.map((x) => x.key), ['assets', 'finance']); const ways = (await bud('get', 'ASSET', { id: ds })).methods;
+await assert.rejects(() => ok('ASSET', ds, { plan: { method: 'x' } }), /disposed of/); await ok('ASSET', ds, { plan: { method: ways[0].code, date: d(5), value: 100_000, proceeds: 90_000, costs: 1_000 } }); assert.equal(Q(ds).steps.at(-1).key, 'level');
+const dsp = await through(ds, ['FIN']); assert.match(dsp.result.opened[0].code, /^DSP_/); assert.equal(dsp.problem, '');
 const other = (status) => scopeElsewhere([{ id: 'A', status, lots: [{ covers: ['equipment'] }], notNeeded: { it: 'Not in this project' } }], 'B');
 assert.deepEqual(other('released'), { equipment: 'In another package', it: 'Not in this project' }, 'a further package asks only for what is not settled yet'); assert.deepEqual(other('draft'), {}); assert.deepEqual(other('cancelled'), {});
 console.log('project lifecycle scenario passed');

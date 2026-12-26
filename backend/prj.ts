@@ -1,5 +1,6 @@
 import { isTest, testMark } from './testRecords';
 import { GROUPS, readCase } from '../src/shared/projectIdeas';
+import { asMethod, cleanAgile, phaseAfter, phasesFor, readAgile, suggestMethod } from '../src/shared/projectMethod';
 // ---------------------------------------------------------------------------
 // Project Management (PRJ) routes.
 //
@@ -29,7 +30,7 @@ import { orgUsers } from './org';
 import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
 import { baselineVariance, cpm, earnedValue, makeBaseline, resourceLoad, type Baseline } from './astProjectsModel';
 import {
-    AST_STAGE_OF_PHASE, DEFAULT_CONTRACTOR_WEIGHTS, DEFAULT_WEIGHTS, PERM, PRICES_OPEN, PRJ_ID, PRJ_LIST_KEYS, PRJ_PHASES, RATING, SPEC_BY_TYPE, nextPhase, phaseIndex, prjNumber,
+    AST_STAGE_OF_PHASE, DEFAULT_CONTRACTOR_WEIGHTS, DEFAULT_WEIGHTS, PERM, PRICES_OPEN, PRJ_ID, PRJ_LIST_KEYS, PRJ_PHASES, RATING, SPEC_BY_TYPE, phaseIndex, prjNumber,
     type ActionSpec, type PrjPerm, type RegisterSpec,
 } from './prjSpec';
 import {
@@ -294,9 +295,9 @@ export async function createProjectFromIdea(ctx: OrgContext, id: string, ideaId:
     if (study > 0) wbs.push({ code: String(groups.length + 1), name: 'Studies before approval', discipline: discipline('DE'), parent: '', budget: study, owner: '' });
     const pick = c.options[c.chosen];
     await commit(ctx, path, null, {
-        name: str(d.title), description: str(d.proposal), nodeId: str(d.nodeId), nodeCode: str(d.nodeCode), nodeName: str(d.nodeName), nodePath: `${str(d.nodeCode)} ${str(d.nodeName)}`.trim(), currency: str(d.currency), size: str(d.size), assets: d.assets === true,
+        name: str(d.title), description: str(d.proposal), nodeId: str(d.nodeId), nodeCode: str(d.nodeCode), nodeName: str(d.nodeName), nodePath: `${str(d.nodeCode)} ${str(d.nodeName)}`.trim(), currency: str(d.currency), size: str(d.size), assets: d.assets === true, risks: (Array.isArray(d.risks) ? d.risks : []) as Plain, kind: str(d.kind), method: c.method || suggestMethod(d.kind, str(d.size)), agile: { items: [], sprints: [] },
         ...testMark(ctx, false, d), source: { kind: 'idea', id: ideaId }, phase: 'initiation', status: 'active', phaseDates: { initiation: { start: today() } },
-        budget: { base: n(b.total), contingency: n(b.contingency), line: str(o(o(d.approval).finance).line) }, studyIdea: study > 0 ? ideaId : '',
+        budget: { base: n(b.total), contingency: n(b.contingency), line: str(o(o(d.approval).finance).line) }, studyIdea: study > 0 ? ideaId : '', funding: (d.funding ?? null) as Plain,
         charter: { objectives: c.need, scope: `${pick ? `Chosen option: ${pick.name}. ` : ''}${c.solution}`.slice(0, 4000), outOfScope: c.outOfScope, deliverables: c.costs.map((x) => rules.scope.find((y) => y.code === x.code)?.label ?? x.code).join('\n').slice(0, 3000),
             successCriteria: c.benefits.map((x) => `${x.code} ${x.description}${x.target !== null ? `: ${x.target} ${x.unit}` : ''}`).join('\n').slice(0, 2000), constraints: c.technical.conditions, assumptions: '', governance: `Sponsor and project manager as approved with the business case. ${c.afterwards}`.slice(0, 2000), start: c.start, finish: c.finish },
         sponsor: who(c.sponsorUid), manager: who(c.managerUid), team: [], wbs, schedule: { tasks: [] }, baselines: [], checklist: {}, gates: [], createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: nowIso(),
@@ -339,14 +340,23 @@ export async function projectToBuyFor(ctx: OrgContext, id: string, exceptRequire
 }
 
 /** The same amount for a requirement already raised, whoever asks. Null when the project is not active. */
-export async function projectRoom(orgId: string, id: string, exceptRequirement: string): Promise<number | null> {
+export async function projectRoom(orgId: string, id: string, exceptRequirement: string): Promise<number | null> { const r = await projectRooms(orgId, id, exceptRequirement); return r ? Math.min(r.working, r.funded) : null; }
+/** Two limits: the approved budget of the project, and the part of the yearly budget that is released by today. */
+export async function projectRooms(orgId: string, id: string, exceptRequirement = ''): Promise<{ working: number; funded: number; hasBudget: boolean } | null> {
     const doc = PRJ_ID.test(id) ? await getDoc(projPath(orgId, id)) : null;
     if (!doc || str(doc.data.status) !== 'active') return null;
     const [all, { boughtFor }] = await Promise.all([entriesOf(orgId, id), import('./investmentPurchases')]), had = await boughtFor(orgId, 'project', id), v = budgetView(doc.data, all);
-    return r2v(Math.max(0, v.working - v.committed - v.otherActual - v.pendingContracts - had.requirements.filter((r) => !r.ordered && r.id !== exceptRequirement).reduce((s, r) => s + r.budget, 0)));
+    const used = v.committed + v.otherActual + v.pendingContracts + had.requirements.filter((r) => !r.ordered && r.id !== exceptRequirement).reduce((s, r) => s + r.budget, 0), money = await (await import('./prjBudget')).fundingOf(orgId, doc);
+    return { working: r2v(Math.max(0, v.working - used)), funded: r2v(Math.max(0, money.released - used)), hasBudget: money.funded };
 }
 
 export async function projectBudget(orgId: string, doc: Doc) { return budgetView(doc.data, await entriesOf(orgId, doc.id)); }
+/** An approved budget request raised or lowered what this project may spend. It shows as an approved change, once. */
+export async function changeFromBudget(ctx: OrgContext, id: string, cost: number, why: string, ref: string): Promise<void> {
+    if ((await entriesOf(ctx.orgId, id)).some((e) => e.type === 'change' && str(e.data.budgetRef) === ref)) return;
+    const lists = await prjLists(), now = nowIso(), type = lists.prjChangeTypes.find((x) => x.selectable && /budget|cost/i.test(x.label)) ?? lists.prjChangeTypes.find((x) => x.selectable);
+    await writeEntry(ctx, id, { id: '', projectId: id, type: 'change', code: await newCode(ctx.orgId, id, 'CHG'), status: 'approved', data: { changeType: type?.code ?? '', title: `Budget ${cost < 0 ? 'given' : 'received'}, ${ref}`, wbs: '', description: why, cost, days: 0, contingency: false, budgetRef: ref }, createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: now, updatedBy: ctx.uid, updatedAt: now, approval: { via: ref } }, null, 'approved', `${ref}: ${cost}`);
+}
 /** The sponsor releases part of the contingency approved with the project. It shows as an approved change request. */
 export async function drawContingency(ctx: OrgContext, doc: Doc, cost: number, why: string): Promise<void> {
     const lists = await prjLists(), now = nowIso(), type = lists.prjChangeTypes.find((x) => x.selectable && /budget|cost/i.test(x.label)) ?? lists.prjChangeTypes.find((x) => x.selectable);
@@ -373,7 +383,8 @@ async function projectView(ctx: OrgContext, doc: Doc, baselineCode = '') {
     });
     const ready = str(o(d.source).kind) === 'idea' && ['initiation', 'handover'].includes(str(d.phase)) ? await (await import('./prjPackages')).projectReady(ctx.orgId, doc.id) : {};
     const sourced = str(d.phase) === 'sourcing' && (await (await import('./investmentPurchases')).boughtFor(ctx.orgId, 'project', doc.id)).quotations.some((q) => !!q.recommended);
-    const checks = gateChecks({ ...d, sourced, ...ready }, all, lists, t);
+    const funding = await (await import('./prjBudget')).fundingOf(ctx.orgId, doc);
+    const checks = gateChecks({ ...d, sourced, ...ready, ...(str(d.phase) === 'initiation' ? { funded: funding.funded } : {}) }, all, lists, t);
     const s = str(d.status);
     const gate = projectGateCheck(ctx, d, rt.approve), fin = projectFinanceCheck(ctx, d), rst = projectRestoreCheck(ctx, d, rt.approve);
     const test = ctx.testMode === true;
@@ -394,11 +405,14 @@ async function projectView(ctx: OrgContext, doc: Doc, baselineCode = '') {
         proposeScore: flag(rt.manage && rt.onTeam && live, rt.manage && live),
     };
     const scoreFlags = Object.fromEntries(all.filter((e) => e.type === 'scorecard').map((e) => [e.code, scoreCheck(ctx, e, d, rt.score)]));
-    const promised = await benefitsOf(ctx, d), bens = promised?.list ?? [];
+    const promised = await benefitsOf(ctx, d), bens = promised?.list ?? [], kpis = projectKpis(d, all, lists, t), hse = hseStats(all, lists, t), quality = qualityStats(all), compliance = complianceStats(all, t), method = asMethod(d.method);
+    const phaseLabel = (k: string) => lists.prjPhases.find((x) => x.code === `PPH-0${PRJ_PHASES.indexOf(k as (typeof PRJ_PHASES)[number]) + 1}`)?.label ?? k;
+    const home = await (await import('./prjHome')).projectHome(ctx.orgId, doc, ctx.uid, all, { checks, can: can2, evm, budget, hse, quality, compliance, tasks: kpis.progress.tasks, milestones: kpis.progress.milestones, highRisks: kpis.risk.high }, funding, phaseLabel, (e) => entryApproverCheck(ctx, e, rt.approve).ok);
     return {
+        home, funding, method, phases: phasesFor(method), agile: readAgile(d.agile),
         project: { id: doc.id, ...d, history: objs(d.history).slice(-150) }, entries, budget, schedule, evm, resources, checks, rights: rt, can: can2, scoreFlags,
-        hse: hseStats(all, lists, t), quality: qualityStats(all), compliance: complianceStats(all, t), myUid: ctx.uid, testMode: test,
-        kpi: (() => { const k = projectKpis(d, all, lists, t); return { groups: k.groups, health: k.health, progress: k.progress, risk: k.risk, nearMiss: k.nearMiss }; })(),
+        hse, quality, compliance, myUid: ctx.uid, testMode: test,
+        kpi: { groups: kpis.groups, health: kpis.health, progress: kpis.progress, risk: kpis.risk, nearMiss: kpis.nearMiss },
         closure: closureStats(all, t), cost: costView(d, all, t),
         benefits: promised ? bens.map((b) => ({ code: str(b.code), description: str(b.description), status: str(b.status), target: b.target, actual: b.actual, unit: str(b.unit) })) : null,
         contracts: all.filter((e) => e.type === 'contract').map((c) => ({ ...contractView(c, all), title: str(c.data.title), vendor: str(c.data.vendor), status: c.status, parent: str(c.data.parent) })),
@@ -530,7 +544,7 @@ export const prjRoutes = {
     'POST /api/org/prj/portfolio': [
         orgRoute('org.prj.portfolio', 'PRJ.view', async (ctx) => {
             requirePrj(ctx);
-            const [docs, lists, users] = await Promise.all([listDocs(`${root(ctx.orgId)}/prj_projects`), prjLists(), orgUsers(ctx.orgId)]);
+            const { booksOf } = await import('./prjBudget'), { allocatedTo } = await import('../src/shared/projectBudget'), { unitsOf } = await import('./finCore'), [docs, lists, users, ideas, real, tests, units] = await Promise.all([listDocs(`${root(ctx.orgId)}/prj_projects`), prjLists(), orgUsers(ctx.orgId), listDocs(`${root(ctx.orgId)}/prj_ideas`), booksOf(ctx.orgId, false), booksOf(ctx.orgId, true), unitsOf(ctx.orgId)]), seen = await viewScope(ctx);
             const t = today();
             const nameById = new Map(users.map((u) => [u.id, `${str(u.data.firstName)} ${str(u.data.lastName)}`.trim() || str(u.data.email)]));
             type PRow = { [k: string]: unknown; live: boolean; health: number | null; phase: string; working: number; committed: number; actual: number; forecast: number; tasks: { total: number; overdue: number; completed: number; inProgress: number };
@@ -547,7 +561,7 @@ export const prjRoutes = {
                 const first = (await benefitsOf(ctx, d))?.scores, value = first?.value || null, urgency = first?.urgency || null;
                 const lastRpt = all.filter((e) => e.type === 'report').sort((a, b2) => str(a.data.periodEnd).localeCompare(str(b2.data.periodEnd))).pop();
                 const red = k.groups.flatMap((g) => g.kpis).filter((kp) => kp.rating === 'bad').map((kp) => kp.label);
-                projects.push({ id: x.id, name: str(d.name), phase: str(d.phase), status: str(d.status), manager: str(o(d.manager).name), currency: str(d.currency), health: k.health, rag: str(lastRpt?.data.overall),
+                projects.push({ id: x.id, nodeId: str(d.nodeId), kind: str(d.kind), method: asMethod(d.method), size: str(d.size), allocated: allocatedTo((isTest(d) ? tests : real).list, x.id), start: str(o(d.charter).start), finish: str(o(d.charter).finish), test: isTest(d), name: str(d.name), phase: str(d.phase), status: str(d.status), manager: str(o(d.manager).name), currency: str(d.currency), health: k.health, rag: str(lastRpt?.data.overall),
                     working: b.working, committed: b.committed, actual: b.actual, forecast: b.forecast, variance: r2v(b.working - b.forecast), percent: k.evm?.percentComplete ?? 0, spi: k.evm?.spi ?? null, cpi: k.evm?.cpi ?? null,
                     tasks: k.progress.tasks, milestonesOverdue: k.progress.milestones.overdue, openRisks: k.risk.open, highRisks: k.risk.high, ltifr: hseStats(all, lists, t).ltifr, nearMisses: k.nearMiss.nearMisses,
                     actionsOpen: all.filter((e) => e.type === 'action' && ['open', 'done'].includes(e.status)).length, actionsOverdue: all.filter((e) => e.type === 'action' && e.status === 'open' && str(e.data.due) < t).length,
@@ -574,6 +588,8 @@ export const prjRoutes = {
             const live = projects.filter((p) => p.live);
             const sum = (f: (p: PRow) => number) => r2v(live.reduce((a, p) => a + f(p), 0));
             return {
+                nodes: Array.from(units.values()).filter((u) => u.status !== 'inactive' && ['group', 'legal_entity', 'site', 'department', 'cost_center'].includes(u.level)).map((u) => ({ id: u.id, parentId: units.has(u.parentId) ? u.parentId : '', level: u.level, code: u.code, name: u.name })),
+                ideas: ideas.filter((i) => !['draft', 'approved', 'rejected', 'cancelled'].includes(str(i.data.status)) && (seen === 'all' || seen.has(str(i.data.nodeId)))).map((i) => ({ id: i.id, title: str(i.data.title), status: str(i.data.status), nodeId: str(i.data.nodeId), value: n(o(i.data.budget).total) || n(i.data.estimate), currency: str(i.data.currency), since: str(i.data.updatedAt) })),
                 projects, totals: { projects: projects.length, live: live.length, working: sum((p) => p.working), committed: sum((p) => p.committed), actual: sum((p) => p.actual), forecast: sum((p) => p.forecast),
                     tasks: sum((p) => p.tasks.total), tasksOverdue: sum((p) => p.tasks.overdue), tasksDone: sum((p) => p.tasks.completed), tasksInProgress: sum((p) => p.tasks.inProgress), milestonesOverdue: sum((p) => p.milestonesOverdue),
                     highRisks: sum((p) => p.highRisks), actionsOpen: sum((p) => p.actionsOpen), actionsOverdue: sum((p) => p.actionsOverdue), nearMisses: sum((p) => p.nearMisses), pendingApprovals: sum((p) => p.pendingApprovals),
@@ -660,6 +676,19 @@ export const prjRoutes = {
                 const cl = o(d.checklist);
                 next = { ...d, checklist: { ...cl, [phase]: { ...o(cl[phase]), [code]: { done, note: ev.slice(0, 300), by: ctx.uid, byName: nameOf(ctx), at: nowIso() } } } };
                 note = `${done ? 'completed' : 'reopened'} ${code}: ${ev}`;
+            } else if (what === 'sprints') {
+                if (!view.can.editPlan.ok && !(view.rights.onTeam && str(d.status) === 'active')) throw new HttpError(403, 'The project team keeps the work items and the sprints.');
+                override = !view.rights.onTeam && view.can.editPlan.override;
+                if (asMethod(d.method) === 'phases') throw new HttpError(409, 'This project runs in phases. Change its method first.');
+                let agile; try { agile = cleanAgile(ctx.body.agile, readAgile(d.agile), today()); } catch (e) { return bad(e); }
+                next = { ...d, agile: agile as unknown as Plain }; note = `${agile.items.length} items, ${agile.sprints.length} sprints`;
+            } else if (what === 'method') {
+                if (!view.can.editPlan.ok) throw new HttpError(403, 'Only the project manager changes the method.');
+                override = view.can.editPlan.override;
+                const method = asMethod(ctx.body.method); note = reasonOf(ctx.body, 'Give the reason for the change');
+                if (str(d.size) === 'large' && method === 'sprints') throw new HttpError(409, 'A large project keeps its phases and gates. Choose phases and sprints.');
+                if (!phasesFor(method).includes(str(d.phase))) throw new HttpError(409, 'The project is in a phase that this method does not have.');
+                next = { ...d, method, agile: d.agile ?? { items: [], sprints: [] } };
             } else throw new HttpError(400, 'Unknown change.');
             await commit(ctx, path, doc, next, `${what} updated`, note, override);
             await record(ctx, `project.${what}`, `${doc.id} ${str(d.name)}`, note, override);
@@ -1084,12 +1113,12 @@ export const prjRoutes = {
                 }
             } else if (act === 'request_gate') {
                 need(c.requestGate, 'Gates are requested by the project manager.');
-                const missing = view.checks.filter((x) => !x.ok);
+                const missing = view.checks.filter((x) => x.required && !x.ok);
                 if (missing.length && !bypass(ctx, 'prj.gate.readiness')) throw new HttpError(409, `Not ready: ${missing.map((x) => x.label).join('; ')}.`);
                 if (missing.length) override = true;
                 confirmed(ctx.body, 'Confirm the phase is complete and the evidence is in MEMS.');
                 note = str(ctx.body.note).slice(0, 400);
-                const to = nextPhase(phase) ?? 'closed';
+                const to = phaseAfter(asMethod(d.method), phase) ?? 'closed';
                 await save({ status: 'gate_review', gate: { from: phase, to, requestedBy: ctx.uid, requestedByName: nameOf(ctx), requestedAt: now, note, atVersion: n(d.version), checks: view.checks as unknown as Plain } }, `requested gate ${phase} → ${to}`, note);
             } else if (act === 'withdraw_gate') {
                 need(c.withdrawGate, 'Only the person who requested the gate can withdraw it.');

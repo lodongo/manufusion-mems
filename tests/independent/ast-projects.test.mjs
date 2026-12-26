@@ -162,6 +162,6 @@ test('owner rights end after the idea; roles, separation of duties, override and
     const adapters = readFileSync(new URL('../../backend/workflowAdapters.ts', import.meta.url), 'utf8');
     assert.match(adapters, /restore_pending/);
     const picker = readFileSync(new URL('../../src/org/astProjects/Pickers.tsx', import.meta.url), 'utf8');
-    assert.match(picker, /Starts at the highest level you can view/);
+    assert.match(picker, /value \? pathTo\(value\)\.slice\(0, -1\) : down\(\[\]\)/); // starts at the top and opens a level with one way down
     assert.match(picker, /const pick = \(id: string\) => \{ onChange\(id\); setOpen\(false\); \}/, 'the cost center list closes once a cost center is chosen');
 });

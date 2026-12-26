@@ -19,7 +19,7 @@ const ROUTES: Array<[RegExp, string]> = [
     [/^inventory_pending_pos\/(PO\d+(?:-V\d+)?)/, 'PO'], [/^procurement_agreements\/([A-Za-z0-9_-]+)/, 'PA'], [/^procurement_vendors\/(VND[A-Za-z0-9_-]+)/, 'VEN'], [/^service_terms\/(STM_\d{8})/, 'STM'], [/^service_jobs\/(SJB_\d{8})/, 'SJB'], [/^goods_checks\/(QIN_\d+)/, 'QIN'], [/^supplier_returns\/(RTV_\d+)/, 'RTV'], [/^emergency_purchases\/(EMG_\d+)/, 'EMG'], [/^petty_cash\/(PCV_\d+)/, 'PCV'],
     [/^fin_ap\/invoices\/([A-Za-z0-9_-]+)/, 'INV'], [/^fin_ap\/payments\/([A-Za-z0-9_-]+)/, 'PAY'], [/^fin_advances\/(ADV_\d+)/, 'ADV'], [/^fin_advances\/(SCN_\d+)/, 'SCN'],
     [/^stock_transfers\/(TRF\d{8})/, 'TRF'], [/^production_(?:orders|issue)\/(MO\d{8})/, 'MO'],
-    [/^work_requests\/(WR\d+)/, 'WR'], [/^work_orders\/(WO\d{8}(?:_\d+)?)/, 'WO'], [/^prj_ideas\/(IDEA_\d{4}_\d+)/, 'ACQ'], [/^prj_projects\/([A-Z]+_\d{4}_\d+)/, 'PRJ'], [/^assets\/([A-Za-z0-9_-]{3,})/, 'AST'],
+    [/^work_requests\/(WR\d+)/, 'WR'], [/^work_orders\/(WO\d{8}(?:_\d+)?)/, 'WO'], [/^prj_ideas\/(IDEA_\d{4}_\d+)/, 'ACQ'], [/^prj_budget\/((?:BUD|DIV|ALC|SHF|ERL|NBR|ACR|DSR|YCL)_\d{4}_\d+)/, 'BRQ'], [/^prj_projects\/([A-Z]+_\d{4}_\d+)/, 'PRJ'], [/^assets\/([A-Za-z0-9_-]{3,})/, 'AST'],
 ];
 export function recordOf(path: string): { type: string; id: string } | null {
     for (const [re, type] of ROUTES) { const m = re.exec(path); if (m) return { type, id: m[1] }; }

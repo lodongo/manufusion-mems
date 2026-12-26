@@ -10,6 +10,8 @@ import ProjectView, { ProjectStatus } from './ProjectView';
 import { PortfolioDashboard } from './Dashboards';
 import Ideas from './Ideas';
 import IdeaSetup from './IdeaSetup';
+import Budget from './Budget';
+import BudgetSetup from './BudgetSetup';
 import { PRJ_SUBMODULES } from './submodules';
 import { loadProjects, loadReference, phaseName, prjCall, usable, type Reference, type Row } from './types';
 
@@ -19,6 +21,7 @@ import { loadProjects, loadReference, phaseName, prjCall, usable, type Reference
 
 export default function ProjectManagement({ submodule, selected }: { submodule: string; selected?: string }) {
     // Every employee may raise an idea, so this page asks for no right to projects.
+    if (submodule === 'prj_budget') return <Budget id={selected} />;
     return submodule === 'prj_ideas' ? <Ideas id={selected} /> : <Projects submodule={submodule} selected={selected} />;
 }
 function Projects({ submodule, selected }: { submodule: string; selected?: string }) {
@@ -37,8 +40,8 @@ function Projects({ submodule, selected }: { submodule: string; selected?: strin
         else body = <Register key={key} refData={ref} onOpen={setOpen} />;
     }
     const flush = submodule === 'prj_projects' && !open && !!ref;
-    return <Screen title={`Project Management · ${title}`} subtitle='ISO 21502 · FIDIC 2017 · ISO 31000 · ISO 45001 · ISO 9001' actions={actions} bodyFlush={flush} onBack={open ? () => setOpen(null) : undefined}>
-        {refQ.loading && !ref ? <Spinner /> : refQ.error || !ref ? <Alert tone='error'>{refQ.error || 'Could not load Project Management.'}</Alert> : <>{!ref.metadataLoaded && !open && submodule !== 'prj_projects' && <Alert tone='info'>Some lists use the MEMS defaults until MEMS admin loads the Project Management metadata.</Alert>}{body}</>}
+    return <Screen title={title} actions={actions} bodyFlush={flush} onBack={open ? () => setOpen(null) : undefined}>
+        {refQ.loading && !ref ? <Spinner /> : refQ.error || !ref ? <Alert tone='error'>{refQ.error || 'Could not load Project Management.'}</Alert> : <>{body}</>}
     </Screen>;
 }
 
@@ -97,6 +100,7 @@ function SetupView({ refData, onSaved }: { refData: Reference; onSaved: () => vo
     if (!refData.can.setup) return <Alert tone='info'>Setup needs the Project Management Administrator right.</Alert>;
     return <div className='space-y-3'>
         <IdeaSetup />
+        <BudgetSetup />
         <Panel title={`Project scorecard weights · ${sum(w)}/100`} note={`Version ${s.version}${s.updatedByName ? ` · ${s.updatedByName}` : ''}`}>
             <div className='grid grid-cols-2 gap-2'>{usable(refData.lists.prjScoreDimensions).map((d) => <Field key={d.code} id={`w-${d.code}`} label={d.label} type='number' inputMode='decimal' value={w[d.code]} onChange={(e) => setW({ ...w, [d.code]: e.target.value })} />)}</div>
         </Panel>

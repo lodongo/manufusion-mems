@@ -30,6 +30,7 @@ for (const c of ['CC01', 'WH01', 'WH02']) seed(r + '/fin_cc/' + c, { leId: 'LE01
 seed(r + '/fin_entities/LE01', { status: 'not_live', functionalCurrency: 'KES' });
 seed(r + '/fin_mapping/LE01', { roles: { GRIR: '2150', INVENTORY: '1500', ASSET_CLEARING: '1590' }, rules: [{ id: '1', event: 'PUR_LINE', role: 'PURCHASE', account: '6100', categoryCode: 'CLN', costCenterId: '', priority: 100, enabled: true }], version: 1 });
 seed(r + '/procurement_setup/policy', { directToCostCenters: true }); seed(r + '/procurement_setup/buyer_groups', { groups: [] });
+const direct = Object.fromEntries(['material|SEA', 'service|CLN', 'material|CLN', 'service|SEA', 'material|FAST', 'material|SEAL', 'material|LIQ'].map((k) => [k, { direct: true, modules: [], subs: {} }])); seed(r + '/procurement_setup/starts', { version: 1, rules: direct });
 const cats = { material: [['FAST', 'Fasteners', 'NUT'], ['SEAL', 'Seals', 'RING']], service: [['CLN', 'Cleaning', 'C1']], asset: [['PLT', 'Plant', 'PUMP']] };
 for (const [k, list] of Object.entries(cats)) seed(`${r}/procurement_setup/${k}`, { version: 1, categories: list.map(([c, name, s]) => ({ code: c, name, subcategories: [{ code: s, name: s }] })) });
 const base = 'module_workspaces/PRC/catalogs/materials';

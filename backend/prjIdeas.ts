@@ -120,7 +120,8 @@ async function save(ctx: OrgContext, id: string, prior: Doc | null, next: Obj, a
 }
 const reason = (b: Obj, what: string) => { const r = str(b.note).trim(); if (r.length < 10 || r.length > 1000) throw new HttpError(400, `${what}, in at least 10 characters.`); return r; };
 const sure = (b: Obj, what: string) => { if (b.confirm !== true) throw new HttpError(400, `Confirm that ${what}.`); };
-const studyOf = (d: Obj) => (str(o(d.study).status) === 'approved' ? Number(o(d.study).amount) || 0 : 0);
+/** What was spent before the approval: the study, and early work that the budget released. */
+const studyOf = (d: Obj) => (str(o(d.study).status) === 'approved' ? Number(o(d.study).amount) || 0 : 0) + (str(o(d.early).status) === 'approved' ? Number(o(d.early).amount) || 0 : 0);
 const discount = async (orgId: string) => (await (await import('./astPlanning')).planningSettings(orgId)).discountRatePct;
 
 /** The route of an amount, for the legal entity of the cost center. */
@@ -308,6 +309,7 @@ export const prjIdeaRoutes = {
             } else if (act === 'submit_case') {
                 need('case');
                 if (str(o(d.study).status) === 'approval') throw new HttpError(409, 'The study budget waits for approval. Wait for that decision first.');
+                if ((await listDocs(`${root(ctx.orgId)}/prj_budget_requests`)).some((r) => str(r.data.kind) === 'early' && ['open', 'returned'].includes(str(r.data.status)) && str(o(r.data.data).id) === doc.id)) throw new HttpError(409, 'The request for early work waits for a decision. Wait for it, or withdraw it.');
                 const c = readCase(d.case, rules.scope), money = caseBudget(c, studyOf(d)), size = sizeOf(money.total, strs(d.risks), rules), gaps = caseGaps(c, size);
                 if (gaps.length) throw new HttpError(409, `Still needed: ${gaps.join('; ')}.`);
                 sure(b, 'the figures are complete and come from evidence you can show');
@@ -336,12 +338,11 @@ export const prjIdeaRoutes = {
                 need('approve'); sure(b, 'you reviewed the business case and its budget');
                 const ap = o(d.approval), cur1 = pending(d)!, steps = objs(ap.steps).map((x) => (x === cur1 ? { ...x, status: 'approved', by: ctx.uid, byName: me.byName, at: now, note: str(b.note).slice(0, 300) } : x));
                 if (steps.some((x) => str(x.status) !== 'approved')) { await put({ approval: { ...ap, steps } as Fields }, `approved at level ${str(cur1.level)}`, str(b.note)); return { ok: true }; }
-                // The number is kept on the idea first, so that a repeated tap can never open two projects.
-                const { newProjectId, createProjectFromIdea } = await import('./prj'), projectId = str(d.projectId) || (await newProjectId(ctx.orgId));
-                await put({ status: 'approved', approvedAt: now, projectId, approval: { ...ap, steps } as Fields }, 'budget approved', `${projectId} opened`);
-                await createProjectFromIdea(ctx, projectId, doc.id);
-                return { ok: true, projectId };
+                // It opens as a project once the yearly project budget has money for it (prjBudget.ts).
+                await put({ status: 'funding', approvedAt: now, approval: { ...ap, steps } as Fields }, 'business case approved', 'Waits for its budget');
+                return { ok: true, funding: true };
             } else throw new HttpError(400, 'Unknown action.');
+            if (['reject', 'head_reject', 'cancel', 'withdraw'].includes(act)) await (await import('./prjBudget')).releaseHolds(ctx, doc.id, isTest(d)).catch((e) => console.error('Budget hold not returned', doc.id, e));
             return { ok: true };
         }),
     ],
@@ -378,8 +379,21 @@ async function raiseStudy(ctx: OrgContext, id: string): Promise<{ ok: true; requ
     let made = '', problem = '';
     try {
         const { raiseForInvestment, boughtFor } = await import('./investmentPurchases'), had = await boughtFor(ctx.orgId, 'study', id), users = await orgUsers(ctx.orgId), who = users.find((u) => u.id === str(st.by)) ?? ctx.me;
-        made = had.requirements[0]?.id || (await raiseForInvestment(ctx, { kind: 'study', id, name: `Study: ${str(d.title)}` }, objs(st.lines), who, { uid: str(st.approvedBy), name: str(st.approvedByName) }, { parent: d }));
+        made = had.requirements.find((r) => !r.package)?.id || (await raiseForInvestment(ctx, { kind: 'study', id, name: `Study: ${str(d.title)}` }, objs(st.lines), who, { uid: str(st.approvedBy), name: str(st.approvedByName) }, { parent: d }));
     } catch (e) { if (!(e instanceof HttpError)) console.error('Study purchase failed', id, e); problem = e instanceof HttpError ? e.message : 'The purchase could not be raised. Try again.'; }
     await save(ctx, id, doc, { ...d, study: { ...st, requirementId: made, problem } as Fields }, made ? 'study sent to Procurement' : 'study not sent', made || problem);
     return { ok: true, requirementId: made, problem };
+}
+
+/** Sends approved early work to Procurement. Like a study, it can be tried again and is never raised twice. */
+export async function raiseEarly(ctx: OrgContext, id: string): Promise<{ requirementId: string; problem: string }> {
+    const doc = (await getDoc(path(ctx.orgId, id)))!, d = doc.data, e = o(d.early), ref = str(e.ref);
+    let made = str(e.requirementId), problem = '';
+    if (made) return { requirementId: made, problem };
+    try {
+        const { raiseForInvestment, boughtFor } = await import('./investmentPurchases'), had = await boughtFor(ctx.orgId, 'study', id), who = (await orgUsers(ctx.orgId)).find((u) => u.id === str(e.by)) ?? ctx.me;
+        made = had.requirements.find((r) => r.package === ref)?.id || (await raiseForInvestment(ctx, { kind: 'study', id, name: `Early work: ${str(d.title)}`, package: ref }, objs(e.lines), who, { uid: str(e.approvedBy), name: str(e.approvedByName) }, { parent: d }));
+    } catch (err) { if (!(err instanceof HttpError)) console.error('Early work purchase failed', id, err); problem = err instanceof HttpError ? err.message : 'The purchase could not be raised. Try again.'; }
+    await save(ctx, id, doc, { ...d, early: { ...e, requirementId: made, problem } as Fields }, made ? 'early work sent to Procurement' : 'early work not sent', made || problem);
+    return { requirementId: made, problem };
 }

@@ -76,7 +76,7 @@ export async function raiseForInvestment(ctx: OrgContext, inv: Investment, lines
 // ----- What an investment has bought so far -----
 
 export interface Bought {
-    requirements: Array<{ id: string; title: string; status: string; wbs: string; budget: number; ordered: boolean }>; quotations: Array<{ id: string; status: string; suppliers: number; offers: number; recommended: string }>;
+    requirements: Array<{ id: string; title: string; status: string; wbs: string; budget: number; ordered: boolean; package: string }>; quotations: Array<{ id: string; status: string; suppliers: number; offers: number; recommended: string }>;
     orders: Array<{ id: string; status: string; vendorId: string; vendorName: string; committed: number; received: number; invoiced: number; paid: boolean }>; committed: number; received: number; invoiced: number; planned: number; receipts: number; registered: number;
 }
 export async function boughtFor(orgId: string, kind: string, id: string): Promise<Bought> {
@@ -91,11 +91,21 @@ export async function boughtFor(orgId: string, kind: string, id: string): Promis
     });
     const got = receiptsOf(orders.map((x) => newest.get(baseOf(x.id))!)).filter((x) => ids.has(x.requirementId)), reg = new Map(regs.map((x) => [x.id, x.data]));
     return {
-        requirements: mine.map((r) => ({ id: r.id, title: str(r.data.title), status: str(r.data.status), wbs: str(o(r.data.investment).wbs), budget: r2(objs(r.data.lines).reduce((s, l) => s + (Number(l.budget) || 0), 0)), ordered: Array.from(newest.values()).some((p) => objs(p.data.lines).some((l) => str(l.requirementId) === r.id)) })),
+        requirements: mine.map((r) => ({ id: r.id, title: str(r.data.title), status: str(r.data.status), wbs: str(o(r.data.investment).wbs), package: str(o(r.data.investment).package), budget: r2(objs(r.data.lines).reduce((s, l) => s + (Number(l.budget) || 0), 0)), ordered: Array.from(newest.values()).some((p) => objs(p.data.lines).some((l) => str(l.requirementId) === r.id)) })),
         quotations: cases.filter((c) => ids.has(str(c.data.requirementId)) && str(c.data.status) !== 'cancelled').map((c) => ({ id: c.id, status: str(c.data.status), suppliers: objs(c.data.invites).length, offers: objs(c.data.quotes).length, recommended: str(o(c.data.recommendation).vendorName) })),
         orders, committed: r2(orders.reduce((s, x) => s + x.committed, 0)), received: r2(orders.reduce((s, x) => s + x.received, 0)), invoiced: r2(orders.reduce((s, x) => s + x.invoiced, 0)), planned: r2(mine.reduce((s, r) => s + objs(r.data.lines).reduce((t, l) => t + (Number(l.budget) || 0), 0), 0)),
         receipts: got.reduce((s, x) => s + x.units, 0), registered: got.reduce((s, x) => s + objs(reg.get(x.id)?.tags).length, 0),
     };
+}
+
+/** For every project at once: received and invoiced on its orders, and requirements on their way to an order. */
+export async function orderSums(orgId: string): Promise<Record<string, { received: number; invoiced: number; waiting: number }>> {
+    const [reqs, pos] = await Promise.all([listDocs(requirementsPath(orgId)), listDocs(ordersPath(orgId))]), out: Record<string, { received: number; invoiced: number; waiting: number }> = {}, of = (id: string) => (out[id] ??= { received: 0, invoiced: 0, waiting: 0 }), newest = new Map<string, Doc>(), owner = new Map<string, string>(), ordered = new Set<string>();
+    for (const r of reqs) if (str(o(r.data.investment).kind) === 'project' && !DEAD.includes(str(r.data.status))) owner.set(r.id, str(o(r.data.investment).id));
+    for (const p of pos) if (PLACED.includes(str(p.data.status))) { const b = baseOf(p.id), was = newest.get(b); if (!was || p.id > was.id) newest.set(b, p); }
+    for (const p of newest.values()) { const all = objs(p.data.lines), rate = (Number(p.data.baseTotal) || 0) / (all.reduce((s, l) => s + (Number(l.total) || 0), 0) || 1); for (const l of all) { const id = owner.get(str(l.requirementId)); if (!id) continue; ordered.add(str(l.requirementId)); const part = (q: string) => (Number(l.total) || 0) * Math.min(1, (Number(l[q]) || 0) / (Number(l.quantity) || 1)) * rate, s = of(id); s.received = r2(s.received + part('receivedQty')); s.invoiced = r2(s.invoiced + part('invoicedQty')); } }
+    for (const r of reqs) { const id = owner.get(r.id); if (id && !ordered.has(r.id)) of(id).waiting = r2(of(id).waiting + objs(r.data.lines).reduce((s, l) => s + (Number(l.budget) || 0), 0)); }
+    return out;
 }
 
 // ----- Assets received -----
