@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ChevronRight, Plus, X } from 'lucide-react';
 import { callBackend } from '../../lib/backend';
 import { navigate } from '../../lib/route';
@@ -24,11 +24,14 @@ const list = (v: unknown) => (Array.isArray(v) ? (v as Obj[]) : []);
 
 /** Today's rate between two currencies, as a value to start from. */
 const rateBetween = (h: Home, from: string, to: string) => { const r = (c: string) => h.currencies.find((x) => x.code === c)?.perUsd ?? 0, v = r(from) > 0 && r(to) > 0 ? r(to) / r(from) : 0; return v ? String(Number(v.toPrecision(8))) : ''; };
-export default function BudgetAsk({ h, kind, about, onYear }: { onYear: (fy: number) => void; h: Home; kind: Kind | ''; about: string }) {
-    const prior = useLoad(() => (REF.test(about) ? budgetCall<{ request: { id: string; why: string; data: Obj; fy: number } }>('get', { id: about }) : Promise.resolve(null)), [about]);
+export default function BudgetAsk({ h, kind, about, onYear, onTest }: { onYear: (fy: number) => void; onTest: (test: boolean) => void; h: Home; kind: Kind | ''; about: string }) {
+    const prior = useLoad(() => (REF.test(about) ? budgetCall<{ request: { id: string; why: string; data: Obj; fy: number; test: boolean } }>('get', { id: about }) : Promise.resolve(null)), [about]);
+    const again = prior.data?.request.id === about ? prior.data.request : null;
+    useEffect(() => { if (again && h.testMode && again.test !== h.test) onTest(again.test); }, [again?.id, again?.test, h.testMode, h.test]);
     if (!kind || !(kind in KINDS)) return <Choose h={h} />;
-    if (REF.test(about) && !prior.data) return prior.error ? <Screen title='Budget request' onBack={() => navigate(BUDGET)}><Alert tone='error'>{prior.error}</Alert></Screen> : <Spinner />;
-    return <Form key={h.fy} onYear={onYear} h={h} kind={kind} about={REF.test(about) ? '' : about} again={prior.data?.request ?? null} />;
+    if (REF.test(about) && !again) return prior.error ? <Screen title='Budget request' onBack={() => navigate(BUDGET)}><Alert tone='error'>{prior.error}</Alert></Screen> : <Spinner />;
+    if (again && again.test !== h.test) return h.testMode ? <Spinner /> : <Screen title='Budget request' onBack={() => navigate(BUDGET)}><Alert tone='error'>Test mode must be active to change this test request.</Alert></Screen>;
+    return <Form key={h.fy} onYear={onYear} h={h} kind={kind} about={REF.test(about) ? '' : about} again={again} />;
 }
 function Choose({ h }: { h: Home }) {
     const mine = (Object.keys(KINDS) as Kind[]).filter((k) => (['total', 'division', 'close'].includes(k) ? h.can.manage && (k === 'total' || !!h.budget) : k === 'disposal' ? h.can.assets : true));
@@ -36,13 +39,14 @@ function Choose({ h }: { h: Home }) {
 }
 
 interface Made { data: Obj; gaps: string[] }
-function Form({ h, kind, about, again, onYear }: { onYear: (fy: number) => void; h: Home; kind: Kind; about: string; again: { id: string; why: string; data: Obj; fy: number } | null }) {
+function Form({ h, kind, about, again, onYear }: { onYear: (fy: number) => void; h: Home; kind: Kind; about: string; again: { id: string; why: string; data: Obj; fy: number; test: boolean } | null }) {
     const [made, setMade] = useState<Made>({ data: again?.data ?? {}, gaps: ['Complete the form.'] }), [why, setWhy] = useState(again?.why ?? ''), [sure, setSure] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState(''), [tried, setTried] = useState(false), [files, setFiles] = useState<Kept[]>([]);
     const gaps = [...made.gaps, why.trim().length < 10 ? 'Say why, in at least 10 characters.' : '', !sure ? 'Confirm the figures.' : ''].filter(Boolean), props: Part = { h, about, data: again?.data ?? {}, onChange: setMade, onYear, again: !!again };
     const send = async () => { setTried(true); if (gaps.length) return; setBusy(true); setProblem(''); try { const x = await budgetCall<{ id: string }>('request', { id: again?.id ?? '', kind, fy: again?.fy ?? h.fy, data: made.data, why, files: files.map((f) => f.id), confirm: true, test: h.test }); navigate(`${BUDGET}/${x.id}`); } catch (e) { setProblem(messageOf(e)); setBusy(false); } };
     const Body = { total: Total, division: Division, allocation: Allocation, shift: Shift, early: Early, unbudgeted: Unbudgeted, acquisition: Acquisition, disposal: Disposal, close: Close }[kind];
     return (
         <Screen title={KINDS[kind].label} eyebrow={again?.id} subtitle={h.label} onBack={() => navigate(`${BUDGET}/${again?.id ?? 'ask'}`)} actions={<Button busy={busy} onClick={() => void send()}>Send</Button>}>
+            {h.testMode && <Alert tone='info'>{(again?.test ?? h.test) ? 'Test budget: you can complete the approval steps yourself.' : 'Real budget: the usual approval rules apply.'}</Alert>}
             {problem && <Alert tone='error'>{problem}</Alert>}
             {tried && gaps.length > 0 && <Alert tone='warn'><ul className='list-disc pl-4'>{gaps.map((g) => <li key={g}>{g}</li>)}</ul></Alert>}
             <Body {...props} />
