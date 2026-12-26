@@ -279,6 +279,35 @@ async function mirror(ctx: OrgContext, p: Obj, patch: { stage?: string; status?:
     await mirrorFromProject(ctx, str(o(p.source).id), patch).catch(() => undefined);
 }
 
+// ----- Buying for a project from a purchase requirement -----
+
+export interface ProjectBuy { id: string; name: string; phase: string; manager: string; sponsor: string; location: string; nodeId: string; currency: string; start: string; finish: string; source: string; wbs: Array<{ code: string; name: string; budget: number }>; working: number; available: number }
+/** An approved project is active: its charter and budget were decided. Its team, its sponsor and the commercial manager buy for it. */
+const mayBuyFor = async (ctx: OrgContext, d: Obj) => str(d.status) === 'active' && (await canSee(ctx, d)) && (ctx.role === 'org_super_admin' || await rights(ctx, d).then((r) => r.onTeam || r.sponsor || r.commercial));
+export async function projectsToBuyFor(ctx: OrgContext): Promise<Array<{ id: string; name: string; phase: string; manager: string; location: string }>> {
+    if (o(ctx.org.data.modules).PRJ !== true) return [];
+    const out: Array<{ id: string; name: string; phase: string; manager: string; location: string }> = [];
+    for (const x of await listDocs(`${root(ctx.orgId)}/prj_projects`)) if (PRJ_ID.test(x.id) && (await mayBuyFor(ctx, x.data))) out.push({ id: x.id, name: str(x.data.name), phase: str(x.data.phase), manager: str(o(x.data.manager).name), location: [str(x.data.nodeCode), str(x.data.nodeName)].filter(Boolean).join(' ') });
+    return out.sort((a, b) => b.id.localeCompare(a.id));
+}
+/** What the project may still commit: its working budget less contracts, costs, and requirements on their way to an order. */
+export async function projectToBuyFor(ctx: OrgContext, id: string, exceptRequirement = ''): Promise<ProjectBuy> {
+    requirePrj(ctx);
+    const { doc } = await loadProject(ctx, id), p = doc.data;
+    if (!(await mayBuyFor(ctx, p))) throw new HttpError(403, str(p.status) === 'active' ? 'Only the project team, its sponsor or the commercial manager buys for this project.' : 'This project is not approved and active.');
+    const v = budgetView(p, await entriesOf(ctx.orgId, doc.id)), c = o(p.charter), available = (await projectRoom(ctx.orgId, doc.id, exceptRequirement)) ?? 0;
+    return { id: doc.id, name: str(p.name), phase: str(p.phase), manager: str(o(p.manager).name), sponsor: str(o(p.sponsor).name), location: [str(p.nodeCode), str(p.nodeName)].filter(Boolean).join(' '), nodeId: str(p.nodeId), currency: str(p.currency), start: str(c.start), finish: str(c.finish), source: str(o(p.source).id),
+        wbs: objs(p.wbs).map((w) => ({ code: str(w.code), name: str(w.name), budget: n(w.budget) })), working: r2v(v.working), available };
+}
+
+/** The same amount for a requirement already raised, whoever asks. Null when the project is not active. */
+export async function projectRoom(orgId: string, id: string, exceptRequirement: string): Promise<number | null> {
+    const doc = PRJ_ID.test(id) ? await getDoc(projPath(orgId, id)) : null;
+    if (!doc || str(doc.data.status) !== 'active') return null;
+    const [all, { boughtFor }] = await Promise.all([entriesOf(orgId, id), import('./investmentPurchases')]), had = await boughtFor(orgId, 'project', id), v = budgetView(doc.data, all);
+    return r2v(Math.max(0, v.working - v.committed - v.otherActual - v.pendingContracts - had.requirements.filter((r) => !r.ordered && r.id !== exceptRequirement).reduce((s, r) => s + r.budget, 0)));
+}
+
 // ----- Project view -----
 
 async function projectView(ctx: OrgContext, doc: Doc, baselineCode = '') {

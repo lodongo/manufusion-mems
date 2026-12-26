@@ -533,6 +533,11 @@ function snapshotLine(l: Obj): Obj {
         costCenterName: str(l.costCenterName),
         glCode: str(l.glCode),
         warehouseName: str(l.warehouseName),
+        // The registered material, so the order and the receipt are for exactly this one.
+        materialId: str(l.materialId),
+        materialNumber: str(l.materialNumber),
+        warehouseId: str(l.warehouseId),
+        warehouseCode: str(l.warehouseCode),
     };
 }
 
@@ -711,6 +716,8 @@ export const quotationRoutes = {
             requireProcurement(ctx);
             const reqId = str(ctx.body.requirementId);
             if (!/^REQ\d{9}$/.test(reqId)) throw new HttpError(404, 'Purchase requirement not found.');
+            // The same lock as a return of the requirement, so it can never be sent back while a quotation starts.
+            return onRecord(`organizations/${ctx.orgId}/procurement_requirement_locks/${reqId}`, ctx.uid, 'This requirement', async () => {
             const [req, scope, cases] = await Promise.all([getDoc(`${requirementsPath(ctx.orgId)}/${reqId}`), scopeOf(ctx), listDocs(casesPath(ctx.orgId))]);
             if (!req || str(req.data.status) !== 'acknowledged') throw new HttpError(409, 'Only a requirement acknowledged by procurement can be sourced.');
             const want = new Set((Array.isArray(ctx.body.lineNos) ? (ctx.body.lineNos as unknown[]) : []).map(Number));
@@ -753,6 +760,7 @@ export const quotationRoutes = {
             if (!(await writeDoc(`${casesPath(ctx.orgId)}/${id}`, data, { exists: false }))) throw new HttpError(409, 'That quotation number is already in use. Please try again.');
             await record(ctx, 'org.procurement.quote.create', id, `${lines.length} item(s) of ${reqId}`);
             return { ok: true, id };
+            });
         }),
     ],
 

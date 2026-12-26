@@ -530,6 +530,12 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - Return the affected employee and interval for a staffing conflict on the Gantt. Show shift coverage, the authorized rota editor and the work order allocation form in context. Keep the proposed start for retry. The existing window save validates every move and the existing allocation checks apply.
 - Verified sorting, expansion, a refused touch move, rota navigation, employee replacement, retry, undo, nudging and scheduling locks in Chromium with synthetic data. Checked 360, 390, 768, 1280 and 1440 pixel widths in three existing themes. The server scenario also verifies that refusal leaves the window revision and time intact.
 
+### Purchase requirement: purpose first, one category · 26 December 2026
+
+- Page 1 asks for the title, the kind (Material, Service or Project) and one category. Project lists the approved projects the person may buy for and shows what the requirement takes from the chosen one. Items then ask only for the subcategory.
+- A material is identified from the catalogue or as a registered material. The technical step compares the attributes with the master data: 99% or more uses the registered material, anything less needs an approved new material.
+- The requirement shows its status, then each order with its current state. Checked with fictional data at 360, 390 and 1280 pixels.
+
 ### Purchase requirement item · 26 December 2026
 
 - The first item page has three sections: What do you need?, Category, and How do you identify it? The required description stays with the identification choices. Compact choices retain the existing material, service, asset, catalogue, warehouse and description paths; tapping a selected source again keeps the current selection.

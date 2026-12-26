@@ -950,7 +950,7 @@ export async function serviceCatalogHierarchy(){
  }catch{return {categories:[],subcategories:[],families:[]};}
 }
 
-export async function searchCatalog(kind: 'materials' | 'services', q: string, limit = 25): Promise<Array<{ code: string; name: string; family: string }>> {
+export async function searchCatalog(kind: 'materials' | 'services', q: string, limit = 25, categoryCode = ''): Promise<Array<{ code: string; name: string; family: string }>> {
     let d: Loaded;
     try {
         d = await load(kind);
@@ -964,6 +964,7 @@ export async function searchCatalog(kind: 'materials' | 'services', q: string, l
     const words = needle.split(/\s+/).filter(Boolean);
     const out: Array<{ code: string; name: string; family: string; score: number }> = [];
     for (const c of d.items.values()) {
+        if (categoryCode && str(c[def.itemL1]) !== categoryCode) continue;
         const code = str(c.code);
         const name = str(c.name);
         const hay = `${code} ${name} ${strs(c.synonyms).join(' ')}`.toLowerCase();
@@ -1043,7 +1044,7 @@ function materialRequiredRestrictions(info:Record<string,unknown>|undefined,mate
 }
 
 /** Material-to-cluster association is classification-only until approved and physically allocated in Inventory. */
-async function synchronizeMaterialCluster(ctx:OrgContext,data:Record<string,unknown>):Promise<Record<string,unknown>>{
+async function synchronizeMaterialCluster(ctx:OrgContext,data:Record<string,unknown>,forPurchase=false):Promise<Record<string,unknown>>{
     const orgId=ctx.orgId;
     const warehouseId=str(data.warehouseId),clusterCode=str(data.clusterCode);
     const selected=restrictionCodesOf(data.warehouseRestrictionCodes,data.warehouseRestriction);
@@ -1054,7 +1055,7 @@ async function synchronizeMaterialCluster(ctx:OrgContext,data:Record<string,unkn
     const [warehouse,user]=await Promise.all([
         getDoc('organizations/'+orgId+'/warehouses/'+warehouseId),getDoc('users/'+ctx.uid),
     ]);
-    const allowed=ctx.role==='org_super_admin'?'all':user?
+    const allowed=ctx.role==='org_super_admin'||forPurchase?'all':user?
         await allowedNodeIds(orgId,user,true):new Set<string>();
     if(!warehouse||(allowed!=='all'&&!allowed.has(warehouseId)))
         throw new HttpError(403,'The selected warehouse is not configured or accessible.');
@@ -1241,6 +1242,68 @@ function materialTestRecoveryWorkflow(ctx:OrgContext,code:'PRC-001'|'PRC-002'):M
         approvalMode:'sequential',approvalRule:'all',
         steps:[{mode:'user',uid:ctx.uid,role:'',managerLevel:1,action:'approve'}]};
 }
+/** Sends a material draft into the creation workflow (PRC-001). `forPurchase`: raised from a purchase, so the person needs no
+ *  catalogue right and no access to the warehouse; the approvers of the workflow decide exactly as always. */
+export async function submitMaterialDraft(ctx:OrgContext,id:string,forPurchase=false):Promise<{ok:true}>{requireModule(forPurchase?{...ctx,permissions:[...ctx.permissions,'PRC.create']}:ctx,'materials');const path='organizations/'+ctx.orgId+'/materials/'+id;const doc=await getDoc(path);if(!doc)throw new HttpError(404,'Material not found.');if(!materialApprovalNotStarted(doc.data))throw new HttpError(409,'Material cannot be submitted because approval has already started.');if(forPurchase?str(doc.data.createdBy)!==ctx.uid:!materialDraftCan(doc.data,ctx.uid,ctx.permissions,'submit',ctx.role==='org_super_admin'))throw new HttpError(403,'You are not designated to submit this material draft.');const d=await synchronizeMaterialCluster(ctx,materialSourcingPolicy(doc.data),forPurchase);await validatePublishedMaterialSelection(d);const warehouse=await getDoc('organizations/'+ctx.orgId+'/warehouses/'+str(d.warehouseId));const user=await getDoc('users/'+ctx.uid);const allowed=ctx.role==='org_super_admin'||forPurchase?'all':user?await allowedNodeIds(ctx.orgId,user,true):new Set<string>();if(!warehouse||(allowed!=='all'&&!allowed.has(str(d.warehouseId))))throw new HttpError(400,'Choose a warehouse you have access to.');const whCats=Array.isArray(warehouse.data.materialCategoryCodes)?warehouse.data.materialCategoryCodes.map(str):[str(warehouse.data.materialCategoryCode)];if(!whCats.includes(str(d.categoryCode)))throw new HttpError(400,'Warehouse is not configured for this material category.');if(!str(d.uom)||!str(d.supplyType))throw new HttpError(400,'Complete stage 2 mandatory fields.');if(!['OEM','OCM','BIDDED','PROPRIETARY_SUPPLIER'].includes(str(d.supplyType)))throw new HttpError(400,'Select a valid supply relationship.');const partField=str(d.supplyType)==='OEM'?'oemPartNumber':str(d.supplyType)==='OCM'?'ocmPartNumber':str(d.supplyType)==='PROPRIETARY_SUPPLIER'?'proprietaryPartNumber':'';if(['OEM','OCM'].includes(str(d.supplyType))&&!str(d[partField]))throw new HttpError(400,'Enter the applicable part number.');if(['OEM','OCM'].includes(str(d.supplyType))&&str(d.partyEntryMode)==='manual'){if(str(d.partyName).trim().length<2||str(d.partyName).length>160)throw new HttpError(400,'Enter a valid OEM, OCM or supplier name (2–160 characters).');}else if(['OEM','OCM'].includes(str(d.supplyType))){if(!str(d.vendorId)||!(await getDoc('organizations/'+ctx.orgId+'/vendors/'+str(d.vendorId))))throw new HttpError(400,'Select an existing registered vendor or enter the name manually.');}const uomDoc=await getDoc('module_workspaces/PRC/metadata/unitsOfMeasure');if(!Array.isArray(uomDoc?.data.items)||!uomDoc.data.items.some(x=>isObj(x)&&str(x.code)===str(d.uom)&&x.active!==false))throw new HttpError(400,'Choose an enabled UOM from MEMS metadata.');const restrictionIssue=locationBlock(restrictionCodesOf(d.warehouseRestrictionCodes,d.warehouseRestriction),await warehouseRestrictionMaster(),'this material');if(restrictionIssue)throw new HttpError(400,'Choose enabled warehouse restrictions in Step 3: '+restrictionIssue);if(str(d.supplyType)==='OEM'){if(!str(d.oemPartNumber)||!str(d.costCenterId)||!str(d.assetId))throw new HttpError(400,'OEM part number, cost center and asset are required.');const nodes=await listDocs('organizations/'+ctx.orgId+'/structure');const byId=new Map(nodes.map(x=>[x.id,x.data]));const cc=byId.get(str(d.costCenterId));const asset=byId.get(str(d.assetId));if(!cc||str(cc.level)!=='cost_center'||(allowed!=='all'&&!allowed.has(str(d.costCenterId)))||!asset||str(asset.level)!=='work_center'||str(asset.parentId)!==str(d.costCenterId))throw new HttpError(400,'Select a valid asset in an accessible cost center.');const selected=Array.isArray(d.assemblyIds)?d.assemblyIds.map(x=>str(x)).filter(Boolean):(str(d.assemblyId)?[str(d.assemblyId)]:[]);if(new Set(selected).size!==selected.length)throw new HttpError(400,'Duplicate assembly selection.');for(const assemblyId of selected){const assembly=byId.get(assemblyId);if(!assembly||str(assembly.level)!=='assembly'||str(assembly.parentId)!==str(d.assetId))throw new HttpError(400,'Every selected assembly must belong to the selected asset.');}}const peers=await listDocs('organizations/'+ctx.orgId+'/materials');const normalize=(v:unknown)=>str(v).trim().toLowerCase().replace(/[^a-z0-9]+/g,'');const a=isObj(d.attributes)?d.attributes:{};const keys=Object.keys(a).filter(k=>str(a[k]).trim());for(const peer of peers){if(peer.id===id||['rejected','cancelled','deleted'].includes(str(peer.data.status).toLowerCase()))continue;const p=peer.data;const peerSource=str(p.supplyType)==='GENERAL'?'BIDDED':str(p.supplyType);const pk=peerSource==='OEM'?'oemPartNumber':peerSource==='OCM'?'ocmPartNumber':peerSource==='PROPRIETARY_SUPPLIER'?'proprietaryPartNumber':'';if(!partField||!pk||peerSource!==str(d.supplyType)||!normalize(d[partField])||normalize(d[partField])!==normalize(p[pk]))continue;const pa=isObj(p.attributes)?p.attributes:{};const attributeScore=keys.length?keys.filter(k=>normalize(a[k])===normalize(pa[k])).length/keys.length*25:0;const score=Math.round((normalize(d.categoryCode)===normalize(p.categoryCode)?10:0)+(normalize(d.subcategoryCode)===normalize(p.subcategoryCode)?15:0)+(normalize(d.familyCode)===normalize(p.familyCode)?20:0)+(normalize(d.materialCode)===normalize(p.materialCode)?25:0)+attributeScore+(normalize(d.name)===normalize(p.name)?5:0));if(score>90)throw new HttpError(409,'REPEAT MATERIAL: '+peer.id+' matches the same part number at '+score+'% similarity. Extend the existing material instead.');}const workflow=await configuredMaterialWorkflow(ctx.orgId,'PRC-001');
+if(!await writeDoc(path,{...d,status:'pending_approval',approvalLevel:1,approvalHistory:[],
+    workflowCode:workflow.code,workflowVersion:workflow.version,workflowSnapshot:workflow,
+    workflowStage:materialStageLabel({approvalLevel:1,approvalHistory:[]},workflow),
+    makerUids:materialMakerIds({...d,submittedBy:ctx.uid}),
+    submittedBy:ctx.uid,submittedAt:nowIso()},{updateTime:doc.updateTime}))
+    throw new HttpError(409,'Draft changed during submission. Reload and review before submitting.');
+await audited(ctx,'procurement.material.submit','Material '+id,
+    {warehouseId:str(d.warehouseId),categoryCode:str(d.categoryCode),submittedBy:ctx.uid,
+        createdBy:str(d.createdBy),makerUids:materialMakerIds({...d,submittedBy:ctx.uid}),
+        workflowCode:workflow.code});return {ok:true};}
+
+/** Asks for an existing material in one more warehouse (PRC-002). `forPurchase` as above. */
+export async function requestMaterialExtension(ctx:OrgContext,input:{sourceId:string;warehouseId:string;justification:string},forPurchase=false):Promise<{ok:true;id:string;stageLabel:string}>{
+        requireModule(forPurchase?{...ctx,permissions:[...ctx.permissions,'PRC.create']}:ctx,'materials');
+        if(!forPurchase&&ctx.role!=='org_super_admin'&&!['PRC.create','PRC.materials.manage','PRC.admin'].some(p=>hasPerm(ctx.permissions,p)))
+            throw new HttpError(403,'Material extension request permission required.');
+        const {sourceId,warehouseId}=input;
+        if(!sourceId||!warehouseId)throw new HttpError(400,'Select an existing organization material and a target warehouse.');
+        const root='organizations/'+ctx.orgId;
+        const [source,warehouse,user]=await Promise.all([
+            getDoc(root+'/materials/'+sourceId),getDoc(root+'/warehouses/'+warehouseId),getDoc('users/'+ctx.uid),
+        ]);
+        if(!source||!['approved','active'].includes(str(source.data.status)))
+            throw new HttpError(409,'Only approved or active organization materials can be extended. MEMS Admin catalogue templates cannot be extended.');
+        const allowed=ctx.role==='org_super_admin'||forPurchase?'all':user?await allowedNodeIds(ctx.orgId,user,true):new Set<string>();
+        if(!warehouse||(allowed!=='all'&&!allowed.has(warehouseId)))
+            throw new HttpError(403,'Target warehouse is not accessible.');
+        const categories=Array.isArray(warehouse.data.materialCategoryCodes)?
+            warehouse.data.materialCategoryCodes.map(str):[str(warehouse.data.materialCategoryCode)];
+        if(!categories.includes(str(source.data.categoryCode)))
+            throw new HttpError(409,'The warehouse must first be configured for this material category.');
+        const already=new Set([str(source.data.warehouseId),
+            ...(Array.isArray(source.data.warehouseIds)?source.data.warehouseIds.map(str):[])]);
+        if(already.has(warehouseId))throw new HttpError(409,'This material is already available in the target warehouse.');
+        const prior=await listDocs(root+'/material_extensions');
+        if(prior.some(x=>str(x.data.sourceId)===sourceId&&str(x.data.warehouseId)===warehouseId&&
+            !['rejected','cancelled','workflow_terminated'].includes(str(x.data.status))))
+            throw new HttpError(409,'An extension for this material and warehouse already exists or awaits approval.');
+        const workflow=await configuredMaterialWorkflow(ctx.orgId,'PRC-002');
+        const stamp=nowIso();
+        const justification=input.justification.trim();
+        if(justification.length<10||justification.length>600)throw new HttpError(400,'Say why the material is needed in this warehouse (10 to 600 characters).');
+        const record={sourceId,warehouseId,materialName:str(source.data.name),shortText:str(source.data.shortText),
+            materialNumber:str(source.data.materialNumber),categoryCode:str(source.data.categoryCode),
+            sourceRequestId:str(source.data.requestId)||sourceId,sourceMasterDataId:str(source.data.masterDataId),justification,
+            status:'pending_approval',approvalLevel:1,approvalHistory:[],workflowSnapshot:workflow,
+            workflowCode:workflow.code,workflowVersion:workflow.version,
+            workflowStage:materialStageLabel({approvalLevel:1,approvalHistory:[]},workflow),
+            createdBy:ctx.uid,submittedBy:ctx.uid,createdAt:stamp,submittedAt:stamp,
+            verifiedBy:ctx.uid,verifiedAt:stamp};
+        const id=await createNumberedMaterialRequest({
+            orgId:ctx.orgId,kind:'EXREQ',collection:'material_extensions',
+            actorUid:ctx.uid,data:record,
+        });
+        await audited(ctx,'procurement.material_extension.submit','Extend material '+sourceId+' to warehouse '+warehouseId,
+            {id,workflowCode:workflow.code,workflowVersion:workflow.version});
+        return {ok:true,id,stageLabel:record.workflowStage};
+}
+
 async function makeMaterialDecision(ctx:OrgContext,kind:'creation'|'extension'):Promise<{ok:true;status:string;stageLabel:string}>{
     requireModule(ctx,'materials');
     const id=str(ctx.body.id),extension=kind==='extension',root='organizations/'+ctx.orgId;
@@ -1993,52 +2056,8 @@ await audit([{category:terminate?'security':'data',action:terminate?'HIGH_RISK_W
                 delegated:!!existing&&str(existing.data.createdBy)!==ctx.uid});
         return {ok:true,id};
     })],
-    'POST /api/org/procurement/materials/extension': [orgRoute('org.procurement.materials.extension',null,async ctx=>{
-        requireModule(ctx,'materials');
-        if(ctx.role!=='org_super_admin'&&!['PRC.create','PRC.materials.manage','PRC.admin'].some(p=>hasPerm(ctx.permissions,p)))
-            throw new HttpError(403,'Material extension request permission required.');
-        const sourceId=str(ctx.body.sourceId),warehouseId=str(ctx.body.warehouseId);
-        if(!sourceId||!warehouseId)throw new HttpError(400,'Select an existing organization material and a target warehouse.');
-        const root='organizations/'+ctx.orgId;
-        const [source,warehouse,user]=await Promise.all([
-            getDoc(root+'/materials/'+sourceId),getDoc(root+'/warehouses/'+warehouseId),getDoc('users/'+ctx.uid),
-        ]);
-        if(!source||!['approved','active'].includes(str(source.data.status)))
-            throw new HttpError(409,'Only approved or active organization materials can be extended. MEMS Admin catalogue templates cannot be extended.');
-        const allowed=ctx.role==='org_super_admin'?'all':user?await allowedNodeIds(ctx.orgId,user,true):new Set<string>();
-        if(!warehouse||(allowed!=='all'&&!allowed.has(warehouseId)))
-            throw new HttpError(403,'Target warehouse is not accessible.');
-        const categories=Array.isArray(warehouse.data.materialCategoryCodes)?
-            warehouse.data.materialCategoryCodes.map(str):[str(warehouse.data.materialCategoryCode)];
-        if(!categories.includes(str(source.data.categoryCode)))
-            throw new HttpError(409,'The warehouse must first be configured for this material category.');
-        const already=new Set([str(source.data.warehouseId),
-            ...(Array.isArray(source.data.warehouseIds)?source.data.warehouseIds.map(str):[])]);
-        if(already.has(warehouseId))throw new HttpError(409,'This material is already available in the target warehouse.');
-        const prior=await listDocs(root+'/material_extensions');
-        if(prior.some(x=>str(x.data.sourceId)===sourceId&&str(x.data.warehouseId)===warehouseId&&
-            !['rejected','cancelled','workflow_terminated'].includes(str(x.data.status))))
-            throw new HttpError(409,'An extension for this material and warehouse already exists or awaits approval.');
-        const workflow=await configuredMaterialWorkflow(ctx.orgId,'PRC-002');
-        const stamp=nowIso();
-        const justification=str(ctx.body.justification).trim();
-        if(justification.length<10||justification.length>600)throw new HttpError(400,'Say why the material is needed in this warehouse (10 to 600 characters).');
-        const record={sourceId,warehouseId,materialName:str(source.data.name),shortText:str(source.data.shortText),
-            materialNumber:str(source.data.materialNumber),categoryCode:str(source.data.categoryCode),
-            sourceRequestId:str(source.data.requestId)||sourceId,sourceMasterDataId:str(source.data.masterDataId),justification,
-            status:'pending_approval',approvalLevel:1,approvalHistory:[],workflowSnapshot:workflow,
-            workflowCode:workflow.code,workflowVersion:workflow.version,
-            workflowStage:materialStageLabel({approvalLevel:1,approvalHistory:[]},workflow),
-            createdBy:ctx.uid,submittedBy:ctx.uid,createdAt:stamp,submittedAt:stamp,
-            verifiedBy:ctx.uid,verifiedAt:stamp};
-        const id=await createNumberedMaterialRequest({
-            orgId:ctx.orgId,kind:'EXREQ',collection:'material_extensions',
-            actorUid:ctx.uid,data:record,
-        });
-        await audited(ctx,'procurement.material_extension.submit','Extend material '+sourceId+' to warehouse '+warehouseId,
-            {id,workflowCode:workflow.code,workflowVersion:workflow.version});
-        return {ok:true,id,stageLabel:record.workflowStage};
-    })],
+    'POST /api/org/procurement/materials/extension': [orgRoute('org.procurement.materials.extension',null,async ctx=>
+        requestMaterialExtension(ctx,{sourceId:str(ctx.body.sourceId),warehouseId:str(ctx.body.warehouseId),justification:str(ctx.body.justification)}))],
     // Material numbers that do not conform: approved materials without a stores number, or showing a request or
     // master number in its place. Anyone who can see the Materials Master sees the count; synchronising is controlled.
     'POST /api/org/procurement/materials/numbers/check': [orgRoute('org.procurement.materials.numbers.check','PRC.view',async ctx=>{
@@ -2325,17 +2344,7 @@ await audit([{category:terminate?'security':'data',action:terminate?'HIGH_RISK_W
                 delegated:str(doc.data.createdBy)!==ctx.uid});
         return {ok:true};
     })],
-    'POST /api/org/procurement/materials/submit': [orgRoute('org.procurement.materials.submit', null, async ctx => {requireModule(ctx,'materials');const id=str(ctx.body.id);const path='organizations/'+ctx.orgId+'/materials/'+id;const doc=await getDoc(path);if(!doc)throw new HttpError(404,'Material not found.');if(!materialApprovalNotStarted(doc.data))throw new HttpError(409,'Material cannot be submitted because approval has already started.');if(!materialDraftCan(doc.data,ctx.uid,ctx.permissions,'submit',ctx.role==='org_super_admin'))throw new HttpError(403,'You are not designated to submit this material draft.');const d=await synchronizeMaterialCluster(ctx,materialSourcingPolicy(doc.data));await validatePublishedMaterialSelection(d);const warehouse=await getDoc('organizations/'+ctx.orgId+'/warehouses/'+str(d.warehouseId));const user=await getDoc('users/'+ctx.uid);const allowed=ctx.role==='org_super_admin'?'all':user?await allowedNodeIds(ctx.orgId,user,true):new Set<string>();if(!warehouse||(allowed!=='all'&&!allowed.has(str(d.warehouseId))))throw new HttpError(400,'Choose a warehouse you have access to.');const whCats=Array.isArray(warehouse.data.materialCategoryCodes)?warehouse.data.materialCategoryCodes.map(str):[str(warehouse.data.materialCategoryCode)];if(!whCats.includes(str(d.categoryCode)))throw new HttpError(400,'Warehouse is not configured for this material category.');if(!str(d.uom)||!str(d.supplyType))throw new HttpError(400,'Complete stage 2 mandatory fields.');if(!['OEM','OCM','BIDDED','PROPRIETARY_SUPPLIER'].includes(str(d.supplyType)))throw new HttpError(400,'Select a valid supply relationship.');const partField=str(d.supplyType)==='OEM'?'oemPartNumber':str(d.supplyType)==='OCM'?'ocmPartNumber':str(d.supplyType)==='PROPRIETARY_SUPPLIER'?'proprietaryPartNumber':'';if(['OEM','OCM'].includes(str(d.supplyType))&&!str(d[partField]))throw new HttpError(400,'Enter the applicable part number.');if(['OEM','OCM'].includes(str(d.supplyType))&&str(d.partyEntryMode)==='manual'){if(str(d.partyName).trim().length<2||str(d.partyName).length>160)throw new HttpError(400,'Enter a valid OEM, OCM or supplier name (2–160 characters).');}else if(['OEM','OCM'].includes(str(d.supplyType))){if(!str(d.vendorId)||!(await getDoc('organizations/'+ctx.orgId+'/vendors/'+str(d.vendorId))))throw new HttpError(400,'Select an existing registered vendor or enter the name manually.');}const uomDoc=await getDoc('module_workspaces/PRC/metadata/unitsOfMeasure');if(!Array.isArray(uomDoc?.data.items)||!uomDoc.data.items.some(x=>isObj(x)&&str(x.code)===str(d.uom)&&x.active!==false))throw new HttpError(400,'Choose an enabled UOM from MEMS metadata.');const restrictionIssue=locationBlock(restrictionCodesOf(d.warehouseRestrictionCodes,d.warehouseRestriction),await warehouseRestrictionMaster(),'this material');if(restrictionIssue)throw new HttpError(400,'Choose enabled warehouse restrictions in Step 3: '+restrictionIssue);if(str(d.supplyType)==='OEM'){if(!str(d.oemPartNumber)||!str(d.costCenterId)||!str(d.assetId))throw new HttpError(400,'OEM part number, cost center and asset are required.');const nodes=await listDocs('organizations/'+ctx.orgId+'/structure');const byId=new Map(nodes.map(x=>[x.id,x.data]));const cc=byId.get(str(d.costCenterId));const asset=byId.get(str(d.assetId));if(!cc||str(cc.level)!=='cost_center'||(allowed!=='all'&&!allowed.has(str(d.costCenterId)))||!asset||str(asset.level)!=='work_center'||str(asset.parentId)!==str(d.costCenterId))throw new HttpError(400,'Select a valid asset in an accessible cost center.');const selected=Array.isArray(d.assemblyIds)?d.assemblyIds.map(x=>str(x)).filter(Boolean):(str(d.assemblyId)?[str(d.assemblyId)]:[]);if(new Set(selected).size!==selected.length)throw new HttpError(400,'Duplicate assembly selection.');for(const assemblyId of selected){const assembly=byId.get(assemblyId);if(!assembly||str(assembly.level)!=='assembly'||str(assembly.parentId)!==str(d.assetId))throw new HttpError(400,'Every selected assembly must belong to the selected asset.');}}const peers=await listDocs('organizations/'+ctx.orgId+'/materials');const normalize=(v:unknown)=>str(v).trim().toLowerCase().replace(/[^a-z0-9]+/g,'');const a=isObj(d.attributes)?d.attributes:{};const keys=Object.keys(a).filter(k=>str(a[k]).trim());for(const peer of peers){if(peer.id===id||['rejected','cancelled','deleted'].includes(str(peer.data.status).toLowerCase()))continue;const p=peer.data;const peerSource=str(p.supplyType)==='GENERAL'?'BIDDED':str(p.supplyType);const pk=peerSource==='OEM'?'oemPartNumber':peerSource==='OCM'?'ocmPartNumber':peerSource==='PROPRIETARY_SUPPLIER'?'proprietaryPartNumber':'';if(!partField||!pk||peerSource!==str(d.supplyType)||!normalize(d[partField])||normalize(d[partField])!==normalize(p[pk]))continue;const pa=isObj(p.attributes)?p.attributes:{};const attributeScore=keys.length?keys.filter(k=>normalize(a[k])===normalize(pa[k])).length/keys.length*25:0;const score=Math.round((normalize(d.categoryCode)===normalize(p.categoryCode)?10:0)+(normalize(d.subcategoryCode)===normalize(p.subcategoryCode)?15:0)+(normalize(d.familyCode)===normalize(p.familyCode)?20:0)+(normalize(d.materialCode)===normalize(p.materialCode)?25:0)+attributeScore+(normalize(d.name)===normalize(p.name)?5:0));if(score>90)throw new HttpError(409,'REPEAT MATERIAL: '+peer.id+' matches the same part number at '+score+'% similarity. Extend the existing material instead.');}const workflow=await configuredMaterialWorkflow(ctx.orgId,'PRC-001');
-if(!await writeDoc(path,{...d,status:'pending_approval',approvalLevel:1,approvalHistory:[],
-    workflowCode:workflow.code,workflowVersion:workflow.version,workflowSnapshot:workflow,
-    workflowStage:materialStageLabel({approvalLevel:1,approvalHistory:[]},workflow),
-    makerUids:materialMakerIds({...d,submittedBy:ctx.uid}),
-    submittedBy:ctx.uid,submittedAt:nowIso()},{updateTime:doc.updateTime}))
-    throw new HttpError(409,'Draft changed during submission. Reload and review before submitting.');
-await audited(ctx,'procurement.material.submit','Material '+id,
-    {warehouseId:str(d.warehouseId),categoryCode:str(d.categoryCode),submittedBy:ctx.uid,
-        createdBy:str(d.createdBy),makerUids:materialMakerIds({...d,submittedBy:ctx.uid}),
-        workflowCode:workflow.code});return {ok:true};})],
+    'POST /api/org/procurement/materials/submit': [orgRoute('org.procurement.materials.submit', null, async ctx => submitMaterialDraft(ctx,str(ctx.body.id)))],
     'POST /api/org/procurement/materials/approve': [orgRoute('org.procurement.materials.approve',null,
         async ctx=>makeMaterialDecision(ctx,'creation'))],
     'POST /api/org/procurement/materials/extension/approve': [orgRoute('org.procurement.materials.extension.approve',null,

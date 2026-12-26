@@ -72,10 +72,14 @@ assert.equal((await ask('CC01', 'SEA', 'asset')).code, '1590');
 assert.equal((await ask('CC01', 'CLN', 'service')).code, '6200');
 assert.equal((await checkChosenGl(org, 'WH01', '1500', '', { type: 'material', categoryCode: 'SEA' })).code, '1500');
 await assert.rejects(() => checkChosenGl(org, 'WH01', '1500', '', { type: 'service', categoryCode: 'SEA' }), /not opened/, 'a service cannot be charged to stock');
-await save({ type: 'asset', categoryCode: 'SEA', subcategoryCode: 'S1', requirement: 'Seal tester', quantity: 1, uomCode: 'UOM-01-001', glCode: '6200' });
-assert.equal(get(id).lines[1].glCode, '1590', 'a chosen account gives way to the one receipts use');
+// Equipment is bought for an approved project, on its own requirement.
+seed(r, { ...snapshot(r).data, modules: { ...snapshot(r).data.modules, PRJ: true } });
+seed(r + '/prj_projects/PRJ_2026_000001', { name: 'Test bench', status: 'active', nodeId: 'CC01', budget: { base: 9000 }, wbs: [], version: 1 });
+const { id: gear } = await call('procurement/req/draft', 'ADMIN', { title: 'Seal tester', kind: 'project', type: 'asset', categoryCode: 'SEA', projectId: 'PRJ_2026_000001' });
+await call('procurement/req/item/save', 'ADMIN', { id: gear, ...item({ type: 'asset', categoryCode: 'SEA', subcategoryCode: 'S1', requirement: 'Seal tester', quantity: 1, uomCode: 'UOM-01-001', glCode: '6200', budget: 100 }) });
+assert.equal(get(gear).lines[0].glCode, '1590', 'a chosen account gives way to the one receipts use');
 assert.deepEqual(await awayFromFinance(org, [{ no: 10, type: 'material', costCenterId: 'WH01', categoryCode: 'CLN', glCode: '1500' }]), [], 'the receipt account is never a deviation');
 seen = await call('procurement/req/get', 'ADMIN', { id });
 await call('procurement/req/submit', 'ADMIN', { id, expectedVersion: seen.version, acknowledgeNoQuotes: true, postingVerified: true, posting: seen.lines.map((l) => ({ key: String(l.no), costCenterId: l.costCenterId, glCode: l.glCode })) });
-assert.deepEqual([get(id).status === 'draft', get(id).lines.map((l) => l.glCode)], [false, ['6200', '1590']], 'submitted with the accounts shown to the requester');
+assert.deepEqual([get(id).status === 'draft', get(id).lines.map((l) => l.glCode)], [false, ['6200']], 'submitted with the accounts shown to the requester');
 console.log('requirement accounts scenario passed');

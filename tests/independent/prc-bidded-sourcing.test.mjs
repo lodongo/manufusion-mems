@@ -37,7 +37,7 @@ test('server normalizes older GENERAL records and strips nominated suppliers for
     assert.equal(proprietary.vendorId,'');assert.equal(proprietary.partyName,'');assert.equal(proprietary.oemPartNumber,'');assert.equal(proprietary.assetId,'');
     assert.equal(proprietary.proprietaryPartNumber,'P-1','only the optional proprietary part number is kept');
     assert.ok(server.includes("await synchronizeMaterialCluster(ctx,materialSourcingPolicy({"));
-    assert.ok(server.includes("const d=await synchronizeMaterialCluster(ctx,materialSourcingPolicy(doc.data));await validatePublishedMaterialSelection(d);"));
+    assert.ok(server.includes("const d=await synchronizeMaterialCluster(ctx,materialSourcingPolicy(doc.data),forPurchase);await validatePublishedMaterialSelection(d);"));
     assert.ok(server.includes("if(!['OEM','OCM','BIDDED','PROPRIETARY_SUPPLIER'].includes(str(d.supplyType)))throw new HttpError(400,'Select a valid supply relationship.');"));
     assert.ok(server.includes("const peerSource=str(p.supplyType)==='GENERAL'?'BIDDED':str(p.supplyType)"));
 });

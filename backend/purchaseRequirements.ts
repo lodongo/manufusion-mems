@@ -19,6 +19,8 @@ import { checkChosenGl, choosableAccounts, checkWorkOrderGl, commit } from './fi
 import { requirementReserve } from './purchaseBudget';
 import { verificationProblems } from '../src/shared/postingVerification';
 import { requireAt } from './scopeGuard';
+import { hitsFor, isPublished, linkedTo, loadMaster, masterGap, requestChoices, requestExtension, requestNewMaterial, settleLine, settleLines, valueText, SAME } from './materialMatch';
+import { chainOf, requirementNow, takenBy, type Chain } from './purchaseStage';
 import { STORAGE_COST_TYPES } from './warehouse';
 import { KIND_LABEL, LINE_KINDS, OPEN_STATUSES, adopted, can, isSuper, kindOf, masterSummary, requireProcurement, requirementsPath, type LineKind } from './procurementSetup';
 
@@ -39,7 +41,10 @@ import { KIND_LABEL, LINE_KINDS, OPEN_STATUSES, adopted, can, isSuper, kindOf, m
 //   draft --requester submits--> pending_approval --manager approves--> approved --procurement acknowledges--> acknowledged
 //   pending_approval --manager returns--> returned_user (requester edits and submits again)
 //   pending_approval --manager rejects--> rejected
-//   approved|acknowledged --procurement returns--> pending_approval (back to the manager) or returned_user
+//   approved|acknowledged --procurement returns--> pending_approval (back to the manager) or returned_user, until a quotation holds it
+//   shown as converted while an order holds every item; the order status is shown from then on (purchaseStage.ts)
+// One requirement buys one category. Equipment is bought for an approved project, which every item then names.
+// Every material is in the master data before the requirement can be submitted (materialMatch.ts).
 //   pending_approval|returned_user --requester cancels--> cancelled          draft --discard--> cancelled
 // Who sees what: the requester (drafts only the requester), the manager it waits on (or approved, until converted),
 // procurement personnel (approved and acknowledged), and holders of PRC.req.viewall. Separation: nobody acts on their
@@ -69,15 +74,15 @@ function uomGroups() {
 }
 
 const STATUS_LABEL: Record<string, string> = {
-    unverified: 'Unverified (automatic), awaiting a planner',
+    unverified: 'To be verified',
     draft: 'Draft',
-    pending_approval: 'Pending manager approval',
-    approved: 'Approved, awaiting procurement',
-    acknowledged: 'Acknowledged by procurement',
-    returned_user: 'Returned to requester',
+    pending_approval: 'Submitted',
+    approved: 'Approved',
+    acknowledged: 'Acknowledged',
+    returned_user: 'Returned',
     rejected: 'Rejected',
     cancelled: 'Cancelled',
-    converted: 'Converted to requisition',
+    converted: 'Converted',
 };
 
 type Obj = Record<string, unknown>;
@@ -130,6 +135,42 @@ async function approverRoute(ctx: OrgContext, user: Doc | null | undefined): Pro
     const out = { ...base, managerPosition: manager, managerTitle: pos.get(manager)?.title ?? manager, holders };
     if (!holders) return { ...out, problem: `Nobody currently holds your manager's job role (${out.managerTitle}). Ask your administrator to assign it.` };
     return { ...out, problem: '' };
+}
+
+// ----- What a requirement is for -----
+
+interface Scope { kind: 'material' | 'service' | 'project'; type: LineKind; categoryCode: string; categoryName: string; investment: Obj | null; project: Obj | null }
+const scopeText = (s: Scope) => [s.project ? `${str(s.project.id)}${str(object(s.investment).wbs) ? ` element ${str(object(s.investment).wbs)}` : ''}` : '', s.categoryName].filter(Boolean).join(', ');
+/** One kind and one category. The first item decides where nobody chose it on the requirement itself. */
+export function scopeOf(d: Obj): Obj | null {
+    if (isObj(d.scope)) return d.scope;
+    const l = objs(d.lines)[0];
+    return l ? { kind: str(object(d.investment).kind) === 'project' ? 'project' : str(l.type), type: str(l.type), categoryCode: str(l.categoryCode), categoryName: str(l.categoryName), investment: isObj(d.investment) ? d.investment : null, project: null } : null;
+}
+async function readScope(ctx: OrgContext, b: Obj): Promise<Scope> {
+    requireProcurement(ctx);
+    const kind = str(b.kind) as Scope['kind'];
+    if (!['material', 'service', 'project'].includes(kind)) throw new HttpError(400, 'Choose Material, Service or Project.');
+    const type = (kind === 'project' ? str(b.type) : kind) as LineKind;
+    if (!LINE_KINDS.includes(type)) throw new HttpError(400, 'Choose what the project needs: equipment, material or service.');
+    const cat = (await adopted(ctx.orgId, type)).categories.find((c) => c.code === str(b.categoryCode));
+    if (!cat) throw new HttpError(400, 'Choose a category that your organization has adopted.');
+    const base = { kind, type, categoryCode: cat.code, categoryName: cat.name };
+    if (kind !== 'project') return { ...base, investment: null, project: null };
+    if (!str(b.projectId)) throw new HttpError(400, 'Choose the approved project.');
+    const { projectToBuyFor } = await import('./prj'), p = await projectToBuyFor(ctx, str(b.projectId)), wbs = p.wbs.find((w) => w.code === str(b.wbs));
+    if (p.wbs.length && !wbs) throw new HttpError(400, 'Choose the part of the project (WBS element).');
+    return { ...base, investment: { kind: 'project', id: p.id, name: p.name, wbs: wbs?.code ?? '', wbsName: wbs?.name ?? '' }, project: { id: p.id, name: p.name, phase: p.phase, manager: p.manager, sponsor: p.sponsor, location: p.location, nodeId: p.nodeId, start: p.start, finish: p.finish, source: p.source, currency: p.currency } };
+}
+/** Purchases for a project stay within its approved budget, checked when they are submitted and again when they are approved. */
+async function needProjectRoom(ctx: OrgContext, id: string, d: Obj, lines: Obj[]): Promise<void> {
+    const inv = object(d.investment);
+    if (str(inv.kind) !== 'project' || str(d.approvalMode) === 'investment' || isTest(d)) return;
+    const none = lines.filter((l) => !((numOf(l.budget) ?? 0) > 0));
+    if (none.length) throw new HttpError(400, `Enter the budget of item ${none.map((l) => Number(l.no)).join(', ')}. It counts against project ${str(inv.id)}.`);
+    const { projectRoom } = await import('./prj'), room = await projectRoom(ctx.orgId, str(inv.id), id), ask = lines.reduce((s, l) => s + (numOf(l.budget) ?? 0), 0);
+    if (room === null) throw new HttpError(409, `Project ${str(inv.id)} is not active, so nothing can be bought for it now.`);
+    if (ask > room + 0.005) throw new HttpError(409, `This asks for ${ask.toLocaleString('en-US')} and project ${str(inv.id)} has ${room.toLocaleString('en-US')} left. Raise a change request on the project first.`);
 }
 
 // ----- Access -----
@@ -195,7 +236,8 @@ function waitingOn(d: Obj): string {
     }
 }
 
-function row(d: Obj, id: string) {
+type Now = ReturnType<typeof requirementNow>;
+function row(d: Obj, id: string, now: Now) {
     const lines = objs(d.lines);
     const rank = (u: string) => URGENCY.indexOf(urgencyOf(u) as (typeof URGENCY)[number]);
     const dates = lines.map((l) => str(l.dateRequired)).filter(Boolean).sort();
@@ -203,8 +245,13 @@ function row(d: Obj, id: string) {
     return {
         id,
         title: str(d.title),
-        status: str(d.status),
-        statusLabel: underReview(d) ? 'With procurement, manager review' : STATUS_LABEL[str(d.status)] ?? str(d.status),
+        status: now.status,
+        statusLabel: STATUS_LABEL[now.status] ?? now.status,
+        /** What happens to it now, read from the quotation, requisition or order that holds it. */
+        progress: now.state || (underReview(d) ? 'Manager review, with procurement' : ''),
+        progressLink: now.link,
+        orders: now.orders,
+        project: str(object(d.investment).kind) === 'project' ? str(object(d.investment).id) : '',
         approvalMode: str(d.approvalMode) || 'approve',
         requester: str(d.requesterName),
         requesterEmail: str(d.requesterEmail),
@@ -216,7 +263,7 @@ function row(d: Obj, id: string) {
         neededBy: dates[0] ?? '',
         urgency: lines.reduce((best, l) => (rank(str(l.urgency)) > rank(best) ? urgencyOf(str(l.urgency)) : best), 'low'),
         budget: Math.round(budget * 100) / 100,
-        waitingOn: waitingOn(d),
+        waitingOn: now.state ? now.who : waitingOn(d),
         attachments: objs(d.attachments).length,
     };
 }
@@ -322,14 +369,16 @@ function readAttrs(spec: ItemSpec, raw: unknown): { values: Obj; view: Array<{ c
 
 /** What an item still needs before the requirement can be submitted. */
 export function missingOf(line: Obj): string[] {
-    const out: string[] = [];
-    if (str(line.source) === 'catalogue' && !str(line.itemCode)) out.push('Catalogue entry (or switch to Description)');
-    if (str(line.source) === 'warehouse' && !str(line.materialId)) out.push('Material from a warehouse (or switch to Description)');
+    const out: string[] = [], material = str(line.type) === 'material', noEntry = str(line.source) === 'catalogue' && !str(line.itemCode);
+    if (noEntry) out.push(material ? 'Catalogue entry' : 'Catalogue entry (or describe the item)');
     const values = isObj(line.attributes) ? line.attributes : {};
     for (const a of objs(line.requiredAttrs)) {
         const v = values[str(a.code)];
         if (v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0)) out.push(str(a.name));
     }
+    // Nothing is bought outside the master data: an item without its material waits.
+    const gap = noEntry || out.length ? '' : masterGap(line);
+    if (gap) out.push(gap);
     if (cleanText(line.technical).length < 10) out.push('Technical notes');
     if (!str(line.glCode) && line.glResolutionRequired !== true) out.push('GL account from Finance');
     if (str(line.dateRequired) < today()) out.push('Date required (it has passed)');
@@ -346,15 +395,6 @@ async function withAccounts(orgId: string, lines: Obj[]): Promise<Obj[]> {
 }
 
 // ----- Validation of one item -----
-
-/** Published materials and where they are stocked. */
-const isPublished = (m: Doc) => !!str(m.data.materialNumber) && ['approved', 'active'].includes(str(m.data.status).toLowerCase());
-function linkedTo(m: Doc, warehouseId: string, exts: Doc[]): boolean {
-    const ids = Array.isArray(m.data.warehouseIds) ? (m.data.warehouseIds as unknown[]).map(str) : [];
-    if (ids.includes(warehouseId)) return true;
-    if (str(m.data.pushedAt) && str(m.data.warehouseId) === warehouseId) return true;
-    return exts.some((e) => str(e.data.sourceId) === m.id && str(e.data.warehouseId) === warehouseId && str(e.data.status) === 'approved');
-}
 
 /** Cost centers of type Inventory or Warehousing, with the material categories each warehouse holds. */
 function warehouseMap(nodes: Doc[], whDocs: Doc[]): Map<string, { node: Doc; categories: string[] }> {
@@ -448,8 +488,8 @@ export async function prepareItem(ctx: OrgContext, l: Obj, no: number, options: 
 
     // Family and catalogue entry (dropdowns down to the technical attributes).
     const asked = str(l.source);
-    const source = ['description', 'warehouse', 'catalogue'].includes(asked) ? asked : str(l.itemCode) ? 'catalogue' : 'description';
-    if (source === 'warehouse' && type !== 'material') throw new HttpError(400, `${at}only materials can be picked from a warehouse.`);
+    const source = ['description', 'warehouse', 'catalogue', 'master'].includes(asked) ? asked : str(l.itemCode) ? 'catalogue' : 'description';
+    if (['warehouse', 'master'].includes(source) && type !== 'material') throw new HttpError(400, `${at}only materials can be picked from the master data.`);
     const tree = source === 'catalogue' ? await treeOf(type, categoryCode, subcategoryCode) : null;
     const itemCode = source === 'catalogue' ? str(l.itemCode) : '';
     let familyCode = source === 'catalogue' ? str(l.familyCode) : '';
@@ -490,8 +530,16 @@ export async function prepareItem(ctx: OrgContext, l: Obj, no: number, options: 
         if (msub && msub !== subcategoryCode) throw new HttpError(400, `${at}that material belongs to a different subcategory. Choose the matching subcategory or another material.`);
         wm = { warehouseId: w.node.id, warehouseCode: str(w.node.data.code), warehouseName: str(w.node.data.name), materialId: m.id, materialNumber: str(m.data.materialNumber), name: (str(m.data.name) || str(m.data.shortText)).slice(0, 160) };
     }
-    const shownCode = source === 'warehouse' ? (wm?.materialNumber ?? '') : itemCode;
-    const shownName = source === 'warehouse' ? (wm?.name ?? '') : itemName;
+    // A registered material, whatever warehouse holds it. The delivery warehouse is checked with the master data.
+    if (source === 'master' && str(l.materialId)) {
+        const m = /^[A-Za-z0-9_-]{1,80}$/.test(str(l.materialId)) ? await getDoc(`organizations/${ctx.orgId}/materials/${str(l.materialId)}`) : null;
+        if (!m || !isPublished(m)) throw new HttpError(400, `${at}choose a registered material.`);
+        if (str(m.data.subcategoryCode) && str(m.data.subcategoryCode) !== subcategoryCode) throw new HttpError(400, `${at}that material belongs to a different subcategory. Choose the matching subcategory or another material.`);
+        wm = { warehouseId: '', warehouseCode: '', warehouseName: '', materialId: m.id, materialNumber: str(m.data.materialNumber), name: (str(m.data.name) || str(m.data.shortText)).slice(0, 160) };
+    }
+    const picked = ['warehouse', 'master'].includes(source);
+    const shownCode = picked ? (wm?.materialNumber ?? '') : itemCode;
+    const shownName = picked ? (wm?.name ?? '') : itemName;
 
     return {
         no,
@@ -504,6 +552,7 @@ export async function prepareItem(ctx: OrgContext, l: Obj, no: number, options: 
         familyCode,
         familyName,
         itemCode,
+        entryName: itemName,
         itemName: shownName,
         master: shownCode ? { code: shownCode, name: shownName } : null,
         warehouseId: wm?.warehouseId ?? '',
@@ -561,17 +610,16 @@ async function load(ctx: OrgContext, body: Obj): Promise<{ id: string; doc: Doc 
     return { id, doc };
 }
 
+/** Every quotation, requisition, order and invoice of the organization, read once per request. */
+async function chainDocs(orgId: string): Promise<Chain> {
+    const root = `organizations/${orgId}`, [cases, rqs, orders, invoices] = await Promise.all([listDocs(`${root}/procurement_quotations`), listDocs(`${root}/procurement_requisitions`), listDocs(`${root}/procurement_orders`), listDocs(`${root}/ap_invoices`)]);
+    return { cases, rqs, orders, invoices };
+}
 /**
  * Where the requirement went next (numbers and status only, never prices): quotation, requisition, purchase order,
  * and whether goods were received or services accepted. Shown to people who may already open the requirement.
  */
-async function trailOf(orgId: string, id: string) {
-    const root = `organizations/${orgId}`;
-    const [cases, rqs, orders] = await Promise.all([
-        listDocs(`${root}/procurement_quotations`),
-        listDocs(`${root}/procurement_requisitions`),
-        listDocs(`${root}/procurement_orders`),
-    ]);
+function trailOf({ cases, rqs, orders }: Chain, id: string) {
     const pick = (d: Doc) => ({ id: d.id, number: str(d.data.number) || d.id, status: str(d.data.status) });
     return {
         quotations: cases.filter((c) => str(c.data.requirementId) === id).map(pick),
@@ -616,15 +664,16 @@ async function saveReserved(ctx: OrgContext, id: string, path: string, fresh: Do
     await commit([...r.writes, { path, fields: next, updateTime: fresh.updateTime }]);
 }
 
+interface Moved { patch: Obj; note: string; label: string }
 /** Applies one transition under a lock: re-reads the document, checks it is still in the expected state, and appends to the history. */
-async function transition(ctx: OrgContext, body: Obj, action: string, run: (d: Obj, id: string) => { patch: Obj; note: string; label: string }) {
+async function transition(ctx: OrgContext, body: Obj, action: string, run: (d: Obj, id: string) => Moved | Promise<Moved>) {
     const { id } = await load(ctx, body);
     return lock(ctx, id, async () => {
         const path = `${requirementsPath(ctx.orgId)}/${id}`;
         const fresh = await getDoc(path);
         if (!fresh) throw new HttpError(404, 'Purchase requirement not found.');
         const d = fresh.data;
-        const { patch, note, label } = run(d, id);
+        const { patch, note, label } = await run(d, id);
         const at = nowIso();
         const next: Obj = { ...d, ...patch, ...testMark(ctx, false, d), history: [...history(d), { at, by: ctx.uid, byName: nameOfUser(ctx.me), action, note, from: str(d.status), to: str(patch.status ?? d.status) }], updatedAt: at, version: (Number(d.version) || 1) + 1 };
         await saveWithBudget(ctx, id, path, fresh, next);
@@ -1013,6 +1062,84 @@ export const purchaseRequirementRoutes = {
         }),
     ],
 
+    // What the requirement is for: one kind and one category, and the approved project behind it when there is one.
+    'POST /api/org/procurement/req/scope/save': [
+        orgRoute('org.procurement.req.scope.save', 'PRC.req.raise', async (ctx) => {
+            const scope = await readScope(ctx, ctx.body);
+            return mutate(ctx, ctx.body, 'scope.save', EDITABLE, async (d) => {
+                const lines = objs(d.lines), was = scopeOf(d);
+                if (lines.length && (lines.some((l) => str(l.type) !== scope.type || str(l.categoryCode) !== scope.categoryCode))) throw new HttpError(409, `The items are ${was ? `${str(was.categoryName)}` : 'of another category'}. Remove them first, or raise another requirement for ${scope.categoryName}.`);
+                return { patch: { scope, investment: scope.investment ?? null, lines: lines.map((l) => ({ ...l, investment: scope.investment ?? null })) }, label: 'Purpose set', note: scopeText(scope) };
+            });
+        }),
+    ],
+    // Approved projects this person may buy for; with an id, everything the requirement takes from that project.
+    'POST /api/org/procurement/req/projects': [
+        orgRoute('org.procurement.req.projects', 'PRC.req.raise', async (ctx) => {
+            requireProcurement(ctx);
+            const { projectsToBuyFor, projectToBuyFor } = await import('./prj');
+            if (str(ctx.body.projectId)) return { project: await projectToBuyFor(ctx, str(ctx.body.projectId), str(ctx.body.id)) };
+            return { enabled: object(ctx.org.data.modules).PRJ === true, projects: await projectsToBuyFor(ctx) };
+        }),
+    ],
+    // Registered materials of a category, by number or name.
+    'POST /api/org/procurement/req/materials/find': [
+        orgRoute('org.procurement.req.materials.find', 'PRC.req.raise', async (ctx) => {
+            requireProcurement(ctx);
+            const q = str(ctx.body.q).trim().toLowerCase().slice(0, 60), categoryCode = str(ctx.body.categoryCode), subcategoryCode = str(ctx.body.subcategoryCode);
+            if (q.length < 2 || !categoryCode) return { items: [] };
+            const { materials } = await loadMaster(ctx.orgId);
+            return { items: materials.filter((m) => isPublished(m) && str(m.data.categoryCode) === categoryCode && (!subcategoryCode || str(m.data.subcategoryCode) === subcategoryCode) && `${str(m.data.materialNumber)} ${str(m.data.name)} ${str(m.data.shortText)}`.toLowerCase().includes(q))
+                .slice(0, 40).map((m) => ({ code: m.id, name: `${str(m.data.name) || str(m.data.shortText)} (${str(m.data.materialNumber)})`, subcategoryCode: str(m.data.subcategoryCode) })) };
+        }),
+    ],
+    // Compares the attributes filled in so far with the registered materials of the same catalogue entry.
+    'POST /api/org/procurement/req/materials/match': [
+        orgRoute('org.procurement.req.materials.match', 'PRC.req.raise', async (ctx) => {
+            requireProcurement(ctx);
+            const itemCode = str(ctx.body.itemCode).slice(0, 80), attributes = object(ctx.body.attributes), cc = str(ctx.body.costCenterId), spec = itemCode ? await specOf('material', itemCode) : null;
+            if (!spec) throw new HttpError(404, 'That entry is not in the Materials Master.');
+            const master = await loadMaster(ctx.orgId), wh = master.warehouses.has(cc) ? cc : '', read = readAttrs(spec, attributes), name = new Map(spec.attributes.map((a) => [a.code, a.name]));
+            const ready = spec.attributes.every((a) => !a.required || valueText(read.values[a.code]) !== '');
+            return {
+                ready, forced: SAME, warehouse: !!wh,
+                hits: ready ? hitsFor(master, itemCode, read.values, wh).slice(0, 5).map((h) => ({ ...h, differ: h.differ.slice(0, 4).map((k) => ({ name: name.get(k) ?? k, theirs: str(object(master.materials.find((m) => m.id === h.id)?.data.attributes)[k]) })) })) : [],
+                choices: ready ? await requestChoices(ctx.orgId, spec.categoryCode, spec.subcategoryCode, wh) : null,
+            };
+        }),
+    ],
+    // Ties a saved item to the master data: use a registered material, request a new one, or ask for it in the delivery warehouse.
+    'POST /api/org/procurement/req/item/material': [
+        orgRoute('org.procurement.req.item.material', 'PRC.req.raise', async (ctx) =>
+            mutate(ctx, ctx.body, 'item.material', EDITABLE, async (d, id) => {
+                const no = Number(ctx.body.no) || 0, action = str(ctx.body.action), lines = objs(d.lines), line = lines.find((l) => Number(l.no) === no);
+                if (!line || str(line.type) !== 'material') throw new HttpError(404, 'That item no longer exists.');
+                if (isObj(line.maintenanceSource)) throw new HttpError(409, 'The material of a maintenance item is changed by reassessment of its task.');
+                let next = settleLine(await loadMaster(ctx.orgId), line), label = '';
+                if (action === 'use') {
+                    next = settleLine(await loadMaster(ctx.orgId), { ...(await prepareItem(ctx, { ...line, source: 'master', materialId: str(ctx.body.materialId), itemCode: '', attributes: {} }, no, { draft: true })), investment: line.investment ?? null });
+                    label = `Registered material used: ${str(next.materialNumber)}`;
+                } else if (action === 'create') {
+                    if (str(line.source) !== 'catalogue' || !str(line.itemCode)) throw new HttpError(400, 'Choose the catalogue entry first.');
+                    const open = objs(line.requiredAttrs).filter((a) => valueText(object(line.attributes)[str(a.code)]) === '');
+                    if (open.length) throw new HttpError(400, `Fill in ${open.map((a) => str(a.name)).join(', ')} first.`);
+                    if (ctx.body.confirm !== true) throw new HttpError(400, 'Confirm that the specification is complete and correct.');
+                    if (!str(next.materialId)) {
+                        const master = await loadMaster(ctx.orgId), wh = master.warehouses.has(str(line.costCenterId)) ? str(line.costCenterId) : str(ctx.body.warehouseId);
+                        const made = await requestNewMaterial(ctx, { itemCode: str(line.itemCode), name: str(line.entryName) || str(line.itemName) || str(line.requirement), categoryCode: str(line.categoryCode), subcategoryCode: str(line.subcategoryCode), familyCode: str(line.familyCode), attributes: object(line.attributes), uomCode: str(line.uomCode), warehouseId: wh, condition: str(ctx.body.condition), from: `${id} item ${no}` });
+                        label = made.state === 'requested' ? `New material requested: ${made.id}` : `Same material found: ${made.id}`;
+                    } else label = `Same material found: ${str(next.materialNumber)}`;
+                    next = settleLine(await loadMaster(ctx.orgId), line);
+                } else if (action === 'extend') {
+                    if (str(object(next.masterWait).kind) !== 'extension') throw new HttpError(409, 'This material is already set up where it is delivered.');
+                    label = `Material asked for in the delivery warehouse: ${(await requestExtension(ctx, str(next.materialId), str(next.costCenterId), `${id} item ${no}`)).id}`;
+                    next = settleLine(await loadMaster(ctx.orgId), line);
+                } else throw new HttpError(400, 'Choose what to do with the material.');
+                return { patch: { lines: lines.map((l) => (Number(l.no) === no ? next : l)) }, label, note: `Item ${no}`, result: { no, materialNumber: str(next.materialNumber), masterWait: next.masterWait ?? null, missing: missingOf(next) } };
+            })
+        ),
+    ],
+
     // Family and catalogue entry dropdowns for the chosen category and subcategory.
     'POST /api/org/procurement/req/tree': [
         orgRoute('org.procurement.req.tree', null, async (ctx) => {
@@ -1047,14 +1174,14 @@ export const purchaseRequirementRoutes = {
         orgRoute('org.procurement.req.masters', null, async (ctx) => {
             requireProcurement(ctx);
             const kind = kindOf(ctx.body.kind);
-            const q = str(ctx.body.q).trim().toLowerCase().slice(0, 60);
+            const q = str(ctx.body.q).trim().toLowerCase().slice(0, 60), categoryCode = str(ctx.body.categoryCode).slice(0, 60);
             if (q.length < 2) return { items: [] };
             if (kind === 'asset') {
                 const summary = await masterSummary('asset');
                 if (!summary) throw new HttpError(409, `MEMS has not loaded the ${KIND_LABEL.asset} yet.`);
-                return { items: summary.items.filter((i) => `${i.code} ${i.name}`.toLowerCase().includes(q)).slice(0, 30).map((i) => ({ code: i.code, name: i.name, family: '' })) };
+                return { items: summary.items.filter((i) => (!categoryCode || i.categoryCode === categoryCode) && `${i.code} ${i.name}`.toLowerCase().includes(q)).slice(0, 30).map((i) => ({ code: i.code, name: i.name, family: '' })) };
             }
-            return { items: await searchCatalog(kind === 'material' ? 'materials' : 'services', q, 30) };
+            return { items: await searchCatalog(kind === 'material' ? 'materials' : 'services', q, 30, categoryCode) };
         }),
     ],
 
@@ -1125,6 +1252,7 @@ export const purchaseRequirementRoutes = {
             requireProcurement(ctx);
             const title = cleanText(ctx.body.title).replace(/\n/g, ' ');
             if (title.length < 3 || title.length > 120) throw new HttpError(400, 'Give the requirement a title of 3 to 120 characters.');
+            const scope = str(ctx.body.kind) ? await readScope(ctx, ctx.body) : null;
             const mine = (await listDocs(requirementsPath(ctx.orgId))).filter((r) => str(r.data.requesterUid) === ctx.uid && str(r.data.status) === 'draft');
             if (mine.length >= MAX_DRAFTS) throw new HttpError(409, `You already have ${MAX_DRAFTS} drafts. Submit or discard some before starting another.`);
             const n = await nextOrgCounter(ctx.orgId, 'requirementSeq');
@@ -1138,6 +1266,7 @@ export const purchaseRequirementRoutes = {
                 requesterUid: ctx.uid,
                 requesterName: nameOfUser(ctx.me),
                 requesterEmail: str(ctx.me.data.email),
+                ...(scope ? { scope, investment: scope.investment } : {}),
                 lines: [],
                 attachments: [],
                 attachmentSeq: 0,
@@ -1148,7 +1277,7 @@ export const purchaseRequirementRoutes = {
                 version: 1,
             };
             if (!(await writeDoc(`${requirementsPath(ctx.orgId)}/${id}`, data, { exists: false }))) throw new HttpError(409, 'That requirement number is already in use. Please try again.');
-            await record(ctx, 'org.procurement.req.draft', id, title);
+            await record(ctx, 'org.procurement.req.draft', id, scope ? `${title}. ${scopeText(scope)}` : title);
             return { ok: true, id };
         }),
     ],
@@ -1175,7 +1304,10 @@ export const purchaseRequirementRoutes = {
                     const top = lines.reduce((m, l) => Math.max(m, Number(l.no) || 0), 0);
                     no = Math.floor(top / ITEM_STEP) * ITEM_STEP + ITEM_STEP;
                 }
-                const line = await prepareItem(ctx, ctx.body, no, { draft: true });
+                const scope = scopeOf({ ...d, lines: lines.filter((l) => Number(l.no) !== given) });
+                if (scope && (str(ctx.body.type) !== str(scope.type) || str(ctx.body.categoryCode) !== str(scope.categoryCode))) throw new HttpError(409, `One requirement buys one category. This one is for ${str(scope.categoryName)}. Raise another requirement for anything else.`);
+                if (str(ctx.body.type) === 'asset' && !str(object(d.investment).id)) throw new HttpError(409, 'Equipment is bought for an approved project. Choose the project on the requirement first.');
+                const line = settleLine(await loadMaster(ctx.orgId), { ...(await prepareItem(ctx, ctx.body, no, { draft: true })), ...(isObj(d.investment) ? { investment: d.investment } : {}) });
                 const previous=lines.find(l=>Number(l.no)===given);
                 if(isObj(previous?.maintenanceSource)){const keys=['type','source','requirement','technical','categoryCode','subcategoryCode','familyCode','materialId','warehouseId','quantity','uomCode','attributes'];for(const key of keys)if(JSON.stringify(previous[key]??null)!==JSON.stringify(line[key]??null))throw new HttpError(409,'Maintenance technical scope must be changed by controlled reassessment of the originating task.');line.maintenanceSource=previous.maintenanceSource;}
                 const next = [...lines.filter((l) => Number(l.no) !== no), line].sort((a, b) => Number(a.no) - Number(b.no));
@@ -1243,9 +1375,14 @@ export const purchaseRequirementRoutes = {
             const approver = await approverFor(ctx, ctx.me);
             if (approver.problem) throw new HttpError(409, approver.problem);
             const policy = await buyingPolicy(ctx.orgId);
-            return mutate(ctx, ctx.body, 'submit', EDITABLE, async (d) => {
-                const lines = await withAccounts(ctx.orgId, objs(d.lines));
+            return mutate(ctx, ctx.body, 'submit', EDITABLE, async (d, id) => {
+                const lines = await settleLines(ctx.orgId, await withAccounts(ctx.orgId, objs(d.lines)));
                 if (!lines.length) throw new HttpError(400, 'Add at least one item before submitting.');
+                // Requirements raised by people buy one category, and equipment only for a project.
+                if (!str(d.source)) {
+                    if (new Set(lines.map((l) => `${str(l.type)}|${str(l.categoryCode)}`)).size > 1) throw new HttpError(409, 'One requirement buys one category. Keep the items of one category here and raise another requirement for the rest.');
+                    if (lines.some((l) => str(l.type) === 'asset') && !str(object(d.investment).id)) throw new HttpError(409, 'Equipment is bought for an approved project. Choose the project on this requirement first.');
+                }
                 const gaps = lines.map((l) => ({ no: Number(l.no), missing: missingOf(l) })).filter((x) => x.missing.length);
                 if (gaps.length)
                     throw new HttpError(400, `Complete these items first: ${gaps.slice(0, 5).map((x) => `item ${x.no} needs ${x.missing.join(', ')}`).join('; ')}${gaps.length > 5 ? ` and ${gaps.length - 5} more` : ''}.`);
@@ -1253,6 +1390,7 @@ export const purchaseRequirementRoutes = {
                 if (ctx.body.postingVerified !== true) throw new HttpError(400, 'Verify the cost center and GL account of every item before submitting.');
                 const verify = verificationProblems(lines.map((l) => ({ key: String(Number(l.no)), costCenterId: str(l.costCenterId), glCode: str(l.glCode) })), ctx.body.posting);
                 if (verify.length) throw new HttpError(409, verify.join(' '));
+                await needProjectRoom(ctx, id, d, lines);
                 const at = nowIso();
                 const routing = { lines, requesterPosition: approver.position, approverPosition: approver.managerPosition, approverTitle: approver.managerTitle, submittedAt: at, policyVersion: policy.version,
                     postingVerification: { at, by: ctx.uid, lines: lines.map((l) => ({ no: Number(l.no), costCenterId: str(l.costCenterId), costCenterCode: str(l.costCenterCode), glCode: str(l.glCode) })) } };
@@ -1288,22 +1426,23 @@ export const purchaseRequirementRoutes = {
     'POST /api/org/procurement/req/list': [
         orgRoute('org.procurement.req.list', null, async (ctx) => {
             requireProcurement(ctx);
-            const docs = await listDocs(requirementsPath(ctx.orgId));
+            const [docs, chain] = await Promise.all([listDocs(requirementsPath(ctx.orgId)), chainDocs(ctx.orgId)]);
+            const nows = new Map(docs.map((r) => [r.id, requirementNow(r.id, r.data, chainOf(r.id, chain))])), now = (r: Doc) => nows.get(r.id)!;
             const mine = docs.filter((r) => str(r.data.requesterUid) === ctx.uid);
             const others = docs.filter((r) => str(r.data.status) !== 'draft'); // drafts are private to their requester
             const scope = await deskScope(ctx);
             const views: Record<string, Doc[]> = {
-                mine: mine.filter((r) => OPEN_STATUSES.includes(str(r.data.status))),
+                mine: mine.filter((r) => OPEN_STATUSES.includes(str(r.data.status)) && !now(r).done),
                 all: mine,
                 approvals: others.filter((r) => (str(r.data.status) === 'pending_approval' || underReview(r.data)) && isManager(ctx, r.data)),
                 approved: others.filter((r) => approvedByMe(ctx, r.data) && str(r.data.status) !== 'converted' && str(r.data.requesterUid) !== ctx.uid),
-                desk: can(ctx, 'PRC.req.acknowledge') ? others.filter((r) => ['approved', 'acknowledged'].includes(str(r.data.status)) && str(r.data.requesterUid) !== ctx.uid && covers(scope, objs(r.data.lines))) : [],
+                desk: can(ctx, 'PRC.req.acknowledge') ? others.filter((r) => ['approved', 'acknowledged'].includes(now(r).status) && str(r.data.requesterUid) !== ctx.uid && covers(scope, objs(r.data.lines))) : [],
                 org: can(ctx, 'PRC.req.viewall') ? others : [],
             };
             const view = str(ctx.body.view) || 'mine';
             if (!(view in views)) throw new HttpError(400, 'Choose a view.');
             return {
-                rows: views[view].sort((a, b) => b.id.localeCompare(a.id)).slice(0, 1000).map((r) => row(r.data, r.id)),
+                rows: views[view].sort((a, b) => b.id.localeCompare(a.id)).slice(0, 1000).map((r) => row(r.data, r.id, now(r))),
                 counts: Object.fromEntries(Object.entries(views).map(([k, v]) => [k, v.length])),
             };
         }),
@@ -1314,18 +1453,20 @@ export const purchaseRequirementRoutes = {
             requireProcurement(ctx);
             const { id, doc } = await load(ctx, ctx.body);
             const d = doc.data;
-            const f = flags(ctx, d);
+            const all = await chainDocs(ctx.orgId), chain = chainOf(id, all), now = requirementNow(id, d, chain), taken = takenBy(chain);
+            const f0 = flags(ctx, d), f = taken ? { ...f0, returnDesk: false, returnManager: false } : f0;
             return {
-                ...row(d, id),
-                lines: (f.edit ? await withAccounts(ctx.orgId, objs(d.lines)) : objs(d.lines))
+                ...row(d, id, now),
+                scope: scopeOf(d),
+                lines: (f.edit ? await settleLines(ctx.orgId, await withAccounts(ctx.orgId, objs(d.lines))) : objs(d.lines))
                     .map((l): Obj => ({ ...l, urgency: urgencyOf(str(l.urgency)), ...(f.edit ? { missing: missingOf(l), complete: missingOf(l).length === 0 } : {}) }))
                     .sort((a, b) => Number(a.no) - Number(b.no)),
                 attachments: objs(d.attachments).map((a) => ({ id: str(a.id), name: str(a.name), type: str(a.type), lineNo: a.lineNo ?? null, size: Number(a.size) || 0, uploadedAt: str(a.uploadedAt), uploadedBy: str(a.uploadedBy) })),
-                history: history(d).map((h) => ({ at: str(h.at), byName: str(h.byName), action: str(h.action), note: str(h.note), from: str(h.from), to: str(h.to) })),
+                history: [...history(d).map((h) => ({ at: str(h.at), byName: str(h.byName), action: str(h.action), note: str(h.note), from: str(h.from), to: str(h.to) })), ...now.orders.map((p) => ({ at: p.at, byName: p.byName || 'MEMS', action: `converted to order ${p.id}`, note: '', from: 'acknowledged', to: 'converted' }))].sort((a, b) => a.at.localeCompare(b.at)),
                 approverTitle: str(d.approverTitle),
                 returnReason: str(d.status) === 'returned_user' ? str(d.returnReason) : '',
                 maintenance: await maintenanceSourceOut(ctx.orgId, d),
-                trail: await trailOf(ctx.orgId, id),
+                trail: trailOf(all, id),
                 currency: str(ctx.org.data.currencyCode),
                 version: Number(d.version) || 1,
                 can: f,
@@ -1355,9 +1496,10 @@ export const purchaseRequirementRoutes = {
 
     'POST /api/org/procurement/req/approve': [
         orgRoute('org.procurement.req.approve', 'PRC.req.approve', async (ctx) =>
-            transition(ctx, ctx.body, 'approved', (d) => {
+            transition(ctx, ctx.body, 'approved', async (d, id) => {
                 if (str(d.status) !== 'pending_approval') throw new HttpError(409, 'This requirement is not waiting for approval.');
                 if (!isManagerStrict(ctx, d) && !bypass(ctx, 'prc.requirement.manager_approval')) throw new HttpError(403, 'Only the immediate manager of the requester can approve this requirement.');
+                await needProjectRoom(ctx, id, d, objs(d.lines));
                 return { patch: { status: 'approved', approvalMode: 'approve', approvedBy: ctx.uid, approvedAt: nowIso() }, note: '', label: 'Approved by the immediate manager' };
             })
         ),
@@ -1381,9 +1523,11 @@ export const purchaseRequirementRoutes = {
             const reason = reasonOf(ctx.body);
             const to = str(ctx.body.to) || 'user';
             if (!['user', 'manager'].includes(to)) throw new HttpError(400, 'Choose who it goes back to.');
-            return transition(ctx, ctx.body, 'returned', (d) => {
+            return transition(ctx, ctx.body, 'returned', async (d, id) => {
                 const status = str(d.status);
-                const f = flags(ctx, d);
+                const f = flags(ctx, d), taken = takenBy(chainOf(id, await chainDocs(ctx.orgId)));
+                // Once procurement works on it there is no way back: the quotation is cancelled first.
+                if (taken) throw new HttpError(409, `This requirement is already in ${taken}, so it can no longer be returned.`);
                 if (status === 'pending_approval' || (underReview(d) && isManagerStrict(ctx, d))) {
                     if (!f.returnManager) throw new HttpError(403, 'Only the immediate manager can return a requirement that is waiting for approval.');
                     if (!isManagerStrict(ctx, d)) bypass(ctx, 'prc.requirement.manager_approval');

@@ -34,18 +34,18 @@ const baseOf = (id: string) => id.replace(/-V\d+$/, '');
 const day = () => nowIso().slice(0, 10);
 const nameOf = (ctx: OrgContext) => [str(ctx.me.data.firstName), str(ctx.me.data.lastName)].filter(Boolean).join(' ') || str(ctx.me.data.email);
 const PLACED = ['open', 'sent', 'partial', 'full', 'completed', 'closed'];
-const DEAD = ['cancelled', 'rejected', 'discarded'];
-export interface Investment { kind: 'asset' | 'project'; id: string; name: string; wbs?: string; form?: string; method?: string; completion?: string }
+const DEAD = ['draft', 'cancelled', 'rejected', 'discarded'];
+export interface Investment { kind: 'asset' | 'project'; id: string; name: string; wbs?: string; wbsName?: string; form?: string; method?: string; completion?: string }
 
 /** Checks the lines a person plans to buy for an investment, exactly like a purchase requirement. */
 export async function planLines(ctx: OrgContext, raw: unknown, nodeId: string, limit: number, kinds: string[]): Promise<Obj[]> {
-    const { missingOf, prepareItem } = await import('./purchaseRequirements'), list = objs(raw);
+    const [{ missingOf, prepareItem }, { settleLines }] = await Promise.all([import('./purchaseRequirements'), import('./materialMatch')]), list = objs(raw);
     if (!list.length || list.length > 40) throw new HttpError(400, 'Add 1 to 40 items to buy.');
     const out: Obj[] = [];
     for (let i = 0; i < list.length; i++) {
         const l = list[i], no = (i + 1) * 10;
         if (!kinds.includes(str(l.type))) throw new HttpError(400, `Item ${no}: choose ${kinds.join(', ')}.`);
-        const item = await prepareItem(ctx, { ...l, costCenterId: str(l.costCenterId) || nodeId }, no), gaps = missingOf(item);
+        const [item] = await settleLines(ctx.orgId, [await prepareItem(ctx, { ...l, costCenterId: str(l.costCenterId) || nodeId }, no)]), gaps = missingOf(item);
         if (gaps.length) throw new HttpError(400, `Item ${no}: complete ${gaps.join(', ')}.`);
         if (!(Number(item.budget) > 0)) throw new HttpError(400, `Item ${no}: enter its budget.`);
         out.push({ ...item, critical: l.critical === true });

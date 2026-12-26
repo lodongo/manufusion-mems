@@ -1066,6 +1066,7 @@ export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 
     if (!given.length) throw new HttpError(400, 'Enter the quantity received for at least one line.');
     if (onlyLines && given.some((g) => !onlyLines.has(g.no))) throw new HttpError(403, 'A line is not received through a warehouse you work in.');
     if (given.some((g) => !Number.isFinite(g.qty) || g.qty > 1e9)) throw new HttpError(400, 'Enter valid quantities.');
+    if (objs(doc.data.lines).some((l) => given.some((g) => g.no === Number(l.no)) && str(l.materialNamedBy) === ctx.uid) && !bypass(ctx, 'prc.po.receiver_independence')) throw new HttpError(403, 'You named the material of a line, so someone else must receive it.');
     const aligned = await alignPosting(ctx, doc.data, given, body);
     // Mandatory: the receiver verifies the cost center and the GL account each received line posts to, as they stand now
     // (warehouse and inventory account for stock, asset clearing for assets, the line account otherwise).
@@ -1222,6 +1223,8 @@ function poLinesFrom(rq: Obj, rqId: string, firstNo: number): Obj[] {
         materialNumber: str(l.materialNumber),
         warehouseId: str(l.warehouseId),
         warehouseCode: str(l.warehouseCode),
+        // The project or acquisition it is bought for: its contract, costs and assets follow from the order.
+        ...(str(o(l.investment).id) ? { investment: o(l.investment) } : {}),
         leadTimeDays: Number(l.leadTimeDays) || 0,
         warrantyMonths: Number(l.warrantyMonths) || 0,
         requisitionId: rqId,
@@ -2533,6 +2536,36 @@ export const purchaseOrderRoutes = {
             }
             for (const k of Object.keys(costCenters)) costCenters[k].sort((a, b) => a.code.localeCompare(b.code));
             return { lines, costCenters, canAlign: can(ctx, 'PRC.po.receive_posting'), invoiceTolerancePct: (await getAuthority(ctx.orgId)).controls.matchTolerancePct, charges: liveCharges(doc.data), goodsTotal: Number(doc.data.total) || 0 };
+        }),
+    ],
+    // Ties a stock line to the master data before its goods arrive: request the material, ask for it in the warehouse, or name the
+    // registered one for a line that was ordered without a number. The person who names it cannot receive the line.
+    'POST /api/org/procurement/orders/line/material': [
+        orgRoute('org.procurement.orders.line.material', 'PRC.case.view', async (ctx) => {
+            const doc = await loadPo(ctx, str(ctx.body.id)), no = Number(ctx.body.no), action = str(ctx.body.action);
+            if (!['PRC.po.manage', 'PRC.po.receive'].some((x) => can(ctx, x))) throw new HttpError(403, 'Buyers and receivers of this order do this.');
+            if (!DELIVERING.includes(str(doc.data.status)) || !objs(doc.data.lines).some((l) => Number(l.no) === no && outstanding(l) > 0)) throw new HttpError(409, 'Nothing more is delivered on this line.');
+            const line = objs(doc.data.lines).find((l) => Number(l.no) === no)!, cc = ccOf(line), { lineMaterials } = await import('./finOps'), master = await import('./materialMatch');
+            if (str(line.type) !== 'material' || !(await getDoc(`organizations/${ctx.orgId}/warehouses/${cc}`))) throw new HttpError(409, 'Only goods that go into a warehouse need a material number.');
+            const now = (await lineMaterials(ctx.orgId, [line]))(line, cc), from = `${doc.id} line ${no}`;
+            if (now.material) return { ok: true, materialNumber: str(now.material.data.materialNumber) };
+            if (!action) return { ok: true, why: now.why, fix: now.fix, waiting: now.waiting, choices: now.fix === 'create' ? await master.requestChoices(ctx.orgId, str(line.categoryCode), str(line.subcategoryCode), cc) : null };
+            if (action !== now.fix) throw new HttpError(409, now.why);
+            if (ctx.body.confirm !== true) throw new HttpError(400, 'Confirm that you compared the item with the master data.');
+            if (action === 'create') {
+                const s = now.spec!, made = await master.requestNewMaterial(ctx, { itemCode: str(s.itemCode), name: str(s.entryName) || str(s.itemName) || str(line.itemName), categoryCode: str(s.categoryCode), subcategoryCode: str(s.subcategoryCode), familyCode: str(s.familyCode), attributes: o(s.attributes), uomCode: str(s.uomCode), warehouseId: cc, condition: str(ctx.body.condition), from });
+                return { ok: true, id: made.id };
+            }
+            if (action === 'extend') return { ok: true, ...(await master.requestExtension(ctx, now.candidate!.id, cc, from)) };
+            if (!can(ctx, 'PRC.po.manage')) throw new HttpError(403, 'The buyer names the material of this line.');
+            const reason = cleanText(ctx.body.reason).slice(0, 300), m = await getDoc(`organizations/${ctx.orgId}/materials/${/^[A-Za-z0-9_-]{1,80}$/.test(str(ctx.body.materialId)) ? str(ctx.body.materialId) : '_'}`);
+            if (reason.length < 10) throw new HttpError(400, 'Say how you know it is this material (at least 10 characters).');
+            if (!m || !master.isPublished(m) || str(m.data.categoryCode) !== str(line.categoryCode) || (str(line.subcategoryCode) && str(m.data.subcategoryCode) !== str(line.subcategoryCode))) throw new HttpError(400, 'Choose a registered material of the category that was ordered.');
+            const number = str(m.data.materialNumber);
+            return mutate(ctx, 'po', doc.id, 'line.material', async (d) => ({
+                patch: { lines: objs(d.lines).map((l) => (Number(l.no) === no ? { ...l, materialId: m.id, materialNumber: number, materialNamedBy: ctx.uid } : l)) },
+                event: 'material number added', note: `Line ${no}: ${number}. ${reason}`.slice(0, 380), label: `Line ${no} is ${number}`, result: { materialNumber: number },
+            }));
         }),
     ],
     'POST /api/org/procurement/orders/receive': [

@@ -290,6 +290,8 @@ export async function effectiveAccess(orgId: string, role: string, user: Doc, ad
         // Following a purchase (My purchases) is a baseline too: each person sees only purchases and documents they take
         // part in, must act on, or already may read (purchaseHub.ts, purchaseDocs.ts).
         ...(expired ? [] : ['PRC.case.view']),
+        // So is asking for a purchase: a person changes only their own requirements, and a manager approves each one.
+        ...(expired ? [] : ['PRC.req.raise']),
     ]));
     const name = extras.length ? `${loaded.name} + ${extras.map((x) => x.name).join(', ')}` : loaded.name;
     return { workGroupPolicy, roleName: expired ? `${name} (expired)` : name, directPermissions, grants, permissions, expired, roleIds: [role, ...extraIds] };

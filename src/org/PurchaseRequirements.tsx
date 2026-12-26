@@ -14,6 +14,8 @@ import TestPurchase from './TestPurchase';
 import { SignedCopyButton } from './SignedCopy';
 import BudgetLine from './BudgetReserve';
 import { OpenItems, OptionCard, ReviewSection, StepProgress, StepSection, type WizardStep } from './materialCreateUi';
+import { ScopeFields, ScopeSummary, emptyScope, formOf, scopeGaps, type SavedScope } from './RequirementScope';
+import { ExtensionAsk, MasterMatch, MaterialFind, type MasterWait } from './MaterialMaster';
 import InventoryAccountSetup, { type InventoryAccountContext } from './InventoryAccountSetup';
 
 // Purchase requirements (REQ + 9 digits). Anyone in the organization raises one. The requirement starts as a private
@@ -26,7 +28,7 @@ import InventoryAccountSetup, { type InventoryAccountContext } from './Inventory
 const BASE = 'organization_home/purchase_requirements';
 const API = '/api/org/procurement/req';
 const URGENCY_LABEL: Record<string, string> = { low: 'Low', medium: 'Medium', high: 'High', normal: 'Medium', critical: 'High' };
-const KIND_NAME: Record<string, string> = { material: 'Material', service: 'Service', asset: 'Asset' };
+const KIND_NAME: Record<string, string> = { material: 'Material', service: 'Service', asset: 'Equipment' };
 const MAX_BYTES = 450 * 1024;
 const REQ_ID = /^REQ\d{9}$/;
 
@@ -66,6 +68,11 @@ interface Row {
     budget: number;
     waitingOn: string;
     attachments: number;
+    /** Where the quotation, requisition or order stands now. */
+    progress: string;
+    progressLink: string;
+    orders: Array<{ id: string; state: string; who: string; done: boolean; link: string }>;
+    project: string;
 }
 interface Item {
     maintenanceSource?:{woCode:string;taskId:string;assessedRequirement?:Record<string,any>;proposedVendors?:Array<{id:string;name:string}>};
@@ -79,6 +86,7 @@ interface Item {
     familyName?: string;
     itemCode?: string;
     itemName?: string;
+    entryName?: string;
     master?: { code: string; name: string } | null;
     requirement: string;
     technical: string;
@@ -100,6 +108,8 @@ interface Item {
     warehouseId?: string;
     warehouseName?: string;
     materialId?: string;
+    materialNumber?: string;
+    masterWait?: MasterWait | null;
     missing?: string[];
     complete?: boolean;
 }
@@ -120,6 +130,7 @@ interface DetailFull extends Omit<Row, 'attachments'> {
     returnReason: string;
     maintenance?: { woCode: string; taskId: string; description: string; quantity: number; supplierCategory: string; preferredVendor: { id: string; name: string } | null; supplierOnboarding: boolean; executionDate: string; planningGroup: string; raisedBy: string; attachments: Array<{ kind: string; url: string }> } | null;
     currency: string;
+    scope?: SavedScope | null;
     version: number;
     mine: boolean;
     trail?: Trail;
@@ -182,7 +193,7 @@ interface Core {
     glWaits?: boolean;
     glCode: string;
     glName: string;
-    source: 'description' | 'warehouse' | 'catalogue';
+    source: 'description' | 'warehouse' | 'catalogue' | 'master';
     warehouseId: string;
     warehouseName: string;
     materialId: string;
@@ -239,14 +250,7 @@ function Lookup({ label, path, body, onPick, placeholder }: { label: string; pat
     }, [q, path, JSON.stringify(body)]);
     return (
         <div className='space-y-1'>
-            <label className='block'>
-                <span className='mb-1 block text-sm text-soft'>{label}</span>
-                <span className='flex h-12 items-center gap-2 rounded-xl border border-line bg-panel px-3'>
-                    <Search className='h-4 w-4 shrink-0 text-muted' />
-                    <Field label={placeholder} hideLabel className='min-w-0 flex-1' value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder}/>
-                    {busy && <span className='text-xs text-muted'>Searching</span>}
-                </span>
-            </label>
+            <Field label={label} value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} hint={busy ? 'Searching' : undefined} />
             {error && <p className='text-xs text-red-400'>{error}</p>}
             {items.length > 0 && (
                 <ul className='max-h-56 divide-y divide-line overflow-y-auto overscroll-contain rounded-xl border border-line bg-page'>
@@ -560,8 +564,9 @@ function stepProblems(f: Core, o: Options): Record<1 | 2 | 3, string[]> {
     const one: string[] = [];
     const two: string[] = [];
     const three: string[] = [];
-    if (!cats.find((c) => c.code === f.categoryCode)?.subcategories.some((s) => s.code === f.subcategoryCode)) one.push('Choose a category and subcategory.');
-    if (f.source === 'warehouse' && !f.materialId) one.push('Pick the material from a warehouse, or choose another way to identify it.');
+    if (!cats.find((c) => c.code === f.categoryCode)?.subcategories.some((s) => s.code === f.subcategoryCode)) one.push('Choose the subcategory.');
+    if (f.type === 'material' && f.source !== 'catalogue' && !f.materialId) one.push('Choose the registered material, or identify it from the catalogue.');
+    if (f.type === 'material' && f.source === 'catalogue' && !f.itemCode) one.push('Choose the catalogue entry.');
     if (f.requirement.trim().length < 3) one.push('Say what is required (at least 3 characters).');
     if (f.type !== 'service' && !f.uomCode) two.push('Choose the unit of measure.');
     if (f.type !== 'service' && !(Number(f.quantity) > 0)) two.push('Enter a quantity above zero.');
@@ -619,38 +624,6 @@ function DeliverTo({ categoryCode, value, onChange }: { categoryCode: string; va
     );
 }
 
-// Pick a material that is already stocked in any warehouse of the organization.
-function WarehousePick({ subcategoryCode, warehouseId, materialId, materialName, onWarehouse, onMaterial }: { subcategoryCode: string; warehouseId: string; materialId: string; materialName: string; onWarehouse: (id: string, name: string) => void; onMaterial: (i: { code: string; name: string }) => void }) {
-    const [list, setList] = useState<Wh[] | null>(null);
-    const [error, setError] = useState('');
-    useEffect(() => {
-        let alive = true;
-        callBackend<{ items: Wh[] }>(`${API}/warehouses`, { mode: 'browse' })
-            .then((r) => alive && setList(r.items))
-            .catch((e) => alive && setError(messageOf(e)));
-        return () => {
-            alive = false;
-        };
-    }, []);
-    return (
-        <div className='space-y-3 rounded-2xl border border-line bg-panel p-3'>
-            <p className='text-sm font-semibold text-ink'>Material from a warehouse</p>
-            {error && <Alert tone='error'>{error}</Alert>}
-            {!list && !error && <Spinner />}
-            {list && (
-                <SelectField id='item-source-wh' label='Warehouse to pick from' value={warehouseId} onChange={(e) => onWarehouse(e.target.value, list.find((w) => w.id === e.target.value)?.name ?? '')} hint='Any warehouse of your organization. This only says where the material is stocked, not where it is delivered.'>
-                    <option value=''>Choose</option>
-                    {list.map((w) => (
-                        <option key={w.id} value={w.id}>{w.name} ({w.code})</option>
-                    ))}
-                </SelectField>
-            )}
-            {warehouseId && <Lookup label='Find the material by number or name' path={`${API}/warehouse/materials`} body={{ warehouseId, subcategoryCode }} placeholder='Type at least 2 characters' onPick={onMaterial} />}
-            {materialId && <Alert tone='success'>Selected: {materialName || materialId}</Alert>}
-        </div>
-    );
-}
-
 function ItemEditor({ id, no, view }: { id: string; no: string; view?: string }) {
     const options = useLoad(() => callBackend<Options>(`${API}/options`));
     const req = useLoad(() => callBackend<DetailFull>(`${API}/get`, { id }), [id]);
@@ -668,6 +641,8 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
     const [notice, setNotice] = useState('');
+    const [scope, setScope] = useState(emptyScope);
+    const [wbsNeeded, setWbsNeeded] = useState(false);
     const [inventoryContext, setInventoryContext] = useState<InventoryAccountContext | null>(null);
     const seeded = useRef(false);
 
@@ -688,7 +663,7 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
                 subcategoryCode: existing.subcategoryCode,
                 familyCode: existing.familyCode ?? '',
                 itemCode: existing.itemCode ?? '',
-                itemName: existing.itemName ?? '',
+                itemName: existing.source === 'catalogue' ? existing.entryName || existing.itemName || '' : existing.itemName ?? '',
                 requirement: existing.requirement,
                 quantity: String(existing.quantity),
                 uomCategoryCode: existing.uomCategoryCode ?? '',
@@ -699,7 +674,7 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
                 costCenterId: existing.costCenterId,
                 glCode: existing.glCode,
                 glName: existing.glName,
-                source: existing.source === 'warehouse' || existing.source === 'description' || existing.source === 'catalogue' ? existing.source : existing.itemCode ? 'catalogue' : 'description',
+                source: ['warehouse', 'master', 'description', 'catalogue'].includes(existing.source ?? '') ? existing.source as Core['source'] : existing.itemCode ? 'catalogue' : 'description',
                 warehouseId: existing.warehouseId ?? '',
                 warehouseName: existing.warehouseName ?? '',
                 materialId: existing.materialId ?? '',
@@ -708,23 +683,24 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
             setAttrs(existing.attributes ?? {});
             setSavedNo(existing.no);
         } else {
-            // A new item starts from the previous item's type, cost center and GL account.
-            const prev = d.lines[d.lines.length - 1];
+            // The requirement says what kind and category it buys; an item only says which subcategory.
+            if (!d.scope) { seeded.current = false; return; }
+            const prev = d.lines[d.lines.length - 1], place = d.scope.project?.nodeId ?? '', placed = o.costCenterTree.some((n) => n.id === place && n.selectable) ? place : '';
             setF({
-                type: prev?.type ?? 'material',
-                categoryCode: '',
+                type: d.scope.type,
+                categoryCode: d.scope.categoryCode,
                 subcategoryCode: '',
                 familyCode: '',
                 itemCode: '',
                 itemName: '',
                 requirement: '',
-                quantity: prev?.type === 'service' ? '1' : '',
+                quantity: d.scope.type === 'service' ? '1' : '',
                 uomCategoryCode: '',
                 uomCode: '',
                 dateRequired: '',
                 urgency: 'medium',
                 budget: '',
-                costCenterId: prev?.costCenterId ?? o.last?.costCenterId ?? '',
+                costCenterId: prev?.costCenterId ?? (placed || o.last?.costCenterId || ''),
                 // Found for the category and cost center once both are known, never carried over unchecked.
                 glCode: '',
                 glName: '',
@@ -782,6 +758,16 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
             </Screen>
         );
     }
+    if (!f && !d.scope && !error) {
+        const gaps = scopeGaps(scope, wbsNeeded);
+        const begin = async () => { setBusy(true); try { await callBackend(`${API}/scope/save`, { id, ...scope }); req.reload(); } catch (e) { setNotice(messageOf(e)); } finally { setBusy(false); } };
+        return (
+            <Screen number title={d.id} subtitle={d.title} onBack={back} actions={<Button busy={busy} disabled={gaps.length > 0} onClick={() => void begin()}>Next</Button>}>
+                {notice && <Alert tone='error'>{notice}</Alert>}
+                <ScopeFields id={id} form={scope} options={o} onChange={setScope} onWbsNeeded={setWbsNeeded} />
+            </Screen>
+        );
+    }
     if (!f) {
         return (
             <Screen number title={d.id} subtitle={d.title} onBack={back}>
@@ -808,6 +794,7 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
     const mandatory = attrList.filter((a) => a.required);
     const optional = attrList.filter((a) => !a.required);
     const missingAttrs = mandatory.filter((a) => isBlank(attrs[a.code]));
+    const savedLine = d.lines.find((l) => l.no === savedNo);
     const itemFiles = d.attachments.filter((a) => a.lineNo === savedNo && savedNo > 0);
     const techOpen = (technical.trim().length < 10 ? 1 : 0) + missingAttrs.length;
     const steps: WizardStep[] = [
@@ -838,14 +825,15 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
         try {
             const s = await callBackend<Spec>(`${API}/spec`, { kind: f.type, itemCode: i.code });
             if (!s.adopted) throw new Error('That entry belongs to a category your organization has not adopted. Ask the procurement setup administrator.');
-            patch({ ...(s.categoryCode !== f.categoryCode ? { glCode: '', glName: '' } : {}), categoryCode: s.categoryCode, subcategoryCode: s.subcategoryCode, familyCode: s.familyCode, itemCode: s.code, itemName: s.name, requirement: f.requirement || s.name });
+            if (s.categoryCode !== f.categoryCode) throw new Error('That entry is in another category. Raise another requirement for it.');
+            patch({ subcategoryCode: s.subcategoryCode, familyCode: s.familyCode, itemCode: s.code, itemName: s.name, requirement: f.requirement || s.name });
             setAttrs({});
         } catch (e) {
             setError(messageOf(e));
         }
     };
 
-    const save = async (next: 'technical' | 'back') => {
+    const save = async (next: 'technical' | 'back' | 'stay'): Promise<number> => {
         setBusy(true);
         setError('');
         setNotice('');
@@ -859,7 +847,7 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
                 familyCode: f.familyCode,
                 source: f.source,
                 warehouseId: f.source === 'warehouse' ? f.warehouseId : '',
-                materialId: f.source === 'warehouse' ? f.materialId : '',
+                materialId: ['warehouse', 'master'].includes(f.source) ? f.materialId : '',
                 itemCode: f.source === 'catalogue' ? f.itemCode : '',
                 requirement: f.requirement,
                 technical,
@@ -874,11 +862,29 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
             });
             setSavedNo(r.no);
             req.reload();
-            if (next === 'technical') {
-                setStep(4);
-            } else back();
+            if (next === 'technical') setStep(4);
+            else if (next === 'back') back();
+            return r.no;
         } catch (e) {
             setError(messageOf(e));
+            return 0;
+        } finally {
+            setBusy(false);
+        }
+    };
+    // The master data decides on what is saved, so the item is stored with its attributes first.
+    const onMaterial = async (action: 'use' | 'create' | 'extend', body: Record<string, unknown> = {}) => {
+        const saved = await save('stay');
+        if (!saved) throw new Error('The item could not be saved. Correct what is shown at the top first.');
+        setBusy(true);
+        try {
+            const { name, ...rest } = body;
+            const r = await callBackend<{ masterWait: MasterWait | null; materialNumber: string }>(`${API}/item/material`, { id, no: saved, action, ...rest });
+            if (action === 'use') { patch({ source: 'master', materialId: String(rest.materialId), itemName: String(name), itemCode: '', familyCode: '' }); setAttrs({}); }
+            setNotice(r.masterWait?.id ? `${r.masterWait.id} is sent for approval.` : `${r.materialNumber} is used.`);
+            req.reload();
+        } catch (e) {
+            if (action === 'extend') setError(messageOf(e)); else throw e;
         } finally {
             setBusy(false);
         }
@@ -954,49 +960,29 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
 
             {step === 1 && (
                 <>
-                    <StepSection title='What do you need?'>
-                        <div role='radiogroup' aria-label='What do you need?' className='grid grid-cols-3 gap-2'>
-                            {(['material', 'service', 'asset'] as Kind[]).map((k) => (
-                                <OptionCard compact key={k} selected={f.type === k} title={KIND_NAME[k]} text={k === 'material' ? 'Spares, consumables and stock items' : k === 'service' ? 'Work done by a supplier' : 'Equipment you will capitalise'}
-                                    onSelect={() => {
-                                        if (k === f.type) return;
-                                        patch({ type: k, glCode: '', glName: '', source: k !== 'material' && f.source === 'warehouse' ? 'catalogue' : f.source, warehouseId: '', warehouseName: '', materialId: '', categoryCode: '', subcategoryCode: '', familyCode: '', itemCode: '', itemName: '', uomCategoryCode: '', uomCode: '', quantity: k === 'service' ? '1' : f.type === 'service' ? '' : f.quantity });
-                                        setAttrs({});
-                                    }} />
-                            ))}
-                        </div>
-                        <p className='mt-2 text-xs text-muted'>{f.type === 'material' ? 'Spares, consumables and stock items' : f.type === 'service' ? 'Work done by a supplier' : 'Equipment you will capitalise'}</p>
-                    </StepSection>
-                    <StepSection title='Category' hint={cats.length ? undefined : `No ${KIND_NAME[f.type].toLowerCase()} categories have been adopted yet. Ask the procurement setup administrator.`}>
-                        <div className='grid grid-cols-2 gap-3'>
-                            <SelectField id='item-cat' label='Category' required value={f.categoryCode} error={fieldError(1, 'category')} onChange={(e) => { patch({ categoryCode: e.target.value, glCode: '', glName: '', subcategoryCode: '', familyCode: '', itemCode: '', itemName: '' }); setAttrs({}); }}>
-                                <option value=''>{cats.length ? 'Choose' : 'None adopted'}</option>
-                                {cats.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
-                            </SelectField>
-                            <SelectField id='item-sub' label='Subcategory' required value={f.subcategoryCode} disabled={!f.categoryCode} onChange={(e) => { patch({ subcategoryCode: e.target.value, familyCode: '', itemCode: '', itemName: '' }); setAttrs({}); }}>
-                                <option value=''>Choose</option>
-                                {subs.map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
-                            </SelectField>
-                        </div>
+                    <StepSection title='Subcategory' hint={cats.find((c) => c.code === f.categoryCode)?.name}>
+                        <SelectField id='item-sub' label='Subcategory' hideLabel required value={f.subcategoryCode} error={fieldError(1, 'subcategory')} onChange={(e) => { patch({ subcategoryCode: e.target.value, familyCode: '', itemCode: '', itemName: '', materialId: '' }); setAttrs({}); }}>
+                            <option value=''>{subs.length ? 'Choose' : 'None adopted'}</option>
+                            {subs.map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
+                        </SelectField>
                     </StepSection>
                     <StepSection title='How do you identify it?'>
-                        <div role='radiogroup' aria-label='Identify the item' className={`grid gap-2 ${f.type === 'material' ? 'grid-cols-3' : 'grid-cols-2'}`}>
+                        <div role='radiogroup' aria-label='Identify the item' className='grid grid-cols-2 gap-2'>
                             <OptionCard compact selected={f.source === 'catalogue'} title='Catalogue' text='Choose an entry, then fill in its attributes'
                                 onSelect={() => { if (f.source === 'catalogue') return; patch({ source: 'catalogue', itemCode: '', itemName: '', familyCode: '', warehouseId: '', warehouseName: '', materialId: '' }); setAttrs({}); }} />
                             {f.type === 'material' && (
-                                <OptionCard compact selected={f.source === 'warehouse'} title='Warehouse' text='Pick a material held in a warehouse'
-                                    onSelect={() => { if (f.source === 'warehouse') return; patch({ source: 'warehouse', itemCode: '', itemName: '', familyCode: '', warehouseId: '', warehouseName: '', materialId: '' }); setAttrs({}); }} />
+                                <OptionCard compact selected={['warehouse', 'master'].includes(f.source)} title='Registered material' text='Find a material by its number or name'
+                                    onSelect={() => { if (['warehouse', 'master'].includes(f.source)) return; patch({ source: 'master', itemCode: '', itemName: '', familyCode: '', warehouseId: '', warehouseName: '', materialId: '' }); setAttrs({}); }} />
                             )}
-                            <OptionCard compact selected={f.source === 'description'} title='Describe it' text='Nothing in the warehouses or catalogue fits'
-                                onSelect={() => { if (f.source === 'description') return; patch({ source: 'description', itemCode: '', itemName: '', familyCode: '', warehouseId: '', warehouseName: '', materialId: '' }); setAttrs({}); }} />
+                            {f.type !== 'material' && <OptionCard compact selected={f.source === 'description'} title='Describe it' text='Nothing in the catalogue fits'
+                                onSelect={() => { if (f.source === 'description') return; patch({ source: 'description', itemCode: '', itemName: '', familyCode: '', warehouseId: '', warehouseName: '', materialId: '' }); setAttrs({}); }} />}
                         </div>
-                        <p className='mt-2 text-xs text-muted'>{f.source === 'catalogue' ? 'Choose an entry from the catalogue.' : f.source === 'warehouse' ? 'Pick a material stocked in a warehouse.' : 'Describe the item or work you need.'}</p>
+                        <p className='mt-2 text-xs text-muted'>{f.source === 'catalogue' ? 'Choose an entry from the catalogue.' : f.type === 'material' ? 'Find a material by its number or name.' : 'Describe the item or work you need.'}</p>
                         <div className='mt-3 space-y-3'>
-                            {f.source === 'warehouse' && f.type === 'material' && (
-                                <WarehousePick subcategoryCode={f.subcategoryCode} warehouseId={f.warehouseId} materialId={f.materialId} materialName={f.itemName}
-                                    onWarehouse={(wid, wname) => patch({ warehouseId: wid, warehouseName: wname, materialId: '', itemName: '' })}
-                                    onMaterial={(i) => patch({ materialId: i.code, itemName: i.name, requirement: f.requirement || i.name })} />
-                            )}
+                            {f.type === 'material' && f.source !== 'catalogue' && <>
+                                <MaterialFind categoryCode={f.categoryCode} subcategoryCode={f.subcategoryCode} onPick={(m) => patch({ source: 'master', materialId: m.code, itemName: m.name, warehouseId: '', warehouseName: '', subcategoryCode: m.subcategoryCode || f.subcategoryCode, requirement: f.requirement || m.name })} />
+                                {f.materialId && <Alert tone='success'>Selected: {f.itemName || f.materialId}</Alert>}
+                            </>}
                             {f.source === 'catalogue' && f.subcategoryCode && (
                                 <>
                                     {treeError && <Alert tone='error'>{treeError}</Alert>}
@@ -1009,8 +995,8 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
                                                     {tree.families.map((x) => <option key={x.code} value={x.code}>{x.name}</option>)}
                                                 </SelectField>
                                             )}
-                                            <SelectField id='item-entry' label={`${KIND_NAME[f.type]} entry`} value={f.itemCode} onChange={(e) => chooseItem(e.target.value)} hint={items.length ? `${items.length} entries. The entry decides the technical attributes.` : 'Nothing in the catalogue here. Describe the need instead.'}>
-                                                <option value=''>Not in the catalogue yet</option>
+                                            <SelectField id='item-entry' label={`${KIND_NAME[f.type]} entry`} value={f.itemCode} onChange={(e) => chooseItem(e.target.value)} hint={items.length ? undefined : f.type === 'material' ? 'Nothing here yet. Ask the Materials Master administrator to add the entry.' : 'Nothing in the catalogue here. Describe the need instead.'}>
+                                                <option value=''>{f.type === 'material' ? 'Choose' : 'Not in the catalogue yet'}</option>
                                                 {f.itemCode && !items.some((i) => i.code === f.itemCode) && <option value={f.itemCode}>{f.itemName || f.itemCode}</option>}
                                                 {items.map((i) => <option key={i.code} value={i.code}>{i.name} ({i.code})</option>)}
                                             </SelectField>
@@ -1019,9 +1005,9 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
                                 </>
                             )}
                             {f.source === 'catalogue' && (
-                                <Lookup label={f.subcategoryCode ? 'Or find an entry by code or name' : 'Know the entry? Find it by code or name'} path={`${API}/masters`} body={{ kind: f.type }} placeholder='Search the catalogue' onPick={(i) => void pickFound(i)} />
+                                <Lookup label={f.subcategoryCode ? 'Or find an entry by code or name' : 'Know the entry? Find it by code or name'} path={`${API}/masters`} body={{ kind: f.type, categoryCode: f.categoryCode }} placeholder='Search the catalogue' onPick={(i) => void pickFound(i)} />
                             )}
-                            {tried[1] && problems[1].some((p) => p.includes('warehouse')) && <p className='text-xs text-red-400'>{problems[1].find((p) => p.includes('warehouse'))}</p>}
+                            {tried[1] && problems[1].some((p) => /catalogue|registered/.test(p)) && <p className='text-xs text-red-500'>{problems[1].find((p) => /catalogue|registered/.test(p))}</p>}
                             <Field id='item-req' label='What is required' required value={f.requirement} maxLength={300} error={fieldError(1, 'required')} onChange={(e) => patch({ requirement: e.target.value })} placeholder='e.g. Drive-end bearing for conveyor C-12' />
                         </div>
                     </StepSection>
@@ -1088,7 +1074,7 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
 
             {step === 4 && (
                 <>
-                    <p className='text-xs text-muted'>{f.requirement}{f.itemCode ? ` · ${f.itemName || f.itemCode}` : ' · not in the catalogue'}</p>
+                    <p className='text-xs text-muted'>{[f.requirement, f.itemName || f.itemCode].filter(Boolean).join(' · ')}</p>
                     {specError && <Alert tone='error'>{specError}</Alert>}
                     {f.itemCode && !spec && !specError && <Spinner />}
                     {spec?.guidance?.guidance && <Alert tone='info'><strong>{spec.guidance.label}.</strong> {spec.guidance.guidance}{spec.guidance.providers ? ` Usually done by: ${(spec.guidance.providers.usualLabels?.length ? spec.guidance.providers.usualLabels : spec.guidance.providers.usual).join(' · ')}.` : ''}</Alert>}
@@ -1108,6 +1094,8 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
                             )}
                         </StepSection>
                     )}
+                    {f.type === 'material' && f.source === 'catalogue' && f.itemCode && spec && <MasterMatch itemCode={f.itemCode} attributes={attrs} costCenterId={f.costCenterId} wait={savedLine?.masterWait} busy={busy} onAct={onMaterial} />}
+                    {f.type === 'material' && f.source !== 'catalogue' && savedLine?.masterWait?.kind === 'extension' && <StepSection title='Material in the master data'><ExtensionAsk wait={savedLine.masterWait} number={savedLine.masterWait.number} busy={busy} onAct={() => onMaterial('extend')} /></StepSection>}
                     <StepSection title='Technical notes'>
                         <TextArea label='Technical notes' hideLabel value={technical} maxLength={2000} rows={5} onChange={(e) => setTechnical(e.target.value)} placeholder='Specifications, standard, size, grade, scope of work, performance' hint={technical.length+'/2000'} />
                     </StepSection>
@@ -1132,7 +1120,7 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
                     <ReviewSection title='What' onEdit={() => goTo(1)} items={[
                         ['Type', KIND_NAME[f.type]],
                         ['Category', [cats.find((c) => c.code === f.categoryCode)?.name, subs.find((s) => s.code === f.subcategoryCode)?.name].filter(Boolean).join(' / ')],
-                        ['Identified by', f.source === 'catalogue' ? (f.itemCode ? `${f.itemName || f.itemCode} (${f.itemCode})` : 'Catalogue (no entry chosen)') : f.source === 'warehouse' ? `${f.itemName || f.materialId} from ${f.warehouseName}` : 'Description only'],
+                        ['Identified by', f.source === 'catalogue' ? (f.itemCode ? `${f.itemName || f.itemCode} (${f.itemCode})` : 'Catalogue (no entry chosen)') : f.materialId ? f.itemName || f.materialId : 'Description only'],
                         ['Requirement', f.requirement],
                     ]} />
                     <ReviewSection title='How many, when' onEdit={() => goTo(2)} items={[
@@ -1148,6 +1136,7 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
                         ['Files', itemFiles.length ? itemFiles.map((x) => x.name).join(', ') : ''],
                     ]} />
                     {techOpen > 0 && <Alert tone='warn'>{techOpen} technical item(s) are still open. You can save now, but the requirement cannot be submitted until every item is complete.</Alert>}
+                    {techOpen === 0 && !!savedLine?.missing?.length && <Alert tone='warn'>Still needed: {savedLine.missing.join(', ')}</Alert>}
                 </>
             )}
         </Screen>
@@ -1159,24 +1148,29 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
 function NewDraft() {
     const options = useLoad(() => callBackend<Options>(`${API}/options`));
     const [title, setTitle] = useState('');
+    const [form, setForm] = useState(emptyScope);
+    const [wbsNeeded, setWbsNeeded] = useState(false);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
     const create = async () => {
         setBusy(true);
         setError('');
         try {
-            const r = await callBackend<{ id: string }>(`${API}/draft`, { title });
-            navigate(`${BASE}/${r.id}`);
+            const r = await callBackend<{ id: string }>(`${API}/draft`, { title, ...form });
+            navigate(`${BASE}/${r.id}/item/new`);
         } catch (e) {
             setError(messageOf(e));
             setBusy(false);
         }
     };
+    const open = title.trim().length < 3 || scopeGaps(form, wbsNeeded).length > 0;
     return (
-        <Screen title='New requirement' onBack={() => navigate(BASE)} actions={<Button disabled={busy || title.trim().length < 3} onClick={() => void create()}>Create draft</Button>}>
+        <Screen title='New requirement' onBack={() => navigate(BASE)} actions={<Button busy={busy} disabled={open} onClick={() => void create()}>Next</Button>}>
             {error && <Alert tone='error'>{error}</Alert>}
+            {options.error && <Alert tone='error'>{options.error}</Alert>}
             {options.data?.approver.problem ? <Alert tone='error'>{options.data.approver.problem}</Alert> : null}
-            <Field id='req-title' label='Title' value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} placeholder='For example: Spares for packing line 2' />
+            <StepSection title='Title'><Field id='req-title' label='Title' hideLabel required value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} placeholder='For example: Spares for packing line 2' /></StepSection>
+            {options.data ? <ScopeFields id='' form={form} options={options.data} onChange={setForm} onWbsNeeded={setWbsNeeded} /> : !options.error && <Spinner />}
         </Screen>
     );
 }
@@ -1193,7 +1187,7 @@ function ItemCard({ l, currency, files, onDownload, onEdit, onRemove }: { l: Ite
             </div>
             <p className='text-xs text-muted'>
                 {KIND_NAME[l.type]} · {l.categoryName} · {l.subcategoryName}{l.familyName ? ` · ${l.familyName}` : ''}
-                {l.itemCode ? ` · ${l.itemName || ''} (${l.itemCode})` : l.master ? ` · ${l.master.name} (${l.master.code})` : ''}
+                {l.materialNumber ? ` · ${l.itemName || ''} (${l.materialNumber})` : l.itemCode ? ` · ${l.itemName || ''} (${l.itemCode})` : l.master ? ` · ${l.master.name} (${l.master.code})` : ''}
             </p>
             <p className='text-xs text-muted'>
                 {l.quantity} {l.unit} · needed by {fmtDay(l.dateRequired)}
@@ -1245,6 +1239,8 @@ function Detail({ id }: { id: string }) {
     const [notice, setNotice] = useState('');
     const [problem, setProblem] = useState('');
     const [title, setTitle] = useState<string | null>(null);
+    const [purpose, setPurpose] = useState<typeof emptyScope | null>(null);
+    const [wbsNeeded, setWbsNeeded] = useState(false);
     const confirm = useConfirm();
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Not found.'}</Alert>;
@@ -1374,7 +1370,7 @@ function Detail({ id }: { id: string }) {
                         <Button variant='secondary' disabled={data.lines.length >= (o?.limits.lines ?? 50)} onClick={() => navigate(`${BASE}/${id}/item/new`)}>
                             <Plus className='mr-1 h-4 w-4' /> Item
                         </Button>
-                        <Button disabled={blocked || !!o?.approver.problem} onClick={submit}>Submit</Button>
+                        <Button disabled={blocked || !!o?.approver.problem || !!purpose} onClick={submit}>Submit</Button>
                     </>
                     ) : buttons[0] && !buttons[0].variant ? (
                         <Button onClick={buttons[0].run}>{buttons[0].label}</Button>
@@ -1387,15 +1383,24 @@ function Detail({ id }: { id: string }) {
             {data.status !== 'draft' && <PurchaseStrip step={1} refId={data.id} />}
             {data.status === 'returned_user' && data.returnReason && <Alert tone='warn'>Returned: {data.returnReason}</Alert>}
             {data.glResolutionRequired && <Alert tone='warn'>GL assignment deferred under development override. Return to the requester to choose an approved GL account before procurement acknowledgement. No financial posting is permitted without valid GL assignment.</Alert>}
-            {['approved', 'acknowledged'].includes(data.status) && <BudgetLine id={data.id} />}
+            {['approved', 'acknowledged', 'converted'].includes(data.status) && <BudgetLine id={data.id} />}
             {data.storesGate ? <Alert tone='info'>{data.storesGate}</Alert> : data.storesRelease?.status === 'released' ? <Alert tone='success'>Released by the stores ({data.storesRelease.byName}, {data.storesRelease.at.slice(0, 10)}){data.storesRelease.note ? `: ${data.storesRelease.note}` : ''}</Alert> : null}
             {c.edit && o?.approver.problem && <Alert tone='error'>{o.approver.problem}</Alert>}
             <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
                 <div className='flex flex-wrap items-center gap-2'>
                     <Badge tone={tone(data.status)}>{data.statusLabel}</Badge>
                     <TestPurchase id={data.id} test={data.test} offer={data.testSwitch} onDone={reload} />
-                    {data.waitingOn && data.status !== 'draft' && <span className='text-xs text-muted'>Waiting on {data.waitingOn}</span>}
+                    {data.waitingOn && data.status !== 'draft' && !data.orders.length && <span className='text-xs text-muted'>Waiting on {data.waitingOn}</span>}
                 </div>
+                {data.progress && !data.orders.length && (data.progressLink && data.trail?.quotations.length
+                    ? <button type='button' onClick={() => navigate(`organization_home/${data.progressLink}`)} className='flex min-h-11 w-full items-center gap-2 rounded-xl border border-line px-3 text-left text-sm text-ink active:bg-page'><span className='min-w-0 flex-1 break-words py-1'><b>{data.progressLink.split('/')[1]}</b> {data.progress}</span><ChevronRight className='h-4 w-4 shrink-0 text-muted' /></button>
+                    : <p className='text-sm text-ink'>{data.progress}</p>)}
+                {data.orders.map((p) => (
+                    <button key={p.id} type='button' onClick={() => navigate(`organization_home/procurement_orders/${p.id}`)} className='flex min-h-11 w-full items-center gap-2 rounded-xl border border-line px-3 text-left active:bg-page'>
+                        <span className='min-w-0 flex-1 py-1'><span className='block text-sm font-semibold text-ink'>{p.id}</span><span className='block break-words text-xs text-soft'>{p.state}{p.who ? `, with ${p.who}` : ''}</span></span>
+                        <ChevronRight className='h-4 w-4 shrink-0 text-muted' />
+                    </button>
+                ))}
                 {(data.status !== 'draft' || total > 0) && <p className='text-xs text-muted'>
                     {[data.status !== 'draft' && `Raised by ${data.requester}${data.submittedAt ? ` on ${fmtDate(data.submittedAt)}` : ''}`, data.status !== 'draft' && `Approver ${data.approverTitle || 'not set'}`, total > 0 && `Budget ${money(total, data.currency)}`].filter(Boolean).join(' · ')}
                 </p>}
@@ -1444,6 +1449,10 @@ function Detail({ id }: { id: string }) {
                     </div>
                 )}
             </section>
+            {purpose ? <>
+                <ScopeFields id={id} form={purpose} options={o ?? { kinds: [], currency: '' }} onChange={setPurpose} onWbsNeeded={setWbsNeeded} locked={data.lines.length > 0} />
+                <div className='flex gap-2'><Button disabled={scopeGaps(purpose, wbsNeeded).length > 0} onClick={() => void run(async () => { await callBackend(`${API}/scope/save`, { id, ...purpose }); setPurpose(null); })}>Save</Button><Button variant='secondary' onClick={() => setPurpose(null)}>Cancel</Button></div>
+            </> : data.scope && <ScopeSummary scope={data.scope} onChange={c.edit && (!data.lines.length || data.scope.type === 'asset' || data.scope.kind === 'project') ? () => setPurpose(formOf(data.scope)) : undefined} />}
             {data.lines.map((l) => (
                 <ItemCard
                     key={l.no}
@@ -1513,9 +1522,12 @@ const COLUMNS: Array<Column<Row>> = [
     { key: 'id', label: 'Number', value: (r) => r.id, render: (r) => <span className='whitespace-nowrap text-sm font-bold tabular-nums text-ink'>{r.id}</span> },
     { key: 'title', label: 'Title', value: (r) => r.title },
     { key: 'status', label: 'Status', value: (r) => r.statusLabel, render: (r) => <Badge tone={tone(r.status)}>{r.statusLabel}</Badge> },
+    { key: 'progress', label: 'Now', value: (r) => r.progress },
+    { key: 'orders', label: 'Order', value: (r) => r.orders.map((p) => p.id).join(', ') },
     { key: 'waiting', label: 'Waiting on', value: (r) => r.waitingOn },
     { key: 'requester', label: 'Requester', value: (r) => r.requester },
     { key: 'summary', label: 'First item', value: (r) => r.summary },
+    { key: 'project', label: 'Project', value: (r) => r.project, hidden: true },
     { key: 'lines', label: 'Items', type: 'number', value: (r) => r.lineCount },
     { key: 'kinds', label: 'Types', value: (r) => r.kinds.join(', ') },
     { key: 'urgency', label: 'Urgency', value: (r) => URGENCY_LABEL[r.urgency] ?? r.urgency, render: (r) => <Badge tone={urgencyTone(r.urgency)}>{URGENCY_LABEL[r.urgency] ?? r.urgency}</Badge> },

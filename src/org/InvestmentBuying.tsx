@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MaterialFind } from './MaterialMaster';
 import { Plus, Trash2 } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
@@ -13,13 +14,13 @@ import { GlPicker } from './PurchaseRequirements';
 type Kind = 'material' | 'service' | 'asset';
 interface Cat { code: string; name: string; subcategories: Array<{ code: string; name: string }> }
 interface Options { kinds: Array<{ kind: Kind; label: string; categories: Cat[] }>; units: Array<{ code: string; name: string; units: Array<{ code: string; label: string; symbol: string }> }>; currency: string }
-export interface PlanLine { type: Kind; categoryCode: string; subcategoryCode: string; requirement: string; technical: string; quantity: string; uomCode: string; dateRequired: string; budget: string; glCode: string; glName: string; critical: boolean }
-export const blankLine = (type: Kind = 'asset'): PlanLine => ({ type, categoryCode: '', subcategoryCode: '', requirement: '', technical: '', quantity: '1', uomCode: '', dateRequired: '', budget: '', glCode: '', glName: '', critical: false });
-export const lineOf = (l: Record<string, unknown>): PlanLine => ({ ...blankLine(), ...Object.fromEntries(['type', 'categoryCode', 'subcategoryCode', 'requirement', 'technical', 'uomCode', 'dateRequired', 'glCode', 'glName'].map((k) => [k, String(l[k] ?? '')])), quantity: String(l.quantity ?? '1'), budget: String(l.budget ?? ''), critical: l.critical === true } as PlanLine);
+export interface PlanLine { type: Kind; categoryCode: string; subcategoryCode: string; requirement: string; technical: string; quantity: string; uomCode: string; dateRequired: string; budget: string; glCode: string; glName: string; critical: boolean; materialId: string; materialName: string }
+export const blankLine = (type: Kind = 'asset'): PlanLine => ({ type, categoryCode: '', subcategoryCode: '', requirement: '', technical: '', quantity: '1', uomCode: '', dateRequired: '', budget: '', glCode: '', glName: '', critical: false, materialId: '', materialName: '' });
+export const lineOf = (l: Record<string, unknown>): PlanLine => ({ ...blankLine(), ...Object.fromEntries(['type', 'categoryCode', 'subcategoryCode', 'requirement', 'technical', 'uomCode', 'dateRequired', 'glCode', 'glName', 'materialId'].map((k) => [k, String(l[k] ?? '')])), quantity: String(l.quantity ?? '1'), budget: String(l.budget ?? ''), materialName: String(l.itemName ?? ''), critical: l.critical === true } as PlanLine);
 const digits = (v: string) => v.replace(/[^\d.]/g, '');
-export const lineGaps = (l: PlanLine) => [!l.categoryCode || !l.subcategoryCode ? 'category' : '', l.requirement.trim().length < 3 ? 'what is needed' : '', l.type !== 'service' && (!(Number(l.quantity) > 0) || !l.uomCode) ? 'quantity and unit' : '', !l.dateRequired || l.dateRequired < todayIso() ? 'date' : '', !(Number(l.budget) > 0) ? 'budget' : '', !l.glCode ? 'GL account' : ''].filter(Boolean);
+export const lineGaps = (l: PlanLine) => [!l.categoryCode || !l.subcategoryCode ? 'category' : '', l.type === 'material' && !l.materialId ? 'the registered material' : '', l.requirement.trim().length < 3 ? 'what is needed' : '', l.type !== 'service' && (!(Number(l.quantity) > 0) || !l.uomCode) ? 'quantity and unit' : '', !l.dateRequired || l.dateRequired < todayIso() ? 'date' : '', !(Number(l.budget) > 0) ? 'budget' : '', !l.glCode ? 'GL account' : ''].filter(Boolean);
 /** The unit symbol is what the server keeps, so each line sends its unit code and urgency. */
-export const linesOut = (lines: PlanLine[]) => lines.map((l) => ({ ...l, quantity: Number(l.quantity), budget: Number(l.budget), urgency: 'medium', source: 'description' }));
+export const linesOut = (lines: PlanLine[]) => lines.map((l) => ({ ...l, quantity: Number(l.quantity), budget: Number(l.budget), urgency: 'medium', source: l.type === 'material' ? 'master' : 'description' }));
 
 export function ItemsPlanner({ nodeId, lines, onChange, kinds, limit }: { nodeId: string; lines: PlanLine[]; onChange: (l: PlanLine[]) => void; kinds: Kind[]; limit?: number }) {
     const { data, error } = useLoad(() => callBackend<Options>('/api/org/procurement/req/options'), []);
@@ -31,11 +32,12 @@ export function ItemsPlanner({ nodeId, lines, onChange, kinds, limit }: { nodeId
             {lines.map((l, i) => { const cats = data.kinds.find((k) => k.kind === l.type)?.categories ?? [], subs = cats.find((c) => c.code === l.categoryCode)?.subcategories ?? []; return (
                 <Section key={i} title={`Item ${i + 1}`} right={<button type='button' aria-label={`Remove item ${i + 1}`} className='flex h-11 w-11 items-center justify-center text-muted' onClick={() => onChange(lines.filter((_, k) => k !== i))}><Trash2 className='h-4 w-4' /></button>}>
                     <div className='grid gap-3 sm:grid-cols-3'>
-                        <SelectField label='Kind *' value={l.type} onChange={(e) => put(i, { type: e.target.value as Kind, categoryCode: '', subcategoryCode: '' })}>{kinds.map((k) => <option key={k} value={k}>{k === 'asset' ? 'Asset' : k === 'service' ? 'Service or works' : 'Material'}</option>)}</SelectField>
-                        <SelectField label='Category *' value={l.categoryCode} onChange={(e) => put(i, { categoryCode: e.target.value, subcategoryCode: '' })}><option value=''>Choose</option>{cats.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</SelectField>
-                        <SelectField label='Subcategory *' value={l.subcategoryCode} disabled={!l.categoryCode} onChange={(e) => put(i, { subcategoryCode: e.target.value })}><option value=''>Choose</option>{subs.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</SelectField>
+                        <SelectField label='Kind *' value={l.type} onChange={(e) => put(i, { type: e.target.value as Kind, categoryCode: '', subcategoryCode: '', materialId: '', materialName: '' })}>{kinds.map((k) => <option key={k} value={k}>{k === 'asset' ? 'Asset' : k === 'service' ? 'Service or works' : 'Material'}</option>)}</SelectField>
+                        <SelectField label='Category *' value={l.categoryCode} onChange={(e) => put(i, { categoryCode: e.target.value, subcategoryCode: '', materialId: '', materialName: '' })}><option value=''>Choose</option>{cats.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</SelectField>
+                        <SelectField label='Subcategory *' value={l.subcategoryCode} disabled={!l.categoryCode} onChange={(e) => put(i, { subcategoryCode: e.target.value, materialId: '', materialName: '' })}><option value=''>Choose</option>{subs.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</SelectField>
                     </div>
                     {!cats.length && <Alert tone='warn'>Your organization has adopted no {l.type} categories yet (Procurement setup).</Alert>}
+                    {l.type === 'material' && l.categoryCode && <><MaterialFind categoryCode={l.categoryCode} subcategoryCode={l.subcategoryCode} onPick={(m) => put(i, { materialId: m.code, materialName: m.name, subcategoryCode: m.subcategoryCode || l.subcategoryCode, requirement: l.requirement || m.name })} />{l.materialId && <p className='text-sm font-semibold text-ink'>{l.materialName || l.materialId}</p>}</>}
                     <Field label='What is needed *' value={l.requirement} maxLength={300} onChange={(e) => put(i, { requirement: e.target.value })} />
                     <TextArea label='Technical specification' rows={3} maxLength={2000} value={l.technical} onChange={(e) => put(i, { technical: e.target.value })} />
                     <div className='grid grid-cols-2 gap-3'>

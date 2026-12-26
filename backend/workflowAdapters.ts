@@ -69,6 +69,25 @@ const requirementAccounts: Adapter = {
     },
 };
 
+/** Goods whose material was still being approved: the requester goes on as soon as it is decided. */
+const requirementMaterials: Adapter = {
+    key: 'prc.requirement_material', module: 'Procurement', label: 'Material for a purchase',
+    collection: (org) => `${root(org)}/procurement_requirements`, statuses: ['draft', 'returned_user'],
+    routes: /^org\.procurement\.(req|materials)/,
+    link: 'purchase_requirements', linkLabel: 'Procurement › Purchase requirements',
+    ref: (id) => id, title: (id) => `Material decided for ${id}`, by: lastBy,
+    async stage(env, id, d) {
+        const asked = objs(d.lines).filter((l) => str(o(l.masterWait).id));
+        if (!asked.length) return null;
+        if (!env.memo.has('master')) env.memo.set('master', import('./materialMatch').then((x) => x.loadMaster(env.orgId)));
+        const { settleLine } = await import('./materialMatch'), master = (await env.memo.get('master')) as Parameters<typeof settleLine>[0];
+        const now = asked.map((l) => ({ l, w: o(settleLine(master, l).masterWait) })), open = now.filter((x) => str(x.w.id));
+        if (open.length) return null;
+        const refused = now.filter((x) => str(x.l.source) === 'catalogue' && !str(settleLine(master, x.l).materialId));
+        return stage(`${refused.length ? 'refused' : 'ready'}|${asked.map((l) => str(o(l.masterWait).id)).join(',')}`.slice(0, 200), refused.length ? 'The new material was not approved. Correct the item' : 'The material is approved. Complete and submit the requirement', only(env, str(d.requesterUid)));
+    },
+};
+
 const orders: Adapter = {
     key: 'prc.order', module: 'Procurement', label: 'Purchase order',
     collection: (org) => `${root(org)}/procurement_orders`, statuses: ['pending_approval', 'returned', 'open', 'sent', 'partial'],
@@ -93,6 +112,12 @@ const orders: Adapter = {
             const ver = Number(/-V(\d+)$/.exec(id)?.[1]) || 1, sync = supplierSync(d, ver);
             if (sync.state === 'question') return stage(`question|${str(o(d.supplierQuery).at)}`, 'Answer the supplier, who asks for a change', only(env, ownerOf(d)), { details: [...details, { label: 'Supplier says', value: str(o(d.supplierQuery).note) }] });
             if (sync.state === 'behind') return stage(`behind|${ver}`, `Send V${ver}. The supplier still works with V${Number(d.supplierHas)}`, only(env, ownerOf(d)), { details });
+            // Lines ordered without a material number are settled before the goods arrive.
+            const loose = objs(d.lines).filter((l) => str(l.type) === 'material' && !str(l.materialId) && (Number(l.receivedQty) || 0) < (Number(l.quantity) || 0));
+            if (loose.length) {
+                const { receiptPlan } = await import('./finOps'), open = (await receiptPlan(env.orgId, { ...d, lines: loose })).filter((x) => x.warehouse === true && str(x.materialFix));
+                if (open.length) return stage(`material|${open.map((x) => String(x.no)).join(',')}`, 'Give the ordered goods their material number, so they can be received', only(env, ownerOf(d)), { details });
+            }
             return null;
         }
         if (str(d.status) === 'returned' && !str(d.nextVersion)) return stage(`returned|${short(str(d.returnReason))}`, 'Correct the returned order', only(env, ownerOf(d)), { details: [...details, { label: 'Reason', value: str(d.returnReason) }] });
@@ -1010,7 +1035,7 @@ const hrRules: Adapter = {
 };
 
 export const ADAPTERS: Adapter[] = [
-    requirements, requirementAccounts, orders, requisitions, vendors, screenings, supplierAccess, conduct, investmentBuying, connections, assetReceipts, tenders, tenderInterests, complaints, agreements, serviceTerms, serviceJobs, serviceHours, renewals, invited, supplierEvaluations,
+    requirements, requirementAccounts, requirementMaterials, orders, requisitions, vendors, screenings, supplierAccess, conduct, investmentBuying, connections, assetReceipts, tenders, tenderInterests, complaints, agreements, serviceTerms, serviceJobs, serviceHours, renewals, invited, supplierEvaluations,
     apDoc('fin.ap_invoice', 'ap_invoices', 'Supplier invoice', 'FIN.ap.approve'),
     apDoc('fin.ap_payment', 'ap_payments', 'Supplier payment', 'FIN.ap.payapprove'),
     apDoc('fin.receipt_adjustment', 'receipt_adjustments', 'Receipt adjustment', 'FIN.receipt.approve'),
