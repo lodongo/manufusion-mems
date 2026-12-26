@@ -532,12 +532,14 @@ export const prjBudgetRoutes = {
                 data.plan = { method: str(v.method), date, value: r2(n(v.value)), proceeds: r2(n(v.proceeds)), costs: r2(n(v.costs)), by: ctx.uid, byName: nameOfUser(ctx.me) }; amount = Math.max(n(v.value), n(v.proceeds));
                 const units = await unitsOf(ctx.orgId); steps = [...steps, ...(await levelSteps(ctx, str(d.createdBy), amount, leOf(units, str(d.node))?.id, str(d.node), canTestBudget(ctx) && solo(ctx, d)))];
             }
-            const next: Obj = { ...d, data, steps, amount, returnReason: '' }, last = steps.every((s) => s.status === 'approved'), r = await apply(ctx, next, doc.id, last);
+            const next: Obj = { ...d, data, steps, amount, returnReason: '' }, last = steps.every((s) => s.status === 'approved');
+            // The preconditions must belong to the same snapshot used to calculate the new balances.
+            // A later read could otherwise make a stale calculation overwrite another approval.
+            const books = last ? await booksOf(ctx.orgId, test) : undefined, r = await apply(ctx, next, doc.id, last, books);
             if (kind === 'unbudgeted') { const { need: _n, ...facts } = r.facts; next.facts = facts; }
             if (!last) { await save(ctx, doc.id, doc, next, `${step.key === 'level' ? `approved at level ${step.level}` : `passed by ${step.label.toLowerCase()}`}`, str(b.note), turn.override); return { ok: true }; }
-            const books = await booksOf(ctx.orgId, test);
             // The budget and the request change together, or not at all.
-            await save(ctx, doc.id, doc, { ...next, status: 'approved', approvedAt: now, effects: r.more.effects ?? [], result: { ...o(next.result), ...(kind === 'allocation' && !r.next.length ? { plannedOnly: true } : {}) } }, 'request approved', `${r.amountText}`, turn.override, [...budgetWrites(ctx, books, r.next, doc.id, test), ...(r.more.writes ?? [])]);
+            await save(ctx, doc.id, doc, { ...next, status: 'approved', approvedAt: now, effects: r.more.effects ?? [], result: { ...o(next.result), ...(kind === 'allocation' && !r.next.length ? { plannedOnly: true } : {}) } }, 'request approved', `${r.amountText}`, turn.override, [...budgetWrites(ctx, books!, r.next, doc.id, test), ...(r.more.writes ?? [])]);
             const problem = await finish(ctx, doc.id), done = (await getDoc(reqPath(ctx.orgId, doc.id)))!.data;
             return { ok: true, approved: true, problem, result: o(done.result) };
         }),

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { seed, snapshot } from './maintenance-fixture.ts';
+import { afterNextList, seed, snapshot } from './maintenance-fixture.ts';
 import { prjBudgetRoutes, levelsOf, budgetNodeOf } from '../../backend/prjBudget.ts';
 import { getAuthority } from '../../backend/procurementPolicy.ts';
 import { unitsOf } from '../../backend/finCore.ts';
-import { divide, emptyBudget, nodeView, setTotal } from '../../src/shared/projectBudget.ts';
+import { allocate, divide, emptyBudget, nodeView, setTotal } from '../../src/shared/projectBudget.ts';
 import { DEFAULT_RULES } from '../../src/shared/projectIdeas.ts';
 
 const orgId = 'project_budget_division', root = `organizations/${orgId}`, fy = new Date().getUTCFullYear();
@@ -90,6 +90,21 @@ const first = await ask('allocation', project(p5, [year(fy, 80)])), second = awa
 await approve(first.id);
 await assert.rejects(() => call('act', 'TESTER', { id: second.id, action: 'approve', confirm: true }), /short/i);
 assert.equal(get(second.id).status, 'open'); assert.equal(book().allocs[p6], undefined); assert.equal(nodeView(book(), levels, 'CCB').free, 20);
+
+// A competing approval between the calculation and commit must not be overwritten.
+const raced = `PRJ_${fy}_000018`, other = `PRJ_${fy}_000019`;
+for (const id of [raced, other]) seed(`${root}/prj_projects/${id}`, { testRecord: true, status: 'active', name: id, nodeId: 'CCB', currency: 'KES', budget: { base: 100, contingency: 0 } });
+const raceRequest = await ask('allocation', project(raced, [year(fy, 10)]));
+while (get(raceRequest.id).steps.filter((s) => s.status === 'pending').length > 1) await call('act', 'TESTER', { id: raceRequest.id, action: 'approve', confirm: true });
+afterNextList(`${root}/prj_budgets`, () => {
+    const prior = book(), changed = allocate(prior, levels, { key: other, projectId: other, ideaId: '', nodeId: 'CCB', name: other, currency: 'KES' }, [15, 0, 0, 0], 'competing approval');
+    seed(`${root}/prj_budgets/TEST_FY${fy}`, { ...changed, version: (prior.version || 0) + 1, testRecord: true });
+});
+await assert.rejects(() => call('act', 'TESTER', { id: raceRequest.id, action: 'approve', confirm: true }), /same moment|short/i);
+assert.equal(get(raceRequest.id).status, 'open');
+assert.equal(book().allocs[raced], undefined);
+assert.equal(book().allocs[other].quarters[0], 15);
+assert.equal(nodeView(book(), levels, 'CCB').free, 5);
 
 // The configured organization project lead may prepare, but other people cannot assume that role.
 const authority = await getAuthority(orgId);
