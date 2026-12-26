@@ -39,6 +39,7 @@ export default function InventoryAccountSetup({ context, onBack }: { context: In
     const value = selected ?? setting.code;
     const accounts = data.accounts.filter((a) => a.statement === 'BS');
     const accountName = (code: string) => data.accounts.find((a) => a.code === code)?.name ?? '';
+    const officeAccountForMro = /\b(mro|spares?|maintenance)\b/i.test(context.categoryName) && /\b(office|stationery)\b/i.test(accountName(setting.code));
     const suggested = accounts.filter((a) => /\b(mro|spares?|maintenance|rotable|repairable|lubricants?)\b/i.test(a.name));
     const other = accounts.filter((a) => !suggested.includes(a));
     const categoryAvailable = data.categories.some((c) => c.code === context.categoryCode);
@@ -79,6 +80,7 @@ export default function InventoryAccountSetup({ context, onBack }: { context: In
                     <p className='text-xs text-muted'>Current stock receipt account · {setting.source}</p>
                     <p className='break-words text-sm font-semibold text-ink'>{setting.code ? `${setting.code} ${accountName(setting.code)}` : 'Not set'}</p>
                 </div>
+                {officeAccountForMro && <Alert tone='warn'>The current account is for office supplies. Choose the appropriate MRO inventory account for this category.</Alert>}
                 {!categoryAvailable && <Alert tone='error'>This material category is not available in Finance mapping. Ask the Finance administrator to check the material catalogue.</Alert>}
                 {mappingProblem && <Alert tone='error'>{mappingProblem}</Alert>}
                 {!data.can.mapping_manage && <Alert tone='info'>Finance mapping permission is needed to propose a change for this legal entity.</Alert>}

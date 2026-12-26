@@ -145,6 +145,7 @@ try {
         await openInventorySetup(p);
         await p.getByRole('heading', { name: 'Where this account is set' }).waitFor();
         assert.ok(await p.getByText('10304070 Office Supplies Inventory').isVisible());
+        assert.ok(await p.getByText('The current account is for office supplies.', { exact: false }).isVisible());
         assert.ok(await p.getByRole('button', { name: 'Review and propose' }).isDisabled());
         const metrics = await p.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
         assert.ok(metrics.scroll <= metrics.width + 1, `mapping page overflow at ${theme}/${width}`);
@@ -162,7 +163,9 @@ try {
     await p.locator('#item-qty').fill('3');
     await p.getByRole('button', { name: 'Next', exact: true }).click();
     await p.getByRole('button', { name: 'Change inventory account' }).click();
-    await choose(p, '#inventory-account-choice', '10305020 · MRO Spare Parts - General');
+    await p.locator('#inventory-account-choice').click();
+    await p.getByRole('dialog').getByRole('option', { name: /10305020.*MRO Spare Parts - General/ }).click();
+    await p.getByRole('dialog').getByRole('button', { name: 'Confirm selection' }).click();
     await p.getByRole('button', { name: 'Review and propose' }).click();
     let dialog = p.getByRole('dialog');
     await dialog.getByLabel('Reason').fill('Correct the MRO inventory account');
