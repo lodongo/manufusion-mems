@@ -13,7 +13,9 @@ export function CostCenterPicker({ nodes, value, onChange, label = 'Cost center'
     const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
     const pathTo = (id: string) => { const out: HNode[] = []; let n = byId.get(id); while (n) { out.unshift(n); n = byId.get(n.parentId); } return out; };
     const [open, setOpen] = useState(!value);
-    const [trail, setTrail] = useState<HNode[]>(() => (value ? pathTo(value).slice(0, -1) : []));
+    /** A level with one way down opens by itself, so that people only tap where there is a choice. */
+    const down = (path: HNode[]) => { const out = [...path]; for (let i = 0; i < 20; i++) { const next = nodes.filter((n) => n.parentId === (out[out.length - 1]?.id ?? '')); if (next.length !== 1 || !nodes.some((n) => n.parentId === next[0].id)) break; out.push(next[0]); } return out; };
+    const [trail, setTrail] = useState<HNode[]>(() => (value ? pathTo(value).slice(0, -1) : down([])));
     const parent = trail[trail.length - 1]?.id ?? '';
     const children = nodes.filter((n) => n.parentId === parent);
     const chosen = value ? byId.get(value) : undefined;
@@ -35,12 +37,12 @@ export function CostCenterPicker({ nodes, value, onChange, label = 'Cost center'
     return <div className='space-y-2 rounded-xl border border-line p-2'>
         <div className='flex items-center justify-between gap-2'>
             <p className='text-sm font-medium text-ink'>{label}</p>
-            {chosen && <button type='button' onClick={() => setOpen(false)} className='min-h-9 rounded-lg px-2 text-xs font-semibold text-brand'>Keep {chosen.code}</button>}
+            {chosen && <button type='button' onClick={() => setOpen(false)} className='min-h-11 rounded-lg px-2 text-xs font-semibold text-brand'>Keep {chosen.code}</button>}
         </div>
         <nav aria-label='Organization level' className='flex items-center gap-1 overflow-x-auto overscroll-x-contain whitespace-nowrap text-xs'>
-            <button type='button' onClick={() => setTrail([])} className='min-h-9 shrink-0 rounded-lg px-2 font-semibold text-brand'>Top</button>
+            <button type='button' onClick={() => setTrail([])} className='min-h-11 shrink-0 rounded-lg px-2 font-semibold text-brand'>Top</button>
             {trail.map((t, i) => <span key={t.id} className='flex shrink-0 items-center gap-1'><ChevronRight aria-hidden className='h-3 w-3 text-muted' />
-                <button type='button' onClick={() => setTrail(trail.slice(0, i + 1))} className='min-h-9 rounded-lg px-2 font-semibold text-brand'>{t.code}</button></span>)}
+                <button type='button' onClick={() => setTrail(trail.slice(0, i + 1))} className='min-h-11 rounded-lg px-2 font-semibold text-brand'>{t.code}</button></span>)}
         </nav>
         <ul className='max-h-56 space-y-1 overflow-y-auto overscroll-contain' aria-label='Choose a level'>
             {children.length === 0 && <li className='p-2 text-sm text-muted'>Nothing below this level in your view.</li>}
@@ -49,12 +51,11 @@ export function CostCenterPicker({ nodes, value, onChange, label = 'Cost center'
                     ? <button type='button' disabled={!n.selectable} onClick={() => pick(n.id)} className={`flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-left text-sm ${value === n.id ? 'bg-brand text-onbrand' : 'text-ink hover:bg-page'} disabled:opacity-50`}>
                         <span className='font-mono text-xs'>{n.code}</span><span className='min-w-0 flex-1 truncate'>{n.name}</span>{!n.selectable && <span className='text-[10px]'>view only</span>}
                     </button>
-                    : <button type='button' onClick={() => setTrail([...trail, n])} disabled={!hasChildren(n.id)} className='flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-left text-sm text-ink hover:bg-page disabled:opacity-50'>
+                    : <button type='button' onClick={() => setTrail(down([...trail, n]))} disabled={!hasChildren(n.id)} className='flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-left text-sm text-ink hover:bg-page disabled:opacity-50'>
                         <span className='text-[10px] uppercase text-muted'>{LEVEL[n.level] ?? n.level.replace(/_/g, ' ')}</span><span className='font-mono text-xs'>{n.code}</span><span className='min-w-0 flex-1 truncate'>{n.name}</span><ChevronRight aria-hidden className='h-4 w-4 text-muted' />
                     </button>}
             </li>)}
         </ul>
-        <p className='text-xs text-muted'>Starts at the highest level you can view; open each level down to the cost center. The list closes once you choose.</p>
     </div>;
 }
 

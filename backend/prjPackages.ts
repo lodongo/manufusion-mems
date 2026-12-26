@@ -85,9 +85,9 @@ const total = (k: Obj) => r2(lotsOf(k).reduce((s, l) => s + lotBudget(l), 0));
 
 // ----- Money: what the project can still commit, and the contingency its sponsor may release -----
 
-async function money(ctx: OrgContext, proj: Doc): Promise<{ available: number; contingencyLeft: number }> {
-    const { projectRoom, projectBudget } = await import('./prj');
-    return { available: (await projectRoom(ctx.orgId, proj.id, '')) ?? 0, contingencyLeft: Math.max(0, (await projectBudget(ctx.orgId, proj)).contingencyLeft) };
+async function money(ctx: OrgContext, proj: Doc): Promise<{ available: number; funded: number; hasBudget: boolean; contingencyLeft: number }> {
+    const { projectRooms, projectBudget } = await import('./prj'), rooms = await projectRooms(ctx.orgId, proj.id);
+    return { available: rooms?.working ?? 0, funded: rooms?.funded ?? 0, hasBudget: rooms?.hasBudget ?? false, contingencyLeft: Math.max(0, (await projectBudget(ctx.orgId, proj)).contingencyLeft) };
 }
 
 // ----- Planned assets -----
@@ -262,6 +262,7 @@ export const prjPackageRoutes = {
             if (act === 'submit') {
                 if (s !== 'draft' || !(await writes(ctx, p))) throw new HttpError(403, 'The project team sends the package.');
                 await complete(ctx, proj, k, doc.id);
+                if (!(await money(ctx, proj)).hasBudget) throw new HttpError(409, (await import('./prjBudget')).NOT_FUNDED);
                 if (!str(o(p.sponsor).uid)) throw new HttpError(409, 'Appoint the sponsor of the project first.');
                 sure(b, 'the scope, the specifications and the budgets are complete');
                 await save({ status: 'technical_review', submittedAt: now, submittedBy: ctx.uid, technical: null, authors: Array.from(new Set([...strs(k.authors), ctx.uid])) }, 'package sent for technical review', `${fmt(total(k))} ${str(p.currency)}`);
@@ -284,6 +285,8 @@ export const prjPackageRoutes = {
                     sure(b, 'the scope is complete and Procurement may start');
                     await complete(ctx, proj, k, doc.id);
                     const sum = total(k), m = await money(ctx, proj), over = r2(sum - m.available), use = over > 0.005 ? over : 0;
+                    if (!m.hasBudget) throw new HttpError(409, (await import('./prjBudget')).NOT_FUNDED);
+                    if (sum > m.funded + 0.005) throw new HttpError(409, `The lots need ${fmt(sum)} and ${fmt(m.funded)} of the yearly budget is released now. Ask for an early release in Projects › Budget.`);
                     if (use > m.contingencyLeft + 0.005) throw new HttpError(409, `The lots need ${fmt(sum)} and the project has ${fmt(m.available)}, plus ${fmt(m.contingencyLeft)} of contingency. Raise a change request for the difference first.`);
                     if (use > 0) {
                         if (b.contingency !== true) throw new HttpError(409, `The lots need ${fmt(use)} of the approved contingency. Confirm that you release it.`);

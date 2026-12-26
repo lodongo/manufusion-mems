@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
-import { Alert } from '../../components/ui';
+import { Alert, SelectField } from '../../components/ui';
+import { STEPS } from '../../shared/projectIdeas';
 import RichTable, { type Column } from '../../components/RichTable';
 import { Spinner, useLoad } from '../../admin/kit';
 import { Panel, money } from '../astPlanning/common';
@@ -35,7 +36,7 @@ export function Split({ parts }: { parts: Array<{ label: string; value: number; 
 export function Ring({ value, label }: { value: number; label: string }) {
     const r = 34, c = 2 * Math.PI * r, v = Math.max(0, Math.min(100, value));
     return <figure className='flex flex-col items-center'>
-        <svg viewBox='0 0 80 80' className='h-24 w-24' role='img' aria-label={`${label} ${v}%`}><circle cx='40' cy='40' r={r} fill='none' strokeWidth='8' className='stroke-line' /><circle cx='40' cy='40' r={r} fill='none' strokeWidth='8' strokeLinecap='round' className='stroke-brand' strokeDasharray={`${c * v / 100} ${c}`} transform='rotate(-90 40 40)' />
+        <svg viewBox='0 0 80 80' className='h-24 w-24' role='img' aria-label={`${label} ${v}%`}><circle cx='40' cy='40' r={r} fill='none' strokeWidth='8' className='stroke-line' /><circle cx='40' cy='40' r={r} fill='none' strokeWidth='8' strokeLinecap={v ? 'round' : 'butt'} className='stroke-brand' strokeDasharray={`${c * v / 100} ${c}`} transform='rotate(-90 40 40)' />
             <text x='40' y='45' textAnchor='middle' className='fill-ink text-[15px] font-bold'>{Math.round(v)}%</text></svg>
         <figcaption className='text-[11px] text-soft'>{label}</figcaption>
     </figure>;
@@ -211,13 +212,15 @@ export function ClosureTrackers({ d }: { d: Detail }) {
 
 // ----- Portfolio dashboard -----
 
+let lastSection = '';
 export function PortfolioDashboard({ refData, onOpen }: { refData: Reference; onOpen: (id: string) => void }) {
-    const q = useLoad(() => prjCall<Portfolio>('portfolio', {}), []);
+    const q = useLoad(() => prjCall<Portfolio>('portfolio', {}), []), [section, setSection] = useState(lastSection);
     const cur = refData.currency;
     const cols = useMemo<Array<Column<Portfolio['projects'][number]>>>(() => [
         { key: 'id', label: 'Project', value: (r) => r.id, className: 'font-mono whitespace-nowrap' },
         { key: 'name', label: 'Name', value: (r) => r.name },
         { key: 'phase', label: 'Phase', value: (r) => phaseName(refData, r.phase) },
+        { key: 'allocated', label: `Allocated (${cur})`, type: 'number', value: (r) => r.allocated, render: (r) => money(r.allocated, r.currency || cur, true) },
         { key: 'health', label: 'Health', type: 'number', value: (r) => r.health, render: (r) => r.health === null ? '—' : <span className={r.health >= 80 ? '' : r.health >= 60 ? 'text-amber-700' : 'text-danger'}>{r.health}</span> },
         { key: 'percent', label: '% complete', type: 'number', value: (r) => r.percent },
         { key: 'spi', label: 'SPI', type: 'number', value: (r) => r.spi },
@@ -231,14 +234,21 @@ export function PortfolioDashboard({ refData, onOpen }: { refData: Reference; on
     ], [refData, cur]);
     if (q.loading && !q.data) return <Spinner />;
     if (q.error || !q.data) return <Alert tone='error'>{q.error || 'Could not load the portfolio.'}</Alert>;
-    const p = q.data, t = p.totals;
-    const live = p.projects.filter((x) => x.live);
+    const full = q.data, inside = (id: string) => { if (!section) return true; const by = new Map(full.nodes.map((n) => [n.id, n])); for (let c = by.get(id), i = 0; c && i < 20; c = by.get(c.parentId), i++) if (c.id === section) return true; return false; };
+    // Everything below follows the section chosen here.
+    const projects = full.projects.filter((x) => inside(x.nodeId) && !x.test), ids = new Set(projects.map((x) => x.id)), live = projects.filter((x) => x.live), add = (f: (x: Portfolio['projects'][number]) => number) => Math.round(live.reduce((s, x) => s + f(x), 0) * 100) / 100, rated = live.filter((x) => x.health !== null);
+    const p = { ...full, projects, milestones: full.milestones.filter((m) => ids.has(m.project)), risks: full.risks.filter((r) => ids.has(r.project)), byPhase: full.byPhase.map((x) => ({ phase: x.phase, count: live.filter((y) => y.phase === x.phase).length })) };
+    const t = { projects: projects.length, live: live.length, working: add((x) => x.working), allocated: add((x) => x.allocated), committed: add((x) => x.committed), actual: add((x) => x.actual), forecast: add((x) => x.forecast), tasks: add((x) => x.tasks.total), tasksOverdue: add((x) => x.tasks.overdue), tasksDone: add((x) => x.tasks.completed), tasksInProgress: add((x) => x.tasks.inProgress), milestonesOverdue: add((x) => x.milestonesOverdue), highRisks: add((x) => x.highRisks), actionsOpen: add((x) => x.actionsOpen), actionsOverdue: add((x) => x.actionsOverdue), nearMisses: add((x) => x.nearMisses), pendingApprovals: add((x) => x.pendingApprovals), health: rated.length ? Math.round(rated.reduce((s, x) => s + (x.health ?? 0), 0) / rated.length) : null };
+    const ideas = full.ideas.filter((x) => inside(x.nodeId)), flow = STEPS.filter((s) => !['Idea', 'Active project'].includes(s.label)).map((s) => { const own = ideas.filter((x) => (s.at as string[]).includes(x.status)); return { label: s.label, value: own.length, sub: own.length ? money(own.reduce((a, x) => a + x.value, 0), cur, true) : undefined }; }), attention = [...live].filter((x) => (x.health !== null && x.health < 60) || x.variance < 0 || x.milestonesOverdue > 0 || !x.allocated).sort((a, b) => (a.health ?? 50) - (b.health ?? 50)).slice(0, 8), depth = (n: Portfolio['nodes'][number]) => { let i = 0; for (let c = full.nodes.find((x) => x.id === n.parentId); c && i < 12; c = full.nodes.find((x) => x.id === c!.parentId)) i++; return i; }, tree: Portfolio['nodes'] = []; const walk = (id: string) => full.nodes.filter((n) => n.parentId === id).sort((a, b) => a.code.localeCompare(b.code)).forEach((n) => { tree.push(n); walk(n.id); }); walk('');
     const ranked = [...live].filter((x) => x.value !== null && x.urgency !== null);
     return <div className='space-y-3'>
-        <div className='grid grid-cols-2 gap-2'>
+        <div className='sticky top-0 z-10 bg-page pb-2'><SelectField label='Section' hideLabel value={section} onChange={(e) => { lastSection = e.target.value; setSection(e.target.value); }}><option value=''>Whole organization</option>{tree.map((n) => <option key={n.id} value={n.id}>{'  '.repeat(depth(n))}{n.code} {n.name}</option>)}</SelectField></div>
+        <Panel title='On the way to a project'><Bars rows={flow} /></Panel>
+        {attention.length > 0 && <Panel title={`Needs attention (${attention.length})`}><ul className='divide-y divide-line'>{attention.map((x) => <li key={x.id}><button type='button' onClick={() => onOpen(x.id)} className='flex min-h-12 w-full items-center justify-between gap-3 py-2 text-left'><span className='min-w-0'><span className='block break-words text-sm font-semibold text-ink'>{x.name}</span><span className='block text-xs text-muted'>{[!x.allocated && 'No budget allocated', x.variance < 0 && 'Forecast over budget', x.milestonesOverdue > 0 && `${x.milestonesOverdue} milestones late`, ...x.redKpis.slice(0, 2)].filter(Boolean).join(', ')}</span></span><span className={`shrink-0 text-lg font-bold ${x.health === null ? 'text-muted' : x.health >= 60 ? 'text-ink' : 'text-danger'}`}>{x.health ?? '—'}</span></button></li>)}</ul></Panel>}
+        <div className='grid grid-cols-2 gap-2 lg:grid-cols-4'>
             <Tile label='Live projects' value={String(t.live)} sub={`${t.projects} in total · ${t.pendingApprovals} awaiting approval`} />
             <Tile label='Portfolio health' value={t.health === null ? '—' : String(t.health)} sub='average of project KPI health' rating={t.health === null ? undefined : t.health >= 80 ? 'good' : t.health >= 60 ? 'warn' : 'bad'} />
-            <Tile label='Working budget' value={money(t.working, cur, true)} sub={`committed ${money(t.committed, cur, true)} · actual ${money(t.actual, cur, true)}`} />
+            <Tile label='Budget allocated' value={money(t.allocated, cur, true)} sub={`ordered ${money(t.committed, cur, true)}, spent ${money(t.actual, cur, true)}`} />
             <Tile label='Forecast final cost' value={money(t.forecast, cur, true)} sub={t.forecast > t.working ? 'over the working budgets' : 'within the working budgets'} rating={t.forecast > t.working ? 'bad' : 'good'} />
             <Tile label='Tasks overdue' value={String(t.tasksOverdue)} sub={`${t.tasksDone} done · ${t.tasksInProgress} in progress of ${t.tasks}`} rating={t.tasks ? (t.tasksOverdue ? 'bad' : 'good') : undefined} />
             <Tile label='Milestones overdue' value={String(t.milestonesOverdue)} rating={t.milestonesOverdue ? 'bad' : 'good'} />

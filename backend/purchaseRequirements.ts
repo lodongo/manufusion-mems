@@ -1,3 +1,6 @@
+import { inUse, needDirect, startsOf } from './purchaseStarts';
+import { START_MODULES, type StartModule } from '../src/shared/purchaseStarts';
+import { sourceApproval, type SourceApproval } from './sourceApproval';
 import { onRecord } from './recordLock';
 import { adviseAccount } from './accountAdvice';
 import { plannedPurchaseStopped } from './purchaseEvents';
@@ -146,11 +149,18 @@ async function readScope(ctx: OrgContext, b: Obj): Promise<Scope> {
     const cat = (await adopted(ctx.orgId, type)).categories.find((c) => c.code === str(b.categoryCode));
     if (!cat) throw new HttpError(400, 'Choose a category that your organization has adopted.');
     const base = { kind, type, categoryCode: cat.code, categoryName: cat.name };
+    await needDirect(ctx.orgId, ctx.org.data.modules, type, cat);
     if (kind !== 'project') return { ...base, investment: null, project: null };
     if (!str(b.projectId)) throw new HttpError(400, 'Choose the approved project.');
     const { projectToBuyFor } = await import('./prj'), p = await projectToBuyFor(ctx, str(b.projectId)), wbs = p.wbs.find((w) => w.code === str(b.wbs));
     if (p.wbs.length && !wbs) throw new HttpError(400, 'Choose the part of the project (WBS element).');
     return { ...base, investment: { kind: 'project', id: p.id, name: p.name, wbs: wbs?.code ?? '', wbsName: wbs?.name ?? '' }, project: { id: p.id, name: p.name, phase: p.phase, manager: p.manager, sponsor: p.sponsor, location: p.location, nodeId: p.nodeId, start: p.start, finish: p.finish, source: p.source, currency: p.currency } };
+}
+/** What a person raises in Procurement itself: only what the setup lets start here. A requirement that was accepted before may be corrected. */
+async function startHere(ctx: OrgContext, d: Obj, lines: Obj[]): Promise<void> {
+    if (str(d.submittedAt)) return;
+    const starts = await startsOf(ctx.orgId);
+    for (const l of lines) await needDirect(ctx.orgId, ctx.org.data.modules, str(l.type), { code: str(l.categoryCode), name: str(l.categoryName) || str(l.categoryCode) }, [{ code: str(l.subcategoryCode), name: str(l.subcategoryName) }], starts);
 }
 /** Purchases for a project stay within its approved budget, checked when they are submitted and again when they are approved. */
 async function needProjectRoom(ctx: OrgContext, id: string, d: Obj, lines: Obj[]): Promise<void> {
@@ -158,9 +168,11 @@ async function needProjectRoom(ctx: OrgContext, id: string, d: Obj, lines: Obj[]
     if (str(inv.kind) !== 'project' || str(d.approvalMode) === 'investment' || isTest(d)) return;
     const none = lines.filter((l) => !((numOf(l.budget) ?? 0) > 0));
     if (none.length) throw new HttpError(400, `Enter the budget of item ${none.map((l) => Number(l.no)).join(', ')}. It counts against project ${str(inv.id)}.`);
-    const { projectRoom } = await import('./prj'), room = await projectRoom(ctx.orgId, str(inv.id), id), ask = lines.reduce((s, l) => s + (numOf(l.budget) ?? 0), 0);
+    const { projectRooms } = await import('./prj'), rooms = await projectRooms(ctx.orgId, str(inv.id), id), room = rooms ? rooms.working : null, ask = lines.reduce((s, l) => s + (numOf(l.budget) ?? 0), 0);
     if (room === null) throw new HttpError(409, `Project ${str(inv.id)} is not active, so nothing can be bought for it now.`);
     if (ask > room + 0.005) throw new HttpError(409, `This asks for ${ask.toLocaleString('en-US')} and project ${str(inv.id)} has ${room.toLocaleString('en-US')} left. Raise a change request on the project first.`);
+    if (!rooms!.hasBudget) throw new HttpError(409, (await import('./prjBudget')).NOT_FUNDED);
+    if (ask > rooms!.funded + 0.005) throw new HttpError(409, `This asks for ${ask.toLocaleString('en-US')} and ${rooms!.funded.toLocaleString('en-US')} of the yearly budget is released to project ${str(inv.id)} now. Ask for an early release in Projects › Budget.`);
 }
 
 // ----- Access -----
@@ -657,6 +669,30 @@ async function saveReserved(ctx: OrgContext, id: string, path: string, fresh: Do
     await commit([...r.writes, { path, fields: next, updateTime: fresh.updateTime }]);
 }
 
+/**
+ * Saves a need that came from a work order, replenishment or planning. When it is exactly what was approved there, it
+ * arrives approved with its budget reserved. Otherwise the manager decides, as for any requirement.
+ */
+async function saveRaised(ctx: OrgContext, id: string, prior: Doc | null, agreed: SourceApproval, data: Obj): Promise<boolean> {
+    const path = `${requirementsPath(ctx.orgId)}/${id}`, when = prior ? { updateTime: prior.updateTime } : { exists: false };
+    if (!agreed.ok) return writeDoc(path, data as Doc['data'], when);
+    const at = nowIso(), next: Obj = { ...data, status: 'approved', approvalMode: 'source', approvedBy: agreed.by, approvedAt: at, ...(agreed.cost !== undefined ? { sourceCost: agreed.cost } : {}), sourceApproval: { ref: agreed.ref, by: agreed.by, byName: agreed.byName, at: agreed.at }, history: [...objs(data.history), { at, by: 'mems', byName: 'MEMS', action: 'approved at its source', note: `${agreed.ref}${agreed.byName ? `, approved by ${agreed.byName}` : ''}. Item, quantity and cost are unchanged.`, from: 'pending_approval', to: 'approved' }] };
+    if (isTest(next)) return writeDoc(path, next as Doc['data'], when);
+    const r = await requirementReserve(ctx.orgId, id, next, str(ctx.org.data.currencyCode)); next.budgetReserve = r.note[id] ?? null;
+    await commit([...r.writes, { path, fields: next, ...when }]);
+    return true;
+}
+/** Requirements of a work order that waited for a manager go on once the cost of the work order is approved, if nothing changed. */
+export async function approveFromWorkOrder(ctx: OrgContext, woCode: string): Promise<string[]> {
+    const done: string[] = [];
+    for (const x of await listDocs(requirementsPath(ctx.orgId))) {
+        if (str(x.data.status) !== 'pending_approval' || str(x.data.source) !== 'maintenance' || str(object(x.data.maintenanceSource).woCode) !== woCode || history(x.data).some((h) => str(h.action) === 'returned')) continue;
+        const agreed = await sourceApproval(ctx.orgId, x.data);
+        if (agreed.ok && (await saveRaised(ctx, x.id, x, agreed, { ...x.data, updatedAt: nowIso(), version: (Number(x.data.version) || 1) + 1 }))) { done.push(x.id); await record(ctx, 'org.procurement.req.approved_at_source', x.id, `${woCode}: no second approval, unchanged`); }
+    }
+    return done;
+}
+
 interface Moved { patch: Obj; note: string; label: string }
 /** Applies one transition under a lock: re-reads the document, checks it is still in the expected state, and appends to the history. */
 async function transition(ctx: OrgContext, body: Obj, action: string, run: (d: Obj, id: string) => Moved | Promise<Moved>) {
@@ -735,15 +771,15 @@ export async function createMaintenanceRequirement(ctx: OrgContext, input: Obj, 
     const approver = await approverFor(ctx, ctx.me);
     if (approver.problem) throw new HttpError(409, approver.problem);
     const id = `REQ${String(await nextOrgCounter(ctx.orgId, 'requirementSeq')).padStart(9, '0')}`;
-    const at = nowIso();
-    if (!await writeDoc(`${requirementsPath(ctx.orgId)}/${id}`, {
+    const at = nowIso(), agreed = await sourceApproval(ctx.orgId, { source: 'maintenance', maintenanceSource: source, lines: [line], ...testMark(ctx, true) });
+    if (!await saveRaised(ctx, id, null, agreed, {
         number:id,title:requiredMaintenanceTitle(source),status:'pending_approval',source:'maintenance',
         requesterUid:ctx.uid,requesterName:nameOfUser(ctx.me),requesterEmail:str(ctx.me.data.email),
         requesterPosition:approver.position,approverPosition:approver.managerPosition,approverTitle:approver.managerTitle,
         lines:[{...line,maintenanceSource:source}],attachments:[],attachmentSeq:0,...testMark(ctx,true),
         maintenanceSourceKey:source.key,maintenanceSource:source,submittedAt:at,createdAt:at,updatedAt:at,version:1,
-        history:[{at,by:ctx.uid,byName:nameOfUser(ctx.me),action:'submitted',note:'Maintenance sourcing; standard manager approval required',from:'',to:'pending_approval'}],
-    }, {exists:false})) throw new HttpError(409, 'Purchase requirement number already exists.');
+        history:[{at,by:ctx.uid,byName:nameOfUser(ctx.me),action:'submitted',note:agreed.why||'From the approved work order',from:'',to:'pending_approval'}],
+    })) throw new HttpError(409, 'Purchase requirement number already exists.');
     await record(ctx,'org.procurement.req.submit',id,`Maintenance ${str(source.woCode)} / ${str(source.taskId)}`);
     return id;
 }
@@ -763,13 +799,14 @@ async function verifyMaintenanceRequest(ctx: OrgContext, doc: Doc, input: Obj) {
     const approver = await approverFor(ctx, ctx.me);
     if (approver.problem) throw new HttpError(409, approver.problem);
     const at = nowIso();
-    const ok = await writeDoc(`${requirementsPath(ctx.orgId)}/${doc.id}`, {
+    const agreed = await sourceApproval(ctx.orgId, { ...d, source: 'maintenance', lines: [line] });
+    const ok = await saveRaised(ctx, doc.id, doc, agreed, {
         ...d, status: 'pending_approval', requesterUid: ctx.uid, requesterName: nameOfUser(ctx.me), requesterEmail: str(ctx.me.data.email),
         requesterPosition: approver.position, approverPosition: approver.managerPosition, approverTitle: approver.managerTitle,
         lines: [{ ...line, maintenanceSource: cur.maintenanceSource ?? d.maintenanceSource }], submittedAt: at, verifiedBy: ctx.uid, verifiedByName: nameOfUser(ctx.me), verifiedAt: at,
         updatedAt: at, version: (Number(d.version) || 1) + 1,
         history: [...history(d), { at, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'verified', note: 'Verified by the maintenance planner', from: 'unverified', to: 'pending_approval' }],
-    }, { updateTime: doc.updateTime });
+    });
     if (!ok) throw new HttpError(409, 'The requirement changed at the same time. Refresh and try again.');
     await record(ctx, 'org.procurement.req.verify', doc.id, `Maintenance ${str(object(d.maintenanceSource).woCode)}`);
 }
@@ -866,7 +903,8 @@ export async function verifyReplenishment(ctx: OrgContext, id: string, input: Ob
                 if (approver.problem) throw new HttpError(409, approver.problem);
                 const at = nowIso();
                 const note = (`${changedQty ? `Quantity ${Number(cur.quantity)} → ${quantity}. ` : ''}${reason}`.trim() || 'Verified as planned') + (deferGl ? '; development override: GL pending assignment before procurement acknowledgement' : '');
-                const ok = await writeDoc(path, {
+                const agreed: SourceApproval = deferGl ? { ok: false, by: '', byName: '', at: '', ref: '', why: '' } : await sourceApproval(ctx.orgId, { ...d, source: 'replenishment', plannedQuantity: Number(cur.quantity), lines: [line] });
+                const ok = await saveRaised(ctx, id, doc, agreed, {
                     ...d,
                     status: 'pending_approval',
                     requesterUid: ctx.uid,
@@ -886,15 +924,15 @@ export async function verifyReplenishment(ctx: OrgContext, id: string, input: Ob
                     version: (Number(d.version) || 1) + 1,
                     history: [...history(d), { at, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'verified', note, from: 'unverified', to: 'pending_approval' }],
                     ...extra,
-                }, { updateTime: doc.updateTime });
+                });
                 if (!ok) throw new HttpError(409, 'Replenishment re-planned this request while you were verifying it. Refresh and check the quantity again.');
                 if (deferGl) bypass(ctx, 'prc.replenishment.verify.gl_assignment_deferred');
                 for (const kp of RPL_KEYS(ctx.orgId, rplKeyOf(d))) {
                     const key = await getDoc(kp);
                     if (key && str(key.data.prId) === id) await deleteDoc(kp);
                 }
-                await record(ctx, 'org.inventory.replenishment.verify', id, `Replenishment request verified: ${str(line.materialNumber)} ${quantity} ${str(line.unit)} for ${str(line.warehouseCode)}; sent to ${approver.managerTitle} for approval. ${note}`.slice(0, 400));
-                return { ok: true, id, status: 'pending_approval', approver: approver.managerTitle };
+                await record(ctx, 'org.inventory.replenishment.verify', id, `Replenishment request verified: ${str(line.materialNumber)} ${quantity} ${str(line.unit)} for ${str(line.warehouseCode)}; ${agreed.ok ? 'no second approval, unchanged' : `sent to ${approver.managerTitle} for approval`}. ${note}`.slice(0, 400));
+                return { ok: true, id, status: agreed.ok ? 'approved' : 'pending_approval', approver: agreed.ok ? '' : approver.managerTitle };
             });
 }
 
@@ -942,7 +980,7 @@ export interface PlannedLineIn {
  * replenishment request; the stores then release it and procurement acknowledges it. Every line is validated like any
  * item (category adopted, material stocked in the warehouse, GL account allowed, date not past).
  */
-export async function raisePlannedRequirement(ctx: OrgContext, input: { setId: string; setTitle: string; siteId: string; warehouseId: string; glCode: string; lines: PlannedLineIn[] }): Promise<{ id: string; approver: string; lines: number }> {
+export async function raisePlannedRequirement(ctx: OrgContext, input: { setId: string; setTitle: string; siteId: string; warehouseId: string; glCode: string; lines: PlannedLineIn[]; approval?: { by: string; byName: string; at: string } | null }): Promise<{ id: string; approver: string; lines: number }> {
     requireProcurement(ctx);
     if (!input.lines.length || input.lines.length > MAX_LINES) throw new HttpError(400, `A requirement can have 1 to ${MAX_LINES} items.`);
     const approver = await approverFor(ctx, ctx.me);
@@ -969,18 +1007,19 @@ export async function raisePlannedRequirement(ctx: OrgContext, input: { setId: s
     const id = `REQ${String(await nextOrgCounter(ctx.orgId, 'requirementSeq')).padStart(9, '0')}`;
     const at = nowIso();
     const wh = lines[0]!;
-    const note = `Planned requirements of ${input.setId}: ${lines.length} item${lines.length === 1 ? '' : 's'} for ${str(wh.warehouseCode)}; sent to ${approver.managerTitle} for approval.`;
-    const ok = await writeDoc(`${requirementsPath(ctx.orgId)}/${id}`, {
+    const note = `Planned requirements of ${input.setId}: ${lines.length} item${lines.length === 1 ? '' : 's'} for ${str(wh.warehouseCode)}.`;
+    const agreed = await sourceApproval(ctx.orgId, { source: 'planning', planningSource: { setId: input.setId }, lines, planApproval: input.approval ?? null });
+    const ok = await saveRaised(ctx, id, null, agreed, {
         number: id, title: `${input.setTitle} · ${str(wh.warehouseCode)}`.slice(0, 120), status: 'pending_approval', source: 'planning',
         requesterUid: ctx.uid, requesterName: nameOfUser(ctx.me), requesterEmail: str(ctx.me.data.email), requesterPosition: approver.position,
         approverPosition: approver.managerPosition, approverTitle: approver.managerTitle,
         lines, attachments: [], attachmentSeq: 0, planningSource: { setId: input.setId, siteId: input.siteId, warehouseId: input.warehouseId },
         submittedAt: at, createdAt: at, updatedAt: at, version: 1, ...testMark(ctx, true),
         history: [{ at, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'created', note, from: '', to: 'pending_approval' }],
-    }, { exists: false });
+    });
     if (!ok) throw new HttpError(409, 'Purchase requirement number already exists. Try again.');
     await record(ctx, 'org.procurement.req.planning.raise', id, note.slice(0, 400));
-    return { id, approver: approver.managerTitle, lines: lines.length };
+    return { id, approver: agreed.ok ? '' : approver.managerTitle, lines: lines.length };
 }
 
 /** Stock lines (a material for a warehouse) of a requirement, and a fingerprint of what the stores released. */
@@ -1041,6 +1080,8 @@ export const purchaseRequirementRoutes = {
             const lastLine = lastReq ? objs(lastReq.data.lines).slice(-1)[0] : undefined;
             return {
                 kinds: adoptions,
+                starts: await startsOf(ctx.orgId),
+                startModules: inUse(Object.keys(START_MODULES) as StartModule[], ctx.org.data.modules),
                 units: unitGroups(await unitSetup(ctx.orgId)),
                 costCenterTree: Array.from(shown.values()).map((n) => ({ id: n.id, parentId: str(n.data.parentId), level: str(n.data.level), code: str(n.data.code) || n.id, name: str(n.data.name) || n.id, selectable: ccIds.has(n.id) })),
                 glTree: gl ? gl.categories : [],
@@ -1302,6 +1343,7 @@ export const purchaseRequirementRoutes = {
                 if (str(ctx.body.type) === 'asset' && !str(object(d.investment).id)) throw new HttpError(409, 'Equipment is bought for an approved project. Choose the project on the requirement first.');
                 const line = settleLine(await loadMaster(ctx.orgId), { ...(await prepareItem(ctx, ctx.body, no, { draft: true })), ...(isObj(d.investment) ? { investment: d.investment } : {}) });
                 const previous=lines.find(l=>Number(l.no)===given);
+                if (!str(d.source)) await startHere(ctx, d, [line]);
                 if(isObj(previous?.maintenanceSource)){const keys=['type','source','requirement','technical','categoryCode','subcategoryCode','familyCode','materialId','warehouseId','quantity','uomCode','attributes'];for(const key of keys)if(JSON.stringify(previous[key]??null)!==JSON.stringify(line[key]??null))throw new HttpError(409,'Maintenance technical scope must be changed by controlled reassessment of the originating task.');line.maintenanceSource=previous.maintenanceSource;}
                 const next = [...lines.filter((l) => Number(l.no) !== no), line].sort((a, b) => Number(a.no) - Number(b.no));
                 return { patch: { lines: next }, label: `${given ? 'Item changed' : 'Item added'}: ${no}`, note: str(line.requirement).slice(0, 100), result: { no, missing: missingOf(line) } };
@@ -1375,6 +1417,7 @@ export const purchaseRequirementRoutes = {
                 if (off.length) throw new HttpError(409, `Item ${off.map((l) => Number(l.no)).join(', ')} is in a unit your organization no longer orders in. Choose another unit.`);
                 // Requirements raised by people buy one category, and equipment only for a project.
                 if (!str(d.source)) {
+                    await startHere(ctx, d, lines);
                     if (new Set(lines.map((l) => `${str(l.type)}|${str(l.categoryCode)}`)).size > 1) throw new HttpError(409, 'One requirement buys one category. Keep the items of one category here and raise another requirement for the rest.');
                     if (lines.some((l) => str(l.type) === 'asset') && !str(object(d.investment).id)) throw new HttpError(409, 'Equipment is bought for an approved project. Choose the project on this requirement first.');
                 }

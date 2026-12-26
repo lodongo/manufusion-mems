@@ -5,6 +5,8 @@ import { Alert, SelectField } from '../components/ui';
 import { Button, Spinner, useLoad } from '../admin/kit';
 import { fmtDay } from './VendorOrders';
 import { OptionCard, StepSection } from './materialCreateUi';
+import { StartElsewhere } from './PurchaseStarts';
+import { anyDirect, startOf, type StartModule, type Starts } from '../shared/purchaseStarts';
 
 // Page 1 of a requirement: one kind of purchase and one category, and the approved project behind it.
 
@@ -13,7 +15,9 @@ export type ScopeKind = 'material' | 'service' | 'project';
 export interface ProjectFacts { id: string; name: string; phase: string; manager: string; sponsor: string; location: string; nodeId: string; start: string; finish: string; source: string; currency: string }
 export interface SavedScope { kind: ScopeKind | 'asset'; type: LineKind; categoryCode: string; categoryName: string; investment: { id: string; name: string; wbs?: string; wbsName?: string } | null; project: ProjectFacts | null }
 export interface ScopeForm { kind: ScopeKind; type: LineKind; categoryCode: string; projectId: string; wbs: string }
-interface Kinds { kinds: Array<{ kind: LineKind; label: string; categories: Array<{ code: string; name: string }> }>; currency: string }
+interface Kinds { kinds: Array<{ kind: LineKind; label: string; categories: Array<{ code: string; name: string }> }>; currency: string; starts?: Starts; startModules?: StartModule[] }
+/** Whether the chosen category must start in another module. */
+export const elsewhere = (f: ScopeForm, o?: Pick<Kinds, 'starts'> | null) => !!f.categoryCode && f.type !== 'asset' && !anyDirect(o?.starts ?? {}, f.type, f.categoryCode);
 interface ProjectBuy extends ProjectFacts { wbs: Array<{ code: string; name: string; budget: number }>; working: number; available: number }
 
 const API = '/api/org/procurement/req';
@@ -90,6 +94,7 @@ export function ScopeFields({ id, form, options, onChange, onWbsNeeded, locked =
                     {cats.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
                 </SelectField>
             </StepSection>}
+            {!locked && elsewhere(form, options) && <StartElsewhere name={cats.find((c) => c.code === form.categoryCode)?.name ?? ''} modules={startOf(options.starts ?? {}, form.type, form.categoryCode).modules.filter((m) => options.startModules?.includes(m))} />}
         </>
     );
 }

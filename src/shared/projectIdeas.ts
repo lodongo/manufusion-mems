@@ -11,13 +11,13 @@ const fail = (m: string): never => { throw new Error(m); };
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export const IDEA_ID = /^IDEA_\d{4}_\d{6}$/;
-export type IdeaStatus = 'draft' | 'head_review' | 'committee' | 'parked' | 'case' | 'case_technical' | 'case_finance' | 'approval' | 'approved' | 'rejected' | 'cancelled';
+export type IdeaStatus = 'draft' | 'head_review' | 'committee' | 'parked' | 'case' | 'case_technical' | 'case_finance' | 'approval' | 'funding' | 'approved' | 'rejected' | 'cancelled';
 export const IDEA_STATUS: Record<IdeaStatus, [string, 'brand' | 'warn' | 'danger' | 'muted']> = {
     draft: ['Draft', 'muted'], head_review: ['Department head', 'warn'], committee: ['Project committee', 'warn'], parked: ['Parked', 'muted'], case: ['Business case', 'warn'], case_technical: ['Technical review', 'warn'],
-    case_finance: ['Finance review', 'warn'], approval: ['Budget approval', 'warn'], approved: ['Active project', 'brand'], rejected: ['Rejected', 'danger'], cancelled: ['Cancelled', 'muted'],
+    case_finance: ['Finance review', 'warn'], approval: ['Approval', 'warn'], funding: ['Waits for budget', 'warn'], approved: ['Active project', 'brand'], rejected: ['Rejected', 'danger'], cancelled: ['Cancelled', 'muted'],
 };
 export const STEPS: Array<{ label: string; at: IdeaStatus[] }> = [
-    { label: 'Idea', at: ['draft'] }, { label: 'Department head', at: ['head_review'] }, { label: 'Committee', at: ['committee', 'parked'] }, { label: 'Business case', at: ['case', 'case_technical', 'case_finance'] }, { label: 'Approval', at: ['approval'] }, { label: 'Active project', at: ['approved'] },
+    { label: 'Idea', at: ['draft'] }, { label: 'Department head', at: ['head_review'] }, { label: 'Committee', at: ['committee', 'parked'] }, { label: 'Business case', at: ['case', 'case_technical', 'case_finance'] }, { label: 'Approval', at: ['approval'] }, { label: 'Budget', at: ['funding'] }, { label: 'Active project', at: ['approved'] },
 ];
 export const RISKS = { safety: 'Safety of people', legal: 'Legal or regulatory duty', environment: 'Environment', product: 'Product quality or food safety', supply: 'Continuity of operations' } as const;
 /** These always take the full path, whatever the value. */
@@ -80,7 +80,7 @@ export const sizeOf = (value: number, risks: string[], r: Pick<IdeaRules, 'small
 
 // ----- The idea -----
 
-export interface Idea { title: string; nodeId: string; problem: string; proposal: string; benefit: string; estimate: number; year: number; risks: string[]; assets: boolean }
+export interface Idea { title: string; nodeId: string; problem: string; proposal: string; benefit: string; estimate: number; year: number; risks: string[]; assets: boolean; kind: string }
 export const ideaGaps = (raw: unknown, thisYear: number): string[] => {
     const o = obj(raw), out: string[] = [];
     if (txt(o.title).length < 5) out.push('Give the idea a name of at least 5 characters.');
@@ -96,7 +96,7 @@ export const ideaGaps = (raw: unknown, thisYear: number): string[] => {
 export function cleanIdea(raw: unknown, thisYear: number): Idea {
     const gap = ideaGaps(raw, thisYear)[0], o = obj(raw);
     if (gap) fail(gap);
-    return { title: txt(o.title, 120), nodeId: txt(o.nodeId, 120), problem: txt(o.problem, 2000), proposal: txt(o.proposal, 3000), benefit: txt(o.benefit, 2000), estimate: r2(Number(o.estimate)), year: Number(o.year), risks: (Array.isArray(o.risks) ? o.risks.map(String) : []).filter((x) => x in RISKS), assets: o.assets === true };
+    return { title: txt(o.title, 120), nodeId: txt(o.nodeId, 120), problem: txt(o.problem, 2000), proposal: txt(o.proposal, 3000), benefit: txt(o.benefit, 2000), estimate: r2(Number(o.estimate)), year: Number(o.year), risks: (Array.isArray(o.risks) ? o.risks.map(String) : []).filter((x) => x in RISKS), assets: o.assets === true, kind: /^[a-z]{2,20}$/.test(txt(o.kind)) ? txt(o.kind) : '' };
 }
 
 // ----- Committee scores -----
@@ -116,7 +116,7 @@ export interface Benefit { code: string; description: string; measure: string; t
 export interface Technical { site: string; utilities: string; permits: string; safety: string; operation: string; feasible: 'yes' | 'conditions' | ''; conditions: string }
 export interface Case {
     need: string; solution: string; outOfScope: string; risks: string; afterwards: string; costs: Array<{ code: string; amount: number; note: string }>; contingencyPct: number; start: string; finish: string; funding: string;
-    sponsorUid: string; managerUid: string; benefits: Benefit[]; options: Option[]; chosen: number; optionReason: string; technical: Technical;
+    sponsorUid: string; managerUid: string; benefits: Benefit[]; options: Option[]; chosen: number; optionReason: string; technical: Technical; method: string;
 }
 export const TECH_FIELDS: Array<[Exclude<keyof Technical, 'feasible' | 'conditions'>, string]> = [['site', 'Site, space and layout'], ['utilities', 'Power, water, air and other utilities'], ['permits', 'Standards, permits and licences'], ['safety', 'Safety and environment'], ['operation', 'Effect on production, operation and maintenance']];
 const num = (v: unknown) => (Number.isFinite(Number(v)) ? r2(Number(v)) : 0);
@@ -124,7 +124,7 @@ const num = (v: unknown) => (Number.isFinite(Number(v)) ? r2(Number(v)) : 0);
 export function readCase(raw: unknown, scope: ScopeItem[]): Case {
     const o = obj(raw), known = new Set(scope.map((x) => x.code)), t = obj(o.technical), seen = new Set<string>();
     return {
-        need: txt(o.need), solution: txt(o.solution), outOfScope: txt(o.outOfScope, 2000), risks: txt(o.risks), afterwards: txt(o.afterwards, 2000), funding: txt(o.funding, 200),
+        method: ['phases', 'sprints', 'mix'].includes(txt(o.method)) ? txt(o.method) : '', need: txt(o.need), solution: txt(o.solution), outOfScope: txt(o.outOfScope, 2000), risks: txt(o.risks), afterwards: txt(o.afterwards, 2000), funding: txt(o.funding, 200),
         costs: arr(o.costs).map((x) => ({ code: txt(x.code, 8), amount: Math.max(0, Math.min(1e13, num(x.amount))), note: txt(x.note, 300) })).filter((x) => known.has(x.code) && x.amount > 0 && !seen.has(x.code) && !!seen.add(x.code)),
         contingencyPct: Math.max(0, Math.min(50, num(o.contingencyPct))), start: DATE.test(txt(o.start)) ? txt(o.start) : '', finish: DATE.test(txt(o.finish)) ? txt(o.finish) : '', sponsorUid: txt(o.sponsorUid, 128), managerUid: txt(o.managerUid, 128),
         benefits: arr(o.benefits).slice(0, 20).map((b, i) => ({ code: `BEN-${String(i + 1).padStart(2, '0')}`, description: txt(b.description, 400), measure: txt(b.measure, 120), target: String(b.target ?? '').trim() === '' || !Number.isFinite(Number(b.target)) ? null : num(b.target), unit: txt(b.unit, 20), dueDate: DATE.test(txt(b.dueDate)) ? txt(b.dueDate) : '' })),

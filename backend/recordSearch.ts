@@ -212,6 +212,11 @@ export const SOURCES: Source[] = [
         visible: (h, id, d) => h.involved('ACQ', id, d) || (str(d.status) !== 'draft' && h.at(['PRJ.view'], str(d.nodeId))),
     },
     {
+        type: 'BRQ', label: 'Project budget request', module: 'Project Management', coll: 'prj_budget_requests', link: 'prj_budget', linkLabel: 'Projects › Budget', adapters: ['prj.budget'],
+        ref: (id) => id, title: (id, d) => first(d.title, id), sub: (d) => [str(d.currency), Number(d.amount) ? Number(d.amount).toLocaleString('en-US', { maximumFractionDigits: 2 }) : ''].filter(Boolean).join(' '), status: (d) => str(d.status), when: (d) => first(d.updatedAt, d.createdAt),
+        visible: (h, id, d) => h.involved('BRQ', id, d) || h.holds('PRJ.budget.view'),
+    },
+    {
         type: 'PRJ', label: 'Project', module: 'Project Management', coll: 'prj_projects', link: 'prj_projects', linkLabel: 'Projects', adapters: [],
         ref: (id) => id, title: (id, d) => first(d.name, d.title, id), sub: (d) => first(d.phase), status: (d) => str(d.status), when: (d) => first(d.updatedAt, d.createdAt),
         visible: (h, id, d) => h.involved('PRJ', id, d) || h.at(['PRJ.view'], str(d.nodeId)),

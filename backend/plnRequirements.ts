@@ -530,7 +530,8 @@ export const plnRequirementRoutes = {
                     cur.doc = (await getDoc(setPath(ctx.orgId, set.id)))!;
                     let r;
                     try {
-                        r = await raisePlannedRequirement(ctx, {
+                        const ap = objs((cur.set.coa as unknown as Record<string, unknown> | undefined)?.steps).filter((x) => str(x.status) === 'approved').at(-1);
+                        r = await raisePlannedRequirement(ctx, { approval: ap && str(ap.by) !== ctx.uid ? { by: str(ap.by), byName: str(ap.byName), at: str(ap.at) } : null,
                             setId: set.id, setTitle: str(set.title), siteId: set.siteId, warehouseId: g.warehouseId, glCode: g.glCode,
                             lines: g.lines.map((l) => ({
                                 key: l.key, materialId: l.materialId, quantity: l.quantity, firmQty: l.firmQty, reason: l.reason, dateRequired: l.dateRequired, urgency: l.orderNow ? 'high' : 'medium', budget: l.pushValue,

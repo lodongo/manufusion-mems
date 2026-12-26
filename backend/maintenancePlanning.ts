@@ -180,6 +180,8 @@ registerHandler(COST_REQUEST, {
             updateTime: wo.updateTime,
         }]);
         await rec(ctx, 'mnt.wo.cost_approved', code, `${str(p.currency)} ${p.amount} · ${req.id}`);
+        // Its purchases go on without a second approval when nothing changed. A problem here never undoes the approval.
+        try { await (await import('./purchaseRequirements')).approveFromWorkOrder(ctx, code); } catch (e) { console.error('Work order purchases not approved', code, e); }
         return { ok: true };
     },
 });

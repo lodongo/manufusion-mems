@@ -31,6 +31,7 @@ const map = (roles, rules = []) => seed(r + '/fin_mapping/LE01', { roles, rules,
 const rule = (id, account, categoryCode, costCenterId = '') => ({ id, event: 'PUR_LINE', role: 'PURCHASE', account, categoryCode, costCenterId, priority: 100, enabled: true });
 seed(r + '/warehouses/WH01', { name: 'Engineering stores', materialCategoryCodes: ['SEA'], status: 'active' });
 seed(r + '/procurement_setup/policy', { directToCostCenters: true });
+const direct = Object.fromEntries(['material|SEA', 'service|CLN', 'material|CLN', 'service|SEA', 'material|FAST', 'material|SEAL', 'material|LIQ'].map((k) => [k, { direct: true, modules: [], subs: {} }])); seed(r + '/procurement_setup/starts', { version: 1, rules: direct });
 for (const k of ['materials', 'services', 'assets', 'material', 'service', 'asset']) seed(`${r}/procurement_setup/${k}`, { version: 1, categories: [{ code: 'SEA', name: 'Seals', subcategories: [{ code: 'S1', name: 'Seal' }] }, { code: 'CLN', name: 'Cleaning', subcategories: [{ code: 'C1', name: 'Clean' }] }] });
 const item = (more) => ({ type: 'service', categoryCode: 'CLN', subcategoryCode: 'C1', requirement: 'Clean the tank', technical: 'Clean tank 4 inside and outside', dateRequired: d(20), urgency: 'low', costCenterId: 'CC01', ...more });
 const get = (id) => snapshot(`${r}/procurement_requirements/${id}`).data;

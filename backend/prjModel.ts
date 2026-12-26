@@ -2,6 +2,7 @@
 // Project Management (PRJ): pure rules (no database). Entry validation from the register specification, FIDIC payment
 // arithmetic, budget control, HSE and quality statistics, phase-gate readiness, tender evaluation and scoring.
 // ---------------------------------------------------------------------------
+import { asMethod, needed, readAgile } from '../src/shared/projectMethod';
 import { cpm, dnum, earnedValue, topoOrder, type Baseline, type SchedTask } from './astProjectsModel';
 import { DEFAULT_CONTRACTOR_WEIGHTS, DEFAULT_WEIGHTS, PRJ_PHASES, SPEC_BY_TYPE, phaseCode, type FieldSpec, type PrjListKey, type RegisterSpec } from './prjSpec';
 
@@ -354,7 +355,7 @@ export function cleanTender(raw: unknown, lists: PrjLists, wbs: Set<string>) {
 
 // ----- Phase-gate readiness -----
 
-export interface GateCheck { code: string; label: string; ok: boolean }
+export interface GateCheck { code: string; label: string; ok: boolean; /** A small project may pass without it. */ required: boolean }
 export function gateChecks(p: Obj, all: Entry[], lists: PrjLists, today: string): GateCheck[] {
     const phase = s(p.phase);
     const ch = obj(p.charter), tasks = arr(obj(p.schedule).tasks), wbs = arr(p.wbs);
@@ -363,8 +364,10 @@ export function gateChecks(p: Obj, all: Entry[], lists: PrjLists, today: string)
     const scorecard = (kind: string) => all.some((e) => e.type === 'scorecard' && e.status === 'confirmed' && s(e.data.kind) === kind && s(e.data.phase) === phase);
     const q = qualityStats(all);
     const c: GateCheck[] = [];
-    const add = (code: string, label: string, ok: boolean) => c.push({ code, label, ok });
+    const method = asMethod(p.method), size = s(p.size) || 'large', buys = p.assets === true || p.released === true || p.buys === true || method === 'phases';
+    const add = (code: string, label: string, ok: boolean) => c.push({ code, label, ok, required: needed(code, phase, size, method, buys) });
     if (phase === 'initiation') {
+        if (p.funded !== undefined) add('funded', 'Budget allocated in the yearly project budget', p.funded === true);
         add('charter', 'Charter complete: objectives, scope, success criteria', s(ch.objectives).length >= 20 && s(ch.scope).length >= 20 && s(ch.successCriteria).length >= 10);
         add('team', 'Sponsor and project manager assigned', !!s(obj(p.sponsor).uid) && !!s(obj(p.manager).uid));
         add('wbs', 'Work breakdown structure with budgets', wbs.length > 0 && wbs.some((w) => n(w.budget) > 0));
@@ -383,7 +386,8 @@ export function gateChecks(p: Obj, all: Entry[], lists: PrjLists, today: string)
         add('induction', 'Site induction recorded', all.some((e) => e.type === 'training' && s(e.data.kind) === 'induction'));
     }
     if (phase === 'execution') {
-        add('progress', 'All tasks complete', tasks.length > 0 && tasks.every((t) => n(t.progress) >= 100));
+        if (method !== 'sprints') add('progress', 'All tasks complete', tasks.length > 0 && tasks.every((t) => n(t.progress) >= 100));
+        if (method !== 'phases') { const items = readAgile(p.agile).items; add('backlog', 'Every work item done', items.length > 0 && items.every((x) => x.status === 'done')); }
         add('ncr', 'No open major or critical non-conformance', q.ncrMajorOpen === 0);
         add('score', 'Gate scorecard confirmed', scorecard('gate'));
     }
