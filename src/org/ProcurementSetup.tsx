@@ -1,4 +1,5 @@
 import { BuyTypesSetup } from './BuyTypes';
+import { UnitsSetup } from './ProcurementUnits';
 import { PortalSetup } from './SupplierAccess';
 import { RfpRulesSetup } from './RfpPanel';
 import { useEffect, useMemo, useState } from 'react';
@@ -251,7 +252,7 @@ export default function ProcurementSetup({ back }: { back: string }) {
 
     const kinds = overview.data?.kinds ?? [];
     const short: Record<string, string> = { material: 'Materials', service: 'Services', asset: 'Assets' };
-    const options = [...kinds.map((k) => ({ value: k.kind as string, label: short[k.kind] ?? k.label })), { value: 'types', label: 'Procurement types' }, { value: 'rfp', label: 'Full proposals' }, { value: 'portal', label: 'Supplier portal' }, { value: 'legal', label: 'Standard and law' }, { value: 'buying', label: 'Buying rules' }, { value: 'receiving', label: 'Receiving' }, { value: 'limits', label: 'Authority limits' }, { value: 'metrics', label: 'Evaluation metrics' }, { value: 'buyers', label: 'Buyer groups' }, { value: 'chart', label: 'Chart of authority' }, {value:'stock',label:'Stock policies'}];
+    const options = [...kinds.map((k) => ({ value: k.kind as string, label: short[k.kind] ?? k.label })), { value: 'types', label: 'Procurement types' }, { value: 'rfp', label: 'Full proposals' }, { value: 'portal', label: 'Supplier portal' }, { value: 'legal', label: 'Standard and law' }, { value: 'buying', label: 'Buying rules' }, { value: 'units', label: 'Units' }, { value: 'receiving', label: 'Receiving' }, { value: 'limits', label: 'Authority limits' }, { value: 'metrics', label: 'Evaluation metrics' }, { value: 'buyers', label: 'Buyer groups' }, { value: 'chart', label: 'Chart of authority' }, {value:'stock',label:'Stock policies'}];
     const kind = kinds.find((k) => k.kind === tab);
 
     return (
@@ -264,6 +265,8 @@ export default function ProcurementSetup({ back }: { back: string }) {
                 <PortalSetup />
             ) : tab === 'legal' ? (
                 <LegalAdditions />
+            ) : tab === 'units' ? (
+                <UnitsSetup />
             ) : tab === 'receiving' ? (
                 <ReceivingRules />
             ) : tab === 'stock' ? (

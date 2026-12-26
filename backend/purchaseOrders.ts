@@ -1,4 +1,5 @@
 import { judgesOf, orderHands, supplierGaps } from './purchaseHands';
+import { receivedPart, type PartRule } from '../src/shared/unitRules';
 import { onRecord } from './recordLock';
 import { awayFromFinance } from './accountAdvice';
 import { isTest, mailSubject, mailTo, needRealSupplier, solo, testMark } from './testRecords';
@@ -25,6 +26,7 @@ import { amendmentProblems, convertQty } from '../src/shared/procurementStandard
 import { delegatesFor, type Delegate } from './approvalCover';
 import { agreedLine, approvalDays, daysUntil, pricesEnd, pricesExpired, supplierSync, versionDiff, versionUnconfirmed } from '../src/shared/purchaseTiming';
 import { receiveGoods, receiptPlan } from './finOps';
+import { lineRules } from './unitRules';
 import { checkChosenGl, checkWorkOrderGl, linkedWorkOrderGl, commit, withLock, type Write } from './finCore';
 import { chargesTotal, rescaleCharges, type Charge } from '../src/shared/procurementCharges';
 import {preparePoApprovalBudget,preparePoCancellationBudget,parsePoGatePolicy,PO_GATE_PATH} from './corporatePoBudget';
@@ -1050,7 +1052,7 @@ export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 
     const { cleanFile, storeFiles } = await import('./poFinance');
     if (!body.deliveryNote) throw new HttpError(400, "Attach the supplier's delivery note (PDF, JPEG or PNG).");
     const noteFile = cleanFile({ ...o(body.deliveryNote), kind: 'delivery_note' }, ['delivery_note']);
-    const given = objs(body.lines).map((l) => ({ no: Number(l.no), qty: Number(l.qty), deliveredUnit: oneLine(l.deliveredUnit, 40), deliveredQty: Number(l.deliveredQty), materialId: str(l.materialId).slice(0, 120), costCenterId: via === 'procurement' ? str(l.costCenterId).slice(0, 120) : '', glCode: via === 'procurement' ? str(l.glCode).slice(0, 40) : '' })).filter((l) => l.qty > 0 || (!!l.deliveredUnit && l.deliveredQty > 0));
+    const given = objs(body.lines).map((l) => ({ no: Number(l.no), qty: Number(l.qty) || 0, pct: Number(l.pct) || 0, deliveredUnit: oneLine(l.deliveredUnit, 40), deliveredQty: Number(l.deliveredQty), materialId: str(l.materialId).slice(0, 120), costCenterId: via === 'procurement' ? str(l.costCenterId).slice(0, 120) : '', glCode: via === 'procurement' ? str(l.glCode).slice(0, 40) : '' })).filter((l) => l.qty > 0 || l.pct > 0 || (!!l.deliveredUnit && l.deliveredQty > 0));
     // Delivered in another unit than ordered: a known conversion is applied, a new one needs a second person first.
     const quality = await import('./goodsControl');
     const converted = new Map<number, Obj>();
@@ -1060,18 +1062,25 @@ export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 
         if (!(g.deliveredQty > 0)) throw new HttpError(400, `Line ${g.no}: enter the quantity delivered in ${g.deliveredUnit}.`);
         const c = await quality.conversionFor(ctx.orgId, l, g.deliveredUnit);
         if (!c) throw new HttpError(409, `Line ${g.no}: MEMS has no approved conversion from ${g.deliveredUnit} to ${str(l.unit)} for this item. Ask for one; another person approves it, then record the receipt.`);
-        g.qty = convertQty(g.deliveredQty, c.factor);
+        g.qty = convertQty(g.deliveredQty, c.factor); g.pct = 0;
         converted.set(g.no, { deliveredQty: g.deliveredQty, deliveredUnit: g.deliveredUnit, orderedUnit: str(l.unit), factor: c.factor, source: c.source });
     }
     if (!given.length) throw new HttpError(400, 'Enter the quantity received for at least one line.');
     if (onlyLines && given.some((g) => !onlyLines.has(g.no))) throw new HttpError(403, 'A line is not received through a warehouse you work in.');
     if (given.some((g) => !Number.isFinite(g.qty) || g.qty > 1e9)) throw new HttpError(400, 'Enter valid quantities.');
     if (objs(doc.data.lines).some((l) => given.some((g) => g.no === Number(l.no)) && str(l.materialNamedBy) === ctx.uid) && !bypass(ctx, 'prc.po.receiver_independence')) throw new HttpError(403, 'You named the material of a line, so someone else must receive it.');
+    // The unit decides whether a line may arrive in parts, and how a part is stated.
+    const plan = await receiptPlan(ctx.orgId, doc.data);
+    for (const g of given) {
+        const l = objs(doc.data.lines).find((x) => Number(x.no) === g.no), rule = o(plan.find((x) => Number(x.no) === g.no)?.rule);
+        if (!l) throw new HttpError(400, 'A line does not exist on this order.');
+        try { g.qty = receivedPart({ partial: (str(rule.partial) || 'absolute') as PartRule, whole: rule.whole === true }, str(l.unit), { ordered: Number(l.quantity) || 0, outstanding: outstanding(l), qty: g.qty, pct: g.pct }); }
+        catch (e) { throw new HttpError(400, `Line ${g.no}: ${e instanceof Error ? e.message : 'check the quantity.'}`); }
+    }
     const aligned = await alignPosting(ctx, doc.data, given, body);
     // Mandatory: the receiver verifies the cost center and the GL account each received line posts to, as they stand now
     // (warehouse and inventory account for stock, asset clearing for assets, the line account otherwise).
     if (body.postingVerified !== true) throw new HttpError(400, 'Verify the cost center and GL account each line posts to before recording the receipt.');
-    const plan = await receiptPlan(ctx.orgId, doc.data);
     const verified = aligned.lines.map((g) => {
         const p = plan.find((x) => Number(x.no) === g.no) ?? {};
         const fixed = p.warehouse === true || str(p.type) === 'asset';
@@ -1103,7 +1112,7 @@ export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 
         const inspection = toInspect.size ? await quality.openInspection(ctx, { po: d, poId: doc.id, recNo, deliveryId, ref, reasons: toInspect, posted: posted.posted }) : null;
         const [noteStored] = await storeFiles(ctx, doc.id, [noteFile], ref);
         const files = [{ id: str(noteStored.id), kind: 'delivery_note', name: str(noteStored.name) }];
-        const entry = { postingVerification: { at, by: ctx.uid, lines: verified }, ...(versionUnconfirmed(d) ? { versionChecked: verOf(doc.id) } : {}), id: deliveryId, recNo, status: 'posted', kind: 'goods', via, at, date, ref, by: ctx.uid, byName: nameOfUser(ctx.me), note: cleanText(body.note).slice(0, 300), ...(inspection ? { inspection } : {}), lines: aligned.lines.map((x) => ({ ...x, ...(converted.has(x.no) ? { uom: converted.get(x.no) } : {}) })), realigned: aligned.changes, postingReason: aligned.reason, files, invoiceId: '', journals: posted.journals, financeNote: posted.note, rates: posted.rates, posted: posted.posted };
+        const entry = { postingVerification: { at, by: ctx.uid, lines: verified }, ...(versionUnconfirmed(d) ? { versionChecked: verOf(doc.id) } : {}), id: deliveryId, recNo, status: 'posted', kind: 'goods', via, at, date, ref, by: ctx.uid, byName: nameOfUser(ctx.me), note: cleanText(body.note).slice(0, 300), ...(inspection ? { inspection } : {}), lines: aligned.lines.map((x) => ({ ...x, ...(given.find((g) => g.no === x.no)?.pct ? { pct: given.find((g) => g.no === x.no)!.pct } : {}), ...(converted.has(x.no) ? { uom: converted.get(x.no) } : {}) })), realigned: aligned.changes, postingReason: aligned.reason, files, invoiceId: '', journals: posted.journals, financeNote: posted.note, rates: posted.rates, posted: posted.posted };
         register = { recNo, poId: doc.id, poNumber: str(d.number) || doc.id, vendorId: str(d.vendorId), vendorName: str(d.vendorName), currency: str(d.currency), deliveryId, kind: 'goods', via, date, ref, status: 'posted', lines: posted.posted.map((x) => ({ ...x, itemName: str(objs(d.lines).find((l) => Number(l.no) === x.no)?.itemName) || str(objs(d.lines).find((l) => Number(l.no) === x.no)?.requirement), unit: str(objs(d.lines).find((l) => Number(l.no) === x.no)?.unit) })), warehouseIds: Array.from(new Set(posted.posted.filter((x) => x.warehouse).map((x) => x.costCenterId))), legalEntityIds: Array.from(new Set(posted.posted.map((x) => x.leId))), journals: posted.journals, invoiceId: '', by: ctx.uid, byName: nameOfUser(ctx.me), at };
         return {
             patch: { lines, deliveries: [...objs(d.deliveries), entry], deliverySeq: seq, status: full ? 'full' : 'partial', ...(full ? { deliveredAt: at } : {}), ...(!str(d.firstDeliveryAt) ? { firstDeliveryAt: at } : {}) },
@@ -1200,6 +1209,8 @@ function poLinesFrom(rq: Obj, rqId: string, firstNo: number): Obj[] {
         subcategoryName: str(l.subcategoryName),
         quantity: Number(l.quantity) || 0,
         unit: str(l.unit),
+        uomCode: str(l.uomCode),
+        partRule: str(l.partRule),
         unitPrice: Number(l.unitPrice) || 0,
         discountPct: Number(l.discountPct) || 0,
         netUnitPrice: Number(l.netUnitPrice) || 0,
@@ -1767,9 +1778,11 @@ export const purchaseOrderRoutes = {
             // Lines bought under a purchase agreement carry its number (and whether the price is above the agreed one).
             const linker = agreementLinker(await loadLinkData(ctx.orgId, str(d.vendorId)), rates.rate);
             const orderDay = orderDateOf(d);
+            const ruleOf = await lineRules(ctx.orgId, objs(d.lines));
             const lines = objs(d.lines).map((l) => {
                 const ag = linker(d, l, orderDay);
-                const x: Obj = { ...l, outstanding: outstanding(l), agreementId: ag?.id ?? '', agreementNumber: ag?.number ?? '', agreedPrice: priceOk ? ag?.agreedPrice ?? null : null, agreedCurrency: ag?.agreedCurrency ?? '', aboveAgreed: priceOk && ag?.aboveAgreed === true };
+                const r = ruleOf(l);
+                const x: Obj = { ...l, outstanding: outstanding(l), rule: { partial: r.partial, whole: r.whole, receive: r.receive, why: r.why }, agreementId: ag?.id ?? '', agreementNumber: ag?.number ?? '', agreedPrice: priceOk ? ag?.agreedPrice ?? null : null, agreedCurrency: ag?.agreedCurrency ?? '', aboveAgreed: priceOk && ag?.aboveAgreed === true };
                 if (!priceOk) for (const k of ['unitPrice', 'discountPct', 'netUnitPrice', 'total', 'quotePrice', 'budget']) delete x[k];
                 return x;
             });

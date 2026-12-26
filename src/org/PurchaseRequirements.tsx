@@ -44,7 +44,7 @@ interface Options {
     approver: { title: string; position: string; holders: number; problem: string };
     can: { approve: boolean; desk: boolean; viewAll: boolean; setup: boolean };
     limits: { lines: number; files: number; fileKb: number };
-    units: Array<{ code: string; name: string; units: Array<{ code: string; label: string; symbol: string }> }>;
+    units: Array<{ code: string; name: string; units: Array<{ code: string; label: string; symbol: string; materials?: boolean; services?: boolean; receipt?: string; whole?: boolean }> }>;
     costCenterTree: Array<{ id: string; parentId: string; level: string; code: string; name: string; selectable: boolean }>;
     glTree: Cat[];
     last: { costCenterId: string; glCode: string; glName: string } | null;
@@ -558,6 +558,11 @@ function AttrInput({ a, value, onChange }: { a: Attr; value: unknown; onChange: 
 
 // ----- Item editor: core details first, then technical details. Each save stores this one item. -----
 
+/** The units this kind is ordered in, in the priority of Procurement setup. */
+const unitsFor = (o: Options, type: string) => o.units.map((g) => ({ ...g, units: g.units.filter((u) => (type === 'service' ? u.services : u.materials) !== false) })).filter((g) => g.units.length);
+/** A service is one job unless another unit is chosen. */
+const jobOf = (o: Options) => unitsFor(o, 'service').find((g) => g.units.some((u) => u.code === 'SRV-01-001'));
+
 /** Verification of the core details, by wizard step (1 what, 2 how many and when, 3 charge to). The server checks again. */
 function stepProblems(f: Core, o: Options): Record<1 | 2 | 3, string[]> {
     const cats = o.kinds.find((k) => k.kind === f.type)?.categories ?? [];
@@ -569,7 +574,8 @@ function stepProblems(f: Core, o: Options): Record<1 | 2 | 3, string[]> {
     if (f.type === 'material' && f.source === 'catalogue' && !f.itemCode) one.push('Choose the catalogue entry.');
     if (f.requirement.trim().length < 3) one.push('Say what is required (at least 3 characters).');
     if (f.type !== 'service' && !f.uomCode) two.push('Choose the unit of measure.');
-    if (f.type !== 'service' && !(Number(f.quantity) > 0)) two.push('Enter a quantity above zero.');
+    if ((f.type !== 'service' || f.uomCode) && !(Number(f.quantity) > 0)) two.push('Enter a quantity above zero.');
+    else if (unitsFor(o, f.type).some((g) => g.units.some((u) => u.code === f.uomCode && u.whole)) && !Number.isInteger(Number(f.quantity))) two.push('Enter a quantity in whole numbers.');
     if (!f.dateRequired) two.push('Enter the date required.');
     else if (f.dateRequired < today()) two.push('The date required cannot be in the past.');
     if (f.budget.trim() !== '' && !(Number(f.budget) >= 0)) two.push('Enter a budget of zero or more, or leave it empty.');
@@ -666,8 +672,8 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
                 itemName: existing.source === 'catalogue' ? existing.entryName || existing.itemName || '' : existing.itemName ?? '',
                 requirement: existing.requirement,
                 quantity: String(existing.quantity),
-                uomCategoryCode: existing.uomCategoryCode ?? '',
-                uomCode: existing.uomCode ?? '',
+                uomCategoryCode: existing.uomCategoryCode || (existing.type === 'service' ? jobOf(o)?.code ?? '' : ''),
+                uomCode: existing.uomCode || (existing.type === 'service' && jobOf(o) ? 'SRV-01-001' : ''),
                 dateRequired: existing.dateRequired,
                 urgency: existing.urgency,
                 budget: existing.budget === null || existing.budget === undefined ? '' : String(existing.budget),
@@ -695,8 +701,8 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
                 itemName: '',
                 requirement: '',
                 quantity: d.scope.type === 'service' ? '1' : '',
-                uomCategoryCode: '',
-                uomCode: '',
+                uomCategoryCode: d.scope.type === 'service' ? jobOf(o)?.code ?? '' : '',
+                uomCode: d.scope.type === 'service' && jobOf(o) ? 'SRV-01-001' : '',
                 dateRequired: '',
                 urgency: 'medium',
                 budget: '',
@@ -852,8 +858,8 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
                 requirement: f.requirement,
                 technical,
                 attributes: attrs,
-                quantity: isService ? 1 : Number(f.quantity),
-                uomCode: isService ? '' : f.uomCode,
+                quantity: isService && !f.uomCode ? 1 : Number(f.quantity),
+                uomCode: f.uomCode,
                 dateRequired: f.dateRequired,
                 urgency: f.urgency,
                 budget: f.budget.trim() === '' ? null : f.budget.trim(),
@@ -939,7 +945,9 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
             {step === 5 && <Button busy={busy} onClick={() => void save('back')}>Save item</Button>}
         </>
     );
+    const unitGroups = unitsFor(o, f.type);
     const unitLabel = (o.units.find((g) => g.code === f.uomCategoryCode)?.units ?? []).find((u) => u.code === f.uomCode);
+    const unitPatch = (code?: string) => { const g = code ? unitGroups.find((x) => x.units.some((u) => u.code === code)) : undefined; return g ? { uomCategoryCode: g.code, uomCode: code! } : {}; };
     const ccName = (() => { const n = o.costCenterTree.find((x) => x.id === f.costCenterId); return n ? `${n.code} ${n.name}` : f.costCenterId; })();
 
     return (
@@ -980,7 +988,7 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
                         <p className='mt-2 text-xs text-muted'>{f.source === 'catalogue' ? 'Choose an entry from the catalogue.' : f.type === 'material' ? 'Find a material by its number or name.' : 'Describe the item or work you need.'}</p>
                         <div className='mt-3 space-y-3'>
                             {f.type === 'material' && f.source !== 'catalogue' && <>
-                                <MaterialFind categoryCode={f.categoryCode} subcategoryCode={f.subcategoryCode} onPick={(m) => patch({ source: 'master', materialId: m.code, itemName: m.name, warehouseId: '', warehouseName: '', subcategoryCode: m.subcategoryCode || f.subcategoryCode, requirement: f.requirement || m.name })} />
+                                <MaterialFind categoryCode={f.categoryCode} subcategoryCode={f.subcategoryCode} onPick={(m) => patch({ source: 'master', materialId: m.code, itemName: m.name, warehouseId: '', warehouseName: '', subcategoryCode: m.subcategoryCode || f.subcategoryCode, requirement: f.requirement || m.name, ...unitPatch(m.uomCode) })} />
                                 {f.materialId && <Alert tone='success'>Selected: {f.itemName || f.materialId}</Alert>}
                             </>}
                             {f.source === 'catalogue' && f.subcategoryCode && (
@@ -1018,17 +1026,17 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
             {step === 2 && (
                 <>
                     <StepSection title='Quantity'>
-                        {isService ? (
-                            <p className='rounded-xl border border-line bg-page p-3 text-sm text-muted'>A service item is always 1. Describe the scope in the technical step.</p>
+                        {isService && !unitGroups.length ? (
+                            <p className='rounded-xl border border-line bg-page p-3 text-sm text-muted'>One job. Describe the scope in the technical step.</p>
                         ) : (
                             <div className='grid gap-3 sm:grid-cols-3'>
-                                <SelectField id='item-uomcat' label='Unit category' required value={f.uomCategoryCode} onChange={(e) => patch({ uomCategoryCode: e.target.value, uomCode: '' })}>
+                                <SelectField id='item-uomcat' label='Unit category' required value={f.uomCategoryCode} onChange={(e) => patch({ uomCategoryCode: e.target.value, uomCode: unitGroups.find((g) => g.code === e.target.value)?.units[0]?.code ?? '' })}>
                                     <option value=''>Choose</option>
-                                    {o.units.map((g) => <option key={g.code} value={g.code}>{g.name}</option>)}
+                                    {unitGroups.map((g) => <option key={g.code} value={g.code}>{g.name}</option>)}
                                 </SelectField>
-                                <SelectField id='item-uom' label='Unit of measure' required value={f.uomCode} disabled={!f.uomCategoryCode} error={fieldError(2, 'unit')} onChange={(e) => patch({ uomCode: e.target.value })}>
+                                <SelectField id='item-uom' label='Unit of measure' required value={f.uomCode} disabled={!f.uomCategoryCode} error={fieldError(2, 'unit')} hint={unitLabel?.receipt ? `Delivery: ${unitLabel.receipt.toLowerCase()}` : undefined} onChange={(e) => patch({ uomCode: e.target.value })}>
                                     <option value=''>Choose</option>
-                                    {(o.units.find((g) => g.code === f.uomCategoryCode)?.units ?? []).map((u) => <option key={u.code} value={u.code}>{u.label} ({u.symbol})</option>)}
+                                    {(unitGroups.find((g) => g.code === f.uomCategoryCode)?.units ?? []).map((u) => <option key={u.code} value={u.code}>{u.label} ({u.symbol})</option>)}
                                 </SelectField>
                                 <Field id='item-qty' label='Quantity' required type='number' inputMode='decimal' min='0' step='any' value={f.quantity} error={fieldError(2, 'quantity')} onChange={(e) => patch({ quantity: e.target.value })} />
                             </div>
@@ -1124,7 +1132,7 @@ function ItemEditor({ id, no, view }: { id: string; no: string; view?: string })
                         ['Requirement', f.requirement],
                     ]} />
                     <ReviewSection title='How many, when' onEdit={() => goTo(2)} items={[
-                        ['Quantity', isService ? '1 service' : `${f.quantity} ${unitLabel?.symbol ?? f.uomCode}`],
+                        ['Quantity', isService && !f.uomCode ? '1 job' : `${f.quantity} ${unitLabel?.symbol ?? f.uomCode}`],
                         ['Date required', fmtDay(f.dateRequired)],
                         ['Urgency', URGENCY_LABEL[f.urgency] ?? f.urgency],
                         ['Budget', f.budget.trim() ? money(Number(f.budget), o.currency) : 'Not given'],

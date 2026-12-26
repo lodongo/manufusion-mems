@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { FileUp, Paperclip } from 'lucide-react';
+import type { LineRule } from './ProcurementUnits';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
 import { Alert, Field, SelectField } from '../components/ui';
@@ -87,6 +88,7 @@ export interface XLine {
     costCenterName?: string;
     milestones?: Array<{ id: string; name: string; pct: number }>;
     priceRevised?: boolean;
+    rule?: LineRule;
 }
 export interface Receipt {
     id: string;
@@ -166,7 +168,7 @@ export function AckPanel({ po, onDone }: { po: PoLite; onDone: (m: string) => vo
             <Field id='ak-note' label='Note, optional' value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} />
             <FilePick label='Acknowledgement document *' value={file} onPick={setFile} onError={setProblem} />
             {problem && <Alert tone='error'>{problem}</Alert>}
-            {missing.length > 0 && <p className='text-xs text-amber-300'>Still needed: {missing.join('; ')}</p>}
+            {missing.length > 0 && <p className='text-xs text-amber-700 dark:text-amber-300'>Still needed: {missing.join('; ')}</p>}
             <Button
                 disabled={missing.length > 0}
                 onClick={() =>
@@ -192,7 +194,7 @@ export function ServicePanel({ po, onDone }: { po: PoLite; onDone: (m: string) =
     const open = po.lines.filter((l) => (l.outstanding ?? 0) > 0);
     const [ways, setWays] = useState<Record<number, Basis>>({});
     const [reached, setReached] = useState<Record<number, string[]>>({});
-    const wayOf = (l: XLine): Basis => (l.milestones?.length ? 'milestone' : ways[l.no] ?? 'quantity');
+    const wayOf = (l: XLine): Basis => (l.milestones?.length ? 'milestone' : ways[l.no] ?? (l.rule?.partial === 'percent' && l.netUnitPrice ? 'percent' : 'quantity'));
     const lineTotal = (l: XLine) => l.total ?? l.quantity * (l.netUnitPrice ?? 0);
     const recorded = (no: number) => po.receipts.filter((r) => ['submitted', 'accepted'].includes(r.status)).flatMap((r) => r.lines.filter((x) => x.no === no));
     const leftOf = (l: XLine) => Math.max(0, Math.round((lineTotal(l) - recorded(l.no).reduce((s, x) => s + (x.amount || 0), 0)) * 100) / 100);
@@ -301,8 +303,9 @@ export function ServicePanel({ po, onDone }: { po: PoLite; onDone: (m: string) =
                                 <ul>{l.milestones.map((m) => { const was = doneOf(l).includes(m.id), on = (reached[l.no] ?? []).includes(m.id); return <li key={m.id} className='flex min-h-11 items-center justify-between gap-3 text-sm text-ink'><span className='min-w-0'>{m.name} <span className='text-muted'>{m.pct}%</span></span>{was ? <Badge tone='brand'>Recorded</Badge> : <Toggle label={`${m.name} reached`} checked={on} onChange={(v) => setReached({ ...reached, [l.no]: v ? [...(reached[l.no] ?? []), m.id] : (reached[l.no] ?? []).filter((x) => x !== m.id) })} />}</li>; })}</ul>
                             ) : (
                                 <>
-                                    <Segmented label='Received by' value={wayOf(l)} onChange={(w) => { setWays({ ...ways, [l.no]: w }); setQty({ ...qty, [l.no]: '' }); }} options={[{ value: 'quantity', label: 'Quantity' }, ...(l.netUnitPrice ? [{ value: 'amount' as Basis, label: 'Amount' }, { value: 'percent' as Basis, label: '%' }] : [])]} />
-                                    <Field id={`sv-q-${l.no}`} label={wayOf(l) === 'quantity' ? `Quantity (outstanding ${l.outstanding} ${l.unit})` : wayOf(l) === 'amount' ? `Amount (${money(leftOf(l), po.currency)} left)` : `Percentage of the line (${money(leftOf(l), po.currency)} left)`} inputMode='decimal' value={qty[l.no] ?? ''} error={partOf(l).tooMuch ? 'More than what is left on this line.' : ''} onChange={(e) => setQty({ ...qty, [l.no]: e.target.value.replace(/[^\d.]/g, '') })} />
+                                    {l.rule?.partial === 'none' && <div className='flex min-h-11 items-center justify-between gap-3 text-sm text-ink'><span>All {l.outstanding} {l.unit} done</span><Toggle label={`All ${l.outstanding} ${l.unit} of line ${l.no} done`} checked={Number(qty[l.no]) === l.outstanding} onChange={(on) => setQty({ ...qty, [l.no]: on ? String(l.outstanding) : '' })} /></div>}
+                                    {(!l.rule || ['absolute', 'either'].includes(l.rule.partial)) && <Segmented label='Received by' value={wayOf(l)} onChange={(w) => { setWays({ ...ways, [l.no]: w }); setQty({ ...qty, [l.no]: '' }); }} options={[{ value: 'quantity', label: 'Quantity' }, ...(l.netUnitPrice ? [{ value: 'amount' as Basis, label: 'Amount' }] : []), ...(l.netUnitPrice && l.rule?.partial !== 'absolute' ? [{ value: 'percent' as Basis, label: '%' }] : [])]} />}
+                                    {l.rule?.partial !== 'none' && <Field id={`sv-q-${l.no}`} label={wayOf(l) === 'quantity' ? `Quantity (outstanding ${l.outstanding} ${l.unit})` : wayOf(l) === 'amount' ? `Amount (${money(leftOf(l), po.currency)} left)` : `Percentage of the line (${money(leftOf(l), po.currency)} left)`} inputMode='decimal' value={qty[l.no] ?? ''} error={partOf(l).tooMuch ? 'More than what is left on this line.' : ''} onChange={(e) => setQty({ ...qty, [l.no]: e.target.value.replace(/[^\d.]/g, '') })} />}
                                 </>
                             )}
                             <Field id={`sv-w-${l.no}`} label='What was done, optional' value={what[l.no] ?? ''} maxLength={200} onChange={(e) => setWhat({ ...what, [l.no]: e.target.value })} />
@@ -317,7 +320,7 @@ export function ServicePanel({ po, onDone }: { po: PoLite; onDone: (m: string) =
                     <FilePick label='Supplier invoice *' value={files.invoice} onPick={(u) => setFiles({ ...files, invoice: u })} onError={setProblem} />
                     <Field id='sv-n' label='Note, optional' value={note} maxLength={400} onChange={(e) => setNote(e.target.value)} />
                     {missing.length > 0 && (
-                        <div className='text-xs text-amber-300'>
+                        <div className='text-xs text-amber-700 dark:text-amber-300'>
                             <p className='font-semibold'>Still needed:</p>
                             <ul className='list-disc pl-5'>
                                 {missing.map((m) => (

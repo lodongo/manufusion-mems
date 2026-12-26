@@ -524,6 +524,7 @@ function snapshotLine(l: Obj): Obj {
         attributeView: objs(l.attributeView).map((a) => ({ name: str(a.name), value: str(a.value), unit: str(a.unit) })),
         quantity: Number(l.quantity) || 0,
         unit: str(l.unit),
+        uomCode: str(l.uomCode),
         dateRequired: str(l.dateRequired),
         urgency: str(l.urgency),
         critical: l.critical === true,
@@ -730,6 +731,7 @@ export const quotationRoutes = {
             const owners = await ownersOf(ctx.orgId);
             const groupNames = Array.from(new Set(lines.map((l) => owners.get(lineKeyOf(l))?.name).filter((x): x is string => !!x))).join(', ');
             await rebook(ctx.orgId, reqId, str(ctx.org.data.currencyCode));
+            const { lineRules } = await import('./unitRules'), ruleOf = await lineRules(ctx.orgId, lines);
             const n = await nextOrgCounter(ctx.orgId, 'quotationSeq');
             if (n > 999_999_999) throw new HttpError(500, 'The quotation number range is exhausted.');
             const id = `QTN${String(n).padStart(9, '0')}`;
@@ -741,7 +743,8 @@ export const quotationRoutes = {
                 requesterName: str(req.data.requesterName),
                 groupNames,
                 status: 'reviewing',
-                lines: lines.map(snapshotLine),
+                // Suppliers read on the request and the order whether a line must arrive in one delivery.
+                lines: lines.map((l) => ({ ...snapshotLine(l), partRule: ruleOf(l).partial })),
                 review: {},
                 invites: [],
                 quotes: [],

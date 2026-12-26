@@ -20,6 +20,8 @@ import { requirementReserve } from './purchaseBudget';
 import { verificationProblems } from '../src/shared/postingVerification';
 import { requireAt } from './scopeGuard';
 import { hitsFor, isPublished, linkedTo, loadMaster, masterGap, requestChoices, requestExtension, requestNewMaterial, settleLine, settleLines, valueText, SAME } from './materialMatch';
+import { mayOrder, unitGroups, unitSetup } from './unitRules';
+import { JOB, unitOf } from '../src/shared/unitRules';
 import { chainOf, requirementNow, takenBy, type Chain } from './purchaseStage';
 import { STORAGE_COST_TYPES } from './warehouse';
 import { KIND_LABEL, LINE_KINDS, OPEN_STATUSES, adopted, can, isSuper, kindOf, masterSummary, requireProcurement, requirementsPath, type LineKind } from './procurementSetup';
@@ -60,18 +62,6 @@ const MAX_FILES = 10;
 const MAX_DRAFTS = 25;
 const MAX_FILE_CHARS = 620_000; // about 450 KB of file once encoded
 const FILE_TYPES = ['application/pdf', 'image/jpeg', 'image/png'];
-
-// Units of measure by category (Mass, Length, ...). Services have no unit: each service item is one.
-const UNITS = PROCUREMENT_UNITS.filter((u) => u.active && u.selectable);
-function uomGroups() {
-    const groups = new Map<string, { code: string; name: string; units: Array<{ code: string; label: string; symbol: string }> }>();
-    for (const u of UNITS) {
-        const g = groups.get(u.categoryCode) ?? { code: u.categoryCode, name: u.category, units: [] };
-        g.units.push({ code: u.code, label: u.label, symbol: u.symbol });
-        groups.set(u.categoryCode, g);
-    }
-    return Array.from(groups.values());
-}
 
 const STATUS_LABEL: Record<string, string> = {
     unverified: 'To be verified',
@@ -444,9 +434,12 @@ export async function prepareItem(ctx: OrgContext, l: Obj, no: number, options: 
     if (technical.length > 2000) throw new HttpError(400, `${at}technical notes can be up to 2000 characters.`);
 
     const isService = type === 'service';
-    const uom = isService ? null : UNITS.find((x) => x.code === str(l.uomCode));
-    if (!isService && !uom) throw new HttpError(400, `${at}choose the unit of measure.`);
-    const quantity = isService ? 1 : Number(l.quantity);
+    // Work described by an assessment, or without a unit, is one job. Otherwise the unit is one the organization orders in.
+    const oneJob = isService && (options.workOrder === true || !str(l.uomCode)), units = await unitSetup(ctx.orgId), uom = oneJob ? units.units.find((x) => x.code === JOB.code) : units.units.find((x) => x.code === str(l.uomCode));
+    if (!uom) throw new HttpError(400, `${at}choose the unit of measure.`);
+    if (!oneJob && !mayOrder(uom, type)) throw new HttpError(400, `${at}${isService ? 'services' : 'materials'} are not ordered in ${uom.label.toLowerCase()}. Choose another unit.`);
+    const quantity = oneJob ? 1 : Number(l.quantity);
+    if (options.draft === true && uom.rule.whole && !Number.isInteger(quantity)) throw new HttpError(400, `${at}${uom.label.toLowerCase()} is ordered in whole numbers.`);
     if (!Number.isFinite(quantity) || quantity <= 0 || quantity > 1_000_000_000) throw new HttpError(400, `${at}enter a quantity greater than zero.`);
 
     const dateRequired = str(l.dateRequired);
@@ -566,11 +559,11 @@ export async function prepareItem(ctx: OrgContext, l: Obj, no: number, options: 
         attributeView,
         requiredAttrs: spec ? spec.attributes.filter((a) => a.required).map((a) => ({ code: a.code, name: a.name })) : [],
         quantity: Math.round(quantity * 1000) / 1000,
-        unit: isService ? 'Service' : uom!.symbol,
-        uomCategoryCode: uom?.categoryCode ?? '',
-        uomCategoryName: uom?.category ?? '',
-        uomCode: uom?.code ?? '',
-        uomLabel: uom?.label ?? '',
+        unit: uom.symbol,
+        uomCategoryCode: uom.categoryCode,
+        uomCategoryName: uom.category,
+        uomCode: uom.code,
+        uomLabel: uom.label,
         dateRequired,
         urgency,
         budget,
@@ -1048,7 +1041,7 @@ export const purchaseRequirementRoutes = {
             const lastLine = lastReq ? objs(lastReq.data.lines).slice(-1)[0] : undefined;
             return {
                 kinds: adoptions,
-                units: uomGroups(),
+                units: unitGroups(await unitSetup(ctx.orgId)),
                 costCenterTree: Array.from(shown.values()).map((n) => ({ id: n.id, parentId: str(n.data.parentId), level: str(n.data.level), code: str(n.data.code) || n.id, name: str(n.data.name) || n.id, selectable: ccIds.has(n.id) })),
                 glTree: gl ? gl.categories : [],
                 last: lastLine && ccIds.has(str(lastLine.costCenterId)) ? { costCenterId: str(lastLine.costCenterId), glCode: str(lastLine.glCode), glName: str(lastLine.glName) } : null,
@@ -1088,9 +1081,9 @@ export const purchaseRequirementRoutes = {
             requireProcurement(ctx);
             const q = str(ctx.body.q).trim().toLowerCase().slice(0, 60), categoryCode = str(ctx.body.categoryCode), subcategoryCode = str(ctx.body.subcategoryCode);
             if (q.length < 2 || !categoryCode) return { items: [] };
-            const { materials } = await loadMaster(ctx.orgId);
+            const [{ materials }, units] = await Promise.all([loadMaster(ctx.orgId), unitSetup(ctx.orgId)]);
             return { items: materials.filter((m) => isPublished(m) && str(m.data.categoryCode) === categoryCode && (!subcategoryCode || str(m.data.subcategoryCode) === subcategoryCode) && `${str(m.data.materialNumber)} ${str(m.data.name)} ${str(m.data.shortText)}`.toLowerCase().includes(q))
-                .slice(0, 40).map((m) => ({ code: m.id, name: `${str(m.data.name) || str(m.data.shortText)} (${str(m.data.materialNumber)})`, subcategoryCode: str(m.data.subcategoryCode) })) };
+                .slice(0, 40).map((m) => ({ code: m.id, name: `${str(m.data.name) || str(m.data.shortText)} (${str(m.data.materialNumber)})`, subcategoryCode: str(m.data.subcategoryCode), uomCode: unitOf(units.units, '', str(m.data.uom))?.code ?? '' })) };
         }),
     ],
     // Compares the attributes filled in so far with the registered materials of the same catalogue entry.
@@ -1378,6 +1371,8 @@ export const purchaseRequirementRoutes = {
             return mutate(ctx, ctx.body, 'submit', EDITABLE, async (d, id) => {
                 const lines = await settleLines(ctx.orgId, await withAccounts(ctx.orgId, objs(d.lines)));
                 if (!lines.length) throw new HttpError(400, 'Add at least one item before submitting.');
+                const units = await unitSetup(ctx.orgId), off = lines.filter((l) => str(l.uomCode) && !mayOrder(units.units.find((u) => u.code === str(l.uomCode)), str(l.type)));
+                if (off.length) throw new HttpError(409, `Item ${off.map((l) => Number(l.no)).join(', ')} is in a unit your organization no longer orders in. Choose another unit.`);
                 // Requirements raised by people buy one category, and equipment only for a project.
                 if (!str(d.source)) {
                     if (new Set(lines.map((l) => `${str(l.type)}|${str(l.categoryCode)}`)).size > 1) throw new HttpError(409, 'One requirement buys one category. Keep the items of one category here and raise another requirement for the rest.');

@@ -63,7 +63,7 @@ function GlSelect({ costCenterId, value, onChange }: { costCenterId: string; val
 // ----- New documents -----
 
 function NewEmergency({ onDone }: { onDone: (id: string, m: string) => void }) {
-    type O = { currency: string; ceiling: number; ratifyDays: number; costCenters: Array<{ value: string; label: string }>; vendors: Array<{ value: string; label: string; currency: string }>; units: Array<{ value: string; label: string }>; kinds: Array<{ kind: 'material' | 'service'; label: string; categories: Array<{ value: string; label: string }> }> };
+    type O = { currency: string; ceiling: number; ratifyDays: number; costCenters: Array<{ value: string; label: string }>; vendors: Array<{ value: string; label: string; currency: string }>; units: Array<{ value: string; label: string; materials: boolean; services: boolean }>; kinds: Array<{ kind: 'material' | 'service'; label: string; categories: Array<{ value: string; label: string }> }> };
     const { data: o, error, loading } = useLoad(() => callBackend<O>(`${API}/emergency/options`), []);
     const [f, setF] = useState({ reason: '', danger: '', costCenterId: '', kind: 'material' as 'material' | 'service', categoryCode: '', glCode: '', vendorId: '', taxAmount: '' });
     const [lines, setLines] = useState([{ name: '', quantity: '1', unit: '', unitPrice: '' }]);
@@ -79,7 +79,7 @@ function NewEmergency({ onDone }: { onDone: (id: string, m: string) => void }) {
             <Alert tone='warn'>Declare it before you buy. Limit {money(o.ceiling, o.currency)}. It must be ratified within {o.ratifyDays} day(s), and nothing is paid before that.</Alert>
             <TextArea label='What happened? *' value={f.reason} maxLength={600} onChange={(e) => set({ reason: e.target.value })} />
             <TextArea label='What happens if you wait for the normal purchase? *' value={f.danger} maxLength={600} onChange={(e) => set({ danger: e.target.value })} />
-            <Segmented label='Kind' value={f.kind} onChange={(kind) => set({ kind, categoryCode: '' })} options={[{ value: 'material', label: 'Goods' }, { value: 'service', label: 'Service' }]} />
+            <Segmented label='Kind' value={f.kind} onChange={(kind) => { set({ kind, categoryCode: '' }); setLines(lines.map((l) => ({ ...l, unit: '' }))); }} options={[{ value: 'material', label: 'Goods' }, { value: 'service', label: 'Service' }]} />
             <div className='grid gap-3 md:grid-cols-2'>
                 <SelectField label='Supplier *' hint='Approved suppliers with verified bank details.' value={f.vendorId} onChange={(e) => set({ vendorId: e.target.value })}><option value=''>Choose the supplier</option>{o.vendors.map((v) => <option key={v.value} value={v.value}>{v.label}</option>)}</SelectField>
                 <SelectField label='Cost center *' value={f.costCenterId} onChange={(e) => set({ costCenterId: e.target.value, glCode: '' })}><option value=''>Choose the cost center</option>{o.costCenters.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}</SelectField>
@@ -95,7 +95,7 @@ function NewEmergency({ onDone }: { onDone: (id: string, m: string) => void }) {
                             <Field label='Quantity *' inputMode='decimal' value={l.quantity} onChange={(e) => put({ quantity: digits(e.target.value) })} />
                             <Field label={`Unit price (${cur}) *`} inputMode='decimal' value={l.unitPrice} onChange={(e) => put({ unitPrice: digits(e.target.value) })} />
                         </div>
-                        <SelectField label='Unit *' value={l.unit} onChange={(e) => put({ unit: e.target.value })}><option value=''>Choose the unit</option>{o.units.map((u) => <option key={u.label} value={u.value}>{u.label}</option>)}</SelectField>
+                        <SelectField label='Unit *' value={l.unit} onChange={(e) => put({ unit: e.target.value })}><option value=''>Choose the unit</option>{o.units.filter((u) => (f.kind === 'service' ? u.services : u.materials)).map((u) => <option key={u.label} value={u.value}>{u.label}</option>)}</SelectField>
                     </Section>
                 );
             })}

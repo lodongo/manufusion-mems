@@ -16,7 +16,7 @@ import { heldSession, keepSession } from '../lib/supplierSession';
 
 const API = '/api/supplier/desk';
 interface Intro { kind: string; buyer: string; supplier: string; number: string; email: string }
-interface OLine { no: number; item: string; quantity: number; unit: string; price: number; total: number; dateRequired: string; received: number }
+interface OLine { no: number; item: string; quantity: number; unit: string; price: number; total: number; dateRequired: string; received: number; full?: boolean }
 interface Loaded extends Omit<Intro, 'email'> {
     today: string;
     work?: WorkData | null; onboard?: OnboardData; renew?: RenewItem[];
@@ -65,7 +65,7 @@ function OrderView({ d, send, post, reload, copy, problem, busy }: { d: Loaded; 
                 </section>}
                 <section className='space-y-3 rounded-2xl border border-line bg-panel p-4'>
                     <h2 className='text-sm font-semibold text-ink'>Lines</h2>
-                    <ul className='divide-y divide-line'>{p.lines.map((l) => <li key={l.no} className='flex justify-between gap-3 py-2 text-sm'><div className='min-w-0'><p className='break-words text-ink'>{l.item}</p><p className='text-xs text-muted'>{fmt(l.quantity)} {l.unit} at {fmt(l.price)}{l.dateRequired ? `, by ${l.dateRequired}` : ''}{l.received ? `, ${fmt(l.received)} received` : ''}</p></div><p className='shrink-0 text-ink'>{fmt(l.total)}</p></li>)}</ul>
+                    <ul className='divide-y divide-line'>{p.lines.map((l) => <li key={l.no} className='flex justify-between gap-3 py-2 text-sm'><div className='min-w-0'><p className='break-words text-ink'>{l.item}</p><p className='text-xs text-muted'>{fmt(l.quantity)} {l.unit} at {fmt(l.price)}{l.dateRequired ? `, by ${l.dateRequired}` : ''}{l.full ? ', delivered in full' : ''}{l.received ? `, ${fmt(l.received)} received` : ''}</p></div><p className='shrink-0 text-ink'>{fmt(l.total)}</p></li>)}</ul>
                     <dl className='space-y-1 border-t border-line pt-2 text-sm'>{p.charges.map((c, i) => <div key={i} className='flex justify-between'><dt className='text-muted'>{c.label}</dt><dd>{fmt(c.amount)}</dd></div>)}<div className='flex justify-between font-semibold'><dt>Total</dt><dd>{fmt(p.grandTotal, p.currency)}</dd></div></dl>
                     {p.paymentTerms && <p className='text-xs text-muted'>Payment terms: {p.paymentTerms}</p>}
                     {p.notes && <p className='whitespace-pre-line text-sm text-soft'>{p.notes}</p>}

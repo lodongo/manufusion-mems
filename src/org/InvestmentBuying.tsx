@@ -13,7 +13,7 @@ import { GlPicker } from './PurchaseRequirements';
 
 type Kind = 'material' | 'service' | 'asset';
 interface Cat { code: string; name: string; subcategories: Array<{ code: string; name: string }> }
-interface Options { kinds: Array<{ kind: Kind; label: string; categories: Cat[] }>; units: Array<{ code: string; name: string; units: Array<{ code: string; label: string; symbol: string }> }>; currency: string }
+interface Options { kinds: Array<{ kind: Kind; label: string; categories: Cat[] }>; units: Array<{ code: string; name: string; units: Array<{ code: string; label: string; symbol: string; materials?: boolean }> }>; currency: string }
 export interface PlanLine { type: Kind; categoryCode: string; subcategoryCode: string; requirement: string; technical: string; quantity: string; uomCode: string; dateRequired: string; budget: string; glCode: string; glName: string; critical: boolean; materialId: string; materialName: string }
 export const blankLine = (type: Kind = 'asset'): PlanLine => ({ type, categoryCode: '', subcategoryCode: '', requirement: '', technical: '', quantity: '1', uomCode: '', dateRequired: '', budget: '', glCode: '', glName: '', critical: false, materialId: '', materialName: '' });
 export const lineOf = (l: Record<string, unknown>): PlanLine => ({ ...blankLine(), ...Object.fromEntries(['type', 'categoryCode', 'subcategoryCode', 'requirement', 'technical', 'uomCode', 'dateRequired', 'glCode', 'glName', 'materialId'].map((k) => [k, String(l[k] ?? '')])), quantity: String(l.quantity ?? '1'), budget: String(l.budget ?? ''), materialName: String(l.itemName ?? ''), critical: l.critical === true } as PlanLine);
@@ -26,7 +26,7 @@ export function ItemsPlanner({ nodeId, lines, onChange, kinds, limit }: { nodeId
     const { data, error } = useLoad(() => callBackend<Options>('/api/org/procurement/req/options'), []);
     if (error) return <Alert tone='error'>{error}</Alert>;
     if (!data) return <Spinner />;
-    const put = (i: number, p: Partial<PlanLine>) => onChange(lines.map((l, k) => (k === i ? { ...l, ...p } : l))), total = lines.reduce((s, l) => s + (Number(l.budget) || 0), 0), units = data.units.flatMap((g) => g.units);
+    const put = (i: number, p: Partial<PlanLine>) => onChange(lines.map((l, k) => (k === i ? { ...l, ...p } : l))), total = lines.reduce((s, l) => s + (Number(l.budget) || 0), 0), units = data.units.flatMap((g) => g.units).filter((u) => u.materials !== false);
     return (
         <div className='space-y-3'>
             {lines.map((l, i) => { const cats = data.kinds.find((k) => k.kind === l.type)?.categories ?? [], subs = cats.find((c) => c.code === l.categoryCode)?.subcategories ?? []; return (
@@ -37,7 +37,7 @@ export function ItemsPlanner({ nodeId, lines, onChange, kinds, limit }: { nodeId
                         <SelectField label='Subcategory *' value={l.subcategoryCode} disabled={!l.categoryCode} onChange={(e) => put(i, { subcategoryCode: e.target.value, materialId: '', materialName: '' })}><option value=''>Choose</option>{subs.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</SelectField>
                     </div>
                     {!cats.length && <Alert tone='warn'>Your organization has adopted no {l.type} categories yet (Procurement setup).</Alert>}
-                    {l.type === 'material' && l.categoryCode && <><MaterialFind categoryCode={l.categoryCode} subcategoryCode={l.subcategoryCode} onPick={(m) => put(i, { materialId: m.code, materialName: m.name, subcategoryCode: m.subcategoryCode || l.subcategoryCode, requirement: l.requirement || m.name })} />{l.materialId && <p className='text-sm font-semibold text-ink'>{l.materialName || l.materialId}</p>}</>}
+                    {l.type === 'material' && l.categoryCode && <><MaterialFind categoryCode={l.categoryCode} subcategoryCode={l.subcategoryCode} onPick={(m) => put(i, { materialId: m.code, materialName: m.name, subcategoryCode: m.subcategoryCode || l.subcategoryCode, requirement: l.requirement || m.name, uomCode: m.uomCode || l.uomCode })} />{l.materialId && <p className='text-sm font-semibold text-ink'>{l.materialName || l.materialId}</p>}</>}
                     <Field label='What is needed *' value={l.requirement} maxLength={300} onChange={(e) => put(i, { requirement: e.target.value })} />
                     <TextArea label='Technical specification' rows={3} maxLength={2000} value={l.technical} onChange={(e) => put(i, { technical: e.target.value })} />
                     <div className='grid grid-cols-2 gap-3'>

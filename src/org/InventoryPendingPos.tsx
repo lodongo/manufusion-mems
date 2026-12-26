@@ -7,6 +7,7 @@ import RichTable, { type Column } from '../components/RichTable';
 import { Badge, Button, Spinner, Toggle, useLoad } from '../admin/kit';
 import { Screen, useConfirm } from '../components/screen';
 import { FilePick, VersionCheck } from './PoExtras';
+import { PartField, partProblem, type LineRule } from './ProcurementUnits';
 import { UnitAtReceipt, type OtherUnit } from './PurchaseControls';
 import { type Upload } from './fileTools';
 import { ReceiptPostingCheck, receiptPostingOf, type ReceiptPostingLine } from './PostingCheck';
@@ -38,6 +39,7 @@ interface Line {
     item: string;
     itemCode: string;
     unit: string;
+    rule?: LineRule;
     ordered: number;
     received: number;
     outstanding: number;
@@ -89,13 +91,14 @@ function Receive({ d, onDone, onClose }: { d: Detail; onDone: (m: string) => voi
     const [note, setNote] = useState('');
     const [file, setFile] = useState<Upload | null>(null);
     const [qty, setQty] = useState<Record<number, string>>({});
+    const [pct, setPct] = useState<Record<number, string>>({});
     const [other, setOther] = useState<Record<number, OtherUnit | undefined>>({});
     const moved = (no: number) => { const u = other[no]; return u && u.unit && Number(u.qty) > 0 ? { qty: 0, deliveredUnit: u.unit, deliveredQty: Number(u.qty) } : null; };
     const [problem, setProblem] = useState('');
     const [compared, setCompared] = useState(false);
     const confirm = useConfirm();
     const open = d.lines.filter((l) => l.outstanding > 0);
-    const given = open.map((l) => ({ no: l.no, qty: other[l.no] ? 0 : Number(qty[l.no]) || 0, ...(moved(l.no) ?? {}) })).filter((g) => g.qty > 0 || 'deliveredUnit' in g);
+    const given = open.map((l) => ({ no: l.no, qty: other[l.no] ? 0 : Number(qty[l.no]) || 0, ...(!other[l.no] && Number(pct[l.no]) > 0 ? { pct: Number(pct[l.no]) } : {}), ...(moved(l.no) ?? {}) })).filter((g) => g.qty > 0 || 'deliveredUnit' in g);
     // Where each line posts (no prices shown here); the receiver verifies it and the server checks it again.
     const postingLines: ReceiptPostingLine[] = given.map((g) => {
         const l = open.find((x) => x.no === g.no)!;
@@ -107,7 +110,7 @@ function Receive({ d, onDone, onClose }: { d: Detail; onDone: (m: string) => voi
         !date || date > today() ? 'A delivery date that is not in the future' : '',
         !file ? "The supplier's delivery note document" : '',
         !given.length ? 'A quantity for at least one line' : '',
-        open.some((l) => (Number(qty[l.no]) || 0) > l.outstanding) ? 'Quantities within what is outstanding' : '',
+        open.some((l) => !other[l.no] && partProblem(l.rule, l.unit, l.ordered, l.outstanding, { qty: qty[l.no] ?? '', pct: pct[l.no] ?? '' })) ? 'A quantity the unit allows' : '',
         given.some((g) => { const l = open.find((x) => x.no === g.no)!; return l.kind === 'stock' && !l.materialId; }) ? 'The material number of each stock line' : '',
     ].filter(Boolean);
     return (
@@ -124,7 +127,7 @@ function Receive({ d, onDone, onClose }: { d: Detail; onDone: (m: string) => voi
             <FilePick label='Delivery note document *' value={file} onPick={setFile} onError={setProblem} />
             {open.map((l) => (
                 <div key={l.no} className='space-y-1'>
-                    {!other[l.no] && <Field id={`ip-q-${l.no}`} label={`Line ${l.no} · ${l.item} (outstanding ${l.outstanding} ${l.unit}) · ${l.kind === 'stock' ? `stock ${l.warehouseCode}` : l.kind === 'asset' ? 'asset' : `direct to ${l.costCenterCode}`}`} inputMode='decimal' value={qty[l.no] ?? ''} error={(Number(qty[l.no]) || 0) > l.outstanding ? `Only ${l.outstanding} is outstanding.` : ''} onChange={(e) => setQty({ ...qty, [l.no]: e.target.value.replace(/[^\d.]/g, '') })} />}
+                    {!other[l.no] && <PartField id={`ip-q-${l.no}`} label={`Line ${l.no} · ${l.item} (outstanding ${l.outstanding} ${l.unit}) · ${l.kind === 'stock' ? `stock ${l.warehouseCode}` : l.kind === 'asset' ? 'asset' : `direct to ${l.costCenterCode}`}`} unit={l.unit} ordered={l.ordered} outstanding={l.outstanding} rule={l.rule} value={{ qty: qty[l.no] ?? '', pct: pct[l.no] ?? '' }} onChange={(v) => { setQty({ ...qty, [l.no]: v.qty }); setPct({ ...pct, [l.no]: v.pct }); }} />}
                     <UnitAtReceipt poId={d.poId} no={l.no} item={l.item + ` (outstanding ${l.outstanding} ${l.unit})`} orderedUnit={l.unit} value={other[l.no]} onChange={(u) => setOther({ ...other, [l.no]: u })} />
                     {l.kind === 'stock' && (l.materialId ? (
                         <p className='text-xs text-muted'>Into stock as {l.materialNumber} {l.materialName}</p>
