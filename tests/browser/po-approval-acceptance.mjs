@@ -17,7 +17,7 @@ const initial = (approve = false) => ({
 const checks = [...Array.from({ length: 32 }, (_, n) => ({ group: 'Procurement', code: `pass.${n}`, label: `Passed check ${n + 1}`, result: 'pass', detail: 'This check is complete.' })),
     { group: 'Supplier', code: 'vendor.documents', label: 'Supplier documents are current', result: 'fail', detail: 'Expired: Tax certificate. Update the supplier record.' }];
 
-async function mock(page, po, events, gate) {
+async function mock(page, po, events, gate, validation = { fails: 1, warns: 0, checks }) {
     await page.route('**/*', async route => {
         const url = new URL(route.request().url());
         if (url.hostname !== '127.0.0.1') return route.abort();
@@ -30,8 +30,9 @@ async function mock(page, po, events, gate) {
         else if (path === 'orders/validate') {
             events.push({ path, body });
             if (gate) await gate;
-            po.validation = { at: '2026-12-26T10:31:00Z', byName: 'Buyer', rev: 2, current: true, fails: 1, warns: 0, checks, ackReason: '' };
-            result = { fails: 1, warns: 0 };
+            po.validation = { at: '2026-12-26T10:31:00Z', byName: 'Buyer', rev: 2, current: true, ...validation, ackReason: '' };
+            if (!validation.fails) { po.status = 'validated'; po.statusLabel = 'Validated'; po.can.confirm = true; }
+            result = { fails: validation.fails, warns: validation.warns };
         } else if (path === 'orders/approve') {
             events.push({ path, body });
             po.approval.steps = [{ ...step, status: 'approved', byName: 'Approver', at: startedAt, interestDeclaration: { value: 'none', uid: 'APPROVER', name: 'Approver', at: startedAt, rev: 2 } }];
@@ -70,6 +71,22 @@ try {
         assert.ok(metrics.scroll <= metrics.width + 1, `page overflow ${theme}/${width}`);
         assert.notEqual(metrics.icon, metrics.brand, `passed check uses brand colour ${theme}/${width}`);
         assert.deepEqual(errors, []); await page.close();
+    }
+
+    // Warnings must be labelled as warnings, and confirmation still asks for a reason.
+    {
+        const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
+        const events = [], po = initial();
+        await mock(page, po, events, null, { fails: 0, warns: 1, checks: [{ group: 'Supplier', code: 'vendor.scope', label: 'Supplier category', result: 'warn', detail: 'Review supplier scope.' }] });
+        await page.goto('http://127.0.0.1:4173/tests/browser/po-approval-fixture.html?theme=daylight');
+        await page.getByRole('button', { name: 'Check and submit' }).click();
+        const dialog = page.getByRole('dialog', { name: `Confirm ${id}` }); await dialog.waitFor();
+        assert.ok(await page.locator('.mems-warning').filter({ hasText: '1 warning needs review' }).count());
+        assert.ok(await dialog.getByLabel('Why the warnings are acceptable').isVisible());
+        assert.equal(await dialog.getByRole('button', { name: 'Confirm for approval' }).isDisabled(), true);
+        await dialog.getByRole('button', { name: 'Cancel' }).click();
+        assert.equal(events.filter(e => e.path === 'orders/validate').length, 1);
+        await page.close();
     }
 
     for (const selection of ['none', 'declared']) {

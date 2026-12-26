@@ -1184,6 +1184,7 @@ function OrderDetail({ id }: { id: string }) {
     const [tab, setTab] = useState<Tab>(() => restoredTableTab<Tab>(['overview','consolidate','validation','approval','deliveries','deliverydash','quotes','trace','history'], 'overview'));
     const [buyType, setBuyType] = useState(false);
     const [notice, setNotice] = useState('');
+    const [noticeTone, setNoticeTone] = useState<'success' | 'warn'>('success');
     const [problem, setProblem] = useState('');
     const [busy, setBusy] = useState(false);
     const validating = useRef(false);
@@ -1201,6 +1202,7 @@ function OrderDetail({ id }: { id: string }) {
     const po = data;
     const c = po.can;
     const done = (m: string) => {
+        setNoticeTone('success');
         setNotice(m);
         setProblem('');
         reload();
@@ -1223,6 +1225,7 @@ function OrderDetail({ id }: { id: string }) {
             setData(updated);
             if (out.fails) setProblem(`${out.fails} ${out.fails === 1 ? 'check needs' : 'checks need'} attention. Fix the items listed first, then check again.`);
             else {
+                setNoticeTone(out.warns ? 'warn' : 'success');
                 setNotice(out.warns ? `Checks complete: ${out.warns} ${out.warns === 1 ? 'warning needs' : 'warnings need'} review before submission.` : 'Checks complete. Review and confirm to send the order for approval.');
                 if (updated.can.confirm) setSubmitNext(true);
             }
@@ -1331,7 +1334,7 @@ function OrderDetail({ id }: { id: string }) {
             }
             toolbar={<Segmented label='Order sections' value={tab} options={tabs} onChange={setTab} />}
         >
-            {notice && <Alert tone='success'>{notice}</Alert>}
+            {notice && <Alert tone={noticeTone}>{notice}</Alert>}
             {problem && <Alert tone='error'>{problem}</Alert>}
             {busy && <Alert tone='info'>Checking this order. Please wait; it has not been submitted.</Alert>}
             <PurchaseStrip step={['open', 'sent', 'partial', 'full'].includes(po.status) && po.status !== 'open' ? 5 : 4} refId={po.id} />
