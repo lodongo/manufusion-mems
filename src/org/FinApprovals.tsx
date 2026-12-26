@@ -129,12 +129,12 @@ function show(v: unknown): string {
     return String(v);
 }
 
-function DetailView({ id }: { id: string }) {
+export function FinanceApprovalDetail({ id, onBack }: { id: string; onBack?: () => void }) {
     const { data, error, loading, reload } = useLoad(() => callBackend<Detail>(`${FIN_API}/requests/get`, { id }), [id]);
     const confirm = useConfirm();
     const [done, setDone] = useState('');
-    if (loading && !data) return <Spinner />;
-    if (error || !data) return <Alert tone='error'>{error || 'Request not found.'}</Alert>;
+    if (loading && !data) return onBack ? <Screen title='Finance approval' onBack={onBack}><Spinner /></Screen> : <Spinner />;
+    if (error || !data) return onBack ? <Screen title='Finance approval' onBack={onBack}><Alert tone='error'>{error || 'Request not found.'}</Alert></Screen> : <Alert tone='error'>{error || 'Request not found.'}</Alert>;
     const d = data;
     const journal = String(d.result?.journalId ?? '');
     const openingItems=d.type==='stock.opening'&&Array.isArray(d.payload?.items)?d.payload.items as Array<{materialId:string;materialNumber:string;warehouseId?:string;warehouseCode?:string;name?:string;qty:number;unitCost:number;value?:number}>:null;
@@ -142,7 +142,7 @@ function DetailView({ id }: { id: string }) {
         <Screen
             title={d.id}
             subtitle={`${d.typeLabel} · ${d.leCode}`}
-            onBack={() => go('fin_approvals')}
+            onBack={onBack ?? (() => go('fin_approvals'))}
             actions={
                 d.canDecide ? (
                     <>
@@ -210,5 +210,5 @@ function DetailView({ id }: { id: string }) {
 }
 
 export default function FinApprovals({ id }: { id?: string }) {
-    return id && /^FCR\d{8}$/.test(id) ? <DetailView id={id} /> : <List />;
+    return id && /^FCR\d{8}$/.test(id) ? <FinanceApprovalDetail id={id} /> : <List />;
 }

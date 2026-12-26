@@ -14,6 +14,7 @@ import TestPurchase from './TestPurchase';
 import { SignedCopyButton } from './SignedCopy';
 import BudgetLine from './BudgetReserve';
 import { OpenItems, OptionCard, ReviewSection, StepProgress, StepSection, type WizardStep } from './materialCreateUi';
+import InventoryAccountSetup, { type InventoryAccountContext } from './InventoryAccountSetup';
 
 // Purchase requirements (REQ + 9 digits). Anyone in the organization raises one. The requirement starts as a private
 // draft; items are added one at a time and numbered 10, 20, 30 so they can become purchase order lines later. Each item
@@ -372,8 +373,9 @@ function CostCenterPicker({ tree, value, onChange }: { tree: TreeNode[]; value: 
 // ----- GL account picker: type to search, or browse by class and category -----
 
 /** The account of a purchase. With a category it fills in what Finance set, and says so; the person can still look for another. */
-export function GlPicker({ costCenterId, code, name, onChange, categoryCode = '', type = '', workOrder, onWait }: { costCenterId: string; code: string; name: string; onChange: (code: string, name: string) => void; categoryCode?: string; type?: string; workOrder?: boolean; /** Tells the form that only Finance can go on: no account is open here yet. */ onWait?: (waits: boolean) => void }) {
-    const [advice, setAdvice] = useState<{ code: string; name: string; why: string; finance?: boolean; fixed?: boolean; open?: number; canSet?: boolean } | null>(null), asked = useRef(''), latest = useRef({ code, onChange, onWait }), fixedCode = useRef('');
+interface GlAdvice { code: string; name: string; why: string; finance?: boolean; fixed?: boolean; open?: number; canSet?: boolean; leId?: string; leCode?: string; leName?: string }
+export function GlPicker({ costCenterId, code, name, onChange, categoryCode = '', type = '', workOrder, onWait, onOpenInventoryAccount }: { costCenterId: string; code: string; name: string; onChange: (code: string, name: string) => void; categoryCode?: string; type?: string; workOrder?: boolean; /** Tells the form that only Finance can go on: no account is open here yet. */ onWait?: (waits: boolean) => void; onOpenInventoryAccount?: (advice: GlAdvice) => void }) {
+    const [advice, setAdvice] = useState<GlAdvice | null>(null), asked = useRef(''), latest = useRef({ code, onChange, onWait }), fixedCode = useRef('');
     latest.current = { code, onChange, onWait };
     useEffect(() => {
         const k = `${costCenterId}|${categoryCode}|${type}`;
@@ -382,7 +384,7 @@ export function GlPicker({ costCenterId, code, name, onChange, categoryCode = ''
         latest.current.onWait?.(false);
         if (!costCenterId || !categoryCode) return;
         let alive = true;
-        callBackend<{ code: string; name: string; why: string; finance?: boolean; fixed?: boolean; open?: number; canSet?: boolean }>(`${API}/account`, { costCenterId, categoryCode, type, workOrder })
+        callBackend<GlAdvice>(`${API}/account`, { costCenterId, categoryCode, type, workOrder })
             .then((r) => {
                 if (!alive) return;
                 asked.current = k;
@@ -436,7 +438,8 @@ export function GlPicker({ costCenterId, code, name, onChange, categoryCode = ''
                 {!advice?.fixed && <button type='button' aria-label='Change GL account' onClick={() => onChange('', '')} className='flex h-12 w-12 items-center justify-center rounded-xl border border-line text-soft'>
                     <X className='h-4 w-4' />
                 </button>}
-                {advice?.finance && <p className='basis-full text-xs text-muted'>{advice.code === code ? 'Set by Finance' : `Finance set ${advice.code} ${advice.name}`}</p>}
+                {advice?.finance && <p className='basis-full text-xs text-muted'>{advice.fixed && type === 'material' ? 'Stock receipt account set by Finance' : advice.code === code ? 'Set by Finance' : `Finance set ${advice.code} ${advice.name}`}</p>}
+                {advice?.fixed && type === 'material' && advice.leId && onOpenInventoryAccount && <button type='button' className='min-h-11 basis-full text-left text-sm font-semibold text-brand underline' onClick={() => onOpenInventoryAccount(advice)}>Change inventory account</button>}
             </div>
         );
     }
@@ -648,7 +651,7 @@ function WarehousePick({ subcategoryCode, warehouseId, materialId, materialName,
     );
 }
 
-function ItemEditor({ id, no }: { id: string; no: string }) {
+function ItemEditor({ id, no, view }: { id: string; no: string; view?: string }) {
     const options = useLoad(() => callBackend<Options>(`${API}/options`));
     const req = useLoad(() => callBackend<DetailFull>(`${API}/get`, { id }), [id]);
     const [f, setF] = useState<Core | null>(null);
@@ -665,6 +668,7 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
     const [notice, setNotice] = useState('');
+    const [inventoryContext, setInventoryContext] = useState<InventoryAccountContext | null>(null);
     const seeded = useRef(false);
 
     useEffect(() => {
@@ -783,6 +787,14 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
             <Screen number title={d.id} subtitle={d.title} onBack={back}>
                 {error ? <Alert tone='error'>{error}</Alert> : <Spinner />}
             </Screen>
+        );
+    }
+
+    if (view === 'inventory-account') {
+        const returnToItem = () => navigate(`${BASE}/${id}/item/${no}`);
+        const matchesItem = inventoryContext && f.type === 'material' && inventoryContext.categoryCode === f.categoryCode && inventoryContext.costCenterId === f.costCenterId;
+        return matchesItem ? <InventoryAccountSetup context={inventoryContext} onBack={returnToItem} /> : (
+            <Screen title='Inventory account' onBack={returnToItem}><Alert tone='info'>Return to the item and open its inventory account setting from the GL account field.</Alert></Screen>
         );
     }
 
@@ -1063,7 +1075,11 @@ function ItemEditor({ id, no }: { id: string; no: string }) {
                         {fieldError(3, 'cost center') && <p className='mt-2 text-xs text-red-400'>{fieldError(3, 'cost center')}</p>}
                     </StepSection>
                     <StepSection title='GL account'>
-                        <GlPicker costCenterId={f.costCenterId} categoryCode={f.categoryCode} type={f.type} onWait={(glWaits) => patch({ glWaits })} code={f.glCode} name={f.glName} onChange={(c, n) => patch({ glCode: c, glName: n })} />
+                        <GlPicker costCenterId={f.costCenterId} categoryCode={f.categoryCode} type={f.type} onWait={(glWaits) => patch({ glWaits })} code={f.glCode} name={f.glName} onChange={(c, n) => patch({ glCode: c, glName: n })} onOpenInventoryAccount={(advice) => {
+                            if (!advice.leId) return;
+                            setInventoryContext({ leId: advice.leId, leCode: advice.leCode ?? '', leName: advice.leName ?? '', categoryCode: f.categoryCode, categoryName: cats.find((c) => c.code === f.categoryCode)?.name ?? f.categoryCode, costCenterId: f.costCenterId, costCenterName: o.costCenterTree.find((c) => c.id === f.costCenterId)?.name ?? f.costCenterId });
+                            navigate(`${BASE}/${id}/item/${no}/inventory-account`);
+                        }} />
                         {fieldError(3, 'GL') && <p className='mt-2 text-xs text-red-400'>{fieldError(3, 'GL')}</p>}
                     </StepSection>
                     <OpenItems issues={shown(3)} />
@@ -1560,10 +1576,10 @@ function List() {
     );
 }
 
-export default function PurchaseRequirements({ id, sub, no }: { id?: string; sub?: string; no?: string }) {
+export default function PurchaseRequirements({ id, sub, no, view }: { id?: string; sub?: string; no?: string; view?: string }) {
     if (id === 'new') return <NewDraft />;
     if (id && REQ_ID.test(id)) {
-        if (sub === 'item' && no && (no === 'new' || /^\d{1,4}$/.test(no))) return <ItemEditor key={`${id}-${no}`} id={id} no={no} />;
+        if (sub === 'item' && no && (no === 'new' || /^\d{1,4}$/.test(no))) return <ItemEditor key={`${id}-${no}`} id={id} no={no} view={view} />;
         return <Detail id={id} />;
     }
     return <List />;

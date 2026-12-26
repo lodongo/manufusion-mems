@@ -1,4 +1,5 @@
 import {budgetDraftOptions,budgetDraftAccounts,budgetDraftGet,budgetDraftSave} from './budgetDraftRoutes';
+import { isDeepStrictEqual } from 'node:util';
 import {validateCcGlSelection,effectiveCcBudgetGl,effectiveOrgBudgetEligibility} from './ccGlSelection';
 import {planningGlForCostCenter} from './finCore';
 import {resolveOrgGl,validateOrgGl,type GlRow,type GlSelection} from './orgGlBaseline';
@@ -598,11 +599,22 @@ registerHandler('mapping.save', {
     approvePerm: 'FIN.mapping.approve',
     apply: async (ctx, req) => {
         const leId = str(req.leId);
-        const m = readMapping(o(o(req.payload).mapping));
+        const payload = o(req.payload);
+        const m = readMapping(o(payload.mapping));
         const problems = await mappingProblems(ctx.orgId, leId, m);
         if (problems.length) throw new HttpError(409, problems.join(' '));
         const cur = await mappingOf(ctx.orgId, leId);
-        await writeDoc(P(ctx.orgId).mapping(leId), { leId, roles: m.roles, byCategory: m.byCategory as unknown as Fields, rules: m.rules as unknown as Fields[keyof Fields], version: cur.version + 1, approvedBy: ctx.uid, approvedAt: nowIso(), proposedBy: str(req.makerUid) } as unknown as Fields);
+        const path = P(ctx.orgId).mapping(leId);
+        const versioned = payload.expectedVersion !== undefined;
+        const stored = versioned ? await getDoc(path) : null;
+        // A retry after the mapping was written but the request status was not must not apply it twice.
+        if (versioned && str(req.id) && str(stored?.data.mappingRequestId) === str(req.id) && Number(stored?.data.version) === Number(payload.expectedVersion) + 1) {
+            if (!isDeepStrictEqual(readMapping(o(stored?.data)), m)) throw new HttpError(409, 'The recorded mapping no longer matches this request. Review it before retrying.');
+            return { version: cur.version };
+        }
+        if (versioned && (Number(payload.expectedVersion) !== cur.version || Number(payload.expectedVersion) !== (Number(stored?.data.version) || 0))) throw new HttpError(409, 'The approved account mapping changed after this request was made. Withdraw it and propose the change again.');
+        const written = await writeDoc(path, { leId, roles: m.roles, byCategory: m.byCategory as unknown as Fields, rules: m.rules as unknown as Fields[keyof Fields], version: cur.version + 1, approvedBy: ctx.uid, approvedAt: nowIso(), proposedBy: str(req.makerUid), ...(versioned ? { mappingRequestId: str(req.id) } : {}) } as unknown as Fields, versioned ? stored ? { updateTime: stored.updateTime } : { exists: false } : undefined);
+        if (!written) throw new HttpError(409, 'The approved account mapping changed while this request was being approved. Propose it again.');
         return { version: cur.version + 1 };
     },
 });
@@ -1366,9 +1378,28 @@ export const finRoutes = {
             const problems = await mappingProblems(ctx.orgId, e.le.id, m);
             if (problems.length) throw new HttpError(400, problems.join(' '));
             const cur = await mappingOf(ctx.orgId, e.le.id);
+            const expectedVersion = ctx.body.expectedVersion;
+            if (expectedVersion !== undefined && (!Number.isInteger(Number(expectedVersion)) || Number(expectedVersion) !== cur.version)) throw new HttpError(409, 'The approved account mapping changed. Reload it before proposing your change.');
             const changed = ROLES.filter((r) => (cur.roles[r.code] ?? '') !== (m.roles[r.code] ?? '')).map((r) => `${r.code}: ${cur.roles[r.code] || '-'} to ${m.roles[r.code] || '-'}`);
             if (!changed.length && JSON.stringify(cur.byCategory) === JSON.stringify(m.byCategory) && JSON.stringify(cur.rules) === JSON.stringify(m.rules)) throw new HttpError(400, 'Nothing has changed.');
-            return createRequest(ctx, { leId: e.le.id, type: 'mapping.save', title: `${e.le.code}: account mapping`, summary: `${changed.join('; ')}${Object.keys(m.byCategory).length ? `; ${Object.keys(m.byCategory).length} category override(s)` : ''}${m.rules.length ? `; ${m.rules.length} transaction determination rule(s)` : ''}`, payload: { mapping: m as unknown as Obj }, reason, scopeKey: `mapping_${e.le.id}` });
+            const categoriesChanged = Array.from(new Set([...Object.keys(cur.byCategory), ...Object.keys(m.byCategory)])).flatMap((category) => {
+                const before = cur.byCategory[category] ?? {}, after = m.byCategory[category] ?? {};
+                return (['INVENTORY', 'CONSUMPTION'] as const).filter((role) => str(before[role]) !== str(after[role]))
+                    .map((role) => `${category} ${role}: ${str(before[role]) || `${cur.roles[role] || '(unset)'} (default)`} to ${str(after[role]) || `${m.roles[role] || '(unset)'} (default)`}`);
+            });
+            const beforeRules = new Map(cur.rules.map((rule) => [rule.id, rule]));
+            const afterRules = new Map(m.rules.map((rule) => [rule.id, rule]));
+            const rulesChanged = Array.from(new Set([...beforeRules.keys(), ...afterRules.keys()])).flatMap((id) => {
+                const before = beforeRules.get(id), after = afterRules.get(id);
+                if (JSON.stringify(before) === JSON.stringify(after)) return [];
+                const rule = after ?? before!;
+                return [`${rule.event} ${rule.role} (${rule.categoryCode || 'all categories'} / ${rule.costCenterId || 'all cost centers'}): ${before?.account || '(none)'} to ${after?.account || '(removed)'}`];
+            });
+            const details = [...changed, ...categoriesChanged, ...rulesChanged];
+            const summary = expectedVersion !== undefined
+                ? details.slice(0, 8).join('; ') + (details.length > 8 ? `; and ${details.length - 8} more change(s)` : '')
+                : `${changed.join('; ')}${Object.keys(m.byCategory).length ? `; ${Object.keys(m.byCategory).length} category override(s)` : ''}${m.rules.length ? `; ${m.rules.length} transaction determination rule(s)` : ''}`;
+            return createRequest(ctx, { leId: e.le.id, type: 'mapping.save', title: `${e.le.code}: account mapping`, summary, payload: { mapping: m as unknown as Obj, ...(expectedVersion !== undefined ? { expectedVersion: cur.version } : {}) }, reason, scopeKey: `mapping_${e.le.id}` });
         }),
     ],
 

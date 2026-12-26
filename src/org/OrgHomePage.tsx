@@ -518,7 +518,7 @@ export default function OrgHomePage({
     else if (legacyAssetAccess && section === 'asset_dictionary') content = <AssetRegister view='dictionary' />;
     else if (activeMenu?.module.code === 'PRC' && section === 'asset_dictionary') content = <AssetRegister view='dictionary' />;
     else if (activeMenu && section === 'inventory_on_hand') content = <InventoryOnHand />;
-    else if (activeMenu && section === 'purchase_requirements') content = <PurchaseRequirements id={id} sub={sub} no={route.split('/')[4]} />;
+    else if (activeMenu && section === 'purchase_requirements') content = <PurchaseRequirements id={id} sub={sub} no={route.split('/')[4]} view={route.split('/')[5]} />;
     else if (activeMenu && section === 'purchases') content = <Purchases id={id} />;
     else if (activeMenu && (['goods_checks', 'supplier_returns', 'emergency_purchases', 'petty_cash', 'purchase_budgets', 'fin_advances'] as const).some((x) => x === section)) content = <PurchaseControls key={`${section}/${id ?? ''}`} area={section as 'goods_checks'} id={id} />;
     else if (activeMenu && section === 'approval_delegates') content = <ApprovalDelegates />;
