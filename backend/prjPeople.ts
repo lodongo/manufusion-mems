@@ -6,11 +6,11 @@ import { solo } from './testRecords';
 
 import { readAssignments } from './positions';
 import { chainOf, unitsOf, type Unit } from './finCore';
-import { active, bad, headsOf, hereOf, ideaRules, ideaTurn, load, nameOfUser, reason, save, sure, type IdeaTurn } from './prjIdeas';
+import { active, bad, evaluatorsOf, headsOf, hereOf, ideaRules, ideaTurn, load, nameOfUser, reason, save, sure, type IdeaTurn } from './prjIdeas';
 import { financeRules } from './prjFinance';
 import { SETUP_STATUS, sizeOf, starterCase, type IdeaRules, type IdeaStatus } from '../src/shared/projectIdeas';
 import { suggestMethod } from '../src/shared/projectMethod';
-import { allIn, answers, cleanJudgement, coreGaps, judgePct, openPlaces, readCore, readNeeds, teamPct, teamSize, type Core, type Judgement, type Member, type Need } from '../src/shared/projectSetup';
+import { allIn, answers, cleanJudgement, complete, coreGaps, judgePct, openPlaces, readCore, readNeeds, teamPct, teamSize, type Core, type Judgement, type Member, type Need } from '../src/shared/projectSetup';
 
 // ---------------------------------------------------------------------------
 // The people and the core settings of a promoted idea, and the team's judgement of its business case.
@@ -51,13 +51,15 @@ export async function fresh(orgId: string, d: Obj): Promise<Obj> {
 }
 
 const coreOf = (d: Obj, rules: IdeaRules, models: string[]): Core => readCore(d.core, rules.team, { method: suggestMethod(d.kind, str(d.size)), models, replaces: strs(d.replaces) });
+const testSkip = (ctx: OrgContext, d: Obj) => ctx.role === 'org_super_admin' && solo(ctx, d);
+const canSkipTeam = (ctx: OrgContext, d: Obj, rules: IdeaRules) => ['team_plan', 'team_pick', 'team_accept'].includes(str(d.status)) && (testSkip(ctx, d) || (rules.team.allowSkip && [str(o(d.owner).uid), str(o(d.sponsor).uid)].includes(ctx.uid)));
 /** What the screens show about people and settings. */
 export async function peopleOf(ctx: OrgContext, d: Obj, rules: IdeaRules): Promise<Obj | null> {
     const s = str(d.status) as IdeaStatus;
     if (!SETUP_STATUS.includes(s) && !isObj(d.core)) return null;
     const { rules: fin } = await financeRules(ctx.orgId), core = coreOf(d, rules, fin.on), needs = objs(d.needs) as unknown as Need[], team = objs(d.team) as unknown as Member[], days = rules.team.answerDays, now = nowIso(), me = ctx.uid, alone = solo(ctx, d), judged = objs(d.judgements) as unknown as Judgement[], done = !!d.teamResult, joint = o(d.jointForm);
     return {
-        lead: o(d.lead), core, coreGaps: coreGaps(core, strs(d.replaces).length > 0), certified: str(o(d.certified).byName), certifiedAt: str(o(d.certified).at), setBy: str(o(d.coreSet).byName), needs, size: teamSize(needs), least: rules.team.minTeam[(str(d.size) || 'small') as 'small'] ?? 1, open: openPlaces(needs, team).map((x) => ({ id: x.need.id, open: x.open })),
+        lead: o(d.lead), core, coreGaps: coreGaps(core, strs(d.replaces).length > 0), certified: str(o(d.certified).byName), certifiedAt: str(o(d.certified).at), setBy: str(o(d.coreSet).byName), needs, size: teamSize(needs), least: rules.team.minTeam[(str(d.size) || 'small') as 'small'] ?? 1, open: openPlaces(needs, team).map((x) => ({ id: x.need.id, open: x.open })), canSkip: canSkipTeam(ctx, d, rules), skipTest: testSkip(ctx, d), skipped: !!str(o(d.teamSkip).by), sponsorReview: !!str(o(d.teamSkip).by) && !team.length,
         team: team.map((m, i) => { const a = answers(m, days, now); return { ...m, index: i, waits: a.who, waitsFor: a.title, late: a.late, mine: s === 'team_accept' && !!a.who && (a.uids.includes(me) || alone) }; }),
         // Nobody sees the scores of others before all are given.
         judgements: done || s !== 'case_team' ? judged.map((x) => ({ name: x.name, role: x.role, weight: x.weight, pct: judgePct(x.marks), note: x.note, at: x.at })) : [], judged: judged.length, result: d.teamResult ?? null,
@@ -86,6 +88,11 @@ export const prjPeopleRoutes = {
             const need = (t: IdeaTurn) => { if (turn.turn !== t) throw new HttpError(403, turn.why || 'This step is not yours.'); if (turn.override) bypass(ctx, `prj.idea.${t}`); };
             const put = (patch: Obj, action: string, note = '', override = turn.override) => save(ctx, doc.id, doc, { ...d, returnReason: '', ...patch }, action, note, override);
             const person = (uid: unknown, what: string) => { const u = users.find((x) => x.id === str(uid) && active(x)); if (!u) throw new HttpError(400, `Choose ${what}.`); return { uid: u.id, name: nameOfUser(u) }; };
+            const startCase = async () => {
+                const core = coreOf(d, rules, fin.on), names = new Map(await Promise.all(core.replaces.map(async (t) => [t, str((await getDoc(`organizations/${ctx.orgId}/assets/${t}`))?.data.name)] as const))), c = starterCase(d, rules, core, fin, '', await (async () => { const { listsFor, quoteRuleFor } = await import('./projectLists'), x = await listsFor(ctx.orgId); return { lists: x.lists, rule: await quoteRuleFor(ctx.orgId, str(d.nodeId), x.rules) }; })());
+                if (c.replacement) c.replacement.assets = c.replacement.assets.map((a) => ({ ...a, name: names.get(a.tag) || a.name || a.tag }));
+                return c;
+            };
 
             if (act === 'appoint') {
                 const lead = strs(o(d.lead).uids).includes(ctx.uid) || ((await leadOf(ctx.orgId, str(d.nodeId), rules))?.uids ?? []).includes(ctx.uid);
@@ -117,6 +124,15 @@ export const prjPeopleRoutes = {
                 await put({ status: 'team_plan', certified: me }, 'core settings certified', str(b.note));
             } else if (act === 'core_return') {
                 need('certify'); const why = reason(b, 'Say what must change'); await put({ status: 'core', returnReason: why, coreSet: null }, 'core settings returned', why);
+            } else if (act === 'skip_team') {
+                if (!canSkipTeam(ctx, d, rules)) throw new HttpError(403, 'Skipping the team is not enabled for you on this project.');
+                if (!str(o(d.owner).uid) || !str(o(d.sponsor).uid)) throw new HttpError(409, 'Name the project manager and sponsor before skipping the team.');
+                const test = testSkip(ctx, d), why = test ? str(b.note).trim().slice(0, 1000) : reason(b, 'Give the reason for skipping the team');
+                sure(b, 'the project can proceed without completing the team setup');
+                const prior = objs(d.team) as unknown as Member[], kept = prior.filter(complete), pending = prior.filter((m) => !complete(m)), c = await startCase();
+                if (test) bypass(ctx, 'prj.idea.skip_team');
+                await put({ status: 'case', case: c as unknown as Fields, team: kept as unknown as Fields, teamSkip: { ...me, from: s, reason: why, pending, testOverride: test } as unknown as Fields, judgements: [], jointForm: null, teamResult: null }, 'team setup skipped', why || (test ? 'Skipped in test mode' : ''), test);
+                return { ok: true, complete: true };
             } else if (act === 'plan_save' || act === 'plan_send') {
                 need('plan');
                 const units = await unitsOf(ctx.orgId), needs = readNeeds(b.needs, rules.team), least = rules.team.minTeam[(str(d.size) || 'small') as 'small'] ?? 1;
@@ -162,15 +178,14 @@ export const prjPeopleRoutes = {
                 const needs = objs(d.needs) as unknown as Need[], full = allIn(needs, team), refused = team.some((x) => x.status === 'declined' || x.manager.status === 'declined');
                 const next: Obj = { team: team as unknown as Fields };
                 if (full) {
-                    const core = coreOf(d, rules, fin.on), names = new Map(await Promise.all(core.replaces.map(async (t) => [t, str((await getDoc(`organizations/${ctx.orgId}/assets/${t}`))?.data.name)] as const))), c = starterCase(d, rules, core, fin, '', await (async () => { const { listsFor, quoteRuleFor } = await import('./projectLists'), x = await listsFor(ctx.orgId); return { lists: x.lists, rule: await quoteRuleFor(ctx.orgId, str(d.nodeId), x.rules) }; })());
-                    if (c.replacement) c.replacement.assets = c.replacement.assets.map((a) => ({ ...a, name: names.get(a.tag) || a.name || a.tag }));
+                    const c = await startCase();
                     Object.assign(next, { status: 'case', case: c as unknown as Fields, judgements: [], jointForm: null, teamResult: null });
                 } else if (refused) Object.assign(next, { status: 'team_pick', returnReason: `${m.name} is not available: ${why}` });
                 await put(next, full ? 'team complete' : yes ? 'team answer: accepted' : 'team answer: declined', `${m.name}${why ? `: ${why}` : ''}`);
                 return { ok: true, complete: full };
             } else if (act === 'judge') {
                 need('judge');
-                const team = objs(d.team) as unknown as Member[], uids = Array.from(new Set(team.map((m) => m.uid))), weightOf = (uid: string) => Math.max(1, ...team.filter((m) => m.uid === uid).map((m) => rules.team.roles.find((r) => r.code === m.role)?.weight ?? 1)), roleOf = (uid: string) => team.filter((m) => m.uid === uid).map((m) => rules.team.roles.find((r) => r.code === m.role)?.label ?? m.role).join(', '), joint = str(o(d.core).evaluate) === 'joint', note = str(b.note).trim();
+                const team = objs(d.team) as unknown as Member[], uids = evaluatorsOf(d), weightOf = (uid: string) => Math.max(1, ...team.filter((m) => m.uid === uid).map((m) => rules.team.roles.find((r) => r.code === m.role)?.weight ?? 1)), roleOf = (uid: string) => team.filter((m) => m.uid === uid).map((m) => rules.team.roles.find((r) => r.code === m.role)?.label ?? m.role).join(', ') || (uid === str(o(d.sponsor).uid) ? 'Sponsor' : turn.override ? 'Test reviewer' : ''), joint = !(str(o(d.teamSkip).by) && !team.length) && str(o(d.core).evaluate) === 'joint', note = str(b.note).trim();
                 let list = objs(d.judgements) as unknown as Judgement[], form = isObj(d.jointForm) ? d.jointForm : null;
                 sure(b, 'you have no personal interest in this project');
                 if (joint && form) {
