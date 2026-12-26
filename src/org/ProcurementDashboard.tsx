@@ -11,6 +11,7 @@ import { DashboardBars, DashboardMetric, DashboardPanel } from '../components/Da
 import CurrencyView, { CurrencyNote } from '../components/CurrencyView';
 import { useViewCurrency, type CurrencyInfo } from '../lib/viewCurrency';
 import { API, PO_BASE, RQ_BASE, money } from './PoExtras';
+import { poFactColumns, usePoListFacts } from './PoListFacts';
 
 // Procurement dashboard: open requirements, requisitions and orders from the legal entity down to the cost center,
 // by status, month and supplier, with the time each stage takes. Everything drills down to the records behind it.
@@ -93,6 +94,7 @@ const goto = (dataset: Dataset, id: string) => navigate(dataset === 'pos' ? `${P
 
 function Records({ drill, filters, currency }: { drill: Drill; filters: { nodeId: string; type: string; vendorId: string }; currency: string }) {
     const money_ = useViewCurrency();
+    const facts = usePoListFacts(drill.dataset === 'pos');
     const { data, error, loading } = useLoad(
         () => callBackend<{ rows: Rec[]; count: number }>(`${API}/dashboard/records`, { dataset: drill.dataset, status: drill.status, month: drill.month, bucket: drill.bucket, childId: drill.childId, overdue: drill.overdue, facet: drill.facet, facetKey: drill.facetKey, ...money_, unacknowledged: drill.unacknowledged, ...filters }),
         [JSON.stringify(drill), JSON.stringify(filters), JSON.stringify(money_)]
@@ -100,6 +102,7 @@ function Records({ drill, filters, currency }: { drill: Drill; filters: { nodeId
     const cols: Array<Column<Rec>> = [
         { key: 'number', label: 'Number', value: (r) => r.number, render: (r) => <span className='font-mono text-xs'>{r.number}</span> },
         { key: 'status', label: 'Status', value: (r) => r.statusLabel, render: (r) => <Badge tone={r.overdue ? 'danger' : 'muted'}>{r.statusLabel}</Badge> },
+        ...(drill.dataset === 'pos' ? poFactColumns<Rec>(r => facts.get(r.id) ?? facts.get(r.number)) : []),
         { key: 'title', label: drill.dataset === 'pos' ? 'Supplier' : 'Title', value: (r) => r.title },
         { key: 'cc', label: 'Cost center', value: (r) => r.costCenter },
         { key: 'who', label: drill.dataset === 'pos' ? 'Owner' : 'Requester', value: (r) => (drill.dataset === 'pos' ? r.owner : r.requester) },
@@ -113,7 +116,7 @@ function Records({ drill, filters, currency }: { drill: Drill; filters: { nodeId
         <DashboardPanel title={`${drill.title}${data ? ` (${data.count})` : ''}`}>
             {loading && !data && <Spinner />}
             {error && <Alert tone='error'>{error}</Alert>}
-            {data && <RichTable mobileRecordFields={['number','title','status','vendor','value','cc','age']} id={`prc.dash.${drill.dataset}`} columns={cols} rows={data.rows} rowKey={(r) => r.id} onRowClick={(r) => goto(drill.dataset, r.id)} empty='Nothing matches.' fileName={`procurement-${drill.dataset}`} height='h-[28rem]' rowClassName={(r) => (r.overdue ? 'bg-red-500/10' : '')} />}
+            {data && <RichTable mobileRecordFields={drill.dataset === 'pos' ? ['number','title','status','poLines','poCategory','poSubcategory','poCost','poValidation','poWaiting','poDecision'] : ['number','title','status','vendor','value','cc','age']} id={`prc.dash.${drill.dataset}`} columns={cols} rows={data.rows} rowKey={(r) => r.id} onRowClick={(r) => goto(drill.dataset, r.id)} empty='Nothing matches.' fileName={`procurement-${drill.dataset}`} height='h-[28rem]' rowClassName={(r) => (r.overdue ? 'bg-red-500/10' : '')} />}
         </DashboardPanel>
     );
 }

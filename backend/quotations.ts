@@ -530,9 +530,11 @@ function snapshotLine(l: Obj): Obj {
         critical: l.critical === true,
         investment: o(l.investment),
         budget: typeof l.budget === 'number' ? l.budget : null,
+        costCenterId: str(l.costCenterId),
         costCenterCode: str(l.costCenterCode),
         costCenterName: str(l.costCenterName),
         glCode: str(l.glCode),
+        glName: str(l.glName),
         warehouseName: str(l.warehouseName),
         // The registered material, so the order and the receipt are for exactly this one.
         materialId: str(l.materialId),

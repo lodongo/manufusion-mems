@@ -12,6 +12,7 @@ import { Facts, FilePick, Section, money, todayIso } from './PoExtras';
 import { openStored, type Upload } from './fileTools';
 import { TermsView } from './ServiceTerms';
 import type { Priced, Terms } from '../shared/serviceRates';
+import { poFactColumns, usePoListFacts } from './PoListFacts';
 
 // Service orders on a rate card: jobs released within the order, times, hours and what is left. The order is approved once;
 // the owner of the cost center releases each job, somebody confirms the hours, and only confirmed hours are paid.
@@ -35,6 +36,7 @@ interface ListOrder { id: string; vendorName: string; title: string; status: str
 export default function ServiceJobs({ id }: { id?: string }) { return id && /^SJB_\d{8}$/.test(id) ? <JobPage key={id} id={id} /> : <Lists />; }
 function Lists() {
     const { data, error, loading } = useLoad(() => callBackend<{ jobs: ListJob[]; orders: ListOrder[] }>(`${API}/service/jobs/list`, {})), [view, setView] = useState<'open' | 'mine' | 'done' | 'orders'>('open');
+    const facts = usePoListFacts(view === 'orders' && !!data?.orders.length);
     const jobs = data?.jobs ?? [], open = jobs.filter((j) => ['released', 'finished'].includes(j.status)), mine = open.filter((j) => j.mine), done = jobs.filter((j) => !['released', 'finished'].includes(j.status));
     const jc: Array<Column<ListJob>> = [
         { key: 'title', label: 'Job', value: (j) => j.title }, { key: 'vendor', label: 'Supplier', value: (j) => j.vendorName }, { key: 'status', label: 'Status', value: (j) => j.statusLabel, render: (j) => <Badge tone={jobTone(j.status)}>{j.statusLabel}</Badge> }, { key: 'level', label: 'Service level', value: (j) => j.priorityName },
@@ -42,6 +44,7 @@ function Lists() {
         { key: 'waiting', label: 'Hours to confirm', type: 'number', value: (j) => j.waiting }, { key: 'site', label: 'Place', value: (j) => j.site }, { key: 'supervisor', label: 'Supervisor', value: (j) => j.supervisorName }, { key: 'order', label: 'Order', value: (j) => j.poBase }, { key: 'id', label: 'Number', value: (j) => j.id }, { key: 'released', label: 'Released', type: 'date', value: (j) => j.releasedAt.slice(0, 10), hidden: true },
     ];
     const oc: Array<Column<ListOrder>> = [
+        ...poFactColumns<ListOrder>(r => facts.get(r.id)),
         { key: 'title', label: 'Framework order', value: (r) => r.title }, { key: 'vendor', label: 'Supplier', value: (r) => r.vendorName }, { key: 'used', label: 'Used, %', type: 'number', value: (r) => r.usedPct, render: (r) => <span className={r.usedPct >= 80 ? 'text-amber-500' : ''}>{r.usedPct}%</span> }, { key: 'free', label: 'Free', type: 'number', value: (r) => r.free, render: (r) => money(r.free, r.currency) }, { key: 'reserved', label: 'Released to jobs', type: 'number', value: (r) => r.reserved, render: (r) => money(r.reserved, r.currency) },
         { key: 'spent', label: 'Spent', type: 'number', value: (r) => r.spent, render: (r) => money(r.spent, r.currency) }, { key: 'total', label: 'Order value', type: 'number', value: (r) => r.total, render: (r) => money(r.total, r.currency) }, { key: 'hours', label: 'Hours', type: 'number', value: (r) => r.hours }, { key: 'days', label: 'Days left', type: 'number', value: (r) => r.daysLeft }, { key: 'end', label: 'Ends', type: 'date', value: (r) => r.end }, { key: 'jobs', label: 'Open jobs', type: 'number', value: (r) => r.openJobs }, { key: 'id', label: 'Order', value: (r) => r.id },
     ];
@@ -49,7 +52,7 @@ function Lists() {
         <Screen title='Service jobs' subtitle='Jobs, hours and framework orders' onBack={() => navigate('organization_home')} bodyFlush
             toolbar={<Segmented label='View' value={view} onChange={setView} options={[{ value: 'open', label: 'Open', count: open.length }, { value: 'mine', label: 'I supervise', count: mine.length }, { value: 'done', label: 'Closed', count: done.length }, { value: 'orders', label: 'Framework orders', count: data?.orders.length }]} />}>
             {loading && !data ? <Spinner /> : error ? <Alert tone='error'>{error}</Alert> : view === 'orders'
-                ? <RichTable<ListOrder> id='prc.framework.list' title='Framework orders' columns={oc} rows={data?.orders ?? []} rowKey={(r) => r.id} onRowClick={(r) => navigate(`${PO}/${r.id}`)} empty='No framework order yet. The buyer sets it on a service order.' fileName='framework-orders' height='h-full' mobileRecordFields={['title', 'used', 'free']} />
+                ? <RichTable<ListOrder> id='prc.framework.list' title='Framework orders' columns={oc} rows={data?.orders ?? []} rowKey={(r) => r.id} onRowClick={(r) => navigate(`${PO}/${r.id}`)} empty='No framework order yet. The buyer sets it on a service order.' fileName='framework-orders' height='h-full' mobileRecordFields={['id','title','vendor','poLines','poCategory','poSubcategory','poCost','poValidation','poWaiting','poDecision','used','free']} />
                 : <RichTable<ListJob> id='prc.jobs.list' tabKey={view} title='Service jobs' columns={jc} rows={view === 'open' ? open : view === 'mine' ? mine : done} rowKey={(j) => j.id} onRowClick={(j) => navigate(`${BASE}/${j.id}`)} empty='No jobs here. The owner of the cost center releases them on a service order.' fileName='service-jobs' height='h-full' mobileRecordFields={['title', 'status', 'vendor']} />}
         </Screen>
     );

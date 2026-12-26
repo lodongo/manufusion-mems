@@ -25,9 +25,18 @@ interface Row {
     poNumber: string;
     vendorName: string;
     status: string;
+    statusLabel: string;
     approvedAt: string;
     warehouses: string;
     lines: number;
+    lineCount: number;
+    categories: string;
+    subcategories: string;
+    totalCost: number | null;
+    currency: string;
+    validationResult: string;
+    waitingFor: string;
+    canApprove: boolean;
     pendingLines: number;
     progressPct: number;
     dueDate: string;
@@ -76,13 +85,20 @@ interface Detail {
 const COLS: Array<Column<Row>> = [
     { key: 'poNumber', label: 'Order', value: (r) => r.poNumber, render: (r) => <span className='font-semibold text-ink'>{r.poNumber}</span> },
     { key: 'vendorName', label: 'Supplier', value: (r) => r.vendorName },
+    { key: 'status', label: 'Status', value: (r) => r.statusLabel, render: (r) => <Badge tone={r.status === 'pending_approval' ? 'warn' : 'muted'}>{r.statusLabel}</Badge> },
+    { key: 'lineCount', label: 'Lines', type: 'number', value: (r) => r.lineCount },
+    { key: 'categories', label: 'Category', value: (r) => r.categories },
+    { key: 'subcategories', label: 'Subcategory', value: (r) => r.subcategories },
+    { key: 'totalCost', label: 'Total cost', type: 'number', value: (r) => r.totalCost, render: (r) => r.totalCost === null ? 'Restricted' : `${r.currency} ${r.totalCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` },
+    { key: 'validation', label: 'Validation', value: (r) => r.validationResult },
+    { key: 'waiting', label: 'Waiting for', value: (r) => r.waitingFor },
+    { key: 'decision', label: 'Decision', value: (r) => r.canApprove ? 'Approve or reject' : '', render: (r) => r.canApprove ? <div className='flex gap-2'><button type='button' className='min-h-11 text-brand' onClick={(e) => { e.stopPropagation(); navigate(`organization_home/procurement_orders/${r.poId}/approve`); }}>Approve</button><button type='button' className='min-h-11 text-danger' onClick={(e) => { e.stopPropagation(); navigate(`organization_home/procurement_orders/${r.poId}/reject`); }}>Reject</button></div> : null },
     { key: 'warehouses', label: 'Warehouse', value: (r) => r.warehouses },
     { key: 'pendingLines', label: 'Lines pending', type: 'number', value: (r) => r.pendingLines },
     { key: 'progressPct', label: 'Received %', type: 'number', value: (r) => r.progressPct, render: (r) => `${r.progressPct}%` },
     { key: 'dueDate', label: 'Needed by', type: 'date', value: (r) => r.dueDate, render: (r) => <span className={r.overdue ? 'text-red-400' : ''}>{r.dueDate || '-'}</span> },
     { key: 'receipts', label: 'Receipts', type: 'number', value: (r) => r.receipts, hidden: true },
     { key: 'approvedAt', label: 'Approved', type: 'date', value: (r) => r.approvedAt.slice(0, 10), hidden: true },
-    { key: 'lines', label: 'Lines', type: 'number', value: (r) => r.lines, hidden: true },
 ];
 
 function Receive({ d, onDone, onClose }: { d: Detail; onDone: (m: string) => void; onClose: () => void }) {
@@ -228,7 +244,7 @@ export default function InventoryPendingPos({ id }: { id?: string }) {
     return (
         <Screen title='Pending POs' eyebrow='Inventory' subtitle={data ? `${data.rows.length} order(s) for ${data.warehouses.map((w) => w.code).join(', ') || 'no warehouse'}` : undefined} toolbar={<Toggle checked={done} onChange={setDone} label='Show fully received' />} bodyFlush>
             {loading && !data ? <Spinner /> : error || !data ? <Alert tone='error'>{error || 'Could not load.'}</Alert> : !data.warehouses.length ? <Alert tone='info'>You do not receive into any warehouse. Ask for the Goods Receiver role at your warehouse.</Alert> : (
-                <RichTable id='inv.pending_pos' tabKey='pending' columns={COLS} rows={data.rows} rowKey={(r) => r.poId} onRowClick={(r) => navigate(`${BASE}/${r.poId}`)} empty='Nothing is waiting for your warehouses.' fileName='pending-pos' height='h-full' rowClassName={(r) => (r.overdue ? 'bg-red-500/10' : '')} />
+                <RichTable id='inv.pending_pos' tabKey='pending' mobileRecordFields={['poNumber','vendorName','status','lineCount','categories','subcategories','totalCost','validation','waiting','decision','warehouses','pendingLines','progressPct','dueDate']} columns={COLS} rows={data.rows} rowKey={(r) => r.poId} onRowClick={(r) => navigate(`${BASE}/${r.poId}`)} empty='Nothing is waiting for your warehouses.' fileName='pending-pos' height='h-full' rowClassName={(r) => (r.overdue ? 'bg-red-500/10' : '')} />
             )}
         </Screen>
     );

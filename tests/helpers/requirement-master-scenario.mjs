@@ -7,7 +7,7 @@ import { procurementRoutes } from '../../backend/procurement.ts';
 import { apRoutes } from '../../backend/accountsPayable.ts';
 import { PROCUREMENT_UNITS } from '../../backend/procurementUnits.ts';
 import { ADAPTERS } from '../../backend/workflowAdapters.ts';
-import { agreement } from '../../backend/materialMatch.ts';
+import { agreement, settleLine } from '../../backend/materialMatch.ts';
 
 // One category per requirement, projects behind equipment, every material in the master data, a status that follows the order,
 // and goods received only as the material that was ordered.
@@ -50,7 +50,15 @@ const get = (p) => snapshot(`${r}/${p}`)?.data, R = (id) => get('procurement_req
 
 // ----- Agreement of two specifications -----
 assert.equal(agreement({ a: 30, b: ['y', 'x'], c: '' }, { a: '30.0', b: 'x,y' }).score, 100);
-assert.equal(agreement({ a: 1, b: 2, c: 3 }, { a: 1, b: 2 }).score, 66.6, 'an attribute only one side fills in counts');
+assert.ok(Math.abs(agreement({ a: 1, b: 2, c: 3 }, { a: 1, b: 2 }).score - 66.6666666667) < 1e-8, 'an attribute only one side fills in counts');
+assert.equal(agreement({}, {}).score, 0, 'unknown attributes are not treated as a match');
+const hundredAttrs = Object.fromEntries(Array.from({ length: 100 }, (_, i) => [`A${i}`, i]));
+assert.equal(agreement(hundredAttrs, { ...hundredAttrs, A0: 'different' }).score, 99, 'exactly 99% is not over the threshold');
+const thresholdMaster = { materials: [{ id: 'MATCH', data: { materialNumber: 'MATCH', materialCode: 'TEST', status: 'approved', attributes: hundredAttrs } }], exts: [], warehouses: new Map() };
+const specLine = { type: 'material', source: 'catalogue', itemCode: 'TEST', requiredAttrs: [], attributes: hundredAttrs };
+assert.equal(settleLine(thresholdMaster, { ...specLine, attributes: { ...hundredAttrs, A0: 'different' } }).materialId, '', '99% does not force use');
+assert.equal(settleLine(thresholdMaster, specLine).materialId, 'MATCH', 'a 100% match must use the approved material');
+assert.equal(settleLine({ ...thresholdMaster, materials: [{ id: 'EMPTY', data: { materialNumber: 'EMPTY', materialCode: 'TEST', status: 'approved', attributes: {} } }] }, { ...specLine, attributes: {} }).materialId, '', 'missing attributes never identify a material');
 
 // ----- One category on the requirement -----
 await assert.rejects(() => req('draft', 'CLERK', { title: 'Pumps', kind: 'asset', categoryCode: 'PLT' }), /Material, Service or Project/);
@@ -60,7 +68,7 @@ const item = (more = {}) => ({ id, type: 'material', categoryCode: 'FAST', subca
 await assert.rejects(() => req('item/save', 'CLERK', item({ type: 'service', categoryCode: 'CLN', subcategoryCode: 'C1', source: 'description', itemCode: '' })), /one category/);
 await assert.rejects(() => req('item/save', 'CLERK', item({ categoryCode: 'SEAL', subcategoryCode: 'RING' })), /one category/);
 
-// ----- 99% the same: that material is used, there is no choice -----
+// ----- More than 99% the same: that material is used, there is no choice -----
 let seen = await req('materials/match', 'CLERK', { itemCode: 'NUT-LOCK', attributes: { SIZE: '8.0', GRADE: 'A2' }, costCenterId: 'WH01' });
 assert.deepEqual([seen.hits[0].number, seen.hits[0].score, seen.hits[1].score, seen.hits[1].differ[0].theirs], ['FAST000008', 100, 50, '9']);
 assert.equal((await req('materials/match', 'CLERK', { itemCode: 'NUT-LOCK', attributes: { SIZE: 8 }, costCenterId: 'WH01' })).ready, false, 'nothing is compared before the mandatory attributes are filled in');
@@ -110,6 +118,7 @@ await req('acknowledge', 'BUYER', { id });
 let view = await req('get', 'BUYER', { id }); assert.deepEqual([view.statusLabel, view.can.returnDesk], ['Acknowledged', true]);
 const { id: qtn } = await call('procurement/quotes/create', 'BUYER', { requirementId: id, lineNos: [10] });
 assert.deepEqual([get('procurement_quotations/' + qtn).lines[0].materialId, get('procurement_quotations/' + qtn).lines[0].materialNumber], ['M8', 'FAST000008']);
+assert.equal(get('procurement_quotations/' + qtn).lines[0].costCenterId, 'WH02', 'the quoted line keeps its selected cost center');
 view = await req('get', 'BUYER', { id }); assert.deepEqual([view.status, view.can.returnDesk, view.can.returnManager, view.progress], ['acknowledged', false, false, 'Quotation being prepared']);
 for (const to of ['user', 'manager']) await assert.rejects(() => req('return', 'BUYER', { id, to, reason: 'The quantity looks wrong here' }), new RegExp(`already in ${qtn}`));
 assert.equal(R(id).status, 'acknowledged');
@@ -146,7 +155,11 @@ await fix('STORE', { action: 'create', condition }); assert.match((await plan())
 // Bought without a requirement line: the buyer names it with a reason, and somebody else receives it.
 loose({ requirementId: '', itemCode: '' }); assert.equal((await plan()).materialFix, 'identify');
 await assert.rejects(() => fix('STORE', { action: 'identify', materialId: 'M8', reason: 'Same as the drawing' }), /buyer names/);
+loose({ requirementId: '', itemCode: '', receivedQty: 1 });
+await assert.rejects(() => fix('BUYER', { action: 'identify', materialId: 'M8', reason: 'Matches drawing 14 and the packing list' }), /already been received/);
+loose({ requirementId: '', itemCode: '' });
 await fix('BUYER', { action: 'identify', materialId: 'M8', reason: 'Matches drawing 14 and the packing list' });
+await assert.rejects(() => fix('BUYER', { action: 'identify', materialId: 'M9', reason: 'Matches drawing 14 and the packing list' }), /cannot be changed to another/);
 assert.equal(get('procurement_orders/PO00000001-V1').lines[0].materialNumber, 'FAST000008');
 seed(PO, po({ status: 'sent', sentAt: day(0), approvedAt: day(-1) })); seed(`${r}/procurement_requirements/${id}`, asked);
 const got = await receive({ posting: await posting() }); assert.ok(got.recNo);

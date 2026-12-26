@@ -8,6 +8,7 @@ import { Badge, Button, Spinner, Toggle, useLoad } from '../admin/kit';
 import { messageOf } from '../components/screen';
 import { Section, money, todayIso } from './PoExtras';
 import { GlPicker } from './PurchaseRequirements';
+import { PoFactsSummary, usePoListFacts } from './PoListFacts';
 
 // What an approved investment buys: the items to plan, and what became of them, from requirement to payment.
 
@@ -62,6 +63,7 @@ export interface Bought {
 const Go = ({ to, children }: { to: string; children: string }) => <button type='button' className='min-h-11 text-left font-mono text-xs text-brand' onClick={() => navigate(to)}>{children}</button>;
 /** Read from the purchasing records themselves; nothing here is typed. */
 export function PurchasesView({ b, currency }: { b: Bought; currency: string }) {
+    const facts = usePoListFacts(b.orders.length > 0);
     const bar: Array<[string, number]> = [['Planned', b.planned], ['Ordered', b.committed], ['Received', b.received], ['Invoiced', b.invoiced]];
     return (
         <div className='space-y-3'>
@@ -69,7 +71,7 @@ export function PurchasesView({ b, currency }: { b: Bought; currency: string }) 
             {!b.requirements.length && <p className='text-sm text-muted'>Nothing was sent to Procurement yet.</p>}
             {b.requirements.length > 0 && <Section title='Requirements'><ul className='divide-y divide-line'>{b.requirements.map((r) => <li key={r.id} className='flex flex-wrap items-center justify-between gap-x-3 py-1'><Go to={`organization_home/purchase_requirements/${r.id}`}>{r.id}</Go><span className='min-w-0 flex-1 text-sm text-ink'>{r.title}{r.wbs ? ` (${r.wbs})` : ''}</span><Badge tone={r.ordered ? 'brand' : 'muted'}>{r.ordered ? 'Ordered' : r.status}</Badge></li>)}</ul></Section>}
             {b.quotations.length > 0 && <Section title='Quotations and tenders'><ul className='divide-y divide-line'>{b.quotations.map((q) => <li key={q.id} className='flex flex-wrap items-center justify-between gap-x-3 py-1'><Go to={`organization_home/procurement_quotations/${q.id}`}>{q.id}</Go><span className='min-w-0 flex-1 text-sm text-soft'>{q.offers} offer(s) from {q.suppliers} supplier(s){q.recommended ? `, ${q.recommended} recommended` : ''}</span><Badge tone={q.recommended ? 'brand' : 'muted'}>{q.status}</Badge></li>)}</ul></Section>}
-            {b.orders.length > 0 && <Section title='Orders'><ul className='divide-y divide-line'>{b.orders.map((x) => <li key={x.id} className='flex flex-wrap items-center justify-between gap-x-3 py-1'><Go to={`organization_home/procurement_orders/${x.id}`}>{x.id}</Go><span className='min-w-0 flex-1 text-sm text-soft'>{x.vendorName}, {money(x.committed, currency)}</span><Badge tone={x.paid ? 'brand' : 'muted'}>{x.paid ? 'Paid' : x.status}</Badge></li>)}</ul></Section>}
+            {b.orders.length > 0 && <Section title='Orders'><ul className='divide-y divide-line'>{b.orders.map((x) => <li key={x.id} className='space-y-2 py-2'><div className='flex flex-wrap items-center justify-between gap-x-3'><Go to={`organization_home/procurement_orders/${x.id}`}>{x.id}</Go><span className='min-w-0 flex-1 text-sm text-soft'>{x.vendorName}</span><Badge tone={x.paid ? 'brand' : 'muted'}>{x.paid ? 'Paid' : x.status}</Badge></div><PoFactsSummary fact={facts.get(x.id)}/></li>)}</ul></Section>}
             {b.receipts > 0 && <Section title='Assets received'><p className='text-sm text-ink'>{b.registered} of {b.receipts} have an asset record.</p><Button variant='secondary' onClick={() => navigate('organization_home/asset_received')}>Open assets received</Button></Section>}
         </div>
     );

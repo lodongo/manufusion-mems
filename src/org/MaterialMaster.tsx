@@ -59,7 +59,7 @@ export function MasterMatch({ itemCode, attributes, costCenterId, wait, busy, on
         return () => clearTimeout(timer);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [itemCode, key, costCenterId, wait?.id]);
-    const top = match?.hits[0], same = match && top && top.score >= match.forced ? top : null, near = match?.hits.filter((h) => h.state === 'registered' && h.score >= 50 && h.score < match.forced) ?? [];
+    const top = match?.hits[0], same = match && top && top.score > match.forced ? top : null, near = match?.hits.filter((h) => h.state === 'registered' && h.score >= 50 && h.score <= match.forced) ?? [];
     return (
         <StepSection title='Material in the master data'>
             {error ? <Alert tone='error'>{error}</Alert> : !match ? <Spinner /> : !match.ready ? <p className='text-sm text-muted'>Fill in the mandatory attributes to find the material.</p> : same?.state === 'registered' ? (

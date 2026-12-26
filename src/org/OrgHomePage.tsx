@@ -538,7 +538,7 @@ export default function OrgHomePage({
     else if (activeMenu && section === 'procurement_buyers') content = <BuyerGroups back='organization_home' />;
     else if (activeMenu && section === 'warehouse_overview') content = <WarehouseOverview back='organization_home' />;
     else if (activeMenu && section === 'procurement_requisitions') content = <PurchaseOrders kind='requisitions' id={id} />;
-    else if (activeMenu && section === 'procurement_orders') content = <PurchaseOrders kind='orders' id={id} />;
+    else if (activeMenu && section === 'procurement_orders') content = <PurchaseOrders kind='orders' id={id} initialAction={sub === 'approve' || sub === 'reject' ? sub : undefined} />;
     else if (activeMenu && section === 'procurement_dashboard') content = <ProcurementDashboard />;
     else if (activeMenu && section === 'finance_journals') content = <Journals id={id} />;
     else if (activeMenu && section === 'fin_gl') content = <FinGl tab={id} code={sub} />;

@@ -5,13 +5,14 @@ import { navigate } from '../lib/route';
 import { Alert, SelectField } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
 import { messageOf, useConfirm } from '../components/screen';
+import { poFactColumns, usePoListFacts } from './PoListFacts';
 
 // Workflow actions from every module (PR, PO, invoices, stock take, work requests and orders, plans …). Each was sent
 // to the person as an internal email, a To-do and a chat message, and closes only when the step is completed in its
 // module: nothing here (or in the email, To-do or chat) can close it by hand.
 
 export interface WorkflowAction {
-    id: string; module: string; label: string; ref: string; title: string; stage: string; link: string; linkLabel: string;
+    id: string; adapter: string; refId: string; module: string; label: string; ref: string; title: string; stage: string; link: string; linkLabel: string;
     status: 'open' | 'closed'; createdAt: string; closedAt: string; outcome: string; testMode: boolean; ageHours: number;
     recipients: Array<{ uid: string; name: string; withdrawn: boolean }>; intended: Array<{ uid: string; name: string }>;
 }
@@ -28,6 +29,9 @@ export default function WorkflowActionsPanel() {
     const [error, setError] = useState('');
     const [notice, setNotice] = useState('');
     const [busy, setBusy] = useState(false);
+    const poFacts = usePoListFacts(rows.some(r => r.adapter === 'prc.order'));
+    const poOf = (r: WorkflowAction) => r.adapter === 'prc.order' ? poFacts.get(r.refId) ?? poFacts.get(r.ref) : undefined;
+    const openAction = (r: WorkflowAction) => r.adapter === 'prc.order' && poOf(r) ? navigate(`organization_home/procurement_orders/${poOf(r)!.id}`) : openWorkflowLink(r.link);
     const confirm = useConfirm();
     const load = useCallback(async () => {
         try {
@@ -52,13 +56,14 @@ export default function WorkflowActionsPanel() {
         { key: 'ref', label: 'Reference', value: (r) => r.ref },
         { key: 'title', label: 'What', value: (r) => r.title },
         { key: 'stage', label: 'Step', value: (r) => r.stage },
+        ...poFactColumns(poOf),
         { key: 'age', label: 'Age', type: 'number', value: (r) => r.ageHours, render: (r) => age(r.ageHours) },
         { key: 'who', label: 'Assigned to', value: (r) => r.recipients.filter((x) => !x.withdrawn).map((x) => x.name).join(', '), hidden: scope === 'mine' },
         { key: 'test', label: 'Test mode', value: (r) => (r.testMode ? `Yes · normally ${r.intended.map((x) => x.name).join(', ') || 'nobody'}` : ''), hidden: true },
         { key: 'created', label: 'Created', type: 'date', value: (r) => r.createdAt.slice(0, 10) },
         { key: 'closed', label: 'Closed', type: 'date', value: (r) => r.closedAt.slice(0, 10), hidden: show === 'open' },
         { key: 'outcome', label: 'Outcome', value: (r) => r.outcome, hidden: show === 'open' },
-        { key: 'open', label: '', value: () => '', render: (r) => <button type='button' onClick={(e) => { e.stopPropagation(); openWorkflowLink(r.link); }} className='inline-flex min-h-11 items-center gap-1 rounded-lg border border-line px-3 text-xs font-semibold text-brand'><ExternalLink className='h-3.5 w-3.5' /> Open</button> },
+        { key: 'open', label: '', value: () => '', render: (r) => <button type='button' onClick={(e) => { e.stopPropagation(); openAction(r); }} className='inline-flex min-h-11 items-center gap-1 rounded-lg border border-line px-3 text-xs font-semibold text-brand'><ExternalLink className='h-3.5 w-3.5' /> Open</button> },
     ];
     const reconcile = () =>
         confirm.ask({ title: 'Reconcile workflow actions', message: 'Creates the actions of any step still missing them (for example after role or chart of authority changes) and closes actions whose step is complete. It is audited.', confirmLabel: 'Reconcile' }, async () => {
@@ -105,7 +110,7 @@ export default function WorkflowActionsPanel() {
                     {canManage && <button type='button' disabled={busy} onClick={reconcile} className='min-h-11 w-full rounded-lg border border-line px-3 text-sm font-semibold text-ink disabled:opacity-50 sm:w-auto'>Reconcile now</button>}
                     {error && <Alert tone='error'>{error}</Alert>}
                     {notice && <Alert tone='success'>{notice}</Alert>}
-                    <RichTable id={`wf.actions.${scope}`} title={scope === 'mine' ? 'My workflow actions' : 'Organization workflow actions'} fileName={scope === 'mine' ? 'My_workflow_actions' : 'Workflow_actions'} columns={columns} rows={visible} rowKey={(r) => r.id} onRowClick={(r) => openWorkflowLink(r.link)} empty={show === 'open' ? 'Nothing is waiting for you.' : 'No workflow actions.'} height='h-[min(28rem,calc(100dvh-22rem))]' />
+                    <RichTable id={`wf.actions.${scope}`} title={scope === 'mine' ? 'My workflow actions' : 'Organization workflow actions'} fileName={scope === 'mine' ? 'My_workflow_actions' : 'Workflow_actions'} mobileRecordFields={['ref','title','stage','poLines','poCategory','poSubcategory','poCost','poValidation','poWaiting','poDecision','open']} columns={columns} rows={visible} rowKey={(r) => r.id} onRowClick={openAction} empty={show === 'open' ? 'Nothing is waiting for you.' : 'No workflow actions.'} height='h-[min(28rem,calc(100dvh-22rem))]' />
                 </div>
             )}
         </section>

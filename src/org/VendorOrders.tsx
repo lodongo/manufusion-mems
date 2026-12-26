@@ -10,6 +10,7 @@ import { Button, Spinner, useLoad } from '../admin/kit';
 import { Segmented } from '../components/screen';
 import { scoreColor } from './srmVisuals';
 import { BAND_WORD, bandColor, type Band } from './AgreementScorecard';
+import { poFactColumns, usePoListFacts } from './PoListFacts';
 
 // A supplier's purchase orders over a period: how many, what they cost, how many are open, overdue or part delivered,
 // and how much of what the supplier promised was delivered on time. Every order and line is in a scrolling table that can
@@ -170,6 +171,7 @@ export function VendorOrders({ vendorId, payments }: { vendorId: string; payment
     const rangeProblem = custom && (from || to) ? (!from || !to ? 'Enter the first and last day.' : to < from ? 'The period cannot end before it starts.' : to > today() ? 'The period cannot end in the future.' : '') : '';
 
     const orders = data?.orders ?? [];
+    const facts = usePoListFacts(orders.length > 0);
     const lines = data?.lines ?? [];
     const cur = data?.currency ?? '';
     const filters: Record<string, (r: { live: boolean; partial: boolean; verdict: Verdict }) => boolean> = {
@@ -183,6 +185,7 @@ export function VendorOrders({ vendorId, payments }: { vendorId: string; payment
             { key: 'number', label: 'PO number', value: (r) => r.number, render: (r) => <span className='font-mono text-xs font-semibold'>{r.number}</span> },
             { key: 'verdict', label: 'Promise kept?', value: (r) => r.verdictLabel, render: (r) => <VerdictChip verdict={r.verdict} label={r.verdictLabel} days={r.daysLate} /> },
             { key: 'status', label: 'Stage', value: (r) => r.statusLabel },
+            ...poFactColumns<OrderRow>(r => facts.get(r.id) ?? facts.get(r.number)),
             { key: 'date', label: 'Order date', type: 'date', value: (r) => r.orderDate },
             { key: 'promise', label: 'Promised by', type: 'date', value: (r) => r.promiseOn },
             { key: 'delivered', label: 'Delivered on', type: 'date', value: (r) => r.deliveredOn },
@@ -198,7 +201,7 @@ export function VendorOrders({ vendorId, payments }: { vendorId: string; payment
             { key: 'orderCur', label: 'Order currency', value: (r) => r.currency, hidden: true },
             { key: 'total', label: 'Order total (order currency)', type: 'number', value: (r) => r.total, render: (r) => `${r.currency} ${num(r.total, 2)}`, hidden: true },
         ],
-        [cur],
+        [cur, facts],
     );
     const lineColumns = useMemo<Array<Column<LineRow>>>(
         () => [
@@ -341,6 +344,7 @@ export function VendorOrders({ vendorId, payments }: { vendorId: string; payment
                                         <RichTable
                                             id={`prc.vendor.po.${tab}.orders`}
                                             title={`${TAB_TITLE[tab]} orders`}
+                                            mobileRecordFields={['number','status','poLines','poCategory','poSubcategory','poCost','poValidation','poWaiting','poDecision','verdict']}
                                             fileName={`vendor-${vendorId}-${tab}-orders`}
                                             height='h-[calc(100dvh-19rem)] min-h-80'
                                             columns={orderColumns}
