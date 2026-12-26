@@ -1,10 +1,10 @@
-import { HttpError, isObj, listDocs, str, type Doc } from './core';
+import { HttpError, getDoc, isObj, listDocs, str, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { can } from './procurementSetup';
 import { allowedAt } from './scopeGuard';
 import { isTest } from './testRecords';
 import { envFor, type Adapter } from './workflowActions';
-import { hereOf, ideaTurn, load, requireProjects, sees, studyTurn, viewScope } from './prjIdeas';
+import { hereOf, ideaRules, ideaTurn, load, requireProjects, sees, studyTurn, viewScope } from './prjIdeas';
 import { fresh } from './prjPeople';
 import { IDEA_ID, IDEA_STATUS, type IdeaStatus } from '../src/shared/projectIdeas';
 import { REF } from '../src/shared/projectBudget';
@@ -26,8 +26,8 @@ export interface Action { key: string; label: string; tone: 'primary' | 'seconda
 
 const words = (s: string) => { const t = s.replace(/_/g, ' '); return t ? t[0].toUpperCase() + t.slice(1) : ''; };
 const STATUS: Record<string, [string, Tone, boolean]> = {
-    open: ['In progress', 'warn', true], pending: ['In approval', 'warn', true], pending_approval: ['In approval', 'warn', true], approval: ['In approval', 'warn', true], returned: ['Returned', 'danger', true], returned_user: ['Returned', 'danger', true], draft: ['Draft', 'muted', true], approved: ['Approved', 'brand', false], rejected: ['Rejected', 'danger', false], cancelled: ['Cancelled', 'muted', false],
-    done: ['Finished', 'brand', false], technical_review: ['Technical review', 'warn', true], sponsor_review: ['With the sponsor', 'warn', true], releasing: ['Being sent', 'warn', true], released: ['With Procurement', 'brand', false], requested: ['With the asset team', 'warn', true], planned: ['Planned', 'brand', false], gate_review: ['Phase decision', 'warn', true], restore_pending: ['In approval', 'warn', true],
+    open: ['In progress', 'warn', true], active: ['Open', 'brand', true], pending: ['In approval', 'warn', true], pending_approval: ['In approval', 'warn', true], approval: ['In approval', 'warn', true], returned: ['Returned', 'danger', true], returned_user: ['Returned', 'danger', true], draft: ['Draft', 'muted', true], approved: ['Approved', 'brand', false], rejected: ['Rejected', 'danger', false], cancelled: ['Cancelled', 'muted', false],
+    done: ['Finished', 'brand', false], technical_review: ['Technical review', 'warn', true], lead_review: ['With the project manager', 'warn', true], authority: ['In approval', 'warn', true], sponsor_review: ['With the sponsor', 'warn', true], releasing: ['Being sent', 'warn', true], released: ['With Procurement', 'brand', false], requested: ['With the asset team', 'warn', true], planned: ['Planned', 'brand', false], gate_review: ['Phase decision', 'warn', true], restore_pending: ['In approval', 'warn', true],
 };
 const onTeam = (uid: string, d: Obj) => [str(o(d.manager).uid), str(o(d.sponsor).uid), str(d.createdBy), ...objs(d.team).map((m) => str(m.uid))].includes(uid);
 async function pool<T, R>(list: T[], n: number, fn: (x: T) => Promise<R>): Promise<R[]> { const out: R[] = []; for (let i = 0; i < list.length; i += n) out.push(...(await Promise.all(list.slice(i, i + n).map(fn)))); return out; }
@@ -50,6 +50,13 @@ async function gather(ctx: OrgContext): Promise<Found[]> {
     const seen = new Map<string, Doc>();
     for (const p of projects) if (onTeam(ctx.uid, p.data) || (can(ctx, 'PRJ.view') && (await allowedAt(ctx, ['PRJ.view'], str(p.data.nodeId), 'read')))) seen.set(p.id, p);
     for (const p of seen.values()) if (['gate_review', 'restore_pending'].includes(str(p.data.status))) out.push(base('project', 'prj.project', 'Project phase', p, { title: str(p.data.name), project: p.id, link: `prj_projects/${p.id}`, by: str(o(p.data.gate).requestedBy) || str(o(p.data.manager).uid), byName: str(o(p.data.manager).name) }));
+    const { planTurn, ownerTurn } = await import('./prjPlan'), { readPlan } = await import('../src/shared/projectPlan'), answer = (await ideaRules(ctx.orgId)).rules.team.answerDays;
+    // A person responsible for a phase, their manager and the sponsor find it here, also without the right to see projects.
+    for (const p of projects) if (str(p.data.status) === 'active' && isObj(p.data.plan)) {
+        const plan = readPlan(p.data.plan), mine = plan.phases.filter((f) => f.status !== 'closed' && [f.owner?.uid, ...(f.owner?.manager.uids ?? [])].includes(ctx.uid)), close = plan.phases.filter((f) => f.status === 'closing' && str(o(p.data.sponsor).uid) === ctx.uid && f.closing?.by !== ctx.uid); if (!mine.length && !close.length) continue;
+        out.push(base('phase', 'prj.phase', 'Phase of a project', p, { title: `${[...new Set([...close, ...mine].map((f) => f.name))].join(', ')}, ${str(p.data.name)}`, project: p.id, amount: 0, link: `prj_ideas/${p.id}`, by: str(o(p.data.manager).uid), byName: str(o(p.data.manager).name), turn: close.length > 0 || mine.some((f) => ownerTurn(f, answer).uids.includes(ctx.uid)) }));
+    }
+    for (const x of await at('prj_plans')) { const p = seen.get(str(x.data.projectId)) ?? (str(x.data.by) === ctx.uid ? projects.find((y) => y.id === str(x.data.projectId)) : undefined); if (p && !['applied', 'withdrawn', 'draft'].includes(str(x.data.status))) out.push(base('plan', 'prj.plan', 'Phase plan', x, { title: str(p.data.name), project: p.id, amount: Number(x.data.over) || 0, currency: str(p.data.currency), link: `prj_ideas/${p.id}`, by: str(x.data.by), byName: str(x.data.byName), turn: !!planTurn(ctx, x.data, p.data, can(ctx, 'PRJ.approve') && (await allowedAt(ctx, ['PRJ.approve'], str(p.data.nodeId), 'write'))).turn || (str(x.data.status) === 'returned' && str(x.data.by) === ctx.uid) })); }
     for (const x of packages) if (seen.has(str(x.data.projectId))) out.push(base('package', 'prj.package', 'Scope package', x, { title: str(x.data.title), project: str(x.data.projectId), link: `prj_projects/${str(x.data.projectId)}` }));
     for (const x of entries) if (seen.has(str(x.data.projectId)) && (str(x.data.status) === 'pending_approval' || isObj(x.data.approval))) out.push(base('entry', 'prj.entry', words(str(x.data.type)) || 'Project entry', x, { title: str(o(x.data.data).title) || str(x.data.code), project: str(x.data.projectId), amount: Number(o(x.data.approval).amount) || 0, currency: str(seen.get(str(x.data.projectId))!.data.currency), link: `prj_projects/${str(x.data.projectId)}` }));
     for (const x of shares) if (seen.has(x.id) && str(x.data.status)) out.push(base('share', 'prj.cost_share', 'Costs that join the assets', x, { title: str(x.data.projectName) || x.id, project: x.id, link: `prj_projects/${x.id}`, by: str(x.data.preparedBy), byName: str(x.data.preparedByName) }));
@@ -80,6 +87,11 @@ async function actionsFor(ctx: OrgContext, source: string, id: string): Promise<
         // The asset team plans the disposal and finance may choose the source, on the page of the request.
         return { actions: s?.key === 'assets' ? no : [act('approve', s?.key === 'level' ? 'Approve' : 'Confirm', 'primary', R, { action: 'approve' }, 'Comment', false, 'I checked this request and its amount.'), ...no], why: '', alone: t.override };
     }
+    if (source === 'plan') {
+        const { planTurn, planPath } = await import('./prjPlan'), d = await getDoc(planPath(ctx.orgId, id)), p = d ? await getDoc(`organizations/${ctx.orgId}/prj_projects/${str(d.data.projectId)}`) : null; if (!d || !p) return { actions: [], why: '', alone: false };
+        const t = planTurn(ctx, d.data, p.data, can(ctx, 'PRJ.approve') && (await allowedAt(ctx, ['PRJ.approve'], str(p.data.nodeId), 'write'))), R = 'prj/plan/decide'; if (!t.turn) return { actions: [], why: t.why, alone: false };
+        return { actions: [act('approve', t.turn === 'lead' ? 'Confirm' : 'Approve', 'primary', R, { action: 'approve' }, 'Comment', false, 'I checked the phases, dates and money.'), act('return', 'Return', 'secondary', R, { action: 'return' }, 'What must change?', true), ...(isObj(p.data.plan) ? [act('reject', 'Reject', 'danger', R, { action: 'reject' }, 'Reason', true)] : [])], why: '', alone: t.override };
+    }
     return { actions: [], why: '', alone: false };
 }
 
@@ -102,7 +114,12 @@ export const prjRequestRoutes = {
     'POST /api/org/prj/requests/get': [
         orgRoute('org.prj.requests.get', 'PRJ.idea', async (ctx) => {
             requireProjects(ctx);
-            const id = str(ctx.body.id), source = IDEA_ID.test(id) ? 'idea' : REF.test(id) ? 'budget' : ''; if (!source) throw new HttpError(400, 'Open this request on its own page.');
+            const id = str(ctx.body.id), source = IDEA_ID.test(id) ? 'idea' : /^PRJ_\d{4}_\d{6}(__F\d{1,3})?$/.test(id) ? 'plan' : REF.test(id) ? 'budget' : ''; if (!source) throw new HttpError(400, 'Open this request on its own page.');
+            if (source === 'plan') {
+                const x = (await gather(ctx)).find((f) => f.source === 'plan' && f.doc.id === id); if (!x) throw new HttpError(404, 'Request not found.');
+                const d = x.doc.data, a = await actionsFor(ctx, source, id);
+                return { id, source, title: x.title, editor: str(d.byName), facts: [['What changes', (Array.isArray(d.why) ? d.why.map(str) : []).join('\n')], ['Reason', str(d.note)], ['Written by', str(d.byName)]].filter(([, v]) => v), changed: null, returnReason: str(d.returnReason), ...a, history: objs(d.history).slice(-30).reverse().map((h) => ({ at: str(h.at), byName: str(h.byName), action: str(h.action), note: str(h.note) })) };
+            }
             const d = source === 'idea' ? (await load(ctx, id)).data : (await (await import('./prjBudget')).loadReq(ctx, id)).data, a = await actionsFor(ctx, source, id), changed = isObj(d.changed) ? d.changed : null;
             const facts = source === 'idea' ? [['Need', str(d.problem)], ['Proposal', str(d.proposal)], ['Brings', str(d.benefit)], ['Cost center', `${str(d.nodeCode)} ${str(d.nodeName)}`.trim()]] : [['Reason', str(d.why)], ['Asked by', str(d.createdByName)]];
             return { id, source, title: str(d.title), editor: source === 'idea' && str(d.status) !== 'head_review' ? str(o(d.owner).name) : str(d.createdByName), facts: facts.filter(([, v]) => v), changed, returnReason: str(d.returnReason), ...a, history: objs(d.history).slice(-30).reverse().map((h) => ({ at: str(h.at), byName: str(h.byName), action: str(h.action), note: str(h.note) })) };

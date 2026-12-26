@@ -17,6 +17,7 @@ import { prjQuoteRoutes } from '../../backend/prjQuotes.ts';
 import { prjFileRoutes } from '../../backend/prjFiles.ts';
 import { projectListRoutes } from '../../backend/projectLists.ts';
 import { prjRequestRoutes } from '../../backend/prjRequests.ts';
+import { prjPlanRoutes, prjStepRoutes } from '../../backend/prjPlan.ts';
 import { finFundingRoutes } from '../../backend/finFunding.ts';
 import { DEFAULT_TEAM, QUESTIONS } from '../../src/shared/projectSetup.ts';
 import { prjBudgetRoutes } from '../../backend/prjBudget.ts';
@@ -66,7 +67,7 @@ const nut = (more) => ({ status: 'approved', categoryCode: 'FAST', subcategoryCo
 seed(r + '/materials/M8', nut({ materialNumber: 'FAST000008', name: 'Lock Nut M8', attributes: { SIZE: '8', GRADE: 'A2' } }));
 seed(r + '/materials/M9', nut({ materialNumber: 'FAST000009', name: 'Lock Nut M9', attributes: { SIZE: '9', GRADE: 'A2' } }));
 
-const routes = { ...procurementRoutes, ...purchaseRequirementRoutes, ...quotationRoutes, ...purchaseOrderRoutes, ...apRoutes, ...unitRuleRoutes, ...poFinanceRoutes, ...prjRoutes, ...prjIdeaRoutes, ...prjPeopleRoutes, ...prjFinanceRoutes, ...prjQuoteRoutes, ...prjFileRoutes, ...projectListRoutes, ...prjRequestRoutes, ...finFundingRoutes, ...prjBudgetRoutes, ...prjPackageRoutes, ...investmentRoutes, ...assetRoutes };
+const routes = { ...procurementRoutes, ...purchaseRequirementRoutes, ...quotationRoutes, ...purchaseOrderRoutes, ...apRoutes, ...unitRuleRoutes, ...poFinanceRoutes, ...prjRoutes, ...prjIdeaRoutes, ...prjPeopleRoutes, ...prjFinanceRoutes, ...prjQuoteRoutes, ...prjFileRoutes, ...projectListRoutes, ...prjRequestRoutes, ...prjPlanRoutes, ...prjStepRoutes, ...finFundingRoutes, ...prjBudgetRoutes, ...prjPackageRoutes, ...investmentRoutes, ...assetRoutes };
 const ctx = (uid, body = {}) => ({ uid, orgId: org, role: uid === 'TESTER' ? 'org_super_admin' : 'x', testMode: uid === 'TESTER', bypassed: [], org: snapshot(r), me: snapshot('users/' + uid), permissions: PERMS[uid], directPermissions: PERMS[uid], grants: PERMS[uid].map((p) => ({ source: 'job', permissions: [p], nodeId: 'LE01' })), actor: { uid, email: uid + '@x.test', role: 'x', orgId: org }, meta: { ip: 't', userAgent: 't' }, body, claims: { email: uid + '@x.test' } });
 const call = (path, uid, body) => routes['POST /api/org/' + path][0](ctx(uid, body)), req = (path, uid, body) => call('procurement/req/' + path, uid, body);
 const get = (p) => snapshot(`${r}/${p}`)?.data, R = (id) => get('procurement_requirements/' + id);
@@ -130,7 +131,7 @@ await ppl('HEAD', id, 'accept', { index: 0 }); assert.equal(I(id).status, 'team_
 // No answer in time: the manager answers for the person.
 { const x = I(id), team = x.team.map((m) => (m.uid === 'CAT' ? { ...m, askedAt: day(-4) } : m)); seed(r + '/prj_ideas/' + id, { ...x, team }); }
 await ppl('HEAD', id, 'accept', { index: 1 });
-assert.deepEqual([I(id).status, I(id).case.managerUid, I(id).case.sponsorUid, I(id).case.contingencyPct, I(id).case.replacement.assets[0].name], ['case', 'OWNER', 'SPON', 20, 'Old nut line']); assert.ok(I(id).case.risks.length && I(id).case.milestones.length, 'the case starts filled in');
+assert.deepEqual([I(id).status, I(id).case.managerUid, I(id).case.sponsorUid, I(id).case.contingencyPct, I(id).case.replacement.assets[0].name], ['case', 'OWNER', 'SPON', 20, 'Old nut line']); assert.ok(I(id).case.risks.length, 'the case starts filled in');
 const fits = Object.fromEntries(QUESTIONS.map(([k]) => [k, 4])), judge = async (x) => { for (const u of ['ANN', 'CAT']) await ppl(u, x, 'judge', { marks: fits }); };
 
 // ----- A study before approval -----
@@ -144,7 +145,7 @@ assert.equal(R(made.requirementId).investment.kind, 'study'); assert.equal(R(mad
 // ----- The business case: the full path, because of the safety risk -----
 const lines = [{ code: 'S01-01', amount: 600_000 }, { code: 'S04-01', amount: 100_000 }, { code: 'S07-01', amount: 150_000 }, { code: 'S09-01', amount: 50_000, expense: true }, { code: 'S15-01', amount: 50_000 }], propose = (l) => [{ ...way1, lines: l }];
 assert.ok(I(id).case.proposals[0].lines.length > 15, 'a new line opens with its usual scope lines'); assert.equal(I(id).case.proposals[0].lines.find((l) => l.code === 'S01-01').amount, 900_000);
-const theCase = { drivers: ['OLD'], need: text, solution: text, outOfScope: '', risks: [{ type: 'LATE', chance: 3, effect: 4, response: 'REDUCE', action: 'Order early', owner: 'OWNER' }, { type: 'SAFE', chance: 2, effect: 5, response: 'REDUCE', action: 'Permit to work' }, { type: 'PRICE', chance: 2, effect: 2, response: 'ACCEPT' }], after: 'OWN', needItems: [need1], proposals: propose(lines), contingencyPct: 10, start: d(10), finish: d(200), milestones: [{ code: 'SERVICE', label: 'In service', date: d(190) }], sponsorUid: 'CLERK', managerUid: 'CLERK', 
+const theCase = { drivers: ['OLD'], need: text, solution: text, outOfScope: '', risks: [{ type: 'LATE', chance: 3, effect: 4, response: 'REDUCE', action: 'Order early', owner: 'OWNER' }, { type: 'SAFE', chance: 2, effect: 5, response: 'REDUCE', action: 'Permit to work' }, { type: 'PRICE', chance: 2, effect: 2, response: 'ACCEPT' }], after: 'OWN', needItems: [need1], proposals: propose(lines), contingencyPct: 10, start: d(10), finish: d(200), phases: [], sponsorUid: 'CLERK', managerUid: 'CLERK', 
     plan: { life: 10, sources: [{ code: 'cash', pct: 60 }, { code: 'loan', pct: 40, terms: { ratePct: 12, years: 5, perYear: 12 } }], reason: text }, replacement: { costs: 'department', money: 'organization', assets: [{ tag: 'AST-000077', options: [{ way: 'sell', proceeds: 80_000, removal: 10_000 }, { way: 'scrap', proceeds: 20_000, removal: 15_000 }], chosen: 'sell', reason: 'Two buyers asked for it' }] },
     optionReason: text, technical: { site: text, utilities: text, permits: text, safety: text, operation: text, feasible: 'yes' } };
 await assert.rejects(() => idea('case', 'CLERK', { id, case: theCase }), /writes the business case/);
@@ -198,9 +199,9 @@ await assert.rejects(() => ask1('OWNER', 'allocation', { id, years: [{ fy: fyNow
 const a1 = (await ask1('OWNER', 'allocation', { id, years: [{ fy: fyNow, quarters: q4(1_090_000) }] })).id; await assert.rejects(() => ask1('OWNER', 'allocation', { id, years: [{ fy: fyNow, quarters: q4(1_090_000) }] }), /already asks/);
 last = await through(a1, ['BUDG']); assert.equal(last.result.projectId, I(id).projectId);
 const pid = last.result.projectId, prj = () => get('prj_projects/' + pid); assert.deepEqual([B().allocs[pid].quarters, Q(a1).status], [q4(1_090_000), 'approved']);
-{ const p = get('prj_projects/' + pid), es = (await listDocs(r + '/prj_entries')).filter((e) => e.data.projectId === pid && e.data.type === 'raid'); assert.deepEqual([p.team.map((t) => t.uid).sort(), p.baselines.length, p.schedule.tasks.length, es.length, p.sponsorLimit, p.fundingSources, p.replaces], [['ANN', 'CAT'], 1, 1, 3, { costPct: 5, days: 14 }, ['loan'], ['AST-000077']], 'the case becomes the baseline, the team and the risk register'); }
+{ const p = get('prj_projects/' + pid), es = (await listDocs(r + '/prj_entries')).filter((e) => e.data.projectId === pid && e.data.type === 'raid'); assert.deepEqual([p.team.map((t) => t.uid).sort(), p.baselines.length, p.schedule.tasks.length, es.length, p.sponsorLimit, p.fundingSources, p.replaces], [['ANN', 'CAT'], 1, 5, 3, { costPct: 5, days: 14 }, ['loan'], ['AST-000077']], 'the case becomes the baseline, the team and the risk register'); }
 assert.equal(I(id).status, 'approved'); assert.deepEqual([prj().status, prj().phase, prj().budget.base, prj().budget.contingency, prj().sponsor.uid, prj().manager.uid], ['active', 'initiation', 1_090_000, 90_000, 'SPON', 'OWNER']);
-assert.deepEqual(prj().wbs.map((w) => [w.code, w.budget]), [['1', 700_000], ['1.1', 600_000], ['1.2', 100_000], ['2', 150_000], ['2.1', 150_000], ['3', 50_000], ['3.1', 50_000], ['4', 100_000]]);
+assert.deepEqual(prj().wbs.map((w) => [w.code, w.budget]), [['1', 100_000], ['2', 600_000], ['3', 100_000], ['4', 150_000], ['5', 50_000]]);
 await idea('open-project', 'CLERK', { id }); assert.equal((await listDocs(r + '/prj_projects')).length, 1, 'the project is opened once');
 assert.equal(await projectRoom(org, pid, ''), 900_000, 'the study is spent and the contingency is kept back');
 assert.deepEqual(await projectReady(org, pid), { released: false, assetsReady: true });
@@ -215,11 +216,11 @@ const plan = await as('plan', 'ASSET', { id: ar, classCode: cls.code, spec: [{ n
 assert.equal(plan.tags.length, 2); assert.deepEqual([get('assets/' + plan.tags[0]).status, get('assets/' + plan.tags[0]).project.id], ['planned', pid]);
 
 // ----- The package: complete, reviewed, released, one requirement for each lot -----
-const lot = (more) => ({ covers: [], wbs: '1.1', form: 'PCF-007', method: 'PPM-003', completion: d(120), scope: 'Supply as described in the specification', spec: [{ name: 'Voltage', value: '400', unit: 'V' }], tests: 'Test at the factory and on site', lines: [], requests: [], ...more });
+const lot = (more) => ({ covers: [], wbs: '2', phase: 'F1', form: 'PCF-007', method: 'PPM-003', completion: d(120), scope: 'Supply as described in the specification', spec: [{ name: 'Voltage', value: '400', unit: 'V' }], tests: 'Test at the factory and on site', lines: [], requests: [], ...more });
 const svc = (what, budget) => ({ ...study[0], requirement: what, budget, dateRequired: d(100) });
 const press = { type: 'asset', categoryCode: 'PLT', subcategoryCode: 'PUMP', source: 'description', requirement: 'Nut press', technical: '', quantity: 2, uomCode: unit.code, dateRequired: d(100), urgency: 'medium', budget: 600_000, request: 'AR-01' };
 const lots = [lot({ name: 'Nut presses', covers: ['SL1', 'SL3', 'SL5', 'SL6', 'SH4', 'SH5'], requests: ['AR-01'], lines: [press], rfp: { full: true, criteria: [{ code: 'SPEC', label: 'Meets the specification', weight: 60 }, { code: 'PLAN', label: 'Delivery plan', weight: 40 }], qualification: 'Three similar machines sold', submit: 'Drawings and test plan' } }),
-    lot({ name: 'Shipping and installation', covers: ['SL4', 'SL7', 'SI2', 'SI3', 'SI4', 'SH1', 'SH2'], wbs: '2.1', lines: [svc('Ship and install the presses', 250_000)] }), lot({ name: 'Operator training', covers: ['SH3'], wbs: '3.1', lines: [svc('Train the operators', 80_000)] })];
+    lot({ name: 'Shipping and installation', covers: ['SL4', 'SL7', 'SI2', 'SI3', 'SI4', 'SH1', 'SH2'], wbs: '4', lines: [svc('Ship and install the presses', 250_000)] }), lot({ name: 'Operator training', covers: ['SH3'], wbs: '5', lines: [svc('Train the operators', 80_000)] })];
 const notNeeded = Object.fromEntries(['DE1', 'DE2', 'DE3', 'DE4', 'SL2', 'SI1', 'SI5', 'SI6', 'SI7'].map((c) => [c, 'Not in this project']));
 await assert.rejects(() => pk('save', 'CLERK', { projectId: pid, title: 'Complete scope', lots, notNeeded }), /project team/);
 const { id: kid } = await pk('save', 'OWNER', { projectId: pid, title: 'Complete scope', lots, notNeeded: {} }), K = () => get('prj_packages/' + kid);
@@ -227,11 +228,31 @@ await assert.rejects(() => pk('act', 'OWNER', { id: kid, action: 'submit', confi
 await pk('save', 'OWNER', { projectId: pid, id: kid, title: 'Complete scope', lots: K().lots, notNeeded });
 await pk('file', 'OWNER', { id: kid, lot: 1, name: 'drawing.pdf', type: 'application/pdf', data: 'data:application/pdf;base64,JVBERi0xLjQK' });
 assert.ok((await pk('preview', 'OWNER', { id: kid, lot: 1 })).data.length > 2000);
+// ----- The phase plan: rough from the case, completed by the project manager, approved by the sponsor with the reserve -----
+await assert.rejects(() => pk('act', 'OWNER', { id: kid, action: 'submit', confirm: true }), /not approved yet/);
+const pl = (path, uid, body) => call('prj/plan/' + path, uid, body), PL = () => prj().plan, start0 = await pl('get', 'OWNER', { id: pid });
+assert.deepEqual([start0.approved, start0.own, start0.drafts[0].plan.costs.map((c) => c.total), start0.drafts[0].plan.items.length, start0.drafts[0].plan.phases[0].owner.uid], [false, pid, [100_000, 600_000, 100_000, 150_000, 50_000], 5, 'OWNER']);
+const p1 = structuredClone(start0.drafts[0].plan), F = (n) => p1.phases[n], begin = p1.phases[0].start, end = p1.phases[0].end;
+await assert.rejects(() => pl('save', 'CLERK', { id: pid, plan: p1 }), /not found|project manager/); await assert.rejects(() => pl('save', 'OWNER', { id: pid, plan: { ...p1, costs: [{ ...p1.costs[0], code: 'C99-99' }] } }), /from the list/);
+// Shipping joins the installation, and training costs more: 30,000 above the plan, taken from the reserve.
+p1.costs = p1.costs.filter((c) => c.id !== 'M3'); p1.costs.find((c) => c.id === 'M4').total = 250_000; p1.costs.find((c) => c.id === 'M5').total = 80_000; const place = { service: ['CLN', 'C1'], asset: ['PLT', 'PUMP'], material: ['FAST', 'NUT'] };
+p1.items = p1.items.filter((i) => i.milestone !== 'M3').map((i) => ({ ...i, category: place[i.kind][0], subcategory: place[i.kind][1], price: i.milestone === 'M4' ? 250_000 : i.milestone === 'M5' ? 80_000 : i.price }));
+p1.phases[0].owner = { uid: 'ANN', name: 'ANN' }; p1.activities = [{ id: 'T-001', milestone: 'M4', code: 'A14-02', name: 'Move and place equipment', parts: [{ phase: 'F1', start: begin, end: begin, amount: 300_000, progress: 0 }], after: [], owner: null }];
+let sv = await pl('save', 'OWNER', { id: pid, plan: p1 }); assert.ok(sv.gaps.some((g) => /activities of 300,000/.test(g)), 'an activity never costs more than its milestone has'); await assert.rejects(() => pl('send', 'OWNER', { draft: pid, confirm: true, note: text }), /activities of 300,000/);
+p1.activities[0].parts[0].amount = 20_000; sv = await pl('save', 'OWNER', { id: pid, plan: p1 }); assert.deepEqual([sv.gaps, sv.needs.level, sv.needs.reserve], [[], 'sponsor', 30_000]);
+assert.equal((await pl('send', 'OWNER', { draft: pid, confirm: true, note: text })).status, 'sponsor_review'); await assert.rejects(() => pl('decide', 'OWNER', { id: pid, action: 'approve', confirm: true }), /Waits for|someone else/);
+{ const row = (await reqs('SPON')).find((x) => x.source === 'plan'); assert.deepEqual([row.turn, row.kind], [true, 'Phase plan']); assert.deepEqual((await call('prj/requests/get', 'SPON', { id: pid })).actions.map((a) => a.key), ['approve', 'return']); }
+await pl('decide', 'SPON', { id: pid, action: 'return', note: text }); await assert.rejects(() => pl('send', 'SPON', { draft: pid, confirm: true, note: text }), /wrote it/); assert.equal((await pl('send', 'OWNER', { draft: pid, confirm: true, note: text })).status, 'sponsor_review');
+await pl('decide', 'SPON', { id: pid, action: 'approve', confirm: true }); assert.deepEqual([PL().rev, prj().wbs.map((w) => [w.code, w.budget]), PL().phases[0].owner.status, prj().baselines.length], [1, [['1', 100_000], ['2', 600_000], ['4', 250_000], ['5', 80_000]], 'asked', 2]);
+await assert.rejects(() => pk('act', 'OWNER', { id: kid, action: 'submit', confirm: true }), /ANN has not accepted/);
+await assert.rejects(() => pl('act', 'BEN', { id: pid, phase: 'F1', action: 'accept', confirm: true }), /not found|Waits for/); await pl('act', 'ANN', { id: pid, phase: 'F1', action: 'accept', confirm: true }); assert.equal(PL().phases[0].owner.manager.status, 'asked'); await pl('act', 'HEAD', { id: pid, phase: 'F1', action: 'accept', confirm: true }); assert.equal(PL().phases[0].owner.manager.status, 'accepted');
+// What the plan does not carry is not bought.
+{ const other = K().lots; await pk('save', 'OWNER', { projectId: pid, id: kid, title: 'Complete scope', lots: other.map((l) => (l.no === 3 ? { ...l, lines: [{ ...l.lines[0], budget: 90_000 }] } : l)), notNeeded }); await assert.rejects(() => pk('act', 'OWNER', { id: kid, action: 'submit', confirm: true }), /needs 90,000 and .* has 80,000 left/);
+  await pk('save', 'OWNER', { projectId: pid, id: kid, title: 'Complete scope', lots: other.map((l) => (l.no === 3 ? { ...l, wbs: '1' } : l)), notNeeded }); await pk('save', 'OWNER', { projectId: pid, id: kid, title: 'Complete scope', lots: other, notNeeded }); }
 await pk('act', 'OWNER', { id: kid, action: 'submit', confirm: true });
 await assert.rejects(() => pk('act', 'OWNER', { id: kid, action: 'technical_ok', confirm: true, note: text }), /technical reviewer/); await assert.rejects(() => pk('act', 'SPON', { id: kid, action: 'release', confirm: true }), /technical reviewer/);
 await assert.rejects(() => as('plan', 'ASSET', { id: ar, spec: [], notes: text }), /no longer changes/);
 await pk('act', 'TECH', { id: kid, action: 'technical_ok', confirm: true, note: text });
-await assert.rejects(() => pk('act', 'SPON', { id: kid, action: 'release', confirm: true }), /30,000 of the approved contingency/);
 const out = await pk('act', 'SPON', { id: kid, action: 'release', confirm: true, contingency: true });
 assert.deepEqual([out.sent.length, out.problems], [3, []]); assert.equal(K().status, 'released'); assert.equal(await projectRoom(org, pid, ''), 0);
 const main = R(out.sent[0]); assert.deepEqual([main.status, main.source, main.investment.package, main.lines[0].investment.assets, main.attachments.length, main.rfpDraft.criteria.length], ['approved', 'project', kid, plan.tags, 2, 2]);
@@ -266,8 +287,31 @@ assert.equal(j.lines.map((l) => `${l.side}${l.glCode}:${l.amount}`).sort().join(
 assert.deepEqual((await listDocs(r + '/ast_records')).map((x) => [x.data.assetTag === plan.tags[0], x.data.status, x.data.data.cost]).sort(), [[false, 'approved', 420_000], [false, 'superseded', 300_000], [true, 'approved', 420_000], [true, 'superseded', 300_000]]);
 await assert.rejects(() => cost('prepare', 'FIN', { note: text, rows: view.costs.map((c) => ({ key: c.key, way: 'share' })) }), /no cost to share/);
 
+// ----- Phases at work: steps read from the purchases, progress, changes with the right approver, closing -----
+{ const st = await call('prj/steps', 'OWNER', {}); assert.deepEqual(st.buys.map((b) => [b.step, b.phaseName, b.milestoneName, b.amount]).sort((a, b) => b[3] - a[3]), [['invoiced', PL().phases[0].name, 'Equipment and machinery', 600_000], ['invoiced', PL().phases[0].name, 'Installation', 240_000], ['invoiced', PL().phases[0].name, 'People and training', 80_000]]);
+  const ph = st.phases.find((f) => f.project === pid), po1 = ph.controls.find((k) => k.step === 'po_ok'); assert.deepEqual([ph.ordered, ph.paid, po1.done, po1.count, ph.controls.find((k) => k.step === 'paid').done], [920_000, 0, true, 3, false]); assert.equal(st.steps.find((x) => x.project === pid).name, 'Initiation complete'); assert.equal((await call('prj/steps', 'BUYER', {}).catch(() => ({ buys: [] }))).buys.length, 0, 'others see no project');
+  await assert.rejects(() => pl('act', 'OWNER', { id: pid, phase: 'F1', action: 'progress', item: 'M4', progress: 10 }), /comes from its activities/); await pl('act', 'ANN', { id: pid, phase: 'F1', action: 'progress', item: 'T-001', progress: 100 }); await assert.rejects(() => pl('act', 'CLERK', { id: pid, phase: 'F1', action: 'progress', item: 'T-001', progress: 50 }), /responsible|not found/);
+  assert.deepEqual([prj().schedule.tasks.find((t) => t.id === 'T-001').progress, PL().rev], [100, 1]);
+  // The person responsible moves money inside the phase: the project manager confirms. Outside the phase: refused.
+  const own = structuredClone(PL()); own.costs.find((c) => c.id === 'M1').total -= 20_000; own.costs.find((c) => c.id === 'M5').total += 20_000; own.items.find((i) => i.milestone === 'M1').price -= 20_000;
+  await assert.rejects(() => pl('save', 'ANN', { id: pid, phase: 'F1', plan: { ...own, phases: [{ ...own.phases[0], end: d(150) }] } }), /only that phase/);
+  assert.equal((await pl('save', 'ANN', { id: pid, phase: 'F1', plan: own })).needs.level, 'lead'); assert.equal((await pl('send', 'ANN', { draft: pid + '__F1', confirm: true, note: text })).status, 'lead_review'); await assert.rejects(() => pl('decide', 'ANN', { id: pid + '__F1', action: 'approve', confirm: true }), /project manager/); await pl('decide', 'OWNER', { id: pid + '__F1', action: 'approve', confirm: true });
+  assert.deepEqual([PL().rev, prj().wbs.find((w) => w.code === '5').budget, PL().activities[0].parts[0].progress], [2, 100_000, 100]);
+  // A second phase above the budget: the sponsor, then the chart of authority, and the project budget grows by exactly that.
+  const two = structuredClone(PL()), a = two.phases[0]; two.phases.push({ ...a, id: 'F2', name: 'Second year', owner: { uid: 'CAT', name: 'CAT' }, start: d(150), end: d(260) }); two.costs.push({ id: 'M6', category: 'C11', code: 'C11-01', name: 'Machine guards', total: 250_000, how: 'pct', parts: [{ phase: 'F1', pct: 40, start: a.start, end: a.end }, { phase: 'F2', pct: 60, start: d(150), end: d(200) }] }); two.controls.push({ id: 'K90', phase: 'F2', code: 'K05-06', name: 'x' });
+  const s2 = await pl('save', 'OWNER', { id: pid, plan: two }); assert.deepEqual([s2.gaps, s2.needs.level, s2.needs.over, s2.notes.some((x) => /overlap/.test(x))], [[], 'authority', 250_000, true]); await pl('send', 'OWNER', { draft: pid, confirm: true, note: text }); assert.equal((await pl('decide', 'SPON', { id: pid, action: 'approve', confirm: true })).status, 'authority');
+  await assert.rejects(() => pl('decide', 'HEAD', { id: pid, action: 'approve', confirm: true }), /approved by|not found/); for (const u of ['SPON', 'BOSS']) if (get('prj_plans/' + pid).status === 'authority') await pl('decide', u, { id: pid, action: 'approve', confirm: true });
+  assert.deepEqual([PL().rev, PL().phases.length, PL().costs.find((c) => c.id === 'M6').parts.map((q) => q.amount), PL().phases[1].owner.status, (await projectRooms(org, pid)).working], [3, 2, [100_000, 150_000], 'asked', 1_180_000]);
+  // A person responsible for a phase finds it and accepts it without any right to projects.
+  { const { rows } = await call('prj/requests/list', 'CAT', {}), row = rows.find((x) => x.source === 'phase'); assert.deepEqual([row.turn, row.link], [true, 'prj_ideas/' + pid]); assert.equal((await pl('get', 'CAT', { id: pid })).answer.F2.mine, true); await assert.rejects(() => pl('get', 'BEN', { id: pid })); }
+  // An order above the money of its milestone waits, and an item without a group is asked for.
+  const { needPlanPrice } = await import('../../backend/prjPlan.ts'), dear = { id: 'PO00000001-V1', data: { ...get('procurement_orders/PO00000001-V1'), baseTotal: 700_000, total: 700_000, lines: [{ ...get('procurement_orders/PO00000001-V1').lines[0], total: 700_000 }] } }; await assert.rejects(() => needPlanPrice(org, 'KES', dear), /needs 700,000 and .* has 600,000 left/); await needPlanPrice(org, 'KES', { ...dear, data: get('procurement_orders/PO00000001-V1') });
+  await pl('ask', 'OWNER', { project: pid, item: 'I1', name: 'Robot dog', what: 'A group for inspection robots' }); await assert.rejects(() => pl('ask', 'OWNER', { action: 'answer', id: pid + '__I1', note: text }), /setup/);
+  // Closing: refused while work or purchases are open.
+  await assert.rejects(() => pl('act', 'ANN', { id: pid, phase: 'F1', action: 'ask_close', note: text, confirm: true }), /not received and paid/); await assert.rejects(() => call('prj/action', 'OWNER', { id: pid, action: 'request_gate', confirmed: true, control: PL().controls.find((k) => k.check === 'sourcing').id }), /Every step|Not ready/); }
+
 // ----- Each step reaches the right people, and a tester alone makes test records only -----
-for (const k of ['prj.idea', 'prj.package', 'prj.asset_request', 'prj.cost_share']) assert.ok(ADAPTERS.some((a) => a.key === k), k);
+for (const k of ['prj.plan', 'prj.phase', 'prj.group', 'prj.idea', 'prj.package', 'prj.asset_request', 'prj.cost_share']) assert.ok(ADAPTERS.some((a) => a.key === k), k);
 await lists('LEAD', { action: 'rule', remove: true, version: (await lists('CLERK')).version, rule: { nodeId: 'LE01' }, note: text });
 const solo = (await idea('save', 'TESTER', { idea: { ...raw, title: 'A trial of the process', proposals: [{ ...way1, rough: 1000 }], risks: [] } })).id; assert.equal(I(solo).testRecord, true);
 await act('TESTER', solo, 'submit'); await act('TESTER', solo, 'head_confirm'); await act('TESTER', solo, 'score', { marks, note: text }); await act('TESTER', solo, 'promote');
@@ -293,7 +337,7 @@ const homeView = await bud('home', 'BUDG'); assert.deepEqual([homeView.projects.
 assert.equal((await projectRooms(org, pid)).hasBudget, true);
 // Next year: its money can be taken early, a shift needs the owner of the money, and the year is closed by the rule.
 await through((await ask1('BUDG', 'total', { amount: 20_000, reserve: 0, currency: 'USD', rates: { KES: 100 } }, { fy: fyNow + 1 })).id, ['FIN']);
-const spare = 'PRJ_' + fyNow + '_000777'; seed(r + '/prj_projects/' + spare, { ...prj(), name: 'Older project', source: {}, studyIdea: '', wbs: [], funding: null, budget: { base: 300_000, contingency: 0 } });
+const spare = 'PRJ_' + fyNow + '_000777'; seed(r + '/prj_projects/' + spare, { ...prj(), name: 'Older project', source: {}, studyIdea: '', studyCost: 0, plan: null, planNeeded: false, wbs: [], funding: null, budget: { base: 300_000, contingency: 0 } });
 assert.deepEqual((await bud('home', 'BUDG')).toFund.map((x) => x.id), [spare]); await assert.rejects(() => pk('act', 'OWNER', { id: kid, action: 'submit', confirm: true }));
 assert.equal((await projectRooms(org, spare)).funded, 0, 'an open project without budget buys nothing new');
 await through((await ask1('BUDG', 'allocation', { id: spare, years: [{ fy: fyNow, quarters: q4(100_000) }, { fy: fyNow + 1, quarters: [200_000, 0, 0, 0] }] })).id); assert.equal((await projectRooms(org, spare)).funded, 100_000);

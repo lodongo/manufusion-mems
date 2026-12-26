@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { CalendarRange, ChevronRight, ClipboardList, Coins, FileQuestion, Gauge, ListChecks, ListTree, Plus, Ruler, Scale, ShieldCheck, Trash2, UserCog, Users, UsersRound, Wallet } from 'lucide-react';
+import { CalendarRange, ChevronRight, ClipboardList, Coins, FileQuestion, Flag, Gauge, ListChecks, ListTree, MessageCircleQuestion, Plus, Ruler, Scale, ShieldCheck, Trash2, UserCog, Users, UsersRound, Wallet } from 'lucide-react';
 import { callBackend } from '../../lib/backend';
 import { navigate } from '../../lib/route';
 import { Alert, Field, SearchField, SelectField } from '../../components/ui';
@@ -11,7 +11,8 @@ import { DEFAULT_CONTRACTOR_WEIGHTS, DEFAULT_WEIGHTS } from '../../../backend/pr
 import { EQUIPMENT, GROUPS, readRules, type IdeaRules } from '../../shared/projectIdeas';
 import { MODELS, readFinanceRules, wacc, type FinanceRules } from '../../shared/projectFinance';
 import { LIST_LABEL, type ListKey, type TeamRules } from '../../shared/projectSetup';
-import { LISTS, LIST_NAMES, categoriesOf, type Entry, type ListName, type Lists, type QuoteRule } from '../../shared/projectItems';
+import type { Must } from '../../shared/projectPlan';
+import { KINDS_OF, LISTS, LIST_NAMES, categoriesOf, type Entry, type ListName, type Lists, type QuoteRule } from '../../shared/projectItems';
 import { TermsSheet } from './MoneyPlan';
 import BudgetSetup from './BudgetSetup';
 import { EntryFields } from './EntryFields';
@@ -24,12 +25,12 @@ import type { Ref } from './Ideas';
 const BASE = 'organization_home/prj_setup';
 const short = (n: number) => (n >= 1e9 ? `${+(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `${+(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${+(n / 1e3).toFixed(1)}K` : String(n)), code = () => `X${Date.now().toString(36).slice(-6).toUpperCase()}`, whole = (v: string) => Number(v.replace(/\D/g, '')) || 0, dec = (v: string) => Number(v.replace(/[^\d.]/g, '')) || 0;
 interface FinData { rules: FinanceRules; version: number; byName: string; currency: string; canSave: boolean }
-interface ListData { lists: Lists; own: Lists; off: Record<ListName, string[]>; rules: QuoteRule[]; version: number; mine: { setup: boolean; all: boolean; ids: string[] } }
-type Part = 'size' | 'committee' | 'scope' | 'leads' | 'team' | 'roles' | 'changes' | 'masters' | 'quotes' | 'lists' | 'rates' | 'ways' | 'year' | 'scores';
+interface ListData { lists: Lists; own: Lists; off: Record<ListName, string[]>; rules: QuoteRule[]; must: Must[]; version: number; mine: { setup: boolean; all: boolean; ids: string[] } }
+type Part = 'size' | 'committee' | 'scope' | 'leads' | 'team' | 'roles' | 'changes' | 'masters' | 'must' | 'groups' | 'quotes' | 'lists' | 'rates' | 'ways' | 'year' | 'scores';
 const RULES: Part[] = ['size', 'committee', 'scope', 'leads', 'team', 'roles', 'changes', 'lists'];
 
 export default function SetupHub({ part, onBack }: { part?: string; onBack?: () => void }) {
-    const ref = useLoad(() => callBackend<Ref>('/api/org/prj/ideas/reference'), []), fin = useLoad(() => callBackend<FinData>('/api/org/prj/finance/settings/get'), []), own = useLoad(() => callBackend<ListData>('/api/org/prj/lists/get', { setup: true }), []), [notice, setNotice] = useState('');
+    const ref = useLoad(() => callBackend<Ref>('/api/org/prj/ideas/reference'), []), fin = useLoad(() => callBackend<FinData>('/api/org/prj/finance/settings/get'), []), own = useLoad(() => callBackend<ListData>('/api/org/prj/lists/get', { setup: true }), []), asks = useLoad(() => callBackend<{ rows: AskRow[] }>('/api/org/prj/plan/ask', { action: 'list' }), []), [notice, setNotice] = useState('');
     const r = ref.data, f = fin.data, l = own.data, error = ref.error || own.error;
     if (error) return <Screen title='Projects setup'><Alert tone='error'>{error}</Alert></Screen>;
     if (!r || !l || (!f && !fin.error)) return <Spinner />;
@@ -38,15 +39,18 @@ export default function SetupHub({ part, onBack }: { part?: string; onBack?: () 
     const groups: Array<{ title: string; items: Array<{ key: Part; icon: typeof Ruler; title: string; now: string; warn?: boolean }> }> = [
         { title: 'The way to a project', items: [{ key: 'size', icon: Ruler, title: 'Project sizes', now: `Small to ${short(r.rules.smallMax)}, large from ${short(r.rules.largeFrom)}` }, { key: 'committee', icon: Scale, title: 'Committee', now: `${r.rules.quorum} scores, ${r.rules.criteria.length} criteria, pass at ${r.rules.passMark}%` }, { key: 'changes', icon: ShieldCheck, title: 'Changes by the sponsor', now: `Up to ${t.sponsorCostPct}% and ${t.sponsorDays} days` }] },
         { title: 'People', items: [{ key: 'leads', icon: UserCog, title: 'All projects manager', now: t.leads.length ? `Set for ${t.leads.length} level${t.leads.length === 1 ? '' : 's'}` : 'Not set', warn: !t.leads.length }, { key: 'team', icon: Users, title: 'Team', now: `${t.minTeam.small}, ${t.minTeam.medium}, ${t.minTeam.large} people by size` }, { key: 'roles', icon: UsersRound, title: 'Team roles', now: `${t.roles.filter((x) => x.active).length} in use` }] },
-        { title: 'Business case', items: [{ key: 'masters', icon: ListTree, title: 'Needs, proposals, scope lines', now: `${on('needs')}, ${on('proposals')} and ${on('scope')} in use` }, { key: 'quotes', icon: FileQuestion, title: 'Budgetary quotes', now: l.rules.length ? `${l.rules.length} rule${l.rules.length === 1 ? '' : 's'}, collected by ${t.quotesBy === 'team' ? 'the team' : 'Procurement'}` : 'Estimates are enough', warn: !l.rules.length }, { key: 'lists', icon: ListChecks, title: 'Other lists', now: 'Risks, assumptions, milestones' }, { key: 'scope', icon: ClipboardList, title: 'Parts of a project', now: `${r.rules.scope.filter((x) => x.active).length} in use` }] },
+        { title: 'Business case', items: [{ key: 'masters', icon: ListTree, title: 'Project lists', now: `${LIST_NAMES.reduce((a, x) => a + on(x), 0)} entries in ${LIST_NAMES.length} lists` }, { key: 'quotes', icon: FileQuestion, title: 'Budgetary quotes', now: l.rules.length ? `${l.rules.length} rule${l.rules.length === 1 ? '' : 's'}, collected by ${t.quotesBy === 'team' ? 'the team' : 'Procurement'}` : 'Estimates are enough', warn: !l.rules.length }, { key: 'lists', icon: ListChecks, title: 'Other lists', now: 'Risks and assumptions' }, { key: 'scope', icon: ClipboardList, title: 'Parts of a project', now: `${r.rules.scope.filter((x) => x.active).length} in use` }] },
+        { title: 'Phases and milestones', items: [{ key: 'must', icon: Flag, title: 'Compulsory milestones', now: l.must.length ? `${l.must.length} asked for` : 'None' }, { key: 'groups', icon: MessageCircleQuestion, title: 'Missing groups', now: asks.data ? `${asks.data.rows.filter((x) => x.status === 'open').length} to answer` : '', warn: !!asks.data?.rows.some((x) => x.status === 'open') }] },
         { title: 'Money', items: [{ key: 'year', icon: CalendarRange, title: 'Budget year', now: 'Start, year end, reserve' }, ...(f ? [{ key: 'rates' as Part, icon: Coins, title: 'Rates', now: f.rules.confirmed ? `Cost of money ${wacc(f.rules)}%` : 'Not confirmed by Finance', warn: !f.rules.confirmed }, { key: 'ways' as Part, icon: Wallet, title: 'Ways to pay', now: `${f.rules.on.length} of ${MODELS.length} allowed` }] : [])] },
         { title: 'Performance', items: [{ key: 'scores', icon: Gauge, title: 'Scorecards', now: 'Weights for projects and contractors' }] },
     ];
     const all = groups.flatMap((g) => g.items), at = all.find((x) => x.key === part);
     if (at) {
-        const back = () => { setNotice(''); if (onBack) onBack(); else navigate(BASE); }, done = (m: string) => { setNotice(m); ref.reload(); fin.reload(); own.reload(); forgetLists(); };
+        const back = () => { setNotice(''); if (onBack) onBack(); else navigate(BASE); }, done = (m: string) => { setNotice(m); ref.reload(); fin.reload(); own.reload(); asks.reload(); forgetLists(); };
         const page = (body: ReactNode, actions?: ReactNode) => <Screen title={at.title} onBack={back} actions={actions}>{notice && <Alert tone='success'>{notice}</Alert>}{body}</Screen>;
         if (at.key === 'masters') return page(<Masters d={l} done={done} />);
+        if (at.key === 'must') return setup ? <MustPage key={l.version} d={l} back={back} notice={notice} done={done} /> : page(null);
+        if (at.key === 'groups') return page(<GroupAsks rows={asks.data?.rows ?? []} done={done} />);
         if (at.key === 'quotes') return <Quotes key={`${l.version}.${r.version}`} d={l} r={r} setup={setup} back={back} notice={notice} done={done} />;
         if (!setup) return page(<Alert tone='info'>Setup needs the Project Management Administrator right.</Alert>);
         if (RULES.includes(at.key)) return <Rules key={`${r.version}.${at.key}`} r={r} part={at.key} title={at.title} back={back} notice={notice} done={done} />;
@@ -109,7 +113,7 @@ function Finance({ d, part, title, back, notice, done }: PageProps & { d: FinDat
     </Screen>;
 }
 
-// ----- Needs, proposals and scope lines -----
+// ----- The lists of projects -----
 
 const blankEntry = (category: string): Entry => ({ code: '', category, name: '', description: '', attrs: {}, active: true, local: true });
 function Masters({ d, done }: { d: ListData; done: (m: string) => void }) {
@@ -124,6 +128,33 @@ function Masters({ d, done }: { d: ListData; done: (m: string) => void }) {
             : <Section title={find ? `Found ${rows.length}` : at?.name ?? ''} right={!find ? <Button variant='secondary' onClick={() => setCat('')}>All categories</Button> : undefined}>{at && !find && <p className='text-sm text-soft'>{at.description}</p>}<ul className='divide-y divide-line'>{rows.slice(0, 100).map((x) => <Line key={x.code} title={x.name} sub={`${x.code}${x.local ? ', own' : ''}. ${x.description}`} onOpen={x.local ? () => setEdit(x) : undefined} on={x.active} locked={busy} onToggle={sw(x)} />)}</ul>{at && !find && <Button variant='secondary' onClick={() => setEdit(blankEntry(cat))}><Plus className='h-4 w-4' /> Own entry</Button>}</Section>}
         {edit && <Sheet title={edit.code || (edit.category ? 'Own entry' : 'Own category')} onClose={() => setEdit(null)} footer={<Button className='w-full' busy={busy} disabled={edit.name.trim().length < 3 || edit.description.trim().length < 5} onClick={() => void send({ action: 'own', entry: edit }, 'Saved.')}>Save</Button>}>{problem && <Alert tone='error'>{problem}</Alert>}<EntryFields list={list} value={edit} base={!edit.category} category={all.find((x) => x.code === edit.category)} onChange={(p) => setEdit({ ...edit, ...p })} /><p className='text-xs text-soft'>Only your organization sees it.</p></Sheet>}
     </>;
+}
+
+// ----- Milestones that a kind or size of project must have -----
+
+function MustPage({ d, back, notice, done }: { d: ListData; back: () => void; notice: string; done: (m: string) => void }) {
+    const [f, setF] = useState<Must[]>(d.must), [edit, setEdit] = useState<Must | null>(null), [list, setList] = useState<'costs' | 'controls'>('costs'), confirm = useConfirm(), name = (x: Must) => d.lists[x.list].find((e) => e.code === x.code)?.name ?? x.code, KIND = KINDS_OF as Record<string, string>, flip = (l: string[], v: string) => (l.includes(v) ? l.filter((x) => x !== v) : [...l, v]), chip = (on: boolean) => `min-h-11 rounded-full border px-3 text-sm ${on ? 'border-brand bg-brand text-onbrand' : 'border-line text-ink'}`;
+    const [cat, setCat] = useState('');
+    return <Screen title='Compulsory milestones' onBack={back} actions={<Button disabled={JSON.stringify(f) === JSON.stringify(d.must)} onClick={() => confirm.ask({ title: 'Save the compulsory milestones', message: 'New plans start with them. Leaving one out needs the sponsor.', confirmLabel: 'Save', reason: { label: 'Reason', minLength: 10, placeholder: '' } }, async (note) => { await callBackend('/api/org/prj/lists/save', { action: 'must', version: d.version, must: f, note }); done('Saved.'); })}>Save</Button>}>
+        {notice && <Alert tone='success'>{notice}</Alert>}
+        <Segmented label='Kind of milestone' value={list} onChange={setList} options={[{ value: 'costs', label: 'With cost', count: f.filter((x) => x.list === 'costs').length }, { value: 'controls', label: 'Steps', count: f.filter((x) => x.list === 'controls').length }]} />
+        <Section title='Asked for'><ul className='divide-y divide-line'>{f.filter((x) => x.list === list).map((x) => <Line key={x.code} title={name(x)} sub={[x.kinds.length ? x.kinds.map((k) => KIND[k] ?? k).join(', ') : 'Every kind of project', x.sizes.length ? x.sizes.join(', ') : 'every size'].join('. ')} onOpen={() => { setEdit(x); setCat(d.lists[x.list].find((e) => e.code === x.code)?.category || x.code); }} right={<ChevronRight className='h-4 w-4 shrink-0 text-muted' />} />)}</ul>{!f.some((x) => x.list === list) && <p className='text-sm text-soft'>None yet.</p>}<Button variant='secondary' onClick={() => { setCat(''); setEdit({ list, code: '', kinds: [], sizes: [] }); }}><Plus className='h-4 w-4' /> Milestone</Button></Section>
+        {edit && <Sheet title={edit.code ? name(edit) : 'Compulsory milestone'} onClose={() => setEdit(null)} footer={<>{f.some((x) => x.list === edit.list && x.code === edit.code) && <Drop label='Remove' onClick={() => { setF(f.filter((x) => !(x.list === edit.list && x.code === edit.code))); setEdit(null); }} />}<Button className='flex-1' disabled={!edit.code} onClick={() => { setF([...f.filter((x) => !(x.list === edit.list && x.code === edit.code)), edit]); setEdit(null); }}>Apply</Button></>}>
+            <SelectField label='Group *' value={cat} onChange={(e) => { setCat(e.target.value); setEdit({ ...edit, code: edit.list === 'costs' ? e.target.value : '' }); }}><option value=''>Choose</option>{categoriesOf(d.lists[edit.list], cat).map((x) => <option key={x.code} value={x.code}>{x.name}</option>)}</SelectField>
+            <SelectField label={edit.list === 'costs' ? 'Milestone' : 'Milestone *'} disabled={!cat} value={edit.code === cat ? '' : edit.code} onChange={(e) => setEdit({ ...edit, code: e.target.value || (edit.list === 'costs' ? cat : '') })}><option value=''>{edit.list === 'costs' ? 'Any of this group' : 'Choose'}</option>{d.lists[edit.list].filter((x) => x.category === cat && x.active).map((x) => <option key={x.code} value={x.code}>{x.name}</option>)}</SelectField>
+            <div><p className='mb-2 text-sm text-ink'>Kinds of project <span className='text-soft'>(none chosen means all)</span></p><div className='flex flex-wrap gap-2'>{Object.entries(KIND).map(([k, v]) => <button key={k} type='button' aria-pressed={edit.kinds.includes(k)} className={chip(edit.kinds.includes(k))} onClick={() => setEdit({ ...edit, kinds: flip(edit.kinds, k) })}>{v}</button>)}</div></div>
+            <div><p className='mb-2 text-sm text-ink'>Sizes <span className='text-soft'>(none chosen means all)</span></p><div className='flex flex-wrap gap-2'>{['small', 'medium', 'large'].map((k) => <button key={k} type='button' aria-pressed={edit.sizes.includes(k)} className={chip(edit.sizes.includes(k))} onClick={() => setEdit({ ...edit, sizes: flip(edit.sizes, k) })}>{k[0].toUpperCase() + k.slice(1)}</button>)}</div></div>
+        </Sheet>}{confirm.sheet}
+    </Screen>;
+}
+
+// ----- Items that found no group -----
+
+interface AskRow { id: string; project: string; projectName: string; name: string; what: string; status: string; byName: string; answer: string; at: string }
+function GroupAsks({ rows, done }: { rows: AskRow[]; done: (m: string) => void }) {
+    const confirm = useConfirm(), open = rows.filter((x) => x.status === 'open'), rest = rows.filter((x) => x.status !== 'open');
+    return <><p className='text-sm text-soft'>Add the group in Project lists or in Procurement setup, or say which one to use. The project then places the item.</p><Section title={`To answer (${open.length})`}><ul className='divide-y divide-line'>{open.map((x) => <li key={x.id} className='space-y-2 py-2 text-sm'><p className='break-words font-semibold text-ink'>{x.name}</p><p className='break-words text-ink'>{x.what}</p><p className='text-xs text-soft'>{x.projectName}, {x.byName}, {new Date(x.at).toLocaleDateString()}</p><Button variant='secondary' onClick={() => confirm.ask({ title: 'Answer', message: x.what, confirmLabel: 'Send', reason: { label: 'Which group should they use?', minLength: 10, placeholder: '' } }, async (note) => { await callBackend('/api/org/prj/plan/ask', { action: 'answer', id: x.id, note }); done('Answered.'); })}>Answer</Button></li>)}</ul>{!open.length && <p className='text-sm text-soft'>Nothing to answer.</p>}</Section>
+        {rest.length > 0 && <Section title='Answered'><ul className='divide-y divide-line'>{rest.slice(0, 50).map((x) => <li key={x.id} className='py-2 text-sm'><p className='break-words font-semibold text-ink'>{x.name}</p><p className='break-words text-soft'>{x.answer}</p></li>)}</ul></Section>}{confirm.sheet}</>;
 }
 
 // ----- When a scope line needs a quote -----

@@ -171,7 +171,7 @@ export function budgetView(p: Obj, all: Entry[]) {
     const contracts = all.filter((e) => e.type === 'contract');
     const views = contracts.filter((c) => LIVE_CONTRACT.includes(c.status)).map((c) => contractView(c, all));
     // Studies bought before approval are part of the approved budget and are spent already.
-    const study = arr(p.wbs).filter((w) => s(p.studyIdea) && s(w.name) === 'Studies before approval').reduce((a, w) => a + n(w.budget), 0);
+    const study = n(p.studyCost) > 0 ? n(p.studyCost) : arr(p.wbs).filter((w) => s(p.studyIdea) && s(w.name) === 'Studies before approval').reduce((a, w) => a + n(w.budget), 0);
     const otherActual = r2(study + all.filter((e) => e.type === 'cost' && e.status === 'posted').reduce((a, e) => a + n(e.data.amount), 0));
     const committed = r2(views.reduce((a, v) => a + v.revisedSum, 0));
     const actual = r2(views.reduce((a, v) => a + v.grossCertified, 0) + otherActual);
@@ -357,11 +357,11 @@ export function cleanTender(raw: unknown, lists: PrjLists, wbs: Set<string>) {
 
 export interface GateCheck { code: string; label: string; ok: boolean; /** A small project may pass without it. */ required: boolean }
 export function gateChecks(p: Obj, all: Entry[], lists: PrjLists, today: string): GateCheck[] {
-    const phase = s(p.phase);
+    const phase = s(p.phase), at = s(p.planPhase), key = at ? `${phase}@${at}` : phase;
     const ch = obj(p.charter), tasks = arr(obj(p.schedule).tasks), wbs = arr(p.wbs);
     const has = (t: string, st: string[]) => all.some((e) => e.type === t && st.includes(e.status));
     const certIssued = (re: RegExp) => all.some((e) => e.type === 'certificate' && e.status === 'issued' && re.test(lists.prjCertificates.find((x) => x.code === s(e.data.certType))?.label ?? ''));
-    const scorecard = (kind: string) => all.some((e) => e.type === 'scorecard' && e.status === 'confirmed' && s(e.data.kind) === kind && s(e.data.phase) === phase);
+    const scorecard = (kind: string) => all.some((e) => e.type === 'scorecard' && e.status === 'confirmed' && s(e.data.kind) === kind && s(e.data.phase) === phase && (!at || !s(e.data.planPhase) || s(e.data.planPhase) === at));
     const q = qualityStats(all);
     const c: GateCheck[] = [];
     const method = asMethod(p.method), size = s(p.size) || 'large', buys = p.assets === true || p.released === true || p.buys === true || method === 'phases';
@@ -370,7 +370,7 @@ export function gateChecks(p: Obj, all: Entry[], lists: PrjLists, today: string)
         if (p.funded !== undefined) add('funded', 'Budget allocated in the yearly project budget', p.funded === true);
         add('charter', 'Charter complete: objectives, scope, success criteria', s(ch.objectives).length >= 20 && s(ch.scope).length >= 20 && s(ch.successCriteria).length >= 10);
         add('team', 'Sponsor and project manager assigned', !!s(obj(p.sponsor).uid) && !!s(obj(p.manager).uid));
-        add('wbs', 'Work breakdown structure with budgets', wbs.length > 0 && wbs.some((w) => n(w.budget) > 0));
+        add('wbs', 'Phases, milestones and their money approved', p.planNeeded === true ? !!obj(p.plan).rev : wbs.length > 0 && wbs.some((w) => n(w.budget) > 0));
         if (p.released !== undefined) add('package', 'Complete scope package with Procurement', p.released === true);
     }
     if (phase === 'sourcing') add('sourced', 'A purchase recommended for award, or a contract signed', p.sourced === true || all.some((e) => (e.type === 'tender' && ['recommended', 'pending_approval', 'awarded'].includes(e.status)) || (e.type === 'contract' && ['pending_approval', 'active'].includes(e.status))));
@@ -386,7 +386,7 @@ export function gateChecks(p: Obj, all: Entry[], lists: PrjLists, today: string)
         add('induction', 'Site induction recorded', all.some((e) => e.type === 'training' && s(e.data.kind) === 'induction'));
     }
     if (phase === 'execution') {
-        if (method !== 'sprints') add('progress', 'All tasks complete', tasks.length > 0 && tasks.every((t) => n(t.progress) >= 100));
+        if (method !== 'sprints') add('progress', 'All work of the phase complete', p.phaseDone !== undefined ? p.phaseDone === true : tasks.length > 0 && tasks.every((t) => n(t.progress) >= 100));
         if (method !== 'phases') { const items = readAgile(p.agile).items; add('backlog', 'Every work item done', items.length > 0 && items.every((x) => x.status === 'done')); }
         add('ncr', 'No open major or critical non-conformance', q.ncrMajorOpen === 0);
         add('score', 'Gate scorecard confirmed', scorecard('gate'));
@@ -408,7 +408,7 @@ export function gateChecks(p: Obj, all: Entry[], lists: PrjLists, today: string)
         add('lessons', 'Lessons learned recorded', all.some((e) => e.type === 'lesson'));
         add('pir', 'Post-implementation review scorecard confirmed', all.some((e) => e.type === 'scorecard' && e.status === 'confirmed' && s(e.data.kind) === 'pir'));
     }
-    const ticks = obj(obj(p.checklist)[phase]);
+    const ticks = obj(obj(p.checklist)[key] ?? obj(p.checklist)[phase]);
     for (const d of usable(lists.prjPhaseDeliverables).filter((x) => x.category === phaseCode(phase))) add(d.code, d.label, obj(ticks[d.code]).done === true);
     void today;
     return c;

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
+import { navigate } from '../../lib/route';
 import { Screen } from '../../components/screen';
 import { Alert } from '../../components/ui';
 import RichTable, { type Column } from '../../components/RichTable';
@@ -7,8 +8,9 @@ import { Spinner, useLoad } from '../../admin/kit';
 import { Panel, money } from '../astPlanning/common';
 import { PROJECT_STATUSES } from '../../../backend/prjSpec';
 import ProjectView, { ProjectStatus } from './ProjectView';
-import { PortfolioDashboard } from './Dashboards';
+import { PortfolioDashboard } from './ProjectDashboards';
 import Ideas from './Ideas';
+import PhasePlan from './PhasePlan';
 import SetupHub from './SetupHub';
 import Requests from './Requests';
 import Budget from './Budget';
@@ -19,6 +21,7 @@ import { loadProjects, loadReference, phaseName, prjCall, type Reference, type R
 // Project Management (PRJ): the module's submodules. prj_projects = register and projects; prj_performance = project
 // manager and contractor performance across projects; prj_setup = scorecard weights.
 
+const PROJECT = /^PRJ_\d{4}_\d{6}$/;
 
 export default function ProjectManagement({ submodule, selected }: { submodule: string; selected?: string }) {
     // Every employee may raise an idea, so this page asks for no right to projects.
@@ -26,12 +29,13 @@ export default function ProjectManagement({ submodule, selected }: { submodule: 
     if (submodule === 'prj_requests') return <Requests />;
     if (submodule === 'prj_setup') return <SetupHub part={selected} />;
     if (submodule === 'prj_prices') return <PriceRequests id={selected} />;
+    if (submodule === 'prj_ideas' && selected && PROJECT.test(selected)) return <Screen title='Phase plan' onBack={() => navigate('organization_home/prj_requests')}><PhasePlan projectId={selected} named /></Screen>;
     return submodule === 'prj_ideas' ? <Ideas id={selected} /> : <Projects submodule={submodule} selected={selected} />;
 }
 function Projects({ submodule, selected }: { submodule: string; selected?: string }) {
     const refQ = useLoad(loadReference, []);
     const [key, setKey] = useState(0);
-    const [open, setOpen] = useState<string | null>(selected && /^PRJ_\d{4}_\d{6}$/.test(selected) ? selected : null);
+    const [open, setOpen] = useState<string | null>(selected && PROJECT.test(selected) ? selected : null);
     const ref = refQ.data;
     const title = PRJ_SUBMODULES.find((s) => s.path === submodule)?.label ?? 'Projects';
     const actions = <button type='button' aria-label='Refresh' onClick={() => { refQ.reload(); setKey((k) => k + 1); }} className='flex h-11 w-11 items-center justify-center rounded-xl border border-line text-soft active:bg-panel'><RefreshCw className={`h-5 w-5 ${refQ.loading ? 'animate-spin' : ''}`} /></button>;

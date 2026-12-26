@@ -12,6 +12,7 @@ import { P, commit, entityOf, financeState, fxRate, leOf, mappingOf, post, roleA
 import { boughtFor, planLines, raiseForInvestment } from './investmentPurchases';
 import { ideaRules, nameOfUser, requireProjects } from './prjIdeas';
 import { lotPdf } from './lotPdf';
+import { placed, readPlan } from '../src/shared/projectPlan';
 import { PACKAGE_STATUS, EQUIPMENT, lotBudget, lotGaps, readLot, readSpec, scopeElsewhere, scopeLeft, shareCosts, type CostRow, type CostWay, type Lot, type PackageStatus, type ScopeItem, type SpecRow } from '../src/shared/projectIdeas';
 
 // ---------------------------------------------------------------------------
@@ -186,7 +187,7 @@ export const prjPackageRoutes = {
             const [packs, asks, { rules }, m, mine] = await Promise.all([byProject(ctx.orgId, 'prj_packages', proj.id), byProject(ctx.orgId, 'prj_asset_requests', proj.id), ideaRules(ctx.orgId), money(ctx, proj), writes(ctx, p)]), lists = await (await import('./prj')).prjLists();
             return {
                 packages: packs.map((k) => { const t = packageTurn(ctx, k.data, p, tech), lots = lotsOf(k.data); return { id: k.id, title: str(k.data.title), status: str(k.data.status), statusLabel: PACKAGE_STATUS[str(k.data.status) as PackageStatus]?.[0] ?? '', lots, gaps: Object.fromEntries(lots.map((l) => [l.no, lotGaps(l)])), notNeeded: o(k.data.notNeeded), left: scopeLeft(lots, { ...elsewhere(packs, k.id), ...(o(k.data.notNeeded) as Record<string, string>) }, rules.scope).map((x) => x.code), files: objs(k.data.files), total: total(k.data), returnReason: str(k.data.returnReason), technical: k.data.technical ?? null, released: k.data.released ?? null, history: objs(k.data.history).slice(-40).reverse(), turn: t.turn, why: t.why, override: t.override, edit: mine && str(k.data.status) === 'draft' }; }).sort((a, b) => a.id.localeCompare(b.id)),
-                requests: await Promise.all(asks.map((x) => askOut(ctx.orgId, x))), scope: rules.scope, ...m, currency: str(p.currency), nodeId: str(p.nodeId), wbs: objs(p.wbs).map((w) => ({ code: str(w.code), name: str(w.name), budget: Number(w.budget) || 0, scope: str(w.scope) })), forms: lists.prjContractForms.filter((x) => x.selectable).map((x) => ({ code: x.code, label: x.label })), methods: lists.prjProcurementMethods.filter((x) => x.selectable).map((x) => ({ code: x.code, label: x.label })),
+                requests: await Promise.all(asks.map((x) => askOut(ctx.orgId, x))), scope: rules.scope, ...m, currency: str(p.currency), nodeId: str(p.nodeId), wbs: objs(p.wbs).map((w) => ({ code: str(w.code), name: str(w.name), budget: Number(w.budget) || 0, scope: str(w.scope) })), ...(await planned(ctx, proj)), forms: lists.prjContractForms.filter((x) => x.selectable).map((x) => ({ code: x.code, label: x.label })), methods: lists.prjProcurementMethods.filter((x) => x.selectable).map((x) => ({ code: x.code, label: x.label })),
                 can: { write: mine && str(p.status) === 'active', plan: can(ctx, 'AST.create') && o(ctx.org.data.modules).AST === true }, astOn: o(ctx.org.data.modules).AST === true, test: isTest(p),
             };
         }),
@@ -208,12 +209,12 @@ export const prjPackageRoutes = {
             for (const x of raw) {
                 const l = readLot(x, Number(x.no) > 0 ? Number(x.no) : ++top), items = objs(x.lines), gone = (prefix: string) => `Lot ${lots.length + 1}, ${prefix}`;
                 if (lots.some((y) => y.no === l.no)) throw new HttpError(400, 'Two lots have the same number. Open the package again.');
-                if (l.wbs && !wbs.has(l.wbs)) throw new HttpError(400, gone('choose its part of the project.'));
+                if (l.wbs && !wbs.has(l.wbs)) throw new HttpError(400, gone('choose its cost milestone.'));
                 l.covers = l.covers.filter((c) => known.has(c)); l.requests = l.requests.filter((c) => codes.has(c));
                 if (items.length) {
                     let clean: Obj[];
                     try { clean = await planLines(ctx, items.map((i) => ({ ...i, technical: str(i.technical).trim() || l.scope.slice(0, 2000) })), str(p.nodeId), 1e13, ['asset', 'service', 'material']); } catch (e) { throw e instanceof HttpError ? new HttpError(e.status, gone(e.message)) : e; }
-                    l.lines = clean.map((c, i) => ({ ...c, request: str(c.type) === 'asset' ? str(items[i].request) : '' }));
+                    l.lines = clean.map((c, i) => ({ ...c, request: str(c.type) === 'asset' ? str(items[i].request) : '', planItem: str(items[i].planItem).slice(0, 6) }));
                     for (const c of l.lines) if (str(c.request) && !l.requests.includes(str(c.request))) throw new HttpError(400, gone('choose the asset request first.'));
                 }
                 lots.push(l);
@@ -264,6 +265,7 @@ export const prjPackageRoutes = {
                 if (s !== 'draft' || !(await writes(ctx, p))) throw new HttpError(403, 'The project team sends the package.');
                 await complete(ctx, proj, k, doc.id);
                 if (!(await money(ctx, proj)).hasBudget) throw new HttpError(409, (await import('./prjBudget')).NOT_FUNDED);
+                await planCheck(ctx, proj, k);
                 if (!str(o(p.sponsor).uid)) throw new HttpError(409, 'Appoint the sponsor of the project first.');
                 sure(b, 'the scope, the specifications and the budgets are complete');
                 await save({ status: 'technical_review', submittedAt: now, submittedBy: ctx.uid, technical: null, authors: Array.from(new Set([...strs(k.authors), ctx.uid])) }, 'package sent for technical review', `${fmt(total(k))} ${str(p.currency)}`);
@@ -284,7 +286,7 @@ export const prjPackageRoutes = {
                 need('sponsor');
                 if (s === 'sponsor_review') {
                     sure(b, 'the scope is complete and Procurement may start');
-                    await complete(ctx, proj, k, doc.id);
+                    await complete(ctx, proj, k, doc.id); await planCheck(ctx, proj, k);
                     const sum = total(k), m = await money(ctx, proj), over = r2(sum - m.available), use = over > 0.005 ? over : 0;
                     if (!m.hasBudget) throw new HttpError(409, (await import('./prjBudget')).NOT_FUNDED);
                     if (sum > m.funded + 0.005) throw new HttpError(409, `The lots need ${fmt(sum)} and ${fmt(m.funded)} of the yearly budget is released now. Ask for an early release in Projects › Budget.`);
@@ -443,6 +445,14 @@ export const prjPackageRoutes = {
     ],
 };
 
+/** What the plan of the project offers a lot: its phases, and the items each milestone still has to buy. */
+async function planned(ctx: OrgContext, proj: Doc): Promise<Obj> {
+    if (!isObj(proj.data.plan)) return { phases: [], planItems: [], planNeeded: proj.data.planNeeded === true };
+    const { purchases, usedMoney } = await import('./prjTrail'), { roomsOf } = await import('./prjPlan'), plan = readPlan(proj.data.plan), list = await purchases(ctx.orgId, str(proj.data.currency), (id) => id === proj.id, isTest(proj.data)), used = usedMoney(list, (w, f) => `${plan.costs.find((c) => c.wbs === w.split('.')[0])?.id ?? ''}|${f || plan.phases[0]?.id}`), rooms = roomsOf(plan, used);
+    return { planNeeded: false, phases: plan.phases.map((f) => ({ id: f.id, name: f.name, status: f.status, start: f.start, end: f.end, milestones: rooms.filter((r) => r.phase === f.id).map((r) => ({ wbs: plan.costs.find((c) => c.id === r.milestone)!.wbs, name: plan.costs.find((c) => c.id === r.milestone)!.name, left: r.left })) })), planItems: plan.items.filter(placed).flatMap((i) => i.parts.filter((q) => q.qty > 0).map((q) => ({ id: i.id, phase: q.phase, wbs: plan.costs.find((c) => c.id === i.milestone)!.wbs, kind: i.kind, category: i.category, subcategory: i.subcategory, name: i.name, note: i.note, qty: q.qty, uom: i.uom, budget: r2(q.qty * i.price), needed: plan.costs.find((c) => c.id === i.milestone)!.parts.find((x) => x.phase === q.phase)?.end ?? '' }))) };
+}
+/** Every lot is bought from the money and the items of its milestone and phase. */
+async function planCheck(ctx: OrgContext, proj: Doc, k: Obj): Promise<void> { await (await import('./prjPlan')).needPlan(ctx.orgId, str(proj.data.currency), proj, lotsOf(k).filter((l) => !l.requirementId).map((l) => ({ wbs: l.wbs, phase: l.phase, amount: lotBudget(l), lines: l.lines, name: l.name }))); }
 async function activeCategories(): Promise<Array<{ code: string; name: string }>> {
     try { const d = await (await import('./assets')).activeDictionary(); return d.categories.map((c) => ({ code: str(c.code), name: str(c.name) })).filter((c) => c.code).sort((a, b) => a.name.localeCompare(b.name)); } catch { return []; }
 }
@@ -481,7 +491,7 @@ async function sendLots(ctx: OrgContext, id: string): Promise<{ ok: true; sent: 
             const files = [{ name: `Scope and specification, lot ${lot.no}.pdf`, type: 'application/pdf', data: `data:application/pdf;base64,${(await render(ctx, now, proj, lot)).toString('base64')}` }];
             for (const f of objs(now.data.files).filter((x) => Number(x.lot) === lot.no)) { const x = await getDoc(`${packPath(ctx.orgId, id)}/files/${str(f.id)}`); if (x) files.push({ name: str(x.data.name), type: str(x.data.type), data: str(x.data.data) }); }
             const wbs = objs(p.wbs).find((w) => str(w.code) === lot.wbs), lines = lot.lines.map(({ request, ...l }) => { const a = asks.find((x) => str(x.data.code) === str(request)); return { ...l, technical: str(l.technical) || lot.scope.slice(0, 2000), assetTags: strs(a?.data.tags) }; });
-            made = had?.id || (await raiseForInvestment(ctx, { kind: 'project', id: proj.id, name: lot.name, wbs: lot.wbs, wbsName: str(wbs?.name), form: lot.form, method: lot.method, completion: lot.completion, package: id, lot: lot.no, turnkey: lot.turnkey }, lines, who, { uid: str(o(now.data.released).by), name: `${str(o(now.data.released).byName)}, sponsor of ${proj.id}` },
+            made = had?.id || (await raiseForInvestment(ctx, { kind: 'project', id: proj.id, name: lot.name, wbs: lot.wbs, wbsName: str(wbs?.name), ...(lot.phase ? { phase: lot.phase, phaseName: str(objs(o(p.plan).phases).find((f) => str(f.id) === lot.phase)?.name) } : {}), form: lot.form, method: lot.method, completion: lot.completion, package: id, lot: lot.no, turnkey: lot.turnkey }, lines, who, { uid: str(o(now.data.released).by), name: `${str(o(now.data.released).byName)}, sponsor of ${proj.id}` },
                 { parent: p, files, packageLot: `${id}#${lot.no}`, ...(lot.rfp.full ? { rfp: { criteria: lot.rfp.criteria as unknown as Obj[] } } : {}) }));
         } catch (e) { if (!(e instanceof HttpError)) console.error('Lot not sent', id, lot.no, e); problem = e instanceof HttpError ? e.message : 'It could not be sent. Try again.'; }
         const again = (await getDoc(packPath(ctx.orgId, id)))!, lots = lotsOf(again.data).map((l) => (l.no === lot.no ? { ...l, requirementId: made, problem } : l)), all = lots.every((l) => l.requirementId);

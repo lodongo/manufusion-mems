@@ -13,7 +13,7 @@ import type { Ref } from './Ideas';
 
 // Needs, proposals and their scope lines, added one at a time from the lists of MEMS and of the organization.
 
-interface Loaded { lists: Lists; currencies: Array<{ code: string; name: string }> }
+interface Loaded { lists: Lists; /** First month of the budget year. */ startMonth: number; currencies: Array<{ code: string; name: string }> }
 let kept: Promise<Loaded> | null = null;
 export const forgetLists = () => { kept = null; };
 export const useLists = () => useLoad(() => (kept ??= callBackend<Loaded>('/api/org/prj/lists/get').catch((e) => { kept = null; throw e; })), []);

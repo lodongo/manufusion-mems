@@ -1,0 +1,57 @@
+; Project list "reasons". One entry a line: code | name | description | settings. A line with # is a category.
+; Edit it here, or in MEMS Admin. Add new entries at the end of their category. Never reuse or renumber a code.
+# R01 | Money and years | The money decides where a phase ends
+R01-01 | Separate financial years | Each phase belongs to the budget of its own year | by=year
+R01-02 | Funding received in parts | A lender, grant or partner pays in steps
+R01-03 | Cash flow | Spread the spending so that cash is never short
+R01-04 | Different funding sources | Each phase is paid in its own way
+R01-05 | Spending limit of a year | The yearly limit does not allow it all at once | by=year
+R01-06 | Release after results | The next money follows proven results
+R01-07 | Lease or loan start | A phase follows the start of a contract with a financier
+R01-08 | Tax or incentive period | A phase must end inside a tax or incentive period
+# R02 | Work and discipline | Different work needs its own phase
+R02-01 | Civil works first | Ground, structures and buildings before equipment
+R02-02 | Equipment and installation | Buying, installing and connecting machines
+R02-03 | Automation and digital | Controls, software and data as their own phase
+R02-04 | Utilities first | Power, water, air and steam before the main equipment
+R02-05 | Design before build | Study and design end before anything is ordered
+R02-06 | Commissioning and handover | Testing, training and handover as a phase
+R02-07 | Removal of old equipment | Take out what is replaced
+R02-08 | Finishing works | Yard, landscaping, signs and small works
+# R03 | Place | Different areas are done one after the other
+R03-01 | One area after another | Buildings, halls or yards in turn
+R03-02 | One line after another | Each production line is a phase
+R03-03 | Several sites | Each plant, depot or branch is a phase
+R03-04 | Floor by floor | Levels of one building in turn
+R03-05 | Section of a network | Pipes, cables, roads or routes in sections
+R03-06 | Pilot site first | Prove it in one place, then the others
+# R04 | Production and operation | The plant must go on running
+R04-01 | Planned shutdowns | Work only fits into the planned stops
+R04-02 | Low season | Work is done when demand is low
+R04-03 | Keep producing | Half of the plant runs while the other half is changed
+R04-04 | Stock built first | A phase starts when enough stock is ready
+R04-05 | Shared resources | People or equipment are needed elsewhere in between
+R04-06 | Move in steps | People and lines move one group at a time
+# R05 | Capacity and demand | Grow when the market asks for it
+R05-01 | Capacity in steps | Add capacity as sales grow
+R05-02 | New product later | The second product or size comes in its own phase
+R05-03 | Expansion reserved | Prepare the space now and fill it later
+R05-04 | Customer contract | A phase follows the dates of a customer
+R05-05 | Ramp-up | Raise output step by step after the start
+# R06 | Risk and learning | Do not risk everything at once
+R06-01 | Trial before full scale | Test small before the large order
+R06-02 | New technology | Learn with the first unit before the rest
+R06-03 | Uncertain ground or design | Decide the rest after the survey
+R06-04 | Supplier proven first | The next lot follows good work on the first
+R06-05 | Stop point for a decision | The sponsor decides again before the next phase
+# R07 | Law, safety and environment | Permission or protection decides
+R07-01 | Permits come separately | Each part has its own permit
+R07-02 | Safety first | Remove the danger before the other works
+R07-03 | Environmental season | Rain, planting or protected periods
+R07-04 | Compliance date | One part must be ready by a legal date
+R07-05 | Land or access | A part of the land comes later
+# R08 | Supply | Suppliers and deliveries decide
+R08-01 | Long delivery times | Items ordered early form their own phase
+R08-02 | Separate contractors | Each main contract is a phase
+R08-03 | Import and customs | Imported goods and local works apart
+R08-04 | Framework or call-off | Bought in lots over time

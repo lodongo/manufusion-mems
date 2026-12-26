@@ -2325,6 +2325,8 @@ export const purchaseOrderRoutes = {
                 if (str(d.status) !== 'validated' || Number(val.rev) !== (Number(d.rev) || 0)) throw new HttpError(409, 'Validate the order again first. It has changed since it was validated.');
                 if (Number(val.fails) > 0) throw new HttpError(409, 'The order has failed checks.');
                 if (isExpired(d)) throw new HttpError(409, 'A quote behind this order has expired. It cannot be submitted.');
+                // A price above the money of its project milestone waits until money is moved.
+                if (objs(d.lines).some((l) => str(o(l.investment).kind) === 'project')) await (await import('./prjPlan')).needPlanPrice(ctx.orgId, str(ctx.org.data.currencyCode), { ...doc, data: d as Doc['data'] });
                 // Checked again now: a supplier suspended, a document expired or a quote withdrawn since validation blocks it.
                 const again = await runChecks(ctx, d, doc.id);
                 const recheck = again.checks.filter((c) => c.result === 'fail');

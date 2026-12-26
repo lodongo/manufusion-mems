@@ -1,0 +1,190 @@
+; Project list "costs". One entry a line: code | name | description | settings. A line with # is a category.
+; Edit it here, or in MEMS Admin. Add new entries at the end of their category. Never reuse or renumber a code.
+# C01 | Studies, design and approvals | Know it, draw it and get permission | takes=DE1,DE2,DE3 item=service for=equipment,replace,building,safety,energy
+C01-01 | Surveys and investigations | Site, soil, structure, energy and process surveys
+C01-02 | Feasibility and business studies | Options, market and cost studies
+C01-03 | Concept and basic design | Layout, capacity and main sizes
+C01-04 | Detailed design and drawings | Drawings and calculations ready to build
+C01-05 | Permits, licences and fees | Building, environment, energy and food permits
+C01-06 | Design review and approval | Independent check of the design
+C01-07 | Legal and contract advice | Contracts, land and rights
+# C02 | Project management | Lead, control and insure the project | takes=DE4,SL5 item=service for=equipment,building
+C02-01 | Project team | People who work on the project
+C02-02 | Consultants and supervision | Engineer, supervisor and quantity surveyor
+C02-03 | Project insurance | All risks, transport and liability cover
+C02-04 | Quality control and inspection | Inspectors and laboratory tests
+C02-05 | Site office and project tools | Office, computers and communication
+# C03 | Site access | Reach the site safely | item=service for=building
+C03-01 | Access roads and crossings | Temporary and permanent access
+C03-02 | Gates, fencing and security | Close and guard the site
+C03-03 | Parking and traffic control | Vehicles, routes and signs
+C03-04 | Scaffolding and platforms | Safe access to height
+C03-05 | Cranes and lifting access | Hard standing and lifting routes
+C03-06 | Temporary bridges and openings | Openings in walls, floors and roofs
+# C04 | Site preparation | Make the ground and the area ready | item=service for=equipment,building
+C04-01 | Clearing and demolition | Trees, old buildings and slabs
+C04-02 | Earthworks and leveling | Cut, fill and compaction
+C04-03 | Drainage and dewatering | Keep water out of the works
+C04-04 | Soil improvement and piling | Make weak ground strong
+C04-05 | Relocation of existing services | Move pipes, cables and lines
+C04-06 | Site camp and welfare | Toilets, rest and first aid
+C04-07 | Temporary power and water | Supply during the works
+C04-08 | Area release and cleaning | Empty and clean the hall for the works
+# C05 | Structures and buildings | What stands on the ground | takes=SI1 item=service for=building,equipment
+C05-01 | Equipment foundations | Bases, bolts and grouting
+C05-02 | Building foundations | Footings, rafts and ground beams
+C05-03 | Concrete structure | Columns, beams, slabs and walls
+C05-04 | Steel structure | Frames, platforms and pipe racks
+C05-05 | Roof and cladding | Roof, walls, insulation and gutters
+C05-06 | Floors and floor finishes | Industrial, food grade and anti-slip floors
+C05-07 | Walls, doors and windows | Partitions, doors, windows and panels
+C05-08 | Offices and amenities | Offices, canteen, lockers and toilets
+C05-09 | Warehouses and stores | Storage buildings and loading docks
+C05-10 | Tanks, silos and pits in concrete | Concrete vessels and pits
+C05-11 | Repairs to existing structures | Strengthen or repair what stands
+# C06 | Equipment and machinery | The machines the project is about | takes=SL1 item=asset for=equipment,replace,product,energy
+C06-01 | Main production equipment | Machines that make the product
+C06-02 | Process equipment | Mixers, reactors, ovens and mills
+C06-03 | Packaging equipment | Filling, wrapping, labeling and palletizing
+C06-04 | Material handling equipment | Conveyors, elevators, cranes and forklifts
+C06-05 | Tools, moulds and format parts | Parts for each product or size
+C06-06 | Laboratory and test equipment | Instruments to test product and process
+C06-07 | Workshop equipment | Machines for repair and fabrication
+C06-08 | Mobile equipment and vehicles | Trucks, loaders and site vehicles
+C06-09 | Upgrade and retrofit kits | New parts for present machines
+C06-10 | Storage and racking | Racks, shelves and bins
+# C07 | Mechanical and piping | Connect and support the machines | takes=SL2 item=material for=equipment,replace
+C07-01 | Process piping | Product and process lines
+C07-02 | Utility piping | Water, air, gas and steam lines
+C07-03 | Valves and fittings | Manual and automatic valves
+C07-04 | Pumps, fans and compressors | Rotating equipment that serves the process
+C07-05 | Tanks and vessels | Steel, stainless and plastic vessels
+C07-06 | Ducting and ventilation lines | Air, dust and fume ducts
+C07-07 | Insulation and painting | Keep heat, cold and rust under control
+C07-08 | Supports and platforms | Frames, supports and walkways
+# C08 | Electrical | Power to the point of use | item=material for=equipment,building
+C08-01 | Main power supply and transformers | Grid connection, transformers and switchgear
+C08-02 | Distribution boards and panels | Boards, breakers and motor control
+C08-03 | Cables and cable routes | Cables, trays and trunking
+C08-04 | Lighting | Inside, outside and emergency lighting
+C08-05 | Earthing and lightning protection | Protect people and equipment
+C08-06 | Standby and uninterrupted power | Generators and battery systems
+C08-07 | Sockets and small power | Outlets in work areas
+# C09 | Automation, control and digital | Measure, control and inform | takes=SI4,SI5 item=asset for=digital,equipment
+C09-01 | Controllers and control panels | Logic controllers and cabinets
+C09-02 | Sensors and instruments | Flow, level, temperature and weight
+C09-03 | Drives and motion | Variable speed drives and servo systems
+C09-04 | Operator screens and control room | Displays and supervision
+C09-05 | Software and licenses | Applications, licenses and subscriptions
+C09-06 | Integration and interfaces | Connect systems and exchange data
+C09-07 | Networks and servers | Cabling, wireless, servers and cloud
+C09-08 | Cyber security | Protect systems and data
+C09-09 | Data preparation and transfer | Clean and load the data
+C09-10 | Devices for users | Computers, tablets and scanners
+# C10 | Utilities | Supply the process and the building | takes=SI2 item=service for=equipment,building,energy
+C10-01 | Water supply and treatment | Wells, storage and treatment
+C10-02 | Waste water and effluent | Drains, pits and treatment plant
+C10-03 | Compressed air | Compressors, dryers and network
+C10-04 | Steam and hot water | Boilers and heating network
+C10-05 | Cooling and refrigeration | Chillers, towers and cold rooms
+C10-06 | Gas and fuel supply | Tanks, stations and lines
+C10-07 | Heating, ventilation and air conditioning | Climate in halls and rooms
+C10-08 | Renewable energy | Solar, wind, biogas and storage
+C10-09 | Utility connections to the process | Last meters to each machine
+# C11 | Safety | Protect people and property | takes=SI6 item=material for=equipment,building,safety,replace
+C11-01 | Machine guarding and safety devices | Guards, locks and light curtains
+C11-02 | Fire detection and fighting | Alarms, sprinklers, hydrants and extinguishers
+C11-03 | Emergency exits and lighting | Routes, doors and signs
+C11-04 | Protective equipment | Helmets, shoes, harnesses and gloves
+C11-05 | Hazardous materials storage | Cabinets, bunds and ventilation
+C11-06 | Fall and height protection | Rails, lifelines and ladders
+C11-07 | Energy isolation | Locks, tags and isolation points
+C11-08 | Site safety during the works | Officers, barriers and permits to work
+C11-09 | Medical and first aid | First aid room, kits and stretcher
+# C12 | Environment and waste | Harm less and reuse more | item=service for=building,energy,safety
+C12-01 | Waste handling and recycling | Sorting, storage and removal
+C12-02 | Dust, noise and emissions | Filters, silencers and stacks
+C12-03 | Spill and soil protection | Bunds, liners and interceptors
+C12-04 | Rain water and landscaping | Harvesting, ponds, trees and grass
+C12-05 | Environmental monitoring | Measure air, water and noise
+# C13 | Transport and import | Bring it to the site | takes=SL4,SL6,SL7 item=service for=equipment,replace,product
+C13-01 | International freight | Sea, air or road from the supplier
+C13-02 | Customs, duties and clearing | Import costs and agent
+C13-03 | Local transport | From port or supplier to the site
+C13-04 | Unloading and storage | Cranes, handling and safe storage
+C13-05 | Special transport | Escort, permits and route works
+C13-06 | Packing and crating | Protect the goods on the way
+# C14 | Installation | Put it in place | takes=SI3 item=service for=equipment,replace,product,energy
+C14-01 | Mechanical installation | Place, level and fix the machines
+C14-02 | Electrical installation | Pull, connect and test cables
+C14-03 | Piping installation | Weld, connect and pressure test
+C14-04 | Control installation | Panels, instruments and loops
+C14-05 | Lifting and rigging | Cranes and rigging crew
+C14-06 | Supplier supervision at site | Engineers of the supplier
+C14-07 | Night and shutdown work | Work in planned stops
+C14-08 | Temporary production measures | Keep producing during the works
+# C15 | Testing and start-up | Prove that it works | takes=SH1,SH2 item=service for=equipment,replace,product,digital
+C15-01 | Factory acceptance tests | Tests at the supplier before shipping
+C15-02 | Cold tests and checks | Safety, rotation and signals without product
+C15-03 | Hot tests with product | Trials with product
+C15-04 | Performance test | Prove capacity, quality and consumption
+C15-05 | Trial materials and utilities | Materials and energy for the tests
+C15-06 | Validation and qualification | Documented proof for food, health and medicine
+C15-07 | Calibration and certificates | Instruments, scales and pressure vessels
+# C16 | People and training | Prepare those who will use it | takes=SH3 item=service for=equipment,replace,digital,improve,safety,product
+C16-01 | Operator training | Run it safely and well
+C16-02 | Maintenance training | Care, repair and fault finding
+C16-03 | Safety training | Site induction and new risks
+C16-04 | Management and process training | New ways of working
+C16-05 | Recruitment and start-up crew | New people before the start
+C16-06 | Change support | Communication, visits and help at the start
+# C17 | Documents and handover | Leave everything in order | takes=SH4 item=service for=equipment,building,digital
+C17-01 | Manuals and drawings | Operation, maintenance and as-built drawings
+C17-02 | Asset labels and register | Tags and records of each asset
+C17-03 | Maintenance plans and task lists | Ready before the start
+C17-04 | Procedures and work instructions | New and changed instructions
+C17-05 | Certificates and approvals | Files for authorities and auditors
+# C18 | Spare parts and support | Keep it running after the start | takes=SL3,SH5 item=material for=equipment,replace
+C18-01 | Start-up spare parts | Used during tests and first weeks
+C18-02 | Operating spare parts | Stock for the first years
+C18-03 | Critical spare parts | Long delivery parts that stop the plant
+C18-04 | Special tools | Tools only for this equipment
+C18-05 | Warranty and service contract | Support after handover
+C18-06 | First fills and lubricants | Oils, greases, gases and chemicals
+# C19 | Old equipment | Take out what is replaced | takes=SI7 item=service for=replace
+C19-01 | Dismantling | Take it apart safely
+C19-02 | Removal and disposal | Transport, scrap and certificates
+C19-03 | Overhaul for another use | Repair it for another line
+C19-04 | Relocation of equipment | Move it to another place
+C19-05 | Making the area good | Repair floors, walls and services
+# C20 | Land, property and furniture | Places and what is in them | item=asset for=building
+C20-01 | Land purchase or lease | Ground for the project
+C20-02 | Building purchase | A building that stands already
+C20-03 | Furniture and fittings | Desks, lockers and loose items
+C20-04 | Kitchen and welfare equipment | Canteen and rest areas
+C20-05 | Signs and branding | Name boards and direction signs
+C20-06 | Security systems | Cameras, access control and alarms
+# C21 | Product and market | Make and launch a new product | item=service for=product
+C21-01 | Product and recipe development | Trials, samples and tests
+C21-02 | Packaging design and artwork | Shape, print and approval
+C21-03 | Product registration and claims | Approval to sell and label checks
+C21-04 | First materials and packaging | Stock for the launch
+C21-05 | Market launch | Samples, promotion and distribution
+# C22 | Research and improvement | Find and test a better way | item=service for=improve,energy
+C22-01 | Data collection and analysis | Measure the present way of working
+C22-02 | Workshops and design of the new way | People design it together
+C22-03 | Pilot | Test it small
+C22-04 | Standards and visual aids | Make the new way visible
+C22-05 | Small equipment and aids | Low cost tools and fixtures
+# C23 | Agriculture and living assets | Farm, herd, forest and water | item=asset
+C23-01 | Land and field preparation | Clear, plow and shape the fields
+C23-02 | Planting material and trees | Seeds, seedlings and trees
+C23-03 | Animals and breeding stock | Herd, poultry and fish
+C23-04 | Irrigation | Pumps, pipes, drip and canals
+C23-05 | Greenhouses and shelters | Protected growing and housing
+C23-06 | Feed, fertilizer and care | Inputs until the first harvest
+# C24 | Money and risk | What finance and risk add | item=service
+C24-01 | Bank and guarantee costs | Letters of credit and guarantees
+C24-02 | Interest during the works | Cost of money until the start
+C24-03 | Loss of production | Output lost during the works
+C24-04 | Stock built before the stop | Extra stock to cover the works
