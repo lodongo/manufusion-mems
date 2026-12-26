@@ -87,6 +87,7 @@ const BudgetWorkspace = lazy(() => import('./BudgetWorkspace'));
 const FinJournal = lazy(() => import('./FinJournal'));
 const FinCalendar = lazy(() => import('./FinCalendar'));
 const FinTaxes = lazy(() => import('./FinTaxes'));
+const FinFunding = lazy(() => import('./FinFunding'));
 const FinSetup = lazy(() => import('./FinSetup'));
 const FinApprovals = lazy(() => import('./FinApprovals'));
 const GoodsIssue = lazy(() => import('./GoodsIssue'));
@@ -221,6 +222,7 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Accounts Receivable', path: 'fin_ar', prefix: 'FIN.' },
         { label: 'Accounts Payable', path: 'fin_ap', permission: 'FIN.ap.view' },
         { label: 'Advances and credit notes', path: 'fin_advances', anyPermission: ['FIN.ap.view', 'FIN.advance.approve'] },
+        { label: 'Project funding', path: 'fin_funding', prefix: 'FIN.' },
         { label: 'Fixed Asset Accounting', path: 'fin_assets', prefix: 'FIN.', Icon: Landmark },
         { label: 'Finance approvals', path: 'fin_approvals', prefix: 'FIN.' },
         { label: 'GL account master (MEMS)', path: 'gl_accounts', permission: 'FIN.gl.view' },
@@ -546,6 +548,7 @@ export default function OrgHomePage({
     else if (activeMenu && section === 'fin_cc') content = <FinCostCenters id={id} initialTab={sub} materialId={route.split('/')[4]?decodeURIComponent(route.split('/')[4]):undefined}/>;
     else if (activeMenu && section === 'fin_journal') content = <FinJournal id={id} />;
     else if (activeMenu && section === 'fin_calendar') content = <FinCalendar fy={id} no={sub} />;
+    else if (activeMenu && section === 'fin_funding') content = <FinFunding id={id} />;
     else if (activeMenu && section === 'fin_tax') content = <FinTaxes />;
     else if (activeMenu && section === 'fin_setup') content = <FinSetup tab={id} rule={sub} />;
     else if (activeMenu && section === 'fin_approvals') content = <FinApprovals id={id} />;

@@ -196,6 +196,10 @@ import { astPlanningRoutes } from './astPlanning';
 import { purchaseStartRoutes } from './purchaseStarts';
 import { prjBudgetRoutes } from './prjBudget';
 import { prjIdeaRoutes } from './prjIdeas';
+import { prjPeopleRoutes } from './prjPeople';
+import { prjFinanceRoutes } from './prjFinance';
+import { prjQuoteRoutes } from './prjQuotes';
+import { finFundingRoutes } from './finFunding';
 import { prjPackageRoutes } from './prjPackages';
 import { prjRoutes } from './prj';
 import { astCareRoutes } from './astCare';
@@ -1825,6 +1829,10 @@ export const handler = router(recordWiredRoutes({
     ...purchaseStartRoutes,
     ...prjBudgetRoutes,
     ...prjIdeaRoutes,
+    ...prjPeopleRoutes,
+    ...prjFinanceRoutes,
+    ...prjQuoteRoutes,
+    ...finFundingRoutes,
     ...prjPackageRoutes,
     ...prjRoutes,
     ...astCareRoutes,

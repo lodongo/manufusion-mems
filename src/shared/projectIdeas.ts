@@ -2,6 +2,8 @@
  * A project from idea to approved budget: the path by size and risk, the scores, the business case and its arithmetic.
  * No database access: shared by the server and the screens.
  */
+import { exitCosts, oldAssets, planGaps, readPlan, readReplacement, running, DEFAULT_FINANCE, type Cost, type FinanceRules, type Plan, type Replacement } from './projectFinance';
+import { DEFAULT_TEAM, KIND_BENEFITS, KIND_DRIVERS, KIND_RISKS, KIND_SCOPE, readTeamRules, type Core, type TeamRules } from './projectSetup';
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Obj) : {});
 const arr = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') as Obj[] : []);
@@ -11,25 +13,27 @@ const fail = (m: string): never => { throw new Error(m); };
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export const IDEA_ID = /^IDEA_\d{4}_\d{6}$/;
-export type IdeaStatus = 'draft' | 'head_review' | 'committee' | 'parked' | 'case' | 'case_technical' | 'case_finance' | 'approval' | 'funding' | 'approved' | 'rejected' | 'cancelled';
+export type IdeaStatus = 'draft' | 'head_review' | 'committee' | 'parked' | 'appoint' | 'core' | 'certify' | 'team_plan' | 'team_pick' | 'team_accept' | 'case' | 'case_team' | 'case_technical' | 'case_finance' | 'approval' | 'funding' | 'approved' | 'rejected' | 'cancelled';
 export const IDEA_STATUS: Record<IdeaStatus, [string, 'brand' | 'warn' | 'danger' | 'muted']> = {
-    draft: ['Draft', 'muted'], head_review: ['Department head', 'warn'], committee: ['Project committee', 'warn'], parked: ['Parked', 'muted'], case: ['Business case', 'warn'], case_technical: ['Technical review', 'warn'],
+    draft: ['Draft', 'muted'], head_review: ['Department head', 'warn'], committee: ['Project committee', 'warn'], parked: ['Parked', 'muted'], appoint: ['Needs a project manager', 'warn'], core: ['Sponsor and core settings', 'warn'], certify: ['Settings to certify', 'warn'], team_plan: ['Team plan', 'warn'], team_pick: ['Team to choose', 'warn'], team_accept: ['Team answers', 'warn'], case: ['Business case', 'warn'], case_team: ['Team evaluation', 'warn'], case_technical: ['Technical review', 'warn'],
     case_finance: ['Finance review', 'warn'], approval: ['Approval', 'warn'], funding: ['Waits for budget', 'warn'], approved: ['Active project', 'brand'], rejected: ['Rejected', 'danger'], cancelled: ['Cancelled', 'muted'],
 };
 export const STEPS: Array<{ label: string; at: IdeaStatus[] }> = [
-    { label: 'Idea', at: ['draft'] }, { label: 'Department head', at: ['head_review'] }, { label: 'Committee', at: ['committee', 'parked'] }, { label: 'Business case', at: ['case', 'case_technical', 'case_finance'] }, { label: 'Approval', at: ['approval'] }, { label: 'Budget', at: ['funding'] }, { label: 'Active project', at: ['approved'] },
+    { label: 'Idea', at: ['draft'] }, { label: 'Department head', at: ['head_review'] }, { label: 'Committee', at: ['committee', 'parked'] }, { label: 'People and settings', at: ['appoint', 'core', 'certify', 'team_plan', 'team_pick', 'team_accept'] }, { label: 'Business case', at: ['case', 'case_team', 'case_technical', 'case_finance'] }, { label: 'Approval', at: ['approval'] }, { label: 'Budget', at: ['funding'] }, { label: 'Active project', at: ['approved'] },
 ];
+/** While the people and the core settings are put in place. */
+export const SETUP_STATUS: IdeaStatus[] = ['appoint', 'core', 'certify', 'team_plan', 'team_pick', 'team_accept'];
 export const RISKS = { safety: 'Safety of people', legal: 'Legal or regulatory duty', environment: 'Environment', product: 'Product quality or food safety', supply: 'Continuity of operations' } as const;
 /** These always take the full path, whatever the value. */
 export const FULL_RISKS = ['safety', 'legal'];
 export type Size = 'small' | 'medium' | 'large';
 export const SIZE_LABEL: Record<Size, string> = { small: 'Small', medium: 'Medium', large: 'Large' };
-export const SIZE_NOTE: Record<Size, string> = { small: 'One-page case, finance review, approval', medium: 'Options compared, finance review, approval', large: 'Options, technical assessment and review, finance review, approval' };
+export const SIZE_NOTE: Record<Size, string> = { small: 'Short case, team evaluation, finance review', medium: 'Options and funding compared, team evaluation, finance review', large: 'Options, funding and technical assessment, team evaluation, independent technical review, finance review' };
 
 export interface Criterion { code: string; label: string; weight: number }
 export type Treatment = 'share' | 'expense';
 export interface ScopeItem { code: string; group: string; label: string; treatment: Treatment; active: boolean }
-export interface IdeaRules { smallMax: number; largeFrom: number; studyCap: number; quorum: number; passMark: number; criteria: Criterion[]; scope: ScopeItem[] }
+export interface IdeaRules { smallMax: number; largeFrom: number; studyCap: number; quorum: number; passMark: number; criteria: Criterion[]; scope: ScopeItem[]; team: TeamRules }
 export const GROUPS = ['Design and engineering', 'Supply and logistics', 'Site and installation', 'Start-up and handover'] as const;
 const S = (code: string, g: number, label: string, treatment: Treatment = 'share'): ScopeItem => ({ code, group: GROUPS[g], label, treatment, active: true });
 export const DEFAULT_RULES: IdeaRules = {
@@ -41,9 +45,12 @@ export const DEFAULT_RULES: IdeaRules = {
         S('SI1', 2, 'Civil works and foundations'), S('SI2', 2, 'Utility connections'), S('SI3', 2, 'Installation'), S('SI4', 2, 'Automation and controls'), S('SI5', 2, 'IT and software'), S('SI6', 2, 'Safety and environment measures'), S('SI7', 2, 'Removal of old equipment', 'expense'),
         S('SH1', 3, 'Testing and commissioning'), S('SH2', 3, 'Performance test'), S('SH3', 3, 'Training', 'expense'), S('SH4', 3, 'Manuals and as-built drawings'), S('SH5', 3, 'Warranty and support', 'expense'),
     ],
+    team: DEFAULT_TEAM,
 };
 /** The one scope element that is the asset itself: its cost belongs to the asset directly. */
 export const EQUIPMENT = 'SL1';
+/** Taking out the old equipment. When a replaced asset is planned, its own costs take the place of this line. */
+export const REMOVAL = 'SI7';
 
 const amount = (v: unknown, what: string, min = 0) => { const n = Number(v); return Number.isFinite(n) && n >= min && n <= 1e13 ? r2(n) : fail(`${what}: enter an amount of ${min} or more.`); };
 export function readRules(raw: unknown): IdeaRules {
@@ -72,7 +79,7 @@ export function readRules(raw: unknown): IdeaRules {
     });
     if (scope.length < 4 || scope.length > 60) fail('Keep 4 to 60 scope items.');
     if (!scope.some((x) => x.code === EQUIPMENT && x.active)) fail('Equipment stays in the scope list.');
-    return { smallMax, largeFrom, studyCap, quorum, passMark, criteria, scope };
+    return { smallMax, largeFrom, studyCap, quorum, passMark, criteria, scope, team: readTeamRules(o.team) };
 }
 
 /** Value and risk decide the path. Safety and legal risk always take the full one. */
@@ -80,7 +87,7 @@ export const sizeOf = (value: number, risks: string[], r: Pick<IdeaRules, 'small
 
 // ----- The idea -----
 
-export interface Idea { title: string; nodeId: string; problem: string; proposal: string; benefit: string; estimate: number; year: number; risks: string[]; assets: boolean; kind: string }
+export interface Idea { title: string; nodeId: string; problem: string; proposal: string; benefit: string; estimate: number; year: number; risks: string[]; assets: boolean; kind: string; replaces: string[] }
 export const ideaGaps = (raw: unknown, thisYear: number): string[] => {
     const o = obj(raw), out: string[] = [];
     if (txt(o.title).length < 5) out.push('Give the idea a name of at least 5 characters.');
@@ -91,12 +98,13 @@ export const ideaGaps = (raw: unknown, thisYear: number): string[] => {
     if (!(Number(o.estimate) >= 0) || String(o.estimate ?? '').trim() === '' || Number(o.estimate) > 1e13) out.push('Enter a rough cost.');
     const y = Number(o.year);
     if (!Number.isInteger(y) || y < thisYear || y > thisYear + 20) out.push('Choose the year.');
+    if (txt(o.kind) === 'replace' && !(Array.isArray(o.replaces) && o.replaces.length)) out.push('Choose the asset that is replaced.');
     return out;
 };
 export function cleanIdea(raw: unknown, thisYear: number): Idea {
     const gap = ideaGaps(raw, thisYear)[0], o = obj(raw);
     if (gap) fail(gap);
-    return { title: txt(o.title, 120), nodeId: txt(o.nodeId, 120), problem: txt(o.problem, 2000), proposal: txt(o.proposal, 3000), benefit: txt(o.benefit, 2000), estimate: r2(Number(o.estimate)), year: Number(o.year), risks: (Array.isArray(o.risks) ? o.risks.map(String) : []).filter((x) => x in RISKS), assets: o.assets === true, kind: /^[a-z]{2,20}$/.test(txt(o.kind)) ? txt(o.kind) : '' };
+    return { title: txt(o.title, 120), nodeId: txt(o.nodeId, 120), problem: txt(o.problem, 2000), proposal: txt(o.proposal, 3000), benefit: txt(o.benefit, 2000), estimate: r2(Number(o.estimate)), year: Number(o.year), risks: (Array.isArray(o.risks) ? o.risks.map(String) : []).filter((x) => x in RISKS), assets: o.assets === true, kind: /^[a-z]{2,20}$/.test(txt(o.kind)) ? txt(o.kind) : '', replaces: Array.from(new Set((Array.isArray(o.replaces) ? o.replaces.map((x) => txt(x, 12)) : []).filter((x) => /^AST-\d{6}$/.test(x)))).slice(0, 20) };
 }
 
 // ----- Committee scores -----
@@ -112,52 +120,81 @@ export const averagePct = (scores: Array<{ marks: Record<string, number> }>, cri
 // ----- The business case -----
 
 export interface Option { name: string; capex: number; annualCost: number; annualBenefit: number; lifeYears: number; note: string }
-export interface Benefit { code: string; description: string; measure: string; target: number | null; unit: string; dueDate: string }
+export interface Benefit { code: string; type: string; description: string; measure: string; today: number | null; target: number | null; uomCategory: string; uom: string; unit: string; yearly: number; dueDate: string }
 export interface Technical { site: string; utilities: string; permits: string; safety: string; operation: string; feasible: 'yes' | 'conditions' | ''; conditions: string }
+export type Basis = 'estimate' | 'quote' | 'past' | 'list';
+export const BASIS: Record<Basis, string> = { estimate: 'Estimate', quote: 'Budgetary quote', past: 'An earlier purchase', list: 'Price list or agreement' };
+export interface ScopeCost { code: string; amount: number; note: string; qty: number; uomCategory: string; uom: string; unit: string; rate: number; basis: Basis; /** Prices are asked from suppliers before the case is sent. */ quote: boolean; expense: boolean; start: string; finish: string }
+export interface RiskRow { type: string; detail: string; chance: number; effect: number; response: string; action: string; owner: string }
+export interface Milestone { code: string; label: string; date: string }
 export interface Case {
-    need: string; solution: string; outOfScope: string; risks: string; afterwards: string; costs: Array<{ code: string; amount: number; note: string }>; contingencyPct: number; start: string; finish: string; funding: string;
-    sponsorUid: string; managerUid: string; benefits: Benefit[]; options: Option[]; chosen: number; optionReason: string; technical: Technical; method: string;
+    drivers: string[]; need: string; solution: string; outOfScope: string; assumptions: string[]; limits: string[]; risks: RiskRow[]; after: string; afterNode: string; afterwards: string; costs: ScopeCost[]; contingencyPct: number; start: string; finish: string; milestones: Milestone[];
+    sponsorUid: string; managerUid: string; benefits: Benefit[]; options: Option[]; chosen: number; optionReason: string; technical: Technical; method: string; plan: Plan; replacement: Replacement | null;
 }
 export const TECH_FIELDS: Array<[Exclude<keyof Technical, 'feasible' | 'conditions'>, string]> = [['site', 'Site, space and layout'], ['utilities', 'Power, water, air and other utilities'], ['permits', 'Standards, permits and licences'], ['safety', 'Safety and environment'], ['operation', 'Effect on production, operation and maintenance']];
 const num = (v: unknown) => (Number.isFinite(Number(v)) ? r2(Number(v)) : 0);
+const codes = (v: unknown, n = 20) => (Array.isArray(v) ? Array.from(new Set(v.map((x) => txt(x, 10)).filter(Boolean))).slice(0, n) : []);
+const date = (v: unknown) => (DATE.test(txt(v)) ? txt(v) : '');
+const maybe = (v: unknown) => (String(v ?? '').trim() === '' || !Number.isFinite(Number(v)) ? null : num(v));
+const level = (v: unknown) => { const n = Math.round(Number(v)); return n >= 1 && n <= 5 ? n : 0; };
+export const riskScore = (r: Pick<RiskRow, 'chance' | 'effect'>) => r.chance * r.effect;
+export const riskTone = (n: number): 'danger' | 'warn' | 'brand' => (n >= 15 ? 'danger' : n >= 6 ? 'warn' : 'brand');
 /** Keeps what was typed, complete or not. What is missing is told by caseGaps. */
-export function readCase(raw: unknown, scope: ScopeItem[]): Case {
-    const o = obj(raw), known = new Set(scope.map((x) => x.code)), t = obj(o.technical), seen = new Set<string>();
+export function readCase(raw: unknown, scope: ScopeItem[], fin: FinanceRules = DEFAULT_FINANCE): Case {
+    const o = obj(raw), known = new Map(scope.map((x) => [x.code, x])), t = obj(o.technical), seen = new Set<string>(), benefits = arr(o.benefits).slice(0, 20).map((b, i): Benefit => ({ code: `BEN-${String(i + 1).padStart(2, '0')}`, type: txt(b.type, 10), description: txt(b.description, 400), measure: txt(b.measure, 120), today: maybe(b.today), target: maybe(b.target), uomCategory: txt(b.uomCategory, 20), uom: txt(b.uom, 20), unit: txt(b.unit, 40), yearly: Math.max(0, Math.min(1e13, num(b.yearly))), dueDate: date(b.dueDate) }));
+    const costs = arr(o.costs).map((x): ScopeCost => { const qty = Math.max(0, num(x.qty)), rate = Math.max(0, num(x.rate)), code = txt(x.code, 8); return { code, qty, rate, amount: Math.min(1e13, qty > 0 && rate > 0 ? r2(qty * rate) : Math.max(0, num(x.amount))), note: txt(x.note, 600), uomCategory: txt(x.uomCategory, 20), uom: txt(x.uom, 20), unit: txt(x.unit, 40), basis: (txt(x.basis) in BASIS ? txt(x.basis) : 'estimate') as Basis, quote: x.quote === true, expense: typeof x.expense === 'boolean' ? x.expense : known.get(code)?.treatment === 'expense', start: date(x.start), finish: date(x.finish) }; }).filter((x) => known.has(x.code) && !seen.has(x.code) && !!seen.add(x.code));
+    const plan = readPlan(o.plan, fin), brings = r2(benefits.reduce((s, b) => s + b.yearly, 0)), replacement = o.replacement && typeof o.replacement === 'object' ? readReplacement(o.replacement) : null, chosen = Number.isInteger(Number(o.chosen)) ? Number(o.chosen) : -1, works = r2(costs.reduce((s, x) => s + x.amount, 0));
+    plan.benefit = brings;
     return {
-        method: ['phases', 'sprints', 'mix'].includes(txt(o.method)) ? txt(o.method) : '', need: txt(o.need), solution: txt(o.solution), outOfScope: txt(o.outOfScope, 2000), risks: txt(o.risks), afterwards: txt(o.afterwards, 2000), funding: txt(o.funding, 200),
-        costs: arr(o.costs).map((x) => ({ code: txt(x.code, 8), amount: Math.max(0, Math.min(1e13, num(x.amount))), note: txt(x.note, 300) })).filter((x) => known.has(x.code) && x.amount > 0 && !seen.has(x.code) && !!seen.add(x.code)),
-        contingencyPct: Math.max(0, Math.min(50, num(o.contingencyPct))), start: DATE.test(txt(o.start)) ? txt(o.start) : '', finish: DATE.test(txt(o.finish)) ? txt(o.finish) : '', sponsorUid: txt(o.sponsorUid, 128), managerUid: txt(o.managerUid, 128),
-        benefits: arr(o.benefits).slice(0, 20).map((b, i) => ({ code: `BEN-${String(i + 1).padStart(2, '0')}`, description: txt(b.description, 400), measure: txt(b.measure, 120), target: String(b.target ?? '').trim() === '' || !Number.isFinite(Number(b.target)) ? null : num(b.target), unit: txt(b.unit, 20), dueDate: DATE.test(txt(b.dueDate)) ? txt(b.dueDate) : '' })),
-        options: arr(o.options).slice(0, 6).map((x) => ({ name: txt(x.name, 80), capex: Math.max(0, num(x.capex)), annualCost: Math.max(0, num(x.annualCost)), annualBenefit: Math.max(0, num(x.annualBenefit)), lifeYears: Math.max(0, Math.min(60, Math.round(num(x.lifeYears)))), note: txt(x.note, 400) })),
-        chosen: Number.isInteger(Number(o.chosen)) ? Number(o.chosen) : -1, optionReason: txt(o.optionReason, 2000),
+        method: ['phases', 'sprints', 'mix'].includes(txt(o.method)) ? txt(o.method) : '', drivers: codes(o.drivers), need: txt(o.need), solution: txt(o.solution), outOfScope: txt(o.outOfScope, 2000), assumptions: codes(o.assumptions), limits: codes(o.limits), after: txt(o.after, 10), afterNode: txt(o.afterNode, 120), afterwards: txt(o.afterwards, 2000),
+        risks: arr(o.risks).slice(0, 30).map((x) => ({ type: txt(x.type, 10), detail: txt(x.detail, 300), chance: level(x.chance), effect: level(x.effect), response: txt(x.response, 10), action: txt(x.action, 400), owner: txt(x.owner, 128) })), costs, milestones: arr(o.milestones).slice(0, 20).map((x) => ({ code: txt(x.code, 10), label: txt(x.label, 90), date: date(x.date) })),
+        contingencyPct: Math.max(0, Math.min(50, num(o.contingencyPct))), start: date(o.start), finish: date(o.finish), sponsorUid: txt(o.sponsorUid, 128), managerUid: txt(o.managerUid, 128), benefits, plan, replacement, chosen,
+        // The recommended option is this very project, so its figures come from the scope and the plan.
+        options: arr(o.options).slice(0, 6).map((x, i) => ({ name: txt(x.name, 80), capex: i === chosen ? works : Math.max(0, num(x.capex)), annualCost: i === chosen ? r2(running(plan)) : Math.max(0, num(x.annualCost)), annualBenefit: i === chosen ? brings : Math.max(0, num(x.annualBenefit)), lifeYears: i === chosen ? plan.life : Math.max(0, Math.min(60, Math.round(num(x.lifeYears)))), note: txt(x.note, 400) })), optionReason: txt(o.optionReason, 2000),
         technical: { site: txt(t.site, 2000), utilities: txt(t.utilities, 2000), permits: txt(t.permits, 2000), safety: txt(t.safety, 2000), operation: txt(t.operation, 2000), feasible: t.feasible === 'yes' || t.feasible === 'conditions' ? t.feasible : '', conditions: txt(t.conditions, 1000) },
     };
 }
-export interface CaseBudget { works: number; study: number; contingency: number; total: number }
-export function caseBudget(c: Pick<Case, 'costs' | 'contingencyPct'>, study = 0): CaseBudget {
-    const works = r2(c.costs.reduce((s, x) => s + x.amount, 0)), contingency = r2((works * c.contingencyPct) / 100);
-    return { works, study: r2(study), contingency, total: r2(works + study + contingency) };
+export interface CaseBudget { works: number; study: number; contingency: number; /** Taking out the old asset, when the project pays for it. */ removal: number; total: number }
+export function caseBudget(c: Pick<Case, 'costs' | 'contingencyPct' | 'replacement'>, study = 0): CaseBudget {
+    const works = r2(c.costs.reduce((s, x) => s + x.amount, 0)), contingency = r2((works * c.contingencyPct) / 100), removal = c.replacement?.costs === 'project' ? r2(c.replacement.assets.reduce((s, a) => { const x = a.options.find((y) => y.way === a.chosen); return s + (x ? exitCosts(x) : 0); }, 0)) : 0;
+    return { works, study: r2(study), contingency, removal, total: r2(works + study + contingency + removal) };
 }
+/** What the project costs for the finance figures: the part that becomes an asset, the expense, and the old asset apart. */
+export function caseCost(c: Case, study = 0): Cost {
+    const b = caseBudget(c, study), k = 1 + c.contingencyPct / 100, capital = r2(c.costs.filter((x) => !x.expense).reduce((s, x) => s + x.amount, 0) * k + b.study), old = c.replacement ? oldAssets(c.replacement, c.plan.taxPct) : null;
+    if (!old) return { total: b.total, capital, old: 0, oldGain: 0 };
+    // Costs the project pays are in its total already, so they are not counted a second time here.
+    return { total: b.total, capital, old: r2(old.proceeds - old.departmentCosts), oldGain: r2(old.gain + old.projectCosts) };
+}
+/** Prices that the scope still waits for. */
+export const openQuotes = (c: Case) => c.costs.filter((x) => x.quote && x.basis !== 'quote');
 export function caseGaps(c: Case, size: Size): string[] {
     const out: string[] = [], need = (ok: boolean, m: string) => { if (!ok) out.push(m); };
+    need(c.drivers.length > 0, 'The reason for the project');
     need(c.need.length >= 30, 'The need, in at least 30 characters');
     need(c.solution.length >= 30, 'The solution, in at least 30 characters');
-    need(c.costs.length > 0, 'The scope with its costs');
-    need(c.benefits.length > 0 && c.benefits.every((b) => b.description.length >= 10), 'At least one benefit, each in 10 characters or more');
-    need(c.risks.length >= 20, 'The main risks, in at least 20 characters');
+    need(c.benefits.length > 0 && c.benefits.every((b) => b.type || b.description.length >= 10), 'At least one benefit');
+    need(c.benefits.every((b) => b.target === null || !!b.uom), 'The unit of each benefit with a target');
+    need(c.costs.some((x) => x.amount > 0), 'The scope with its costs');
+    need(c.costs.every((x) => x.amount > 0), `A cost for ${c.costs.filter((x) => !(x.amount > 0)).length} scope item(s), or take them out`);
+    need(openQuotes(c).length === 0, `Budgetary quotes for ${openQuotes(c).length} scope item(s)`);
+    need(c.risks.length >= (size === 'large' ? 3 : 1), size === 'large' ? 'At least three risks' : 'At least one risk');
+    need(c.risks.every((r) => (r.type || r.detail) && r.chance && r.effect && r.response), 'Chance, effect and answer for each risk');
+    need(c.risks.every((r) => riskScore(r) < 6 || r.action.length >= 5), 'What we do about each medium and high risk');
     need(!!c.start && !!c.finish && c.finish > c.start, 'A start and a later finish');
-    need(c.funding.length >= 3, 'Where the money comes from');
+    need(c.milestones.every((m) => !m.date || ((!c.start || m.date >= c.start) && (!c.finish || m.date <= c.finish))), 'Milestones between the start and the finish');
     need(!!c.sponsorUid && !!c.managerUid, 'The sponsor and the project manager');
     need(!c.sponsorUid || c.sponsorUid !== c.managerUid, 'A sponsor who is not the project manager');
+    out.push(...planGaps(c.plan, c.replacement, size === 'small'));
+    const sale = c.plan.sources.find((s) => s.code === 'sale' && s.pct > 0), total = caseBudget(c).total, most = c.replacement ? oldAssets(c.replacement, c.plan.taxPct).toProject : 0;
+    need(!sale || (total * sale.pct) / 100 <= most + 1, most ? 'A share from the sale of the old asset that is not above what the sale brings' : 'Permission to use the sale money, or no share from it');
     if (size !== 'small') {
         need(c.options.length >= 2, 'At least two options, continuing as today included');
         need(c.options.every((x) => x.name.length >= 3 && x.lifeYears >= 1), 'A name and the years of use for each option');
         need(c.options.some((x) => x.capex === 0), 'Continuing as today, as an option without investment');
-        const pick = c.options[c.chosen];
-        need(!!pick, 'The option you recommend');
-        need(!pick || Math.abs(pick.capex - caseBudget(c).works) < 1, 'The recommended option at the same cost as the scope');
+        need(!!c.options[c.chosen], 'The option you recommend');
         need(c.optionReason.length >= 30, 'Why that option, in at least 30 characters');
-        need(c.afterwards.length >= 20, 'Who runs and maintains it afterwards');
+        need(!!c.after, 'Who maintains it afterwards');
     }
     if (size === 'large') {
         for (const [k, label] of TECH_FIELDS) need(c.technical[k].length >= 10, label);
@@ -244,4 +281,22 @@ export function shareCosts(costs: CostRow[], assets: Array<{ tag: string; price:
     }
     const sum = (tag: string, way: CostWay) => r2(perCost.filter((p) => p.tag === tag && costs.find((c) => c.key === p.key)!.way === way).reduce((s, p) => s + p.amount, 0));
     return { byAsset: assets.map((a) => { const shared = sum(a.tag, 'share'), direct = sum(a.tag, 'direct'); return { tag: a.tag, price: a.price, shared, direct, total: r2(a.price + shared + direct) }; }), perCost, expensed: r2(costs.filter((c) => c.way === 'expense').reduce((s, c) => s + c.amount, 0)) };
+}
+
+// ----- The first business case, filled in from the kind of project and the certified settings -----
+
+export function starterCase(d: Obj, rules: IdeaRules, core: Core, fin: FinanceRules, unitName: string): Case {
+    const kind = txt(d.kind), had = obj(d.case), on = rules.scope.filter((x) => x.active), pick = KIND_SCOPE[kind] ?? KIND_SCOPE.equipment, lists = rules.team.lists, use = (key: 'drivers' | 'benefits' | 'risks', by: Record<string, string[]>) => (by[kind] ?? by.equipment).filter((c) => lists[key].some((x) => x.code === c && x.active)), days = core.start && core.finish ? (Date.parse(core.finish) - Date.parse(core.start)) / 86_400_000 : 0;
+    const replacing = core.replaces.length > 0, marks = lists.milestones.filter((x) => x.active), chosen = 0;
+    const costs = (arr(had.costs).length ? arr(had.costs) : on.filter((x) => pick.includes(x.code) && !(replacing && x.code === REMOVAL)).map((x) => ({ code: x.code, expense: x.treatment === 'expense' }))) as Obj[];
+    return readCase({
+        need: txt(had.need) || txt(d.problem), solution: txt(had.solution) || txt(d.proposal), outOfScope: had.outOfScope, afterwards: had.afterwards, technical: had.technical, optionReason: had.optionReason, method: core.method, sponsorUid: obj(d.sponsor).uid, managerUid: obj(d.owner).uid, start: core.start, finish: core.finish, contingencyPct: core.reservePct,
+        drivers: Array.isArray(had.drivers) && had.drivers.length ? had.drivers : use('drivers', KIND_DRIVERS), costs, after: txt(had.after) || (lists.after.find((x) => x.active)?.code ?? ''), afterNode: txt(had.afterNode) || txt(d.nodeId),
+        assumptions: Array.isArray(had.assumptions) ? had.assumptions : lists.assumptions.filter((x) => x.active).slice(0, 3).map((x) => x.code), limits: Array.isArray(had.limits) ? had.limits : [],
+        benefits: arr(had.benefits).some((b) => txt(b.type) || txt(b.uom)) ? had.benefits : [...use('benefits', KIND_BENEFITS)].map((type, i) => ({ type, description: i === 0 ? txt(d.benefit, 400) : '', dueDate: core.finish })),
+        risks: Array.isArray(had.risks) && had.risks.length ? had.risks : use('risks', KIND_RISKS).map((type) => ({ type, chance: 3, effect: 3, response: lists.responses.find((x) => x.code === 'REDUCE' && x.active)?.code ?? '', action: '', owner: '' })),
+        milestones: arr(had.milestones).length ? had.milestones : marks.map((x, i) => ({ code: x.code, label: x.label, date: days > 0 ? new Date(Date.parse(core.start) + Math.round((days * (i + 1)) / marks.length) * 86_400_000).toISOString().slice(0, 10) : '' })),
+        options: arr(had.options).length ? had.options : [{ name: txt(d.title, 80) || 'This project' }, { name: 'Continue as today', capex: 0, lifeYears: core.life }, ...(replacing ? [{ name: 'Overhaul the present asset', capex: 0, lifeYears: Math.max(1, Math.round(core.life / 3)) }] : [])], chosen: arr(had.options).length ? had.chosen : chosen,
+        plan: arr(obj(had.plan).sources).length ? had.plan : { life: core.life, sources: [{ code: 'cash', pct: 100 }] }, replacement: replacing ? (had.replacement ?? { assets: core.replaces.map((tag) => ({ tag, name: unitName })), costs: 'project', money: 'organization', date: core.finish }) : null,
+    }, rules.scope, fin);
 }

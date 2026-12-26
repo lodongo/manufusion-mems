@@ -7,15 +7,16 @@ import { useConfirm } from '../../components/screen';
 import { Section } from '../PoExtras';
 import { EQUIPMENT, GROUPS, readRules, type IdeaRules } from '../../shared/projectIdeas';
 import type { Ref } from './Ideas';
+import { TeamSetup } from './TeamSetup';
 
 // Projects setup: the path by size, the committee, the study budget and the scope every project starts from.
 
-export default function IdeaSetup() {
+export default function IdeaSetup({ part }: { part: 'rules' | 'team' }) {
     const { data, error, reload } = useLoad(() => callBackend<Ref>('/api/org/prj/ideas/reference'), []);
     if (error) return <Alert tone='error'>{error}</Alert>;
-    return data ? <Form key={data.version} r={data} reload={reload} /> : <Spinner />;
+    return data ? <Form key={data.version} part={part} r={data} reload={reload} /> : <Spinner />;
 }
-function Form({ r, reload }: { r: Ref; reload: () => void }) {
+function Form({ r, reload, part }: { r: Ref; reload: () => void; part: 'rules' | 'team' }) {
     const [f, setF] = useState<IdeaRules>(r.rules), confirm = useConfirm(), [notice, setNotice] = useState(''), known = new Set(r.rules.scope.map((s) => s.code));
     const n = (v: string) => Number(v.replace(/\D/g, '')) || 0, changed = JSON.stringify(f) !== JSON.stringify(r.rules);
     let problem = ''; try { readRules(f); } catch (e) { problem = (e as Error).message; }
@@ -24,6 +25,7 @@ function Form({ r, reload }: { r: Ref; reload: () => void }) {
         <>
             {notice && <Alert tone='success'>{notice}</Alert>}
             {changed && <div className='sticky top-0 z-10 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-panel p-3'><p className='min-w-0 flex-1 text-sm text-ink'>{problem || 'Changes not saved'}</p><Button variant='secondary' onClick={() => setF(r.rules)}>Discard</Button><Button disabled={!!problem} onClick={save}>Save</Button></div>}
+            {part === 'team' ? <TeamSetup r={r} t={f.team} onChange={(team) => setF({ ...f, team })} /> : <>
             <Section title='Size and study budget'>
                 <div className='grid grid-cols-2 gap-3'>
                     <Field label={`Small up to (${r.currency})`} inputMode='numeric' value={String(f.smallMax)} onChange={(e) => setF({ ...f, smallMax: n(e.target.value) })} /><Field label={`Large from (${r.currency})`} inputMode='numeric' value={String(f.largeFrom)} onChange={(e) => setF({ ...f, largeFrom: n(e.target.value) })} />
@@ -44,7 +46,7 @@ function Form({ r, reload }: { r: Ref; reload: () => void }) {
                         {s.code !== EQUIPMENT && <SelectField label='Its cost' value={s.treatment} onChange={(e) => setF({ ...f, scope: f.scope.map((x, k) => (k === i ? { ...x, treatment: e.target.value as 'share' | 'expense' } : x)) })}><option value='share'>Becomes part of the assets</option><option value='expense'>Is an expense</option></SelectField>}
                     </div>))}
                     <Button variant='secondary' onClick={() => setF({ ...f, scope: [...f.scope, { code: `X${Date.now().toString(36).slice(-6).toUpperCase()}`, group: g, label: '', treatment: 'share', active: true }] })}><Plus className='h-4 w-4' /> Item</Button></div>)}
-            </Section>
+            </Section></>}
             {confirm.sheet}
         </>
     );

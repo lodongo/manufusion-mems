@@ -64,6 +64,13 @@ export function levelsOf(units: Map<string, Unit>, orgName: string): Level[] {
     return out;
 }
 export const homeOf = (units: Map<string, Unit>, nodeId: string) => chainOf(units, nodeId).find((u) => u.level === 'group')?.id ?? ROOT;
+/** Money of this year that a cost center's level has free, in the currency of the organization. Null when there is no budget. */
+export async function roomFor(orgId: string, nodeId: string, test: boolean): Promise<{ level: string; currency: string; free: number; rate: number } | null> {
+    const [units, books, { rules }, org] = await Promise.all([unitsOf(orgId), booksOf(orgId, test), budgetRules(orgId), getDoc(root(orgId))]), b = books.list.find((x) => x.fy === yearOf(day(), rules.startMonth) && !x.closed), levels = levelsOf(units, str(org?.data.name)), id = homeOf(units, nodeId), cur = str(org?.data.currencyCode);
+    if (!b) return null;
+    const rate = b.currency === cur ? 1 : b.rates[cur] || 0;
+    return { level: levels.find((l) => l.id === id)?.name ?? '', currency: b.currency, free: nodeView(b, levels, id).free, rate };
+}
 const orgName = (ctx: OrgContext) => str(ctx.org.data.name) || 'Organization';
 
 // ----- The budgets -----

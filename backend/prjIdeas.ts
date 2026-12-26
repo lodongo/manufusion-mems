@@ -9,7 +9,10 @@ import { allowedNodeIds, nextOrgCounter } from './positions';
 import { getAuthority } from './procurementPolicy';
 import { approvalRoute, myPositions, type Step } from './purchaseOrders';
 import { leOf, unitsOf, type Unit } from './finCore';
-import { DEFAULT_RULES, IDEA_ID, IDEA_STATUS, averagePct, caseBudget, caseGaps, cleanIdea, cleanMarks, ideaGaps, markPct, readCase, readRules, sizeOf, weigh, type IdeaRules, type IdeaStatus, type Size } from '../src/shared/projectIdeas';
+import { DEFAULT_RULES, IDEA_ID, IDEA_STATUS, SETUP_STATUS, averagePct, caseBudget, caseCost, caseGaps, cleanIdea, cleanMarks, ideaGaps, markPct, readCase, readRules, sizeOf, weigh, type IdeaRules, type IdeaStatus, type Size } from '../src/shared/projectIdeas';
+import { allIn, answers, type Member, type Need } from '../src/shared/projectSetup';
+import { financeRules } from './prjFinance';
+import { fresh, peopleOf } from './prjPeople';
 
 // ---------------------------------------------------------------------------
 // Where every project starts: idea, department head, project committee, business case, finance, chart of authority.
@@ -18,6 +21,7 @@ import { DEFAULT_RULES, IDEA_ID, IDEA_STATUS, averagePct, caseBudget, caseGaps, 
 //   organizations/{org}/prj_ideas/{id}/versions/{NNNNNN}      every saved version, with who, when and why
 //   organizations/{org}/prj_settings/ideas                    limits, committee rules and the scope list
 //
+// After promotion the people and the core settings are put in place (prjPeople.ts), then the business case is written.
 // Every active employee may raise an idea (PRJ.idea). The head of the department is read from the organization structure.
 // Nobody decides twice: submitter, head, case owner, technical reviewer, finance reviewer and each approver are different
 // people. The approved budget creates the active project, with its scope as the work breakdown structure.
@@ -32,7 +36,7 @@ const path = (orgId: string, id: string) => `${root(orgId)}/prj_ideas/${id}`;
 const rulesPath = (orgId: string) => `${root(orgId)}/prj_settings/ideas`;
 const year = () => Number(nowIso().slice(0, 4));
 export const nameOfUser = (d: Doc | null | undefined) => (d ? [str(d.data.firstName), str(d.data.lastName)].filter(Boolean).join(' ') || str(d.data.email) : '');
-const bad = (e: unknown): never => { if (e instanceof HttpError) throw e; throw new HttpError(400, e instanceof Error ? e.message : 'Check the details.'); };
+export const bad = (e: unknown): never => { if (e instanceof HttpError) throw e; throw new HttpError(400, e instanceof Error ? e.message : 'Check the details.'); };
 const cur = (ctx: OrgContext) => (str(ctx.org.data.currencyCode) || 'USD').toUpperCase();
 export function requireProjects(ctx: OrgContext) { if (o(ctx.org.data.modules).PRJ !== true) throw new HttpError(403, 'Project Management is not enabled for your organization.'); }
 
@@ -45,23 +49,27 @@ export async function ideaRules(orgId: string): Promise<{ rules: IdeaRules; vers
 
 // ----- Who -----
 
-const active = (u: Doc) => str(u.data.status) !== 'disabled';
+export const active = (u: Doc) => str(u.data.status) !== 'disabled';
 /** The head of the department of a cost center, or of the next level up. Never the person asking. */
-export async function headOf(orgId: string, nodeId: string, notUid: string): Promise<{ uids: string[]; title: string; unit: string } | null> {
+export async function headOf(orgId: string, nodeId: string, notUid: string): Promise<{ uids: string[]; title: string; unit: string } | null> { return (await headsOf(orgId, nodeId, [notUid]))[0] ?? null; }
+/** Every manager up the line, nearest first, each person once. */
+export async function headsOf(orgId: string, nodeId: string, not: string[]): Promise<Array<{ uids: string[]; title: string; unit: string }>> {
+    const out: Array<{ uids: string[]; title: string; unit: string }> = [], seen = new Set(not);
     const [units, users] = await Promise.all([unitsOf(orgId), orgUsers(orgId)]), line: Unit[] = [];
     for (let u = units.get(nodeId), i = 0; u && i < 12; u = units.get(u.parentId), i++) line.push(u);
     const dep = line.findIndex((u) => u.level === 'department'), order = dep >= 0 ? [...line.slice(dep), ...line.slice(0, dep).reverse()] : line;
     for (const u of order) {
-        const uids = users.filter((x) => active(x) && x.id !== notUid && (u.managerUid ? x.id === u.managerUid : !!u.managerRoleCode && myPositions(x).includes(u.managerRoleCode))).map((x) => x.id);
-        if (uids.length) return { uids, title: uids.length === 1 ? nameOfUser(users.find((x) => x.id === uids[0])) : `Head of ${u.name}`, unit: `${u.code} ${u.name}`.trim() };
+        const uids = users.filter((x) => active(x) && !seen.has(x.id) && (u.managerUid ? x.id === u.managerUid : !!u.managerRoleCode && myPositions(x).includes(u.managerRoleCode))).map((x) => x.id);
+        if (uids.length) { uids.forEach((x) => seen.add(x)); out.push({ uids, title: uids.length === 1 ? nameOfUser(users.find((x) => x.id === uids[0])) : `Head of ${u.name}`, unit: `${u.code} ${u.name}`.trim() }); }
     }
-    return null;
+    return out;
 }
 const at = async (ctx: OrgContext, perm: string, nodeId: string) => can(ctx, perm) && (await allowedAt(ctx, [perm], nodeId, 'write'));
-const makers = (d: Obj) => [str(d.createdBy), str(o(d.head).by), str(o(d.owner).uid)].filter(Boolean);
+const teamOf = (d: Obj) => Array.from(new Set(objs(d.team).filter((m) => str(m.status) === 'accepted').map((m) => str(m.uid))));
+const makers = (d: Obj) => [str(d.createdBy), str(o(d.head).by), str(o(d.owner).uid), ...teamOf(d)].filter(Boolean);
 const pending = (d: Obj) => objs(o(d.approval).steps).find((s) => str(s.status) === 'pending');
 
-export type IdeaTurn = 'head' | 'score' | 'chair' | 'case' | 'technical' | 'finance' | 'approve';
+export type IdeaTurn = 'head' | 'score' | 'chair' | 'lead' | 'core' | 'certify' | 'plan' | 'pick' | 'answer' | 'judge' | 'case' | 'technical' | 'finance' | 'approve';
 /**
  * Whether this person takes the open step, by the same rule for the screen, the to-do list and the server.
  * `here` tells whether the person holds the right at the cost center of the idea.
@@ -77,6 +85,21 @@ export function ideaTurn(ctx: Pick<OrgContext, 'uid' | 'me' | 'testMode'>, d: Ob
         return alone ? yes(enough ? 'chair' : 'score', false) : no(enough ? 'Waits for the committee chair.' : `${scores.length} of ${Number(d.quorum) || 2} scores given.`);
     }
     if (s === 'parked') return yes('chair', here('PRJ.portfolio') && str(d.createdBy) !== me);
+    const boss = str(o(d.owner).uid) === me, sponsor = str(o(d.sponsor).uid) === me;
+    if (s === 'appoint') return yes('lead', strs(o(d.lead).uids).includes(me), str(o(d.lead).title) ? `Waits for ${str(o(d.lead).title)}.` : 'No all projects manager is set for this part of the organization. Set the job title in Projects › Setup.');
+    if (s === 'core') return yes('core', boss || (sponsor && !!str(o(d.sponsor).uid)), `${str(o(d.owner).name)} names the sponsor and sets the core settings.`);
+    if (s === 'certify') return yes('certify', (boss || sponsor) && str(o(d.coreSet).by) !== me, `Waits for ${str(o(d.coreSet).by) === str(o(d.owner).uid) ? str(o(d.sponsor).name) : str(o(d.owner).name)} to certify the settings.`);
+    if (s === 'team_plan') return yes('plan', boss, `${str(o(d.owner).name)} plans the team.`);
+    if (s === 'team_pick') return yes('pick', sponsor, `${str(o(d.sponsor).name)} chooses the team.`);
+    if (s === 'team_accept') {
+        const wait = (objs(d.team) as unknown as Member[]).map((m) => answers(m, Number(d.answerDays) || 3, nowIso())).filter((x) => x.who);
+        return yes('answer', wait.some((x) => x.uids.includes(me)), `Waits for ${wait.slice(0, 3).map((x) => x.title).join(', ')}${wait.length > 3 ? ` and ${wait.length - 3} more` : ''}.`);
+    }
+    if (s === 'case_team') {
+        const given = objs(d.judgements).map((x) => str(x.uid)), j = o(d.jointForm), team = teamOf(d), joint = str(o(d.core).evaluate) === 'joint';
+        const mine = team.includes(me) && (joint ? !strs(j.signed).includes(me) : !given.includes(me));
+        return yes('judge', mine, joint ? `${strs(j.signed).length} of ${team.length} signed.` : `${given.length} of ${team.length} scores given.`);
+    }
     if (s === 'case') return yes('case', str(o(d.owner).uid) === me, `${str(o(d.owner).name)} writes the business case.`);
     if (s === 'case_technical') return yes('technical', here('PRJ.technical') && !makers(d).includes(me), here('PRJ.technical') ? 'You took part in this idea, so someone else reviews it.' : 'Waits for a technical reviewer.');
     if (s === 'case_finance') return yes('finance', here('PRJ.finance') && ![...makers(d), str(o(d.technicalReview).by)].includes(me), here('PRJ.finance') ? 'You took part in this idea, so someone else reviews it.' : 'Waits for finance.');
@@ -89,7 +112,7 @@ export function ideaTurn(ctx: Pick<OrgContext, 'uid' | 'me' | 'testMode'>, d: Ob
     return no();
 }
 const RIGHTS = ['PRJ.portfolio', 'PRJ.committee', 'PRJ.technical', 'PRJ.finance', 'PRJ.approve'];
-async function hereOf(ctx: OrgContext, d: Obj) { const got = new Set<string>(); for (const p of RIGHTS) if (await at(ctx, p, str(d.nodeId))) got.add(p); return (p: string) => got.has(p); }
+export async function hereOf(ctx: OrgContext, d: Obj) { const got = new Set<string>(); for (const p of RIGHTS) if (await at(ctx, p, str(d.nodeId))) got.add(p); return (p: string) => got.has(p); }
 /** People of the study approval: the chart of authority, and nobody who asked for it. */
 export function studyTurn(ctx: Pick<OrgContext, 'uid' | 'me' | 'testMode'>, d: Obj, here: boolean): { ok: boolean; why: string; override: boolean } {
     const st = o(d.study), step = objs(st.steps).find((x) => str(x.status) === 'pending');
@@ -101,16 +124,16 @@ export function studyTurn(ctx: Pick<OrgContext, 'uid' | 'me' | 'testMode'>, d: O
 async function viewScope(ctx: OrgContext): Promise<Set<string> | 'all'> { return ctx.role === 'org_super_admin' ? 'all' : allowedNodeIds(ctx.orgId, ctx.me, true); }
 function sees(ctx: OrgContext, d: Obj, scope: Set<string> | 'all'): boolean {
     const c = o(d.case);
-    if ([str(d.createdBy), str(o(d.owner).uid), str(c.sponsorUid), str(c.managerUid), ...strs(o(d.head).uids)].includes(ctx.uid) || scope === 'all') return true;
+    if ([str(d.createdBy), str(o(d.owner).uid), str(o(d.sponsor).uid), str(c.sponsorUid), str(c.managerUid), ...strs(o(d.head).uids), ...strs(o(d.lead).uids), ...objs(d.team).flatMap((m) => [str(m.uid), ...strs(o(m.manager).uids), ...strs(o(m.manager).upUids)])].includes(ctx.uid) || scope === 'all') return true;
     return str(d.status) !== 'draft' && scope.has(str(d.nodeId)) && [...RIGHTS, 'PRJ.view'].some((p) => can(ctx, p));
 }
-async function load(ctx: OrgContext, id: unknown): Promise<Doc> {
+export async function load(ctx: OrgContext, id: unknown): Promise<Doc> {
     requireProjects(ctx);
-    const key = str(id), doc = IDEA_ID.test(key) ? await getDoc(path(ctx.orgId, key)) : null;
+    const key = str(id), found = IDEA_ID.test(key) ? await getDoc(path(ctx.orgId, key)) : null, doc = found ? { ...found, data: (await fresh(ctx.orgId, found.data)) as Doc['data'] } : null;
     if (!doc || !sees(ctx, doc.data, await viewScope(ctx))) throw new HttpError(404, 'This idea was not found.');
     return doc;
 }
-async function save(ctx: OrgContext, id: string, prior: Doc | null, next: Obj, action: string, note = '', override = false): Promise<void> {
+export async function save(ctx: OrgContext, id: string, prior: Doc | null, next: Obj, action: string, note = '', override = false): Promise<void> {
     const version = (Number(prior?.data.version) || 0) + 1, now = nowIso(), row = { at: now, by: ctx.uid, byName: nameOfUser(ctx.me), action, note: note.slice(0, 400), from: str(prior?.data.status), to: str(next.status), override };
     const data = { ...next, ...(prior ? testMark(ctx, false, prior.data) : {}), version, updatedAt: now, history: [...objs(prior?.data.history), row].slice(-300) } as Fields;
     if (!(await writeDoc(path(ctx.orgId, id), data, prior ? { updateTime: prior.updateTime } : { exists: false }))) throw new HttpError(409, 'Someone else changed this idea. Open it again.');
@@ -118,10 +141,10 @@ async function save(ctx: OrgContext, id: string, prior: Doc | null, next: Obj, a
     await writeDoc(`${path(ctx.orgId, id)}/versions/${String(version).padStart(6, '0')}`, { ...row, version, snapshot } as Fields, { exists: false });
     await record(ctx, `org.prj.ideas.${action.replace(/[^a-z]+/gi, '_').toLowerCase()}`, `${id} ${str(next.title)}`, `${override ? '[test-mode override] ' : ''}${note}`.slice(0, 400));
 }
-const reason = (b: Obj, what: string) => { const r = str(b.note).trim(); if (r.length < 10 || r.length > 1000) throw new HttpError(400, `${what}, in at least 10 characters.`); return r; };
-const sure = (b: Obj, what: string) => { if (b.confirm !== true) throw new HttpError(400, `Confirm that ${what}.`); };
+export const reason = (b: Obj, what: string) => { const r = str(b.note).trim(); if (r.length < 10 || r.length > 1000) throw new HttpError(400, `${what}, in at least 10 characters.`); return r; };
+export const sure = (b: Obj, what: string) => { if (b.confirm !== true) throw new HttpError(400, `Confirm that ${what}.`); };
 /** What was spent before the approval: the study, and early work that the budget released. */
-const studyOf = (d: Obj) => (str(o(d.study).status) === 'approved' ? Number(o(d.study).amount) || 0 : 0) + (str(o(d.early).status) === 'approved' ? Number(o(d.early).amount) || 0 : 0);
+export const studyOf = (d: Obj) => (str(o(d.study).status) === 'approved' ? Number(o(d.study).amount) || 0 : 0) + (str(o(d.early).status) === 'approved' ? Number(o(d.early).amount) || 0 : 0);
 const discount = async (orgId: string) => (await (await import('./astPlanning')).planningSettings(orgId)).discountRatePct;
 
 /** The route of an amount, for the legal entity of the cost center. */
@@ -143,9 +166,11 @@ export const prjIdeaRoutes = {
     'POST /api/org/prj/ideas/reference': [
         orgRoute('org.prj.ideas.reference', 'PRJ.idea', async (ctx) => {
             requireProjects(ctx);
-            const [{ rules, version, byName, at: when }, units, scope, users] = await Promise.all([ideaRules(ctx.orgId), unitsOf(ctx.orgId), viewScope(ctx), orgUsers(ctx.orgId)]);
+            const [{ rules, version, byName, at: when }, units, scope, users, { rules: finance }, setup, positions] = await Promise.all([ideaRules(ctx.orgId), unitsOf(ctx.orgId), viewScope(ctx), orgUsers(ctx.orgId), financeRules(ctx.orgId), (await import('./unitRules')).unitSetup(ctx.orgId), listDocs(`${root(ctx.orgId)}/positions`)]);
             const keep = Array.from(units.values()).filter((u) => u.status !== 'inactive' && ['legal_entity', 'site', 'department', 'cost_center'].includes(u.level) && (scope === 'all' || scope.has(u.id))), ids = new Set(keep.map((u) => u.id));
-            return { rules, version, byName, at: when, currency: cur(ctx), thisYear: year(), myUid: ctx.uid, testMode: ctx.testMode === true, discountRatePct: await discount(ctx.orgId),
+            return { rules, version, byName, at: when, currency: cur(ctx), thisYear: year(), myUid: ctx.uid, testMode: ctx.testMode === true, discountRatePct: await discount(ctx.orgId), finance, units: (await import('./unitRules')).unitGroups(setup).map((g) => ({ code: g.code, name: g.name, units: g.units.map((u) => ({ code: u.code, label: u.label, symbol: u.symbol })) })),
+                levels: [{ id: 'org', name: str(ctx.org.data.name) || 'Whole organization', level: 'org' }, ...Array.from(units.values()).filter((u) => u.status !== 'inactive' && ['group', 'legal_entity', 'site'].includes(u.level)).map((u) => ({ id: u.id, name: `${u.code} ${u.name}`.trim(), level: u.level }))],
+                positions: positions.filter((p) => str(p.data.status) !== 'inactive').map((p) => ({ code: p.id, title: str(p.data.title) })).sort((a, b) => a.title.localeCompare(b.title)),
                 can: { setup: can(ctx, 'PRJ.setup'), committee: can(ctx, 'PRJ.committee') || can(ctx, 'PRJ.portfolio') },
                 nodes: keep.map((u) => ({ id: u.id, parentId: ids.has(u.parentId) ? u.parentId : '', level: u.level, code: u.code, name: u.name, selectable: u.level === 'cost_center' })).sort((a, b) => a.code.localeCompare(b.code)),
                 users: users.filter(active).map((u) => ({ id: u.id, name: nameOfUser(u) })).sort((a, b) => a.name.localeCompare(b.name)) };
@@ -170,22 +195,22 @@ export const prjIdeaRoutes = {
     'POST /api/org/prj/ideas/list': [
         orgRoute('org.prj.ideas.list', 'PRJ.idea', async (ctx) => {
             requireProjects(ctx);
-            const [docs, scope, { rules }] = await Promise.all([listDocs(`${root(ctx.orgId)}/prj_ideas`), viewScope(ctx), ideaRules(ctx.orgId)]), rows = [];
+            const [raw, scope, { rules }] = await Promise.all([listDocs(`${root(ctx.orgId)}/prj_ideas`), viewScope(ctx), ideaRules(ctx.orgId)]), rows = [], docs = await Promise.all(raw.map(async (x) => ({ ...x, data: (await fresh(ctx.orgId, x.data)) as Doc['data'] })));
             for (const x of docs) { if (!sees(ctx, x.data, scope)) continue; const here = await hereOf(ctx, x.data); rows.push({ ...listOut(x.id, x.data, rules), mine: str(x.data.createdBy) === ctx.uid, turn: !!ideaTurn(ctx, x.data, here).turn || (str(x.data.status) === 'draft' && str(x.data.createdBy) === ctx.uid) || studyTurn(ctx, x.data, here('PRJ.approve')).ok }); }
             return { ideas: rows.sort((a, b) => b.id.localeCompare(a.id)) };
         }),
     ],
     'POST /api/org/prj/ideas/get': [
         orgRoute('org.prj.ideas.get', 'PRJ.idea', async (ctx) => {
-            const doc = await load(ctx, ctx.body.id), d = doc.data, here = await hereOf(ctx, d), { rules } = await ideaRules(ctx.orgId), turn = ideaTurn(ctx, d, here), study = studyTurn(ctx, d, here('PRJ.approve')), criteria = (d.criteria as unknown as IdeaRules['criteria']) ?? rules.criteria, rate = await discount(ctx.orgId);
-            const c = isObj(d.case) ? readCase(d.case, rules.scope) : null, owner = str(o(d.owner).uid) === ctx.uid || solo(ctx, d), bought = str(o(d.study).status) === 'approved' ? await (await import('./investmentPurchases')).boughtFor(ctx.orgId, 'study', doc.id) : null;
+            const doc = await load(ctx, ctx.body.id), d = doc.data, here = await hereOf(ctx, d), [{ rules }, { rules: fin }] = await Promise.all([ideaRules(ctx.orgId), financeRules(ctx.orgId)]), turn = ideaTurn(ctx, d, here), study = studyTurn(ctx, d, here('PRJ.approve')), criteria = (d.criteria as unknown as IdeaRules['criteria']) ?? rules.criteria, rate = await discount(ctx.orgId);
+            const c = isObj(d.case) && isObj(d.core) ? readCase(d.case, rules.scope, fin) : null, quotes = c ? (await (await import('./prjQuotes')).requestsOf(ctx.orgId, doc.id)) : [], owner = str(o(d.owner).uid) === ctx.uid || solo(ctx, d), bought = str(o(d.study).status) === 'approved' ? await (await import('./investmentPurchases')).boughtFor(ctx.orgId, 'study', doc.id) : null;
             // A member sees the scores of others only after giving their own.
             const open = str(d.status) !== 'committee' || turn.turn !== 'score', scores = objs(d.scores);
             return {
-                idea: { id: doc.id, ...d, history: objs(d.history).slice(-80).reverse(), scores: open ? scores.map((x) => ({ name: str(x.name), at: str(x.at), marks: o(x.marks), note: str(x.note), pct: markPct(o(x.marks) as Record<string, number>, criteria) })) : [], scoreCount: scores.length },
-                score: open ? averagePct(scores as never, criteria) : null, criteria, case: c, budget: c ? caseBudget(c, studyOf(d)) : null, gaps: c && str(d.status) === 'case' ? caseGaps(c, sizeOf(caseBudget(c, studyOf(d)).total || Number(d.estimate), strs(d.risks), rules)) : [],
+                idea: { id: doc.id, ...d, core: undefined, needs: undefined, team: undefined, judgements: undefined, jointForm: undefined, history: objs(d.history).slice(-80).reverse(), scores: open ? scores.map((x) => ({ name: str(x.name), at: str(x.at), marks: o(x.marks), note: str(x.note), pct: markPct(o(x.marks) as Record<string, number>, criteria) })) : [], scoreCount: scores.length },
+                score: open ? averagePct(scores as never, criteria) : null, criteria, case: c, people: await peopleOf(ctx, d, rules), quotes, cost: c ? caseCost(c, studyOf(d)) : null, room: c ? await (await import('./prjBudget')).roomFor(ctx.orgId, str(d.nodeId), isTest(d)) : null, budget: c ? caseBudget(c, studyOf(d)) : null, gaps: c && str(d.status) === 'case' ? caseGaps(c, sizeOf(caseBudget(c, studyOf(d)).total || Number(d.estimate), strs(d.risks), rules)) : [],
                 size: c && caseBudget(c).works ? sizeOf(caseBudget(c, studyOf(d)).total, strs(d.risks), rules) : str(d.size), options: c ? c.options.map((x) => weigh(x, rate)) : [], turn: turn.turn, override: turn.override || study.override, why: turn.why || study.why, studyTurn: study.ok, bought,
-                can: { edit: str(d.status) === 'draft' && str(d.createdBy) === ctx.uid, withdraw: ['draft', 'head_review'].includes(str(d.status)) && str(d.createdBy) === ctx.uid, cancel: ['committee', 'parked', 'case'].includes(str(d.status)) && (here('PRJ.portfolio') || solo(ctx, d)), study: str(d.status) === 'case' && owner && !['approval', 'approved'].includes(str(o(d.study).status)) },
+                can: { edit: str(d.status) === 'draft' && str(d.createdBy) === ctx.uid, withdraw: ['draft', 'head_review'].includes(str(d.status)) && str(d.createdBy) === ctx.uid, reappoint: [...SETUP_STATUS, 'case'].includes(str(d.status) as IdeaStatus) && str(d.status) !== 'appoint' && (strs(o(d.lead).uids).includes(ctx.uid) || solo(ctx, d)), sponsor: ['core', 'team_plan', 'team_pick', 'team_accept', 'case'].includes(str(d.status)) && owner, cancel: ['committee', 'parked', ...SETUP_STATUS, 'case'].includes(str(d.status)) && (here('PRJ.portfolio') || solo(ctx, d)), study: str(d.status) === 'case' && owner && !['approval', 'approved'].includes(str(o(d.study).status)) },
                 currency: str(d.currency), test: isTest(d),
             };
         }),
@@ -212,10 +237,22 @@ export const prjIdeaRoutes = {
     ],
     'POST /api/org/prj/ideas/case': [
         orgRoute('org.prj.ideas.case', 'PRJ.idea', async (ctx) => {
-            const doc = await load(ctx, ctx.body.id), d = doc.data, { rules } = await ideaRules(ctx.orgId);
+            const doc = await load(ctx, ctx.body.id), d = doc.data, [{ rules }, { rules: fin }] = await Promise.all([ideaRules(ctx.orgId), financeRules(ctx.orgId)]);
             if (ideaTurn(ctx, d, await hereOf(ctx, d)).turn !== 'case') throw new HttpError(403, 'The case owner writes the business case.');
-            const c = readCase(ctx.body.case, rules.scope.filter((x) => x.active)), users = new Set((await orgUsers(ctx.orgId)).filter(active).map((u) => u.id));
-            for (const u of [c.sponsorUid, c.managerUid]) if (u && !users.has(u)) throw new HttpError(400, 'Choose people of your organization.');
+            const c = readCase(ctx.body.case, rules.scope.filter((x) => x.active), fin), users = new Set((await orgUsers(ctx.orgId)).filter(active).map((u) => u.id)), was = readCase(d.case, rules.scope, fin), core = o(d.core), units = (await (await import('./unitRules')).unitSetup(ctx.orgId)).units;
+            // People, the old assets and the prices from suppliers come from their own steps. They cannot be typed into the case.
+            c.sponsorUid = str(o(d.sponsor).uid); c.managerUid = str(o(d.owner).uid);
+            for (const r of c.risks) if (r.owner && !users.has(r.owner)) throw new HttpError(400, 'Choose risk owners of your organization.');
+            const unit = (x: { uom: string; uomCategory: string; unit: string }) => { if (!x.uom) { x.unit = ''; return; } const u = units.find((y) => y.code === x.uom); if (!u) throw new HttpError(400, 'Choose units from the units of your organization.'); x.uomCategory = u.categoryCode; x.unit = u.symbol || u.label; };
+            c.benefits.forEach(unit); c.costs.forEach(unit);
+            for (const x of c.costs) { const p = was.costs.find((y) => y.code === x.code); if (x.basis === 'quote' && !(p?.basis === 'quote' && Math.abs(p.amount - x.amount) < 0.01)) x.basis = 'estimate'; }
+            const off = c.plan.sources.filter((s) => s.pct > 0 && s.code !== 'sale' && !strs(core.models).includes(s.code));
+            if (off.length) throw new HttpError(400, `${off.map((s) => s.code).join(', ')}: this funding is not in the certified settings.`);
+            const tags = strs(core.replaces);
+            if (tags.length) {
+                const books = await (await import('./prjFinance')).booksFor(ctx, tags), given = c.replacement ?? was.replacement;
+                c.replacement = { costs: given?.costs ?? 'project', money: given?.money ?? 'organization', date: given?.date ?? '', assets: tags.map((tag) => { const a = given?.assets.find((x) => x.tag === tag), n = was.replacement?.assets.find((x) => x.tag === tag); return { tag, name: n?.name || tag, options: a?.options ?? [], chosen: a?.chosen ?? '', reason: a?.reason ?? '', book: books.get(tag) ?? null }; }) };
+            } else c.replacement = null;
             const b = caseBudget(c, studyOf(d));
             await save(ctx, doc.id, doc, { ...d, case: c as unknown as Fields, budget: b as unknown as Fields, size: b.works ? sizeOf(b.total, strs(d.risks), rules) : d.size }, 'business case saved', `${b.total} ${str(d.currency)}`);
             return { ok: true };
@@ -289,12 +326,11 @@ export const prjIdeaRoutes = {
             } else if (act === 'promote') {
                 need('chair');
                 if (s !== 'committee') throw new HttpError(409, 'Take it back to the committee first.');
-                const users = await orgUsers(ctx.orgId), owner = users.find((u) => u.id === str(b.ownerUid) && active(u)), pct = averagePct(objs(d.scores) as never, (d.criteria as never) ?? rules.criteria) ?? 0;
-                if (!owner) throw new HttpError(400, 'Choose who writes the business case.');
-                if (owner.id === ctx.uid && !solo(ctx, d)) throw new HttpError(400, 'Choose someone other than yourself: you decide on this idea.');
+                const pct = averagePct(objs(d.scores) as never, (d.criteria as never) ?? rules.criteria) ?? 0;
+                const lead = await (await import('./prjPeople')).leadOf(ctx.orgId, str(d.nodeId), rules);
                 const note = pct < rules.passMark ? reason(b, `The score is ${pct}%, below ${rules.passMark}%. Say why it goes on`) : str(b.note).slice(0, 500);
                 sure(b, 'the committee promotes this idea');
-                await put({ status: 'case', owner: { uid: owner.id, name: nameOfUser(owner) }, chair: { ...me, score: pct, note }, case: o(d.case).need !== undefined ? d.case : readCase({ need: d.problem, solution: d.proposal, benefits: [{ description: d.benefit }], contingencyPct: 10, managerUid: owner.id }, rules.scope) as unknown as Fields }, 'promoted to business case', `${nameOfUser(owner)}, ${pct}%${note ? `. ${note}` : ''}`);
+                await put({ status: 'appoint', lead, chair: { ...me, score: pct, note } }, 'promoted by the committee', `${pct}%${note ? `: ${note}` : ''}`);
             } else if (act === 'park') {
                 need('chair'); const why = reason(b, 'Say why it waits'); await put({ status: 'parked', returnReason: why }, 'parked', why);
             } else if (act === 'reopen') {
@@ -303,21 +339,22 @@ export const prjIdeaRoutes = {
             } else if (act === 'reject' && ['committee', 'parked'].includes(s)) {
                 need('chair'); const why = reason(b, 'Give the reason'); await put({ status: 'rejected', returnReason: why }, 'rejected by the committee', why);
             } else if (act === 'cancel') {
-                if (!['committee', 'parked', 'case'].includes(s) || !(here('PRJ.portfolio') || solo(ctx, d))) throw new HttpError(403, 'The committee chair cancels an idea.');
+                if (!['committee', 'parked', ...SETUP_STATUS, 'case'].includes(s) || !(here('PRJ.portfolio') || solo(ctx, d))) throw new HttpError(403, 'The committee chair cancels an idea.');
                 if (str(o(d.study).status) === 'approval') throw new HttpError(409, 'A study budget waits for approval. Decide it first.');
                 const why = reason(b, 'Give the reason'); await put({ status: 'cancelled', returnReason: why }, 'cancelled', why);
             } else if (act === 'submit_case') {
                 need('case');
                 if (str(o(d.study).status) === 'approval') throw new HttpError(409, 'The study budget waits for approval. Wait for that decision first.');
                 if ((await listDocs(`${root(ctx.orgId)}/prj_budget_requests`)).some((r) => str(r.data.kind) === 'early' && ['open', 'returned'].includes(str(r.data.status)) && str(o(r.data.data).id) === doc.id)) throw new HttpError(409, 'The request for early work waits for a decision. Wait for it, or withdraw it.');
-                const c = readCase(d.case, rules.scope), money = caseBudget(c, studyOf(d)), size = sizeOf(money.total, strs(d.risks), rules), gaps = caseGaps(c, size);
+                const c = readCase(d.case, rules.scope, (await financeRules(ctx.orgId)).rules), money = caseBudget(c, studyOf(d)), size = sizeOf(money.total, strs(d.risks), rules), gaps = caseGaps(c, size);
                 if (gaps.length) throw new HttpError(409, `Still needed: ${gaps.join('; ')}.`);
                 sure(b, 'the figures are complete and come from evidence you can show');
                 // The route is checked now, so that nobody finds out at the end that it has no approver.
                 await route(ctx, d, str(o(d.owner).uid), money.total);
-                await put({ status: size === 'large' ? 'case_technical' : 'case_finance', size, budget: money as unknown as Fields, caseAt: now, technicalReview: null, approval: null }, 'business case sent for review', `${money.total} ${str(d.currency)}, ${size}`);
+                if (!allIn(objs(d.needs) as unknown as Need[], objs(d.team) as unknown as Member[])) throw new HttpError(409, 'The team is not complete.');
+                await put({ status: 'case_team', size, budget: money as unknown as Fields, caseAt: now, judgements: [], jointForm: null, teamResult: null, technicalReview: null, approval: null }, 'business case sent to the team', `${money.total} ${str(d.currency)}, ${size}`);
             } else if (act === 'take_back') {
-                if (!['case_technical', 'case_finance'].includes(s) || str(o(d.owner).uid) !== ctx.uid) throw new HttpError(403, 'The case owner takes it back, before finance decides.');
+                if (!['case_team', 'case_technical', 'case_finance'].includes(s) || str(o(d.owner).uid) !== ctx.uid) throw new HttpError(403, 'The case owner takes it back, before finance decides.');
                 await put({ status: 'case' }, 'business case taken back');
             } else if (act === 'technical_ok') {
                 need('technical'); sure(b, 'you checked the technical assessment'); const note = reason(b, 'Give your conclusion');

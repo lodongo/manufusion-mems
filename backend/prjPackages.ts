@@ -136,7 +136,8 @@ async function projectCosts(orgId: string, proj: Doc): Promise<{ costs: Cost[]; 
     const [orders, packs, recs, share, { rules }, units] = await Promise.all([listDocs(ordersPath(orgId)), byProject(orgId, 'prj_packages', proj.id), listDocs(`${root(orgId)}/asset_receipts`), getDoc(sharePath(orgId, proj.id)), ideaRules(orgId), unitsOf(orgId)]);
     const used = new Set(objs(share?.data.posted).flatMap((x) => objs(x.rows)).map((x) => str(x.key))), newest = new Map<string, Doc>(), base = (id: string) => id.replace(/-V\d+$/, '');
     for (const p of orders) { if (isTest(p.data) !== isTest(proj.data) || ['draft', 'cancelled', 'rejected', 'discarded'].includes(str(p.data.status)) || !objs(p.data.lines).some((l) => ids.includes(str(o(l.investment).id)))) continue; const was = newest.get(base(p.id)); if (!was || p.id > was.id) newest.set(base(p.id), p); }
-    const treat = new Map(rules.scope.map((x) => [x.code, x.treatment])), costs: Cost[] = [];
+    // The business case may have settled another accounting treatment for an item of the scope.
+    const said = str(src.kind) === 'idea' ? objs(o((await getDoc(`${root(orgId)}/prj_ideas/${str(src.id)}`))?.data.case).costs) : [], treat = new Map(rules.scope.map((x) => { const c = said.find((y) => str(y.code) === x.code); return [x.code, typeof c?.expense === 'boolean' ? (c.expense ? 'expense' : 'share') : x.treatment]; })), costs: Cost[] = [];
     for (const p of newest.values()) {
         const rate = (Number(p.data.baseTotal) || 0) / (Number(p.data.grandTotal) || Number(p.data.total) || 1);
         for (const x of objs(p.data.deliveries)) {

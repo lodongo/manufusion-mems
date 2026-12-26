@@ -2,6 +2,7 @@
 export const PRJ_SUBMODULES = [
     { path: 'prj_ideas', label: 'Ideas', hint: 'Raise an idea; review, business case and approval up to the active project', permission: 'PRJ.idea' },
     { path: 'prj_budget', label: 'Budget', hint: 'The yearly project budget by level, the budget of each project, requests and the finance dashboard', permission: 'PRJ.idea' },
+    { path: 'prj_prices', label: 'Budgetary prices', hint: 'Price ideas from suppliers for the scope of a business case', permission: 'PRJ.idea' },
     { path: 'prj_dashboard', label: 'Portfolio dashboard', hint: 'All projects: health, budgets, overdue work, milestones, workload, risks and priorities', permission: 'PRJ.view' },
     { path: 'prj_projects', label: 'Projects', hint: 'Active projects: scope packages, dashboards, KPIs, schedule, tenders, contracts, HSE, quality, legal, trackers, close-out', permission: 'PRJ.view' },
     { path: 'prj_performance', label: 'Performance', hint: 'Project manager and contractor scorecards across projects', permission: 'PRJ.performance.view' },

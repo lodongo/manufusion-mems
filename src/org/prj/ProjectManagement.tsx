@@ -12,6 +12,8 @@ import Ideas from './Ideas';
 import IdeaSetup from './IdeaSetup';
 import Budget from './Budget';
 import BudgetSetup from './BudgetSetup';
+import PriceRequests from './PriceRequests';
+import { FinanceSetup, SetupTabs, type SetupPart } from './TeamSetup';
 import { PRJ_SUBMODULES } from './submodules';
 import { loadProjects, loadReference, phaseName, prjCall, usable, type Reference, type Row } from './types';
 
@@ -22,6 +24,7 @@ import { loadProjects, loadReference, phaseName, prjCall, usable, type Reference
 export default function ProjectManagement({ submodule, selected }: { submodule: string; selected?: string }) {
     // Every employee may raise an idea, so this page asks for no right to projects.
     if (submodule === 'prj_budget') return <Budget id={selected} />;
+    if (submodule === 'prj_prices') return <PriceRequests id={selected} />;
     return submodule === 'prj_ideas' ? <Ideas id={selected} /> : <Projects submodule={submodule} selected={selected} />;
 }
 function Projects({ submodule, selected }: { submodule: string; selected?: string }) {
@@ -93,14 +96,16 @@ function PerformanceView({ refData }: { refData: Reference }) {
 }
 
 function SetupView({ refData, onSaved }: { refData: Reference; onSaved: () => void }) {
-    const s = refData.settings;
+    const s = refData.settings, [part, setPart] = useState<SetupPart>('rules');
     const [w, setW] = useState<Record<string, string>>(() => Object.fromEntries(usable(refData.lists.prjScoreDimensions).map((d) => [d.code, String(s.weights[d.code] ?? DEFAULT_WEIGHTS[d.code] ?? 0)])));
     const [cw, setCw] = useState<Record<string, string>>(() => Object.fromEntries(usable(refData.lists.prjContractorDimensions).map((d) => [d.code, String(s.contractorWeights[d.code] ?? DEFAULT_CONTRACTOR_WEIGHTS[d.code] ?? 0)])));
     const sum = (x: Record<string, string>) => Object.values(x).reduce((a, v) => a + (Number(v) || 0), 0);
     if (!refData.can.setup) return <Alert tone='info'>Setup needs the Project Management Administrator right.</Alert>;
     return <div className='space-y-3'>
-        <IdeaSetup />
-        <BudgetSetup />
+        <SetupTabs value={part} onChange={setPart} />
+        {(part === 'rules' || part === 'team') && <IdeaSetup part={part} />}
+        {part === 'money' && <FinanceSetup />}
+        {part === 'scores' && <><BudgetSetup />
         <Panel title={`Project scorecard weights · ${sum(w)}/100`} note={`Version ${s.version}${s.updatedByName ? ` · ${s.updatedByName}` : ''}`}>
             <div className='grid grid-cols-2 gap-2'>{usable(refData.lists.prjScoreDimensions).map((d) => <Field key={d.code} id={`w-${d.code}`} label={d.label} type='number' inputMode='decimal' value={w[d.code]} onChange={(e) => setW({ ...w, [d.code]: e.target.value })} />)}</div>
         </Panel>
@@ -108,6 +113,6 @@ function SetupView({ refData, onSaved }: { refData: Reference; onSaved: () => vo
             <div className='grid grid-cols-2 gap-2'>{usable(refData.lists.prjContractorDimensions).map((d) => <Field key={d.code} id={`cw-${d.code}`} label={d.label} type='number' inputMode='decimal' value={cw[d.code]} onChange={(e) => setCw({ ...cw, [d.code]: e.target.value })} />)}</div>
         </Panel>
         <Decision actions={[{ key: 'save', label: 'Save weights', reason: 'required', valid: () => (Math.abs(sum(w) - 100) > 0.01 || Math.abs(sum(cw) - 100) > 0.01 ? 'Each set of weights must total 100.' : '') }]}
-            run={async (_k, body) => { await prjCall('settings', { save: true, weights: Object.fromEntries(Object.entries(w).map(([k, v]) => [k, Number(v)])), contractorWeights: Object.fromEntries(Object.entries(cw).map(([k, v]) => [k, Number(v)])), ...body }); onSaved(); }} />
+            run={async (_k, body) => { await prjCall('settings', { save: true, weights: Object.fromEntries(Object.entries(w).map(([k, v]) => [k, Number(v)])), contractorWeights: Object.fromEntries(Object.entries(cw).map(([k, v]) => [k, Number(v)])), ...body }); onSaved(); }} /></>}
     </div>;
 }

@@ -19,7 +19,7 @@ const routes: Record<string, Entry> = {
  mfg_foundation:[Factory,'teal'], fin_gl:[BookOpen,'green'], gl_accounts:[BookOpen,'green'], fin_cc:[Network,'blue'],
  fin_journal:[FileText,'violet'], fin_calendar:[CalendarDays,'blue'], fin_budget:[Wallet,'amber'], fin_tax:[Receipt,'amber'],
  fin_reports:[ChartNoAxesColumn,'green'], fin_setup:[Settings,'blue'], fin_ar:[PackagePlus,'teal'], fin_ap:[Receipt,'amber'],
- fin_assets:[Building2,'blue'], fin_approvals:[FileCheck,'green'], fin_transactions:[Workflow,'violet'],
+ fin_assets:[Building2,'blue'], fin_funding:[Wallet,'green'], fin_approvals:[FileCheck,'green'], fin_transactions:[Workflow,'violet'],
  purchase_requirements:[ClipboardList,'blue'], material_catalog:[Package,'teal'], mnt_material_candidates:[PackagePlus,'brand'],
  service_catalog:[Briefcase,'violet'], asset_dictionary:[Building2,'blue'], procurement_vendors:[Users,'blue'],
  procurement_quotations:[Receipt,'amber'], procurement_agreements:[FileText,'violet'], procurement_srm:[BadgeCheck,'green'], service_terms:[FileText,'amber'], service_jobs:[ClipboardList,'blue'], supplier_performance:[ChartNoAxesColumn,'green'],

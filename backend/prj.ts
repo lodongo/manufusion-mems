@@ -145,11 +145,13 @@ const holds = (rt: Rights, perm: PrjPerm) => (perm === 'manage' ? rt.manage && r
 const pendingStep = (a: Obj | null | undefined) => objs(o(a).steps).find((s) => str(s.status) === 'pending');
 /** Approving one level of an entry waiting at the chart of authority. */
 export function entryApproverCheck(ctx: OrgContext, e: { status: string; createdBy: string; updatedBy: string; approval?: Obj | null }, approveHere: boolean): { ok: boolean; why: string; override: boolean } {
-    if (e.status !== 'pending_approval' || !approveHere) return { ok: false, why: '', override: false };
+    // A small change is decided by the sponsor of this very project, whatever other rights the sponsor holds.
+    if (e.status !== 'pending_approval' || (!approveHere && str(pendingStep(e.approval)?.uid) !== ctx.uid)) return { ok: false, why: '', override: false };
     const step = pendingStep(e.approval);
     if (!step) return { ok: false, why: '', override: false };
     let why = '';
-    if (!myPositions(ctx.me).includes(str(step.positionCode))) why = `Level ${str(step.level)} is approved by ${str(step.positionTitle)}.`;
+    if (str(step.uid)) { if (str(step.uid) !== ctx.uid) why = `The sponsor, ${str(step.positionTitle)}, decides on this change.`; else if ([e.createdBy, e.updatedBy, str(o(e.approval).requestedBy)].includes(ctx.uid)) why = 'You prepared this, so someone else must approve it.'; }
+    else if (!myPositions(ctx.me).includes(str(step.positionCode))) why = `Level ${str(step.level)} is approved by ${str(step.positionTitle)}.`;
     else if ([e.createdBy, e.updatedBy, str(o(e.approval).requestedBy)].includes(ctx.uid)) why = 'You prepared or submitted this, so someone else must approve it.';
     else if (objs(o(e.approval).steps).some((s) => str(s.status) === 'approved' && str(s.by) === ctx.uid)) why = 'You approved an earlier level, so a different person must approve this one.';
     if (!why) return { ok: true, why: '', override: false };
@@ -284,8 +286,8 @@ export async function createProjectFromIdea(ctx: OrgContext, id: string, ideaId:
     const path = projPath(ctx.orgId, id), idea = await getDoc(`${root(ctx.orgId)}/prj_ideas/${ideaId}`);
     if (!idea || str(idea.data.status) !== 'approved' || str(idea.data.projectId) !== id) throw new HttpError(409, 'This idea is not approved.');
     if (await getDoc(path)) return;
-    const { ideaRules } = await import('./prjIdeas'), [{ rules }, lists, users] = await Promise.all([ideaRules(ctx.orgId), prjLists(), orgUsers(ctx.orgId)]);
-    const d = idea.data, c = readCase(d.case, rules.scope), b = o(d.budget), study = n(b.study), who = (uid: string) => { const u = users.find((x) => x.id === uid); return u ? { uid, name: [str(u.data.firstName), str(u.data.lastName)].filter(Boolean).join(' ') || str(u.data.email) } : null; };
+    const { ideaRules } = await import('./prjIdeas'), { financeRules } = await import('./prjFinance'), [{ rules }, lists, users, { rules: fin }] = await Promise.all([ideaRules(ctx.orgId), prjLists(), orgUsers(ctx.orgId), financeRules(ctx.orgId)]);
+    const d = idea.data, c = readCase(d.case, rules.scope, fin), b = o(d.budget), study = n(b.study), who = (uid: string) => { const u = users.find((x) => x.id === uid); return u ? { uid, name: [str(u.data.firstName), str(u.data.lastName)].filter(Boolean).join(' ') || str(u.data.email) } : null; };
     const disc = lists.prjDisciplines.filter((x) => x.selectable).map((x) => x.code), discipline = (code: string) => [DISCIPLINE[code], DISCIPLINE[code.slice(0, 2)], disc[0]].find((x) => x && disc.includes(x)) ?? '';
     const groups = GROUPS.map((g) => ({ g, items: c.costs.filter((x) => rules.scope.find((y) => y.code === x.code)?.group === g) })).filter((x) => x.items.length), wbs: Obj[] = [];
     groups.forEach(({ g, items }, i) => {
@@ -293,16 +295,30 @@ export async function createProjectFromIdea(ctx: OrgContext, id: string, ideaId:
         items.forEach((x, k) => wbs.push({ code: `${i + 1}.${k + 1}`, name: rules.scope.find((y) => y.code === x.code)?.label ?? x.code, discipline: discipline(x.code), parent: String(i + 1), budget: x.amount, owner: '', scope: x.code }));
     });
     if (study > 0) wbs.push({ code: String(groups.length + 1), name: 'Studies before approval', discipline: discipline('DE'), parent: '', budget: study, owner: '' });
-    const pick = c.options[c.chosen];
+    if (n(b.removal) > 0) wbs.push({ code: String(groups.length + (study > 0 ? 2 : 1)), name: 'Removal of the old asset', discipline: discipline('SI'), parent: '', budget: n(b.removal), owner: '' });
+    const pick = c.options[c.chosen], wbsOf = (code: string) => str(wbs.find((w) => str(w.scope) === code)?.code), person = (uid: string) => who(uid)?.name ?? '';
+    // Dated scope items and milestones are the first schedule, and the approved baseline.
+    const task = (name: string, start: string, end: string, more: Obj) => ({ name, wbs: '', start, end, progress: 0, owner: person(c.managerUid), milestone: false, budget: 0, predecessors: [], resources: [], stage: '', category: '', ...more });
+    const tasks = [...c.costs.filter((x) => x.start && x.finish && x.finish >= x.start).map((x) => task(rules.scope.find((y) => y.code === x.code)?.label ?? x.code, x.start, x.finish, { wbs: wbsOf(x.code), budget: x.amount })), ...c.milestones.filter((m) => m.date).map((m) => task(m.label || (rules.team.lists.milestones.find((y) => y.code === m.code)?.label ?? 'Milestone'), m.date, m.date, { milestone: true, wbs: str(wbs[0]?.code) }))].map((t, i) => ({ id: `T-${String(i + 1).padStart(3, '0')}`, ...t }));
+    let first: Baseline[] = [];
+    if (tasks.length) try { first = [{ ...makeBaseline('Approved business case', tasks as unknown as Parameters<typeof makeBaseline>[1], r2v(n(b.total) - n(b.contingency)), [], { name: nameOf(ctx), at: nowIso() }), reason: 'Approved with the business case' } as Baseline]; } catch { first = []; }
+    const core = o(d.core), named = (l: Array<{ code: string; label: string }>, codes: string[]) => codes.map((x) => l.find((y) => y.code === x)?.label ?? x).join('\n'), after = rules.team.lists.after.find((x) => x.code === c.after)?.label ?? '';
     await commit(ctx, path, null, {
         name: str(d.title), description: str(d.proposal), nodeId: str(d.nodeId), nodeCode: str(d.nodeCode), nodeName: str(d.nodeName), nodePath: `${str(d.nodeCode)} ${str(d.nodeName)}`.trim(), currency: str(d.currency), size: str(d.size), assets: d.assets === true, risks: (Array.isArray(d.risks) ? d.risks : []) as Plain, kind: str(d.kind), method: c.method || suggestMethod(d.kind, str(d.size)), agile: { items: [], sprints: [] },
         ...testMark(ctx, false, d), source: { kind: 'idea', id: ideaId }, phase: 'initiation', status: 'active', phaseDates: { initiation: { start: today() } },
         budget: { base: n(b.total), contingency: n(b.contingency), line: str(o(o(d.approval).finance).line) }, studyIdea: study > 0 ? ideaId : '', funding: (d.funding ?? null) as Plain,
         charter: { objectives: c.need, scope: `${pick ? `Chosen option: ${pick.name}. ` : ''}${c.solution}`.slice(0, 4000), outOfScope: c.outOfScope, deliverables: c.costs.map((x) => rules.scope.find((y) => y.code === x.code)?.label ?? x.code).join('\n').slice(0, 3000),
-            successCriteria: c.benefits.map((x) => `${x.code} ${x.description}${x.target !== null ? `: ${x.target} ${x.unit}` : ''}`).join('\n').slice(0, 2000), constraints: c.technical.conditions, assumptions: '', governance: `Sponsor and project manager as approved with the business case. ${c.afterwards}`.slice(0, 2000), start: c.start, finish: c.finish },
-        sponsor: who(c.sponsorUid), manager: who(c.managerUid), team: [], wbs, schedule: { tasks: [] }, baselines: [], checklist: {}, gates: [], createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: nowIso(),
+            successCriteria: c.benefits.map((x) => `${x.code} ${x.description}${x.target !== null ? `: ${x.target} ${x.unit}` : ''}`).join('\n').slice(0, 2000), constraints: [named(rules.team.lists.limits, c.limits), c.technical.conditions].filter(Boolean).join('\n').slice(0, 2000), assumptions: named(rules.team.lists.assumptions, c.assumptions).slice(0, 2000), governance: `Sponsor and project manager as approved with the business case. Afterwards: ${after}. ${c.afterwards}`.slice(0, 2000), start: c.start, finish: c.finish },
+        sponsorLimit: { costPct: n(core.sponsorCostPct), days: n(core.sponsorDays) }, replaces: (c.replacement?.assets ?? []).map((a) => a.tag), fundingSources: c.plan.sources.filter((s) => s.pct > 0 && !['cash', 'sale'].includes(s.code)).map((s) => s.code),
+        sponsor: who(c.sponsorUid), manager: who(c.managerUid), team: Array.from(new Map(objs(d.team).filter((m) => str(m.status) === 'accepted').map((m) => [str(m.uid), { uid: str(m.uid), name: str(m.name), role: rules.team.roles.find((r) => r.code === str(m.role))?.label ?? 'Team member' }])).values()), wbs, schedule: { tasks }, baselines: first, checklist: {}, gates: [], createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: nowIso(),
     }, `opened from ${ideaId} after budget approval`);
     await record(ctx, 'project.create', `${id} ${str(d.title)}`, `from ${ideaId}; budget ${n(b.total)}`);
+    // The risks of the case open the risk register of the project.
+    const find = (l: Array<{ code: string; label: string; selectable: boolean }>, re: RegExp) => (l.find((x) => x.selectable && re.test(x.label)) ?? l.find((x) => x.selectable))?.code ?? '', now = nowIso();
+    for (const x of c.risks) {
+        const label = rules.team.lists.risks.find((y) => y.code === x.type)?.label ?? x.detail, how = x.response === 'AVOID' ? /avoid/i : x.response === 'SHARE' ? /transfer|share/i : x.response === 'ACCEPT' ? /accept/i : /reduce|mitigat/i, area = { LATE: /schedule/i, PRICE: /cost/i, SAFE: /safety/i, PERM: /legal/i, SUPP: /supply/i, CYBER: /security/i, MONEY: /cost/i, ENV: /environment/i }[x.type] ?? /technical/i;
+        await writeEntry(ctx, id, { id: '', projectId: id, type: 'raid', code: await newCode(ctx.orgId, id, 'RSK'), status: 'open', data: { raidType: find(lists.prjRaidTypes, /^risk$/i), category: find(lists.prjRiskCategories, area), title: label.slice(0, 120).padEnd(5, '.'), description: (x.detail || label).padEnd(10, '.'), probability: x.chance, impact: x.effect, response: find(lists.prjRiskResponses, how), action: x.action || 'Watch it', owner: person(x.owner) || person(c.managerUid) || 'Project manager', due: '', score: x.chance * x.effect }, createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: now, updatedBy: ctx.uid, updatedAt: now, approval: null }, null, 'from the business case', ideaId);
+    }
 }
 /** The benefits promised when the project was approved, and what was confirmed since. */
 async function benefitsOf(ctx: OrgContext, p: Obj): Promise<{ list: Obj[]; scores: Record<string, number> } | null> {
@@ -422,6 +438,12 @@ async function projectView(ctx: OrgContext, doc: Doc, baselineCode = '') {
 
 // ----- Entry chart-of-authority submission -----
 
+/** A change small enough for the sponsor: within the certified limits, and paid from the reserve or saving money. */
+export function bySponsor(p: Obj, e: { type: string; data: Obj }): boolean {
+    const l = o(p.sponsorLimit); if (e.type !== 'change' || !str(o(p.sponsor).uid) || !isObj(p.sponsorLimit)) return false;
+    const cost = n(e.data.cost), days = Math.abs(n(e.data.days));
+    return days <= n(l.days) && Math.abs(cost) <= (n(o(p.budget).base) * n(l.costPct)) / 100 && (cost <= 0 || e.data.contingency === true);
+}
 async function startApproval(ctx: OrgContext, p: Obj, e: Entry, a: ActionSpec, amount: number) {
     if (str(p.status) !== 'active' && !bypass(ctx, 'prj.entry.project_not_active')) throw new HttpError(409, 'Money decisions need an active project (not on hold or at a gate).');
     const route = await approvalRoute(ctx.orgId, ctx.me, amount, await getAuthority(ctx.orgId), ctx.testMode === true);
@@ -662,7 +684,9 @@ export const prjRoutes = {
                 if (!view.can.editPlan.ok) throw new HttpError(403, 'Only the project manager sets baselines.');
                 override = view.can.editPlan.override;
                 const reason = reasonOf(ctx.body, 'Give the reason for this baseline');
-                const prev = objs(d.baselines) as unknown as Baseline[];
+                const prev = objs(d.baselines) as unknown as Baseline[], last = str(prev[prev.length - 1]?.at);
+                // The approved plan is only replaced after an approved change.
+                if (isObj(d.sponsorLimit) && last && !(view.entries as unknown as Entry[]).some((e) => e.type === 'change' && e.status === 'approved' && str(e.updatedAt) > last) && !bypass(ctx, 'prj.baseline.no_change')) throw new HttpError(409, 'A new baseline follows an approved change. Raise a change request first.');
                 let b: Baseline;
                 try { b = makeBaseline(str(ctx.body.name), objs(o(d.schedule).tasks) as unknown as Parameters<typeof makeBaseline>[1], view.budget.working, prev, { name: nameOf(ctx), at: nowIso() }); } catch (e) { return bad(e); }
                 next = { ...d, baselines: [...prev, { ...b, reason }] };
@@ -834,7 +858,7 @@ export const prjRoutes = {
                         if (why && !bypass(ctx, 'prj.budget.commitment')) throw new HttpError(409, why);
                     }
                     if (e.type === 'ipc') { const con = all.find((x) => x.code === str(e.data.contract))!; next.data.calc = ipcCalc(con, next.data, all.filter((x) => x.type === 'ipc' && x.code !== e.code)); }
-                    next = { ...next, status: 'pending_approval', approval: await startApproval(ctx, p, e, a, e.type === 'ipc' ? Math.abs(n(o(next.data.calc).netDue)) : amount) };
+                    next = { ...next, status: 'pending_approval', approval: bySponsor(p, next) ? { steps: [{ level: 'Sponsor', title: 'Sponsor', positionCode: '', positionTitle: str(o(p.sponsor).name), uid: str(o(p.sponsor).uid), status: 'pending', by: '', byName: '', at: '', note: '' }], amount, to: a.to, from: e.status, requestedBy: ctx.uid, requestedByName: nameOf(ctx), requestedAt: nowIso() } : await startApproval(ctx, p, e, a, e.type === 'ipc' ? Math.abs(n(o(next.data.calc).netDue)) : amount) };
                 } else { if (['paid', 'released', 'agreed', 'approved'].includes(a.to)) await needSupplier(ctx, next, all); next = { ...next, status: a.to }; }
             }
             await writeEntry(ctx, doc.id, next, e as Entry & { updateTime: string }, key, note, override);

@@ -255,6 +255,13 @@ export async function carryingOf(orgId: string, currency: string, assets: Doc[])
     return new Map(assets.map((a) => [a.id, valueState(a, recBy.get(a.id) ?? [], cat, settings, currency, fx).book?.carrying ?? null]));
 }
 
+/** Cost and depreciation of assets on a date, for the monthly entries of Finance. */
+export async function depreciationAt(orgId: string, currency: string, assets: Doc[], date: string): Promise<Map<string, { cost: number; accumulated: number } | null>> {
+    const [recAll, settings, cat, fx] = await Promise.all([listDocs(`${root(orgId)}/${COL}`), careSettings(orgId), catalogOf(orgId), currencyTable()]), recBy = new Map<string, Rec[]>();
+    for (const d of recAll) { const r = toRec(d); recBy.set(r.assetTag, [...(recBy.get(r.assetTag) ?? []), r]); }
+    return new Map(assets.map((a) => { const s = valueState(a, recBy.get(a.id) ?? [], cat, settings, currency, fx), b = s.basis && s.basis.inService <= date ? s.bookAt(date) : null; return [a.id, b ? { cost: b.cost, accumulated: b.accumulatedDepreciation } : null]; }));
+}
+
 // ----- Structure, revenue and peers -----
 
 type Node = { id: string; parentId: string; level: string; code: string; name: string };

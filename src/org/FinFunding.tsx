@@ -1,0 +1,99 @@
+import { useState, type ReactNode } from 'react';
+import { callBackend } from '../lib/backend';
+import { navigate } from '../lib/route';
+import { Alert, Field, SelectField, TextArea } from '../components/ui';
+import { Badge, Button, Spinner, Toggle, useLoad } from '../admin/kit';
+import { Segmented, messageOf, useConfirm } from '../components/screen';
+import Sheet from '../components/Sheet';
+import RichTable, { type Column } from '../components/RichTable';
+import { Facts, Section, money, todayIso } from './PoExtras';
+import { FIN_API, FinScreen, go, useEntity } from './finKit';
+import { PER_YEAR, modelOf, type Terms } from '../shared/projectFinance';
+import { TermsSheet } from './prj/MoneyPlan';
+import { FUND_STATUS } from './prj/ProjectMoney';
+
+// Finance › Project funding: contracts for the funding that projects chose, their payments, monthly depreciation and assets that left.
+
+interface Row { no: number; date: string; payment: number; interest: number; principal: number; fee: number; balance: number; status: 'due' | 'asked' | 'paid'; paidOn: string; reference: string; requestId: string }
+interface Contract { id: string; projectId: string; projectName: string; code: string; label: string; status: string; provider: string; reference: string; amount: number; currency: string; start: string; terms: Terms; rows: Row[]; paid: number; owed: number; nextDate: string; nextAmount: number; overdue: number; requestId: string; note: string; test: boolean }
+interface Arrange { projectId: string; projectName: string; code: string; label: string; pct: number; amount: number; currency: string; terms: Terms; useYears: number; reason: string; test: boolean }
+interface Leaving { tag: string; name: string; code: string; on: string; proceeds: number; costs: number; cost: number; accumulated: number; book: number; gain: number }
+interface Data { state: string; currency: string; contracts: Contract[]; arrange: Arrange[]; periods: Array<{ fy: number; no: number; name: string; open: boolean }>; leaving: Leaving[]; can: { manage: boolean; run: boolean } }
+interface RunLine { kind: string; id: string; name: string; cost: number; to: number; amount: number }
+const call = <T,>(path: string, body: Record<string, unknown> = {}) => callBackend<T>(`${FIN_API}/funding/${path}`, body), digits = (v: string) => v.replace(/[^\d.]/g, '');
+const COLS: Array<Column<Contract>> = [
+    { key: 'project', label: 'Project', value: (r) => r.projectName, render: (r) => <span className='font-semibold text-ink'>{r.projectName}</span> }, { key: 'status', label: 'Status', value: (r) => (r.overdue ? 'Late' : FUND_STATUS[r.status]?.[0]), render: (r) => <Badge tone={r.overdue ? 'danger' : FUND_STATUS[r.status]?.[1]}>{r.overdue ? `${r.overdue} late` : FUND_STATUS[r.status]?.[0]}</Badge> }, { key: 'kind', label: 'Kind', value: (r) => r.label },
+    { key: 'owed', label: 'Still owed', type: 'number', value: (r) => r.owed, render: (r) => money(r.owed, r.currency) }, { key: 'next', label: 'Next payment', type: 'date', value: (r) => r.nextDate }, { key: 'nextAmount', label: 'Next amount', type: 'number', value: (r) => r.nextAmount, render: (r) => money(r.nextAmount) }, { key: 'amount', label: 'Amount', type: 'number', value: (r) => r.amount, render: (r) => money(r.amount, r.currency) }, { key: 'provider', label: 'From', value: (r) => r.provider }, { key: 'ref', label: 'Contract', value: (r) => r.reference }, { key: 'id', label: 'Number', value: (r) => r.id },
+];
+const PLAN: Array<Column<Row>> = [
+    { key: 'date', label: 'Date', type: 'date', value: (r) => r.date }, { key: 'payment', label: 'Payment', type: 'number', value: (r) => r.payment, render: (r) => money(r.payment) }, { key: 'status', label: 'Status', value: (r) => ({ due: 'To pay', asked: 'Waits for approval', paid: 'Paid' })[r.status], render: (r) => <Badge tone={r.status === 'paid' ? 'brand' : r.status === 'asked' ? 'warn' : r.date < todayIso() ? 'danger' : 'muted'}>{r.status === 'due' && r.date < todayIso() ? 'Late' : { due: 'To pay', asked: 'Waits for approval', paid: 'Paid' }[r.status]}</Badge> },
+    { key: 'interest', label: 'Interest and fees', type: 'number', value: (r) => r.interest + r.fee, render: (r) => money(r.interest + r.fee) }, { key: 'principal', label: 'Repaid', type: 'number', value: (r) => r.principal, render: (r) => money(r.principal) }, { key: 'balance', label: 'Left', type: 'number', value: (r) => r.balance, render: (r) => money(r.balance) }, { key: 'no', label: 'No.', type: 'number', value: (r) => r.no }, { key: 'paidOn', label: 'Paid on', type: 'date', value: (r) => r.paidOn }, { key: 'reference', label: 'Bank reference', value: (r) => r.reference },
+];
+export default function FinFunding({ id }: { id?: string }) {
+    const ent = useEntity(), open = id && /^FND_\d{4}_\d{6}$/.test(id) ? id : '';
+    return <FinScreen title={open ? 'Funding contract' : 'Project funding'} subtitle={open || undefined} onBack={() => go(open ? 'fin_funding' : 'module/FIN')} entityState={ent}>{(le) => <Body key={le.id} leId={le.id} id={open} />}</FinScreen>;
+}
+function Body({ leId, id }: { leId: string; id: string }) {
+    const { data, error, reload } = useLoad(() => call<Data>('list', { leId }), [leId]), [tab, setTab] = useState<'contracts' | 'run' | 'left'>('contracts'), [notice, setNotice] = useState(''), [make, setMake] = useState<Arrange | null>(null);
+    if (error) return <Alert tone='error'>{error}</Alert>; if (!data) return <Spinner />;
+    const done = (m: string) => { setNotice(m); setMake(null); reload(); }, one = data.contracts.find((c) => c.id === id);
+    if (id) return one ? <One c={one} can={data.can.manage} leId={leId} notice={notice} done={done} /> : <Alert tone='error'>This contract is not in this legal entity.</Alert>;
+    return <div className='space-y-3'>
+        {notice && <Alert tone='success'>{notice}</Alert>}{data.state === 'not_live' && <Alert tone='info'>Finance is not live for this legal entity. Contracts run, but nothing is posted yet.</Alert>}
+        <Segmented label='Project funding' value={tab} onChange={setTab} options={[{ value: 'contracts', label: 'Contracts', count: data.contracts.filter((c) => c.status === 'active').length }, { value: 'run', label: 'Depreciation' }, { value: 'left', label: 'Assets that left', count: data.leaving.length }]} />
+        {tab === 'contracts' && <>
+            {data.arrange.length > 0 && <Section title={`To arrange (${data.arrange.length})`}><ul className='divide-y divide-line'>{data.arrange.map((a) => <li key={a.projectId + a.code} className='flex items-center justify-between gap-3 py-2 text-sm'><span className='min-w-0'><span className='block font-semibold text-ink'>{a.projectName}{a.test ? ' (test)' : ''}</span><span className='block text-xs text-soft'>{a.label}, {money(Math.round(a.amount), a.currency)}</span></span>{data.can.manage && <Button onClick={() => setMake(a)}>Prepare</Button>}</li>)}</ul></Section>}
+            <RichTable id='fin-funding' title='Funding contracts' fileName='project-funding' columns={COLS} rows={data.contracts} rowKey={(r) => r.id} height='h-[calc(100dvh-20rem)] min-h-72' onRowClick={(r) => navigate(`organization_home/fin_funding/${r.id}`)} empty='No funding contract yet.' />
+        </>}
+        {tab === 'run' && <Run d={data} leId={leId} done={done} />}
+        {tab === 'left' && <Left d={data} leId={leId} done={done} />}
+        {make && <Prepare a={make} onClose={() => setMake(null)} onDone={(x) => navigate(`organization_home/fin_funding/${x}`)} />}
+    </div>;
+}
+function Prepare({ a, c, onClose, onDone }: { a: Pick<Arrange, 'projectId' | 'code' | 'label' | 'amount' | 'currency' | 'terms' | 'useYears'> & { reason?: string }; c?: Contract; onClose: () => void; onDone: (id: string) => void }) {
+    const [f, setF] = useState({ provider: c?.provider ?? '', reference: c?.reference ?? '', amount: String(Math.round(a.amount * 100) / 100), start: c?.start ?? todayIso(), note: c?.note ?? '' }), [terms, setTerms] = useState(a.terms), [edit, setEdit] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState(''), plain = ['grant', 'equity'].includes(modelOf(a.code)!.family);
+    if (edit) return <TermsSheet code={a.code} terms={terms} title='Terms agreed' onClose={() => setEdit(false)} onDone={(t) => { setTerms(t); setEdit(false); }} />;
+    return <Sheet title={a.label} onClose={onClose} footer={<Button className='flex-1' busy={busy} disabled={f.provider.trim().length < 3 || f.reference.trim().length < 3 || !Number(f.amount) || !f.start} onClick={async () => { setBusy(true); setProblem(''); try { onDone((await call<{ id: string }>('save', { id: c?.id ?? '', projectId: a.projectId, code: a.code, ...f, amount: Number(f.amount), terms, useYears: a.useYears })).id); } catch (e) { setProblem(messageOf(e)); setBusy(false); } }}>Save</Button>}>
+        {problem && <Alert tone='error'>{problem}</Alert>}{a.reason && <p className='text-sm text-soft'>{a.reason}</p>}
+        <Field label='Who provides it? *' value={f.provider} maxLength={160} onChange={(e) => setF({ ...f, provider: e.target.value })} />
+        <div className='grid grid-cols-2 gap-3'><Field label='Contract number *' value={f.reference} maxLength={80} onChange={(e) => setF({ ...f, reference: e.target.value })} /><Field label='Starts on *' type='date' value={f.start} onChange={(e) => setF({ ...f, start: e.target.value })} /></div>
+        <Field label={`Amount (${a.currency}) *`} inputMode='decimal' value={f.amount} onChange={(e) => setF({ ...f, amount: digits(e.target.value) })} />
+        {!plain && <div className='flex items-center justify-between gap-3 rounded-xl border border-line p-3 text-sm'><span className='text-ink'>{terms.ratePct}% a year, {terms.years} years, {PER_YEAR[terms.perYear].toLowerCase()}</span><Button variant='secondary' onClick={() => setEdit(true)}>Terms</Button></div>}
+        <TextArea label='Security, conditions, notes' rows={2} value={f.note} maxLength={1000} onChange={(e) => setF({ ...f, note: e.target.value })} />
+    </Sheet>;
+}
+function One({ c, can, notice, done }: { c: Contract; can: boolean; leId: string; notice: string; done: (m: string) => void }) {
+    const confirm = useConfirm(), [edit, setEdit] = useState(false), [pay, setPay] = useState(false), next = c.rows.find((r) => r.status !== 'paid'), service = ['service', 'ppp'].includes(modelOf(c.code)?.family ?? ''), draft = ['draft', 'returned'].includes(c.status);
+    return <div className='space-y-3'>
+        {notice && <Alert tone='success'>{notice}</Alert>}
+        <div className='flex flex-wrap items-center gap-2'><Badge tone={c.overdue ? 'danger' : FUND_STATUS[c.status]?.[1]}>{c.overdue ? `${c.overdue} late` : FUND_STATUS[c.status]?.[0]}</Badge>{c.test && <Badge tone='warn'>Test</Badge>}<span className='text-sm font-semibold text-ink'>{c.label}, {c.projectName}</span></div>
+        {can && draft && <div className='flex flex-wrap gap-2'><Button className='flex-1' onClick={() => confirm.ask({ title: 'Send for approval', message: `${c.label}, ${money(c.amount, c.currency)} from ${c.provider}.`, confirmLabel: 'Send', acknowledge: 'The terms agree with the signed offer.', reason: { label: 'Note for the approver', minLength: 10, placeholder: '' } }, async (reason) => { const x = await call<{ status: string }>('submit', { id: c.id, reason, confirm: true }); done(x.status === 'active' ? 'The contract runs.' : 'It waits for approval in Finance approvals.'); })}>Send for approval</Button><Button variant='secondary' onClick={() => setEdit(true)}>Change</Button><Button variant='danger' onClick={() => confirm.ask({ title: 'Cancel this contract', message: c.id, confirmLabel: 'Cancel it', tone: 'danger', reason: { label: 'Reason', minLength: 10, placeholder: '' } }, async (reason) => { await call('cancel', { id: c.id, reason }); done('Cancelled.'); })}>Cancel</Button></div>}
+        {can && c.status === 'active' && next && <Button className='w-full' disabled={next.status === 'asked'} onClick={() => setPay(true)}>{next.status === 'asked' ? 'The next payment waits for approval' : `Record the payment of ${next.date}`}</Button>}
+        {can && (c.status === 'pending' || next?.status === 'asked') && <div className='flex flex-wrap gap-2'><Button variant='secondary' onClick={() => navigate(`organization_home/fin_approvals/${c.status === 'pending' ? c.requestId : next!.requestId}`)}>See the approval</Button><Button variant='secondary' onClick={() => void call('reopen', { id: c.id }).then(() => done('Opened again.')).catch((e) => done(messageOf(e)))}>It was rejected, open again</Button></div>}
+        <Section title={money(c.amount, c.currency)}><Facts rows={[['From', c.provider], ['Contract', c.reference], ['Starts', c.start], ...(c.rows.length ? [['Paid so far', money(c.paid, c.currency)], ['Still owed', money(c.owed, c.currency)]] as Array<[string, ReactNode]> : []), ...(c.note ? [['Notes', c.note] as [string, ReactNode]] : [])]} /></Section>
+        {c.rows.length > 0 && <RichTable id='fin-funding-plan' title='Payments' fileName={`payments-${c.id}`} columns={PLAN} rows={c.rows} rowKey={(r) => String(r.no)} height='h-[28rem]' empty='' />}
+        {edit && <Prepare a={{ projectId: c.projectId, code: c.code, label: c.label, amount: c.amount, currency: c.currency, terms: c.terms, useYears: 10 }} c={c} onClose={() => setEdit(false)} onDone={() => { setEdit(false); done('Saved.'); }} />}
+        {pay && next && <Pay c={c} r={next} service={service} onClose={() => setPay(false)} onDone={(m) => { setPay(false); done(m); }} />}{confirm.sheet}
+    </div>;
+}
+function Pay({ c, r, service, onClose, onDone }: { c: Contract; r: Row; service: boolean; onClose: () => void; onDone: (m: string) => void }) {
+    const [f, setF] = useState({ date: r.date < todayIso() ? r.date : todayIso(), reference: '', interest: String(Math.round((r.interest + r.fee) * 100) / 100), amount: String(r.payment), reason: '' }), [sure, setSure] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState(''), total = service ? Number(f.amount) || 0 : r.principal + (Number(f.interest) || 0);
+    return <Sheet title={r.no === 0 ? 'Payment at the start' : `Payment ${r.no} of ${c.rows[c.rows.length - 1].no}`} onClose={onClose} footer={<Button className='flex-1' busy={busy} disabled={!sure || f.reference.trim().length < 3 || f.reason.trim().length < 10 || !f.date} onClick={async () => { setBusy(true); setProblem(''); try { const x = await call<{ status: string }>('pay', { id: c.id, no: r.no, ...f, confirm: true }); onDone(x.status === 'paid' ? 'Paid.' : 'It waits for approval in Finance approvals.'); } catch (e) { setProblem(messageOf(e)); setBusy(false); } }}>Send for approval</Button>}>
+        {problem && <Alert tone='error'>{problem}</Alert>}
+        <div className='grid grid-cols-2 gap-3'><Field label='Paid on *' type='date' min={c.start} max={todayIso()} value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /><Field label='Bank reference *' value={f.reference} maxLength={80} onChange={(e) => setF({ ...f, reference: e.target.value })} /></div>
+        {service ? <Field label={`Amount billed (${c.currency}) *`} inputMode='decimal' value={f.amount} onChange={(e) => setF({ ...f, amount: digits(e.target.value) })} /> : <Field label={`Interest and fees billed (${c.currency}) *`} inputMode='decimal' value={f.interest} onChange={(e) => setF({ ...f, interest: digits(e.target.value) })} />}
+        <Facts rows={[...(service ? [] : [['Repaid', money(r.principal, c.currency)] as [string, ReactNode]]), ['Total', <b key='t'>{money(Math.round(total * 100) / 100, c.currency)}</b>]]} /><TextArea label='Note for the approver *' rows={2} value={f.reason} maxLength={400} onChange={(e) => setF({ ...f, reason: e.target.value })} />
+        <div className='flex min-h-11 items-center gap-3 text-sm text-ink'><Toggle label='The amounts agree with the bank' checked={sure} onChange={setSure} /><span>The amounts agree with the bank and the provider.</span></div>
+    </Sheet>;
+}
+const RUN: Array<Column<RunLine>> = [{ key: 'name', label: 'Asset or contract', value: (r) => r.name || r.id, render: (r) => <span className='font-semibold text-ink'>{r.name || r.id}</span> }, { key: 'amount', label: 'To post', type: 'number', value: (r) => r.amount, render: (r) => money(r.amount) }, { key: 'to', label: 'Depreciated in total', type: 'number', value: (r) => r.to, render: (r) => money(r.to) }, { key: 'cost', label: 'Cost', type: 'number', value: (r) => r.cost, render: (r) => money(r.cost) }, { key: 'kind', label: 'Kind', value: (r) => ({ asset: 'Asset', lease: 'Leased asset', grant: 'Grant earned' })[r.kind] ?? r.kind }, { key: 'id', label: 'Number', value: (r) => r.id }];
+function Run({ d, leId, done }: { d: Data; leId: string; done: (m: string) => void }) {
+    const [at, setAt] = useState(d.periods.length ? `${d.periods[d.periods.length - 1].fy}|${d.periods[d.periods.length - 1].no}` : ''), confirm = useConfirm(), [fy, no] = at.split('|').map(Number), p = d.periods.find((x) => x.fy === fy && x.no === no), q = useLoad(() => (at && d.can.run ? call<{ lines: RunLine[]; total: number }>('run', { leId, fy, no }) : Promise.resolve({ lines: [], total: 0 })), [at]);
+    if (!d.can.run) return <Alert tone='info'>The accountant who runs the period end prepares the monthly depreciation.</Alert>; if (!d.periods.length) return <Alert tone='info'>No month has ended in an open financial year.</Alert>;
+    return <><div className='flex items-end gap-2'><SelectField className='min-w-0 flex-1' label='Month' value={at} onChange={(e) => setAt(e.target.value)}>{d.periods.map((x) => <option key={`${x.fy}|${x.no}`} value={`${x.fy}|${x.no}`}>{x.name}{x.open ? '' : ' (not open)'}</option>)}</SelectField><Button disabled={!q.data?.lines.length || !p?.open} onClick={() => confirm.ask({ title: 'Send for approval', message: `${p?.name}: ${money(q.data?.total ?? 0, d.currency)} for ${q.data?.lines.length} line(s).`, confirmLabel: 'Send', acknowledge: 'I checked the assets and the amounts.', reason: { label: 'Note for the approver', minLength: 10, placeholder: '' } }, async (reason) => { await call('run', { leId, fy, no, send: true, reason }); done('It waits for approval in Finance approvals.'); })}>Send</Button></div>
+        {q.error ? <Alert tone='error'>{q.error}</Alert> : !q.data ? <Spinner /> : <RichTable id='fin-depreciation' title={`Depreciation, ${money(q.data.total, d.currency)}`} fileName='depreciation' columns={RUN} rows={q.data.lines} rowKey={(r) => r.id} height='h-[calc(100dvh-21rem)] min-h-72' empty='Everything up to this month is posted.' />}{confirm.sheet}</>;
+}
+function Left({ d, leId, done }: { d: Data; leId: string; done: (m: string) => void }) {
+    const confirm = useConfirm(); if (!d.leaving.length) return <Alert tone='info'>Every confirmed disposal is posted.</Alert>;
+    return <>{d.leaving.map((x) => <Section key={x.tag} title={`${x.name}, ${x.tag}`} right={<Badge tone={x.gain >= 0 ? 'brand' : 'danger'}>{x.gain >= 0 ? 'Gain' : 'Loss'} {money(Math.abs(x.gain))}</Badge>}><Facts rows={[['Left on', x.on], ['Cost', money(x.cost, d.currency)], ['Depreciated', money(x.accumulated, d.currency)], ['Book value', money(x.book, d.currency)], ['Received', money(x.proceeds, d.currency)], ['Costs of the sale', money(x.costs, d.currency)]]} />{d.can.run && <Button className='w-full' onClick={() => confirm.ask({ title: 'Send for approval', message: `${x.name}, disposal ${x.code}`, confirmLabel: 'Send', acknowledge: 'I checked the money received against the bank.', reason: { label: 'Note for the approver', minLength: 10, placeholder: '' } }, async (reason) => { await call('disposal', { leId, tag: x.tag, reason }); done('It waits for approval in Finance approvals.'); })}>Prepare the entry</Button>}</Section>)}{confirm.sheet}</>;
+}
