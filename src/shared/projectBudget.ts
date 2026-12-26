@@ -1,5 +1,5 @@
 /**
- * The yearly project budget: divided from the organization down to the level above the legal entity, then allocated to projects.
+ * The yearly project budget: divided down the organization, then allocated to projects.
  * Pure arithmetic, no database: the server applies a request with it and the screens preview the same result.
  *
  * Money of a level is in the budget currency. Money of a project is in the project's currency, at the fixed rate of the year.
@@ -8,13 +8,14 @@ type Obj = Record<string, unknown>;
 export const r2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 const fail = (m: string): never => { throw new Error(m); };
 const fmt = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
-const near = 0.011;
+// Amounts are rounded to cents before comparing them. A full cent must never be treated as rounding noise.
+const near = 0.005;
 
 export const ROOT = 'org';
-export interface Level { id: string; code: string; name: string; parentId: string; leaf: boolean; depth: number }
+export interface Level { id: string; code: string; name: string; parentId: string; leaf: boolean; depth: number; inactive?: boolean }
 export interface Share { amount: number; reserve: number }
 /** Budget of one project (or of an idea on its way) in one year. Amounts in the project's currency. */
-export interface Alloc { nodeId: string; ideaId: string; projectId: string; name: string; currency: string; quarters: number[]; /** Taken from next year (+) or given to this year (-). */ ahead: number; /** Brought in from the year before. */ carriedIn: number; /** Moved on to the next year, or given back, when the year closed. */ carriedOut: number; returned: number; refs: string[] }
+export interface Alloc { nodeId: string; ideaId: string; projectId: string; name: string; currency: string; quarters: number[]; /** Assigned to project phases, in the project currency. Older allocations may be unclassified. */ phases?: Record<string, number>; /** Taken from next year (+) or given to this year (-). */ ahead: number; /** Brought in from the year before. */ carriedIn: number; /** Moved on to the next year, or given back, when the year closed. */ carriedOut: number; returned: number; refs: string[] }
 /** Money kept for something approved that is not a project yet. Budget currency. */
 export interface Hold { nodeId: string; ideaId: string; name: string; amount: number }
 export interface Budget { fy: number; currency: string; startMonth: number; rates: Record<string, number>; nodes: Record<string, Share>; allocs: Record<string, Alloc>; holds: Record<string, Hold>; closed: boolean }
@@ -84,6 +85,10 @@ export const allocatedTo = (budgets: Budget[], key: string) => sum(budgets.map((
 const copy = (b: Budget): Budget => JSON.parse(JSON.stringify(b)) as Budget;
 const money = (v: unknown, what: string, min = 0) => { const n = Number(v); return v !== '' && v !== null && v !== undefined && Number.isFinite(n) && n >= min && n <= 1e14 ? r2(n) : fail(`${what}: enter an amount${min > 0 ? ' above 0' : ' of 0 or more'}.`); };
 function check(b: Budget, levels: Level[]): Budget {
+    const known = new Set(levels.map((l) => l.id));
+    for (const [id, s] of Object.entries(b.nodes)) if (!known.has(id) && (s.amount > near || s.reserve > near)) fail(`Budget level ${id} is missing from the organization. Restore or reconcile it before changing this budget.`);
+    for (const a of Object.values(b.allocs)) if (!known.has(a.nodeId) && planned(a) - a.returned > near) fail(`The budget level of ${a.name} is missing from the organization. Reconcile it before changing this budget.`);
+    for (const h of Object.values(b.holds)) if (!known.has(h.nodeId) && h.amount > near) fail(`The budget level of ${h.name} is missing from the organization. Reconcile it before changing this budget.`);
     for (const l of levels) { const v = nodeView(b, levels, l.id); if (v.free < -near) fail(`${l.name} is short of ${b.currency} ${fmt(-v.free)}.`); if (v.reserve < -near || v.amount < -near) fail(`${l.name} cannot go below zero.`); }
     for (const a of Object.values(b.allocs)) if (a.quarters.some((q) => q < -near)) fail(`${a.name} cannot go below zero.`);
     return b;
@@ -105,18 +110,24 @@ export function setTotal(prior: Budget, levels: Level[], c: TotalChange): Budget
 export function divide(prior: Budget, levels: Level[], id: string, rows: Array<{ id: string; amount: number; reserve: number }>): Budget {
     const b = copy(prior), kids = levels.filter((l) => l.parentId === id && l.id !== id);
     if (!kids.length) fail('This is the lowest level. Its budget goes to projects.');
-    for (const r of rows) { const k = kids.find((l) => l.id === r.id) ?? fail('Choose levels below this one.'); const amount = money(r.amount, k.name), reserve = money(r.reserve, `Reserve of ${k.name}`); if (reserve > amount) fail(`${k.name}: the reserve cannot be more than its budget.`); b.nodes[k.id] = { amount, reserve }; }
+    for (const r of rows) { const k = kids.find((l) => l.id === r.id) ?? fail('Choose levels below this one.'); const amount = money(r.amount, k.name), reserve = money(r.reserve, `Reserve of ${k.name}`); if (reserve > amount) fail(`${k.name}: the reserve cannot be more than its budget.`); if (upward(levels, k.id).some((id) => levels.find((l) => l.id === id)?.inactive) && amount > (b.nodes[k.id]?.amount ?? 0) + near) fail(`${k.name} is in an inactive part of the organization.`); b.nodes[k.id] = { amount, reserve }; }
     return check(b, levels);
 }
 export interface ProjectRef { key: string; nodeId: string; ideaId: string; projectId: string; name: string; currency: string }
 const allocOf = (b: Budget, p: ProjectRef): Alloc => (b.allocs[p.key] ??= { nodeId: p.nodeId, ideaId: p.ideaId, projectId: p.projectId, name: p.name, currency: p.currency, quarters: [0, 0, 0, 0], ahead: 0, carriedIn: 0, carriedOut: 0, returned: 0, refs: [] });
 /** Budget for a project in this year. Money held for its idea is used first. */
-export function allocate(prior: Budget, levels: Level[], p: ProjectRef, quarters: number[], ref: string): Budget {
-    const b = copy(prior), level = levels.find((l) => l.id === p.nodeId);
-    if (!level?.leaf) fail('Projects take their budget at the lowest level.');
+export function allocate(prior: Budget, levels: Level[], p: ProjectRef, quarters: number[], ref: string, phases?: Record<string, number>): Budget {
+    const b = copy(prior), level = levels.find((l) => l.id === p.nodeId) ?? fail('Choose a level of the organization.');
+    if (upward(levels, p.nodeId).some((id) => levels.find((l) => l.id === id)?.inactive)) fail(`${level.name} is in an inactive part of the organization.`);
     if (quarters.length !== 4) fail('Enter the four quarters.');
     const add = quarters.map((q) => money(q, 'Quarter')), a = allocOf(b, p);
     if (!(sum(add) > 0)) fail('Enter an amount.');
+    if (phases && Object.keys(phases).length) {
+        const entries = Object.entries(phases).map(([id, value]) => { if (!/^F\d{1,3}$/.test(id)) fail('Choose a project phase.'); return [id, money(value, 'Phase')] as const; });
+        if (Math.abs(sum(entries.map(([, v]) => v)) - sum(add)) > near) fail('The phases must add up to the amount for the year.');
+        a.phases = { ...(a.phases ?? {}) };
+        for (const [id, value] of entries) a.phases[id] = r2((a.phases[id] ?? 0) + value);
+    }
     a.quarters = a.quarters.map((q, i) => r2(q + add[i])); a.refs = [...a.refs, ref];
     let need = inBudget(b, sum(add), p.currency);
     for (const [k, h] of Object.entries(b.holds)) if (p.ideaId && h.ideaId === p.ideaId && h.nodeId === p.nodeId && need > 0) { const use = Math.min(need, h.amount); need = r2(need - use); h.amount = r2(h.amount - use); if (h.amount <= near) delete b.holds[k]; }
@@ -146,12 +157,13 @@ export function shift(prior: Budget, levels: Level[], from: Side, to: Side, amou
     if ('project' in from && 'project' in to && from.project.key === to.project.key) fail('Choose two different projects.');
     if ('project' in from) { const a = b.allocs[from.project.key] ?? fail('This project has no budget in this year.'); take(a, r2(x * rateOf(b, a.currency))); a.refs = [...a.refs, ref]; }
     carry(b, levels, home(from), home(to), x);
-    if ('project' in to) { if (!levels.find((l) => l.id === to.project.nodeId)?.leaf) fail('Projects take their budget at the lowest level.'); const a = allocOf(b, to.project); a.quarters[quarter - 1] = r2(a.quarters[quarter - 1] + r2(x * rateOf(b, a.currency))); a.refs = [...a.refs, ref]; }
+    if ('project' in to) { if (!levels.find((l) => l.id === to.project.nodeId)) fail('Choose a level of the organization.'); if (upward(levels, to.project.nodeId).some((id) => levels.find((l) => l.id === id)?.inactive)) fail('The receiving project is in an inactive part of the organization.'); const a = allocOf(b, to.project); a.quarters[quarter - 1] = r2(a.quarters[quarter - 1] + r2(x * rateOf(b, a.currency))); a.refs = [...a.refs, ref]; }
     return check(b, levels);
 }
 /** Money that was not in the budget: from the reserve of a level on the way up, or new money for the whole organization. */
 export function addUnbudgeted(prior: Budget, levels: Level[], p: ProjectRef, local: number, quarter: number, source: string, ref: string, hold: boolean): Budget {
     const b = copy(prior), x = inBudget(b, money(local, 'Amount', 0.01), p.currency), line = upward(levels, p.nodeId);
+    if (!line.length || line.some((id) => levels.find((l) => l.id === id)?.inactive)) fail('The project is in an inactive part of the organization.');
     if (source === 'extra') { const s = b.nodes[ROOT]; s.amount = r2(s.amount + x); carry(b, levels, ROOT, p.nodeId, x); }
     else { if (!line.includes(source)) fail('Choose a reserve on the way up from this project.'); const s = b.nodes[source] ?? { amount: 0, reserve: 0 }; if (s.reserve + near < x) fail(`The reserve of ${levels.find((l) => l.id === source)?.name} holds ${b.currency} ${fmt(s.reserve)}.`); s.reserve = r2(s.reserve - x); carry(b, levels, source, p.nodeId, x); }
     if (hold) b.holds[ref] = { nodeId: p.nodeId, ideaId: p.ideaId, name: p.name, amount: x };
@@ -161,7 +173,7 @@ export function addUnbudgeted(prior: Budget, levels: Level[], p: ProjectRef, loc
 /** The first reserve on the way up that covers the amount, or new money. */
 export const bestSource = (b: Budget, levels: Level[], nodeId: string, amount: number) => upward(levels, nodeId).find((id) => (b.nodes[id]?.reserve ?? 0) + near >= amount) ?? 'extra';
 export function hold(prior: Budget, levels: Level[], nodeId: string, ideaId: string, name: string, amount: number, ref: string): Budget {
-    const b = copy(prior); if (!levels.find((l) => l.id === nodeId)?.leaf) fail('Money is reserved at the lowest level.');
+    const b = copy(prior); if (!levels.find((l) => l.id === nodeId)) fail('Choose a level of the organization.'); if (upward(levels, nodeId).some((id) => levels.find((l) => l.id === id)?.inactive)) fail('The project is in an inactive part of the organization.');
     b.holds[ref] = { nodeId, ideaId, name, amount: money(amount, 'Amount', 0.01) };
     return check(b, levels);
 }
@@ -212,7 +224,7 @@ export type StepKey = 'budget' | 'giver' | 'need' | 'head' | 'assets' | 'finance
 export const KINDS: Record<Kind, { label: string; prefix: string; steps: StepKey[]; hint: string }> = {
     total: { label: 'Yearly budget', prefix: 'BUD', steps: ['finance', 'level'], hint: 'Set or change the budget of a year' },
     division: { label: 'Division', prefix: 'DIV', steps: ['finance', 'level'], hint: 'Divide a budget over the levels below' },
-    allocation: { label: 'Budget for a project', prefix: 'ALC', steps: ['budget', 'level'], hint: 'Fund an approved project' },
+    allocation: { label: 'Allocate project budgets', prefix: 'ALC', steps: ['budget', 'level'], hint: 'Fund approved projects across years and phases' },
     shift: { label: 'Budget shift', prefix: 'SHF', steps: ['giver', 'finance', 'level'], hint: 'Move money between levels or projects' },
     early: { label: 'Early release', prefix: 'ERL', steps: ['finance', 'level'], hint: 'Use money before its quarter, year or project approval' },
     unbudgeted: { label: 'Not budgeted', prefix: 'NBR', steps: ['need', 'finance', 'level'], hint: 'Money that was not planned, such as an emergency' },

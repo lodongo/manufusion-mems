@@ -12,9 +12,10 @@ import { ideaGaps } from '../../shared/projectIdeas';
 import { roughOf, type NeedRow, type ProposalRow } from '../../shared/projectItems';
 import { CurrencySelect, Needs, Proposals, useLists } from './Items';
 import { NewFiles, RequestFiles, type Kept } from './Files';
-import { EARLY, KINDS, REF, ROOT, STEP_LABEL, YEAR_END, spread, yearLabel, type CloseRow, type Kind } from '../../shared/projectBudget';
+import { EARLY, KINDS, REF, ROOT, STEP_LABEL, YEAR_END, under, yearLabel, type CloseRow, type Kind } from '../../shared/projectBudget';
 import type { Ref } from './Ideas';
 import { BUDGET, KIND_ICON, budgetCall, type Home } from './Budget';
+import BudgetAllocation from './BudgetAllocation';
 
 // Asking for a change of the project budget. One form for each kind; the right people see it next, in the order shown.
 
@@ -34,7 +35,7 @@ export default function BudgetAsk({ h, kind, about, onYear, onTest }: { onYear: 
     return <Form key={h.fy} onYear={onYear} h={h} kind={kind} about={REF.test(about) ? '' : about} again={again} />;
 }
 function Choose({ h }: { h: Home }) {
-    const mine = (Object.keys(KINDS) as Kind[]).filter((k) => (['total', 'division', 'close'].includes(k) ? h.can.manage && (k === 'total' || !!h.budget) : k === 'disposal' ? h.can.assets : true));
+    const mine = (Object.keys(KINDS) as Kind[]).filter((k) => (k === 'division' ? h.can.divide && !!h.budget : ['total', 'close'].includes(k) ? h.can.manage && (k === 'total' || !!h.budget) : k === 'disposal' ? h.can.assets : true));
     return <Screen title='What do you need?' onBack={() => navigate(BUDGET)}><ul className='grid gap-2 sm:grid-cols-2'>{mine.map((k) => { const Icon = KIND_ICON[k]; return <li key={k}><button type='button' onClick={() => navigate(`${BUDGET}/ask-${k}`)} className='flex min-h-16 w-full items-center gap-3 rounded-2xl border border-line bg-panel p-3 text-left active:border-brand'><span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand'><Icon className='h-5 w-5' /></span><span className='min-w-0 flex-1'><span className='block text-sm font-semibold text-ink'>{KINDS[k].label}</span><span className='block text-xs text-soft'>{KINDS[k].hint}</span></span><ChevronRight className='h-4 w-4 shrink-0 text-muted' /></button></li>; })}</ul></Screen>;
 }
 
@@ -43,7 +44,7 @@ function Form({ h, kind, about, again, onYear }: { onYear: (fy: number) => void;
     const [made, setMade] = useState<Made>({ data: again?.data ?? {}, gaps: ['Complete the form.'] }), [why, setWhy] = useState(again?.why ?? ''), [sure, setSure] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState(''), [tried, setTried] = useState(false), [files, setFiles] = useState<Kept[]>([]);
     const gaps = [...made.gaps, why.trim().length < 10 ? 'Say why, in at least 10 characters.' : '', !sure ? 'Confirm the figures.' : ''].filter(Boolean), props: Part = { h, about, data: again?.data ?? {}, onChange: setMade, onYear, again: !!again };
     const send = async () => { setTried(true); if (gaps.length) return; setBusy(true); setProblem(''); try { const x = await budgetCall<{ id: string }>('request', { id: again?.id ?? '', kind, fy: again?.fy ?? h.fy, data: made.data, why, files: files.map((f) => f.id), confirm: true, test: h.test }); navigate(`${BUDGET}/${x.id}`); } catch (e) { setProblem(messageOf(e)); setBusy(false); } };
-    const Body = { total: Total, division: Division, allocation: Allocation, shift: Shift, early: Early, unbudgeted: Unbudgeted, acquisition: Acquisition, disposal: Disposal, close: Close }[kind];
+    const Body = { total: Total, division: Division, allocation: BudgetAllocation, shift: Shift, early: Early, unbudgeted: Unbudgeted, acquisition: Acquisition, disposal: Disposal, close: Close }[kind];
     return (
         <Screen title={KINDS[kind].label} eyebrow={again?.id} subtitle={h.label} onBack={() => navigate(`${BUDGET}/${again?.id ?? 'ask'}`)} actions={<Button busy={busy} onClick={() => void send()}>Send</Button>}>
             {h.testMode && <Alert tone='info'>{(again?.test ?? h.test) ? 'Test budget: you can complete the approval steps yourself.' : 'Real budget: the usual approval rules apply.'}</Alert>}
@@ -63,7 +64,7 @@ function useForm<T>(start: T, onChange: Part['onChange'], out: (f: T) => Made): 
     return [f, (p) => { const n = { ...f, ...p }; setF(n); onChange(out(n)); }];
 }
 const Pair = ({ children }: { children: ReactNode }) => <div className='grid grid-cols-2 gap-3'>{children}</div>;
-const Left = ({ label, value, cur }: { label: string; value: number; cur: string }) => <p className={`flex justify-between gap-3 text-sm font-semibold ${value < -0.01 ? 'text-danger' : 'text-ink'}`}><span>{label}</span><span className='tabular-nums'>{money(r2(value), cur)}</span></p>;
+const Left = ({ label, value, cur }: { label: string; value: number; cur: string }) => <p className={`flex justify-between gap-3 text-sm font-semibold ${r2(value) < 0 ? 'text-danger' : 'text-ink'}`}><span>{label}</span><span className='tabular-nums'>{money(r2(value), cur)}</span></p>;
 
 function Total({ h, data, onChange, onYear, again }: Part) {
     const now = h.budget, node = now?.nodes[ROOT], was = data as { amount?: number; reserve?: number; currency?: string; rates?: Record<string, number> };
@@ -86,34 +87,31 @@ function Total({ h, data, onChange, onYear, again }: Part) {
 }
 
 function Division({ h, about, data, onChange }: Part) {
-    const [level] = useState(String(data.level ?? about) || h.levels.find((l) => h.levels.some((x) => x.parentId === l.id))?.id || ROOT), kids = h.levels.filter((l) => l.parentId === level && l.id !== level), v = h.view[level], cur = h.budget?.currency ?? '', all = Math.max(0, (v?.amount ?? 0) - (v?.reserve ?? 0) - (v?.projects ?? 0) - (v?.held ?? 0)), [by, setBy] = useState<'amount' | 'percent'>('percent');
-    const was = Object.fromEntries(list(data.rows).map((r) => [String(r.id), r])), start = Object.fromEntries(kids.map((k) => [k.id, { amount: String(num(was[k.id]?.amount ?? h.budget?.nodes[k.id]?.amount)), reserve: String(num(was[k.id]?.reserve ?? h.budget?.nodes[k.id]?.reserve)) }]));
-    const [f, put] = useForm({ rows: start as Record<string, { amount: string; reserve: string }> }, onChange, (x) => ({ data: { level, rows: kids.map((k) => ({ id: k.id, amount: num(x.rows[k.id].amount), reserve: num(x.rows[k.id].reserve) })) }, gaps: [sum(kids.map((k) => num(x.rows[k.id].amount))) <= all + 0.01 ? '' : 'You divide more than there is.', kids.length ? '' : 'There is no level below this one.', ...kids.filter((k) => num(x.rows[k.id].reserve) > num(x.rows[k.id].amount)).map((k) => `${k.name}: the reserve is more than its budget.`)].filter(Boolean) }));
-    const set = (id: string, p: Partial<{ amount: string; reserve: string }>) => put({ rows: { ...f.rows, [id]: { ...f.rows[id], ...p } } }), [pct, setPct] = useState<Record<string, string>>({}), given = sum(kids.map((k) => num(f.rows[k.id].amount)));
-    const even = () => { const part = Math.floor((all / kids.length) * 100) / 100; put({ rows: Object.fromEntries(kids.map((k, i) => [k.id, { ...f.rows[k.id], amount: String(i === kids.length - 1 ? r2(all - part * (kids.length - 1)) : part) }])) }); setPct({}); };
     if (!h.budget) return <Alert tone='info'>Set the budget of the year first.</Alert>;
-    return <Section title={`Divide ${h.levels.find((l) => l.id === level)?.name ?? ''}`} right={kids.length > 1 ? <Button variant='secondary' onClick={even}>Equal parts</Button> : undefined}>
+    return <DivisionPicker h={h} about={about} data={data} onChange={onChange} />;
+}
+function DivisionPicker({ h, about, data, onChange }: Pick<Part, 'h' | 'about' | 'data' | 'onChange'>) {
+    const parents = h.levels.filter((l) => h.levels.some((x) => x.parentId === l.id)), initial = String(data.level ?? about) || h.level || ROOT, [level, setLevel] = useState(parents.some((l) => l.id === initial) ? initial : parents[0]?.id ?? ROOT);
+    return <><Section title='Where are you dividing from?'><SelectField label='Level *' value={level} onChange={(e) => setLevel(e.target.value)}>{parents.map((l) => <option key={l.id} value={l.id} disabled={l.inactive}>{'  '.repeat(l.depth)}{l.name}{l.inactive ? ' (inactive)' : ''}</option>)}</SelectField></Section><DivisionLevel key={level} h={h} level={level} data={String(data.level ?? '') === level ? data : {}} onChange={onChange} /></>;
+}
+function DivisionLevel({ h, level, data, onChange }: { h: Home; level: string; data: Obj; onChange: Part['onChange'] }) {
+    const kids = h.levels.filter((l) => l.parentId === level && l.id !== level), v = h.view[level], cur = h.budget?.currency ?? '', all = Math.max(0, (v?.amount ?? 0) - (v?.reserve ?? 0) - (v?.projects ?? 0) - (v?.held ?? 0)), [by, setBy] = useState<'amount' | 'percent'>('percent');
+    const was = Object.fromEntries(list(data.rows).map((r) => [String(r.id), r])), start = Object.fromEntries(kids.map((k) => [k.id, { amount: String(num(was[k.id]?.amount ?? h.budget?.nodes[k.id]?.amount)), reserve: String(num(was[k.id]?.reserve ?? h.budget?.nodes[k.id]?.reserve)) }]));
+    const [selected, setSelected] = useState(() => kids.filter((k) => num(start[k.id].amount) > 0 || num(start[k.id].reserve) > 0).map((k) => k.id));
+    const [f, put] = useForm({ rows: start as Record<string, { amount: string; reserve: string }> }, onChange, (x) => ({ data: { level, rows: kids.map((k) => ({ id: k.id, amount: num(x.rows[k.id].amount), reserve: num(x.rows[k.id].reserve) })) }, gaps: [r2(sum(kids.map((k) => num(x.rows[k.id].amount))) - all) <= 0 ? '' : 'You divide more than the available budget.', kids.length ? '' : 'There is no level below this one.', ...kids.filter((k) => num(x.rows[k.id].reserve) > num(x.rows[k.id].amount)).map((k) => `${k.name}: the reserve is more than its budget.`), ...kids.filter((k) => { const v = h.view[k.id]; return r2(num(x.rows[k.id].amount) - num(x.rows[k.id].reserve) - (v?.divided ?? 0) - (v?.projects ?? 0) - (v?.held ?? 0)) < 0; }).map((k) => `${k.name}: its allocation is below what is already used and reserved.`)].filter(Boolean) }));
+    const set = (id: string, p: Partial<{ amount: string; reserve: string }>) => put({ rows: { ...f.rows, [id]: { ...f.rows[id], ...p } } }), [pct, setPct] = useState<Record<string, string>>({}), given = sum(kids.map((k) => num(f.rows[k.id].amount)));
+    const even = () => { const part = Math.floor((all / selected.length) * 100) / 100; put({ rows: Object.fromEntries(kids.map((k) => { const i = selected.indexOf(k.id); return [k.id, { ...f.rows[k.id], amount: i < 0 ? '0' : String(i === selected.length - 1 ? r2(all - part * (selected.length - 1)) : part) }]; })) }); setPct({}); };
+    return <Section title={`Divide ${h.levels.find((l) => l.id === level)?.name ?? ''}`} right={selected.length > 1 ? <Button variant='secondary' onClick={even}>Equal parts</Button> : undefined}>
+        <p className='text-sm text-soft'>Choose the levels below and divide the amount left after reserve and existing project commitments.</p>
+        <SelectField label='Add a level' value='' onChange={(e) => { if (e.target.value) setSelected([...selected, e.target.value]); }}><option value=''>Choose a level</option>{kids.filter((k) => !selected.includes(k.id)).map((k) => <option key={k.id} value={k.id} disabled={k.inactive}>{k.name}{k.inactive ? ' (inactive)' : ''}</option>)}</SelectField>
         <Segmented label='Enter as' value={by} onChange={setBy} options={[{ value: 'percent', label: 'Percentage' }, { value: 'amount', label: 'Amount' }]} />
-        {kids.map((k) => { const r = f.rows[k.id], used = h.view[k.id], taken = (used?.divided ?? 0) + (used?.projects ?? 0) + (used?.held ?? 0), share = pct[k.id] ?? (all ? String(r2((num(r.amount) / all) * 100)) : '0'); return <div key={k.id} className='space-y-2 rounded-xl border border-line p-3'><p className='text-sm font-semibold text-ink'>{k.name}</p>
+        {kids.filter((k) => selected.includes(k.id)).map((k) => { const r = f.rows[k.id], used = h.view[k.id], taken = (used?.divided ?? 0) + (used?.projects ?? 0) + (used?.held ?? 0), share = pct[k.id] ?? (all ? String(r2((num(r.amount) / all) * 100)) : '0'), projects = h.toFund.filter((p) => under(h.levels, k.id).has(p.nodeId)); return <div key={k.id} className='space-y-2 rounded-xl border border-line p-3'><div className='flex items-center justify-between gap-2'><p className='text-sm font-semibold text-ink'>{k.name}</p><button type='button' className='min-h-11 px-2 text-sm text-danger' onClick={() => { set(k.id, { amount: '0', reserve: '0' }); setSelected(selected.filter((id) => id !== k.id)); }}>Remove</button></div>
             <Pair>{by === 'percent' ? <Field label='Share, %' inputMode='decimal' value={share} onChange={(e) => { const p = digits(e.target.value); setPct({ ...pct, [k.id]: p }); set(k.id, { amount: String(r2((all * num(p)) / 100)) }); }} /> : <Field label={`Amount (${cur})`} inputMode='decimal' value={r.amount} onChange={(e) => { setPct({ ...pct, [k.id]: undefined as unknown as string }); set(k.id, { amount: digits(e.target.value) }); }} />}<Field label='Of it, reserve' inputMode='decimal' value={r.reserve} onChange={(e) => set(k.id, { reserve: digits(e.target.value) })} /></Pair>
-            <p className='text-xs text-muted'>{by === 'percent' ? money(num(r.amount), cur) : `${share}%`}{taken > 0 ? `, ${money(taken)} in use` : ''}</p></div>; })}
-        <Left label='To divide' value={all} cur={cur} /><Left label='Left' value={all - given} cur={cur} />
+            <p className='text-xs text-muted'>{by === 'percent' ? money(num(r.amount), cur) : `${share}%`}{taken > 0 ? `, ${money(taken)} in use` : ''}</p>{projects.length > 0 && <p className='text-xs text-soft'>{projects.length} approved project{projects.length === 1 ? '' : 's'} awaiting budget: {projects.slice(0, 3).map((p) => p.name).join(', ')}{projects.length > 3 ? '…' : ''}</p>}</div>; })}
+        <Left label='To divide' value={all} cur={cur} /><Left label={`Allocated (${all ? r2(given / all * 100) : 0}%)`} value={given} cur={cur} /><Left label='Left' value={all - given} cur={cur} />
     </Section>;
 }
 
-function Allocation({ h, about, data, onChange }: Part) {
-    const id0 = String(data.id ?? about), today = new Date().toISOString().slice(0, 10), start = (id: string) => { const x = h.toFund.find((p) => p.id === id); return x ? spread(x.need, x.start, x.finish, h.rules.startMonth, today) : []; };
-    const out = (x: { id: string; years: Array<{ fy: number; quarters: string[] }> }): Made => { const p = h.toFund.find((v) => v.id === x.id), total = sum(x.years.flatMap((y) => y.quarters.map(num))); return { data: { id: x.id, years: x.years.map((y) => ({ fy: y.fy, quarters: y.quarters.map(num) })) }, gaps: [x.id ? '' : 'Choose the project.', p && p.id.startsWith('IDEA') && Math.abs(total - p.need) > 0.01 ? `The amounts must add up to ${money(p.need, p.currency)}.` : p && total > p.need + 0.01 ? `At most ${money(p.need, p.currency)}.` : '', x.id && !total ? 'Enter the amounts.' : ''].filter(Boolean) }; };
-    const text = (y: Array<{ fy: number; quarters: number[] }>) => y.map((v) => ({ fy: v.fy, quarters: v.quarters.map((q) => (q ? String(q) : '')) }));
-    const [f, put] = useForm({ id: id0, years: data.years ? text(list(data.years) as never) : text(start(id0)) }, onChange, out), p = h.toFund.find((x) => x.id === f.id), total = sum(f.years.flatMap((y) => y.quarters.map(num))), home = p ? h.levels.find((l) => l.id === p.nodeId) : null, free = home ? h.view[home.id]?.free : undefined, set = (i: number, q: number, v: string) => put({ years: f.years.map((y, k) => (k === i ? { ...y, quarters: y.quarters.map((x, j) => (j === q ? digits(v) : x)) } : y)) });
-    return <>
-        <Section title='Project'><SelectField label='Which project? *' value={f.id} onChange={(e) => put({ id: e.target.value, years: text(start(e.target.value)) })}><option value=''>Choose</option>{h.toFund.filter((x) => !x.asked || x.id === f.id).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</SelectField>
-            {!h.toFund.length && <p className='text-sm text-soft'>No approved project waits for budget.</p>}
-            {p && <Facts rows={[['Budget approved', money(p.need, p.currency)], ['Cost center', p.unit], ...(home && free !== undefined && h.budget ? [[`Free in ${home.name}`, money(free, h.budget.currency)] as [string, string]] : [])]} />}</Section>
-        {p && f.years.map((y, i) => <Section key={y.fy} title={`${yearLabel(y.fy, h.rules.startMonth)}, ${money(sum(y.quarters.map(num)), p.currency)}`} right={h.years.some((v) => v.fy === y.fy && v.set) ? undefined : <span className='text-xs text-muted'>No budget yet, planned</span>}><div className='grid grid-cols-2 gap-3'>{y.quarters.map((q, k) => <Field key={k} label={`Quarter ${k + 1}`} inputMode='decimal' placeholder='0' value={q} onChange={(e) => set(i, k, e.target.value)} />)}</div></Section>)}
-        {p && <Section title='Total'><Left label='Given' value={total} cur={p.currency} /><Left label='Still to place' value={p.need - total} cur={p.currency} /><Button variant='secondary' onClick={() => { const last = f.years.at(-1)?.fy ?? h.fy - 1; put({ years: [...f.years, { fy: last + 1, quarters: ['', '', '', ''] }] }); }}><Plus className='h-4 w-4' /> Another year</Button></Section>}
-    </>;
-}
 
 type SideForm = { kind: 'level' | 'project'; id: string };
 function Shift({ h, data, onChange }: Part) {
