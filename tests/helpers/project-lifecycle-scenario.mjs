@@ -11,6 +11,11 @@ import { PROCUREMENT_UNITS } from '../../backend/procurementUnits.ts';
 import { unitRuleRoutes } from '../../backend/unitRules.ts';
 import { poFinanceRoutes } from '../../backend/poFinance.ts';
 import { prjIdeaRoutes, ideaRules } from '../../backend/prjIdeas.ts';
+import { prjPeopleRoutes } from '../../backend/prjPeople.ts';
+import { prjFinanceRoutes } from '../../backend/prjFinance.ts';
+import { prjQuoteRoutes } from '../../backend/prjQuotes.ts';
+import { finFundingRoutes } from '../../backend/finFunding.ts';
+import { DEFAULT_TEAM, QUESTIONS } from '../../src/shared/projectSetup.ts';
 import { prjBudgetRoutes } from '../../backend/prjBudget.ts';
 import { prjPackageRoutes, projectReady } from '../../backend/prjPackages.ts';
 import { prjRoutes, projectRoom, projectRooms } from '../../backend/prj.ts';
@@ -28,10 +33,12 @@ seed(r + '/structure/DP01', { level: 'department', code: 'DP01', name: 'Packing'
 for (const c of ['CC01', 'WH01', 'WH02']) seed(r + '/structure/' + c, { level: 'cost_center', code: c, name: 'Center ' + c, parentId: 'DP01', status: 'active', attributes: c[0] === 'W' ? { costType: 'WHS' } : {} });
 for (const w of ['WH01', 'WH02']) seed(r + '/warehouses/' + w, { name: w, materialCategoryCodes: ['FAST'], status: 'active' });
 seed('reference/currencies', { ratesUpdatedAt: day(0), items: [{ code: 'KES', name: 'Shilling', unitsPerUsd: 130 }] });
-const PERMS = { CLERK: ['PRJ.view'], HEAD: [], MEM1: ['PRJ.committee'], MEM2: ['PRJ.committee'], CHAIR: ['PRJ.committee', 'PRJ.portfolio'], OWNER: ['PRJ.manage', 'PRJ.view'], TECH: ['PRJ.technical', 'PRJ.view'], FIN: ['PRJ.finance', 'PRJ.view', 'AST.value.view'], SPON: ['PRJ.approve', 'PRJ.view', 'AST.value.approve'], TESTER: ['*'], BUDG: ['PRJ.budget.manage', 'PRJ.budget.view'], ASSET: ['AST.view', 'AST.create', 'AST.value.manage', 'AST.value.view'], BOSS: ['PRC.req.approve'], BUYER: ['PRC.req.acknowledge', 'PRC.req.viewall', 'PRC.quotes.view', 'PRC.quotes.manage', 'PRC.po.view', 'PRC.po.manage'], SETUP: ['PRC.setup.view', 'PRC.setup.manage'], STORE: ['PRC.po.view', 'PRC.po.receive', 'PRC.po.viewall', 'INV.receive'], STEWARD: ['PRC.materials.manage'] };
+const PERMS = { CLERK: ['PRJ.view'], HEAD: [], MEM1: ['PRJ.committee'], MEM2: ['PRJ.committee'], CHAIR: ['PRJ.committee', 'PRJ.portfolio'], OWNER: ['PRJ.manage', 'PRJ.view'], TECH: ['PRJ.technical', 'PRJ.view'], FIN: ['PRJ.finance', 'PRJ.view', 'AST.value.view'], SPON: ['PRJ.approve', 'PRJ.view', 'AST.value.approve'], TESTER: ['*'], BUDG: ['PRJ.budget.manage', 'PRJ.budget.view'], ASSET: ['AST.view', 'AST.create', 'AST.value.manage', 'AST.value.view'], BOSS: ['PRC.req.approve'], BUYER: ['PRC.req.acknowledge', 'PRC.req.viewall', 'PRC.quotes.view', 'PRC.quotes.manage', 'PRC.po.view', 'PRC.po.manage'], SETUP: ['PRC.setup.view', 'PRC.setup.manage'], STORE: ['PRC.po.view', 'PRC.po.receive', 'PRC.po.viewall', 'INV.receive'], STEWARD: ['PRC.materials.manage'], LEAD: ['PRJ.view'], ANN: [], BEN: [], CAT: [], FUND: ['FIN.view', 'FIN.funding.manage'] };
 for (const p of Object.values(PERMS)) p.push('PRC.case.view', 'PRC.req.raise', 'PRJ.idea');
-for (const u of Object.keys(PERMS)) seed('users/' + u, { orgId: org, firstName: u, email: u + '@x.test', status: 'active', assignments: [{ type: 'primary', nodeId: 'LE01', positionCode: ['BOSS', 'SPON'].includes(u) ? 'ROL_B' : u === 'STEWARD' ? 'ROL_S' : 'ROL_A' }] });
-seed(r + '/positions/ROL_A', { title: 'Clerk', parentCode: 'ROL_B' }); seed(r + '/positions/ROL_B', { title: 'Manager' }); seed(r + '/positions/ROL_S', { title: 'Data steward' });
+for (const u of Object.keys(PERMS)) seed('users/' + u, { orgId: org, firstName: u, email: u + '@x.test', status: 'active', assignments: [{ type: 'primary', nodeId: ['ANN', 'BEN', 'CAT'].includes(u) ? 'CC01' : 'LE01', positionCode: u === 'LEAD' ? 'ROL_L' : ['BOSS', 'SPON'].includes(u) ? 'ROL_B' : u === 'STEWARD' ? 'ROL_S' : 'ROL_A' }] });
+seed(r + '/positions/ROL_A', { title: 'Clerk', parentCode: 'ROL_B' }); seed(r + '/positions/ROL_B', { title: 'Manager' }); seed(r + '/positions/ROL_S', { title: 'Data steward' }); seed(r + '/positions/ROL_L', { title: 'Head of projects' });
+seed(r + '/prj_settings/ideas', { rules: { ...DEFAULT_RULES, team: { ...DEFAULT_TEAM, leads: [{ nodeId: 'LE01', positionCode: 'ROL_L' }], minTeam: { small: 1, medium: 1, large: 2 } } }, version: 1 });
+seed(r + '/assets/AST-000077', { status: 'active', name: 'Old nut line', nodeId: 'CC01', classCode: 'PRESS', attributes: {} });
 const code = ['1500', '1590', '2150', '6100'];
 for (const c of code) seed(`${r}/fin_accounts/LE01__${c}`, { leId: 'LE01', code: c, name: 'Account ' + c, statement: c[0] === '6' ? 'PL' : 'BS', status: 'active', postable: true });
 seed('module_workspaces/FIN/catalogs/gl_accounts', { status: 'active', version: 'f', loadedAt: 'f', sections: { items: 1 } });
@@ -54,7 +61,7 @@ const nut = (more) => ({ status: 'approved', categoryCode: 'FAST', subcategoryCo
 seed(r + '/materials/M8', nut({ materialNumber: 'FAST000008', name: 'Lock Nut M8', attributes: { SIZE: '8', GRADE: 'A2' } }));
 seed(r + '/materials/M9', nut({ materialNumber: 'FAST000009', name: 'Lock Nut M9', attributes: { SIZE: '9', GRADE: 'A2' } }));
 
-const routes = { ...procurementRoutes, ...purchaseRequirementRoutes, ...quotationRoutes, ...purchaseOrderRoutes, ...apRoutes, ...unitRuleRoutes, ...poFinanceRoutes, ...prjRoutes, ...prjIdeaRoutes, ...prjBudgetRoutes, ...prjPackageRoutes, ...investmentRoutes, ...assetRoutes };
+const routes = { ...procurementRoutes, ...purchaseRequirementRoutes, ...quotationRoutes, ...purchaseOrderRoutes, ...apRoutes, ...unitRuleRoutes, ...poFinanceRoutes, ...prjRoutes, ...prjIdeaRoutes, ...prjPeopleRoutes, ...prjFinanceRoutes, ...prjQuoteRoutes, ...finFundingRoutes, ...prjBudgetRoutes, ...prjPackageRoutes, ...investmentRoutes, ...assetRoutes };
 const ctx = (uid, body = {}) => ({ uid, orgId: org, role: uid === 'TESTER' ? 'org_super_admin' : 'x', testMode: uid === 'TESTER', bypassed: [], org: snapshot(r), me: snapshot('users/' + uid), permissions: PERMS[uid], directPermissions: PERMS[uid], grants: PERMS[uid].map((p) => ({ source: 'job', permissions: [p], nodeId: 'LE01' })), actor: { uid, email: uid + '@x.test', role: 'x', orgId: org }, meta: { ip: 't', userAgent: 't' }, body, claims: { email: uid + '@x.test' } });
 const call = (path, uid, body) => routes['POST /api/org/' + path][0](ctx(uid, body)), req = (path, uid, body) => call('procurement/req/' + path, uid, body);
 const get = (p) => snapshot(`${r}/${p}`)?.data, R = (id) => get('procurement_requirements/' + id);
@@ -88,8 +95,37 @@ await assert.rejects(() => act('CHAIR', id, 'promote', { ownerUid: 'OWNER' }), /
 await act('MEM1', id, 'score', { marks, note: text });
 await assert.rejects(() => act('MEM1', id, 'score', { marks, note: text }), /1 of 2/);
 await act('MEM2', id, 'score', { marks: { ...marks, FIT: 5 }, note: text });
-await assert.rejects(() => act('CHAIR', id, 'promote', { ownerUid: 'CHAIR' }), /other than yourself/);
-await act('CHAIR', id, 'promote', { ownerUid: 'OWNER' }); assert.deepEqual([I(id).status, I(id).chair.score], ['case', 82.5]);
+await act('CHAIR', id, 'promote'); assert.deepEqual([I(id).status, I(id).chair.score, I(id).lead.uids], ['appoint', 82.5, ['LEAD']]);
+
+// ----- People and core settings: the lead names the manager, who names the sponsor; one sets, the other certifies -----
+const ppl = (uid, x, action, more = {}) => idea('people', uid, { id: x, action, confirm: true, ...more }), core = { start: d(10), finish: d(200), life: 10, replaces: ['AST-000077'], models: ['cash', 'loan', 'lease'], quotesBy: 'team', minQuotes: 2, evaluate: 'individual' };
+await assert.rejects(() => ppl('OWNER', id, 'appoint', { uid: 'OWNER' }), /Waits for LEAD/);
+await ppl('LEAD', id, 'appoint', { uid: 'OWNER' }); assert.deepEqual([I(id).status, I(id).owner.uid], ['core', 'OWNER']);
+await assert.rejects(() => ppl('SPON', id, 'core_save', { core }), /names the sponsor/);
+await assert.rejects(() => ppl('OWNER', id, 'core_send', { core }), /Name the sponsor/);
+await assert.rejects(() => ppl('OWNER', id, 'sponsor', { uid: 'OWNER' }), /cannot also be/);
+await ppl('OWNER', id, 'sponsor', { uid: 'SPON' });
+await assert.rejects(() => ppl('SPON', id, 'core_send', { core: { ...core, finish: d(1) } }), /later finish/);
+await ppl('SPON', id, 'core_send', { core: { ...core, sponsorCostPct: 90 } }); assert.equal(I(id).core.sponsorCostPct, 5, 'a project may be stricter, never looser');
+await assert.rejects(() => ppl('SPON', id, 'certify'), /OWNER to certify/);
+await ppl('OWNER', id, 'core_return', { note: text }); await ppl('OWNER', id, 'core_send', { core }); await assert.rejects(() => ppl('OWNER', id, 'certify'), /SPON to certify/); await ppl('SPON', id, 'certify');
+// ----- The team: planned by the manager, chosen by the sponsor, accepted by each person and their manager -----
+const needs = [{ role: 'PROD', nodeId: 'CC01', count: 1, days: 10 }, { role: 'QUAL', nodeId: 'CC01', count: 1, days: 5 }];
+await assert.rejects(() => ppl('SPON', id, 'plan_send', { needs }), /plans the team/); await assert.rejects(() => ppl('OWNER', id, 'plan_send', { needs: needs.slice(1) }), /at least 2/);
+await ppl('OWNER', id, 'plan_send', { needs }); await assert.rejects(() => ppl('OWNER', id, 'pick', { people: [] }), /chooses the team/);
+assert.deepEqual((await idea('candidates', 'SPON', { id })).people.CC01.map((x) => x.id), ['ANN', 'BEN', 'CAT']);
+await assert.rejects(() => ppl('SPON', id, 'pick', { people: [{ needId: 'T1', uid: 'BUYER' }, { needId: 'T2', uid: 'BEN' }] }), /cost center/);
+await assert.rejects(() => ppl('SPON', id, 'pick', { people: [{ needId: 'T1', uid: 'ANN' }, { needId: 'T2', uid: 'ANN' }] }), /twice/);
+await ppl('SPON', id, 'pick', { people: [{ needId: 'T1', uid: 'ANN' }, { needId: 'T2', uid: 'BEN' }] });
+await assert.rejects(() => ppl('HEAD', id, 'accept', { index: 0 }), /Waits for ANN/); await assert.rejects(() => ppl('ANN', id, 'accept', { index: 1 }), /Waits for BEN/);
+await ppl('ANN', id, 'accept', { index: 0 }); await ppl('BEN', id, 'decline', { index: 1, note: text }); assert.equal(I(id).status, 'team_pick');
+await assert.rejects(() => ppl('SPON', id, 'pick', { people: [{ needId: 'T2', uid: 'CAT' }] }), /reason/); await ppl('SPON', id, 'pick', { people: [{ needId: 'T2', uid: 'CAT' }], note: text });
+await ppl('HEAD', id, 'accept', { index: 0 }); assert.equal(I(id).status, 'team_accept');
+// No answer in time: the manager answers for the person.
+{ const x = I(id), team = x.team.map((m) => (m.uid === 'CAT' ? { ...m, askedAt: day(-4) } : m)); seed(r + '/prj_ideas/' + id, { ...x, team }); }
+await ppl('HEAD', id, 'accept', { index: 1 });
+assert.deepEqual([I(id).status, I(id).case.managerUid, I(id).case.sponsorUid, I(id).case.contingencyPct, I(id).case.replacement.assets[0].name], ['case', 'OWNER', 'SPON', 20, 'Old nut line']); assert.ok(I(id).case.risks.length && I(id).case.milestones.length, 'the case starts filled in');
+const fits = Object.fromEntries(QUESTIONS.map(([k]) => [k, 4])), judge = async (x) => { for (const u of ['ANN', 'CAT']) await ppl(u, x, 'judge', { marks: fits, note: text }); };
 
 // ----- A study before approval -----
 const study = [{ type: 'service', categoryCode: 'CLN', subcategoryCode: 'C1', source: 'description', requirement: 'Soil survey of the site', technical: text, quantity: 1, dateRequired: d(20), urgency: 'medium', budget: 100_000 }];
@@ -101,17 +137,32 @@ assert.equal(R(made.requirementId).investment.kind, 'study'); assert.equal(R(mad
 
 // ----- The business case: the full path, because of the safety risk -----
 const costs = [{ code: 'SL1', amount: 600_000 }, { code: 'SL4', amount: 100_000 }, { code: 'SI3', amount: 150_000 }, { code: 'SH3', amount: 50_000 }];
-const theCase = { need: text, solution: text, outOfScope: '', risks: text, afterwards: text, costs, contingencyPct: 10, start: d(10), finish: d(200), funding: 'Own funds', sponsorUid: 'SPON', managerUid: 'OWNER', benefits: [{ description: 'Two thousand more nuts a day', target: 2000, unit: 'nuts' }],
+const theCase = { drivers: ['OLD'], need: text, solution: text, outOfScope: '', risks: [{ type: 'LATE', chance: 3, effect: 4, response: 'REDUCE', action: 'Order early', owner: 'OWNER' }, { type: 'SAFE', chance: 2, effect: 5, response: 'REDUCE', action: 'Permit to work' }, { type: 'PRICE', chance: 2, effect: 2, response: 'ACCEPT' }], after: 'OWN', costs, contingencyPct: 10, start: d(10), finish: d(200), milestones: [{ code: 'SERVICE', label: 'In service', date: d(190) }], sponsorUid: 'CLERK', managerUid: 'CLERK', benefits: [{ type: 'OUT', description: 'Two thousand more nuts a day', target: 2000, uom: unit.code, yearly: 400_000 }],
+    plan: { life: 10, upkeep: 50_000, sources: [{ code: 'cash', pct: 60 }, { code: 'loan', pct: 40, terms: { ratePct: 12, years: 5, perYear: 12 } }], reason: text }, replacement: { costs: 'department', money: 'organization', assets: [{ tag: 'AST-000077', options: [{ way: 'sell', proceeds: 80_000, removal: 10_000 }, { way: 'scrap', proceeds: 20_000, removal: 15_000 }], chosen: 'sell', reason: 'Two buyers asked for it' }] },
     options: [{ name: 'Continue as today', capex: 0, annualCost: 300_000, annualBenefit: 0, lifeYears: 10 }, { name: 'New line', capex: 900_000, annualCost: 50_000, annualBenefit: 400_000, lifeYears: 10 }], chosen: 1, optionReason: text, technical: { site: text, utilities: text, permits: text, safety: text, operation: text, feasible: 'yes' } };
 await assert.rejects(() => idea('case', 'CLERK', { id, case: theCase }), /writes the business case/);
 await idea('case', 'OWNER', { id, case: { ...theCase, technical: {} } });
 await assert.rejects(() => act('OWNER', id, 'submit_case'), /Site, space and layout/);
-await idea('case', 'OWNER', { id, case: theCase }); assert.deepEqual(I(id).budget, { works: 900_000, study: 100_000, contingency: 90_000, total: 1_090_000 });
-await act('OWNER', id, 'submit_case'); assert.equal(I(id).status, 'case_technical');
+await assert.rejects(() => idea('case', 'OWNER', { id, case: { ...theCase, plan: { ...theCase.plan, sources: [{ code: 'ppp', pct: 100 }] } } }), /certified settings/); await assert.rejects(() => idea('case', 'OWNER', { id, case: { ...theCase, benefits: [{ type: 'OUT', target: 5, uom: 'nuts' }] } }), /units of your organization/);
+await idea('case', 'OWNER', { id, case: theCase }); assert.deepEqual(I(id).budget, { works: 900_000, study: 100_000, contingency: 90_000, removal: 0, total: 1_090_000 }); assert.deepEqual([I(id).case.sponsorUid, I(id).case.options[1].annualBenefit, I(id).case.options[1].annualCost], ['SPON', 400_000, 50_000], 'people and the chosen option follow their own steps');
+// ----- Budgetary quotes: asked by the manager, collected by the team, never typed as if they were quotes -----
+await idea('case', 'OWNER', { id, case: { ...theCase, costs: costs.map((x) => (x.code === 'SL4' ? { ...x, quote: true, basis: 'quote', note: 'Sea freight of one line' } : x)) } }); assert.equal(I(id).case.costs[1].basis, 'estimate');
+await assert.rejects(() => act('OWNER', id, 'submit_case'), /Budgetary quotes for 1/);
+const quote = (path, uid, body) => call('prj/quotes/' + path, uid, body); for (const [v, n] of [['QV1', 'Sea Line'], ['QV2', 'Port Freight']]) seed(r + '/vendors/' + v, { status: 'approved', legalName: n, number: v, contact: { email: v + '@s.test' }, screening: { status: 'clear', at: day(0) } });
+const prq = (await quote('ask', 'OWNER', { ideaId: id, codes: ['SL4'], needBy: d(7) })).id; await assert.rejects(() => quote('supplier', 'BUYER', { id: prq, vendorId: 'QV1' }), /not found|project team/);
+for (const v of ['QV1', 'QV2']) await quote('supplier', 'ANN', { id: prq, vendorId: v }); await assert.rejects(() => quote('use', 'OWNER', { id: prq, confirm: true }), /no price yet/);
+await quote('price', 'ANN', { id: prq, vendorId: 'QV1', currency: 'KES', reference: 'Q-1', validUntil: d(30), lines: [{ code: 'SL4', price: 90_000 }], confirm: true }); await assert.rejects(() => quote('use', 'OWNER', { id: prq, confirm: true }), /Fewer than 2/);
+await quote('price', 'ANN', { id: prq, vendorId: 'QV2', currency: 'KES', reference: 'Q-2', validUntil: d(30), lines: [{ code: 'SL4', price: 110_000 }], confirm: true }); await assert.rejects(() => quote('use', 'ANN', { id: prq, confirm: true }), /project manager/);
+await quote('use', 'OWNER', { id: prq, confirm: true }); assert.deepEqual([I(id).case.costs[1].amount, I(id).case.costs[1].basis, get('prj_price_requests/' + prq).status], [100_000, 'quote', 'done']);
+await idea('case', 'OWNER', { id, case: theCase });
+// ----- The team judges alone: hidden until all are in, then the weighted average decides -----
+await act('OWNER', id, 'submit_case'); assert.equal(I(id).status, 'case_team'); await assert.rejects(() => ppl('OWNER', id, 'judge', { marks: fits, note: text }), /0 of 2/);
+await ppl('ANN', id, 'judge', { marks: Object.fromEntries(QUESTIONS.map(([k]) => [k, 1])), note: text }); assert.equal((await idea('get', 'CAT', { id })).people.judgements.length, 0); await ppl('CAT', id, 'judge', { marks: fits, note: text }); assert.deepEqual([I(id).status, I(id).teamResult.pct], ['case', 44], 'weights 3 and 2: 20 and 80');
+await act('OWNER', id, 'submit_case'); await judge(id); assert.deepEqual([I(id).status, I(id).teamResult.pct], ['case_technical', 80]);
 await assert.rejects(() => act('OWNER', id, 'technical_ok', { note: text }), /technical reviewer/);
 await act('TECH', id, 'technical_ok', { note: text });
 await act('FIN', id, 'finance_return', { note: text }); assert.equal(I(id).status, 'case');
-await act('OWNER', id, 'submit_case'); await act('TECH', id, 'technical_ok', { note: text }); await act('FIN', id, 'finance_ok', { note: text, line: 'CAPEX-1', inBudget: 'yes' });
+await act('OWNER', id, 'submit_case'); await judge(id); await act('TECH', id, 'technical_ok', { note: text }); await act('FIN', id, 'finance_ok', { note: text, line: 'CAPEX-1', inBudget: 'yes' });
 assert.equal(I(id).status, 'approval');
 await assert.rejects(() => act('FIN', id, 'approve'), /took part/);
 let last; for (let i = 0; i < 4 && I(id).status === 'approval'; i++) last = await act(i ? 'BOSS' : 'SPON', id, 'approve');
@@ -131,6 +182,7 @@ await assert.rejects(() => ask1('OWNER', 'allocation', { id, years: [{ fy: fyNow
 const a1 = (await ask1('OWNER', 'allocation', { id, years: [{ fy: fyNow, quarters: q4(1_090_000) }] })).id; await assert.rejects(() => ask1('OWNER', 'allocation', { id, years: [{ fy: fyNow, quarters: q4(1_090_000) }] }), /already asks/);
 last = await through(a1, ['BUDG']); assert.equal(last.result.projectId, I(id).projectId);
 const pid = last.result.projectId, prj = () => get('prj_projects/' + pid); assert.deepEqual([B().allocs[pid].quarters, Q(a1).status], [q4(1_090_000), 'approved']);
+{ const p = get('prj_projects/' + pid), es = (await listDocs(r + '/prj_entries')).filter((e) => e.data.projectId === pid && e.data.type === 'raid'); assert.deepEqual([p.team.map((t) => t.uid).sort(), p.baselines.length, p.schedule.tasks.length, es.length, p.sponsorLimit, p.fundingSources, p.replaces], [['ANN', 'CAT'], 1, 1, 3, { costPct: 5, days: 14 }, ['loan'], ['AST-000077']], 'the case becomes the baseline, the team and the risk register'); }
 assert.equal(I(id).status, 'approved'); assert.deepEqual([prj().status, prj().phase, prj().budget.base, prj().budget.contingency, prj().sponsor.uid, prj().manager.uid], ['active', 'initiation', 1_090_000, 90_000, 'SPON', 'OWNER']);
 assert.deepEqual(prj().wbs.map((w) => [w.code, w.budget]), [['1', 700_000], ['1.1', 600_000], ['1.2', 100_000], ['2', 150_000], ['2.1', 150_000], ['3', 50_000], ['3.1', 50_000], ['4', 100_000]]);
 await idea('open-project', 'CLERK', { id }); assert.equal((await listDocs(r + '/prj_projects')).length, 1, 'the project is opened once');
@@ -201,8 +253,9 @@ await assert.rejects(() => cost('prepare', 'FIN', { note: text, rows: view.costs
 // ----- Each step reaches the right people, and a tester alone makes test records only -----
 for (const k of ['prj.idea', 'prj.package', 'prj.asset_request', 'prj.cost_share']) assert.ok(ADAPTERS.some((a) => a.key === k), k);
 const solo = (await idea('save', 'TESTER', { idea: { ...raw, title: 'A trial of the process', estimate: 1000, risks: [] } })).id; assert.equal(I(solo).testRecord, true);
-await act('TESTER', solo, 'submit'); await act('TESTER', solo, 'head_confirm'); await act('TESTER', solo, 'score', { marks, note: text }); await act('TESTER', solo, 'promote', { ownerUid: 'TESTER' });
-await idea('case', 'TESTER', { id: solo, case: { ...theCase, managerUid: 'TESTER' } }); await act('TESTER', solo, 'submit_case'); await act('TESTER', solo, 'finance_ok', { note: text, line: 'TEST', inBudget: 'yes' });
+await act('TESTER', solo, 'submit'); await act('TESTER', solo, 'head_confirm'); await act('TESTER', solo, 'score', { marks, note: text }); await act('TESTER', solo, 'promote');
+await ppl('TESTER', solo, 'appoint', { uid: 'TESTER' }); await ppl('TESTER', solo, 'sponsor', { uid: 'SPON' }); await ppl('TESTER', solo, 'core_send', { core: { ...core, replaces: [] } }); await ppl('TESTER', solo, 'certify'); await ppl('TESTER', solo, 'plan_send', { needs: needs.slice(0, 1) }); await ppl('TESTER', solo, 'pick', { people: [{ needId: 'T1', uid: 'ANN' }] }); assert.equal((await ppl('TESTER', solo, 'accept', { index: 0, all: true })).complete, true);
+await idea('case', 'TESTER', { id: solo, case: theCase }); await act('TESTER', solo, 'submit_case'); await ppl('TESTER', solo, 'judge', { marks: fits, note: text }); await act('TESTER', solo, 'finance_ok', { note: text, line: 'TEST', inBudget: 'yes' });
 while (I(solo).status === 'approval') await act('TESTER', solo, 'approve'); assert.equal(I(solo).status, 'funding');
 const alone = async (kind, data) => { const x = (await ask1('TESTER', kind, data, { test: true })).id; let y; while (Q(x).status === 'open') y = await ok('TESTER', x); return y; }, kept = JSON.stringify(B());
 await alone('total', { amount: 2_000_000, reserve: 0, currency: 'KES', rates: {} }); const t = await alone('allocation', { id: solo, years: [{ fy: fyNow, quarters: q4(990_000) }] });
@@ -211,7 +264,7 @@ const real = (await idea('save', 'CLERK', { idea: raw })).id; await act('CLERK',
 await assert.rejects(() => act('TESTER', real, 'head_confirm'), /Waits for HEAD/, 'test mode never skips a step of a real idea');
 
 // ----- Every budget request: its own number, its own path -----
-const other2 = (await idea('save', 'CLERK', { idea: { ...raw, title: 'Second small line', risks: [] } })).id; seed(r + '/prj_ideas/' + other2, { ...I(other2), status: 'case', owner: { uid: 'OWNER', name: 'OWNER' } });
+const other2 = (await idea('save', 'CLERK', { idea: { ...raw, title: 'Second small line', risks: [] } })).id; seed(r + '/prj_ideas/' + other2, { ...I(other2), status: 'case', core: {}, owner: { uid: 'OWNER', name: 'OWNER' }, sponsor: { uid: 'SPON', name: 'SPON' } });
 const early = { id: other2, mode: 'work', lines: [svc('Reserve the long delivery press', 50_000)] }, e1 = (await ask1('OWNER', 'early', early)).id; assert.match(e1, /^ERL/);
 const e2 = await through(e1, ['FIN']); assert.deepEqual([I(other2).early.amount, R(e2.result.requirementId).status, B().holds[e1].amount], [50_000, 'approved', 500]);
 const n1 = (await ask1('OWNER', 'unbudgeted', { id: pid, amount: 40_000, emergency: true })).id; assert.equal(Q(n1).steps[0].key, 'need'); for (const u of ['SPON', 'FIN', 'BOSS']) await ok(u, n1);

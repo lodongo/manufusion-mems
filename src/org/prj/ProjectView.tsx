@@ -7,6 +7,7 @@ import { GROUPS, PROJECT_STATUSES, SCORECARD_STATUSES, SCORE_KINDS } from '../..
 import { GROUP_TYPES, RegisterGroup } from './Registers';
 import Packages from './Packages';
 import ScopePackages from './ScopePackages';
+import ProjectMoney from './ProjectMoney';
 import AssetCosts from './AssetCosts';
 import ProjectHome, { MethodCard, ProjectFunding, Sprints } from './ProjectHome';
 import { ClosureTrackers, CostDashboard, KpiDashboard, ProgressDashboard, RiskPanel } from './Dashboards';
@@ -16,7 +17,7 @@ import { loadProject, phaseName, prjCall, type Detail, type Entry, type Referenc
 // One project: overview and gates, charter and team, WBS, schedule, cost control, tenders, then the registers for
 // contracts, HSE, quality, legal, control and close-out, performance scorecards, versions and history.
 
-type Tab = 'home' | 'funding' | 'sprints' | 'overview' | 'progress' | 'cost' | 'closure' | 'actions' | 'risk' | 'charter' | 'wbs' | 'schedule' | 'scope' | 'tenders' | 'assetcosts' | 'commercial' | 'hse' | 'quality' | 'legal' | 'control' | 'closeout' | 'performance' | 'versions' | 'history';
+type Tab = 'home' | 'funding' | 'money' | 'sprints' | 'overview' | 'progress' | 'cost' | 'closure' | 'actions' | 'risk' | 'charter' | 'wbs' | 'schedule' | 'scope' | 'tenders' | 'assetcosts' | 'commercial' | 'hse' | 'quality' | 'legal' | 'control' | 'closeout' | 'performance' | 'versions' | 'history';
 const TONE = { brand: 'brand', warn: 'warn', danger: 'danger', muted: 'muted' } as const;
 export const ProjectStatus = ({ status }: { status: string }) => { const s = PROJECT_STATUSES[status] ?? [status, 'muted']; return <Badge tone={TONE[s[1]]}>{s[0]}</Badge>; };
 
@@ -30,7 +31,7 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
     const d = data, p = d.project;
     const count = (types: string[]) => d.entries.filter((e) => types.includes(e.type)).length;
     const tabs: Array<{ key: Tab; label: string }> = [
-        { key: 'home', label: 'Overview' }, { key: 'overview', label: 'Gates and KPIs' }, { key: 'funding', label: 'Budget by year' }, ...(d.method === 'phases' ? [] : [{ key: 'sprints' as const, label: 'Sprints' }]), { key: 'progress', label: 'Progress dashboard' }, { key: 'cost', label: 'Cost dashboard' },
+        { key: 'home', label: 'Overview' }, { key: 'overview', label: 'Gates and KPIs' }, { key: 'funding', label: 'Budget by year' }, { key: 'money', label: 'Project finance' }, ...(d.method === 'phases' ? [] : [{ key: 'sprints' as const, label: 'Sprints' }]), { key: 'progress', label: 'Progress dashboard' }, { key: 'cost', label: 'Cost dashboard' },
         { key: 'closure', label: 'Closure trackers' }, { key: 'actions', label: `Action tracker (${count(['action'])})` }, { key: 'risk', label: 'Risk breakdown' },
         { key: 'charter', label: 'Charter & team' }, { key: 'wbs', label: `WBS & sub-projects (${p.wbs.length})` }, { key: 'schedule', label: 'Schedule & Gantt' }, { key: 'scope', label: 'Scope packages' }, { key: 'tenders', label: 'Buying & tenders' }, { key: 'assetcosts', label: 'Asset costs' },
         ...(['commercial', 'hse', 'quality', 'legal', 'control', 'closeout'] as const).map((g) => ({ key: g as Tab, label: `${GROUPS[g]} (${count(GROUP_TYPES(g))})` })),
@@ -46,6 +47,7 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
         <SubTabs value={tab} tabs={tabs} onChange={setTab} />
         {tab === 'home' && <ProjectHome d={d} onTab={(t) => setTab((t === 'sprints' && d.method === 'phases' ? 'schedule' : t) as Tab)} />}
         {tab === 'funding' && <ProjectFunding d={d} />}
+        {tab === 'money' && <ProjectMoney projectId={p.id} />}
         {tab === 'sprints' && <Sprints d={d} reload={reload} />}
         {tab === 'overview' && <Overview refData={refData} d={d} reload={reload} />}
         {tab === 'charter' && <><Charter refData={refData} d={d} reload={reload} /><MethodCard key={d.method} d={d} reload={reload} /></>}

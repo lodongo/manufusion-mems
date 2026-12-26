@@ -601,6 +601,17 @@ export const ROLES: Array<{ code: string; label: string; statement: 'BS' | 'PL';
     { code: 'IN_TRANSIT', label: 'Stock in transit', statement: 'BS', required: false, note: 'Debited when a transfer leaves a warehouse, credited when it arrives, is lost or comes back.' },
     { code: 'WIP', label: 'Work in progress', statement: 'BS', required: false, note: 'Debited with the material issued to production, credited with the output at planned cost. Closing an order clears its balance.' },
     { code: 'PRODUCTION_VARIANCE', label: 'Production cost difference', statement: 'PL', required: false, note: 'The balance of a production order when it is closed: material price, material use and rejected units.' },
+    { code: 'LOAN_LIABILITY', label: 'Loans and hire purchase owed', statement: 'BS', required: false, note: 'Credited when a funding contract brings money, debited with each part repaid.' },
+    { code: 'LEASE_LIABILITY', label: 'Lease liability', statement: 'BS', required: false, note: 'Credited with the value of the lease payments when a lease starts (IFRS 16), debited with each payment.' },
+    { code: 'ROU_ASSET', label: 'Leased assets (right of use)', statement: 'BS', required: false, note: 'Debited when a lease starts (IFRS 16).' },
+    { code: 'SHARE_CAPITAL', label: 'Share capital', statement: 'BS', required: false, note: 'Credited when owners put in money for a project.' },
+    { code: 'DEFERRED_GRANT', label: 'Grants not yet earned', statement: 'BS', required: false, note: 'Credited when a grant is received, released to income over the years of use (IAS 20).' },
+    { code: 'GRANT_INCOME', label: 'Grant income', statement: 'PL', required: false, note: 'Credited each month with the part of a grant that is earned.' },
+    { code: 'FINANCE_COST', label: 'Interest and finance charges', statement: 'PL', required: false, note: 'Debited with the interest and the fees of funding contracts.' },
+    { code: 'USE_CHARGE', label: 'Pay per use and PPP charges', statement: 'PL', required: false, note: 'Debited with each payment to a provider that owns or runs the asset.' },
+    { code: 'ACCUM_DEPRECIATION', label: 'Accumulated depreciation', statement: 'BS', required: false, note: 'Credited by the monthly depreciation, debited when an asset leaves.' },
+    { code: 'DEPRECIATION_EXPENSE', label: 'Depreciation expense', statement: 'PL', required: false, note: 'Debited by the monthly depreciation.' },
+    { code: 'ASSET_DISPOSAL', label: 'Gain or loss on asset disposal', statement: 'PL', required: false, note: 'The money received less the book value of the asset (IAS 16.71).' },
     { code: 'PRICE_VARIANCE', label: 'Purchase price and charges variance', statement: 'PL', required: false, note: 'Difference between an approved supplier invoice (excluding VAT) and the goods received at the order price: freight, duty, clearing and price differences.' },
 ];
 export const TXNS: Array<{ code: string; label: string; debit: string; credit: string; live: boolean; taxStage: string; source: string }> = [
@@ -632,6 +643,10 @@ export const TXNS: Array<{ code: string; label: string; debit: string; credit: s
     { code: 'MFG_ISSUE', label: 'Material issued to production (and its returns)', debit: 'WIP', credit: 'INVENTORY', live: true, taxStage: '', source: 'Released production order' },
     { code: 'MFG_OUTPUT', label: 'Production output to stock', debit: 'INVENTORY', credit: 'WIP', live: true, taxStage: '', source: 'Production order output' },
     { code: 'MFG_VAR', label: 'Production cost difference', debit: 'PRODUCTION_VARIANCE (loss) / WIP (gain)', credit: 'WIP (loss) / PRODUCTION_VARIANCE (gain)', live: true, taxStage: '', source: 'Closing a production order' },
+    { code: 'FUND_IN', label: 'Funding received for a project', debit: 'BANK / ROU_ASSET', credit: 'LOAN_LIABILITY / LEASE_LIABILITY / SHARE_CAPITAL / DEFERRED_GRANT', live: true, taxStage: '', source: 'Approved funding contract' },
+    { code: 'FUND_PAY', label: 'Payment on a funding contract', debit: 'LOAN_LIABILITY / LEASE_LIABILITY + FINANCE_COST, or USE_CHARGE', credit: 'BANK', live: true, taxStage: '', source: 'Approved funding payment' },
+    { code: 'DEPRECIATION', label: 'Monthly depreciation', debit: 'DEPRECIATION_EXPENSE / DEFERRED_GRANT', credit: 'ACCUM_DEPRECIATION / GRANT_INCOME', live: true, taxStage: '', source: 'Approved monthly depreciation' },
+    { code: 'AST_DISPOSAL', label: 'Asset disposal', debit: 'ACCUM_DEPRECIATION + BANK ± ASSET_DISPOSAL', credit: 'FIXED_ASSET', live: true, taxStage: '', source: 'Confirmed asset disposal' },
     { code: 'AR_INVOICE', label: 'Customer invoice (Accounts Receivable)', debit: 'Customer receivable', credit: 'Revenue + VAT_OUTPUT', live: false, taxStage: 'sale', source: 'Accounts Receivable (not built yet)' },
 ];
 export const TXN_LABEL: Record<string, string> = Object.fromEntries(TXNS.map((t) => [t.code, t.label]));

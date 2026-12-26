@@ -35,7 +35,7 @@ import { commonEducationLevels, resolveMinEducation, universalMinEducation } fro
 const posCol = (orgId: string) => `organizations/${orgId}/positions`;
 const SCOPE_LEVELS = ['group', 'legal_entity', 'site', 'department', 'cost_center'];
 
-function readAssignments(raw: Plain | undefined): Array<{ positionCode: string; nodeId: string; type: string; startsOn: string; endsOn: string }> {
+export function readAssignments(raw: Plain | undefined): Array<{ positionCode: string; nodeId: string; type: string; startsOn: string; endsOn: string }> {
     return (Array.isArray(raw) ? raw : []).slice(0, 2).filter(isObj).map((a, i) => ({ positionCode: str(a.positionCode), nodeId: str(a.nodeId), type: i === 0 ? 'primary' : str(a.type), startsOn: str(a.startsOn), endsOn: str(a.endsOn) }));
 }
 
