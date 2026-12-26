@@ -335,13 +335,13 @@ async function plan(ctx: OrgContext, d: Obj, id: string): Promise<{ steps: ReqSt
     return { steps, amount: r.amount, node: r.node, facts: r.facts };
 }
 const reqOut = (id: string, d: Obj, me: string, turn: { ok: boolean; why: string; override: boolean }) => { const s = pendingBudgetStep(d); return { id, kind: str(d.kind) as Kind, kindLabel: KINDS[str(d.kind) as Kind]?.label ?? '', title: str(d.title), status: str(d.status), waits: s ? (s.key === 'level' ? `${s.level} ${s.positionTitle}` : s.label) : '', amount: n(d.amount), currency: str(d.currency), fy: n(d.fy), byName: str(d.createdByName), createdAt: str(d.createdAt), updatedAt: str(d.updatedAt), mine: str(d.createdBy) === me, turn: turn.ok, test: isTest(d), node: str(d.node) }; };
-async function loadReq(ctx: OrgContext, id: unknown): Promise<Doc> {
+export async function loadReq(ctx: OrgContext, id: unknown): Promise<Doc> {
     requireProjects(ctx);
     const key = str(id), doc = REF.test(key) ? await getDoc(reqPath(ctx.orgId, key)) : null;
     if (!doc || !(await seesReq(ctx, doc.data))) throw new HttpError(404, 'This request was not found.');
     return doc;
 }
-async function seesReq(ctx: OrgContext, d: Obj, seen?: Set<string>, units?: Map<string, Unit>): Promise<boolean> {
+export async function seesReq(ctx: OrgContext, d: Obj, seen?: Set<string>, units?: Map<string, Unit>): Promise<boolean> {
     if (str(d.createdBy) === ctx.uid || stepsOf(d).some((s) => s.uids?.includes(ctx.uid) || s.by === ctx.uid)) return true;
     if (budgetTurn(ctx, d, await stepHere(ctx, d)).ok) return true;
     const u = units ?? (await unitsOf(ctx.orgId)), set = seen ?? (await seenLevels(ctx, u, levelsOf(u, orgName(ctx))));
@@ -368,7 +368,10 @@ export const prjBudgetRoutes = {
             // What Finance approved as capital budget for the legal entities of this section.
             const finance = []; if (b && level) for (const l of Array.from(units.values()).filter((u) => u.level === 'legal_entity' && u.status !== 'inactive' && inside.has(homeOf(units, u.id)))) { const d = await getDoc(`${root(ctx.orgId)}/corp_budgets/${l.id}_${fy}`); if (!d || str(d.data.status) !== 'approved') { finance.push({ id: l.id, name: `${l.code} ${l.name}`.trim(), amount: null }); continue; } const { minorFactor } = await import('./corporateBudget'), c = str(d.data.currency), own = objs(d.data.lines).filter((x) => str(x.category) === 'CAPEX').reduce((s, x) => s + n(x.approvedMinor) + n(x.adjustmentsMinor), 0) / minorFactor(c), rate = c === b.currency ? 1 : b.rates[c] > 0 ? b.rates[c] : await live_(c); finance.push({ id: l.id, name: `${l.code} ${l.name}`.trim(), amount: rate > 0 ? r2(own / rate) : null }); }
             const currencies = Array.from(new Set([oc, ...Object.keys(b?.rates ?? {})])).filter((c) => c !== b?.currency), rates = b ? await Promise.all(currencies.map(async (c) => ({ currency: c, fixed: b.rates[c] ?? 0, today: await live_(c) }))) : [];
+            // For looking only: every amount can also be seen in another currency, at the rate of today.
+            const money = objs((await getDoc('reference/currencies'))?.data.items).filter((x) => n(x.unitsPerUsd) > 0).map((x) => ({ code: str(x.code), name: str(x.name), perUsd: n(x.unitsPerUsd) })), home = objs(ctx.me.data.assignments).find((a) => str(a.type) === 'primary'), entity = leOf(units, str(home?.nodeId)), entityUnit = entity ? await getDoc(`${root(ctx.orgId)}/structure/${entity.id}`) : null;
             return {
+                currencies: money, ratesAt: str((await getDoc('reference/currencies'))?.data.ratesUpdatedAt), entity: { name: entity ? `${entity.code} ${entity.name}`.trim() : orgName(ctx), currency: str(o(entityUnit?.data.attributes).currencyCode).toUpperCase() || oc },
                 fy, thisYear, quarter: quarterOf(t, rules.startMonth), label: yearLabel(fy, rules.startMonth), years: Array.from(new Set([thisYear, thisYear + 1, ...books.list.map((x) => x.fy)])).sort().map((y) => ({ fy: y, label: yearLabel(y, rules.startMonth), set: books.list.some((x) => x.fy === y), closed: books.list.some((x) => x.fy === y && x.closed) })), rules, version, test, testMode: ctx.testMode === true, orgCurrency: oc,
                 budget: b && seen.size ? { currency: b.currency, rates: b.rates, closed: b.closed, nodes: Object.fromEntries(open.map((l) => [l.id, b.nodes[l.id] ?? { amount: 0, reserve: 0 }])) } : b ? { currency: b.currency, rates: b.rates, closed: b.closed, nodes: {} } : null,
                 levels: open, level, view, projects: rows, requests: reqRows.sort((x, y) => y.createdAt.localeCompare(x.createdAt)), toFund, finance, rates,
@@ -397,7 +400,7 @@ export const prjBudgetRoutes = {
     'POST /api/org/prj/budget/get': [
         orgRoute('org.prj.budget.get', 'PRJ.idea', async (ctx) => {
             const doc = await loadReq(ctx, ctx.body.id), d = doc.data, turn = budgetTurn(ctx, d, await stepHere(ctx, d)), s = pendingBudgetStep(d), units = await unitsOf(ctx.orgId), levels = levelsOf(units, orgName(ctx)), users = await orgUsers(ctx.orgId), name = (u: string) => nameOfUser(users.find((x) => x.id === u));
-            return { request: { ...reqOut(doc.id, d, ctx.uid, turn), why: str(d.why), data: o(d.data), facts: o(d.facts), result: o(d.result), problem: str(d.problem), returnReason: str(d.returnReason), nodeName: levels.find((l) => l.id === str(d.node))?.name ?? units.get(str(d.node))?.name ?? '', steps: stepsOf(d).map((x) => ({ key: x.key, label: x.key === 'level' ? `${x.level} ${x.positionTitle}` : x.label, status: x.status, who: (x.uids ?? []).map(name).filter(Boolean).join(', '), byName: str(x.byName), at: str(x.at), note: str(x.note) })), history: objs(d.history).slice(-60).reverse() },
+            return { request: { ...reqOut(doc.id, d, ctx.uid, turn), why: str(d.why), data: o(d.data), facts: o(d.facts), result: o(d.result), problem: str(d.problem), changed: d.changed ?? null, returnReason: str(d.returnReason), nodeName: levels.find((l) => l.id === str(d.node))?.name ?? units.get(str(d.node))?.name ?? '', steps: stepsOf(d).map((x) => ({ key: x.key, label: x.key === 'level' ? `${x.level} ${x.positionTitle}` : x.label, status: x.status, who: (x.uids ?? []).map(name).filter(Boolean).join(', '), byName: str(x.byName), at: str(x.at), note: str(x.note) })), history: objs(d.history).slice(-60).reverse() },
                 step: s?.key ?? null, why: turn.why, override: turn.override, budgetCurrency: str(d.budgetCurrency), levels: levels.map((l) => ({ id: l.id, name: l.name })), can: { withdraw: str(d.createdBy) === ctx.uid && ['open', 'returned'].includes(str(d.status)), edit: str(d.createdBy) === ctx.uid && str(d.status) === 'returned', retry: !!str(d.problem) }, methods: s?.key === 'assets' && turn.ok ? await (await import('./astCare')).disposalMethods() : [] };
         }),
     ],
@@ -412,12 +415,23 @@ export const prjBudgetRoutes = {
             const mark: Obj = prior ? {} : test ? testMark(ctx, true) : {}, d: Obj = { ...(prior?.data ?? { createdBy: ctx.uid, createdByName: nameOfUser(ctx.me), createdAt: nowIso() }), ...mark, kind, why, data, fy: n(b.fy) || yearOf(day(), rules.startMonth), currency: orgCur(ctx) };
             // The things for early work are checked like any purchase, and their total is the amount.
             if (kind === 'early' && str(data.mode) === 'work') { const { planLines } = await import('./investmentPurchases'), idea = await getDoc(`${root(ctx.orgId)}/prj_ideas/${IDEA_ID.test(str(data.id)) ? str(data.id) : '-'}`); if (!idea) throw new HttpError(404, 'Choose the project.'); data.lines = await planLines(ctx, objs(data.lines).map((l) => ({ ...l, technical: str(l.technical).trim() || why })), str(idea.data.nodeId), 1e13, ['asset', 'material', 'service']); data.amount = sum(objs(data.lines).map((l) => n(l.budget))); }
+            if (isObj(data.idea)) { const { cleanItems } = await import('./prjIdeas'); data.idea = await cleanItems(ctx.orgId, run(() => cleanIdea(data.idea, Number(day().slice(0, 4))), 400), o(o(prior?.data.data).idea)) as unknown as Obj; }
             const same = subject(kind, d), twin = (await listDocs(`${root(ctx.orgId)}/prj_budget_requests`)).find((r) => r.id !== id && str(r.data.status) === 'open' && isTest(r.data) === test && subject(str(r.data.kind) as Kind, r.data) === same);
             if (twin) throw new HttpError(409, `${twin.id} already asks for this. Wait for its decision, or withdraw it.`);
             const p = await plan(ctx, d, id || `${KINDS[kind].prefix}_0000_000000`); await mayAsk(ctx, kind, data, p.node, test);
             const y = day().slice(0, 4), ref = id || `${KINDS[kind].prefix}_${y}_${String(await nextOrgCounter(ctx.orgId, `prjBudget${KINDS[kind].prefix}${y}`)).padStart(6, '0')}`, units = await unitsOf(ctx.orgId), facts = { ...p.facts }; delete facts.need; delete facts.giver;
+            // A returned request goes back to the person who returned it. Earlier approvals stand; levels that a larger amount adds still decide.
+            const was = prior ? o(prior.data.data) : {}, before = prior ? stepsOf(prior.data) : [], stands = kind !== 'disposal' || strs(was.tags).join() === strs(data.tags).join(), late = before.filter((s) => s.status === 'approved').map((s) => str(s.byName));
+            if (prior && stands) {
+                if (kind === 'disposal' && isObj(was.plan)) { data.plan = was.plan; p.steps = before; p.amount = n(prior.data.amount); }
+                else p.steps = p.steps.map((s) => before.find((v) => v.status === 'approved' && v.key === s.key && str(v.level) === str(s.level) && str(v.positionCode) === str(s.positionCode)) ?? s);
+                if (p.steps.every((s) => s.status === 'approved')) p.steps = before;
+                if (str(was.source) && kind === 'unbudgeted' && str(was.id) === str(data.id)) data.source = was.source;
+            }
+            const changed = prior && late.length && Math.abs(n(prior.data.amount) - p.amount) > 0.01 ? { from: n(prior.data.amount), to: p.amount, after: late } : null;
             const title = TITLE[kind](facts, d, levelsOf(units, orgName(ctx))).slice(0, 160);
-            await save(ctx, ref, prior, { ...d, title, facts, amount: p.amount, node: p.node, steps: p.steps, status: 'open', returnReason: '', effects: [], result: {}, problem: '' }, prior ? 'request sent again' : 'request raised', `${title}, ${fmt(p.amount)} ${orgCur(ctx)}`, false);
+            await save(ctx, ref, prior, { ...d, title, facts, changed, amount: p.amount, node: p.node, steps: p.steps, status: 'open', returnReason: '', effects: [], result: {}, problem: '' }, prior ? 'request sent again' : 'request raised', `${title}, ${fmt(p.amount)} ${orgCur(ctx)}${changed ? `, it was ${fmt(changed.from)}` : ''}`, false);
+            await (await import('./prjFiles')).bindFiles(ctx, b.files, ref);
             return { ok: true, id: ref };
         }),
     ],

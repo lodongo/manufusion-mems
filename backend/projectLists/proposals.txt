@@ -1,0 +1,193 @@
+; Project list "proposals". One entry a line: code | name | description | settings. A line with # is a category.
+; Edit it here, or in MEMS Admin. Add new entries at the end of their category. Never reuse or renumber a code.
+# P01 | New asset | Buy or build something that is not there today | set=equipment asset=1
+P01-01 | New production machine | One machine for a process step
+P01-02 | Complete production line | Several machines that work as one line
+P01-03 | Packaging or filling machine | Fill, close, label or pack
+P01-04 | Utility equipment | Boiler, compressor, chiller, generator or transformer
+P01-05 | Material handling equipment | Conveyor, forklift, crane or hoist
+P01-06 | Storage equipment | Tank, silo, racking or cold room
+P01-07 | Laboratory and test equipment | Measure and test
+P01-08 | Workshop machine or tools | For repair and making parts
+P01-09 | Vehicle | Car, truck, trailer or tanker
+P01-10 | Mobile machine | Loader, tractor or access platform
+P01-11 | Safety equipment | Fire, gas detection, guards or rescue
+P01-12 | Environmental equipment | Waste water, dust or gas treatment
+P01-13 | Computers and network equipment | Servers, computers, network or printers
+P01-14 | Furniture and office equipment | For offices and rooms
+P01-15 | Used or refurbished equipment | Second hand, with checks
+# P02 | Replacement | Take one out and put one in | set=equipment asset=1
+P02-01 | Same type and size | Like for like
+P02-02 | Higher capacity | More output than the present one
+P02-03 | Better technology | A newer way of doing it
+P02-04 | Lower energy use | The new one uses less
+P02-05 | Smaller size | The present one is too large
+P02-06 | One in place of several | Join the work of several units
+P02-07 | Several in place of one | Spread the risk
+P02-08 | Replace a main component | Engine, drive, vessel or control only
+P02-09 | Replace a fleet | Several vehicles or units over time
+P02-10 | Emergency replacement | It failed and must be replaced now
+# P03 | Upgrade | Make the present asset do more | set=upgrade asset=1
+P03-01 | Capacity or speed | Raise the output
+P03-02 | Controls and automation | New controller, screens or sensors
+P03-03 | Drives and motors | Efficient motors or variable speed
+P03-04 | Energy efficiency | Lower use for the same work
+P03-05 | Safety | Guards, interlocks, safe stops
+P03-06 | Quality and inspection | Checks, vision or weighing in line
+P03-07 | Hygiene | Surfaces, drains or cleaning in place
+P03-08 | Data connection | Link the asset to MEMS or another system
+P03-09 | Software version | A supported version
+P03-10 | Structure | Stronger frame, platform or foundation
+P03-11 | Electrical supply | Board, cable or transformer
+P03-12 | Format or size range | Run more products or sizes
+# P04 | Retrofit | Add something the asset never had | set=upgrade asset=1
+P04-01 | Emission control | Filter, scrubber or low-emission burner
+P04-02 | Heat recovery | Use heat that is lost today
+P04-03 | Solar or hybrid power | Add renewable supply
+P04-04 | Metering and monitoring | Meters and sensors
+P04-05 | Condition monitoring | Vibration, temperature or oil sensors
+P04-06 | Fire or gas protection | Detection and suppression
+P04-07 | Noise reduction | Enclosures and silencers
+P04-08 | Fuel change | Another fuel, such as gas or biomass
+P04-09 | Cooling or refrigerant change | A permitted refrigerant
+P04-10 | Remote control or access | Watch and run from elsewhere
+P04-11 | Metal or foreign body detection | Protect product and machine
+P04-12 | Dust extraction | Remove dust where it starts
+# P05 | Overhaul and renewal | Bring the present asset back to standard | set=upgrade asset=1
+P05-01 | Full overhaul | Strip down, repair and rebuild
+P05-02 | Partial overhaul | Main parts only
+P05-03 | Rebuild by the maker | At the maker or its agent
+P05-04 | Relining or recoating | Tanks, furnaces, pipes or floors
+P05-05 | Rewiring | New cables and boards
+P05-06 | Repiping | New pipes, valves and supports
+P05-07 | Structural repair | Steel, concrete or foundation
+P05-08 | Life extension programme | Planned work for more years of use
+# P06 | Building and civil works | Build, extend or repair structures | set=building asset=1
+P06-01 | New building | Production, warehouse, office or staff building
+P06-02 | Extension | Add space to a building
+P06-03 | Renovation | Renew an existing building
+P06-04 | Roof works | New roof or repair
+P06-05 | Floors and drains | Industrial floor, slope and drainage
+P06-06 | Roads, yards and parking | Paving and access
+P06-07 | Foundations and plinths | For equipment
+P06-08 | Fences, gates and guard houses | Site security
+P06-09 | Water tank or reservoir | Civil structure for water
+P06-10 | Drainage and storm water | Channels, pipes and ponds
+P06-11 | Demolition | Take down and clear
+P06-12 | Fit-out | Walls, ceilings, doors and finishes
+P06-13 | Landscaping | Green areas and erosion control
+# P07 | Utilities and energy supply | Power, water, steam, air and gas | set=equipment asset=1
+P07-01 | Grid connection or increase | New or larger supply
+P07-02 | Substation or distribution board | Medium or low voltage
+P07-03 | Standby generation | Generator and transfer switch
+P07-04 | Solar power | Roof, ground or floating
+P07-05 | Battery storage | Store and smooth power
+P07-06 | Biogas or biomass plant | Energy from waste
+P07-07 | Steam system | Boiler, lines and condensate return
+P07-08 | Compressed air system | Compressors, dryers and pipes
+P07-09 | Cooling and refrigeration | Chillers, towers and cold rooms
+P07-10 | Water supply | Borehole, intake, pipe or tank
+P07-11 | Water treatment | Softening, reverse osmosis or disinfection
+P07-12 | Waste water treatment | Physical, chemical or biological
+P07-13 | Gas supply | Bulk tank, pipe or station
+P07-14 | Ventilation and air conditioning | Air for people and process
+# P08 | Digital and automation | Software, control and data | set=software asset=1
+P08-01 | Business system | Planning, finance or stock
+P08-02 | Production system | Tracking, performance and quality
+P08-03 | Process control system | PLC, SCADA or DCS
+P08-04 | Robots | Handling, packing or welding
+P08-05 | Warehouse system | Locations, scanning and picking
+P08-06 | Maintenance system | Assets, plans and work orders
+P08-07 | Laboratory system | Samples and results
+P08-08 | Reporting and dashboards | Figures for decisions
+P08-09 | Network and internet | Cables, wireless and links
+P08-10 | Cyber security | Protection, monitoring and recovery
+P08-11 | Server or cloud move | Where systems run
+P08-12 | Cameras and access control | Watch and control entry
+P08-13 | Mobile application | For staff, customers or suppliers
+P08-14 | System integration | Connect what is separate
+# P09 | Process change | Do the work in another way | set=improve
+P09-01 | New layout | Move equipment for better flow
+P09-02 | Faster changeover | Less time between products
+P09-03 | Standard work | One best way, written and trained
+P09-04 | Recipe or material change | Another input or mix
+P09-05 | Loss reduction programme | Find and remove losses
+P09-06 | Cleaning method change | Less time, water and chemicals
+P09-07 | Maintenance programme change | Another strategy or plan
+P09-08 | Quality control plan | Checks at the right point
+P09-09 | Planning and scheduling change | Better use of capacity
+P09-10 | Pilot run | Try it on a small scale
+# P10 | Relocation | Move what we have | set=upgrade
+P10-01 | Move a machine | Inside the same site
+P10-02 | Move a line | To another hall or site
+P10-03 | Move a warehouse | Stock, racking and systems
+P10-04 | Move a whole site | People, equipment and records
+P10-05 | Transfer between companies | Within the group
+# P11 | Lease, hire or service | Use it without buying it | set=rent
+P11-01 | Lease equipment | Fixed time, fixed payments
+P11-02 | Hire for a short time | Peak, trial or emergency
+P11-03 | Pay per use | Pay for what it produces
+P11-04 | Outsource the work | Another company does it
+P11-05 | Service contract | Maintenance or operation by others
+P11-06 | Software subscription | Pay by month or year
+P11-07 | Vehicle leasing with service | Use without owning
+P11-08 | Rent a building or land | Instead of building
+# P12 | Safety, health and compliance | Remove a risk or meet a duty | set=safety
+P12-01 | Machine guarding | Guards and interlocks
+P12-02 | Fire safety works | Detection, water, doors and exits
+P12-03 | Electrical safety works | Protection, earthing and testing
+P12-04 | Isolation points | Lock-out for every energy
+P12-05 | Fall protection | Rails, lines and platforms
+P12-06 | Chemical storage | Bunds, ventilation and showers
+P12-07 | Traffic separation | Walkways, barriers and signs
+P12-08 | Pressure system renewal | Vessels, valves and certificates
+P12-09 | Certification project | Prepare and pass an audit
+P12-10 | Permit or licence project | Studies and applications
+P12-11 | Emergency preparedness | Plans, equipment and drills
+P12-12 | Occupational health works | Noise, dust, light or heat
+P12-13 | Food safety works | Zoning, barriers and hygiene
+# P13 | Environment and circular economy | Less harm, more reuse | set=equipment asset=1
+P13-01 | Emission reduction | Air, dust or gas
+P13-02 | Water reuse | Recover and use again
+P13-03 | Waste sorting and recycling | Separate, press and store
+P13-04 | By-product recovery | Turn waste into something to sell
+P13-05 | Site clean-up | Soil or groundwater
+P13-06 | Spill protection | Bunds, trays and detection
+P13-07 | Tree planting or offset | Measured and verified
+# P14 | Study and design | Know more before deciding | set=study
+P14-01 | Feasibility study | Is it possible and worth it?
+P14-02 | Survey | Land, ground, structure or energy
+P14-03 | Concept design | Options and rough figures
+P14-04 | Detailed design | Drawings and specifications
+P14-05 | Environmental and social assessment | What the authority asks for
+P14-06 | Market study | Demand, price and competitors
+P14-07 | Prototype or trial | Build and test one
+P14-08 | Expert review | An independent opinion
+# P15 | People and training | Skills, tools and places for people | set=improve
+P15-01 | Training programme | Courses and certificates
+P15-02 | Training centre | Room and equipment
+P15-03 | Tools and instruments | For the work of a team
+P15-04 | Staff facilities | Canteen, changing, washing or rest
+P15-05 | Recruitment for a new operation | Find and prepare people
+# P16 | Land and property | Get or prepare a place | set=building asset=1
+P16-01 | Buy land | Title, survey and transfer
+P16-02 | Buy a building | Existing building
+P16-03 | Site preparation | Clearing, levelling and access
+P16-04 | Property improvement | On leased or owned property
+# P17 | Biological assets and agriculture | Living assets and the farm | set=equipment asset=1
+P17-01 | Plantation or orchard | Plant, water and care until harvest
+P17-02 | Livestock | Animals and housing
+P17-03 | Irrigation | Pumps, pipes and control
+P17-04 | Greenhouse or nursery | Protected growing
+P17-05 | Post-harvest handling | Cooling, sorting and drying
+# P18 | Retirement and closure | Take something out of use | set=improve
+P18-01 | Decommission | Stop, empty and make safe
+P18-02 | Dismantle and dispose | Take down and remove
+P18-03 | Close a site or line | People, assets and duties
+P18-04 | Mothball | Keep it safe for later use
+# P19 | No investment | Meet the need without buying | set=none
+P19-01 | Continue as today | Accept the present cost and risk
+P19-02 | Use existing capacity elsewhere | Another line or site has room
+P19-03 | Buy the product instead of making it | Purchase finished goods
+P19-04 | Change the requirement | Ask for less, or something else
+P19-05 | Repair only | Keep it running with a normal repair

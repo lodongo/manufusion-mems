@@ -9,6 +9,9 @@ import { Facts, Section, money } from '../PoExtras';
 import { CostCenterPicker } from '../astProjects/Pickers';
 import { ItemsPlanner, blankLine, lineGaps, linesOut, type PlanLine } from '../InvestmentBuying';
 import { ideaGaps } from '../../shared/projectIdeas';
+import { roughOf, type NeedRow, type ProposalRow } from '../../shared/projectItems';
+import { CurrencySelect, Needs, Proposals, useLists } from './Items';
+import { NewFiles, RequestFiles, type Kept } from './Files';
 import { EARLY, KINDS, REF, ROOT, STEP_LABEL, YEAR_END, spread, yearLabel, type CloseRow, type Kind } from '../../shared/projectBudget';
 import type { Ref } from './Ideas';
 import { BUDGET, KIND_ICON, budgetCall, type Home } from './Budget';
@@ -19,11 +22,13 @@ type Obj = Record<string, unknown>;
 const digits = (v: string) => v.replace(/[^\d.]/g, ''), num = (v: unknown) => Number(v) || 0, sum = (l: number[]) => Math.round(l.reduce((s, x) => s + x, 0) * 100) / 100, r2 = (n: number) => Math.round(n * 100) / 100;
 const list = (v: unknown) => (Array.isArray(v) ? (v as Obj[]) : []);
 
-export default function BudgetAsk({ h, kind, about }: { h: Home; kind: Kind | ''; about: string }) {
+/** Today's rate between two currencies, as a value to start from. */
+const rateBetween = (h: Home, from: string, to: string) => { const r = (c: string) => h.currencies.find((x) => x.code === c)?.perUsd ?? 0, v = r(from) > 0 && r(to) > 0 ? r(to) / r(from) : 0; return v ? String(Number(v.toPrecision(8))) : ''; };
+export default function BudgetAsk({ h, kind, about, onYear }: { onYear: (fy: number) => void; h: Home; kind: Kind | ''; about: string }) {
     const prior = useLoad(() => (REF.test(about) ? budgetCall<{ request: { id: string; why: string; data: Obj; fy: number } }>('get', { id: about }) : Promise.resolve(null)), [about]);
     if (!kind || !(kind in KINDS)) return <Choose h={h} />;
     if (REF.test(about) && !prior.data) return prior.error ? <Screen title='Budget request' onBack={() => navigate(BUDGET)}><Alert tone='error'>{prior.error}</Alert></Screen> : <Spinner />;
-    return <Form h={h} kind={kind} about={REF.test(about) ? '' : about} again={prior.data?.request ?? null} />;
+    return <Form key={h.fy} onYear={onYear} h={h} kind={kind} about={REF.test(about) ? '' : about} again={prior.data?.request ?? null} />;
 }
 function Choose({ h }: { h: Home }) {
     const mine = (Object.keys(KINDS) as Kind[]).filter((k) => (['total', 'division', 'close'].includes(k) ? h.can.manage && (k === 'total' || !!h.budget) : k === 'disposal' ? h.can.assets : true));
@@ -31,10 +36,10 @@ function Choose({ h }: { h: Home }) {
 }
 
 interface Made { data: Obj; gaps: string[] }
-function Form({ h, kind, about, again }: { h: Home; kind: Kind; about: string; again: { id: string; why: string; data: Obj; fy: number } | null }) {
-    const [made, setMade] = useState<Made>({ data: again?.data ?? {}, gaps: ['Complete the form.'] }), [why, setWhy] = useState(again?.why ?? ''), [sure, setSure] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState(''), [tried, setTried] = useState(false);
-    const gaps = [...made.gaps, why.trim().length < 10 ? 'Say why, in at least 10 characters.' : '', !sure ? 'Confirm the figures.' : ''].filter(Boolean), props: Part = { h, about, data: again?.data ?? {}, onChange: setMade };
-    const send = async () => { setTried(true); if (gaps.length) return; setBusy(true); setProblem(''); try { const x = await budgetCall<{ id: string }>('request', { id: again?.id ?? '', kind, fy: again?.fy ?? h.fy, data: made.data, why, confirm: true, test: h.test }); navigate(`${BUDGET}/${x.id}`); } catch (e) { setProblem(messageOf(e)); setBusy(false); } };
+function Form({ h, kind, about, again, onYear }: { onYear: (fy: number) => void; h: Home; kind: Kind; about: string; again: { id: string; why: string; data: Obj; fy: number } | null }) {
+    const [made, setMade] = useState<Made>({ data: again?.data ?? {}, gaps: ['Complete the form.'] }), [why, setWhy] = useState(again?.why ?? ''), [sure, setSure] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState(''), [tried, setTried] = useState(false), [files, setFiles] = useState<Kept[]>([]);
+    const gaps = [...made.gaps, why.trim().length < 10 ? 'Say why, in at least 10 characters.' : '', !sure ? 'Confirm the figures.' : ''].filter(Boolean), props: Part = { h, about, data: again?.data ?? {}, onChange: setMade, onYear, again: !!again };
+    const send = async () => { setTried(true); if (gaps.length) return; setBusy(true); setProblem(''); try { const x = await budgetCall<{ id: string }>('request', { id: again?.id ?? '', kind, fy: again?.fy ?? h.fy, data: made.data, why, files: files.map((f) => f.id), confirm: true, test: h.test }); navigate(`${BUDGET}/${x.id}`); } catch (e) { setProblem(messageOf(e)); setBusy(false); } };
     const Body = { total: Total, division: Division, allocation: Allocation, shift: Shift, early: Early, unbudgeted: Unbudgeted, acquisition: Acquisition, disposal: Disposal, close: Close }[kind];
     return (
         <Screen title={KINDS[kind].label} eyebrow={again?.id} subtitle={h.label} onBack={() => navigate(`${BUDGET}/${again?.id ?? 'ask'}`)} actions={<Button busy={busy} onClick={() => void send()}>Send</Button>}>
@@ -42,11 +47,12 @@ function Form({ h, kind, about, again }: { h: Home; kind: Kind; about: string; a
             {tried && gaps.length > 0 && <Alert tone='warn'><ul className='list-disc pl-4'>{gaps.map((g) => <li key={g}>{g}</li>)}</ul></Alert>}
             <Body {...props} />
             <Section title='Why'><TextArea label='Reason *' rows={3} value={why} maxLength={1000} onChange={(e) => setWhy(e.target.value)} /><div className='flex min-h-11 items-center gap-3 text-sm text-ink'><Toggle label='The figures are correct' checked={sure} onChange={setSure} /><span>I checked the figures.</span></div></Section>
+            {again ? <RequestFiles owner={again.id} /> : <NewFiles value={files} onChange={setFiles} />}
             <p className='text-xs text-muted'>Next: {KINDS[kind].steps.map((s) => (s === 'level' ? 'approval by amount' : STEP_LABEL[s].toLowerCase())).join(', then ')}.</p>
         </Screen>
     );
 }
-interface Part { h: Home; about: string; data: Obj; onChange: (m: Made) => void }
+interface Part { h: Home; about: string; data: Obj; onChange: (m: Made) => void; onYear: (fy: number) => void; again: boolean }
 /** Keeps the values of a form, and tells the page what is ready to send. */
 function useForm<T>(start: T, onChange: Part['onChange'], out: (f: T) => Made): [T, (p: Partial<T>) => void] {
     const [f, setF] = useState<T>(() => { const m = out(start); setTimeout(() => onChange(m), 0); return start; });
@@ -55,18 +61,24 @@ function useForm<T>(start: T, onChange: Part['onChange'], out: (f: T) => Made): 
 const Pair = ({ children }: { children: ReactNode }) => <div className='grid grid-cols-2 gap-3'>{children}</div>;
 const Left = ({ label, value, cur }: { label: string; value: number; cur: string }) => <p className={`flex justify-between gap-3 text-sm font-semibold ${value < -0.01 ? 'text-danger' : 'text-ink'}`}><span>{label}</span><span className='tabular-nums'>{money(r2(value), cur)}</span></p>;
 
-function Total({ h, data, onChange }: Part) {
+function Total({ h, data, onChange, onYear, again }: Part) {
     const now = h.budget, node = now?.nodes[ROOT], was = data as { amount?: number; reserve?: number; currency?: string; rates?: Record<string, number> };
     const cur0 = was.currency ?? now?.currency ?? h.orgCurrency, rates0 = Object.fromEntries(Object.entries(was.rates ?? now?.rates ?? {}).map(([k, v]) => [k, String(v)]));
-    const [f, put] = useForm({ amount: String(was.amount ?? node?.amount ?? ''), reserve: String(was.reserve ?? node?.reserve ?? ''), currency: cur0, rates: rates0 as Record<string, string> }, onChange, (x) => { const need = x.currency !== h.orgCurrency ? [h.orgCurrency] : [], rates = { ...Object.fromEntries(need.map((c) => [c, ''])), ...x.rates }; return { data: { amount: num(x.amount), reserve: num(x.reserve), currency: x.currency, rates: Object.fromEntries(Object.entries(rates).filter(([c, v]) => c !== x.currency && num(v) > 0).map(([c, v]) => [c, num(v)])) }, gaps: [num(x.amount) > 0 ? '' : 'Enter the budget.', num(x.reserve) <= num(x.amount) ? '' : 'The reserve is more than the budget.', /^[A-Z]{3}$/.test(x.currency) ? '' : 'Enter the currency, three letters.', ...Object.entries(rates).filter(([c, v]) => c !== x.currency && !(num(v) > 0)).map(([c]) => `Enter the rate of ${c}.`)].filter(Boolean) }; });
-    const used = h.view[ROOT], fixed = !!used && used.divided + used.projects + used.held > 0, others = Array.from(new Set([...(f.currency !== h.orgCurrency ? [h.orgCurrency] : []), ...Object.keys(f.rates)])).filter((c) => c !== f.currency), [more, setMore] = useState('');
-    return <Section title={`Budget of the organization, ${h.label}`}>
-        <Pair><Field label='Currency *' value={f.currency} maxLength={3} disabled={fixed} onChange={(e) => put({ currency: e.target.value.toUpperCase().replace(/[^A-Z]/g, '') })} /><Field label='Amount *' inputMode='decimal' value={f.amount} onChange={(e) => { const amount = digits(e.target.value); put({ amount, ...(node || f.reserve !== String(r2((num(f.amount) * h.rules.reservePct) / 100)) && f.reserve !== '' ? {} : { reserve: String(r2((num(amount) * h.rules.reservePct) / 100)) }) }); }} /></Pair>
-        <Field label='Reserve for what is not planned' inputMode='decimal' value={f.reserve} onChange={(e) => put({ reserve: digits(e.target.value) })} />
-        {others.map((c) => <Field key={c} label={`1 ${f.currency || '...'} = how many ${c}? *`} hint='This rate stays for the whole year.' inputMode='decimal' value={f.rates[c] ?? ''} onChange={(e) => put({ rates: { ...f.rates, [c]: digits(e.target.value) } })} />)}
-        <div className='flex items-end gap-2'><Field className='flex-1' label='Another currency' value={more} maxLength={3} onChange={(e) => setMore(e.target.value.toUpperCase().replace(/[^A-Z]/g, ''))} /><Button variant='secondary' disabled={more.length !== 3 || more === f.currency || more in f.rates} onClick={() => { put({ rates: { ...f.rates, [more]: '' } }); setMore(''); }}><Plus className='h-4 w-4' /> Add</Button></div>
+    const [f, put] = useForm({ amount: String(was.amount ?? node?.amount ?? ''), reserve: String(was.reserve ?? node?.reserve ?? ''), currency: cur0, rates: rates0 as Record<string, string> }, onChange, (x) => { const need = x.currency !== h.orgCurrency ? [h.orgCurrency] : [], rates = { ...Object.fromEntries(need.map((c) => [c, rateBetween(h, x.currency, c)])), ...x.rates }; return { data: { amount: num(x.amount), reserve: num(x.reserve), currency: x.currency, rates: Object.fromEntries(Object.entries(rates).filter(([c, v]) => c !== x.currency && num(v) > 0).map(([c, v]) => [c, num(v)])) }, gaps: [num(x.amount) > 0 ? '' : 'Enter the budget.', num(x.reserve) <= num(x.amount) ? '' : 'The reserve is more than the budget.', /^[A-Z]{3}$/.test(x.currency) ? '' : 'Enter the currency, three letters.', ...Object.entries(rates).filter(([c, v]) => c !== x.currency && !(num(v) > 0)).map(([c]) => `Enter the rate of ${c}.`)].filter(Boolean) }; });
+    const used = h.view[ROOT], fixed = !!used && used.divided + used.projects + used.held > 0, others = Array.from(new Set([...(f.currency !== h.orgCurrency ? [h.orgCurrency] : []), ...Object.keys(f.rates)])).filter((c) => c !== f.currency);
+    // A new currency brings the rates of today along. They can be changed, and stay fixed once the budget is approved.
+    const pick = (currency: string) => put({ currency, rates: Object.fromEntries(Array.from(new Set([...(currency === h.orgCurrency ? [] : [h.orgCurrency]), ...Object.keys(f.rates)])).filter((c) => c !== currency).map((c) => [c, rateBetween(h, currency, c)])) }), show = (c: string, v: number) => { const r = num(f.rates[c]) || num(rateBetween(h, f.currency, c)); return r ? money(Math.round(v * r), c) : ''; };
+    return <><Section title='The budget'>
+        <SelectField label='Year *' value={String(h.fy)} disabled={again} onChange={(e) => onYear(Number(e.target.value))}>{h.years.filter((y) => !y.closed && y.fy >= h.thisYear).map((y) => <option key={y.fy} value={y.fy}>{y.label}{y.set ? ', change' : ''}</option>)}</SelectField>
+        <CurrencySelect label='Currency *' value={f.currency} disabled={fixed} hint={fixed ? 'It stays, because money was already given out' : undefined} onChange={pick} />
+        <Field label='Amount *' inputMode='decimal' value={f.amount} hint={num(f.amount) ? [money(num(f.amount), f.currency), ...others.slice(0, 2).map((c) => show(c, num(f.amount)))].filter(Boolean).join(', ') : undefined} onChange={(e) => { const amount = digits(e.target.value); put({ amount, ...(node || (f.reserve !== String(r2((num(f.amount) * h.rules.reservePct) / 100)) && f.reserve !== '') ? {} : { reserve: String(r2((num(amount) * h.rules.reservePct) / 100)) }) }); }} />
+        <Field label='Reserve for what is not planned' inputMode='decimal' value={f.reserve} hint={num(f.amount) ? `${r2((num(f.reserve) / num(f.amount)) * 100)}% of the budget` : undefined} onChange={(e) => put({ reserve: digits(e.target.value) })} />
+    </Section>
+    <Section title='Exchange rates'><p className='text-sm text-soft'>They start at the rate of today and stay fixed for the year once approved.</p>
+        {others.map((c) => <div key={c} className='flex items-end gap-2'><Field className='min-w-0 flex-1' label={`1 ${f.currency || '...'} in ${c} *`} inputMode='decimal' value={f.rates[c] ?? rateBetween(h, f.currency, c)} onChange={(e) => put({ rates: { ...f.rates, [c]: digits(e.target.value) } })} />{c !== h.orgCurrency && <button type='button' aria-label={`Remove ${c}`} className='flex h-11 w-11 shrink-0 items-center justify-center text-muted' onClick={() => { const rates = { ...f.rates }; delete rates[c]; put({ rates }); }}><X className='h-4 w-4' /></button>}</div>)}
+        <SelectField label='Another currency' value='' onChange={(e) => e.target.value && put({ rates: { ...f.rates, [e.target.value]: rateBetween(h, f.currency, e.target.value) } })}><option value=''>Choose</option>{h.currencies.filter((c) => c.code !== f.currency && !others.includes(c.code)).map((c) => <option key={c.code} value={c.code}>{c.code} {c.name}</option>)}</SelectField>
         {used && <Left label='Free after this' value={num(f.amount) - num(f.reserve) - used.divided - used.projects - used.held} cur={f.currency} />}
-    </Section>;
+    </Section></>;
 }
 
 function Division({ h, about, data, onChange }: Part) {
@@ -123,16 +135,16 @@ function Early({ h, about, data, onChange }: Part) {
 
 // ----- Something new: the same facts as an idea, so that it becomes one -----
 
-const NEW = { title: '', nodeId: '', problem: '', proposal: '', benefit: '', estimate: '', year: '', risks: [] as string[], assets: true, kind: '' };
+const NEW = { title: '', nodeId: '', needItems: [] as NeedRow[], proposals: [] as ProposalRow[], year: '', risks: [] as string[], assets: true, kind: '' };
 type NewForm = typeof NEW;
-const newOut = (f: NewForm, year: number) => ({ ...f, estimate: num(f.estimate), year }), newGaps = (f: NewForm, year: number) => ideaGaps({ ...f, year, estimate: f.estimate === '' ? '' : num(f.estimate) }, year);
+const newOut = (f: NewForm, year: number) => ({ ...f, year }), newGaps = (f: NewForm, year: number) => [...ideaGaps({ ...f, year }, year), roughOf(f.proposals) > 0 ? '' : 'Enter the rough cost of what you propose.'].filter(Boolean);
 function NewThing({ h, f, put }: { h: Home; f: NewForm; put: (p: Partial<NewForm>) => void }) {
-    const ref = useLoad(() => callBackend<Ref>('/api/org/prj/ideas/reference'), []);
-    if (!ref.data) return ref.error ? <Alert tone='error'>{ref.error}</Alert> : <Spinner />;
-    return <Section title='What is it?'><Field label='Name *' value={f.title} maxLength={120} onChange={(e) => put({ title: e.target.value })} /><TextArea label='What is the need? *' rows={2} value={f.problem} maxLength={2000} onChange={(e) => put({ problem: e.target.value })} /><TextArea label='What do you want to get? *' rows={2} value={f.proposal} maxLength={3000} onChange={(e) => put({ proposal: e.target.value })} /><TextArea label='What does it bring? *' rows={2} value={f.benefit} maxLength={2000} onChange={(e) => put({ benefit: e.target.value })} />
-        <CostCenterPicker nodes={ref.data.nodes} value={f.nodeId} onChange={(nodeId) => put({ nodeId })} label='Cost center *' /><Field label={`Amount (${h.orgCurrency}) *`} inputMode='decimal' value={f.estimate} onChange={(e) => put({ estimate: digits(e.target.value) })} /></Section>;
+    const ref = useLoad(() => callBackend<Ref>('/api/org/prj/ideas/reference'), []), loaded = useLists();
+    if (!ref.data || !loaded.data) return ref.error || loaded.error ? <Alert tone='error'>{ref.error || loaded.error}</Alert> : <Spinner />;
+    return <><Section title='What is it?'><Field label='Name *' value={f.title} maxLength={120} onChange={(e) => put({ title: e.target.value })} /><CostCenterPicker nodes={ref.data.nodes} value={f.nodeId} onChange={(nodeId) => put({ nodeId })} label='Cost center *' /></Section>
+        <Needs r={ref.data} lists={loaded.data.lists} value={f.needItems} onChange={(needItems) => put({ needItems })} /><Proposals r={ref.data} lists={loaded.data.lists} value={f.proposals} onChange={(proposals) => put({ proposals })} />{roughOf(f.proposals) > 0 && <Section title='Amount asked'><p className='text-xl font-bold tabular-nums text-ink'>{money(roughOf(f.proposals), h.orgCurrency)}</p></Section>}</>;
 }
-const fromIdea = (v: unknown): NewForm => { const o = (v ?? {}) as Obj; return { ...NEW, ...Object.fromEntries(Object.keys(NEW).filter((k) => k in o).map((k) => [k, k === 'estimate' || k === 'year' ? String(o[k]) : o[k]])) } as NewForm; };
+const fromIdea = (v: unknown): NewForm => { const o = (v ?? {}) as Obj; return { ...NEW, ...Object.fromEntries(Object.keys(NEW).filter((k) => k in o).map((k) => [k, k === 'year' ? String(o[k]) : o[k]])) } as NewForm; };
 function Acquisition({ h, data, onChange }: Part) {
     const year = new Date().getFullYear(), [f, put] = useForm(fromIdea(data.idea), onChange, (x) => ({ data: { idea: newOut(x, year) }, gaps: newGaps(x, year) }));
     return <NewThing h={h} f={f} put={put} />;

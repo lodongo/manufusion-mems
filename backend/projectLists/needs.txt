@@ -1,0 +1,263 @@
+; Project list "needs". One entry a line: code | name | description | settings. A line with # is a category.
+; Edit it here, or in MEMS Admin. Add new entries at the end of their category. Never reuse or renumber a code.
+# N01 | Capacity and output | Not enough can be made, or not fast enough | effect=earns aspect=capacity benefit=OUT driver=CAP
+N01-01 | Demand above capacity | Orders or forecast are higher than what can be made
+N01-02 | Bottleneck on a line | One machine or step holds back the whole line
+N01-03 | Line speed too low | The line runs below the speed that is needed
+N01-04 | Lost orders | Sales refused or lost because output is short
+N01-05 | Late orders | Customer orders leave after the promised date
+N01-06 | Work bought outside | Work is given to others because own capacity is short | effect=extra
+N01-07 | Overtime to meet demand | Extra shifts or hours are paid to reach the plan | effect=extra
+N01-08 | Batch size too small | Vessels or batches are too small for the volume
+N01-09 | Too few filling or packing points | Filling or packing cannot follow production
+N01-10 | Seasonal peak not covered | High season demand cannot be met
+N01-11 | New shift or line needed | The present set-up is fully used
+N01-12 | Drying, curing or cooling time too long | Waiting time limits the output
+N01-13 | Loading and dispatch too slow | Finished goods wait for loading
+N01-14 | No standby capacity | One failure stops all output | effect=loses
+N01-15 | Raw material intake too slow | Receiving or unloading holds production back
+# N02 | Reliability and breakdowns | Equipment stops, fails or cannot be trusted | effect=loses aspect=money benefit=UP driver=DOWN
+N02-01 | Frequent breakdowns | Equipment fails often and stops production
+N02-02 | Long repair time | Each repair takes too long
+N02-03 | Many short stops | Jams and small stops through the shift
+N02-04 | Critical spare not available | A part is obsolete or takes too long to get
+N02-05 | Maker no longer supports it | No parts, service or updates from the maker
+N02-06 | No redundancy on critical equipment | One unit carries the whole process
+N02-07 | Vibration, wear or cracks found | Inspection shows damage that grows
+N02-08 | Corrosion or leaks | Metal loss or leaks threaten operation
+N02-09 | Electrical faults | Trips, burnt parts or insulation failure
+N02-10 | Control or sensor failures | Automation stops or misreads
+N02-11 | Lubrication or cooling failures | Bearings, gearboxes or drives overheat
+N02-12 | Repeated failure of the same part | The root cause was never removed
+N02-13 | Emergency repairs too often | Work is mostly unplanned
+N02-14 | Damage after an incident | Fire, flood, impact or misuse
+# N03 | End of life and obsolescence | The asset is worn out or outdated | effect=extra aspect=money benefit=SAVE driver=OLD
+N03-01 | Beyond its useful life | It has reached or passed its planned years of use
+N03-02 | Repair costs more than replacing | Maintenance cost is no longer worth it
+N03-03 | Technology is outdated | Newer equipment does the work better or cheaper
+N03-04 | Low condition score | Condition assessment calls for renewal
+N03-05 | Cannot reach its rated performance | It no longer gives what it was built for | effect=loses
+N03-06 | Structure worn out | Frame, foundation or housing is at its limit
+N03-07 | Software or controller out of support | No security or function updates
+N03-08 | Vehicle past its economic life | Age or distance makes it costly
+N03-09 | Tools and moulds worn out | Products leave tolerance
+N03-10 | Insurer or inspector asks for renewal | Cover or certificate depends on it
+# N04 | Product quality | Products do not meet what was promised | effect=loses aspect=quality benefit=QUAL driver=QUAL
+N04-01 | Products out of specification | Measurements fall outside limits
+N04-02 | Customer complaints | Complaints or returns about the product
+N04-03 | High rework | Products must be done again
+N04-04 | High rejects | Products are thrown away
+N04-05 | Weight, volume or count not correct | Filling or packing gives too much or too little
+N04-06 | Seal, cap or closure defects | Packs leak or open
+N04-07 | Label or print errors | Wrong, missing or unreadable labels
+N04-08 | Appearance defects | Scratches, colour or shape problems
+N04-09 | Process not stable | Results change from batch to batch
+N04-10 | No in-line inspection | Defects are found too late
+N04-11 | Laboratory cannot test it | Equipment or method is missing
+N04-12 | Measuring equipment not accurate | Calibration fails or is not possible
+N04-13 | Shelf life too short | Products spoil or age too early
+N04-14 | Mix-ups between products | Wrong product, part or packaging
+N04-15 | No traceability | Batches cannot be followed back or forward
+# N05 | Food safety and hygiene | Risk of unsafe food, drink or medicine | effect=none aspect=quality benefit=QUAL driver=QUAL
+N05-01 | Risk of foreign objects | Metal, glass, plastic or wood can enter
+N05-02 | Risk of germs | Micro-organisms can grow or survive
+N05-03 | Cross-contamination | Raw and finished, or allergens, are not kept apart
+N05-04 | Equipment hard to clean | Dead corners or old surfaces
+N05-05 | Cleaning in place missing or weak | CIP does not reach what it must
+N05-06 | Cold chain not secure | Temperature is not kept or not recorded
+N05-07 | Pest entry | Openings, waste or layout attract pests
+N05-08 | Water not safe for the process | Treatment or testing is missing
+N05-09 | Hygiene zones not separated | People, air or goods cross zones
+N05-10 | Changing and washing rooms not adequate | Staff cannot follow hygiene rules
+N05-11 | Audit finding on food safety | HACCP, ISO 22000, FSSC or customer audit
+N05-12 | Recall or withdrawal | A product had to be taken back | effect=loses
+# N06 | Safety of people | People can be hurt | effect=none aspect=safety benefit=SAFE driver=SAFE
+N06-01 | Accident or injury happened | A person was hurt
+N06-02 | Near misses repeated | Something almost went wrong more than once
+N06-03 | Moving parts not guarded | People can reach danger points
+N06-04 | Energy cannot be isolated | No lock-out points or unsafe isolation
+N06-05 | Work at height without protection | Falls are possible
+N06-06 | Fire protection missing or weak | Detection, alarm, water or exits
+N06-07 | Explosion risk | Dust, gas or vapour can ignite
+N06-08 | Electric shock or arc risk | Boards or cables are unsafe
+N06-09 | Pressure equipment not safe | Boilers, vessels or pipes
+N06-10 | Hazardous chemicals not controlled | Storage, handling or ventilation
+N06-11 | Machines and people share routes | Forklifts, trucks and walkers mix
+N06-12 | Lifting equipment not safe | Cranes, hoists or slings
+N06-13 | Confined space risk | Entry, air or rescue is not secured
+N06-14 | Structure may fail | Roof, floor, stairs or platform
+N06-15 | Emergency exits or lighting missing | People cannot leave safely
+N06-16 | Machine without emergency stop | It cannot be stopped at once
+N06-17 | Security of the site | Intruders, theft or violence
+# N07 | Health and working conditions | Work harms health or is too hard | effect=none aspect=safety benefit=PEOPLE driver=SAFE
+N07-01 | Noise too high | Hearing is at risk
+N07-02 | Heat or cold at work | Temperature harms people
+N07-03 | Dust, fumes or vapours | Air at the workplace is not healthy
+N07-04 | Poor lighting | People cannot see their work well
+N07-05 | Heavy lifting by hand | Loads or repetition harm the body
+N07-06 | Poor workstation | Posture, reach or seating
+N07-07 | Not enough washing, eating or rest space | Staff facilities are too small or poor
+N07-08 | Clinic or first aid missing | Help is too far away
+N07-09 | Staff transport or housing not adequate | People arrive late, tired or unsafe
+N07-10 | Ventilation too weak | Fresh air does not reach people
+# N08 | Law, permits and standards | A duty that must be met | effect=none aspect=duty benefit=RULE driver=LAW
+N08-01 | New law or regulation | A new rule applies from a date
+N08-02 | Authority order or notice | An inspector or court asks for action
+N08-03 | Permit or licence condition | A permit asks for equipment or work
+N08-04 | Audit finding open | A certification or internal audit asks for action
+N08-05 | Statutory inspection failed | Equipment did not pass
+N08-06 | Certification wanted | ISO or a product mark is needed
+N08-07 | Building code not met | The building does not follow the code
+N08-08 | Labour law duty | Working conditions the law asks for
+N08-09 | Weights and measures duty | Scales or fills must be verified
+N08-10 | Tax or customs system duty | The authority asks for a system or device
+N08-11 | Data protection duty | Personal data must be protected
+N08-12 | Contract duty to a customer | A contract asks for it
+N08-13 | Insurance condition | Cover depends on it
+N08-14 | Accessibility duty | People with disabilities must have access
+# N09 | Environment | Harm to air, water, soil or climate | effect=none aspect=environment benefit=RULE driver=ENV
+N09-01 | Emissions to air | Smoke, dust or gas above the limit
+N09-02 | Waste water above the limit | Discharge is not clean enough
+N09-03 | Soil or groundwater pollution | Spills or leaks reached the ground
+N09-04 | Solid waste too high | Too much goes to disposal | effect=extra benefit=WASTE
+N09-05 | Hazardous waste not controlled | Storage, transport or disposal
+N09-06 | Smell or noise complaints | Neighbours are affected
+N09-07 | Carbon footprint must fall | A target or customer asks for less
+N09-08 | Harmful refrigerant or material in use | It must be replaced
+N09-09 | Storm water not controlled | Rain carries pollution away
+N09-10 | Packaging must be recyclable | Law or customers ask for it
+N09-11 | Spill protection missing | Tanks have no bund or detection
+# N10 | Energy | Too much energy, or not secure | effect=extra aspect=money benefit=ENER driver=COST
+N10-01 | Electricity cost too high | Consumption or tariff is too high
+N10-02 | Fuel cost too high | Diesel, gas, oil, coal or biomass
+N10-03 | Power cuts | Supply fails and stops work | effect=loses benefit=UP
+N10-04 | Power not enough | Connection or transformer is at its limit | effect=loses benefit=UP
+N10-05 | Poor power quality | Voltage, harmonics or power factor
+N10-06 | Old motors, drives or lighting | They use more than new ones
+N10-07 | Heat is lost | Insulation or heat recovery is missing
+N10-08 | Steam losses | Leaks, traps or condensate not returned
+N10-09 | Compressed air losses | Leaks or old compressors
+N10-10 | Cooling or refrigeration not efficient | High use for each unit cooled
+N10-11 | No energy metering | Use cannot be seen or managed
+N10-12 | Renewable energy wanted | Solar, wind or biogas can lower cost
+# N11 | Water and other utilities | Supply is short, costly or not secure | effect=extra aspect=money benefit=ENER driver=COST
+N11-01 | Water shortage | Supply does not cover the need | effect=loses benefit=UP
+N11-02 | Water cost too high | Use or price is too high
+N11-03 | Water quality not right | Treatment is needed for process or drinking
+N11-04 | Water losses | Leaks or waste
+N11-05 | Steam not enough | Boiler or lines limit production | effect=loses benefit=UP
+N11-06 | Compressed air not enough | Pressure drops at peak | effect=loses benefit=UP
+N11-07 | Gas supply not secure | Gas for process or fuel
+N11-08 | Cooling water not enough | Towers or chillers limit production | effect=loses benefit=UP
+N11-09 | Drainage too small | Water stands or floods
+N11-10 | Effluent plant overloaded | It cannot treat the volume | effect=none aspect=environment
+# N12 | Material loss and waste | More material is used than needed | effect=loses aspect=money benefit=WASTE driver=COST
+N12-01 | Yield too low | Too little product from the raw material
+N12-02 | Overfilling or giveaway | More is given than sold
+N12-03 | Spillage or leaks | Product or material is lost in handling
+N12-04 | Scrap too high | Off-cuts, start-up or changeover scrap
+N12-05 | Material damaged in storage | Moisture, heat, pests or handling
+N12-06 | Expired stock | Goods pass their date
+N12-07 | Packaging waste | Too much packaging is lost
+N12-08 | Unexplained stock loss | Count and records do not agree
+N12-09 | By-product not used | Something that could be sold or reused | effect=saves
+# N13 | Running cost | Work costs more than it should | effect=extra aspect=money benefit=SAVE driver=COST
+N13-01 | Maintenance cost too high | Repairs and parts cost too much
+N13-02 | Labour hours too high | Too much is done by hand
+N13-03 | Changeover too long | Time between products is lost | effect=loses benefit=UP
+N13-04 | Rent or hire too costly | Owning may cost less
+N13-05 | Outside service too costly | Own capacity may cost less
+N13-06 | Process has too many steps | Handling and waiting add cost
+N13-07 | Chemicals or consumables too costly | Use or price is too high
+N13-08 | Cleaning takes too long | Water, time and chemicals | effect=loses benefit=TIME
+N13-09 | Insurance or penalties too high | Risk raises the cost
+# N14 | Storage and warehousing | Goods cannot be kept well | effect=loses aspect=money benefit=TIME driver=CAP
+N14-01 | Not enough storage space | Goods stand in the wrong place
+N14-02 | Outside warehouse is costly | Storage is rented elsewhere | effect=extra
+N14-03 | Cold storage missing or too small | Goods need temperature control
+N14-04 | Racking damaged or unsafe | Racks can fail | effect=none aspect=safety
+N14-05 | Picking and dispatch too slow | Orders take too long
+N14-06 | Bulk storage too small | Silos or tanks limit supply
+N14-07 | Hazardous storage not adequate | Chemicals or fuel are not kept safely | effect=none aspect=safety
+N14-08 | Stock location not known | Goods are searched for
+N14-09 | Loading bays not enough | Trucks wait | effect=extra
+N14-10 | Goods exposed to weather | No roof or closed store
+# N15 | Transport and material handling | Moving goods is slow, costly or unsafe | effect=extra aspect=money benefit=TIME driver=COST
+N15-01 | Vehicles too old or not enough | Deliveries fail or cost too much
+N15-02 | Hired transport too costly | Own transport may cost less
+N15-03 | Handling by hand | Goods are carried or pushed
+N15-04 | Forklifts too old or not enough | Goods wait or trucks fail
+N15-05 | Conveying missing or failing | Steps are not linked
+N15-06 | Lifting capacity too low | Loads cannot be moved
+N15-07 | Yard and roads in poor condition | Vehicles are damaged or delayed
+N15-08 | Vehicle tracking missing | Use, fuel and routes are not known
+N15-09 | Fuel storage or dispensing | Fuel is not secured or measured
+# N16 | Buildings and site | Space or structures no longer fit | effect=none aspect=money benefit=OUT driver=CAP
+N16-01 | Not enough production space | Equipment or people do not fit
+N16-02 | Roof leaks | Rain enters and does harm | effect=loses benefit=SAVE
+N16-03 | Floor damaged | Unsafe or hard to clean | effect=none aspect=safety benefit=SAFE
+N16-04 | Office space too small | Staff have no proper place
+N16-05 | Building layout blocks the flow | Goods and people cross
+N16-06 | Site not fenced or controlled | Access is open | aspect=safety benefit=SAFE
+N16-07 | New site needed | Growth, market or supply asks for it | effect=earns
+N16-08 | Building beyond repair | Demolish and rebuild
+N16-09 | Paint, cladding or finish worn | Looks and protection
+N16-10 | Parking or access road missing | Vehicles have no place
+# N17 | Data, control and digital work | Information is missing, late or unsafe | effect=extra aspect=money benefit=TIME driver=DIG
+N17-01 | Records kept by hand | Paper or sheets cost time and errors
+N17-02 | Data comes too late | Decisions wait for figures
+N17-03 | Systems not connected | The same data is typed twice
+N17-04 | Process not automated | Operators control by hand
+N17-05 | No view of machine performance | Stops and losses are not measured
+N17-06 | Old software | It no longer fits the work
+N17-07 | Cyber security weak | Data or control can be attacked | effect=none aspect=duty benefit=RULE
+N17-08 | Network or internet not reliable | Systems stop | effect=loses
+N17-09 | Computers or servers too old | They fail or are slow
+N17-10 | Backups missing | Data can be lost | effect=none aspect=duty benefit=RULE
+N17-11 | Reports do not meet a duty | An authority or customer asks for data | effect=none aspect=duty benefit=RULE
+N17-12 | Cameras or access control missing | Site cannot be watched | effect=none aspect=safety benefit=SAFE
+# N18 | Market and customers | The market asks for something new | effect=earns aspect=money benefit=SELL driver=CUST
+N18-01 | New product | Something new can be sold
+N18-02 | New market or region | Customers in a new place
+N18-03 | New pack size or format | Customers ask for another size
+N18-04 | Customer asks for a standard | Approval opens or keeps sales
+N18-05 | Competitor is ahead | Sales are being lost | effect=loses
+N18-06 | Delivery time too long | Customers want it faster | effect=loses
+N18-07 | Price must fall | Cost must go down to stay in the market | effect=loses
+N18-08 | Export requirement | Another market asks for more
+N18-09 | Make it ourselves | Own production instead of buying | effect=saves
+N18-10 | Tender or contract won | It asks for equipment or capacity
+# N19 | Supply and materials | What we need does not come on time or at the right price | effect=loses aspect=money benefit=UP driver=COST
+N19-01 | Supplier not reliable | Late or missing deliveries
+N19-02 | Raw material quality varies | Incoming goods are not constant
+N19-03 | Only one source | One supplier or country
+N19-04 | Raw material price too high | Another material or source may cost less | effect=extra benefit=SAVE
+N19-05 | Import delays | Ports, customs or currency
+N19-06 | Packaging supply not secure | Bottles, cans, film or cartons
+N19-07 | Own processing of raw material | A step done outside today | effect=saves benefit=SAVE
+# N20 | People, skills and training | People lack skills, tools or time | effect=none aspect=people benefit=PEOPLE driver=COST
+N20-01 | Skills missing | People cannot run or repair it
+N20-02 | Training place or equipment missing | No room or simulator
+N20-03 | Too few people for the work | Posts are empty or work has grown
+N20-04 | High staff turnover | People leave too often | effect=extra
+N20-05 | Tools and instruments missing | Work is done without the right tools
+N20-06 | Workshop not adequate | Repair space or machines are missing
+N20-07 | Knowledge will be lost | Experts retire or leave
+# N21 | Business continuity | Work could stop for a long time | effect=none aspect=money benefit=UP driver=DOWN
+N21-01 | No plan or equipment for a disaster | Fire, flood, unrest or illness
+N21-02 | Backup power missing | Work stops without the grid | effect=loses
+N21-03 | Backup water missing | Work stops without supply | effect=loses
+N21-04 | Single site risk | Everything depends on one place
+N21-05 | Critical data centre risk | Systems have no second place
+N21-06 | Spare critical equipment | A long delivery time needs a spare unit
+# N22 | Community and social duty | What the organization promised to others | effect=none aspect=people benefit=PEOPLE driver=LAW
+N22-01 | Community water, health or school project | Agreed support to neighbours
+N22-02 | Resettlement or compensation | People are affected by the site
+N22-03 | Local supply or jobs promised | An agreement asks for it
+N22-04 | Public road or drainage | Shared works with the authority
+# N23 | Growth and strategy | The plan of the organization asks for it | effect=earns aspect=money benefit=SELL driver=CAP
+N23-01 | Expansion in the strategic plan | An approved plan names it
+N23-02 | Business bought or merged | Sites and systems must be joined
+N23-03 | Site to be moved | Lease ends or the place no longer fits | effect=extra
+N23-04 | Pilot or trial | Test before a larger decision | effect=none
+N23-05 | Research and development | New knowledge, product or process | effect=none

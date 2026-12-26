@@ -1,0 +1,174 @@
+; Project list "scope". One entry a line: code | name | description | settings. A line with # is a category.
+; Edit it here, or in MEMS Admin. Add new entries at the end of their category. Never reuse or renumber a code.
+# S01 | Main purchase | What is bought | part=SL1
+S01-01 | Equipment or asset price | Price of the asset itself | in=equipment
+S01-02 | Upgrade or retrofit kit | Parts and modules for the present asset | in=upgrade
+S01-03 | Building contract | Main contractor for the works | part=SI1 in=building
+S01-04 | Software licence | One-time licence | part=SI5 in=software
+S01-05 | Land or property price | Purchase of land or a building | part=SL2
+S01-06 | Accessories and attachments | Extra parts that make it complete
+S01-07 | Tools and special jigs | Needed to run or repair it | part=SL2
+S01-08 | Moulds, dies and format parts | For each product or size | part=SL2
+S01-09 | Project materials | Steel, pipe, cable and fittings | part=SL2 in=building,upgrade
+S01-10 | Furniture and fittings | Loose items for rooms | part=SL2
+S01-11 | Safety and signage items | Signs, extinguishers and guards | part=SI6 in=safety
+S01-12 | Sample or trial unit | Bought to test before the order | part=DE1 expense=1
+# S02 | Studies and design | Know and draw it before it is built | part=DE2
+S02-01 | Feasibility study | Is it possible and worth it? | part=DE1 in=study
+S02-02 | Site and ground survey | Levels, soil and services | part=DE1 in=building
+S02-03 | Energy or process survey | Measure how it works today | part=DE1
+S02-04 | Concept design | Layout and main sizes
+S02-05 | Detailed design and drawings | Ready to build | in=building
+S02-06 | Structural check | Can the building carry it? | part=DE1
+S02-07 | Design review | By an independent engineer
+S02-08 | Risk study | HAZOP, HACCP or machine risk assessment | part=DE1 in=safety
+S02-09 | Environmental and social assessment | Study and hearing | part=DE3
+S02-10 | Laboratory tests and trials | Material, product or water | part=DE1
+S02-11 | System design and configuration | Processes, screens and rights | in=software
+S02-12 | Expert or consultant fees | Advice for a decision | part=DE1 in=study
+# S03 | Permits, legal and insurance | What must be allowed, agreed and covered | part=DE3
+S03-01 | Building permit | Application and fees | in=building
+S03-02 | Environmental permit | Licence for emissions, water or waste
+S03-03 | Operating licence | To run the equipment or site
+S03-04 | Statutory inspection | First inspection and certificate | in=safety
+S03-05 | Certification audit | ISO, product or customer standard
+S03-06 | Legal fees | Contracts, title or advice | expense=1
+S03-07 | Right of way or easement | Pipes, cables or roads over land of others
+S03-08 | Works insurance | Damage and liability during the works | part=SL5 in=building
+S03-09 | Patent or technology fee | Right to use a method
+S03-10 | Tax stamp and registration | Vehicles, land or contracts
+# S04 | Freight, customs and delivery | From the supplier to the site | part=SL4
+S04-01 | Shipping or air freight | International transport | in=equipment
+S04-02 | Transport insurance | Loss or damage on the way | part=SL5 in=equipment
+S04-03 | Import duty and taxes | What cannot be recovered | part=SL6 in=equipment
+S04-04 | Customs clearing | Agent and port charges | part=SL6 in=equipment
+S04-05 | Inspection before shipment | At the supplier or port
+S04-06 | Port storage and waiting | Demurrage and handling | part=SL6
+S04-07 | Local transport | From port or supplier to site | part=SL7 in=equipment
+S04-08 | Unloading and lifting | Crane, forklift and riggers | part=SL7 in=equipment
+S04-09 | Export packing | Crates and protection
+S04-10 | Escort and route works | For large loads | part=SL7
+# S05 | Site preparation and civil works | Make the place ready | part=SI1
+S05-01 | Clearing and earthworks | Level, dig and fill | in=building
+S05-02 | Demolition | Take down what is in the way
+S05-03 | Foundations and plinths | For the equipment | in=equipment
+S05-04 | Structural steel | Frames, platforms and stairs
+S05-05 | Walls, roof and cladding | Close the building
+S05-06 | Floor and drains | Finish, slope and channels
+S05-07 | Doors, windows and finishes | Complete the building
+S05-08 | Roads and paving | Access and yard
+S05-09 | Fencing and gates | Close the site
+S05-10 | Hazardous material removal | Asbestos, oil or chemicals | expense=1
+S05-11 | Temporary buildings and services | Site office, toilets and power
+S05-12 | Fire protection works | Hydrants, sprinklers and doors | part=SI6
+# S06 | Utility connections | Power, water, air, steam and data to the point of use | part=SI2
+S06-01 | Electrical supply | Cable, board and protection | in=equipment,building
+S06-02 | Water supply | Pipes, valves and meters
+S06-03 | Steam and condensate | Lines, traps and insulation
+S06-04 | Compressed air | Pipe and dryer
+S06-05 | Gas supply | Pipe, regulator and tests
+S06-06 | Cooling water | Pipes and pumps
+S06-07 | Ventilation and extraction | Ducts and fans
+S06-08 | Drainage and effluent | From equipment to treatment
+S06-09 | Data points and network | Cable, wireless and cabinet | in=software
+S06-10 | Lighting and small power | For the work area
+S06-11 | Earthing and lightning protection | For people and equipment
+S06-12 | Meters | Measure what it uses
+# S07 | Installation | Put it in place | part=SI3
+S07-01 | Mechanical installation | Place, align and fix | in=equipment,upgrade
+S07-02 | Electrical installation | Connect and test | in=equipment,upgrade
+S07-03 | Pipe installation | Fit and pressure test
+S07-04 | Automation and control works | Panels, programs and tuning | part=SI4 in=upgrade
+S07-05 | Integration with present equipment | Line, signals and data | part=SI4 in=upgrade
+S07-06 | Supplier engineers on site | Fees and days
+S07-07 | Travel and accommodation of suppliers | Visas, flights and hotel
+S07-08 | Scaffolding and access | Safe reach
+S07-09 | Crane and equipment hire | For the works
+S07-10 | Insulation and painting | Finish and protect
+S07-11 | Safety equipment for the works | Permits, barriers and protection | part=SI6
+S07-12 | Data migration and interfaces | Move and connect data | part=SI5 in=software
+S07-13 | Software development | Reports, forms and changes | part=SI5
+# S08 | Testing and start-up | Prove that it works | part=SH1
+S08-01 | Test at the supplier | Factory acceptance test
+S08-02 | Travel to the supplier for the test | Own team | expense=1
+S08-03 | Commissioning | Start and adjust | in=equipment,upgrade,building,software
+S08-04 | Test material and products | Used during trials | expense=1 in=equipment
+S08-05 | Performance test | Prove speed, yield and quality | part=SH2 in=equipment
+S08-06 | Validation and qualification | For food, medicine or regulated work | part=SH2
+S08-07 | Calibration | Instruments and scales
+S08-08 | First fills | Oil, refrigerant, chemicals and filters
+S08-09 | Safety test before start | Guards, stops and alarms | in=safety
+S08-10 | Parallel run | Old and new together | expense=1
+# S09 | Training and handover | Prepare the people and the papers | part=SH3 expense=1
+S09-01 | Operator training | Run it safely and well | in=equipment,upgrade,software
+S09-02 | Maintenance training | Look after it and repair it | in=equipment
+S09-03 | Safety training | Risks and permits | in=safety
+S09-04 | Training at the supplier | Travel and course
+S09-05 | Manuals and drawings as built | Final papers | part=SH4 expense=0 in=equipment,building
+S09-06 | Spare parts list and data for MEMS | Asset, plans and parts | part=SH4 expense=0
+S09-07 | Change management | Tell, listen and support | in=improve
+S09-08 | Opening event | Handover to users
+# S10 | Spare parts and support at the start | Ready to keep it running | part=SL3 expense=1
+S10-01 | First set of spare parts | For the first years | in=equipment
+S10-02 | Critical spares | Long delivery or high risk
+S10-03 | Consumables for the start | Oil, filters and belts
+S10-04 | Special tools for maintenance | Needed to repair | part=SL2 expense=0
+S10-05 | Extended warranty | Beyond the normal time | part=SH5
+S10-06 | Support after start | Supplier on call | part=SH5 in=software
+# S11 | Project team and management | Lead and control the work | part=DE4
+S11-01 | Project manager hired | From outside
+S11-02 | Site supervision | Quality and progress | in=building
+S11-03 | Quantity surveyor | Measure and value the works
+S11-04 | Safety officer for the works | On site every day
+S11-05 | Travel of the project team | Visits and tests | expense=1
+S11-06 | Site security during the works | Guards and lighting
+S11-07 | Audit or independent check | Cost, time or quality
+# S12 | Old equipment | What leaves | part=SI7 expense=1
+S12-01 | Dismantling | Disconnect and take down
+S12-02 | Removal and transport | Take it away
+S12-03 | Cleaning and safe disposal | Waste and certificates
+S12-04 | Repair of the place | Floor, walls and services
+S12-05 | Data wiping | Computers and controllers
+# S13 | Loss of production during the works | What the stop costs | part=SI6 expense=1
+S13-01 | Production lost | Margin on what is not made
+S13-02 | Stock built before the stop | Storage and overtime
+S13-03 | Work given to others during the stop | Bought capacity
+S13-04 | Overtime to catch up | After the stop
+S13-05 | Rental during the change | Temporary equipment
+# S14 | Yearly operation | Cost of every year of use | repeat=1 run=other expense=1
+S14-01 | Operators | People needed to run it | run=labour
+S14-02 | Electricity | Used each year | run=energy in=equipment
+S14-03 | Fuel | Diesel, gas, coal or biomass | run=energy
+S14-04 | Water | Used each year | run=energy
+S14-05 | Steam, air or cooling | From own utilities | run=energy
+S14-06 | Consumables | Oil, filters, belts and chemicals | run=upkeep
+S14-07 | Packaging or format material | Because of this project
+S14-08 | Cleaning | Time, water and chemicals
+S14-09 | Waste disposal | Because of this project
+S14-10 | Insurance | Of the asset, each year
+S14-11 | Road licence and inspection | Vehicles and equipment
+S14-12 | Rent or lease payment | Building, land or equipment | in=rent
+S14-13 | Security | Guards and monitoring
+S14-14 | Property tax and rates | Land and buildings
+# S15 | Yearly maintenance and support | Keep it running | repeat=1 run=upkeep expense=1
+S15-01 | Preventive maintenance | Planned work and parts | in=equipment,building,upgrade
+S15-02 | Repairs | Expected each year
+S15-03 | Spare parts each year | Normal use | in=equipment
+S15-04 | Service contract | Supplier or specialist | in=rent
+S15-05 | Software subscription | Licence or cloud, each year | in=software run=other
+S15-06 | Technical support | Help and updates | in=software run=other
+S15-07 | Statutory inspection each year | Pressure, lifting or electrical | in=safety
+S15-08 | Calibration each year | Instruments and scales
+S15-09 | Refresher training | Each year | run=labour in=improve
+S15-10 | Major overhaul, share of each year | Spread over the years
+# S16 | Money and risk costs | What finance and risk add | part=DE3 expense=1
+S16-01 | Bank and guarantee fees | Letters of credit and bonds
+S16-02 | Exchange rate cover | Protect the price
+S16-03 | Price rise until the order | Expected increase | part=SL1 expense=0
+S16-04 | Interest during the works | Before it is in use
+S16-05 | Compensation to neighbours | Crops, access or noise
+S16-06 | Escrow or retention costs | Bank charges
+# S17 | Closing down later | At the end of its life | part=SH5 expense=1
+S17-01 | Dismantling at the end of life | Estimate in today's money
+S17-02 | Restoring the site | Duty in a lease or permit
+S17-03 | Final disposal | Waste and certificates

@@ -199,6 +199,9 @@ import { prjIdeaRoutes } from './prjIdeas';
 import { prjPeopleRoutes } from './prjPeople';
 import { prjFinanceRoutes } from './prjFinance';
 import { prjQuoteRoutes } from './prjQuotes';
+import { prjFileRoutes } from './prjFiles';
+import { projectListRoutes } from './projectLists';
+import { prjRequestRoutes } from './prjRequests';
 import { finFundingRoutes } from './finFunding';
 import { prjPackageRoutes } from './prjPackages';
 import { prjRoutes } from './prj';
@@ -1832,6 +1835,9 @@ export const handler = router(recordWiredRoutes({
     ...prjPeopleRoutes,
     ...prjFinanceRoutes,
     ...prjQuoteRoutes,
+    ...prjFileRoutes,
+    ...projectListRoutes,
+    ...prjRequestRoutes,
     ...finFundingRoutes,
     ...prjPackageRoutes,
     ...prjRoutes,

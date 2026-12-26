@@ -1,21 +1,20 @@
 import { useMemo, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { Screen } from '../../components/screen';
-import { Alert, Field } from '../../components/ui';
+import { Alert } from '../../components/ui';
 import RichTable, { type Column } from '../../components/RichTable';
 import { Spinner, useLoad } from '../../admin/kit';
-import { Decision, Panel, money } from '../astPlanning/common';
-import { DEFAULT_CONTRACTOR_WEIGHTS, DEFAULT_WEIGHTS, PROJECT_STATUSES } from '../../../backend/prjSpec';
+import { Panel, money } from '../astPlanning/common';
+import { PROJECT_STATUSES } from '../../../backend/prjSpec';
 import ProjectView, { ProjectStatus } from './ProjectView';
 import { PortfolioDashboard } from './Dashboards';
 import Ideas from './Ideas';
-import IdeaSetup from './IdeaSetup';
+import SetupHub from './SetupHub';
+import Requests from './Requests';
 import Budget from './Budget';
-import BudgetSetup from './BudgetSetup';
 import PriceRequests from './PriceRequests';
-import { FinanceSetup, SetupTabs, type SetupPart } from './TeamSetup';
 import { PRJ_SUBMODULES } from './submodules';
-import { loadProjects, loadReference, phaseName, prjCall, usable, type Reference, type Row } from './types';
+import { loadProjects, loadReference, phaseName, prjCall, type Reference, type Row } from './types';
 
 // Project Management (PRJ): the module's submodules. prj_projects = register and projects; prj_performance = project
 // manager and contractor performance across projects; prj_setup = scorecard weights.
@@ -24,6 +23,8 @@ import { loadProjects, loadReference, phaseName, prjCall, usable, type Reference
 export default function ProjectManagement({ submodule, selected }: { submodule: string; selected?: string }) {
     // Every employee may raise an idea, so this page asks for no right to projects.
     if (submodule === 'prj_budget') return <Budget id={selected} />;
+    if (submodule === 'prj_requests') return <Requests />;
+    if (submodule === 'prj_setup') return <SetupHub part={selected} />;
     if (submodule === 'prj_prices') return <PriceRequests id={selected} />;
     return submodule === 'prj_ideas' ? <Ideas id={selected} /> : <Projects submodule={submodule} selected={selected} />;
 }
@@ -39,7 +40,6 @@ function Projects({ submodule, selected }: { submodule: string; selected?: strin
         if (open && open !== 'new') body = <ProjectView id={open} refData={ref} onClose={() => { setOpen(null); setKey((k) => k + 1); }} />;
         else if (submodule === 'prj_dashboard') body = <PortfolioDashboard key={key} refData={ref} onOpen={setOpen} />;
         else if (submodule === 'prj_performance') body = <PerformanceView refData={ref} />;
-        else if (submodule === 'prj_setup') body = <SetupView refData={ref} onSaved={refQ.reload} />;
         else body = <Register key={key} refData={ref} onOpen={setOpen} />;
     }
     const flush = submodule === 'prj_projects' && !open && !!ref;
@@ -92,27 +92,5 @@ function PerformanceView({ refData }: { refData: Reference }) {
             <ul className='space-y-1'>{q.data!.contractors.map((c) => <li key={c.vendor} className='flex justify-between gap-2 text-sm'><span className='text-ink'>{c.name}<span className='block text-[11px] text-muted'>{c.projects} projects · {c.reviews} reviews</span></span><b className='text-ink'>{c.average}% · {c.rating}</b></li>)}</ul>
             {!q.data!.contractors.length && <p className='text-sm text-muted'>No confirmed contractor scorecards yet.</p>}
         </Panel>
-    </div>;
-}
-
-function SetupView({ refData, onSaved }: { refData: Reference; onSaved: () => void }) {
-    const s = refData.settings, [part, setPart] = useState<SetupPart>('rules');
-    const [w, setW] = useState<Record<string, string>>(() => Object.fromEntries(usable(refData.lists.prjScoreDimensions).map((d) => [d.code, String(s.weights[d.code] ?? DEFAULT_WEIGHTS[d.code] ?? 0)])));
-    const [cw, setCw] = useState<Record<string, string>>(() => Object.fromEntries(usable(refData.lists.prjContractorDimensions).map((d) => [d.code, String(s.contractorWeights[d.code] ?? DEFAULT_CONTRACTOR_WEIGHTS[d.code] ?? 0)])));
-    const sum = (x: Record<string, string>) => Object.values(x).reduce((a, v) => a + (Number(v) || 0), 0);
-    if (!refData.can.setup) return <Alert tone='info'>Setup needs the Project Management Administrator right.</Alert>;
-    return <div className='space-y-3'>
-        <SetupTabs value={part} onChange={setPart} />
-        {(part === 'rules' || part === 'team') && <IdeaSetup part={part} />}
-        {part === 'money' && <FinanceSetup />}
-        {part === 'scores' && <><BudgetSetup />
-        <Panel title={`Project scorecard weights · ${sum(w)}/100`} note={`Version ${s.version}${s.updatedByName ? ` · ${s.updatedByName}` : ''}`}>
-            <div className='grid grid-cols-2 gap-2'>{usable(refData.lists.prjScoreDimensions).map((d) => <Field key={d.code} id={`w-${d.code}`} label={d.label} type='number' inputMode='decimal' value={w[d.code]} onChange={(e) => setW({ ...w, [d.code]: e.target.value })} />)}</div>
-        </Panel>
-        <Panel title={`Contractor scorecard weights · ${sum(cw)}/100`}>
-            <div className='grid grid-cols-2 gap-2'>{usable(refData.lists.prjContractorDimensions).map((d) => <Field key={d.code} id={`cw-${d.code}`} label={d.label} type='number' inputMode='decimal' value={cw[d.code]} onChange={(e) => setCw({ ...cw, [d.code]: e.target.value })} />)}</div>
-        </Panel>
-        <Decision actions={[{ key: 'save', label: 'Save weights', reason: 'required', valid: () => (Math.abs(sum(w) - 100) > 0.01 || Math.abs(sum(cw) - 100) > 0.01 ? 'Each set of weights must total 100.' : '') }]}
-            run={async (_k, body) => { await prjCall('settings', { save: true, weights: Object.fromEntries(Object.entries(w).map(([k, v]) => [k, Number(v)])), contractorWeights: Object.fromEntries(Object.entries(cw).map(([k, v]) => [k, Number(v)])), ...body }); onSaved(); }} /></>}
     </div>;
 }

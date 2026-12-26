@@ -1,0 +1,170 @@
+/**
+ * What a project needs, what is proposed, and the scope lines that say what it costs. Shared by the server and the screens.
+ *
+ * Three master lists (needs, proposals, scope lines) start in GitHub, live in the database and are kept in MEMS Admin.
+ * Each has categories and entries with a code, a name, a description and settings. An organization can switch entries off
+ * and add its own. Every amount here is an estimate for the proposal and its return, never an order or a budget.
+ */
+type Obj = Record<string, unknown>;
+const obj = (v: unknown): Obj => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Obj) : {});
+const arr = (v: unknown): Obj[] => (Array.isArray(v) ? (v.filter((x) => x && typeof x === 'object') as Obj[]) : []);
+const txt = (v: unknown, n = 400) => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, n);
+const r2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
+const pos = (v: unknown, max = 1e13) => { const n = Number(v); return Number.isFinite(n) ? r2(Math.max(0, Math.min(max, n))) : 0; };
+const sum = (l: number[]) => r2(l.reduce((a, b) => a + b, 0));
+const own = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
+const fail = (m: string): never => { throw new Error(m); };
+
+// ----- The lists -----
+
+export type ListName = 'needs' | 'proposals' | 'scope';
+export const LISTS: Record<ListName, { label: string; prefix: string; hint: string }> = {
+    needs: { label: 'Needs', prefix: 'N', hint: 'Problems and needs that start a project' },
+    proposals: { label: 'Proposals', prefix: 'P', hint: 'Ways to meet a need' },
+    scope: { label: 'Scope lines', prefix: 'S', hint: 'What a proposal costs, once or every year' },
+};
+export const LIST_NAMES = Object.keys(LISTS) as ListName[];
+export interface Entry { code: string; /** Empty for a category. */ category: string; name: string; description: string; attrs: Record<string, string>; active: boolean; /** Added by the organization itself. */ local?: boolean }
+export type Lists = Record<ListName, Entry[]>;
+
+export const ASPECT = { safety: 'Safety and health', duty: 'Legal duties and standards', quality: 'Quality and food safety', environment: 'Environment', people: 'People and community' } as const;
+export type Aspect = keyof typeof ASPECT;
+export const RUN = { upkeep: 'Maintenance', energy: 'Energy and water', labour: 'People', other: 'Other costs' } as const;
+export type Run = keyof typeof RUN;
+export const EFFECT = { loses: 'We lose money', extra: 'It costs us more', saves: 'It will save money', earns: 'It will earn more', none: 'No money effect' } as const;
+export type Effect = keyof typeof EFFECT;
+export const PARTS: Record<string, string> = { DE1: 'Surveys and studies', DE2: 'Design and drawings', DE3: 'Permits and licences', DE4: 'Project supervision', SL1: 'Equipment', SL2: 'Project materials', SL3: 'Spare parts', SL4: 'Shipping and freight', SL5: 'Transport insurance', SL6: 'Customs and clearing', SL7: 'Local transport and unloading', SI1: 'Civil works and foundations', SI2: 'Utility connections', SI3: 'Installation', SI4: 'Automation and controls', SI5: 'IT and software', SI6: 'Safety and environment measures', SI7: 'Removal of old equipment', SH1: 'Testing and commissioning', SH2: 'Performance test', SH3: 'Training', SH4: 'Manuals and as-built drawings', SH5: 'Warranty and support' };
+export const SETS = { equipment: 'Equipment', upgrade: 'Upgrade', building: 'Building', software: 'Software', safety: 'Safety', study: 'Study', improve: 'Improvement', rent: 'Rent or service', none: 'None' } as const;
+/** The settings each list knows, with their allowed values. */
+export const ATTRS: Record<ListName, Array<{ key: string; label: string; values: Record<string, string>; many?: boolean }>> = {
+    needs: [{ key: 'effect', label: 'Usual money effect', values: EFFECT }, { key: 'aspect', label: 'Counts as', values: { money: 'Money', capacity: 'Capacity', ...ASPECT } }, { key: 'benefit', label: 'Benefit', values: { OUT: 'More output', SAVE: 'Lower running cost', ENER: 'Less energy or water', WASTE: 'Less waste or rework', UP: 'Fewer stops', SAFE: 'Fewer injuries', QUAL: 'Fewer complaints or defects', TIME: 'Faster work', SELL: 'New sales', RULE: 'Legal duty met', PEOPLE: 'Better working conditions' } }, { key: 'driver', label: 'Reason', values: { OLD: 'End of life', CAP: 'Capacity', DOWN: 'Stops or breakdowns', QUAL: 'Quality', SAFE: 'Danger to people', LAW: 'Law or permit', ENV: 'Environment', COST: 'Running costs', CUST: 'Customers', DIG: 'Data and control' } }],
+    proposals: [{ key: 'set', label: 'Scope lines it starts with', values: SETS }, { key: 'asset', label: 'Has an asset', values: { 1: 'Yes', 0: 'No' } }],
+    scope: [{ key: 'repeat', label: 'How often', values: { 0: 'Once', 1: 'Every year' } }, { key: 'part', label: 'Part of the project', values: PARTS }, { key: 'run', label: 'Yearly cost of', values: RUN }, { key: 'expense', label: 'In the accounts', values: { 0: 'Part of the asset', 1: 'Expense' } }, { key: 'in', label: 'Starts with', values: SETS, many: true }],
+};
+export function cleanAttrs(list: ListName, raw: unknown): Record<string, string> {
+    const o = obj(raw), out: Record<string, string> = {};
+    for (const a of ATTRS[list]) { const v = txt(o[a.key], 120); if (!v) continue; const parts = a.many ? v.split(',').map((x) => x.trim()).filter(Boolean) : [v]; if (parts.some((x) => !own(a.values, x))) fail(`${a.label}: choose from the list.`); out[a.key] = parts.join(','); }
+    return out;
+}
+/** Reads a list file: `# code | name | description | settings` for a category, the same without # for an entry. */
+export function parseList(list: ListName, text: string): Entry[] {
+    const out: Entry[] = [], seen = new Set<string>(); let cat: Entry | null = null;
+    text.split('\n').forEach((line, i) => {
+        const l = line.trim(); if (!l || l.startsWith(';')) return;
+        const top = l.startsWith('#'), [code = '', name = '', description = '', set = ''] = l.replace(/^#\s*/, '').split('|').map((x) => x.trim()), at = `${list} line ${i + 1}`, p = LISTS[list].prefix;
+        if (!(top ? new RegExp(`^${p}\\d{2}$`) : new RegExp(`^${p}\\d{2}-\\d{2}$`)).test(code) || seen.has(code)) fail(`${at}: the code ${code} is not valid or is used twice.`);
+        if (name.length < 3 || description.length < 5) fail(`${at}: enter a name and a description.`);
+        if (!top && (!cat || !code.startsWith(`${cat.code}-`))) fail(`${at}: ${code} is not below its category.`);
+        seen.add(code);
+        const e: Entry = { code, category: top ? '' : cat!.code, name, description, attrs: cleanAttrs(list, Object.fromEntries(set.split(/\s+/).filter(Boolean).map((x) => x.split('=')))), active: true };
+        if (top) cat = e; out.push(e);
+    });
+    return out;
+}
+export const entryOf = (l: Entry[], code: string) => l.find((x) => x.code === code) ?? null;
+/** The settings of an entry, with those of its category where it has none. */
+export const attrsOf = (l: Entry[], code: string): Record<string, string> => { const e = entryOf(l, code); return e ? { ...(e.category ? entryOf(l, e.category)?.attrs : {}), ...e.attrs } : {}; };
+export const categoriesOf = (l: Entry[], keep = '') => l.filter((x) => !x.category && (x.active || x.code === keep));
+export const entriesOf = (l: Entry[], category: string, keep = '') => l.filter((x) => x.category === category && (x.active || x.code === keep));
+
+// ----- When a scope line needs a budgetary quote -----
+
+export interface QuoteRule { nodeId: string; /** From this amount on a quote is a must. 0 switches it off. */ above: number; lines: string[] }
+export function readQuoteRule(raw: unknown, scope: Entry[]): QuoteRule {
+    const o = obj(raw), lines = Array.isArray(o.lines) ? Array.from(new Set(o.lines.map((x) => txt(x, 12)))) : [];
+    return { nodeId: txt(o.nodeId, 120), above: pos(o.above), lines: lines.filter((x) => scope.some((e) => e.code === x && e.category)) };
+}
+export const mustQuote = (r: QuoteRule | null, code: string, amount: number) => !!r && (r.lines.includes(code) || (r.above > 0 && amount >= r.above));
+
+// ----- Rows people fill in -----
+
+export interface NeedRow { id: string; category: string; code: string; name: string; description: string; qty: number; target: number | null; uomCategory: string; uom: string; unit: string; notes: string; effect: Effect | ''; how: 'amount' | 'qty'; /** Units a year, for an amount worked out. */ yearQty: number; price: number; cost: number; yearly: number; aspect: string; benefit: string; driver: string }
+export interface QuoteRow { id: string; supplier: string; reference: string; price: number; currency: string; rate: number; amount: number; validUntil: string; leadDays: number; file: string; fileName: string; byName: string; /** Collected by Procurement or the team under this number. */ request: string }
+export interface ScopeLine { code: string; label: string; amount: number; note: string; repeat: boolean; /** Years a yearly cost runs. 0 is every year of use. */ years: number; /** Days a one-time line takes. */ days: number; expense: boolean; part: string; run: Run; quote: boolean; quotes: QuoteRow[]; /** The quote used, or middle for the middle price. Empty is an estimate. */ pick: string }
+export interface ProposalRow { id: string; option: string; category: string; code: string; name: string; description: string; asset: { code: string; name: string } | null; qty: number; uomCategory: string; uom: string; unit: string; notes: string; /** Rough amount in the idea, before the scope lines are known. */ rough: number; lines: ScopeLine[] }
+export interface OptionRow { key: string; name: string; /** How much of the money effect of the needs it takes away. */ solvesPct: number }
+export type Ratings = Partial<Record<Aspect, { before: number; after: number }>>;
+export const OPTION_KEYS = ['A', 'B', 'C', 'D', 'E'];
+const id = (v: unknown, p: string, i: number) => (/^[A-Za-z0-9]{1,16}$/.test(txt(v, 20)) ? txt(v, 20) : `${p}${i + 1}`);
+const unit = (o: Obj) => ({ uomCategory: txt(o.uomCategory, 20), uom: txt(o.uom, 20), unit: txt(o.unit, 40) });
+const uniq = <T extends { id: string }>(l: T[]) => { const seen = new Set<string>(); return l.map((x, i) => { const k = seen.has(x.id) ? `${x.id}${i}`.slice(0, 16) : x.id; seen.add(k); return { ...x, id: k }; }); };
+
+export function readNeedItems(raw: unknown): NeedRow[] {
+    return uniq(arr(raw).slice(0, 40).map((o, i): NeedRow => {
+        const effect = (txt(o.effect) in EFFECT ? txt(o.effect) : '') as NeedRow['effect'], how = o.how === 'qty' ? 'qty' : 'amount', yearQty = pos(o.yearQty), price = pos(o.price), cost = pos(o.cost);
+        // More output is worth its price less what it costs to make. Counting full sales would overstate the return.
+        const yearly = effect === 'none' || !effect ? 0 : how === 'qty' ? r2(yearQty * Math.max(0, price - (effect === 'earns' ? cost : 0))) : pos(o.yearly);
+        return { id: id(o.id, 'n', i), category: txt(o.category, 12), code: txt(o.code, 12), name: txt(o.name, 120), description: txt(o.description, 1000), qty: pos(o.qty), target: txt(o.target) === '' || !Number.isFinite(Number(o.target)) ? null : pos(o.target), ...unit(o), notes: txt(o.notes, 1000), effect, how, yearQty, price, cost, yearly, aspect: txt(o.aspect, 20), benefit: txt(o.benefit, 10), driver: txt(o.driver, 10) };
+    }));
+}
+const middle = (l: number[]) => { const s = [...l].sort((a, b) => a - b); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : r2((s[s.length / 2 - 1] + s[s.length / 2]) / 2)) : 0; };
+function readLine(o: Obj): ScopeLine {
+    const quotes = uniq(arr(o.quotes).slice(0, 12).map((q, i): QuoteRow => { const price = pos(q.price), rate = Number(q.rate) > 0 ? Number(q.rate) : 1; return { id: id(q.id, 'q', i), supplier: txt(q.supplier, 120), reference: txt(q.reference, 80), price, currency: txt(q.currency, 3).toUpperCase(), rate, amount: r2(price * rate), validUntil: /^\d{4}-\d{2}-\d{2}$/.test(txt(q.validUntil)) ? txt(q.validUntil) : '', leadDays: Math.round(pos(q.leadDays, 2000)), file: txt(q.file, 40), fileName: txt(q.fileName, 140), byName: txt(q.byName, 120), request: txt(q.request, 20) }; }).filter((q) => q.price > 0));
+    const used = quotes.find((q) => q.id === txt(o.pick)), pick = used ? used.id : txt(o.pick) === 'middle' && quotes.length > 1 ? 'middle' : '', repeat = o.repeat === true;
+    return { code: txt(o.code, 12), label: txt(o.label, 120), amount: used ? used.amount : pick ? middle(quotes.map((q) => q.amount)) : pos(o.amount), note: txt(o.note, 600), repeat, years: repeat ? Math.round(pos(o.years, 60)) : 0, days: repeat ? 0 : Math.round(pos(o.days, 3650)), expense: repeat || o.expense === true, part: own(PARTS, txt(o.part)) ? txt(o.part) : 'SL2', run: (own(RUN, txt(o.run)) ? txt(o.run) : 'other') as Run, quote: o.quote === true, quotes, pick };
+}
+export function readProposals(raw: unknown): ProposalRow[] {
+    return uniq(arr(raw).slice(0, 20).map((o, i): ProposalRow => {
+        const seen = new Set<string>(), a = obj(o.asset), code = txt(a.code, 60);
+        return { id: id(o.id, 'p', i), option: OPTION_KEYS.includes(txt(o.option)) ? txt(o.option) : 'A', category: txt(o.category, 12), code: txt(o.code, 12), name: txt(o.name, 120), description: txt(o.description, 2000), asset: code ? { code, name: txt(a.name, 160) } : null, qty: pos(o.qty), ...unit(o), notes: txt(o.notes, 1000), rough: pos(o.rough), lines: arr(o.lines).slice(0, 80).map(readLine).filter((l) => l.code && !seen.has(l.code) && !!seen.add(l.code)) };
+    }));
+}
+/** The options that have a proposal, in order, with the names people gave them. */
+export function readOptions(raw: unknown, proposals: ProposalRow[]): OptionRow[] {
+    const said = arr(raw);
+    return OPTION_KEYS.filter((k) => proposals.some((p) => p.option === k)).map((key) => { const o = said.find((x) => txt(x.key) === key) ?? {}, mine = proposals.filter((p) => p.option === key), pct = Number(o.solvesPct); return { key, name: txt(o.name, 80) || mine.map((p) => p.name).filter(Boolean).join(' and ').slice(0, 80) || `Option ${key}`, solvesPct: o.solvesPct === undefined || o.solvesPct === '' || !Number.isFinite(pct) ? 100 : r2(Math.max(0, Math.min(100, pct))) }; });
+}
+export function readRatings(raw: unknown): Ratings {
+    const o = obj(raw), out: Ratings = {}, n = (v: unknown) => { const x = Math.round(Number(v)); return x >= 1 && x <= 5 ? x : 0; };
+    for (const k of Object.keys(ASPECT) as Aspect[]) { const x = obj(o[k]), before = n(x.before), after = n(x.after); if (before || after) out[k] = { before, after }; }
+    return out;
+}
+/** The aspects that the needs touch, so that nobody rates what does not matter. */
+export const aspectsOf = (needs: NeedRow[], risks: string[] = []): Aspect[] => { const has = new Set([...needs.map((n) => n.aspect), ...(risks.includes('safety') ? ['safety'] : []), ...(risks.includes('legal') ? ['duty'] : []), ...(risks.includes('environment') ? ['environment'] : []), ...(risks.includes('product') ? ['quality'] : [])]); return (Object.keys(ASPECT) as Aspect[]).filter((k) => has.has(k)); };
+/** A duty or a serious danger that the project takes away. It may go ahead with a weak return. */
+export const mustDo = (r: Ratings): Aspect[] => (['safety', 'duty'] as Aspect[]).filter((k) => { const x = r[k]; return !!x && x.before > 0 && x.before <= 2 && x.after > x.before; });
+
+/** Names and settings always come from the lists, whatever the browser sent. */
+export function settle(lists: Lists, needs: NeedRow[], proposals: ProposalRow[], had: { needs: NeedRow[]; proposals: ProposalRow[] } = { needs: [], proposals: [] }): void {
+    const check = (l: Entry[], code: string, category: string, was: boolean, what: string) => { const e = entryOf(l, code); if (!e || e.category !== category) return fail(`${what}: choose the category and subcategory from the list.`); if (!was && !(e.active && entryOf(l, category)?.active)) fail(`${what}: ${e.name} is switched off.`); return e; };
+    for (const n of needs) { const e = check(lists.needs, n.code, n.category, had.needs.some((x) => x.code === n.code), n.name || 'Need'), a = attrsOf(lists.needs, n.code); n.name ||= e.name; n.aspect = a.aspect ?? 'money'; n.benefit = a.benefit ?? ''; n.driver = a.driver ?? ''; }
+    for (const p of proposals) {
+        const e = check(lists.proposals, p.code, p.category, had.proposals.some((x) => x.code === p.code), p.name || 'Proposal'); p.name ||= e.name;
+        const was = had.proposals.find((x) => x.id === p.id);
+        for (const l of p.lines) { const s = entryOf(lists.scope, l.code), a = attrsOf(lists.scope, l.code); if (!s?.category || (!s.active && !was?.lines.some((x) => x.code === l.code))) fail(`${p.name}: choose scope lines from the list.`); l.label = s!.name; l.repeat = a.repeat === '1'; l.part = a.part ?? 'SL2'; l.run = (a.run ?? 'other') as Run; if (l.repeat) { l.expense = true; l.days = 0; } else l.years = 0; }
+    }
+}
+/** The scope lines a new proposal starts with. */
+export function firstLines(lists: Lists, code: string, rule: QuoteRule | null, asset = 0): ScopeLine[] {
+    const set = attrsOf(lists.proposals, code).set ?? 'none';
+    return lists.scope.filter((e) => e.category && e.active && entryOf(lists.scope, e.category)?.active && (attrsOf(lists.scope, e.code).in ?? '').split(',').includes(set)).map((e) => newLine(lists, e.code, rule)).map((l) => (asset && l.part === 'SL1' ? { ...l, amount: asset, quote: l.quote || mustQuote(rule, l.code, asset) } : l));
+}
+export function newLine(lists: Lists, code: string, rule: QuoteRule | null): ScopeLine { const a = attrsOf(lists.scope, code); return readLine({ code, label: entryOf(lists.scope, code)?.name, repeat: a.repeat === '1', expense: a.expense === '1', part: a.part, run: a.run, quote: mustQuote(rule, code, 0) }); }
+
+// ----- What it costs and what it brings -----
+
+/** What a yearly cost is a year on average, over the years of use. */
+export const perYear = (l: Pick<ScopeLine, 'amount' | 'years'>, life: number) => r2(l.years > 0 && l.years < life ? (l.amount * l.years) / life : l.amount);
+export interface Weighed { key: string; name: string; invest: number; capital: number; runs: Record<Run, number>; /** Yearly cost of running it. */ running: number; /** One-time cost spread over the years of use, plus the running cost. */ costYear: number; brings: number; gain: number; /** Average yearly gain for each 100 invested. */ roi: number | null; roiLife: number | null; payback: number | null; npv: number; days: number; missing: number; waiting: number }
+export function weighOption(o: OptionRow, proposals: ProposalRow[], needs: NeedRow[], x: { life: number; ratePct: number; skip?: string[] }): Weighed {
+    const life = Math.max(1, x.life), mine = proposals.filter((p) => p.option === o.key), lines = mine.flatMap((p) => p.lines).filter((l) => l.repeat || !(x.skip ?? []).includes(l.part)), once = lines.filter((l) => !l.repeat), yearly = lines.filter((l) => l.repeat);
+    const invest = sum(once.map((l) => l.amount)), runs = Object.fromEntries((Object.keys(RUN) as Run[]).map((k) => [k, sum(yearly.filter((l) => l.run === k).map((l) => perYear(l, life)))])) as Record<Run, number>, running = sum(Object.values(runs)), brings = r2((sum(needs.map((n) => n.yearly)) * o.solvesPct) / 100), costYear = r2(invest / life + running), gain = r2(brings - costYear), net = brings - running;
+    let npv = -invest; for (let t = 1; t <= life; t++) npv += net / (1 + x.ratePct / 100) ** t;
+    return { key: o.key, name: o.name, invest, capital: sum(once.filter((l) => !l.expense).map((l) => l.amount)), runs, running, costYear, brings, gain, roi: invest > 0 ? r2((gain / invest) * 100) : null, roiLife: invest > 0 ? r2(((gain * life) / invest) * 100) : null, payback: invest > 0 && net > 0 ? r2(invest / net) : null, npv: r2(npv), days: once.reduce((s, l) => s + l.days, 0), missing: lines.filter((l) => !(l.amount > 0)).length, waiting: lines.filter((l) => l.quote && !l.pick).length };
+}
+/** The option worth most today. Without money effects, the one that costs least. */
+export const bestOption = (l: Weighed[]): Weighed | null => { const full = l.filter((x) => x.invest + x.running > 0); return full.length ? [...full].sort((a, b) => b.npv - a.npv)[0] : null; };
+export const roughOf = (proposals: ProposalRow[]) => Math.max(0, ...OPTION_KEYS.map((k) => sum(proposals.filter((p) => p.option === k).map((p) => p.rough))));
+
+/** One text for the places that show a sentence: the charter, the lists and the letters. */
+export const needText = (n: NeedRow[]) => n.map((x) => [x.name, x.qty ? `${x.qty.toLocaleString('en-US')} ${x.unit}`.trim() : '', x.description].filter(Boolean).join(': ')).join('\n');
+export const proposalText = (p: ProposalRow[]) => p.map((x) => [x.qty > 1 ? `${x.qty.toLocaleString('en-US')} ${x.unit} ${x.name}`.replace(/\s+/g, ' ') : x.name, x.asset?.name ?? '', x.description].filter(Boolean).join(': ')).join('\n');
+export const benefitText = (n: NeedRow[], currency = '') => { const y = sum(n.map((x) => x.yearly)), list = Array.from(new Set(n.map((x) => ATTRS.needs[2].values[x.benefit] ?? '').filter(Boolean))); return [list.join(', '), y ? `about ${currency} ${y.toLocaleString('en-US')} a year (estimate)`.replace(/\s+/g, ' ') : ''].filter(Boolean).join(', ') || 'The need is met'; };
+export function itemGaps(needs: NeedRow[], proposals: ProposalRow[], full = false): string[] {
+    const out: string[] = [];
+    if (!needs.length) out.push('Add at least one problem or need.');
+    for (const n of needs) { if (!n.code) out.push(`${n.name || 'Need'}: choose the category and subcategory of the need.`); else if (n.description.length < 10) out.push(`${n.name}: describe the need, in at least 10 characters.`); if (!n.effect) out.push(`${n.name || 'Need'}: say what the need does to money.`); if (n.qty > 0 && !n.uom) out.push(`${n.name}: choose the unit of the need.`); if (full && n.effect && n.effect !== 'none' && !n.yearly) out.push(`${n.name}: estimate the money of this need a year.`); }
+    if (!proposals.length) out.push('Add at least one proposal: what you propose.');
+    for (const p of proposals) { if (!p.code) out.push(`${p.name || 'Proposal'}: choose the category and subcategory of what you propose.`); else if (p.description.length < 10) out.push(`${p.name}: describe what you propose, in at least 10 characters.`); if (p.qty > 0 && !p.uom) out.push(`${p.name}: choose the unit of what you propose.`); }
+    return out;
+}
