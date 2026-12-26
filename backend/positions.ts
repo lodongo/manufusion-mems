@@ -27,6 +27,8 @@ import { ID_RE, childrenOf, col, designOf, getNode, managerContext, nodeOut, rec
 import { matchingRoleNodes, employmentCoverage, type RoleStaffingRow, type StaffingUnit } from './positionStaffing';
 import {getEducationConfig} from './hrEducationConfig';
 import { commonEducationLevels, resolveMinEducation, universalMinEducation } from './roleMinEducation';
+import { needCompanyRole, readPlaces } from './hrRoleCatalog';
+import { placesOf } from '../src/shared/roleCatalog';
 
 // Organization roles (job positions such as CEO or Manufacturing Manager).
 // These are NOT system access roles: they describe the org chart, not what a user can do in MEMS.
@@ -78,6 +80,7 @@ function positionOut(doc: Doc) {
         coreSkills: Array.isArray(d.coreSkills) ? (d.coreSkills as Plain[]).map(str).filter(Boolean) : [],
         jobGradeByLegalEntity: isObj(d.jobGradeByLegalEntity) ? Object.fromEntries(Object.entries(d.jobGradeByLegalEntity).map(([id,code])=>[id,str(code)]).filter(([,code])=>!!code)) : {},
         minEducation: universalMinEducation(d),
+        standardRoles: placesOf(d.standardRoles),
         staffingPlan: (Array.isArray(d.staffingPlan) ? d.staffingPlan : []).filter(isObj).map((item) => ({
             nodeId: str(item.nodeId), enabled: item.enabled === true, required: Number(item.required) || 0,
         })),
@@ -273,6 +276,8 @@ export const positionRoutes = {
             // Firestore document size still applies, as it does to every persisted record.
             const coreSkills = Array.from(new Set((Array.isArray(rawSkills) ? rawSkills : []).map(str).filter(Boolean)));
             const positions = await allPositions(ctx.orgId);
+            // Every job role stands under a universal role: one main, others allowed.
+            const standardRoles = await readPlaces(ctx, ctx.body.standardRoles, positions.find((p) => p.code === code)?.standardRoles ?? []);
             const nodeDocs = await listDocs(col(ctx.orgId));
             const nodes = nodeDocs.map(nodeOut).filter(n => SCOPE_LEVELS.includes(n.level));
             const rawGrades=ctx.body.jobGradeByLegalEntity;
@@ -300,7 +305,7 @@ export const positionRoutes = {
             const minEducation=await resolveMinEducation(ctx.body.minEducation,previousEdu,Object.keys(jobGradeByLegalEntity).length>0,
                 entityNodes.map(d=>({id:d.id,name:str(d.data.name)})),
                 async(id)=>(await getEducationConfig(ctx.orgId,id)).levels);
-            const gradeAudit=[...Object.entries(jobGradeByLegalEntity).map(([e,g])=>`${e}:${g}`),minEducation?`min education ${minEducation}`:''].filter(Boolean).join(', ');
+            const gradeAudit=[...Object.entries(jobGradeByLegalEntity).map(([e,g])=>`${e}:${g}`),minEducation?`min education ${minEducation}`:'',`universal role ${standardRoles.join(' + ')}`].filter(Boolean).join(', ');
             const staffingPlan = validateStaffingPlan(ctx.body.staffingPlan, operatingLevel, nodes);
             const matchedNodes = matchingRoleNodes(operatingLevel, nodes);
             if (staffingPlan.length && staffingPlan.length !== matchedNodes.length) {
@@ -356,7 +361,7 @@ export const positionRoutes = {
                     const mine = (Array.isArray(ctx.me.data.assignments) ? (ctx.me.data.assignments as Plain[]) : []).filter(isObj).some((a) => str(a.positionCode) === code);
                     if (mine && ctx.role !== 'org_super_admin') throw new HttpError(403, 'You cannot change the security roles of a job role you hold.');
                 }
-                await updateFields(`${posCol(ctx.orgId)}/${code}`, { title, description, parentCode, operatingLevel, securityRoles, coreSkills, jobGradeByLegalEntity, minEducation, staffingPlan, updatedAt: now, updatedBy: ctx.uid });
+                await updateFields(`${posCol(ctx.orgId)}/${code}`, { title, description, parentCode, operatingLevel, securityRoles, coreSkills, jobGradeByLegalEntity, standardRoles, minEducation, staffingPlan, updatedAt: now, updatedBy: ctx.uid });
                 await syncRoleAtSites(ctx.orgId, code, operatingLevel, staffingPlan, nodeDocs.map(nodeOut), ctx.uid);
                 await record(ctx, 'org.position.update', `${code} ${title}`, `${added.length || removed.length ? `Security roles added: ${added.join(', ') || 'none'}; removed: ${removed.join(', ') || 'none'}` : ''} ${gradeAudit ? `Grade and education: ${gradeAudit}.` : ''} ${positionSodNote}`.trim());
                 if (added.length || removed.length) clearAccessCache(ctx.orgId);
@@ -367,7 +372,7 @@ export const positionRoutes = {
                 const n = await nextOrgCounter(ctx.orgId, 'positionSeq');
                 if (n > 999999) throw new HttpError(400, 'Your organization has reached 999999 job roles.');
                 const newCode = `ROL_${String(n).padStart(6, '0')}`;
-                if (await writeDoc(`${posCol(ctx.orgId)}/${newCode}`, { title, description, parentCode, operatingLevel, securityRoles, coreSkills, jobGradeByLegalEntity, minEducation, staffingPlan, createdAt: now, createdBy: ctx.uid, updatedAt: now }, { exists: false })) {
+                if (await writeDoc(`${posCol(ctx.orgId)}/${newCode}`, { title, description, parentCode, operatingLevel, securityRoles, coreSkills, jobGradeByLegalEntity, standardRoles, minEducation, staffingPlan, createdAt: now, createdBy: ctx.uid, updatedAt: now }, { exists: false })) {
                     await syncRoleAtSites(ctx.orgId, newCode, operatingLevel, staffingPlan, nodeDocs.map(nodeOut), ctx.uid);
                     if (securityRoles.length) clearAccessCache(ctx.orgId);
                     await record(ctx, 'org.position.create', `${newCode} ${title}`, `${parentCode ? `Reports to ${parentCode}` : 'Top role'} ${gradeAudit ? `Grade and education: ${gradeAudit}.` : ''} ${positionSodNote}`.trim());
@@ -565,6 +570,7 @@ export const positionRoutes = {
                 .filter((a) => !before.has(`${a.positionCode}@${a.nodeId}`))
                 .flatMap((a) => posMap.get(a.positionCode)?.securityRoles ?? [])
                 .flatMap((r) => rolesMap.get(r)?.permissions ?? []);
+            for (const a of assignments) if (!before.has(`${a.positionCode}@${a.nodeId}`)) await needCompanyRole(ctx.orgId, posMap.get(a.positionCode)!.title, posMap.get(a.positionCode)!.standardRoles, a.nodeId);
             if (!canGrantPerms(ctx, addedPerms)) throw new HttpError(403, 'These job roles carry security rights you do not hold yourself. Ask a super admin.');
             const directRoles = directRoleIds(user).filter((r) => r !== 'org_super_admin');
             const directPerms = directRoles.flatMap((r) => rolesMap.get(r)?.permissions ?? []);

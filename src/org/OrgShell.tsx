@@ -13,6 +13,7 @@ import SetupGuide, { type SetupProgress } from './SetupGuide';
 import type { OrgContextData } from './types';
 
 // Module screens load on demand so the first page opens quickly on mobile networks.
+const RoleCatalog = lazy(() => import('./RoleCatalog'));
 const AssetRegister = lazy(() => import('./AssetRegister'));
 import AssetLifecycleFoundation, { ASSET_SUBMODULES, canOpenAssetSubmodule, isAssetWorkspace, isRetiredAssetPath } from './AssetLifecycleFoundation';
 const MaterialWorkflow = lazy(() => import('./MaterialWorkflow'));
@@ -73,6 +74,7 @@ const MENU: Array<{ title: string; items: MenuItem[] }> = [
         title: 'Job roles (ROL_)',
         items: [
             { key: 'positions', label: 'Design', Icon: Briefcase, perm: 'ADM.structure' },
+            { key: 'universal_roles', label: 'Universal roles', Icon: Network, perm: 'ADM.structure' },
         ],
     },
     {
@@ -235,7 +237,7 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
 
     const enabledCodes = new Set(data.modules.map((m) => m.code));
     const basicsOnly = setup.data?.ready === false;
-    const allowedSetup = new Set(['structure', 'positions', 'profile', 'my_setup', 'keep_alive', 'activity', 'security_docs']);
+    const allowedSetup = new Set(['structure', 'positions', 'universal_roles', 'profile', 'my_setup', 'keep_alive', 'activity', 'security_docs']);
     const groups: NavGroup[] = MENU.map((g) => ({ title: g.title, items: g.items.filter((m) => (!basicsOnly || allowedSetup.has(m.key)) && (m.module === 'AST' ? canOpenAssetSubmodule(m.key,data.permissions) : (!m.perm || (m.perm.endsWith('.') ? data.permissions.some((p) => p === '*' || p.startsWith(m.perm as string)) : hasPerm(data.permissions, m.perm)))) && (!m.module || enabledCodes.has(m.module))) }));
     const items = groups.flatMap((g) => g.items);
     const retiredAssetAccess = !basicsOnly && enabledCodes.has('AST') && isRetiredAssetPath(section);
@@ -331,6 +333,9 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
             break;
         case 'work_orders':
             content = <WorkOrders id={id} sub={parts[3]} />;
+            break;
+        case 'universal_roles':
+            content = <RoleCatalog />;
             break;
         case 'positions':
             content = <PositionsPage canEdit={canDesign} code={id} />;

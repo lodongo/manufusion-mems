@@ -34,7 +34,7 @@ const routes: Record<string, Entry> = {
  'hr/HR05':[Briefcase,'amber'],'hr/HR06':[ClipboardList,'teal'],'hr/HR07':[ChartNoAxesColumn,'blue'],'hr/HR08':[Users,'teal'],
  'hr/HR09':[UserRoundPlus,'green'],'hr/HR10':[CalendarDays,'amber'],'hr/HR11':[Wallet,'green'],'hr/HR12':[Activity,'brand'],
  'hr/HR13':[GraduationCap,'violet'],'hr/HR14':[ShieldCheck,'amber'],'hr/HR15':[HeartPulse,'brand'],'hr/HR16':[Workflow,'teal'],
- 'hr/HR17':[LockKeyhole,'violet'],'hr/HR18':[GraduationCap,'blue'],'hr/HR19':[HeartPulse,'green'],'hr/HR20':[Coins,'green'],
+ 'hr/HR17':[LockKeyhole,'violet'],'hr/HR18':[GraduationCap,'blue'],'hr/HR21':[Network,'violet'],'hr/HR19':[HeartPulse,'green'],'hr/HR20':[Coins,'green'],
  organization_admin:[ShieldCheck,'violet'],'organization_admin/users':[Users,'blue'],'organization_admin/roles':[LockKeyhole,'violet'],
  'organization_admin/modules':[Boxes,'teal'], mail:[Mail,'blue'], profile:[UserRound,'blue'], activity:[Activity,'brand'],
 };

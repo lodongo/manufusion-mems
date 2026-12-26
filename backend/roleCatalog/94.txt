@@ -1,0 +1,5 @@
+9411-001|Pizzaiolo|HOSP|1||a02a1117-212f-4a49-b21a-d3b971e00e48|Pizza-chef;Pizza cook;Pizza maker|Pizzaiolos are responsible for preparing and cooking pizzas.
+9411-002|Quick service restaurant crew member|HOSP|1||96a0d8d3-d4a6-473d-80d6-b5dbadde940a|Snack maker;Quick service crew member;Fast food crew member;Pancakes maker;Crepes maker|Quick service restaurant crew members prepare, cook and serve food and beverages in a quick service operation.
+9411-003|Fast food worker|HOSP|1||mems|Burger maker;Chips maker|Prepares simple fast food.
+9412-001|Kitchen assistant|HOSP|1||e1cf6897-158d-4b48-a39e-2a3a8cac216c|Kitchen porter;Dishwasher;Steward, kitchen;Catering trainee;Roundsman;Spare hand;Kitchen worker;Kitchen boy;Catering assistant;Kitchen trainee|Kitchen assistants assist in the preparation of food and cleaning of the kitchen area.
+9412-002|Kitchen porter|HOSP|1||f756fdab-7726-4c48-bfcc-94ff8810fc08|Dish washer;Kitchen steward;KP;Pot and pan washer;Kitchen hand|Kitchen porters wash and clean kitchen areas, including pots, pans, utensils, cutlery and dishes. They prepare the kitchen area before service, and receive and store supplies.

@@ -1,4 +1,4 @@
-import { HttpError, getDoc, isObj, listDocs, nowIso, str, type Doc, type Fields } from './core';
+import { HttpError, getDoc, isObj, listDocs, nowIso, str, type Fields } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { orgUsers } from './org';
 import { bypass } from './testModeCore';
@@ -9,8 +9,9 @@ import { chainOf, unitsOf, type Unit } from './finCore';
 import { active, bad, evaluatorsOf, headsOf, hereOf, ideaRules, ideaTurn, load, nameOfUser, reason, save, sure, type IdeaTurn } from './prjIdeas';
 import { financeRules } from './prjFinance';
 import { SETUP_STATUS, sizeOf, starterCase, type IdeaRules, type IdeaStatus } from '../src/shared/projectIdeas';
+import { placesOf } from '../src/shared/roleCatalog';
 import { suggestMethod } from '../src/shared/projectMethod';
-import { allIn, answers, cleanJudgement, complete, coreGaps, judgePct, openPlaces, readCore, readNeeds, teamPct, teamSize, type Core, type Judgement, type Member, type Need } from '../src/shared/projectSetup';
+import { allIn, answers, missingAreas, mustAreas, cleanJudgement, complete, coreGaps, judgePct, openPlaces, readCore, readNeeds, teamPct, teamSize, type Core, type Judgement, type Member, type Need } from '../src/shared/projectSetup';
 
 // ---------------------------------------------------------------------------
 // The people and the core settings of a promoted idea, and the team's judgement of its business case.
@@ -53,13 +54,15 @@ export async function fresh(orgId: string, d: Obj): Promise<Obj> {
 const coreOf = (d: Obj, rules: IdeaRules, models: string[]): Core => readCore(d.core, rules.team, { method: suggestMethod(d.kind, str(d.size)), models, replaces: strs(d.replaces) });
 const testSkip = (ctx: OrgContext, d: Obj) => ctx.role === 'org_super_admin' && solo(ctx, d);
 const canSkipTeam = (ctx: OrgContext, d: Obj, rules: IdeaRules) => ['team_plan', 'team_pick', 'team_accept'].includes(str(d.status)) && (testSkip(ctx, d) || (rules.team.allowSkip && [str(o(d.owner).uid), str(o(d.sponsor).uid)].includes(ctx.uid)));
+/** Titles of the job roles in a team plan. */
+async function titlesOf(orgId: string, needs: Need[]): Promise<Record<string, string>> { const l = Array.from(new Set(needs.map((n) => n.position ?? '').filter(Boolean))), d = await Promise.all(l.map((c) => getDoc(`organizations/${orgId}/positions/${c}`))); return Object.fromEntries(l.map((c, i) => [c, str(d[i]?.data.title) || c])); }
 /** What the screens show about people and settings. */
 export async function peopleOf(ctx: OrgContext, d: Obj, rules: IdeaRules): Promise<Obj | null> {
     const s = str(d.status) as IdeaStatus;
     if (!SETUP_STATUS.includes(s) && !isObj(d.core)) return null;
     const { rules: fin } = await financeRules(ctx.orgId), core = coreOf(d, rules, fin.on), needs = objs(d.needs) as unknown as Need[], team = objs(d.team) as unknown as Member[], days = rules.team.answerDays, now = nowIso(), me = ctx.uid, alone = solo(ctx, d), judged = objs(d.judgements) as unknown as Judgement[], done = !!d.teamResult, joint = o(d.jointForm);
     return {
-        lead: o(d.lead), core, coreGaps: coreGaps(core, strs(d.replaces).length > 0), certified: str(o(d.certified).byName), certifiedAt: str(o(d.certified).at), setBy: str(o(d.coreSet).byName), needs, size: teamSize(needs), least: rules.team.minTeam[(str(d.size) || 'small') as 'small'] ?? 1, open: openPlaces(needs, team).map((x) => ({ id: x.need.id, open: x.open })), canSkip: canSkipTeam(ctx, d, rules), skipTest: testSkip(ctx, d), skipped: !!str(o(d.teamSkip).by), sponsorReview: !!str(o(d.teamSkip).by) && !team.length,
+        lead: o(d.lead), core, coreGaps: coreGaps(core, strs(d.replaces).length > 0), certified: str(o(d.certified).byName), certifiedAt: str(o(d.certified).at), setBy: str(o(d.coreSet).byName), needs, size: teamSize(needs), titles: await titlesOf(ctx.orgId, needs), must: mustAreas(rules.team, str(d.kind), str(d.size)), least: rules.team.minTeam[(str(d.size) || 'small') as 'small'] ?? 1, open: openPlaces(needs, team).map((x) => ({ id: x.need.id, open: x.open })), canSkip: canSkipTeam(ctx, d, rules), skipTest: testSkip(ctx, d), skipped: !!str(o(d.teamSkip).by), sponsorReview: !!str(o(d.teamSkip).by) && !team.length,
         team: team.map((m, i) => { const a = answers(m, days, now); return { ...m, index: i, waits: a.who, waitsFor: a.title, late: a.late, mine: s === 'team_accept' && !!a.who && (a.uids.includes(me) || alone) }; }),
         // Nobody sees the scores of others before all are given.
         judgements: done || s !== 'case_team' ? judged.map((x) => ({ name: x.name, role: x.role, weight: x.weight, pct: judgePct(x.marks), note: x.note, at: x.at })) : [], judged: judged.length, result: d.teamResult ?? null,
@@ -67,10 +70,17 @@ export async function peopleOf(ctx: OrgContext, d: Obj, rules: IdeaRules): Promi
     };
 }
 
-/** People of a cost center who can join: never the project manager or the sponsor. */
-async function candidates(orgId: string, d: Obj, units: Map<string, Unit>): Promise<Record<string, Array<{ id: string; name: string; title: string }>>> {
-    const [users, positions] = await Promise.all([orgUsers(orgId), listDocs(`organizations/${orgId}/positions`)]), title = new Map(positions.map((p) => [p.id, str(p.data.title)])), out: Record<string, Array<{ id: string; name: string; title: string }>> = {}, not = [str(o(d.owner).uid), str(o(d.sponsor).uid)], day = nowIso().slice(0, 10);
-    for (const n of new Set(objs(d.needs).map((x) => str(x.nodeId)))) out[n] = users.filter((u) => active(u) && !not.includes(u.id)).flatMap((u) => { const a = readAssignments(u.data.assignments).find((x) => (x.type === 'primary' || x.endsOn >= day) && (x.nodeId === n || chainOf(units, x.nodeId).some((y) => y.id === n))); return a ? [{ id: u.id, name: nameOfUser(u), title: title.get(a.positionCode) ?? '' }] : []; }).sort((a, b) => a.name.localeCompare(b.name));
+type Candidate = { id: string; name: string; title: string; nodeId: string };
+/** Who works in which job role and where, without the project manager and the sponsor. */
+async function staffOf(orgId: string, d: Obj) {
+    const [users, positions] = await Promise.all([orgUsers(orgId), listDocs(`organizations/${orgId}/positions`)]), not = [str(o(d.owner).uid), str(o(d.sponsor).uid)], day = nowIso().slice(0, 10);
+    return { positions, held: users.filter((u) => active(u) && !not.includes(u.id)).flatMap((u) => readAssignments(u.data.assignments).filter((x) => x.type === 'primary' || x.endsOn >= day).map((a) => ({ uid: u.id, name: nameOfUser(u), position: a.positionCode, nodeId: a.nodeId }))) };
+}
+const inside = (units: Map<string, Unit>, at: string, level: string) => level === ORG || at === level || chainOf(units, at).some((y) => y.id === level);
+/** People who can take each line of the plan: they hold its job role in the part of the organization it names. */
+async function candidates(orgId: string, d: Obj, units: Map<string, Unit>): Promise<Record<string, Candidate[]>> {
+    const { positions, held } = await staffOf(orgId, d), title = new Map(positions.map((p) => [p.id, str(p.data.title)])), out: Record<string, Candidate[]> = {};
+    for (const n of objs(d.needs)) { const by = new Map<string, Candidate>(); for (const h of held) if (!by.has(h.uid) && (!str(n.position) || h.position === str(n.position)) && inside(units, h.nodeId, str(n.nodeId))) by.set(h.uid, { id: h.uid, name: h.name, title: title.get(h.position) ?? '', nodeId: h.nodeId }); out[str(n.id)] = [...by.values()].sort((a, b) => a.name.localeCompare(b.name)); }
     return out;
 }
 
@@ -80,6 +90,16 @@ export const prjPeopleRoutes = {
             const doc = await load(ctx, ctx.body.id), units = await unitsOf(ctx.orgId), turn = ideaTurn(ctx, doc.data, await hereOf(ctx, doc.data)).turn;
             if (turn !== 'pick') throw new HttpError(403, 'The sponsor chooses the team.');
             return { people: await candidates(ctx.orgId, doc.data, units) };
+        }),
+    ],
+    // Job roles that people hold, from the chosen section upward, with their universal roles and how many people.
+    'POST /api/org/prj/ideas/job-roles': [
+        orgRoute('org.prj.ideas.job_roles', 'PRJ.idea', async (ctx) => {
+            const doc = await load(ctx, ctx.body.id), units = await unitsOf(ctx.orgId), turn = ideaTurn(ctx, doc.data, await hereOf(ctx, doc.data)).turn, from = str(ctx.body.nodeId);
+            if (turn !== 'plan') throw new HttpError(403, 'The project manager plans the team.');
+            if (from !== ORG && !units.has(from)) throw new HttpError(400, 'Choose the section.');
+            const { orgRoles, facts } = await import('./hrRoleCatalog'), [{ positions, held }, { by }] = await Promise.all([staffOf(ctx.orgId, doc.data), orgRoles(ctx.orgId)]), line = [...(from === ORG ? [] : chainOf(units, from).map((u) => ({ id: u.id, name: `${u.code} ${u.name}`.trim() }))), { id: ORG, name: 'Whole organization' }];
+            return { line, roles: positions.map((p) => { const mine = held.filter((h) => h.position === p.id); return { code: p.id, title: str(p.data.title), places: placesOf(p.data.standardRoles).map((c) => facts(c, by)), people: line.map((l) => new Set(mine.filter((h) => inside(units, h.nodeId, l.id)).map((h) => h.uid)).size) }; }).filter((x) => x.people[x.people.length - 1] > 0).sort((a, b) => a.title.localeCompare(b.title)) };
         }),
     ],
     'POST /api/org/prj/ideas/people': [
@@ -136,9 +156,17 @@ export const prjPeopleRoutes = {
             } else if (act === 'plan_save' || act === 'plan_send') {
                 need('plan');
                 const units = await unitsOf(ctx.orgId), needs = readNeeds(b.needs, rules.team), least = rules.team.minTeam[(str(d.size) || 'small') as 'small'] ?? 1;
-                for (const n of needs) { const u = units.get(n.nodeId); if (!u || u.level !== 'cost_center' || u.status === 'inactive') throw new HttpError(400, 'Choose a cost center for every role.'); }
+                for (const n of needs) { const u = units.get(n.nodeId); if (n.nodeId !== ORG && (!u || u.status === 'inactive')) throw new HttpError(400, 'Choose the section for every role.'); }
                 if (act === 'plan_save') { await put({ needs: needs as unknown as Fields }, 'team plan saved'); return { ok: true }; }
-                if (teamSize(needs) < least) throw new HttpError(409, `A ${str(d.size)} project needs a team of at least ${least}.`);
+                const { orgRoles } = await import('./hrRoleCatalog'), { by } = await orgRoles(ctx.orgId), { positions, held } = await staffOf(ctx.orgId, d), areaName = (c: string) => rules.team.roles.find((r) => r.code === c)?.label ?? c;
+                for (const n of needs) {
+                    const p = positions.find((x) => x.id === n.position), places = placesOf(p?.data.standardRoles); if (!p) throw new HttpError(409, `${areaName(n.role)}: choose the job role.`);
+                    // A job role that has no universal role yet can stand for any work area.
+                    if (places.length && !places.some((c) => by.get(c)?.area === n.role)) throw new HttpError(409, `${str(p.data.title)} does not belong to ${areaName(n.role)}.`);
+                    const free = new Set(held.filter((h) => h.position === n.position && inside(units, h.nodeId, n.nodeId)).map((h) => h.uid)).size; if (free < n.count) throw new HttpError(409, `${str(p.data.title)}: only ${free} ${free === 1 ? 'person holds' : 'people hold'} this job role there.`);
+                }
+                const gone = missingAreas(needs, rules.team, str(d.kind), str(d.size)); if (gone.length) { if (!alone) throw new HttpError(409, `This project also needs ${gone.map(areaName).join(', ')}.`); bypass(ctx, 'prj.idea.team_areas'); }
+                if (teamSize(needs) < least) { if (!alone || !needs.length) throw new HttpError(409, `A ${str(d.size)} project needs a team of at least ${least}.`); bypass(ctx, 'prj.idea.team_size'); }
                 await put({ status: 'team_pick', needs: needs as unknown as Fields, team: [] }, 'team plan sent to the sponsor', `${teamSize(needs)} people`);
             } else if (act === 'plan_return') {
                 need('pick'); const why = reason(b, 'Say what must change'); await put({ status: 'team_plan', returnReason: why }, 'team plan returned', why);
@@ -146,13 +174,13 @@ export const prjPeopleRoutes = {
                 need('pick');
                 const units = await unitsOf(ctx.orgId), needs = objs(d.needs) as unknown as Need[], can1 = await candidates(ctx.orgId, d, units), prior = objs(d.team) as unknown as Member[], kept = prior.filter((m) => m.status !== 'declined' && m.manager.status !== 'declined'), left = openPlaces(needs, kept), added: Member[] = [];
                 for (const x of objs(b.people)) {
-                    const n = needs.find((y) => y.id === str(x.needId)), c = n && can1[n.nodeId]?.find((y) => y.id === str(x.uid));
-                    if (!n || !c) throw new HttpError(400, 'Choose people of the cost center that was asked for.');
-                    if ([...kept, ...added].some((m) => m.uid === c.id)) throw new HttpError(400, `${c.name} is chosen twice.`);
-                    const heads = await headsOf(ctx.orgId, n.nodeId, [c.id]);
+                    const n = needs.find((y) => y.id === str(x.needId)), c = n && can1[n.id]?.find((y) => y.id === str(x.uid));
+                    if (!n || !c) throw new HttpError(400, 'Choose people who hold the job role that was asked for.');
+                    if ([...kept, ...added].some((m) => m.uid === c.id)) { if (!alone) throw new HttpError(400, `${c.name} is chosen twice.`); bypass(ctx, 'prj.idea.team_same_person'); }
+                    const heads = await headsOf(ctx.orgId, c.nodeId, [c.id]);
                     if (!heads.length && !alone) throw new HttpError(409, `The organization structure names no manager for ${c.name}. Ask your administrator to set one.`);
                     if (!heads.length) bypass(ctx, 'prj.idea.team_manager_missing');
-                    added.push({ needId: n.id, role: n.role, nodeId: n.nodeId, uid: c.id, name: c.name, status: 'asked', askedAt: now, at: '', manager: { status: 'asked', uids: heads[0]?.uids ?? [], title: heads[0]?.title ?? 'Manager', upUids: heads[1]?.uids ?? [], upTitle: heads[1]?.title ?? '', askedAt: '', by: '', byName: '', at: '' } });
+                    added.push({ needId: n.id, role: n.role, nodeId: c.nodeId, uid: c.id, name: c.name, status: 'asked', askedAt: now, at: '', manager: { status: 'asked', uids: heads[0]?.uids ?? [], title: heads[0]?.title ?? 'Manager', upUids: heads[1]?.uids ?? [], upTitle: heads[1]?.title ?? '', askedAt: '', by: '', byName: '', at: '' } });
                 }
                 for (const l of left) { const got = added.filter((m) => m.needId === l.need.id).length; if (got !== l.open) throw new HttpError(409, `${rules.team.roles.find((r) => r.code === l.need.role)?.label ?? l.need.role}: choose ${l.open} person(s).`); }
                 if (!added.length) throw new HttpError(409, 'Every place is filled.');
