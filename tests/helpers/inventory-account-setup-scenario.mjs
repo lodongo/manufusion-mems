@@ -50,4 +50,12 @@ seed(`${root}/fin_mapping/LE`, { roles: current.roles, byCategory: current.byCat
 await assert.rejects(() => call('requests/decide', 'CHECKER', { id: pending.id, decision: 'approve', acknowledge: true }), /mapping changed/i, 'a stale proposal cannot overwrite a newer approved mapping');
 assert.equal((await mappingOf(org, 'LE')).byCategory.MRO.INVENTORY, '10305020');
 assert.equal(snapshot(`${root}/fin_requests/${pending.id}`).data.status, 'pending');
+await call('requests/withdraw', 'MAKER', { id: pending.id, reason: 'Mapping changed; prepare a fresh request' });
+current = await mappingOf(org, 'LE');
+const retryMapping = changeInventoryCategory(current, 'MRO', 'W1', '10305010');
+const retry = await propose('MAKER', retryMapping, current.version);
+seed(`${root}/fin_mapping/LE`, { roles: retryMapping.roles, byCategory: retryMapping.byCategory, rules: retryMapping.rules, version: current.version + 1, mappingRequestId: retry.id });
+await call('requests/decide', 'CHECKER', { id: retry.id, decision: 'approve', acknowledge: true });
+assert.equal((await mappingOf(org, 'LE')).version, current.version + 1, 'a retry finalizes a prior write without applying it twice');
+assert.equal(snapshot(`${root}/fin_requests/${retry.id}`).data.status, 'approved');
 console.log('inventory account setup scenario passed');
