@@ -1,4 +1,5 @@
 import { HttpError, isObj, fieldEq, getDoc, listDocs, nowIso, runQuery, str, writeDoc, updateFields, type Doc, type Fields } from './core';
+import { loadMaster, materialOfLine, type LineMaterial } from './materialMatch';
 import { orgRoute, type OrgContext } from './guards';
 import { bypass } from './testModeCore';
 import { record, orgUsers } from './org';
@@ -111,29 +112,23 @@ export interface ReceiptLine {
     hold?: boolean;
 }
 /** What receiving each line of an order will do: warehouse or not, the material it lands as, and the finance state. */
+/** The registered material of each order line, from its number or from the specification of the requirement it came from. */
+export async function lineMaterials(orgId: string, lines: Obj[]): Promise<(line: Obj, warehouseId: string) => LineMaterial> {
+    const stock = lines.filter((l) => str(l.type) === 'material');
+    if (!stock.length) return () => ({ material: null, why: '', fix: '', waiting: '', candidate: null, spec: null });
+    const ids = Array.from(new Set(stock.map((l) => str(l.requirementId)).filter((x) => /^REQ\d{9}$/.test(x)))), [master, reqs] = await Promise.all([loadMaster(orgId), Promise.all(ids.map((x) => getDoc(`organizations/${orgId}/procurement_requirements/${x}`)))]);
+    const from = (l: Obj) => objs(reqs.find((r) => r?.id === str(l.requirementId))?.data.lines).find((x) => Number(x.no) === (Number(l.requirementLineNo) || Number(l.no))) ?? null;
+    return (l, warehouseId) => materialOfLine(master, l, from(l), warehouseId);
+}
 export async function receiptPlan(orgId: string, po: Obj): Promise<Obj[]> {
     const units = await unitsOf(orgId);
     const cache = new Map<string, LeInfo>();
     const maps = new Map<string, Awaited<ReturnType<typeof mappingOf>> | null>(), charts = new Map<string, Awaited<ReturnType<typeof chartOf>> | null>();
-    const out: Obj[] = [];
+    const out: Obj[] = [], match = await lineMaterials(orgId, objs(po.lines));
     for (const l of objs(po.lines)) {
         const cc = ccOfLine(l);
         const wh = str(l.type) === 'material' && (await isWarehouse(orgId, cc));
-        let linked: Doc | null = null;
-        let options: Obj[] = [];
-        if (wh) {
-            linked = str(l.itemCode) ? await materialIn(orgId, str(l.itemCode), cc) : null;
-            if (!linked) {
-                const mats = await listDocs(`organizations/${orgId}/materials`);
-                const cands: Obj[] = [];
-                for (const m of mats) {
-                    if (cands.length >= 300) break;
-                    if (!str(m.data.materialNumber) || !['approved', 'active'].includes(str(m.data.status))) continue;
-                    if (strs(m.data.warehouseIds).includes(cc) || (str(m.data.pushedAt) && str(m.data.warehouseId) === cc)) cands.push({ id: m.id, number: str(m.data.materialNumber), name: str(m.data.name) || str(m.data.shortText), categoryCode: str(m.data.categoryCode) });
-                }
-                options = cands;
-            }
-        }
+        const found = wh ? match(l, cc) : null, linked: Doc | null = found?.material ?? null;
         let state = 'not_live';
         try {
             state = (await leInfo(orgId, units, cc, cache)).state;
@@ -160,7 +155,7 @@ export async function receiptPlan(orgId: string, po: Obj): Promise<Obj[]> {
         }
         const chart = le ? charts.get(le.id) : null;
         const glName = (code: string) => (code && chart ? str((chart.get(code) as unknown as Obj | undefined)?.name) : '');
-        out.push({ postingEvent: event, debitGlCode, debitGlName: glName(debitGlCode) || (debitGlCode === str(l.glCode) ? str(l.glName) : ''), creditGlCode, creditGlName: glName(creditGlCode), split, no: Number(l.no), type: str(l.type), costCenterId: cc, costCenterCode: units.get(cc)?.code ?? cc, costCenterName: units.get(cc)?.name ?? '', glCode: str(l.glCode), glName: str(l.glName), legalEntityId: le?.id ?? '', warehouse: wh, materialId: linked?.id ?? '', materialNumber: str(linked?.data.materialNumber), materialName: str(linked?.data.name), options, finance: state });
+        out.push({ postingEvent: event, debitGlCode, debitGlName: glName(debitGlCode) || (debitGlCode === str(l.glCode) ? str(l.glName) : ''), creditGlCode, creditGlName: glName(creditGlCode), split, no: Number(l.no), type: str(l.type), costCenterId: cc, costCenterCode: units.get(cc)?.code ?? cc, costCenterName: units.get(cc)?.name ?? '', glCode: str(l.glCode), glName: str(l.glName), legalEntityId: le?.id ?? '', warehouse: wh, materialId: linked?.id ?? '', materialNumber: str(linked?.data.materialNumber), materialName: str(linked?.data.name) || str(linked?.data.shortText), materialWhy: found?.why ?? '', materialFix: found?.fix ?? '', materialWaiting: found?.waiting ?? '', candidate: found?.candidate ? { id: found.candidate.id, number: str(found.candidate.data.materialNumber), name: str(found.candidate.data.name) } : null, finance: state });
     }
     return out;
 }
@@ -179,7 +174,7 @@ export async function receiveGoods(ctx: OrgContext, a: { po: Obj; poId: string; 
     const liveRq = new Set(goodsLines.map((x) => str(x.requisitionId)));
     const landedOf = landedByLine(goodsLines.map((x) => ({ no: Number(x.no), quantity: Number(x.quantity) || 0, total: Number(x.total) || (Number(x.quantity) || 0) * (Number(x.netUnitPrice) || 0) })), objs(a.po.charges).filter((c) => liveRq.has(str(c.requisitionId))), a.landedBasis ?? 'value');
     type Item = { l: Obj; landed: number; hold: boolean; qty: number; cc: string; wh: boolean; material: Doc | null; le: LeInfo; docValue: number; realigned: boolean; orderedGl:boolean; split: Array<{ ccId: string; pct: number }> | null };
-    const items: Item[] = [];
+    const items: Item[] = [], match = await lineMaterials(ctx.orgId, objs(a.po.lines).filter((x) => a.lines.some((g) => g.no === Number(x.no))));
     for (const g of a.lines) {
         const l = objs(a.po.lines).find((x) => Number(x.no) === g.no);
         if (!l) throw new HttpError(400, `Line ${g.no} does not exist on this order.`);
@@ -190,8 +185,11 @@ export async function receiveGoods(ctx: OrgContext, a: { po: Obj; poId: string; 
         const wh = whPlanned;
         let material: Doc | null = null;
         if (wh) {
-            material = (str(l.itemCode) ? await materialIn(ctx.orgId, str(l.itemCode), cc) : null) ?? (g.materialId ? await materialIn(ctx.orgId, g.materialId, cc) : null);
-            if (!material) throw new HttpError(400, `Line ${g.no} goes into warehouse ${units.get(cc)?.code ?? cc}: choose the warehouse material it is received as.`);
+            // Goods are received as the material that was ordered. What the receiver sends cannot change it.
+            const found = match(l, cc);
+            material = found.material;
+            if (!material) throw new HttpError(409, `Line ${g.no}: ${found.why}`);
+            if (g.materialId && g.materialId !== material.id) throw new HttpError(409, `Line ${g.no} was ordered as ${str(material.data.materialNumber)} and can only be received as that material.`);
         }
         // Direct (non-stock) goods bought for a corrective work order follow its verified cost center split, unless the
         // posting was realigned at receipt. The GL account never splits; GR/IR stays on the line's cost center.

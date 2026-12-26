@@ -8,6 +8,7 @@ import { covers } from './buyerGroups';
 import { can } from './procurementSetup';
 import { HttpError } from './core';
 import { KINDS, o, objs } from './purchaseDocs';
+import { LIVE_PO, STAGES, latest, stageOf } from './purchaseStage';
 
 // ---------------------------------------------------------------------------
 // One place to follow a purchase: where it stands, who has it now, how long it has waited and what I should do next.
@@ -15,66 +16,6 @@ import { KINDS, o, objs } from './purchaseDocs';
 // ---------------------------------------------------------------------------
 
 type Obj = Record<string, unknown>;
-export const STAGES = ['Requirement', 'Quotation', 'Requisition', 'Order', 'Delivery', 'Invoice', 'Payment'] as const;
-interface Stage { at: number; label: string; who: string; since: string; done: boolean; stopped: boolean; link: string }
-const pending = (d: Obj) => objs(o(d.approval).steps).find((s) => str(s.status) === 'pending');
-const latest = (docs: Doc[]) => docs.slice().sort((a, b) => str(b.data.updatedAt || b.data.createdAt).localeCompare(str(a.data.updatedAt || a.data.createdAt)))[0];
-const LIVE_PO = ['open', 'sent', 'partial', 'full'];
-
-/** Where one order stands after approval: delivery, inspection, invoice, payment. */
-function orderStage(p: Doc, invoices: Doc[]): Stage {
-    const d = p.data, s = str(d.status), link = `procurement_orders/${p.id}`;
-    const base = { since: str(d.updatedAt), done: false, stopped: false, link };
-    if (['draft', 'validated', 'rejected', 'returned'].includes(s)) return { ...base, at: 3, label: s === 'rejected' ? 'Order rejected' : s === 'returned' ? 'Order returned to the buyer' : 'Order being prepared', who: str(d.ownerName) || 'Buyer' };
-    if (s === 'pending_approval') { const t = pending(d); return { ...base, at: 3, label: 'Order in approval', who: t ? `${str(t.level)} ${str(t.positionTitle)}` : 'Approver', since: str(o(d.approval).startedAt) || base.since }; }
-    if (['cancelled', 'superseded'].includes(s)) return { ...base, at: 3, label: 'Order cancelled', who: '', stopped: true };
-    const waiting = objs(d.deliveries).find((x) => str(o(x.inspection).status) === 'waiting');
-    if (waiting) return { ...base, at: 4, label: 'Goods waiting for inspection', who: 'Quality inspector', since: str(waiting.at), link: `goods_checks/${str(o(waiting.inspection).id)}` };
-    const service = objs(d.receipts).find((r) => str(r.status) === 'submitted');
-    if (service) return { ...base, at: 4, label: 'Service waiting for acceptance', who: 'Cost center owner', since: str(service.renderedAt) };
-    const mine = invoices.filter((i) => str(i.data.poId) === p.id || str(i.data.poBase) === (str(d.baseNumber) || p.id.replace(/-V\d+$/, '')));
-    const held = mine.find((i) => str(i.data.status) === 'on_hold'), inApproval = mine.find((i) => str(i.data.status) === 'pending_approval');
-    if (held) return { ...base, at: 5, label: 'Invoice on hold', who: 'Accounts payable', since: str(held.data.updatedAt), link: `fin_ap/invoices/${held.id}` };
-    if (inApproval) { const t = pending(inApproval.data); return { ...base, at: 5, label: 'Invoice in approval', who: t ? `${str(t.level)} ${str(t.positionTitle)}` : 'Approver', since: str(inApproval.data.createdAt), link: `fin_ap/invoices/${inApproval.id}` }; }
-    const toPay = mine.find((i) => ['posted', 'part_paid'].includes(str(i.data.status)));
-    if (toPay) return { ...base, at: 6, label: Number(toPay.data.reserved) > 0 ? 'Payment in approval' : 'Invoice to be paid', who: 'Accounts payable', since: str(toPay.data.postedAt) || str(toPay.data.updatedAt), link: `fin_ap/invoices/${toPay.id}` };
-    if (s === 'full') {
-        const uninvoiced = objs(d.deliveries).some((x) => str(x.status) !== 'reversed' && !str(x.invoiceId));
-        return uninvoiced || !mine.length ? { ...base, at: 5, label: "Waiting for the supplier's invoice", who: 'Accounts payable', since: str(d.deliveredAt) || base.since } : { ...base, at: 6, label: 'Complete', who: '', done: true };
-    }
-    const run = o(d.servicePlan);
-    if (str(run.termsId) && ['sent', 'partial'].includes(s)) return { ...base, at: 4, label: str(run.kind) === 'framework' ? `Framework order running until ${str(run.end)}` : 'Work in progress', who: str(d.vendorName) };
-    if (s === 'partial') return { ...base, at: 4, label: 'Partly delivered', who: str(d.vendorName) };
-    return { ...base, at: 4, label: s === 'open' ? 'Approved, to be sent to the supplier' : 'Waiting for delivery', who: s === 'open' ? str(d.ownerName) || 'Buyer' : str(d.vendorName), since: str(d.sentAt) || str(d.approvedAt) || base.since };
-}
-function stageOf(req: Doc | null, cases: Doc[], rqs: Doc[], orders: Doc[], invoices: Doc[]): Stage {
-    const live = orders.filter((p) => !['cancelled', 'superseded'].includes(str(p.data.status)));
-    if (live.length) {
-        // Several orders: the one furthest behind decides what still has to happen.
-        const all = live.map((p) => orderStage(p, invoices));
-        return all.filter((x) => !x.done).sort((a, b) => a.at - b.at)[0] ?? all[0];
-    }
-    const rq = latest(rqs.filter((r) => str(r.data.status) !== 'cancelled'));
-    if (rq) {
-        const s = str(rq.data.status), base = { at: 2, since: str(rq.data.updatedAt), done: false, stopped: false, link: `procurement_requisitions/${rq.id}` };
-        return s === 'confirmed' ? { ...base, label: 'Confirmed, to become an order', who: 'Buyer' } : s === 'draft' ? { ...base, label: 'Requester confirms price and supplier', who: str(rq.data.requesterName) || 'Requester' } : { ...base, label: `Requisition ${s.replace(/_/g, ' ')}`, who: str(rq.data.createdByName) || 'Buyer' };
-    }
-    const c = latest(cases.filter((x) => str(x.data.status) !== 'cancelled'));
-    if (c) {
-        const s = str(c.data.status), base = { at: 1, since: str(c.data.updatedAt), done: false, stopped: false, link: `procurement_quotations/${c.id}` }, review = o(c.data.review), closing = Date.parse(str(review.closingAt));
-        if (s === 'recommended') return str(o(o(c.data.recommendation).waiver).status) === 'pending' ? { ...base, label: 'Exception for less competition in approval', who: str(objs(o(o(c.data.recommendation).waiver).steps).find((x) => str(x.status) === 'pending')?.positionTitle) || 'Approver' } : { ...base, label: 'Quotation chosen', who: 'Buyer' };
-        if (s === 'sourcing' && review.sealed === true && !str(o(c.data.opening).openedAt)) return Date.now() > closing ? { ...base, label: 'Sealed prices to be opened', who: 'Bid opening officers' } : { ...base, label: 'Suppliers are quoting, prices sealed', who: 'Suppliers' };
-        if (s === 'sourcing') return { ...base, label: Number.isFinite(closing) && Date.now() < closing ? 'Suppliers are quoting' : 'Quotations being compared', who: Number.isFinite(closing) && Date.now() < closing ? 'Suppliers' : 'Buyer' };
-        return { ...base, label: 'Quotation being prepared', who: 'Buyer' };
-    }
-    const d = req?.data ?? {}, s = str(d.status), base = { at: 0, since: str(d.updatedAt) || str(d.submittedAt), done: false, stopped: false, link: `purchase_requirements/${req?.id ?? ''}` };
-    if (s === 'draft') return { ...base, label: 'Draft', who: str(d.requesterName) };
-    if (s === 'pending_approval') return { ...base, label: 'Requirement in approval', who: str(d.approverTitle) || 'Immediate manager' };
-    if (s === 'returned_user') return { ...base, label: 'Returned for changes', who: str(d.requesterName) };
-    if (['rejected', 'cancelled'].includes(s)) return { ...base, label: s === 'rejected' ? 'Rejected' : 'Cancelled', who: '', stopped: true };
-    return { ...base, label: s === 'acknowledged' ? 'Procurement starts the quotation' : 'Procurement takes it over', who: 'Procurement' };
-}
-
 async function load(ctx: OrgContext) {
     const root = `organizations/${ctx.orgId}`;
     const [reqs, cases, rqs, orders, invoices, scope, units] = await Promise.all([

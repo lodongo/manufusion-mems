@@ -47,7 +47,7 @@ interface Line {
     materialId: string;
     materialNumber: string;
     materialName: string;
-    options: Array<{ id: string; number: string; name: string }>;
+    materialWhy: string;
     finance: string;
     costCenterId: string;
     costCenterCode: string;
@@ -89,14 +89,13 @@ function Receive({ d, onDone, onClose }: { d: Detail; onDone: (m: string) => voi
     const [note, setNote] = useState('');
     const [file, setFile] = useState<Upload | null>(null);
     const [qty, setQty] = useState<Record<number, string>>({});
-    const [mat, setMat] = useState<Record<number, string>>({});
     const [other, setOther] = useState<Record<number, OtherUnit | undefined>>({});
     const moved = (no: number) => { const u = other[no]; return u && u.unit && Number(u.qty) > 0 ? { qty: 0, deliveredUnit: u.unit, deliveredQty: Number(u.qty) } : null; };
     const [problem, setProblem] = useState('');
     const [compared, setCompared] = useState(false);
     const confirm = useConfirm();
     const open = d.lines.filter((l) => l.outstanding > 0);
-    const given = open.map((l) => ({ no: l.no, qty: other[l.no] ? 0 : Number(qty[l.no]) || 0, materialId: mat[l.no] ?? '', ...(moved(l.no) ?? {}) })).filter((g) => g.qty > 0 || 'deliveredUnit' in g);
+    const given = open.map((l) => ({ no: l.no, qty: other[l.no] ? 0 : Number(qty[l.no]) || 0, ...(moved(l.no) ?? {}) })).filter((g) => g.qty > 0 || 'deliveredUnit' in g);
     // Where each line posts (no prices shown here); the receiver verifies it and the server checks it again.
     const postingLines: ReceiptPostingLine[] = given.map((g) => {
         const l = open.find((x) => x.no === g.no)!;
@@ -109,7 +108,7 @@ function Receive({ d, onDone, onClose }: { d: Detail; onDone: (m: string) => voi
         !file ? "The supplier's delivery note document" : '',
         !given.length ? 'A quantity for at least one line' : '',
         open.some((l) => (Number(qty[l.no]) || 0) > l.outstanding) ? 'Quantities within what is outstanding' : '',
-        given.some((g) => { const l = open.find((x) => x.no === g.no)!; return l.kind === 'stock' && !l.materialId && !g.materialId; }) ? 'The warehouse material for each stock line' : '',
+        given.some((g) => { const l = open.find((x) => x.no === g.no)!; return l.kind === 'stock' && !l.materialId; }) ? 'The material number of each stock line' : '',
     ].filter(Boolean);
     return (
         <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
@@ -130,20 +129,13 @@ function Receive({ d, onDone, onClose }: { d: Detail; onDone: (m: string) => voi
                     {l.kind === 'stock' && (l.materialId ? (
                         <p className='text-xs text-muted'>Into stock as {l.materialNumber} {l.materialName}</p>
                     ) : (
-                        <SelectField id={`ip-m-${l.no}`} label='Received as warehouse material *' value={mat[l.no] ?? ''} onChange={(e) => setMat({ ...mat, [l.no]: e.target.value })}>
-                            <option value=''>Choose the material</option>
-                            {l.options.map((m) => (
-                                <option key={m.id} value={m.id}>
-                                    {m.number} {m.name}
-                                </option>
-                            ))}
-                        </SelectField>
+                        <p className='rounded-xl border border-amber-500 p-3 text-sm text-ink'>{l.materialWhy}</p>
                     ))}
                 </div>
             ))}
             <Field id='ip-note' label='Note, optional' value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} />
             {problem && <Alert tone='error'>{problem}</Alert>}
-            {missing.length > 0 && <p className='text-xs text-amber-300'>Still needed: {missing.join('; ')}</p>}
+            {missing.length > 0 && <p className='text-xs text-ink'>Still needed: {missing.join('; ')}</p>}
             <Button
                 disabled={missing.length > 0}
                 onClick={() =>

@@ -168,6 +168,7 @@ export const BUILT_PERMISSIONS: Record<string, PermDef[]> = {
         p('PRC.setup.view', 'Procurement setup and chart of authority: view'),
         p('PRC.setup.manage', 'Procurement setup: adopt categories and subcategories', true),
         p('PRC.authority.manage', 'Chart of authority: change amount limits, sourcing methods and approval levels', true),
+        p('PRC.req.raise', 'Purchase requirements: raise your own, choose the project and ask for a material that is not registered (baseline for active members)'),
         p('PRC.req.approve', 'Purchase requirements: approve, reject or return as immediate manager', true),
         p('PRC.req.acknowledge', 'Purchase requirements: acknowledge and return as procurement', true),
         p('PRC.req.viewall', 'Purchase requirements: view all'),

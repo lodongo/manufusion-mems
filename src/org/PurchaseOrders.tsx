@@ -1,4 +1,5 @@
 import { PurchaseStrip } from './PurchaseSteps';
+import { LineMaterialFix } from './MaterialMaster';
 import { ChangeBuyType } from './BuyTypes';
 import type { BuyClass } from '../shared/purchaseKinds';
 import {RefreshCw} from 'lucide-react';
@@ -94,6 +95,8 @@ interface Line {
     itemName?: string;
     requirement?: string;
     itemCode?: string;
+    categoryCode?: string;
+    subcategoryCode?: string;
     /** The purchase agreement the line was bought under (supplier, material, warehouse and date), and whether it was priced above the agreed price. */
     agreementId?: string;
     agreementNumber?: string;
@@ -967,7 +970,7 @@ const chargeRows = (charges: Charge[] | undefined, currency: string): Array<[str
 
 // ----- Deliveries -----
 
-type PlanLine = { no: number; type: string; warehouse: boolean; materialId: string; materialNumber: string; materialName: string; options: Array<{ id: string; number: string; name: string }>; finance: string; costCenterId: string; costCenterCode: string; costCenterName: string; glCode: string; glName: string; legalEntityId: string; debitGlCode?: string; debitGlName?: string; creditGlCode?: string; creditGlName?: string; split?: Array<{ code: string; name: string; pct: number }> | null };
+type PlanLine = { no: number; type: string; warehouse: boolean; materialId: string; materialNumber: string; materialName: string; materialWhy: string; materialFix: string; materialWaiting: string; finance: string; costCenterId: string; costCenterCode: string; costCenterName: string; glCode: string; glName: string; legalEntityId: string; debitGlCode?: string; debitGlName?: string; creditGlCode?: string; creditGlName?: string; split?: Array<{ code: string; name: string; pct: number }> | null };
 type ReceivePlan = { lines: PlanLine[]; costCenters: Record<string, Array<{ id: string; code: string; name: string }>>; canAlign: boolean; invoiceTolerancePct: number; charges: Charge[]; goodsTotal: number };
 function GlPick({ id, costCenterId, value, onChange }: { id: string; costCenterId: string; value: string; onChange: (v: string) => void }) {
     const [q, setQ] = useState('');
@@ -990,7 +993,6 @@ function GlPick({ id, costCenterId, value, onChange }: { id: string; costCenterI
 
 function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }) {
     const plan = useLoad(() => callBackend<ReceivePlan>(`${API}/orders/receive/prepare`, { id: po.id }), [po.id]);
-    const [mat, setMat] = useState<Record<number, string>>({});
     const [other, setOther] = useState<Record<number, OtherUnit | undefined>>({});
     const moved = (no: number) => { const u = other[no]; return u && u.unit && Number(u.qty) > 0 ? { qty: 0, deliveredUnit: u.unit, deliveredQty: Number(u.qty) } : null; };
     const [ref, setRef] = useState('');
@@ -1010,7 +1012,7 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
             const p = pl(l.no);
             const a = post[l.no];
             const changed = !!p && !!a && (a.cc !== p.costCenterId || a.gl !== p.glCode);
-            return { no: l.no, qty: other[l.no] ? 0 : Number(qty[l.no]) || 0, materialId: mat[l.no] ?? '', ...(moved(l.no) ?? {}), ...(changed ? { costCenterId: a.cc, glCode: a.gl } : {}) };
+            return { no: l.no, qty: other[l.no] ? 0 : Number(qty[l.no]) || 0, ...(moved(l.no) ?? {}), ...(changed ? { costCenterId: a.cc, glCode: a.gl } : {}) };
         })
         .filter((x) => x.qty > 0 || 'deliveredUnit' in x);
     const realigned = given.filter((g) => 'costCenterId' in g);
@@ -1021,9 +1023,9 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
     if (!dn) problems.push("The supplier's delivery note document");
     if (!given.length) problems.push('A quantity received for at least one line');
     if (over.length) problems.push(`Quantities within what is outstanding (line ${over.map((l) => l.no).join(', ')})`);
-    const needMat = given.filter((g) => { const p = pl(g.no); return !!p && p.warehouse && !p.materialId && !g.materialId; });
+    const needMat = given.filter((g) => { const p = pl(g.no); return !!p && p.warehouse && !p.materialId; });
     if (po.versionUnconfirmed && !compared) problems.push(`That you compared the goods with V${po.ver}`);
-    if (needMat.length) problems.push(`The warehouse material received on line ${needMat.map((g) => g.no).join(', ')}`);
+    if (needMat.length) problems.push(`The material number of line ${needMat.map((g) => g.no).join(', ')}`);
     if (realigned.some((g) => !g.glCode)) problems.push('A GL account for each line posting elsewhere');
     if (realigned.length && postReason.trim().length < 10) problems.push('The reason for changing the posting (10+ characters)');
     // Where each received line posts, as the server will check it (the receiver verifies it before recording).
@@ -1074,7 +1076,6 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
             <Field id='rc-ref' label='Delivery note number *' value={ref} maxLength={40} onChange={(e) => setRef(e.target.value)} />
             <Field id='rc-date' label='Delivery date *' type='date' max={todayIso()} value={date} onChange={(e) => setDate(e.target.value)} />
             <FilePick label='Delivery note document *' value={dn} onPick={setDn} onError={setProblem} />
-            {plan.data && plan.data.lines.some((x) => x.finance === 'live') && <p className='text-xs text-sky-300'>This delivery posts to the journal: Dr inventory (or the line account, or asset clearing), Cr GR/IR.</p>}
             {plan.data && plan.data.lines.some((x) => x.finance === 'blocked') && <Alert tone='error'>Finance is blocked or closed for a legal entity on this order, so the delivery will be refused.</Alert>}
             {open.map((l) => {
                 const p = pl(l.no);
@@ -1095,14 +1096,7 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
                 {p?.warehouse && (p.materialId ? (
                     <p className='text-xs text-muted'>Received into stock as {p.materialNumber} {p.materialName}</p>
                 ) : (
-                    <SelectField id={`rc-m-${l.no}`} label='Received as warehouse material *' value={mat[l.no] ?? ''} onChange={(e) => setMat({ ...mat, [l.no]: e.target.value })}>
-                        <option value=''>Choose the material</option>
-                        {p.options.map((m) => (
-                            <option key={m.id} value={m.id}>
-                                {m.number} {m.name}
-                            </option>
-                        ))}
-                    </SelectField>
+                    <LineMaterialFix poId={po.id} no={l.no} gap={p} categoryCode={l.categoryCode ?? ''} subcategoryCode={l.subcategoryCode ?? ''} onDone={plan.reload} />
                 ))}
                 {p && !p.warehouse && (
                     <p className='text-xs text-muted'>
@@ -1134,7 +1128,7 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
             <Field id='rc-note' label='Note, optional' value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} />
             {problem && <Alert tone='error'>{problem}</Alert>}
             {problems.length > 0 && (
-                <div className='text-xs text-amber-300'>
+                <div className='rounded-xl border border-amber-500 p-3 text-xs text-ink'>
                     <p className='font-semibold'>Still needed:</p>
                     <ul className='list-disc pl-5'>
                         {problems.map((p) => (

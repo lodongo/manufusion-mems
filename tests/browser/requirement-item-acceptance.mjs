@@ -30,11 +30,12 @@ async function installRoutes(page, saved, finance = null) {
         const endpoint = url.pathname.startsWith('/api/org/fin/') ? `fin/${url.pathname.split('/fin/')[1]}` : url.pathname.split('/req/')[1];
         let result;
         if (endpoint === 'options') result = options;
-        else if (endpoint === 'get') result = { id: 'REQ000000012', title: 'Fictional requirement', lines: page.url().includes('edit=1') ? [existing] : [], attachments: [], can: { edit: true } };
+        else if (endpoint === 'get') result = { id: 'REQ000000012', title: 'Fictional requirement', scope: page.url().includes('service=1') ? { kind: 'service', type: 'service', categoryCode: 'SV', categoryName: 'Maintenance services', investment: null, project: null } : { kind: 'material', type: 'material', categoryCode: 'M', categoryName: 'Mechanical spares', investment: null, project: null }, lines: page.url().includes('edit=1') ? [existing] : [], attachments: [], can: { edit: true } };
         else if (endpoint === 'tree') result = { families: [{ code: 'F', name: 'Rolling bearings' }], items: [{ code: 'BRG-01', name: 'Bearing', familyCode: 'F' }] };
         else if (endpoint === 'spec') result = { code: body.itemCode, name: 'Bearing', categoryCode: 'M', subcategoryCode: 'S', familyCode: 'F', attributes: [], adopted: true };
         else if (endpoint === 'warehouses') result = { items: [{ id: 'W1', code: 'W1', name: 'Main warehouse', matches: true }] };
-        else if (endpoint === 'warehouse/materials') result = { items: [{ code: 'MAT-1', name: 'Stocked bearing' }] };
+        else if (endpoint === 'materials/find') result = { items: [{ code: 'MAT-1', name: 'Stocked bearing', subcategoryCode: 'S' }] };
+        else if (endpoint === 'materials/match') result = { ready: true, forced: 99, warehouse: false, hits: [], choices: { warehouses: [], conditions: [], proposed: '' } };
         else if (endpoint === 'masters') result = { items: [{ code: 'BRG-01', name: 'Bearing' }] };
         else if (endpoint === 'account') result = finance && body.type === 'material'
             ? { code: finance.approved ? '10305020' : '10304070', name: finance.approved ? 'MRO Spare Parts - General' : 'Office Supplies Inventory', why: 'Stock account', fixed: true, finance: true, open: 2, leId: 'LE1', leCode: 'LE1', leName: 'Fictional entity' }
@@ -69,7 +70,7 @@ try {
         await page.goto(`http://127.0.0.1:4173/tests/browser/requirement-item-fixture.html?theme=${theme}`);
         const headings = page.locator('main section > div h2');
         await headings.first().waitFor();
-        assert.deepEqual(await headings.allTextContents(), ['What do you need?', 'Category', 'How do you identify it?']);
+        assert.deepEqual(await headings.allTextContents(), ['Subcategory', 'How do you identify it?']);
         const metrics = await page.evaluate(() => {
             const choices = [...document.querySelectorAll('[role="radio"]')].map(e => ({ width: e.getBoundingClientRect().width, height: e.getBoundingClientRect().height, scroll: e.scrollWidth, client: e.clientWidth }));
             const identify = [...document.querySelectorAll('h2')].find(e => e.textContent === 'How do you identify it?').getBoundingClientRect();
@@ -77,10 +78,10 @@ try {
         });
         assert.ok(metrics.scroll <= metrics.width + 1, `page overflow at ${theme}/${width}`);
         assert.ok(metrics.choices.every(c => c.height >= 44 && c.scroll <= c.client + 1), `unusable choice at ${theme}/${width}: ${JSON.stringify(metrics.choices)}`);
-        assert.ok(metrics.identifyTop < metrics.height, `third section not visible at ${theme}/${width}`);
+        assert.ok(metrics.identifyTop < metrics.height, `second section not visible at ${theme}/${width}`);
         if (theme === 'daylight' && width === 390) {
             await page.getByRole('button', { name: 'Next', exact: true }).click();
-            assert.ok(await page.getByRole('alert').filter({ hasText: 'Choose a category and subcategory' }).first().isVisible());
+            assert.ok(await page.getByRole('alert').filter({ hasText: 'Choose the subcategory' }).first().isVisible());
             assert.ok(await page.getByText('Say what is required (at least 3 characters).').first().isVisible());
         }
         assert.deepEqual(errors, []);
@@ -98,26 +99,26 @@ try {
     assert.match(await page.locator('#item-entry').innerText(), /Bearing/, 'tapping the selected option keeps the existing item');
     assert.equal(await page.locator('#item-req').inputValue(), 'Bearing for conveyor');
 
-    await page.getByRole('radio', { name: /^Warehouse/ }).click();
-    await choose(page, '#item-source-wh', 'Main warehouse (W1)');
+    await page.getByRole('radio', { name: /^Registered material/ }).click();
     await page.getByPlaceholder('Type at least 2 characters').fill('bearing');
     await page.getByRole('button', { name: /Stocked bearing/ }).click();
     assert.ok(await page.getByText('Selected: Stocked bearing').isVisible());
-    await page.getByRole('radio', { name: /^Warehouse/ }).click();
-    assert.ok(await page.getByText('Selected: Stocked bearing').isVisible(), 'tapping the selected warehouse keeps the material');
-
-    await page.getByRole('radio', { name: /^Describe it/ }).click();
+    await page.getByRole('radio', { name: /^Registered material/ }).click();
+    assert.ok(await page.getByText('Selected: Stocked bearing').isVisible(), 'tapping the selected option keeps the material');
+    assert.equal(await page.getByRole('radio', { name: /^Describe it/ }).count(), 0, 'a material is never bought from a description');
     assert.equal(await page.locator('#item-req').inputValue(), 'Bearing for conveyor');
-    await page.getByRole('radio', { name: /^Service/ }).click();
-    assert.equal(await page.getByRole('radio', { name: /^Warehouse/ }).count(), 0);
-    await choose(page, '#item-cat', 'Maintenance services');
+
+    await page.goto('about:blank');
+    await page.goto('http://127.0.0.1:4173/tests/browser/requirement-item-fixture.html?theme=daylight&service=1');
     await choose(page, '#item-sub', 'Repairs');
+    assert.equal(await page.getByRole('radio', { name: /^Registered material/ }).count(), 0);
+    await page.getByRole('radio', { name: /^Describe it/ }).click();
     await page.locator('#item-req').fill('Repair the conveyor bearing');
     await page.getByRole('button', { name: 'Next', exact: true }).click();
     await page.locator('#item-date').fill('2099-01-01');
     await page.getByRole('button', { name: 'Next', exact: true }).click();
     await page.getByRole('button', { name: 'Change GL account' }).waitFor();
-    await page.getByRole('button', { name: 'Save and continue' }).click();
+    await page.getByRole('button', { name: 'Save item' }).click();
     await page.getByRole('heading', { name: 'Technical notes' }).waitFor();
     assert.equal(saved.length, 1);
     assert.equal(saved[0].type, 'service');
@@ -183,7 +184,7 @@ try {
     await p.getByRole('button', { name: 'Back', exact: true }).click();
     await p.getByText('10305020 MRO Spare Parts - General').waitFor();
     await p.getByRole('button', { name: 'Back', exact: true }).click();
-    await p.getByText('MRO Spare Parts - General', { exact: false }).waitFor();
+    await p.getByText('MRO Spare Parts - General', { exact: false }).first().waitFor();
     await p.getByRole('button', { name: /Step 1: What/ }).click();
     assert.equal(await p.locator('#item-req').inputValue(), 'Bearing for the filler conveyor', 'the unsaved description survives the round trip');
     await p.getByRole('button', { name: 'Next', exact: true }).click();
@@ -194,9 +195,8 @@ try {
     const newItem = await browser.newPage({ viewport: { width: 390, height: 800 } });
     await installRoutes(newItem, [], fresh);
     await newItem.goto('http://127.0.0.1:4173/tests/browser/requirement-item-fixture.html?theme=daylight&inventory=1');
-    await choose(newItem, '#item-cat', 'Mechanical spares');
     await choose(newItem, '#item-sub', 'Bearings');
-    await newItem.getByRole('radio', { name: /^Describe it/ }).click();
+    await choose(newItem, '#item-entry', 'Bearing (BRG-01)');
     await newItem.locator('#item-req').fill('New filler bearing');
     await newItem.getByRole('button', { name: 'Next', exact: true }).click();
     await choose(newItem, '#item-uomcat', 'Count');
@@ -222,7 +222,7 @@ try {
     await denied.getByRole('button', { name: 'Back', exact: true }).click();
     await denied.getByRole('button', { name: 'Change inventory account' }).waitFor();
     await denied.close();
-    console.log('Purchase item: three sections, responsive themes, source choices, existing data and save passed.');
+    console.log('Purchase item: subcategory, identification, responsive themes, source choices, existing data and save passed.');
 } finally {
     await browser.close();
 }
