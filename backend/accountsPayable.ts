@@ -8,7 +8,7 @@ import { orgUsers, record } from './org';
 import { bypass } from './testModeCore';
 import { getAuthority } from './procurementPolicy';
 import {
-    approvalRoute, baseOf, ccOf, cleanText, DELIVERING, holdsStep, invoiceStatusOf, mutate, nameOfUser, o, objs, oneLine, ordersPath, outstanding, PLACED, recordDelivery, reqsPath, resolvePo, round, steps as stepsOf, today, type Step,
+    approvalRoute, baseOf, ccOf, cleanText, DELIVERING, holdsStep, invoiceStatusOf, mutate, nameOfUser, o, objs, oneLine, ordersPath, outstanding, PLACED, PO_STATUS, recordDelivery, reqsPath, resolvePo, round, steps as stepsOf, today, type Step,
     accessFlags, approverCheck, mayReceive, myPositions, ownedCostCenters, ownerOf, poScope, sees, verOf, visibilityOf,
 } from './purchaseOrders';
 import { indexPoTasks, poListSummary } from './poListSummary';
@@ -530,6 +530,7 @@ export const apRoutes = {
                     currency: str(p.data.currency),
                     canApprove: access.any && approverCheck(ctx, p.data).ok,
                     status: str(p.data.status),
+                    statusLabel: PO_STATUS[str(p.data.status)] ?? str(p.data.status),
                     approvedAt: str(p.data.approvedAt),
                     warehouses: Array.from(new Set(mine.map((m) => list.find((w) => w.id === m.warehouseId)?.code ?? m.warehouseId))).join(', '),
                     lines: lines.length,

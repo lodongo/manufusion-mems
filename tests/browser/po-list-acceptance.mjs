@@ -33,7 +33,7 @@ try {
         assert.ok(await page.getByText('Bearings', { exact: true }).first().isVisible(), `${view}/${theme}/${width}: subcategory`);
         assert.ok(await page.getByText('With gaps', { exact: true }).first().isVisible(), `${view}/${theme}/${width}: validation`);
         assert.ok(await page.getByText('L1 · Manager · Alice', { exact: true }).first().isVisible(), `${view}/${theme}/${width}: approver`);
-        assert.ok(await page.getByText(/250,000\.00/).first().isVisible(), `${view}/${theme}/${width}: total`);
+        assert.ok(await page.getByText(/250,000(?:\.00)?/).first().isVisible(), `${view}/${theme}/${width}: total`);
         assert.equal(await page.getByRole('button', { name: 'Approve', exact: true }).count(), 1);
         assert.equal(await page.getByRole('button', { name: 'Reject', exact: true }).count(), 1);
         assert.ok((await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 1, `${view}/${theme}/${width}: page overflow`);

@@ -2564,7 +2564,10 @@ export const purchaseOrderRoutes = {
             const line = objs(doc.data.lines).find((l) => Number(l.no) === no)!, cc = ccOf(line), { lineMaterials } = await import('./finOps'), master = await import('./materialMatch');
             if (str(line.type) !== 'material' || !(await getDoc(`organizations/${ctx.orgId}/warehouses/${cc}`))) throw new HttpError(409, 'Only goods that go into a warehouse need a material number.');
             const now = (await lineMaterials(ctx.orgId, [line]))(line, cc), from = `${doc.id} line ${no}`;
-            if (now.material) return { ok: true, materialNumber: str(now.material.data.materialNumber) };
+            if (now.material) {
+                if (action === 'identify' && str(ctx.body.materialId) && str(ctx.body.materialId) !== now.material.id) throw new HttpError(409, 'This line already has an ordered material and cannot be changed to another.');
+                return { ok: true, materialNumber: str(now.material.data.materialNumber) };
+            }
             if (!action) return { ok: true, why: now.why, fix: now.fix, waiting: now.waiting, choices: now.fix === 'create' ? await master.requestChoices(ctx.orgId, str(line.categoryCode), str(line.subcategoryCode), cc) : null };
             if (action !== now.fix) throw new HttpError(409, now.why);
             if (ctx.body.confirm !== true) throw new HttpError(400, 'Confirm that you compared the item with the master data.');
@@ -2578,10 +2581,17 @@ export const purchaseOrderRoutes = {
             if (reason.length < 10) throw new HttpError(400, 'Say how you know it is this material (at least 10 characters).');
             if (!m || !master.isPublished(m) || str(m.data.categoryCode) !== str(line.categoryCode) || (str(line.subcategoryCode) && str(m.data.subcategoryCode) !== str(line.subcategoryCode))) throw new HttpError(400, 'Choose a registered material of the category that was ordered.');
             const number = str(m.data.materialNumber);
-            return mutate(ctx, 'po', doc.id, 'line.material', async (d) => ({
-                patch: { lines: objs(d.lines).map((l) => (Number(l.no) === no ? { ...l, materialId: m.id, materialNumber: number, materialNamedBy: ctx.uid } : l)) },
-                event: 'material number added', note: `Line ${no}: ${number}. ${reason}`.slice(0, 380), label: `Line ${no} is ${number}`, result: { materialNumber: number },
-            }));
+            return mutate(ctx, 'po', doc.id, 'line.material', async (d) => {
+                const fresh = objs(d.lines).find(l => Number(l.no) === no);
+                if (!fresh || !DELIVERING.includes(str(d.status)) || outstanding(fresh) <= 0) throw new HttpError(409, 'Nothing more is delivered on this line.');
+                if ((Number(fresh.receivedQty) || 0) > 0) throw new HttpError(409, 'This line has already been received. Finance and Procurement must review the existing receipts before its material can be identified.');
+                const again = (await lineMaterials(ctx.orgId, [fresh]))(fresh, ccOf(fresh));
+                if (again.fix !== 'identify') throw new HttpError(409, 'The ordered material or its specification changed. Refresh the order and review it again.');
+                const currentMaterial = await getDoc(`organizations/${ctx.orgId}/materials/${m.id}`);
+                if (!currentMaterial || !master.isPublished(currentMaterial) || str(currentMaterial.data.categoryCode) !== str(fresh.categoryCode) || (str(fresh.subcategoryCode) && str(currentMaterial.data.subcategoryCode) !== str(fresh.subcategoryCode))) throw new HttpError(409, 'The material is no longer approved for this category. Refresh and choose again.');
+                return { patch: { lines: objs(d.lines).map((l) => (Number(l.no) === no ? { ...l, materialId: m.id, materialNumber: number, materialNamedBy: ctx.uid } : l)) },
+                    event: 'material number added', note: `Line ${no}: ${number}. ${reason}`.slice(0, 380), label: `Line ${no} is ${number}`, result: { materialNumber: number } };
+            });
         }),
     ],
     'POST /api/org/procurement/orders/receive': [

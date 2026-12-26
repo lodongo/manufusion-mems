@@ -1338,6 +1338,7 @@ function OrderDetail({ id, initialAction }: { id: string; initialAction?: 'appro
             toolbar={<Segmented label='Order sections' value={tab} options={tabs} onChange={setTab} />}
         >
             {notice && <Alert tone={noticeTone}>{notice}</Alert>}
+            {initialAction && !c.approve && <Alert tone='info'>{po.approveWhy || 'This order is no longer waiting for your approval.'}</Alert>}
             {problem && <Alert tone='error'>{problem}</Alert>}
             {busy && <Alert tone='info'>Checking this order. Please wait; it has not been submitted.</Alert>}
             <PurchaseStrip step={['open', 'sent', 'partial', 'full'].includes(po.status) && po.status !== 'open' ? 5 : 4} refId={po.id} />

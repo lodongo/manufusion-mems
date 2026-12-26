@@ -155,7 +155,11 @@ await fix('STORE', { action: 'create', condition }); assert.match((await plan())
 // Bought without a requirement line: the buyer names it with a reason, and somebody else receives it.
 loose({ requirementId: '', itemCode: '' }); assert.equal((await plan()).materialFix, 'identify');
 await assert.rejects(() => fix('STORE', { action: 'identify', materialId: 'M8', reason: 'Same as the drawing' }), /buyer names/);
+loose({ requirementId: '', itemCode: '', receivedQty: 1 });
+await assert.rejects(() => fix('BUYER', { action: 'identify', materialId: 'M8', reason: 'Matches drawing 14 and the packing list' }), /already been received/);
+loose({ requirementId: '', itemCode: '' });
 await fix('BUYER', { action: 'identify', materialId: 'M8', reason: 'Matches drawing 14 and the packing list' });
+await assert.rejects(() => fix('BUYER', { action: 'identify', materialId: 'M9', reason: 'Matches drawing 14 and the packing list' }), /cannot be changed to another/);
 assert.equal(get('procurement_orders/PO00000001-V1').lines[0].materialNumber, 'FAST000008');
 seed(PO, po({ status: 'sent', sentAt: day(0), approvedAt: day(-1) })); seed(`${r}/procurement_requirements/${id}`, asked);
 const got = await receive({ posting: await posting() }); assert.ok(got.recNo);
