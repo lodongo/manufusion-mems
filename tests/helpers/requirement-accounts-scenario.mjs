@@ -66,6 +66,7 @@ assert.deepEqual((await call('procurement/req/gl', 'ADMIN', { costCenterId: 'CC0
 map({ GRIR: '2150', INVENTORY: '1500', ASSET_CLEARING: '1590' }, [rule('1', '6200', 'CLN')]);
 const ask = (costCenterId, categoryCode, type) => adviseAccount(org, { costCenterId, categoryCode, type });
 assert.deepEqual([(await ask('WH01', 'SEA', 'material')).code, (await ask('WH01', 'SEA', 'material')).fixed], ['1500', true]);
+assert.deepEqual([(await ask('WH01', 'SEA', 'material')).leId, (await ask('WH01', 'SEA', 'material')).leName], ['LE01', 'Entity'], 'inventory setup opens for the warehouse legal entity');
 assert.equal((await ask('CC01', 'SEA', 'material')).code, '', 'a cost center without a store does not take the stock account');
 assert.equal((await ask('CC01', 'SEA', 'asset')).code, '1590');
 assert.equal((await ask('CC01', 'CLN', 'service')).code, '6200');

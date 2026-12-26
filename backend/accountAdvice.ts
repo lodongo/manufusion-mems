@@ -12,7 +12,7 @@ import { resolveAccountRule } from './finAccountRules';
 
 export type AccountBasis = 'finance' | 'previous' | '';
 /** `fixed`: receipts post there whatever is chosen. `open`: how many accounts a person could choose from. */
-export interface AccountAdvice { code: string; name: string; basis: AccountBasis; why: string; fixed?: boolean; open?: number }
+export interface AccountAdvice { code: string; name: string; basis: AccountBasis; why: string; fixed?: boolean; open?: number; leId?: string; leCode?: string; leName?: string }
 const NONE: AccountAdvice = { code: '', name: '', basis: '', why: '' };
 
 /** The account Finance approved for this category and cost center, or none. */
@@ -35,7 +35,7 @@ export async function adviseAccount(orgId: string, q: { costCenterId: string; ca
     if (!q.costCenterId || !q.categoryCode) return NONE;
     const { le, accounts } = q.workOrder ? await workOrderChart(orgId, [q.costCenterId]) : await choosableAccounts(orgId, q.costCenterId, q.categoryCode), by = new Map(accounts.map((a) => [a.code, a.name])), map = await mappingOf(orgId, le.id), open = accounts.length;
     const fixed = q.type && !q.workOrder ? await receiptAccount(orgId, { costCenterId: q.costCenterId, type: q.type, categoryCode: q.categoryCode }, map) : '';
-    if (fixed) return { code: fixed, name: (await chartOf(orgId, le.id)).get(fixed)?.name ?? '', basis: 'finance', fixed: true, open, why: q.type === 'asset' ? 'Account for received assets, set by Finance.' : 'Stock account, set by Finance.' };
+    if (fixed) return { code: fixed, name: (await chartOf(orgId, le.id)).get(fixed)?.name ?? '', basis: 'finance', fixed: true, open, leId: le.id, leCode: le.code, leName: le.name, why: q.type === 'asset' ? 'Account for received assets, set by Finance.' : 'Stock account, set by Finance.' };
     const rule = financeAccount(map, q.categoryCode, q.costCenterId);
     if (rule && by.has(rule)) return { code: rule, name: by.get(rule)!, basis: 'finance', open, why: 'Set by Finance for this category.' };
     if (q.previous !== false) {

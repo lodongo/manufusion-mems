@@ -1,0 +1,34 @@
+name: Inventory account browser verification (temporary)
+on:
+  pull_request:
+    branches: [develop]
+permissions:
+  contents: read
+jobs:
+  inventory-account-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      VITE_FIREBASE_API_KEY: fixture-api-key-not-a-secret
+      VITE_FIREBASE_PROJECT_ID: mems-interface-fixture
+      VITE_FIREBASE_APP_ID: fixture-app-id
+      VITE_FIREBASE_AUTH_DOMAIN: mems-interface-fixture.invalid
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Check inventory account with fictional data
+        run: |
+          npm run dev -- --host 127.0.0.1 --port 4173 --strictPort >"$RUNNER_TEMP/inventory-browser-vite.log" 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true; cat "$RUNNER_TEMP/inventory-browser-vite.log"' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/tests/browser/requirement-item-fixture.html >/dev/null; then break; fi
+            sleep 1
+          done
+          node tests/browser/requirement-item-acceptance.mjs
