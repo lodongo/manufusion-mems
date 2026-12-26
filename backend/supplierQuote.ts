@@ -193,6 +193,7 @@ export const supplierQuoteRoutes = {
                 buyer: orgName(x.org), supplier: str(x.vendor.data.legalName), number: str(d.number), closingAt: str(review.closingAt), closed: closingPassed(d), sealed: review.sealed === true,
                 currencies: rates.list.length ? rates.list : [{ code: str(x.org.data.currencyCode), name: '' }], currency: str(x.vendor.data.currencyCode) || str(x.org.data.currencyCode), validityDays: await validityAsked(x.orgId),
                 paymentTerms: terms.map((t) => ({ code: t.code, label: t.label })), incoterms: incoterms.map((t) => ({ code: t.code, label: t.label })), chargeTypes: CHARGE_TYPES, maxFiles: MAX_FILES,
+                documents: objs(d.documents).map((x) => ({ id: str(x.id), name: str(x.name) })),
                 messages: forSupplier(await messagesOf(x.orgId, x.caseId), x.vendorId), questionsUntil: new Date((Date.parse(str(review.closingAt)) || 0) - (Number(o(d.rfp).questionDays) || 0) * 86_400_000).toISOString(),
                 documentNeeded: (await getAuthority(x.orgId, await entityOfLines(x.orgId, objs(d.lines)))).sourcing[0]?.document === true,
                 rfp: objs(o(d.rfp).criteria).length ? { criteria: objs(o(d.rfp).criteria).map((c) => ({ code: str(c.code), label: str(c.label), weight: Number(c.weight) || 0 })), techWeight: Number(o(d.rfp).techWeight) || 0, passMark: Number(o(d.rfp).passMark) || 0, technical: await technicalOf(x) } : null,
@@ -201,6 +202,17 @@ export const supplierQuoteRoutes = {
                 lines: objs(d.lines).map((l) => ({ no: Number(l.no), item: str(l.itemName) || str(l.requirement), description: str(l.requirement), quantity: Number(l.quantity) || 0, unit: str(l.unit), dateRequired: str(l.dateRequired), service: str(l.type) === 'service', full: str(l.partRule) === 'none' })),
                 quote: saved ? { ...saved, attachments: objs(saved.attachments).map((a) => ({ id: str(a.id), name: str(a.name) })) } : null,
             };
+        }),
+    ],
+    // The specification and drawings that the project gave to every supplier.
+    'POST /api/supplier/quote/document': [
+        publicRoute(async (body, meta) => {
+            const x = await session(body, meta), f = objs(x.kase.data.documents).find((y) => str(y.id) === str(body.documentId));
+            await rateLimit('supplier-quote-document', x.id, 120, 3600);
+            const file = f ? await getDoc(`organizations/${x.orgId}/procurement_requirements/${str(x.kase.data.requirementId)}/attachments/${str(f.id)}`) : null;
+            if (!file) throw new HttpError(404, 'Document not found.');
+            await log(x, meta, 'document', `Opened ${str(file.data.name)}`);
+            return { name: str(file.data.name), type: str(file.data.type), data: str(file.data.data) };
         }),
     ],
     'POST /api/supplier/quote/save': [

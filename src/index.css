@@ -30,6 +30,10 @@ html[data-mems-appearance='light'] .mems-organization-ui .text-slate-500 {
 html[data-mems-appearance='light'] .mems-organization-ui .text-white:not(.text-onbrand) {
     color: rgb(var(--c-ink));
 }
+html[data-mems-appearance='light'] .mems-organization-ui .text-amber-300,
+html[data-mems-appearance='light'] .mems-organization-ui .text-amber-400 {
+    color: #92400e;
+}
 html[data-mems-appearance='light'] .mems-organization-ui input.bg-slate-950,
 html[data-mems-appearance='light'] .mems-organization-ui select.bg-slate-950,
 html[data-mems-appearance='light'] .mems-organization-ui textarea.bg-slate-950 {

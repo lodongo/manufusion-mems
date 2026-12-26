@@ -7,7 +7,7 @@ test('every Asset Management menu item is its own submodule and the grouped subm
     assert.equal(new Set(ASSET_SUBMODULES.map(s => s.path)).size, 12);
     for (const old of ['asset_plan_acquire','asset_register_operate','asset_value_review','asset_retire_dispose','asset_governance'])
         assert.ok(!ASSET_SUBMODULES.some(s => s.path === old), old+' must not be a submodule');
-    assert.deepEqual(ASSET_SUBMODULES.slice(0,5).map(s => s.label), ['Asset Lifecycle Dashboard','Asset Strategy & Planning','Asset Acquisition','Assets Received','Installation & Commissioning']);
+    assert.deepEqual(ASSET_SUBMODULES.slice(0,5).map(s => s.label), ['Asset Lifecycle Dashboard','Asset Strategy & Planning','Planned Assets','Assets Received','Installation & Commissioning']);
 });
 
 test('existing register screens keep their routes; planned workspaces are separate', () => {

@@ -35,7 +35,7 @@ const day = () => nowIso().slice(0, 10);
 const nameOf = (ctx: OrgContext) => [str(ctx.me.data.firstName), str(ctx.me.data.lastName)].filter(Boolean).join(' ') || str(ctx.me.data.email);
 const PLACED = ['open', 'sent', 'partial', 'full', 'completed', 'closed'];
 const DEAD = ['draft', 'cancelled', 'rejected', 'discarded'];
-export interface Investment { kind: 'asset' | 'project'; id: string; name: string; wbs?: string; wbsName?: string; form?: string; method?: string; completion?: string }
+export interface Investment { kind: 'asset' | 'project' | 'study'; id: string; package?: string; lot?: number; turnkey?: boolean; name: string; wbs?: string; wbsName?: string; form?: string; method?: string; completion?: string }
 
 /** Checks the lines a person plans to buy for an investment, exactly like a purchase requirement. */
 export async function planLines(ctx: OrgContext, raw: unknown, nodeId: string, limit: number, kinds: string[]): Promise<Obj[]> {
@@ -56,19 +56,20 @@ export async function planLines(ctx: OrgContext, raw: unknown, nodeId: string, l
 }
 
 /** Raises the requirement of an approved investment. It needs no second approval, because its budget was approved. */
-export async function raiseForInvestment(ctx: OrgContext, inv: Investment, lines: Obj[], requester: Doc, approvedBy: { uid: string; name: string }): Promise<string> {
+export async function raiseForInvestment(ctx: OrgContext, inv: Investment, lines: Obj[], requester: Doc, approvedBy: { uid: string; name: string }, more: { parent?: Obj; rfp?: Obj; files?: Array<{ name: string; type: string; data: string }>; packageLot?: string } = {}): Promise<string> {
     requireProcurement(ctx);
     const at = nowIso(), id = `REQ${String(await nextOrgCounter(ctx.orgId, 'requirementSeq')).padStart(9, '0')}`, by = [str(requester.data.firstName), str(requester.data.lastName)].filter(Boolean).join(' ') || str(requester.data.email);
     const data: Obj = {
-        number: id, title: inv.name.slice(0, 120), status: 'approved', approvalMode: 'investment', source: inv.kind, investment: inv, requesterUid: requester.id, requesterName: by, requesterEmail: str(requester.data.email),
-        lines: lines.map((l) => ({ ...l, investment: inv, dateRequired: str(l.dateRequired) < day() ? day() : str(l.dateRequired) })), attachments: [], attachmentSeq: 0, approvedBy: approvedBy.uid, approvedAt: at, submittedAt: at, createdAt: at, updatedAt: at, version: 1,
+        number: id, title: inv.name.slice(0, 120), status: 'approved', approvalMode: 'investment', source: inv.kind === 'study' ? 'project' : inv.kind, ...(more.rfp ? { rfpDraft: more.rfp } : {}), ...(more.packageLot ? { packageLot: more.packageLot } : {}), investment: inv, requesterUid: requester.id, requesterName: by, requesterEmail: str(requester.data.email),
+        lines: lines.map(({ assetTags, ...l }) => ({ ...l, investment: Array.isArray(assetTags) && assetTags.length ? { ...inv, assets: assetTags } : inv, dateRequired: str(l.dateRequired) < day() ? day() : str(l.dateRequired) })), attachments: (more.files ?? []).map((f, i) => ({ id: `${id}_${i + 1}`, name: f.name, type: f.type, lineNo: null, size: Math.round((f.data.length * 3) / 4), uploadedAt: at, uploadedBy: by })), attachmentSeq: more.files?.length ?? 0, approvedBy: approvedBy.uid, approvedAt: at, submittedAt: at, createdAt: at, updatedAt: at, version: 1,
         history: [{ at, by: 'mems', byName: 'MEMS', action: 'raised from an approved investment', note: `${inv.id}, approved by ${approvedBy.name}`, from: '', to: 'approved' }],
     };
-    Object.assign(data, testMark(ctx, true));
+    Object.assign(data, more.parent ? testMark(ctx, false, more.parent) : testMark(ctx, true));
     const r = isTest(data) ? { writes: [], note: {} as Record<string, never> } : await requirementReserve(ctx.orgId, id, data, str(ctx.org.data.currencyCode));
     data.budgetReserve = r.note[id] ?? null;
+    for (const [i, f] of (more.files ?? []).entries()) await writeDoc(`${requirementsPath(ctx.orgId)}/${id}/attachments/${id}_${i + 1}`, { name: f.name, type: f.type, data: f.data, lineNo: null, uploadedBy: requester.id, uploadedAt: at }, { exists: false });
     await commit([...r.writes, { path: `${requirementsPath(ctx.orgId)}/${id}`, fields: data as Write['fields'], exists: false }]);
-    await record(ctx, 'org.procurement.req.investment.raise', id, `${inv.kind === 'project' ? 'Project' : 'Acquisition'} ${inv.id}, ${lines.length} item(s)`);
+    await record(ctx, 'org.procurement.req.investment.raise', id, `${inv.kind === 'project' ? 'Project' : inv.kind === 'study' ? 'Study for' : 'Acquisition'} ${inv.id}, ${lines.length} item(s)`);
     return id;
 }
 
@@ -167,7 +168,7 @@ export const investmentRoutes = {
             for (const g of receiptsOf(orders)) {
                 if (!(await allowedAt(ctx, ['AST.view'], g.costCenterId, 'read'))) continue;
                 const d = by.get(g.id) ?? {}, tags = objs(d.tags), cap = o(d.capital), turn = capitalTurn(ctx, cap), u = units.get(g.costCenterId);
-                rows.push({ ...g, costCenterName: u ? `${u.code} ${u.name}`.trim() : g.costCenterName, value: money ? g.value : null, baseValue: money ? g.baseValue : null, investment: str(g.investment.id), tags: tags.map((t) => ({ tag: str(t.tag), name: str(t.name) })), missing: Math.max(0, g.units - tags.length),
+                rows.push({ ...g, costCenterName: u ? `${u.code} ${u.name}`.trim() : g.costCenterName, value: money ? g.value : null, baseValue: money ? g.baseValue : null, investment: str(g.investment.id), tags: tags.map((t) => ({ tag: str(t.tag), name: str(t.name) })), missing: Math.max(0, g.units - tags.length), planned: (Array.isArray(g.investment.assets) ? (g.investment.assets as unknown[]).map(str) : []).filter((t) => !tags.some((x) => str(x.tag) === t)),
                     capital: str(cap.status) ? { status: str(cap.status), amount: money ? Number(cap.amount) || 0 : null, waitingFor: turn.step ? `${turn.step.level} ${turn.step.positionTitle}` : '', journalId: str(cap.journalId), note: str(cap.note), returnReason: str(cap.returnReason), inService: str(cap.inService), life: Number(cap.life) || 0 } : null,
                     status: g.test ? 'Test purchase, no asset record' : str(cap.status) === 'posted' ? 'Capitalized' : str(cap.status) === 'pending_approval' ? 'Capitalization waits for approval' : tags.length >= g.units ? 'Registered, to capitalize' : tags.length ? 'Partly registered' : 'To register',
                     can: { register: !g.test && tags.length < g.units && can(ctx, 'AST.create'), capitalize: !g.test && tags.length >= g.units && can(ctx, 'AST.value.manage') && !['pending_approval', 'posted'].includes(str(cap.status)), decide: !g.test && turn.ok }, why: turn.why });
@@ -198,7 +199,10 @@ export const investmentRoutes = {
             if (!(await write(hold, doc))) throw new HttpError(409, 'Someone else is registering this receipt. Open it again.');
             let problem: unknown = null;
             try {
-                for (let i = 0; i < count; i++) {
+                // An asset planned for the project keeps its number and its specification.
+                const planned = (Array.isArray(got.investment.assets) ? (got.investment.assets as unknown[]).map(str) : []).filter((t) => !tags.some((x) => str(x.tag) === t));
+                if (planned.length) for (const t of await (await import('./prjPackages')).takePlanned(ctx.orgId, planned, count, { orderId: got.poId, receipt: got.recNo, line: got.lineNo, supplier: got.vendorName, receivedOn: got.date, investment: str(got.investment.id) }, { uid: ctx.uid, name: nameOf(ctx) })) made.push({ ...t, at: nowIso(), by: ctx.uid, byName: nameOf(ctx) });
+                for (let i = made.length; i < count; i++) {
                     const name = `${str(ctx.body.name).trim() || got.item}${got.units > 1 ? ` ${tags.length + i + 1}` : ''}`.slice(0, 80);
                     const a = await runAs(ctx, assetRoutes['POST /api/org/assets/save'], { nodeId: str(ctx.body.nodeId) || got.costCenterId, classCode: str(ctx.body.classCode), name, description: `Received on ${got.recNo} from ${got.vendorName}, order ${got.poId}`.slice(0, 500), attributes: o(ctx.body.attributes) });
                     const path = `organizations/${ctx.orgId}/assets/${str(a.tag)}`, ad = await getDoc(path);
