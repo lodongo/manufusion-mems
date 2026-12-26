@@ -433,7 +433,7 @@ export async function sweepAll(deadline: number, cursor: string) {
 const taskOut = (d: Doc, env?: { names: Map<string, string> }) => {
     const t = d.data as TaskDoc;
     return {
-        id: d.id, adapter: t.adapter, module: t.module, label: t.label, ref: t.ref, title: t.title, stage: t.stageLabel, link: t.link, linkLabel: t.linkLabel,
+        id: d.id, adapter: t.adapter, refId: t.refId, module: t.module, label: t.label, ref: t.ref, title: t.title, stage: t.stageLabel, link: t.link, linkLabel: t.linkLabel,
         status: t.status, createdAt: t.createdAt, closedAt: t.closedAt, outcome: t.outcome, testMode: t.testMode === true,
         recipients: (t.recipients ?? []).map((u) => ({ uid: u, name: env?.names.get(u) ?? '', withdrawn: (t.withdrawn ?? []).includes(u) })),
         intended: (t.intended ?? []).map((u) => ({ uid: u, name: env?.names.get(u) ?? '' })),

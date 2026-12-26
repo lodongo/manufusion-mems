@@ -11,7 +11,7 @@ import { unitOf } from '../src/shared/unitRules';
 // Every material that is bought is in the master data, and is received as that same material.
 //
 //   technical attributes filled in  ->  compared with every registered material of the same catalogue entry
-//   99% or more the same            ->  that material is used; there is no other choice
+//   more than 99% the same          ->  that material is used; there is no other choice
 //   less                            ->  a new material is requested (PRC-001); a warehouse that does not hold the material
 //                                       yet needs an extension (PRC-002). The purchase waits for the approval.
 //
@@ -45,7 +45,7 @@ export function valueText(v: unknown): string {
 export function agreement(a: Obj, b: Obj): { score: number; differ: string[] } {
     const keys = Array.from(new Set([...Object.keys(a), ...Object.keys(b)])).filter((k) => valueText(a[k]) || valueText(b[k]));
     const differ = keys.filter((k) => valueText(a[k]) !== valueText(b[k]));
-    return { score: keys.length ? Math.floor((1000 * (keys.length - differ.length)) / keys.length) / 10 : 100, differ };
+    return { score: keys.length ? (100 * (keys.length - differ.length)) / keys.length : 0, differ };
 }
 
 export interface Master { materials: Doc[]; exts: Doc[]; warehouses: Map<string, Doc> }
@@ -64,7 +64,7 @@ export function hitsFor(master: Master, itemCode: string, attributes: Obj, wareh
             const a = agreement(attributes, o(m.data.attributes));
             return { id: m.id, number: str(m.data.materialNumber), name: str(m.data.name) || str(m.data.shortText), state: isPublished(m) ? 'registered' : 'waiting', score: a.score, stocked: !!warehouseId && isPublished(m) && linkedTo(m, warehouseId, master.exts), differ: a.differ };
         })
-        .sort((x, y) => Number(y.score >= SAME) - Number(x.score >= SAME) || Number(y.state === 'registered') - Number(x.state === 'registered') || Number(y.stocked) - Number(x.stocked) || y.score - x.score || x.id.localeCompare(y.id));
+        .sort((x, y) => Number(y.score > SAME) - Number(x.score > SAME) || Number(y.state === 'registered') - Number(x.state === 'registered') || Number(y.stocked) - Number(x.stocked) || y.score - x.score || x.id.localeCompare(y.id));
 }
 const attributesReady = (l: Obj) => objs(l.requiredAttrs).every((a) => valueText(o(l.attributes)[str(a.code)]) !== '');
 const openExtension = (master: Master, materialId: string, warehouseId: string) => master.exts.find((e) => str(e.data.sourceId) === materialId && str(e.data.warehouseId) === warehouseId && !ENDED.includes(str(e.data.status)));
@@ -76,7 +76,7 @@ export function settleLine(master: Master, l: Obj): Obj {
     let m: Doc | null = null;
     if (str(l.source) === 'catalogue') {
         const hit = str(l.itemCode) && attributesReady(l) ? hitsFor(master, str(l.itemCode), o(l.attributes), wh)[0] : undefined;
-        if (hit && hit.score >= SAME) {
+        if (hit && hit.score > SAME) {
             if (hit.state === 'registered') m = master.materials.find((x) => x.id === hit.id) ?? null;
             else next.masterWait = { kind: 'creation', id: hit.id, number: '' };
         }
@@ -131,7 +131,10 @@ export async function requestNewMaterial(ctx: OrgContext, a: NewMaterial): Promi
     return withLock(ctx.orgId, `material_request_${a.itemCode.replace(/[^A-Za-z0-9_-]/g, '_')}`, async () => {
         const { createMaterialDraft, submitMaterialDraft } = await import('./procurement');
         const master = await loadMaster(ctx.orgId), hit = hitsFor(master, a.itemCode, a.attributes, a.warehouseId)[0];
-        if (hit && hit.score >= SAME) return { id: hit.id, state: hit.state };
+        if (hit && hit.score > SAME) return { id: hit.id, state: hit.state };
+        // Repeating the same request with no comparable attributes does not create a second approval.
+        const pending = master.materials.find(m => str(m.data.materialCode) === a.itemCode && str(m.data.status) === 'pending_approval' && str(m.data.requestedFrom) === a.from && Object.keys(a.attributes).length === 0 && Object.keys(o(m.data.attributes)).length === 0);
+        if (pending) return { id: pending.id, state: 'waiting' };
         const attributes = Object.fromEntries(Object.entries(a.attributes).map(([k, v]) => [k, Array.isArray(v) ? v.map(str).join(',') : str(v).trim()]).filter(([, v]) => v));
         // A request the approvers returned is corrected and sent again under its own number.
         const mine = master.materials.find((m) => str(m.data.materialCode) === a.itemCode && str(m.data.status) === 'draft' && str(m.data.createdBy) === ctx.uid && str(m.data.requestedFrom) === a.from);
@@ -172,6 +175,6 @@ export function materialOfLine(master: Master, line: Obj, requirementLine: Obj |
     const spec = str(requirementLine?.source) === 'catalogue' && str(requirementLine?.itemCode) && attributesReady(requirementLine!) ? requirementLine! : null;
     if (!spec) return none('This line was ordered without a material number. The buyer names the registered material first.', { fix: 'identify' });
     const hit = hitsFor(master, str(spec.itemCode), o(spec.attributes), warehouseId)[0];
-    if (hit && hit.score >= SAME) return hit.state === 'registered' ? place(master.materials.find((m) => m.id === hit.id)!) : none(`The new material ${hit.id} waits for approval.`, { waiting: hit.id });
+    if (hit && hit.score > SAME) return hit.state === 'registered' ? place(master.materials.find((m) => m.id === hit.id)!) : none(`The new material ${hit.id} waits for approval.`, { waiting: hit.id });
     return none('No registered material has this specification. It must be created and approved first.', { fix: 'create', spec });
 }

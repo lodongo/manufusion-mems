@@ -169,6 +169,11 @@ interface PoRow {
     currency: string;
     total: number | null;
     baseTotal: number | null;
+    lineCount?: number;
+    categories?: string;
+    subcategories?: string;
+    totalCost?: number | null;
+    validationResult?: string;
     baseNumber: string;
     ver: number;
     poType: string;
@@ -657,6 +662,11 @@ function Consolidate({ id, lines, onDone }: { id: string; lines: Line[]; onDone:
 const PO_COLUMNS: Array<Column<PoRow>> = [
     { key: 'number', label: 'Order', value: (r) => r.number, render: (r) => <span className='font-mono text-xs'>{r.number}</span> },
     { key: 'status', label: 'Status', value: (r) => r.statusLabel, render: (r) => <Badge tone={poTone(r.status)}>{r.statusLabel}</Badge> },
+    { key: 'lines', label: 'Lines', type: 'number', value: (r) => r.lineCount ?? 0 },
+    { key: 'categories', label: 'Category', value: (r) => r.categories || '' },
+    { key: 'subcategories', label: 'Subcategory', value: (r) => r.subcategories || '' },
+    { key: 'validation', label: 'Validation', value: (r) => r.validationResult || 'Not checked' },
+    { key: 'decision', label: 'Decision', value: (r) => r.canApprove ? 'Approve or reject' : '', render: (r) => r.canApprove ? <div className='flex gap-2'><button type='button' className='min-h-11 text-brand' onClick={(e) => { e.stopPropagation(); navigate(`${PO_BASE}/${r.id}/approve`); }}>Approve</button><button type='button' className='min-h-11 text-danger' onClick={(e) => { e.stopPropagation(); navigate(`${PO_BASE}/${r.id}/reject`); }}>Reject</button></div> : null },
     { key: 'sync', label: 'Supplier has', value: (r) => r.supplier.label, render: (r) => (r.supplier.label ? <Badge tone={r.supplier.state === 'confirmed' ? 'brand' : r.supplier.state === 'behind' ? 'danger' : 'warn'}>{r.supplier.label}</Badge> : '') },
     { key: 'prices', label: 'Prices end', type: 'date', value: (r) => r.pricesEnd, render: (r) => (r.pricesEnd ? <span className={r.expired ? 'font-semibold text-red-400' : ''}>{r.pricesEnd}</span> : '') },
     { key: 'ack', label: 'Supplier acknowledged', value: (r) => (r.acknowledged ? 'Yes' : ['sent', 'partial'].includes(r.status) ? 'Not yet' : ''), render: (r) => (r.acknowledged ? <Badge tone='brand'>Acknowledged</Badge> : ['sent', 'partial'].includes(r.status) ? <Badge tone='warn'>Not yet</Badge> : '') },
@@ -666,7 +676,7 @@ const PO_COLUMNS: Array<Column<PoRow>> = [
     { key: 'method', label: 'Bought by', value: (r) => r.buy.method, hidden: true },
     { key: 'test', label: 'Test', value: (r) => (r.test ? 'TEST' : ''), render: (r) => (r.test ? <Badge tone='danger'>TEST</Badge> : ''), hidden: true },
     { key: 'vendor', label: 'Vendor', value: (r) => r.vendorName },
-    { key: 'total', label: 'Value', type: 'number', value: (r) => r.total, render: (r) => money(r.total, r.currency) },
+    { key: 'total', label: 'Total cost', type: 'number', value: (r) => r.totalCost ?? null, render: (r) => r.totalCost === null || r.totalCost === undefined ? 'Restricted' : money(r.totalCost, r.currency) },
     { key: 'base', label: 'Value (org currency)', type: 'number', value: (r) => r.baseTotal },
     { key: 'owner', label: 'Owner', value: (r) => r.ownerName },
     { key: 'age', label: 'Age (days)', type: 'number', value: (r) => r.ageDays },
@@ -768,7 +778,7 @@ function OrderList() {
                     <FinanceSettings onDone={setNotice} />
                 </>
             )}
-            <RichTable id='prc.orders' title={views.find(v=>v.value===view)?.label??'Purchase orders'} mobileRecordFields={['number','vendor','status','total','wait','ack']} columns={PO_COLUMNS} rows={data.rows} rowKey={(r) => r.id} onRowClick={(r) => navigate(`${PO_BASE}/${r.id}`)} empty='No orders here.' fileName='purchase-orders' height={showNew||showSettings?'h-[calc(100dvh-18rem)]':'flex-1 min-h-[16rem]'} rowClassName={(r) => (r.expired ? 'bg-red-500/10' : r.overdue ? 'bg-amber-500/10' : r.acknowledged ? 'bg-emerald-500/10' : '')} menuTitle='Purchase order tools' menuTop={close=><div className='space-y-1'>
+            <RichTable id='prc.orders' title={views.find(v=>v.value===view)?.label??'Purchase orders'} mobileRecordFields={['number','vendor','status','lines','categories','subcategories','total','validation','wait','decision']} columns={PO_COLUMNS} rows={data.rows} rowKey={(r) => r.id} onRowClick={(r) => navigate(`${PO_BASE}/${r.id}`)} empty='No orders here.' fileName='purchase-orders' height={showNew||showSettings?'h-[calc(100dvh-18rem)]':'flex-1 min-h-[16rem]'} rowClassName={(r) => (r.expired ? 'bg-red-500/10' : r.overdue ? 'bg-amber-500/10' : r.acknowledged ? 'bg-emerald-500/10' : '')} menuTitle='Purchase order tools' menuTop={close=><div className='space-y-1'>
                 <p className='px-2 text-xs font-semibold text-muted'>Order workspace</p>
                 <button type='button' onClick={()=>{close();navigate('organization_home/procurement_dashboard');}} className='flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm text-ink hover:bg-page'><BarChart3 className='h-5 w-5 text-brand'/>Procurement dashboard</button>
                 {options.data?.can.journals&&<button type='button' onClick={()=>{close();navigate('organization_home/finance_journals');}} className='flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm text-ink hover:bg-page'><BookOpen className='h-5 w-5 text-brand'/>Journals</button>}
@@ -1169,9 +1179,9 @@ function Milestones({ poId, line, onDone }: { poId: string; line: Line; onDone: 
     );
 }
 
-function OrderDetail({ id }: { id: string }) {
+function OrderDetail({ id, initialAction }: { id: string; initialAction?: 'approve' | 'reject' }) {
     const { data, setData, error, loading, reload } = useLoad(() => callBackend<PoFull>(`${API}/orders/get`, { id }), [id]);
-    const [tab, setTab] = useState<Tab>(() => restoredTableTab<Tab>(['overview','consolidate','validation','approval','deliveries','deliverydash','quotes','trace','history'], 'overview'));
+    const [tab, setTab] = useState<Tab>(() => initialAction ? 'approval' : restoredTableTab<Tab>(['overview','consolidate','validation','approval','deliveries','deliverydash','quotes','trace','history'], 'overview'));
     const [buyType, setBuyType] = useState(false);
     const [notice, setNotice] = useState('');
     const [noticeTone, setNoticeTone] = useState<'success' | 'warn'>('success');
@@ -1186,7 +1196,9 @@ function OrderDetail({ id }: { id: string }) {
     const lines = useMemo(() => data?.lines ?? [], [data]);
     // One tap: the checks run, and when nothing fails the order goes on to confirmation.
     const [submitNext, setSubmitNext] = useState(false), onward = useRef<() => void>(() => undefined);
+    const quickStarted = useRef(false), quickAction = useRef<() => void>(() => undefined);
     useEffect(() => { if (submitNext && data?.can.confirm) { setSubmitNext(false); onward.current(); } }, [submitNext, data]);
+    useEffect(() => { if (initialAction && data && !quickStarted.current) { quickStarted.current = true; quickAction.current(); } }, [initialAction, data]);
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Order not found.'}</Alert>;
     const po = data;
@@ -1265,6 +1277,7 @@ function OrderDetail({ id }: { id: string }) {
     );
     const withReason = (title: string, path: string, label: string, message: string, ok: string, danger = false) =>
         confirm.ask({ title, message, confirmLabel: label, tone: danger ? 'danger' : 'primary', reason: { label: 'Reason', minLength: 10, placeholder: 'Say why' } }, async (reason) => call(path, { reason }, ok));
+    quickAction.current = () => { if (!c.approve) return; if (initialAction === 'approve') setInterestOpen(true); else if (initialAction === 'reject') withReason(`Reject ${po.number}`, 'reject', 'Reject', 'The order is closed for good with your reason, and its requisitions become available again.', 'Order rejected.', true); };
     // Return, amend: the server makes a new version and we move to it.
     const toNewVersion = (title: string, path: string, label: string, message: string, minLength: number) =>
         confirm.ask({ title, message, confirmLabel: label, reason: { label: 'Reason', minLength, placeholder: 'Say why' } }, async (reason) => {
@@ -1531,7 +1544,7 @@ function OrderDetail({ id }: { id: string }) {
     );
 }
 
-export default function PurchaseOrders({ kind, id }: { kind: 'requisitions' | 'orders'; id?: string }) {
+export default function PurchaseOrders({ kind, id, initialAction }: { kind: 'requisitions' | 'orders'; id?: string; initialAction?: 'approve' | 'reject' }) {
     if (kind === 'requisitions') return id && RQ_ID.test(id) ? <RequisitionDetail id={id} /> : <RequisitionList />;
-    return id && PO_ID.test(id) ? <OrderDetail id={id} /> : <OrderList />;
+    return id && PO_ID.test(id) ? <OrderDetail key={`${id}-${initialAction || ''}`} id={id} initialAction={initialAction} /> : <OrderList />;
 }

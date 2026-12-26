@@ -5,13 +5,14 @@ import { RecordCards } from '../components/RecordRefs';
 import { plainRefs } from '../lib/recordRefs';
 import { navigate } from '../lib/route';
 import { appPrompt } from '../components/dialogs';
+import { PoFactsSummary, usePoListFacts } from './PoListFacts';
 
 interface Assignment {uid:string;decision:string;status:string;reviewNote:string;updatedAt:string;acknowledgedAt:string;acknowledgementNote?:string;progressNotes:Array<{note:string;at:string;by:string}>;}
 export interface HubAction {
     id:string;source:string;sourceId:string;roomId:string;title:string;description:string;header?:string;body?:string;
     deadline:string;requesterUid:string;recipientUids:string[];assignments:Assignment[];
     canceled:boolean;createdAt:string;mailThreadId:string;mailSubject:string;
-    workflowStatus?:string;workflowLink?:string;workflowLinkLabel?:string;workflowModule?:string;workflowStage?:string;workflowOutcome?:string;
+    referenceId?:string;workflowStatus?:string;workflowLink?:string;workflowLinkLabel?:string;workflowModule?:string;workflowStage?:string;workflowOutcome?:string;
 }
 const actionLabel=(a:HubAction,me:string,mode:'mine'|'sent')=>{
     if(mode==='sent')return a.recipientUids.length+' assignee'+(a.recipientUids.length===1?'':'s');
@@ -34,6 +35,7 @@ export default function UnifiedActions({uid,mode='mine',sourceFilter=''}:{uid:st
     const [note,setNote]=useState('');
     const [statusDraft,setStatusDraft]=useState<Record<string,'open'|'closed'>>({});
     const [filter,setFilter]=useState<'active'|'all'|'closed'>('active');
+    const poFacts=usePoListFacts(actions.some(a=>a.source==='workflow'&&a.workflowLink==='procurement_orders'));
     const reload=useCallback(async()=>{
         try{
             const r=await callBackend<{actions:HubAction[]}>(mode==='mine'?'/api/org/actions/list':'/api/org/actions/sent');
@@ -70,6 +72,7 @@ export default function UnifiedActions({uid,mode='mine',sourceFilter=''}:{uid:st
             const expanded=open===a.id;
             const overdue=!!a.deadline&&a.deadline<dueToday&&mode==='mine'&&mine?.status!=='closed'&&!mine?.acknowledgedAt;
             const completed=a.assignments.filter(x=>!!x.acknowledgedAt).length;
+            const po=a.source==='workflow'&&a.workflowLink==='procurement_orders' ? poFacts.get(a.referenceId||'') : undefined;
             return <article key={a.id} className='overflow-hidden rounded-xl border border-line bg-panel'>
                 <button type='button' onClick={()=>{setOpen(expanded?'':a.id);setNote('');setStatusDraft(s=>({...s,[a.id]:mine?.status==='closed'?'closed':'open'}))}} className='flex min-h-20 w-full items-center gap-3 p-3 text-left'>
                     <span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand'><CheckCheck className='h-5 w-5'/></span>
@@ -79,6 +82,7 @@ export default function UnifiedActions({uid,mode='mine',sourceFilter=''}:{uid:st
                     {overdue&&<span className='rounded-full bg-red-600/10 px-2 py-1 text-[11px] font-bold text-red-500'>Overdue</span>}
                     {expanded?<ChevronUp className='h-4 w-4 text-brand'/>:<ChevronDown className='h-4 w-4 text-brand'/>}
                 </button>
+                {a.source==='workflow'&&a.workflowLink==='procurement_orders'&&<div className='border-t border-line px-3 py-2'><PoFactsSummary fact={po}/></div>}
                 {expanded&&<div className='space-y-3 border-t border-line p-3 text-xs'>
                     {(a.body||a.description)&&<p className='whitespace-pre-wrap text-sm text-ink'>{plainRefs(a.body||a.description||'')}</p>}
                     <p className='flex items-center gap-2 text-muted'><CalendarDays className='h-4 w-4'/> Deadline: {a.deadline||'Not specified'}</p>
@@ -87,7 +91,7 @@ export default function UnifiedActions({uid,mode='mine',sourceFilter=''}:{uid:st
                         <p className='font-semibold text-brand'>{actionLabel(a,uid,mode)}</p>
                         {a.workflowStage&&<p className='text-ink'>Your step: {a.workflowStage}</p>}
                         <p className='text-muted'>This action was sent by MEMS Workflow. It cannot be accepted, declined or closed here: it closes on its own when the step is completed in {a.workflowLinkLabel||'its module'}.</p>
-                        <button type='button' onClick={()=>navigate('organization_home/'+(a.workflowLink||'my_workflow'))} className='inline-flex min-h-11 items-center gap-1 rounded-lg bg-brand px-4 text-xs font-semibold text-onbrand'>Open {a.workflowLinkLabel||'the workflow'} <ArrowRight className='h-4 w-4'/></button>
+                        <button type='button' onClick={()=>navigate(po ? `organization_home/procurement_orders/${po.id}` : 'organization_home/'+(a.workflowLink||'my_workflow'))} className='inline-flex min-h-11 items-center gap-1 rounded-lg bg-brand px-4 text-xs font-semibold text-onbrand'>Open {a.workflowLinkLabel||'the workflow'} <ArrowRight className='h-4 w-4'/></button>
                     </div>:mode==='mine'&&mine?<>
                         <p className='font-semibold text-brand'>{actionLabel(a,uid,mode)}</p>
                         {mine.reviewNote&&<p className='rounded-lg bg-amber-500/10 p-2 text-amber-600'>{mine.reviewNote}</p>}

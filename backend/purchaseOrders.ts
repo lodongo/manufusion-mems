@@ -18,6 +18,7 @@ import { orgUsers, record } from './org';
 import { allowedNodeIds, nextOrgCounter } from './positions';
 import { col as structureCol } from './structure';
 import { can, requireProcurement, requirementsPath } from './procurementSetup';
+import { indexPoTasks, poListSummary } from './poListSummary';
 import { covers, deskScope, lineKeyOf, ownersOf, type DeskScope } from './buyerGroups';
 import { METHODS, buyingPolicy, getAuthority, resolveAuthority, type Authority } from './procurementPolicy';
 import { bankVerified, vendorsPath } from './vendors';
@@ -1730,7 +1731,9 @@ export const purchaseOrderRoutes = {
     'POST /api/org/procurement/orders/list': [
         orgRoute('org.procurement.orders.list', null, async (ctx) => {
             requireProcurement(ctx);
-            const [scope, units, vis, all] = await Promise.all([poScope(ctx), unitsOf(ctx.orgId), visibilityOf(ctx.orgId), listDocs(ordersPath(ctx.orgId))]);
+            const [scope, units, vis, all, tasks, users] = await Promise.all([poScope(ctx), unitsOf(ctx.orgId), visibilityOf(ctx.orgId), listDocs(ordersPath(ctx.orgId)), listDocs(`organizations/${ctx.orgId}/workflow_tasks`), orgUsers(ctx.orgId)]);
+            const names = new Map(users.map(u => [u.id, nameOfUser(u) || u.id]));
+            const tasksByOrder = indexPoTasks(tasks);
             const owned = ownedCostCenters(units, ctx.me);
             const newest = new Map<string, number>();
             for (const p of all) newest.set(baseOf(p.id), Math.max(newest.get(baseOf(p.id)) ?? 0, verOf(p.id)));
@@ -1752,7 +1755,7 @@ export const purchaseOrderRoutes = {
             const view = str(ctx.body.view) || 'all';
             if (!(view in views)) throw new HttpError(400, 'Choose a view.');
             return {
-                rows: views[view].sort((a, b) => b.p.id.localeCompare(a.p.id)).slice(0, 2000).map((x) => poRow(x.p.data, x.p.id, ctx, x.acc, sees(ctx, x.acc, vis, 'prices'))),
+                rows: views[view].sort((a, b) => b.p.id.localeCompare(a.p.id)).slice(0, 2000).map((x) => ({ ...poRow(x.p.data, x.p.id, ctx, x.acc, sees(ctx, x.acc, vis, 'prices')), ...poListSummary(x.p.data, x.p.id, sees(ctx, x.acc, vis, 'prices'), tasksByOrder.get(x.p.id), names) })),
                 counts: Object.fromEntries(Object.entries(views).map(([k, x]) => [k, x.length])),
             };
         }),

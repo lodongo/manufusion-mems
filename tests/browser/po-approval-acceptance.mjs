@@ -48,6 +48,22 @@ async function mock(page, po, events, gate, validation = { fails: 1, warns: 0, c
 
 const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
 try {
+    {
+        const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
+        const events = []; await mock(page, initial(true), events);
+        await page.goto('http://127.0.0.1:4173/tests/browser/po-approval-fixture.html?theme=daylight&action=approve');
+        await page.getByRole('dialog', { name: 'Declaration of interest' }).waitFor();
+        assert.equal(events.length, 0, 'the quick link opens the approval process without making a decision');
+        await page.close();
+    }
+    {
+        const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
+        const events = []; await mock(page, initial(true), events);
+        await page.goto('http://127.0.0.1:4173/tests/browser/po-approval-fixture.html?theme=daylight&action=reject');
+        await page.getByRole('dialog', { name: `Reject ${id}` }).waitFor();
+        assert.equal(events.length, 0, 'the reject shortcut opens the reason and confirmation without rejecting');
+        await page.close();
+    }
     for (const theme of ['daylight', 'emerald', 'ocean']) for (const width of [360, 390, 768, 1280, 1440]) {
         const page = await browser.newPage({ viewport: { width, height: 800 } });
         const errors = []; page.on('pageerror', e => errors.push(e.message));

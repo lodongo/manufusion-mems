@@ -16,6 +16,7 @@ import { Badge, Button, Spinner, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
 import { downloadDataUrl } from '../lib/xlsx';
 import { Screen, Segmented, messageOf, useConfirm } from '../components/screen';
+import { poFactColumns, usePoListFacts, type PoListFact } from './PoListFacts';
 
 // Vendors (VND + 6 digits). A vendor is registered as a draft, submitted, and approved by someone who did not create
 // or edit it. Classes (OEM, OCM, authorised distributor, general supplier ...), sourcing channels (single source, sole
@@ -829,9 +830,10 @@ const TABS = [
     { value: 'srm', label: 'Supplier evaluation' },
 ];
 const amount = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 2 });
-const ORDER_COLUMNS = (cur: string): Array<Column<OrderRow>> => [
+const ORDER_COLUMNS = (cur: string, facts: Map<string, PoListFact>): Array<Column<OrderRow>> => [
     { key: 'number', label: 'PO number', value: (r) => r.number, render: (r) => <span className='font-mono text-xs'>{r.number}</span> },
     { key: 'status', label: 'Stage', value: (r) => r.statusLabel },
+    ...poFactColumns<OrderRow>(r => facts.get(r.id) ?? facts.get(r.number)),
     { key: 'date', label: 'Date', type: 'date', value: (r) => r.date },
     { key: 'total', label: 'Order value', type: 'number', value: (r) => r.total, render: (r) => `${r.currency} ${amount(r.total)}` },
     { key: 'base', label: `Value (${cur})`, type: 'number', value: (r) => r.base },
@@ -878,6 +880,7 @@ function Orders({ id }: { id: string }) {
     const { data, error, loading } = useLoad(() => callBackend<OrdersOut>(`${API}/orders`, { id }), [id]);
     const [stage, setStage] = useState('all');
     const [year, setYear] = useState('');
+    const facts = usePoListFacts(!!data?.orders.length);
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load purchase orders.'}</Alert>;
     if (!data.allowed) return <Alert tone='info'>Purchase order values and payments are shown only to people who can view purchase orders.</Alert>;
@@ -903,7 +906,7 @@ function Orders({ id }: { id: string }) {
             </SelectField>
             <PeriodTable title='By month' rows={months} cur={cur} />
             <Segmented label='Stage' value={stage} options={[{ value: 'all', label: 'All', count: data.totals.count }, ...data.stages.map((s) => ({ value: s.key, label: s.label, count: s.count }))]} onChange={setStage} />
-            <RichTable id='prc.vendor.orders' title='Purchase orders' columns={ORDER_COLUMNS(cur)} rows={rows} rowKey={(r) => r.id} empty='No purchase orders at this stage.' fileName={`vendor-${id}-purchase-orders`} height='h-96' />
+            <RichTable id='prc.vendor.orders' title='Purchase orders' mobileRecordFields={['number','status','poLines','poCategory','poSubcategory','poCost','poValidation','poWaiting','poDecision']} columns={ORDER_COLUMNS(cur, facts)} rows={rows} rowKey={(r) => r.id} onRowClick={r => navigate(`organization_home/procurement_orders/${r.id}`)} empty='No purchase orders at this stage.' fileName={`vendor-${id}-purchase-orders`} height='h-96' />
         </div>
     );
 }

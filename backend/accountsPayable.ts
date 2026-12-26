@@ -4,13 +4,14 @@ import { needTestPurchase, testMark } from './testRecords';
 import { needClear } from './supplierScreening';
 import { HttpError, fieldEq, getDoc, listDocs, nowIso, runQuery, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
-import { record } from './org';
+import { orgUsers, record } from './org';
 import { bypass } from './testModeCore';
 import { getAuthority } from './procurementPolicy';
 import {
     approvalRoute, baseOf, ccOf, cleanText, DELIVERING, holdsStep, invoiceStatusOf, mutate, nameOfUser, o, objs, oneLine, ordersPath, outstanding, PLACED, recordDelivery, reqsPath, resolvePo, round, steps as stepsOf, today, type Step,
-    accessFlags, mayReceive, myPositions, ownedCostCenters, ownerOf, poScope, verOf,
+    accessFlags, approverCheck, mayReceive, myPositions, ownedCostCenters, ownerOf, poScope, sees, verOf, visibilityOf,
 } from './purchaseOrders';
+import { indexPoTasks, poListSummary } from './poListSummary';
 import { versionUnconfirmed } from '../src/shared/purchaseTiming';
 import { chartOf, checkChosenGl, entityOf, financeState, fxRate, leOf, mappingOf, nextCounter, permAt, post, roleAccount, scopeOf, unitsOf, withLock, type PostLine, type Unit } from './finCore';
 import { chargesTotal } from '../src/shared/procurementCharges';
@@ -496,7 +497,7 @@ function linesForWarehouses(po: Obj, whs: Array<{ id: string; leId: string; cate
 async function pendingFor(ctx: OrgContext) {
     const { units, list } = await receivingWarehouses(ctx);
     const allWh = new Set((await listDocs(`organizations/${ctx.orgId}/warehouses`)).map((w) => w.id));
-    const orders = (await listDocs(ordersPath(ctx.orgId))).filter((p) => PLACED.includes(str(p.data.status)));
+    const orders = (await listDocs(ordersPath(ctx.orgId))).filter((p) => PLACED.includes(str(p.data.status)) || str(p.data.status) === 'pending_approval');
     return { units, list, allWh, orders };
 }
 
@@ -507,6 +508,9 @@ export const apRoutes = {
     'POST /api/org/inventory/receipts/pending': [
         orgRoute('org.inventory.receipts.pending', 'INV.receive', async (ctx) => {
             const { units, list, allWh, orders } = await pendingFor(ctx);
+            const [scope, vis, tasks, users] = await Promise.all([poScope(ctx), visibilityOf(ctx.orgId), listDocs(`organizations/${ctx.orgId}/workflow_tasks`), orgUsers(ctx.orgId)]);
+            const owned = ownedCostCenters(units, ctx.me), tasksByOrder = indexPoTasks(tasks);
+            const names = new Map(users.map(u => [u.id, nameOfUser(u) || u.id]));
             const rows: Obj[] = [];
             for (const p of orders) {
                 const mine = linesForWarehouses(p.data, list, units, allWh);
@@ -516,10 +520,15 @@ export const apRoutes = {
                 const showDone = ctx.body.includeDone === true;
                 if (!pending.length && !showDone) continue;
                 const due = lines.map((l) => str(l.dateRequired)).filter(Boolean).sort()[0] ?? '';
+                const access = accessFlags(ctx, p.data, scope, owned);
+                const summary = poListSummary(access.any ? p.data : { ...p.data, lines }, p.id, access.any && sees(ctx, access, vis, 'prices'), tasksByOrder.get(p.id), names);
                 rows.push({
                     poId: p.id,
                     poNumber: str(p.data.number) || p.id,
                     vendorName: str(p.data.vendorName),
+                    ...summary,
+                    currency: str(p.data.currency),
+                    canApprove: access.any && approverCheck(ctx, p.data).ok,
                     status: str(p.data.status),
                     approvedAt: str(p.data.approvedAt),
                     warehouses: Array.from(new Set(mine.map((m) => list.find((w) => w.id === m.warehouseId)?.code ?? m.warehouseId))).join(', '),
