@@ -529,3 +529,9 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - Expand orders and activities individually or show all tasks. Scale task bars to the scheduled activity using assessed durations. Show equal estimates if the durations are incomplete. Sort each level independently without changing task numbers, dependencies, checks or bookings.
 - Return the affected employee and interval for a staffing conflict on the Gantt. Show shift coverage, the authorized rota editor and the work order allocation form in context. Keep the proposed start for retry. The existing window save validates every move and the existing allocation checks apply.
 - Verified sorting, expansion, a refused touch move, rota navigation, employee replacement, retry, undo, nudging and scheduling locks in Chromium with synthetic data. Checked 360, 390, 768, 1280 and 1440 pixel widths in three existing themes. The server scenario also verifies that refusal leaves the window revision and time intact.
+
+### Purchase requirement item · 26 December 2026
+
+- The first item page has three sections: What do you need?, Category, and How do you identify it? The required description stays with the identification choices. Compact choices retain the existing material, service, asset, catalogue, warehouse and description paths; tapping a selected source again keeps the current selection.
+- Existing category, subcategory, validation, draft save, costing and subsequent technical and review steps remain in use. Source-only scope: no purchase records or finance setup were changed.
+- The web and backend type checks, build, form standards and purchase approval policy tests passed locally. A fictional browser fixture covers the first page, existing selections, source changes, validation and the save request; live and browser acceptance are tracked separately from these source checks.
